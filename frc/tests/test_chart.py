@@ -26,8 +26,7 @@ class ChartTest(unittest.TestCase):
 
     def test_readings(self):
         for b, f in ((C.tanh_octant_bracket(), C.tanh_octant()), (C.omega_lambda_bracket(), C.omega_lambda()),
-                     (C.locus_bracket(), C.locus()), (C.hubble_bracket(), C.hubble()), (C.floor_bracket(), C.floor()),
-                     (C.tilt_bracket(), -C.tilt())):
+                     (C.locus_bracket(), C.locus()), (C.hubble_bracket(), C.hubble()), (C.floor_bracket(), C.floor())):
             self.assertTrue(b[0] < b[1] and b[1] - b[0] < abs(b[0]) / 10 ** 12)
             self.assertLess(abs(f - float(b[0])), abs(f) * 1e-12)
 
@@ -48,15 +47,16 @@ class MasterChartTest(unittest.TestCase):
         marks = L.R.markers()
         for lab in L.R.predicates: self.assertIn(lab, marks)
         self.assertEqual(sorted(L.CHART), sorted(L.LEAN))
-        self.assertEqual(L.BLOCK, "ALP")                 # A7 (the scale import; A8 until the relabel of 9 October) bound since the push of 8 October 2026
+        self.assertEqual(L.BLOCK, "APXY")                # A7 bound since 8 October 2026; X1–X3 (L1, L3, L4 until the census of 12 November); block Y bound nothing since Y10 left (1 December 2026)
         self.assertFalse(hasattr(L, "PROOFS"))           # the chart rows are not bound as theorem rows (gate G08)
-        self.assertIn("00:L4", L.PREDICATES)              # the registrable triangle (an R row since 19 October 2026), block T
-        self.assertEqual(L.CHART["L4"], ["FRC.Chart.count_face", "FRC.Chart.wall_exit"])
+        self.assertIn("00:X3", L.PREDICATES)              # the registrable triangle (L4 until the census of 12 November 2026), block T
+        self.assertEqual(L.CHART["X3"], ["FRC.Chart.count_face", "FRC.Chart.wall_exit"])
+        self.assertNotIn("00:Y10", L.PREDICATES)          # the primordial tilt, withdrawn on 1 December 2026
         kinds = {r["id"]: r["kind"] for r in L.R.results}
         self.assertTrue(all(k == "CHART" for k in kinds.values()))
 
     def test_registrable_triangle(self):
-        """The chart of 00:L4 against 14-entropy's records and a second least-squares route (the normal equations solved by hand)."""
+        """The chart of 00:X3 against 14-entropy's records and a second least-squares route (the normal equations solved by hand)."""
         t = C.registrable_triangle()
         self.assertAlmostEqual(t["width"], 61.01, places=2)
         self.assertAlmostEqual(t["width"], t["width_face"], places=12)

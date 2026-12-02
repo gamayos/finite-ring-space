@@ -618,18 +618,18 @@ end FRC.HorizonML
 # FrcMathlib.Theme.Chart — the chart theme: the readings against the continuum (ledger migration, task LM30)
 
 The chart theme holds the readings of the finite results against the continuum, the only theme with the reals
-(`frc/themes.py`, rank 31). It serves the chart clauses of the master's scale import (00:A7, `scale_import`; the ledger's `ln Ω` for L8,
+(`frc/themes.py`, rank 31). It serves the chart clauses of the master's scale import (00:A7, `scale_import`; the ledger's `ln Ω`,
 `ln_omega_ledger`), its cosmology and prediction rows: the
-floor `a₀ = cH₀/2π` (00:L1), the octant record depth and its outputs (00:L3), the registrable triangle (00:L4,
-restated from 14-entropy's module, 19 October 2026), the primordial tilt (00:L8) and the running floor (00:P1). The chart's numerals — the speed of light, the megaparsec, the Julian year, the fitted
+floor `a₀ = cH₀/2π` (00:X1), the octant record depth and its outputs (00:X2), the registrable triangle (00:X3,
+restated from 14-entropy's module, 19 October 2026) and the running floor (00:P1). The primordial tilt's form `−π²/ln Ω`
+(00:Y10) left on 1 December 2026, withdrawn. The chart's numerals — the speed of light, the megaparsec, the Julian year, the fitted
 values and their errors — are declared data. The octant's theorems moved here from 14-entropy and the floor's
 from 21-gravity (6 October 2026); those modules keep the old names as aliases.
 
 Classical (tier 2) on Mathlib's hierarchy. Every bracket is certified from `π` to six places (`Real.pi_gt_d6`,
 `Real.pi_lt_d6`), `e` to nine (`Real.exp_one_gt_d9`, `Real.exp_one_lt_d9`) and the Taylor tail of `exp`
 (`Real.exp_bound`, `Real.exp_bound'`). The realisation content behind each reading — that the octant is the
-record depth, that the floor is the synchronisation threshold, that `ln Ω` is the tilt's e-fold count — is the
-rows' realisation clause, not formal content.
+record depth, that the floor is the synchronisation threshold — is the rows' realisation clause, not formal content.
 -/
 
 namespace FRC.Chart
@@ -661,7 +661,7 @@ theorem scale_import (Λ ℓP r S Ω : ℝ) (hΛ : Λ = 1.088e-52) (hℓ : ℓP 
   refine ⟨by linarith, by linarith, by linarith, by linarith⟩
 
 set_option exponentiation.threshold 512 in
-/-- 00:L8 [chart] — the ledger's `ln Ω = 283.5`, the numeral the tilt reads, derived from the scale import: with the
+/-- 00:A7 [chart] — the ledger's `ln Ω = 283.5`, the numeral of the chart readings of 21:C12 and 00:E5, derived from the scale import: with the
 same `Λ`, `ℓ_P`, `r_H² = 3/Λ`, `S = π (r_H/ℓ_P)²` and `Ω = 4S + 1`, `ln Ω` lies between `283.50` and `283.51`. The
 logarithm is bracketed by `409 ln 2` (`Real.log_two_gt_d9`, `log_two_lt_d9`) and `1 − 1/m ≤ ln m ≤ m − 1` on the
 mantissa `m = Ω/2⁴⁰⁹`. -/
@@ -1144,44 +1144,6 @@ theorem ladder_monotone (R : ℝ) (hR : 0 < R) :
       _ = R := mul_one R
 
 end ladder
-
-/-! ## The primordial tilt (00:L8) -/
-section tilt
-
-/-- 00:L8 [chart] — the tilt at the ledger's `ln Ω = 283.5` (`ln_omega_ledger`, from the scale import 00:A7; data): `n_s − 1 = −π²/ln Ω` has magnitude
-between `0.03481` and `0.03482` (the row's `−0.0348`); against Planck 2018's `−0.0351 ± 0.0042` (data) the
-deviation is between `+0.068σ` and `+0.069σ` (the row's `+0.07σ`); the count `½ ln Ω` gives `−π²/(ln Ω/2)`, off
-by between `8.2σ` and `8.25σ` (the row's exclusion at `8.2σ`). That `ln Ω` is the e-fold count of the frame's scale
-range is the row's realisation clause, not formal content. -/
-theorem tilt_ledger :
-    (0.03481 : ℝ) < π ^ 2 / 283.5 ∧ π ^ 2 / 283.5 < 0.03482 ∧
-    (0.068 * 0.0042 : ℝ) < 0.0351 - π ^ 2 / 283.5 ∧ 0.0351 - π ^ 2 / 283.5 < 0.069 * 0.0042 ∧
-    (8.2 * 0.0042 : ℝ) < π ^ 2 / (283.5 / 2) - 0.0351 ∧ π ^ 2 / (283.5 / 2) - 0.0351 < 8.25 * 0.0042 := by
-  have hpi1 := Real.pi_gt_d6
-  have hpi2 := Real.pi_lt_d6
-  have hsq1 : (3.141592 : ℝ) ^ 2 < π ^ 2 := pow_lt_pow_left₀ hpi1 (by norm_num) (by norm_num)
-  have hsq2 : π ^ 2 < (3.141593 : ℝ) ^ 2 := pow_lt_pow_left₀ hpi2 (by linarith) (by norm_num)
-  norm_num at hsq1 hsq2
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [lt_div_iff₀ (by norm_num)]; linarith
-  · rw [div_lt_iff₀ (by norm_num)]; linarith
-  · have : π ^ 2 / 283.5 < (0.0351 - 0.068 * 0.0042 : ℝ) := by rw [div_lt_iff₀ (by norm_num)]; norm_num; linarith
-    linarith
-  · have : (0.0351 - 0.069 * 0.0042 : ℝ) < π ^ 2 / 283.5 := by rw [lt_div_iff₀ (by norm_num)]; norm_num; linarith
-    linarith
-  · have : (8.2 * 0.0042 + 0.0351 : ℝ) < π ^ 2 / (283.5 / 2) := by rw [lt_div_iff₀ (by norm_num)]; norm_num; linarith
-    linarith
-  · have : π ^ 2 / (283.5 / 2) < (8.25 * 0.0042 + 0.0351 : ℝ) := by rw [div_lt_iff₀ (by norm_num)]; norm_num; linarith
-    linarith
-
-/-- 00:L8 — the e-fold count of the frame's scale range: from `1/√Ω` to `√Ω` the logarithm spans `ln Ω`. -/
-theorem efold_count (Ω : ℝ) (hΩ : 0 < Ω) : Real.log (√Ω / (1 / √Ω)) = Real.log Ω := by
-  have hs : 0 < √Ω := Real.sqrt_pos.2 hΩ
-  have e : √Ω / (1 / √Ω) = Ω := by
-    rw [div_div_eq_mul_div, div_one, Real.mul_self_sqrt hΩ.le]
-  rw [e]
-
-end tilt
 
 /-! ## 20-rh: the complex characters of the cycle, the characters as eigenvectors of the scale-shift, and the von
 Mangoldt weight (20:E1, E12, E13, C5, C2; task LM36)
@@ -2798,7 +2760,7 @@ metric (no ergoregion at `O(a)`), and the `O(a²)` ergosurface `r⁴e^{−4/r} =
 `0 < a < 1`, growing with the spin. The crossover: the
 registration root `η` of `wη² − 2η + w = 0` in `(0, 1)`, the crossover squeezed between its deep and Newtonian
 limits, the Tully–Fisher algebra (21:C19, P4, X2); the discriminant `0.051` at `g_N = 5a₀` against the simple
-interpolant (21:P4). The primordial fixed point `n_s = 1` (21:C18; the tilt at `283.5` is `Chart.tilt_ledger`).
+interpolant (21:P4). The primordial fixed point `n_s = 1` (21:C18).
 The dispersion symbol and the locked sum on `ℂ` (21:C15, C1). The series: the exponential reading composes and the
 isotropic Schwarzschild factor is `e^{−2 artanh(U/2)}` (21:C11); the post-Newtonian Taylor brackets (21:C8, P6); the
 preferred-frame scale `1/√Ω` at `1.3 × 10¹²³` (21:P2, C10); cardinality dilution (21:X8, C5). Classical (tier 2) on
@@ -5023,22 +4985,19 @@ that every row carrying the key asserts, proved from the themes alone. The paper
 namespace FRC.LedgerML
 
 -- Keys of the chart theme (generated by make_keys.py from the ledgers' Lean bindings; edit the ledgers, not this file)
-/-- p00009 — 00:A7. Scale, the sole quantitative import: the de Sitter entropy of the observable universe fixes the cardinality exactly, $\Om=4\dS+1$. Its chart numeral is $\dS=\pi(r_H/\ell_P)^2=3.3\times10^{122}$ [chart] at $r_H=c/H_\Lambda$ (14-entr), so $\Om=1.3\times10^{123}$ [chart]. The Carrier congruences are certified by the realisations (B5, C8), not imported. Metrology: L2. -/
-theorem p00009 : ∀ (Λ ℓP r S Ω : ℝ), Λ = 1088e-55 → ℓP = 1616255e-41 → r ^ (2 : ℕ) = (3 : ℝ) / Λ → S = Real.pi * (r / ℓP) ^ (2 : ℕ) → Ω = (4 : ℝ) * S + (1 : ℝ) → 331e120 < S ∧ S < 332e120 ∧ 132e121 < Ω ∧ Ω < 133e121 :=
-  @FRC.Chart.scale_import
+/-- p00009 — 00:A7. Scale, the sole quantitative import: the de Sitter entropy of the observable universe fixes the cardinality exactly, $\Om=4\dS+1$. Its chart numeral is $\dS=\pi(r_H/\ell_P)^2=3.3\times10^{122}$ [chart] at $r_H=c/H_\Lambda$ (14-entr), so $\Om=1.3\times10^{123}$ [chart]. The Carrier congruences are certified by the theorems B5 and C8, not imported. Metrology: L2. -/
+theorem p00009 : (∀ (Λ ℓP r S Ω : ℝ), Λ = 1088e-55 → ℓP = 1616255e-41 → r ^ (2 : ℕ) = (3 : ℝ) / Λ → S = Real.pi * (r / ℓP) ^ (2 : ℕ) → Ω = (4 : ℝ) * S + (1 : ℝ) → 331e120 < S ∧ S < 332e120 ∧ 132e121 < Ω ∧ Ω < 133e121) ∧ ∀ (Λ ℓP r S Ω : ℝ), Λ = 1088e-55 → ℓP = 1616255e-41 → r ^ (2 : ℕ) = (3 : ℝ) / Λ → S = Real.pi * (r / ℓP) ^ (2 : ℕ) → Ω = (4 : ℝ) * S + (1 : ℝ) → 283.50 < Real.log Ω ∧ Real.log Ω < 283.51 :=
+  And.intro @FRC.Chart.scale_import (@FRC.Chart.ln_omega_ledger)
 /-- p00087 — 00:X3. The mass--radius chart between the Compton and Schwarzschild walls, closed by the Planck apex and the totality wall $r_H$: the totality on its own horizon, the black-hole reading dissolved (A2). Width $61.0$ dex. The over-closure bound ${\sim}1.8\times10^{8}M_\odot$ is the chart's one derived quantity, a bound, predicting no observed scale (14:C9, X5). A consistency chart, not a channel (L2). Falsifier: a single typical object of the condensed-density sequence heavier than the over-closure bound and not horizon-bound (14:X5). -/
 theorem p00087 : (∀ (S x : ℝ), (0 : ℝ) < x → S = Real.pi * x ^ (2 : ℕ) → x = √(S / Real.pi) ∧ √S = √Real.pi * x) ∧ ∀ (M R G c ρ₀ : ℝ), (0 : ℝ) < c → (0 : ℝ) < G → (0 : ℝ) < M → M = ρ₀ * R ^ (3 : ℕ) → R = (2 : ℝ) * G * M / c ^ (2 : ℕ) → (0 : ℝ) < ρ₀ ∧ M ^ (2 : ℕ) = c ^ (6 : ℕ) / ((8 : ℝ) * G ^ (3 : ℕ) * ρ₀) :=
   And.intro @FRC.Chart.count_face (@FRC.Chart.wall_exit)
-/-- p00091 — 00:P4. No fourth generation, no fifth force, an empty desert, no TeV supersymmetry, no new dark-matter particle, no beyond-SM $(g{-}2)_\mu$, and the proton effectively stable ($\tau_p\gtrsim10^{45}$ yr; G9). Entailed by the closed ladder of the rank-five frame ($\dim\Lambda^{\mathrm{even}}=16$, D6), given the role-to-matter realisation (27:B6, 27:C10) and completeness (A3). Falsifier: any excluded object observed. Confrontation: none observed. -/
+/-- p00091 — 00:P4. No fourth generation, no fifth force, an empty desert, no TeV supersymmetry, no new dark-matter particle, no beyond-SM $(g{-}2)_\mu$, and the proton effectively stable ($\tau_p\gtrsim10^{45}$ yr; G9). Entailed by the closed ladder of the rank-five frame ($\dim\Lambda^{\mathrm{even}}=16$, D6), given the role-to-matter naming (27:B6, 27:C10) and completeness (A3). Falsifier: any excluded object observed. Confrontation: none observed. -/
 theorem p00091 : (∀ (ainv s2 as b1 b2 b3 MZ : ℝ), ainv = 127.951 → s2 = 0.23121 → as = 0.1179 → b1 = (41 / 10 : ℝ) → b2 = (-19 / 6 : ℝ) → b3 = (-7 : ℝ) → MZ = 91.1876 → |(1 : ℝ) / as - b3 * (((3 / 5 : ℝ) * ((1 : ℝ) - s2) * ainv - s2 * ainv) / (b1 - b2)) - (s2 * ainv - b2 * (((3 / 5 : ℝ) * ((1 : ℝ) - s2) * ainv - s2 * ainv) / (b1 - b2)))| / (s2 * ainv - b2 * (((3 / 5 : ℝ) * ((1 : ℝ) - s2) * ainv - s2 * ainv) / (b1 - b2))) < (1 / 5 : ℝ) ∧ (10 : ℝ) ^ (12 : ℕ) < MZ * Real.exp ((2 : ℝ) * Real.pi * (((3 / 5 : ℝ) * ((1 : ℝ) - s2) * ainv - s2 * ainv) / (b1 - b2))) ∧ MZ * Real.exp ((2 : ℝ) * Real.pi * (((3 / 5 : ℝ) * ((1 : ℝ) - s2) * ainv - s2 * ainv) / (b1 - b2))) < (10 : ℝ) ^ (14 : ℕ)) ∧ (∀ (mp a hbar yr : ℚ), mp = 0.938 → a = (1 / 40 : ℚ) → hbar = 6582e-28 → yr = 3156e4 → (10 : ℚ) ^ (45 : ℕ) ≤ 122e17 ^ (4 : ℕ) / (a ^ (2 : ℕ) * mp ^ (5 : ℕ)) * hbar / yr ∧ (10 : ℚ) ^ (34 : ℕ) < 1e16 ^ (4 : ℕ) / (a ^ (2 : ℕ) * mp ^ (5 : ℕ)) * hbar / yr ∧ ∀ (M M' : ℚ), (0 : ℚ) < M → (0 : ℚ) < M' → M' ^ (4 : ℕ) / (a ^ (2 : ℕ) * mp ^ (5 : ℕ)) * hbar / yr / (M ^ (4 : ℕ) / (a ^ (2 : ℕ) * mp ^ (5 : ℕ)) * hbar / yr) = (M' / M) ^ (4 : ℕ)) ∧ StrictMonoOn (fun x => x / ((1 : ℝ) - Real.exp (-√x))) (Set.Ioi (0 : ℝ)) :=
   And.intro @FRC.FieldsML.running_near_miss (And.intro @FRC.FieldsML.proton_lifetime (@FRC.DarkML.rar_monotone))
 /-- p00133 — 00:P1. The acceleration floor tracks the drive rate, $a_0(z)\propto H(z)$: a relation, $\Om$-blind, derived from X1 under the gauge principle (D5); the Tully--Fisher zero-point evolves as $E(z)^{1/4}$. Falsifier: a floor constant in redshift, or tracking other than $H(z)$. Confrontation (43-muse; Alcock 2026 [import]): MUSE-DARK's bins prefer $A\,E(z)$, $A=1.4\times10^{-10}$, to a constant to $z=1.3$; RC100 implies the local floor by $z\simeq2$, pending refit. -/
 theorem p00133 : ∀ (c G M : ℝ) (H a v : ℝ → ℝ) (z : ℝ), (0 : ℝ) < c → (0 : ℝ) < G → (0 : ℝ) < M → (0 : ℝ) < H (0 : ℝ) → (0 : ℝ) < H z → (∀ (z : ℝ), a z = c * H z / ((2 : ℝ) * Real.pi)) → (0 : ℝ) < v (0 : ℝ) → (0 : ℝ) < v z → (∀ (z : ℝ), v z ^ (4 : ℕ) = G * M * a z) → a z / a (0 : ℝ) = H z / H (0 : ℝ) ∧ v z / v (0 : ℝ) = (H z / H (0 : ℝ)) ^ (1 / 4 : ℝ) :=
   @FRC.Chart.running_floor
-/-- p00148 — 00:Y10. $n_s=1$ is the scale-dilation fixed point (Harrison--Zel'dovich [import]). The tilt's committed form is $n_s-1=-\pi^2/\ln\Om$ [chart], $\ln\Om$ the e-fold count of the frame's scale range from $1/\sqrt\Om$ to $\sqrt\Om$, a hypothesis fixed by the measured tilt: $-0.0348$ [approx] at $\ln\Om=283.5$ (A7), $+0.07\sigma$ from Planck 2018's $-0.0351\pm0.0042$ [import]. The count $\tfrac12\ln\Om$ is excluded at $8.2\sigma$. Falsifier: a Planck-resolution deviation from $-\pi^2/\ln\Om$. -/
-theorem p00148 : (3481e-5 < Real.pi ^ (2 : ℕ) / 283.5 ∧ Real.pi ^ (2 : ℕ) / 283.5 < 3482e-5 ∧ 68e-3 * 42e-4 < 351e-4 - Real.pi ^ (2 : ℕ) / 283.5 ∧ 351e-4 - Real.pi ^ (2 : ℕ) / 283.5 < 69e-3 * 42e-4 ∧ 8.2 * 42e-4 < Real.pi ^ (2 : ℕ) / (283.5 / (2 : ℝ)) - 351e-4 ∧ Real.pi ^ (2 : ℕ) / (283.5 / (2 : ℝ)) - 351e-4 < 8.25 * 42e-4) ∧ ∀ (Ω : ℝ), (0 : ℝ) < Ω → Real.log (√Ω / ((1 : ℝ) / √Ω)) = Real.log Ω :=
-  And.intro @FRC.Chart.tilt_ledger (@FRC.Chart.efold_count)
-/-- p00180 — 00:P3. \textbf{Flavour} (targets): the Georgi--Jarlskog double ratio $9$; the locks of G17 read in the $\overline{\mathrm{MS}}$ scheme; the $m_1{=}0$ floor, $\sum m_\nu=58.8$ meV at NuFIT 6.0, on the boundary-branch realisation (28:B6). Falsifier: inverted ordering, a degenerate spectrum, or $\sum m_\nu$ off $58.8$ meV beyond the fit's tolerance. Confrontation: the data give $10.4\pm0.5$, an open $15\%$ tension (28:X5). -/
+/-- p00180 — 00:P3. \textbf{Flavour} (targets): the Georgi--Jarlskog double ratio $9$; the locks of G17 read in the $\overline{\mathrm{MS}}$ scheme; the $m_1{=}0$ floor, $\sum m_\nu=58.8$ meV at NuFIT 6.0, on the boundary-branch hypothesis (28:Y2). Falsifier: inverted ordering, a degenerate spectrum, or $\sum m_\nu$ off $58.8$ meV beyond the fit's tolerance. Confrontation: the data give $10.4\pm0.5$, an open $15\%$ tension (28:X5). -/
 theorem p00180 : (∀ (me mmu md ms : ℚ), me = 0.51099895 → mmu = 105.6583755 → md = 4.67 → ms = 93.4 → 10.3 < mmu / me / (ms / md) ∧ mmu / me / (ms / md) < 10.5 ∧ (9 : ℚ) * 1.10 < mmu / me / (ms / md) ∧ mmu / me / (ms / md) < (9 : ℚ) * 1.20) ∧ ∀ (dm21 dm31 : ℝ), dm21 = 749e-7 → dm31 = 2513e-6 → 587e-4 < √dm21 + √dm31 ∧ √dm21 + √dm31 < 589e-4 :=
   And.intro @FRC.FlavourML.gj_ratio (@FRC.FlavourML.neutrino_floor)
 /-- p00192 — 00:X1. The synchronisation floor $a_0=cH_0/2\pi$ fixes the acceleration scale parameter-free: the $2\pi$ by the angle--count dictionary (14:B2), the threshold one cycle per drive period (32:B3), $1.04\times10^{-10}$ [chart] at the channel-1 $H_0=67.4$ (X2), tied to $H(z)$, not $\Lambda$ (P1; 21:X1). Below the floor the amplitude reading, given the barrier identification (32:B8, 21:B9), gives the radial acceleration relation unfitted. Falsifiers: 32:B3, 21:P4. -/
@@ -5101,9 +5060,9 @@ theorem p21030 : (∀ (k : ℝ), (2 : ℝ) - (2 : ℝ) * Real.cos k = (4 : ℝ) 
 /-- p21032 — 21:C17. The rotating solution as the gravitomagnetic (quarter-turn) dual: frame-dragging $=$ Lense--Thirring, horizonless, shadow split at $O(a)$; the ergoregion is an $O(a^2)$ feature of the rapid-rotation residue. -/
 theorem p21032 : (∀ (J x y z : ℝ), (0 : ℝ) < x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ) → HasDerivAt (fun t => -J * y / √(t ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (3 : ℕ)) ((3 : ℝ) * J * x * y / √(x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (5 : ℕ)) x ∧ HasDerivAt (fun t => J * x / √(x ^ (2 : ℕ) + t ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (3 : ℕ)) (-((3 : ℝ) * J * x * y / √(x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (5 : ℕ))) y ∧ (3 : ℝ) * J * x * y / √(x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (5 : ℕ) + -((3 : ℝ) * J * x * y / √(x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (5 : ℕ)) = (0 : ℝ)) ∧ (∀ (J z : ℝ), (0 : ℝ) < z → HasDerivAt (fun t => J * t / √(t ^ (2 : ℕ) + (0 : ℝ) ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (3 : ℕ)) (J / z ^ (3 : ℕ)) (0 : ℝ) ∧ HasDerivAt (fun t => -J * t / √((0 : ℝ) ^ (2 : ℕ) + t ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (3 : ℕ)) (-(J / z ^ (3 : ℕ))) (0 : ℝ) ∧ J / z ^ (3 : ℕ) - -(J / z ^ (3 : ℕ)) = (2 : ℝ) * J / z ^ (3 : ℕ)) ∧ (∀ (u c : ℝ), c ≠ (0 : ℝ) → -Real.exp ((-2 : ℝ) * u) * c ^ (2 : ℕ) < (0 : ℝ)) ∧ (∀ (a : ℝ), (0 : ℝ) < a → a < (1 : ℝ) → ∃! r, (0 : ℝ) < r ∧ r ^ (4 : ℕ) * Real.exp ((-4 : ℝ) / r) = (4 : ℝ) * a ^ (2 : ℕ)) ∧ ∀ {a₁ a₂ r₁ r₂ : ℝ}, (0 : ℝ) < a₁ → a₁ < a₂ → (0 : ℝ) < r₁ → (0 : ℝ) < r₂ → r₁ ^ (4 : ℕ) * Real.exp ((-4 : ℝ) / r₁) = (4 : ℝ) * a₁ ^ (2 : ℕ) → r₂ ^ (4 : ℕ) * Real.exp ((-4 : ℝ) / r₂) = (4 : ℝ) * a₂ ^ (2 : ℕ) → r₁ < r₂ :=
   And.intro @FRC.Strong.dipole_divergence_free (And.intro @FRC.Strong.lense_thirring_axis (And.intro @FRC.Strong.slow_rotation_timelike (And.intro @FRC.Strong.ergosurface (@FRC.Strong.ergosurface_mono))))
-/-- p21033 — 21:C18. The primordial spectrum: $n_s=1$ the scale-dilation fixed point; the tilt's committed form $-\pi^{2}/\ln\Omega$, $\ln\Omega$ the e-fold count of the frame's scale range, a realisation with the measured tilt its falsifier ($\tfrac12\ln\Omega$ excluded at $8.2\sigma$; the linearity condition undefined on a shell); the wrapped chart's cutoff at the low multipoles (P9). -/
-theorem p21033 : (∀ (n : ℝ), (∀ (k : ℝ), (0 : ℝ) < k → k ^ (3 : ℕ) * k ^ n = (1 : ℝ)) ↔ n = (-3 : ℝ)) ∧ 3481e-5 < Real.pi ^ (2 : ℕ) / 283.5 ∧ Real.pi ^ (2 : ℕ) / 283.5 < 3482e-5 ∧ 68e-3 * 42e-4 < 351e-4 - Real.pi ^ (2 : ℕ) / 283.5 ∧ 351e-4 - Real.pi ^ (2 : ℕ) / 283.5 < 69e-3 * 42e-4 ∧ 8.2 * 42e-4 < Real.pi ^ (2 : ℕ) / (283.5 / (2 : ℝ)) - 351e-4 ∧ Real.pi ^ (2 : ℕ) / (283.5 / (2 : ℝ)) - 351e-4 < 8.25 * 42e-4 :=
-  And.intro @FRC.Strong.scale_invariance_iff (@FRC.Chart.tilt_ledger)
+/-- p21033 — 21:C18. The primordial spectrum: a reading over the full drive cycle meets every set of units equally often from every starting unit, so it is scale-free, $n_s=1$, the scale-dilation fixed point; with the generator fixed, a reading over less than a cycle depends on its starting unit. Confrontation: the measured red tilt, $n_s-1=-0.0351\pm0.0042$ (Planck 2018 \citep{planck}, $8.4\sigma$ from zero under $\Lambda$CDM), its source open (the master's Y11); the wrapped chart's cutoff at the low multipoles (P9). -/
+theorem p21033 : ∀ (n : ℝ), (∀ (k : ℝ), (0 : ℝ) < k → k ^ (3 : ℕ) * k ^ n = (1 : ℝ)) ↔ n = (-3 : ℝ) :=
+  @FRC.Strong.scale_invariance_iff
 /-- p21042 — 21:X2. \textbf{No dark-matter particle.} The radial acceleration relation is a registration crossover of the resolution floor, not evidence for undetected mass: galactic dynamics require no dark sector beyond the floor already fixed by $\Omega$. -/
 theorem p21042 : Filter.Tendsto (fun t => t / ((1 : ℝ) - Real.exp (-t))) (nhdsWithin (0 : ℝ) (Set.Ioi (0 : ℝ))) (nhds (1 : ℝ)) :=
   @FRC.Strong.crossover_deep_limit
@@ -5131,9 +5090,6 @@ theorem p21054 : ∀ (c G M : ℝ) (H a v : ℝ → ℝ) (z : ℝ), (0 : ℝ) < 
 /-- p21055 — 21:P6. The 2PN periastron excess for PSR~J0737$-$3039: $\delta\dot\omega/\dot\omega\approx1.5\times10^{-6}$ in the test-particle sector [approx], the comparable-mass terms ($\nu=0.250$) not yet reduced; today degenerate with the mass refit; decisive either way once that sector is reduced and an independent observable fixes $M_{\mathrm{tot}}$ at $10^{-6}$. Independent of the coherent-fraction falsifier of \citep{quantum}; the ledger carries both. -/
 theorem p21055 : ∀ (U : ℝ), |U| ≤ (1 / 2 : ℝ) → |Real.exp (-((2 : ℝ) * U)) - (((1 : ℝ) - U / (2 : ℝ)) / ((1 : ℝ) + U / (2 : ℝ))) ^ (2 : ℕ) - U ^ (3 : ℕ) / (6 : ℝ)| ≤ (3 : ℝ) * U ^ (4 : ℕ) ∧ |Real.exp ((2 : ℝ) * U) - ((1 : ℝ) + U / (2 : ℝ)) ^ (4 : ℕ) - U ^ (2 : ℕ) / (2 : ℝ)| ≤ (3 : ℝ) * |U| ^ (3 : ℕ) :=
   @FRC.Strong.pn_series
-/-- p21060 — 21:P8. The primordial tilt $n_s-1=-\pi^{2}/\ln\Omega=-0.0348$ [approx] at $\ln\Omega=283.5$ (the scale import from the measured $\Lambda$ \citep{planck}), against Planck 2018 $-0.0351\pm0.0042$ ($+0.07\sigma$), ACT DR6 $-0.026\pm0.003$ ($-2.9\sigma$) and the SPT--Planck--ACT combination $-0.0321\pm0.0033$ ($-0.8\sigma$), under $\Lambda$CDM; $0.24\%$ per factor two in $S$; the neighbouring count $\tfrac12\ln\Omega$ excluded at $8.2\sigma$. -/
-theorem p21060 : 3481e-5 < Real.pi ^ (2 : ℕ) / 283.5 ∧ Real.pi ^ (2 : ℕ) / 283.5 < 3482e-5 ∧ 68e-3 * 42e-4 < 351e-4 - Real.pi ^ (2 : ℕ) / 283.5 ∧ 351e-4 - Real.pi ^ (2 : ℕ) / 283.5 < 69e-3 * 42e-4 ∧ 8.2 * 42e-4 < Real.pi ^ (2 : ℕ) / (283.5 / (2 : ℝ)) - 351e-4 ∧ Real.pi ^ (2 : ℕ) / (283.5 / (2 : ℝ)) - 351e-4 < 8.25 * 42e-4 :=
-  @FRC.Chart.tilt_ledger
 /-- p21062 — 21:C13. Area-law entropy $S=c_S'A_f/\ell_P^2$: the $\tfrac14$ the $Q_4$ gauge quotient counted on the shell ($S/A=\kap/\p $ exactly), the Carrier identity $S=(\Omega-1)/4$ at the coherence-horizon shell the same quarter (a consistency, not a closure); the count read as the coordinate area at the operational cut (B7); the identification of the entropy with the channel count \citep{quantum}; an exact merger area law $\Delta A=2M_1M_2$ on the count face of the mass; the first-law temperature $T_{\mathrm S}=(r_s/r_f)^{2}T_H$ the thermometer of the counted entropy; the phase-slip emission registers at the floor, one event of energy $hf_{\mathrm S}/\lfloor\sqrt\Omega\rfloor$ per slip of the first cut outside $r_f$ and nothing from the cut inward, at most one per link of that cut per window of $\lfloor\sqrt\Omega\rfloor$ far ticks, $L\le(A_f/\ell_P^{2})\,hf_{\mathrm S}^{2}/\Omega$ [chart], no evaporation within the horizon time for any mass within the coherence horizon under the hypothesis that the registered mass changes only through registered transfers. -/
 theorem p21062 : (∀ (κ : ℕ), (4 : ℕ) * (κ * ((4 : ℕ) * κ + (2 : ℕ))) + (1 : ℕ) = ((4 : ℕ) * κ + (1 : ℕ)) ^ (2 : ℕ) ∧ κ * ((4 : ℕ) * κ + (2 : ℕ)) * ((4 : ℕ) * κ + (1 : ℕ)) = κ * (((4 : ℕ) * κ + (1 : ℕ)) * ((4 : ℕ) * κ + (2 : ℕ))) ∧ (4 : ℕ) * (κ * ((4 : ℕ) * κ + (2 : ℕ))) * ((4 : ℕ) * κ + (1 : ℕ)) = ((4 : ℕ) * κ + (1 : ℕ)) * ((4 : ℕ) * κ + (2 : ℕ)) * ((4 : ℕ) * κ)) ∧ (∀ (M₁ M₂ δ : ℤ), (M₁ + M₂) * (M₁ + M₂ + (1 : ℤ)) - M₁ * (M₁ + (1 : ℤ)) - M₂ * (M₂ + (1 : ℤ)) = (2 : ℤ) * M₁ * M₂ ∧ (M₁ + M₂ - δ) * (M₁ + M₂ - δ + (1 : ℤ)) - M₁ * (M₁ + (1 : ℤ)) - M₂ * (M₂ + (1 : ℤ)) = (2 : ℤ) * M₁ * M₂ - ((2 : ℤ) * (M₁ + M₂) + (1 : ℤ)) * δ + δ ^ (2 : ℕ) ∧ ((0 : ℤ) ≤ δ → δ ≤ (2 : ℤ) * (M₁ + M₂) + (1 : ℤ) → (M₁ + M₂ - δ) * (M₁ + M₂ - δ + (1 : ℤ)) - M₁ * (M₁ + (1 : ℤ)) - M₂ * (M₂ + (1 : ℤ)) ≤ (2 : ℤ) * M₁ * M₂) ∧ ((27811 : ℤ) + (1596 : ℤ)) * ((27811 : ℤ) + (1596 : ℤ) + (1 : ℤ)) - (27811 : ℤ) * ((27811 : ℤ) + (1 : ℤ)) - (1596 : ℤ) * ((1596 : ℤ) + (1 : ℤ)) = (88772712 : ℤ)) ∧ (∀ (rs L : ℝ), rs ≠ (0 : ℝ) → L ≠ (0 : ℝ) → (rs / L / rs) ^ (2 : ℕ) = (1 : ℝ) / L ^ (2 : ℕ)) ∧ 124e-7 < (1 : ℝ) / 283.5 ^ (2 : ℕ) ∧ (1 : ℝ) / 283.5 ^ (2 : ℕ) < 125e-7 :=
   And.intro @FRC.GravML.count_face (And.intro @FRC.GravML.merger_area_law (And.intro @FRC.Strong.capacity_ratio (@FRC.Strong.capacity_ratio_numeral)))

@@ -27,7 +27,7 @@ key files only (gate G09). Run lean/make_keys.py, lean/make_predicates.py and th
     python3 ci/make_ledgers.py            write the generated parts, execute the notebooks
     python3 ci/make_ledgers.py --check    exit 1 if a generated part is stale (no execution; gate G12 runs the same check)
 """
-import ast, contextlib, importlib, importlib.util, io, json, os, re, sys, traceback
+import ast, contextlib, hashlib, importlib, importlib.util, io, json, os, re, sys, traceback, types
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -173,6 +173,20 @@ def notebook(f, L, data):
             "nbformat": 4, "nbformat_minor": 5}
 
 
+def digest(f, L, text):
+    """The content a notebook's stored outputs depend on (ticket T52, 1 December 2026): the ledger file as written, and the
+    python source of every module of the framework it imports at its top level. A change inside a check, or inside a theme
+    function a check calls, changes the digest, so --check reports the notebook stale even when no cell's source changes."""
+    h = hashlib.sha256(text.encode("utf-8"))
+    mods = sorted({v.__name__ for v in vars(L).values() if isinstance(v, types.ModuleType) and v.__name__.startswith("frc.")}
+                  | {getattr(v, "__module__", "") for v in vars(L).values()
+                     if callable(v) and getattr(v, "__module__", "").startswith("frc.") and v.__module__ != L.__name__})
+    for m in mods:
+        src = getattr(sys.modules.get(m), "__file__", None)
+        if src and src.endswith(".py"): h.update(m.encode() + b"\0" + Path(src).read_bytes())
+    return h.hexdigest()
+
+
 def execute(nb, root=ROOT):
     """Run the code cells in one namespace, in order, from the framework's root `root` (FRC_ROOT); store their outputs.
     Returns the ids of the cells that raised. Gate G13 runs it too."""
@@ -268,8 +282,10 @@ def run(check):
         sys.modules.pop(module_name(f), None)
         L = importlib.import_module(module_name(f))
         nb = notebook(f, L, data)
+        nb["metadata"]["frc"] = {"digest": digest(f, L, new)}                   # the ledger file and its frc imports (T52)
         old = json.loads(nbp.read_text(encoding="utf-8")) if nbp.exists() else None
-        if old is not None and [(c["id"], c["source"]) for c in old["cells"]] == [(c["id"], c["source"]) for c in nb["cells"]]: continue
+        if (old is not None and [(c["id"], c["source"]) for c in old["cells"]] == [(c["id"], c["source"]) for c in nb["cells"]]
+                and old["metadata"].get("frc", {}).get("digest") == nb["metadata"]["frc"]["digest"]): continue
         if check: stale.append(str(nbp.relative_to(ROOT))); continue
         bad = execute(nb); failed += [f"{stem}:{c}" for c in bad]
         nbp.write_text(json.dumps(nb, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

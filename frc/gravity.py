@@ -120,3 +120,11 @@ def operational_cut_count(Om, M):
         r -= 1
         prev, P = P, P * (1 - Fraction(M, r * (r + 1)))
     return None
+
+
+# ---- the full-cycle reading (21:C18) -------------------------------------------------------------------------------------------
+def cycle_reading(p, g, window, x, m=None):
+    """The count of the chronons n < m (one full drive cycle m = p − 1 by default) at which the unit x, driven by the
+    generator g, lies in the window: #{n < m : x·gⁿ mod p ∈ window} (21:C18)."""
+    m = p - 1 if m is None else m
+    return sum(1 for n in range(m) if (x * pow(g, n, p)) % p in window)

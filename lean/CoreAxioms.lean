@@ -3092,6 +3092,21 @@ import FrcBridge.Subject
 #print axioms FRC.Static.returns_eq_count
 #print axioms FRC.Static.returns_eq_div
 #print axioms FRC.Static.leakage_eq
+#print axioms FRC.Static.cycleReading
+#print axioms FRC.Static.symWindow
+#print axioms FRC.Static.cancel_mod
+#print axioms FRC.Static.pow_inv_mod
+#print axioms FRC.Static.full_cycle_reading
+#print axioms FRC.Static.noReturn
+#print axioms FRC.Static.noReturn_spec
+#print axioms FRC.Static.distinct_powers
+#print axioms FRC.Static.gen_30089
+#print axioms FRC.Static.window_30089
+#print axioms FRC.Static.start_dependent_13
+#print axioms FRC.Static.start_dependent_173
+#print axioms FRC.Static.full_cycle_30089
+#print axioms FRC.Static.full_cycle_173
+#print axioms FRC.Static.full_cycle_13
 #print axioms FRC.Quantum.mod_zero_of_eq_mul
 #print axioms FRC.Quantum.eq_mul_of_mod_zero
 #print axioms FRC.Quantum.mul_mod_zero
@@ -4725,6 +4740,7 @@ import FrcBridge.Subject
 #print axioms FRC.Ledger.p21024
 #print axioms FRC.Ledger.p21026
 #print axioms FRC.Ledger.p21027
+#print axioms FRC.Ledger.p21033
 #print axioms FRC.Ledger.p21036
 #print axioms FRC.Ledger.p21037
 #print axioms FRC.Ledger.p21044
@@ -4795,7 +4811,6 @@ import FrcBridge.Subject
 #print axioms FRC.Ledger.p27018
 #print axioms FRC.Ledger.p27019
 #print axioms FRC.Ledger.p27020
-#print axioms FRC.Ledger.p27021
 #print axioms FRC.Ledger.p27023
 #print axioms FRC.Ledger.p27024
 #print axioms FRC.Ledger.p27025
@@ -5663,6 +5678,7 @@ import FrcBridge.Subject
 #print axioms FRC.Gravity.area_law_entropy
 #print axioms FRC.Gravity.radiative_sector
 #print axioms FRC.Gravity.order_one_constants_determined
+#print axioms FRC.Gravity.primordial_spectrum
 #print axioms FRC.Gravity.registration_crossover_exact
 #print axioms FRC.Gravity.two_shift_update_law
 #print axioms FRC.Gravity.defect_chain
@@ -6132,7 +6148,6 @@ import FrcBridge.Subject
 #print axioms FRC.Master.equal_force_unequal_entanglement
 #print axioms FRC.Master.empty_desert
 #print axioms FRC.Master.godel_vacuous
-#print axioms FRC.Master.simple_unification_forced
 #print axioms FRC.Master.no_compression_any_coding
 #print axioms FRC.Master.shell_theorem
 #print axioms FRC.Shell.IsPrimitive

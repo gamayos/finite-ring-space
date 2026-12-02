@@ -3,7 +3,7 @@
  "tree": "27-fields-20260625",
  "title": "Standard-Model Interactions over Finite Holographic Substrate",
  "doi": "https://www.alphaxiv.org/abs/2611.finite-holographic-standard-model-interactions",
- "generated": "27 November 2026",
+ "generated": "1 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -116,7 +116,7 @@
      "predicate": "Simple unification: the cell-local reframings between the colour and the isospin directions of the rank-five frame are declared gauge, so the frame's group is the simple $\\SU(5)\\subset\\SO(10)$; the counts of the declared frame are C9. Falsifier: P2, a new particle below the substrate scale. A proton decay within reach tests the mass assumed in P4.",
      "tag": "D",
      "source": "Prop.~\\ref{prop:unify}",
-     "key": "p27021",
+     "key": "p27066",
      "name": null
     },
     {
@@ -621,9 +621,6 @@
   ],
   "P7": [
    "P4"
-  ],
-  "C9": [
-   "Z5"
   ],
   "X8": [
    "G12"

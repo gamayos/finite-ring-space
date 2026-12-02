@@ -1,5 +1,5 @@
 {
- "generated": "27 November 2026",
+ "generated": "2 December 2026",
  "rows": [
   {
    "id": "00:P1",
@@ -40,7 +40,7 @@
    "key": "p00180",
    "tag": "T",
    "lean_name": "flavour_targets",
-   "predicate": "\\textbf{Flavour} (targets): the Georgi--Jarlskog double ratio $9$; the locks of G17 read in the $\\overline{\\mathrm{MS}}$ scheme; the $m_1{=}0$ floor, $\\sum m_\\nu=58.8$ meV at NuFIT 6.0, on the boundary-branch realisation (28:B6). Falsifier: inverted ordering, a degenerate spectrum, or $\\sum m_\\nu$ off $58.8$ meV beyond the fit's tolerance. Confrontation: the data give $10.4\\pm0.5$, an open $15\\%$ tension (28:X5).",
+   "predicate": "\\textbf{Flavour} (targets): the Georgi--Jarlskog double ratio $9$; the locks of G17 read in the $\\overline{\\mathrm{MS}}$ scheme; the $m_1{=}0$ floor, $\\sum m_\\nu=58.8$ meV at NuFIT 6.0, on the boundary-branch hypothesis (28:Y2). Falsifier: inverted ordering, a degenerate spectrum, or $\\sum m_\\nu$ off $58.8$ meV beyond the fit's tolerance. Confrontation: the data give $10.4\\pm0.5$, an open $15\\%$ tension (28:X5).",
    "source": "27-fld, 28-flav (B4/B5/B6/Y1)",
    "master": [],
    "restated": [],
@@ -54,7 +54,7 @@
    "key": "p00091",
    "tag": "T",
    "lean_name": "empty_desert",
-   "predicate": "No fourth generation, no fifth force, an empty desert, no TeV supersymmetry, no new dark-matter particle, no beyond-SM $(g{-}2)_\\mu$, and the proton effectively stable ($\\tau_p\\gtrsim10^{45}$ yr; G9). Entailed by the closed ladder of the rank-five frame ($\\dim\\Lambda^{\\mathrm{even}}=16$, D6), given the role-to-matter realisation (27:B6, 27:C10) and completeness (A3). Falsifier: any excluded object observed. Confrontation: none observed.",
+   "predicate": "No fourth generation, no fifth force, an empty desert, no TeV supersymmetry, no new dark-matter particle, no beyond-SM $(g{-}2)_\\mu$, and the proton effectively stable ($\\tau_p\\gtrsim10^{45}$ yr; G9). Entailed by the closed ladder of the rank-five frame ($\\dim\\Lambda^{\\mathrm{even}}=16$, D6), given the role-to-matter naming (27:B6, 27:C10) and completeness (A3). Falsifier: any excluded object observed. Confrontation: none observed.",
    "source": "27-fld (B6/C10), 32-dark, 35-hadr",
    "master": [],
    "restated": [],
@@ -270,22 +270,6 @@
    "page": "21-gravity/index.html"
   },
   {
-   "id": "21:P8",
-   "paper": "21-grav",
-   "label": "P8",
-   "key": "p21060",
-   "tag": "T",
-   "lean_name": "primordial_tilt",
-   "predicate": "The primordial tilt $n_s-1=-\\pi^{2}/\\ln\\Omega=-0.0348$ [approx] at $\\ln\\Omega=283.5$ (the scale import from the measured $\\Lambda$ \\citep{planck}), against Planck 2018 $-0.0351\\pm0.0042$ ($+0.07\\sigma$), ACT DR6 $-0.026\\pm0.003$ ($-2.9\\sigma$) and the SPT--Planck--ACT combination $-0.0321\\pm0.0033$ ($-0.8\\sigma$), under $\\Lambda$CDM; $0.24\\%$ per factor two in $S$; the neighbouring count $\\tfrac12\\ln\\Omega$ excluded at $8.2\\sigma$.",
-   "source": "Prop.~\\ref{prop:primordial}\\newline \\pywit{gravity}{p21060}{P8}, \\leanwit{FrcMathlib}{p21060}{P8}; rests on A8, C18, 00:L8 \\lean{Gravity.tilt\\_bracket}",
-   "master": [
-    "Y10"
-   ],
-   "restated": [],
-   "witnessed": false,
-   "page": "21-gravity/index.html"
-  },
-  {
    "id": "21:P9",
    "paper": "21-grav",
    "label": "P9",
@@ -293,7 +277,7 @@
    "tag": "T",
    "lean_name": "wrapped_chart_cutoff",
    "predicate": "\\textbf{The wrapped chart's cutoff.} The chart's Fourier dual has no character below $k_1=2\\pi/(\\sqrt\\Omega\\,\\ell_P)=\\sqrt{\\pi\\Lambda/3}$ [chart] (Remark~\\ref{rem:anomaly}): $3.3\\times10^{-4}\\,\\mathrm{Mpc^{-1}}$ at the measured $\\Lambda$ \\citep{planck}, no continuous parameter. Read as an isotropic cutoff of the primordial spectrum, the low multipoles fall to $0.13$, $0.44$, $0.78$, $0.94$ of the $\\Lambda$CDM values at $\\ell=2$--$5$ (Sachs--Wolfe [approx]). Confrontation: Planck 2018's low-$\\ell$ temperature spectrum, $\\Delta(-2\\ln L)=+0.3$ against $\\Lambda$CDM over $\\ell=2$--$10$ (cosmic-variance likelihood [approx]), undecided; a spatial identification at this period excluded by the matched-circles bound \\citep{plancktopology}. Falsifier: the low multipoles, in temperature and polarisation (the latter not computed here), at the unwrapped chart's values beyond cosmic variance.",
-   "source": "Rem.~\\ref{rem:anomaly}\\newline \\pywit{gravity}{p21046}{P9}; rests on A1, A8, C14, C18, 00:L8",
+   "source": "Rem.~\\ref{rem:anomaly}\\newline \\pywit{gravity}{p21046}{P9}; rests on A1, A8, C14, C18",
    "master": [],
    "restated": [],
    "witnessed": false,
@@ -816,6 +800,20 @@
    "restated": [],
    "witnessed": false,
    "page": "35-hadrons/index.html"
+  },
+  {
+   "id": "38:P2",
+   "paper": "38-s13",
+   "label": "P2",
+   "key": "p38055",
+   "tag": "T",
+   "lean_name": "past_cone_registration",
+   "predicate": "Registration on the past cone (the master's D13): at the pair $(13,233)$ the row of lookback $k$ registers the cell's drive state at $\\chron-k$, the label $k\\,\\gen^{\\chron-k}$, one chronon of lookback per row (B1). Falsifier: a registration on the direct branch whose value is not the drive state at $\\chron-k$, or a registration off the past cone.",
+   "source": "\\S\\ref{sec:sky}; rests on B1\\newline \\pywit{s13}{p38055}{P2}",
+   "master": [],
+   "restated": [],
+   "witnessed": false,
+   "page": "38-s13/index.html"
   },
   {
    "id": "46:P1",

@@ -84,7 +84,7 @@ def koide_rho2(a, p, w):
 #   mat_mul, dagger, det, trace, unitary_frames, unit_vectors   matrices over Fq2, and U(n, q), SU(n, q) by frames
 #   binary_tetrahedral, qmul, qconj       2T = SU(2, F_3) as the 24 unit quaternions with half-integer coordinates
 #   c1_from_traces, c1_series             the single-plaquette coefficient c₁ of a finite group: closed form in x = e^{β/d}
-#   su3_moment, bessel_ratio_series       Haar moments of SU(3) by the Weyl constant term, and I_{v+1}/I_v as a series
+#   su3_moment, bessel_ratio_series       singlet counts of 3^a ⊗ 3̄^b (integers), and I_{v+1}/I_v as a series
 #
 # The finite gauge correspondence, exact (the 27-fields migration, 16 October 2026):
 #   poly_mul, cyclo_reduce, cyclo_powers  products in Z[x]; the canonical form modulo Φ_n; the powers of ζ_n in that form
@@ -696,8 +696,9 @@ def _lmul(a, b):
 
 
 def su3_moment(a, b):
-    """E[χ^a χ̄^b] over SU(3) with Haar measure, χ the fundamental character: by the Weyl integration formula, one sixth
-    of the constant term of χ^a χ̄^b |Δ|² on the maximal torus (z₁, z₂, z₃ = 1/(z₁z₂)); exact integers."""
+    """The singlet multiplicity of 3^{⊗a} ⊗ 3̄^{⊗b}, written E[χ^a χ̄^b], χ the fundamental character: one sixth of the
+    constant term of the Laurent polynomial χ^a χ̄^b |Δ|² in z₁, z₂ (z₃ = 1/(z₁z₂)); an exact integer, no integral computed.
+    The compact group's Haar moment is its continuum chart [chart]."""
     z1, z2, z3 = {(1, 0): 1}, {(0, 1): 1}, {(-1, -1): 1}
     w1, w2, w3 = {(-1, 0): 1}, {(0, -1): 1}, {(1, 1): 1}
     def sub(p, q):

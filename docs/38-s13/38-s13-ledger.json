@@ -3,7 +3,7 @@
  "tree": "38-s13-20260801",
  "title": "Exact Quantum Dynamics on (13,233)",
  "doi": "https://doi.org/10.20944/preprints202608.0390.v1",
- "generated": "21 November 2026",
+ "generated": "1 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -292,14 +292,6 @@
      "name": "scale_tower_circuit"
     },
     {
-     "label": "D4",
-     "predicate": "The photon travels scales: absorption is the completed decoherence cascade; nothing crosses the Observer.",
-     "tag": "R",
-     "source": "\\S\\ref{sec:meridians}",
-     "key": "p38028",
-     "name": null
-    },
-    {
      "label": "D5",
      "predicate": "Four rays realise the four quarter classes (Theorem~\\ref{th:channel}), each a fiber geodesic to the quarter fold $a=13/4$.",
      "tag": "T",
@@ -422,6 +414,14 @@
      "source": "\\S\\ref{sec:predictions}\\newline \\pywit{s13}{p38049}{P1}, \\leanwit{FrcMathlib}{p38049}{P1}; rests on C10, C11, 00:L1 \\lean{S13.floor\\_value, S13.running\\_floor}",
      "key": "p38049",
      "name": "registration_floor"
+    },
+    {
+     "label": "P2",
+     "predicate": "Registration on the past cone (the master's D13): at the pair $(13,233)$ the row of lookback $k$ registers the cell's drive state at $\\chron-k$, the label $k\\,\\gen^{\\chron-k}$, one chronon of lookback per row (B1). Falsifier: a registration on the direct branch whose value is not the drive state at $\\chron-k$, or a registration off the past cone.",
+     "tag": "T",
+     "source": "\\S\\ref{sec:sky}; rests on B1\\newline \\pywit{s13}{p38055}{P2}",
+     "key": "p38055",
+     "name": "past_cone_registration"
     }
    ]
   }

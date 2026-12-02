@@ -5,18 +5,18 @@ import FrcMathlib.Theme.Horizon
 # FrcMathlib.Theme.Chart — the chart theme: the readings against the continuum (ledger migration, task LM30)
 
 The chart theme holds the readings of the finite results against the continuum, the only theme with the reals
-(`frc/themes.py`, rank 31). It serves the chart clauses of the master's scale import (00:A7, `scale_import`; the ledger's `ln Ω` for L8,
+(`frc/themes.py`, rank 31). It serves the chart clauses of the master's scale import (00:A7, `scale_import`; the ledger's `ln Ω`,
 `ln_omega_ledger`), its cosmology and prediction rows: the
-floor `a₀ = cH₀/2π` (00:L1), the octant record depth and its outputs (00:L3), the registrable triangle (00:L4,
-restated from 14-entropy's module, 19 October 2026), the primordial tilt (00:L8) and the running floor (00:P1). The chart's numerals — the speed of light, the megaparsec, the Julian year, the fitted
+floor `a₀ = cH₀/2π` (00:X1), the octant record depth and its outputs (00:X2), the registrable triangle (00:X3,
+restated from 14-entropy's module, 19 October 2026) and the running floor (00:P1). The primordial tilt's form `−π²/ln Ω`
+(00:Y10) left on 1 December 2026, withdrawn. The chart's numerals — the speed of light, the megaparsec, the Julian year, the fitted
 values and their errors — are declared data. The octant's theorems moved here from 14-entropy and the floor's
 from 21-gravity (6 October 2026); those modules keep the old names as aliases.
 
 Classical (tier 2) on Mathlib's hierarchy. Every bracket is certified from `π` to six places (`Real.pi_gt_d6`,
 `Real.pi_lt_d6`), `e` to nine (`Real.exp_one_gt_d9`, `Real.exp_one_lt_d9`) and the Taylor tail of `exp`
 (`Real.exp_bound`, `Real.exp_bound'`). The realisation content behind each reading — that the octant is the
-record depth, that the floor is the synchronisation threshold, that `ln Ω` is the tilt's e-fold count — is the
-rows' realisation clause, not formal content.
+record depth, that the floor is the synchronisation threshold — is the rows' realisation clause, not formal content.
 -/
 
 namespace FRC.Chart
@@ -48,7 +48,7 @@ theorem scale_import (Λ ℓP r S Ω : ℝ) (hΛ : Λ = 1.088e-52) (hℓ : ℓP 
   refine ⟨by linarith, by linarith, by linarith, by linarith⟩
 
 set_option exponentiation.threshold 512 in
-/-- 00:L8 [chart] — the ledger's `ln Ω = 283.5`, the numeral the tilt reads, derived from the scale import: with the
+/-- 00:A7 [chart] — the ledger's `ln Ω = 283.5`, the numeral of the chart readings of 21:C12 and 00:E5, derived from the scale import: with the
 same `Λ`, `ℓ_P`, `r_H² = 3/Λ`, `S = π (r_H/ℓ_P)²` and `Ω = 4S + 1`, `ln Ω` lies between `283.50` and `283.51`. The
 logarithm is bracketed by `409 ln 2` (`Real.log_two_gt_d9`, `log_two_lt_d9`) and `1 − 1/m ≤ ln m ≤ m − 1` on the
 mantissa `m = Ω/2⁴⁰⁹`. -/
@@ -531,44 +531,6 @@ theorem ladder_monotone (R : ℝ) (hR : 0 < R) :
       _ = R := mul_one R
 
 end ladder
-
-/-! ## The primordial tilt (00:L8) -/
-section tilt
-
-/-- 00:L8 [chart] — the tilt at the ledger's `ln Ω = 283.5` (`ln_omega_ledger`, from the scale import 00:A7; data): `n_s − 1 = −π²/ln Ω` has magnitude
-between `0.03481` and `0.03482` (the row's `−0.0348`); against Planck 2018's `−0.0351 ± 0.0042` (data) the
-deviation is between `+0.068σ` and `+0.069σ` (the row's `+0.07σ`); the count `½ ln Ω` gives `−π²/(ln Ω/2)`, off
-by between `8.2σ` and `8.25σ` (the row's exclusion at `8.2σ`). That `ln Ω` is the e-fold count of the frame's scale
-range is the row's realisation clause, not formal content. -/
-theorem tilt_ledger :
-    (0.03481 : ℝ) < π ^ 2 / 283.5 ∧ π ^ 2 / 283.5 < 0.03482 ∧
-    (0.068 * 0.0042 : ℝ) < 0.0351 - π ^ 2 / 283.5 ∧ 0.0351 - π ^ 2 / 283.5 < 0.069 * 0.0042 ∧
-    (8.2 * 0.0042 : ℝ) < π ^ 2 / (283.5 / 2) - 0.0351 ∧ π ^ 2 / (283.5 / 2) - 0.0351 < 8.25 * 0.0042 := by
-  have hpi1 := Real.pi_gt_d6
-  have hpi2 := Real.pi_lt_d6
-  have hsq1 : (3.141592 : ℝ) ^ 2 < π ^ 2 := pow_lt_pow_left₀ hpi1 (by norm_num) (by norm_num)
-  have hsq2 : π ^ 2 < (3.141593 : ℝ) ^ 2 := pow_lt_pow_left₀ hpi2 (by linarith) (by norm_num)
-  norm_num at hsq1 hsq2
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [lt_div_iff₀ (by norm_num)]; linarith
-  · rw [div_lt_iff₀ (by norm_num)]; linarith
-  · have : π ^ 2 / 283.5 < (0.0351 - 0.068 * 0.0042 : ℝ) := by rw [div_lt_iff₀ (by norm_num)]; norm_num; linarith
-    linarith
-  · have : (0.0351 - 0.069 * 0.0042 : ℝ) < π ^ 2 / 283.5 := by rw [lt_div_iff₀ (by norm_num)]; norm_num; linarith
-    linarith
-  · have : (8.2 * 0.0042 + 0.0351 : ℝ) < π ^ 2 / (283.5 / 2) := by rw [lt_div_iff₀ (by norm_num)]; norm_num; linarith
-    linarith
-  · have : π ^ 2 / (283.5 / 2) < (8.25 * 0.0042 + 0.0351 : ℝ) := by rw [div_lt_iff₀ (by norm_num)]; norm_num; linarith
-    linarith
-
-/-- 00:L8 — the e-fold count of the frame's scale range: from `1/√Ω` to `√Ω` the logarithm spans `ln Ω`. -/
-theorem efold_count (Ω : ℝ) (hΩ : 0 < Ω) : Real.log (√Ω / (1 / √Ω)) = Real.log Ω := by
-  have hs : 0 < √Ω := Real.sqrt_pos.2 hΩ
-  have e : √Ω / (1 / √Ω) = Ω := by
-    rw [div_div_eq_mul_div, div_one, Real.mul_self_sqrt hΩ.le]
-  rw [e]
-
-end tilt
 
 /-! ## 20-rh: the complex characters of the cycle, the characters as eigenvectors of the scale-shift, and the von
 Mangoldt weight (20:E1, E12, E13, C5, C2; task LM36)

@@ -2,8 +2,9 @@
 
 The chart theme is the one python theme with floats (frc/themes.py, rank 31): the readings of the finite results
 against the continuum. Its cosmology section serves the chart clauses of the master's rows A7 (the scale import's
-numerals S and Ω; the ledger's ln Ω for L8), L1 (the floor), L3 (the octant record depth and its outputs), L4 (the
-registrable triangle, 19 October 2026), L8 (the primordial tilt) and P1 (the running floor).
+numerals S and Ω; the ledger's ln Ω), X1 (the floor), X2 (the octant record depth and its outputs), X3 (the
+registrable triangle, 19 October 2026) and P1 (the running floor). The primordial tilt's form −π²/ln Ω and its bracket left
+with the master's Y10, withdrawn on 1 December 2026.
 
 Each reading is computed twice: in floating point (`math`), and as a certified bracket in exact rational arithmetic,
 π from Machin's formula with the alternating-series remainder and e^x from its Taylor series with the tail bound. The
@@ -12,7 +13,7 @@ places, e to nine and the Taylor tail. A bracket is a pair (lo, hi) of Fractions
 
 The chart's numerals are declared data: the speed of light, the megaparsec, the Julian year, the octant depth of the
 row's depth numeral, the stellar age, the ledger's ln Ω, the fitted values and their errors. That the octant is the record depth, that the
-floor is the synchronisation threshold and that ln Ω is the tilt's e-fold count are the rows' realisation clauses.
+floor is the synchronisation threshold is a row's realisation clause.
 """
 import math
 from fractions import Fraction as Q
@@ -26,15 +27,11 @@ STELLAR_AGE = (Q("13.61"), Q("0.34"))     # the fit-independent stellar age and 
 H0_ENTAILED = Q("67.4")                   # the entailed rate, km s⁻¹ Mpc⁻¹ (00:L1, 00:L3, 21:P3)
 OMEGA_L_FIT = (Q("0.685"), Q("0.007"))    # Planck 2018 Ω_Λ and its error (14:A8)
 A0_FIT = (Q("1.20e-10"), Q("0.24e-10"))   # the fitted floor and its systematic, m s⁻² (21:P3)
-TILT_FIT = (Q("-0.0351"), Q("0.0042"))    # Planck 2018 n_s − 1 and its error (00:L8)
-TILT_ACT = (Q("-0.026"), Q("0.003"))      # ACT DR6, Planck–ACT–lensing–BAO, n_s − 1 (Louis et al. 2025)
-TILT_SPT = (Q("-0.049"), Q("0.011"))      # SPT-3G D1 alone (Camphuis et al. 2025)
-TILT_SPA = (Q("-0.0321"), Q("0.0033"))    # the SPT–Planck–ACT combination (Camphuis et al. 2025)
 H0_ERR = Q("1.7")                         # the stellar age's error carried to the rate, rounded (14:P3)
 LADDER_FIT = (Q("73.0"), Q("1.0"))        # the Cepheid ladder's H₀ (Riess 2022), km s⁻¹ Mpc⁻¹ (00:L3, 14-entropy)
 LAMBDA_FIT = Q("1.088e-52")              # Planck 2018 Λ, m⁻², the fit's cosmological constant (14:A1, 14:C1; 00:A7)
 PLANCK_LENGTH = Q("1.616255e-35")         # ℓ_P, m (CODATA 2018; 00:A7)
-LN_OMEGA = Q("283.5")                     # the ledger's ln Ω, the numeral of every chart reading (00:A7, 00:L8); recomputed from Λ and ℓ_P by ln_omega_bracket
+LN_OMEGA = Q("283.5")                     # the ledger's ln Ω, the numeral of every chart reading (00:A7); recomputed from Λ and ℓ_P by ln_omega_bracket
 
 
 # ---- floating point --------------------------------------------------------------------------------------------------
@@ -72,11 +69,6 @@ def de_sitter_temperature(h0_kms=H0_ENTAILED):
     """The de Sitter temperature T_dS = ħH₀/(2π k_B) in K, H₀ in km s⁻¹ Mpc⁻¹ (7:P2: the floor is the Carrier's temperature,
     T_dS = a₀ in the chart's unit ħ/(c k_B)); ħ and k_B are the triangle section's constants below (6 November 2026)."""
     return float(HBAR) * float(h0_kms) * 1e3 / (float(MPC_KM) * 1e3) / (2 * math.pi * float(K_BOLTZMANN))
-
-
-def tilt(ln_omega=LN_OMEGA):
-    """The tilt's committed form n_s − 1 = −π²/ln Ω (00:L8)."""
-    return -math.pi ** 2 / float(ln_omega)
 
 
 def sigma(value, fit):
@@ -153,12 +145,6 @@ def floor_bracket(h0_kms=H0_ENTAILED):
     p_lo, p_hi = pi_bracket()
     h = h0_kms / MPC_KM                   # s⁻¹ (km s⁻¹ over km)
     return (C_LIGHT * h / (2 * p_hi), C_LIGHT * h / (2 * p_lo))
-
-
-def tilt_bracket(ln_omega=LN_OMEGA):
-    """The magnitude π²/ln Ω of the tilt."""
-    p_lo, p_hi = pi_bracket()
-    return (p_lo ** 2 / ln_omega, p_hi ** 2 / ln_omega)
 
 
 def _atanh_bracket(t, n):

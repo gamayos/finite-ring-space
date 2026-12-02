@@ -94,6 +94,11 @@ fails if a key's axioms change (no axioms). Nothing imports this file; `lake bui
 #guard_msgs in
 #print axioms FRC.Ledger.p21031
 
+-- 21:C18 (p21033)
+/-- info: 'FRC.Ledger.p21033' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p21033
+
 -- 21:C19 (p21064)
 /-- info: 'FRC.Ledger.p21064' does not depend on any axioms -/
 #guard_msgs in

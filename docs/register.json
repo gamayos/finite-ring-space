@@ -1,20 +1,20 @@
 {
  "header": {
-  "generated": "27 November 2026",
+  "generated": "2 December 2026",
   "schema": "frc-register/2",
-  "rows": 1266,
-  "theorems": 1206,
+  "rows": 1260,
+  "theorems": 1201,
   "counts": {
-   "keys": 1206,
-   "rows": 1266,
-   "shared": 55,
+   "keys": 1201,
+   "rows": 1260,
+   "shared": 54,
    "by_tag": {
     "D": 227,
     "G": 1,
     "I": 151,
     "O": 20,
-    "R": 9,
-    "T": 771,
+    "R": 5,
+    "T": 770,
     "Ω": 27
    }
   },
@@ -85,7 +85,7 @@
      }
     ],
     "legend": [],
-    "rows": 126
+    "rows": 125
    },
    {
     "key": "1-alg",
@@ -897,7 +897,7 @@
       "text": "A value fixed by the totality, in no bounded observer's window; a demarcation of where the value is read, not an open item."
      }
     ],
-    "rows": 65
+    "rows": 64
    },
    {
     "key": "22-qm",
@@ -1194,10 +1194,6 @@
       "title": "Falsifiable predictions"
      },
      {
-      "letter": "V",
-      "title": "Machine verification"
-     },
-     {
       "letter": "Z",
       "title": "Residues: $\\Om$-hard"
      },
@@ -1237,7 +1233,7 @@
       "text": "Decided by the totality; not closeable by a bounded observer."
      }
     ],
-    "rows": 51
+    "rows": 49
    },
    {
     "key": "29-fin",
@@ -1309,7 +1305,7 @@
      },
      {
       "letter": "B",
-      "title": "The constitutive moves: namings with their falsifiers, one theorem, one realisation and one convention"
+      "title": "The constitutive moves: namings with their falsifiers, one theorem and one convention"
      },
      {
       "letter": "C",
@@ -1322,10 +1318,6 @@
      {
       "letter": "P",
       "title": "Falsifiable predictions"
-     },
-     {
-      "letter": "V",
-      "title": "Machine verification"
      },
      {
       "letter": "Z",
@@ -1368,7 +1360,7 @@
       "text": "Stated ahead of derivation, carrying its exposure; a derivation re-homes the row."
      }
     ],
-    "rows": 49
+    "rows": 47
    },
    {
     "key": "35-hadr",
@@ -1583,7 +1575,7 @@
    "theorems": "one entry per key (LM12): its canonical statement (the row of its ledger of origin, the key's prefix), the origin, the tag, the Lean tier, the deciding check and declarations, the aliases that resolve to it, the rows that write it, and for a theorem the realisations its statement names (Q21)",
    "superseded": "the keys that left the public ledgers (corrected, split, merged or returned home), each with its live successor keys and nothing else (decision Q19)"
   },
-  "superseded": 171
+  "superseded": 179
  },
  "theorems": [
   {
@@ -1772,7 +1764,7 @@
   {
    "key": "p00009",
    "origin": "00",
-   "statement": "Scale, the sole quantitative import: the de Sitter entropy of the observable universe fixes the cardinality exactly, $\\Om=4\\dS+1$. Its chart numeral is $\\dS=\\pi(r_H/\\ell_P)^2=3.3\\times10^{122}$ [chart] at $r_H=c/H_\\Lambda$ (14-entr), so $\\Om=1.3\\times10^{123}$ [chart]. The Carrier congruences are certified by the realisations (B5, C8), not imported. Metrology: L2.",
+   "statement": "Scale, the sole quantitative import: the de Sitter entropy of the observable universe fixes the cardinality exactly, $\\Om=4\\dS+1$. Its chart numeral is $\\dS=\\pi(r_H/\\ell_P)^2=3.3\\times10^{122}$ [chart] at $r_H=c/H_\\Lambda$ (14-entr), so $\\Om=1.3\\times10^{123}$ [chart]. The Carrier congruences are certified by the theorems B5 and C8, not imported. Metrology: L2.",
    "origin_row": "00:A7",
    "tag": "I",
    "name": "scale_import",
@@ -1780,7 +1772,7 @@
    "check": {
     "href": "py/master.chart.html#p00009",
     "script": "frc/ledgers/master/chart.py",
-    "line": 85,
+    "line": 83,
     "verdict": "pass"
    },
    "declarations": [
@@ -2008,7 +2000,7 @@
   {
    "key": "p00015",
    "origin": "00",
-   "statement": "\\textbf{The substrate residue}: the quarter-turn ($4\\mid\\Om-1$, B3) and the triality centre ($3\\mid\\Om+1$, B4) jointly hold iff $\\Om\\equiv5\\pmod{12}$. Both are relations certified by realisations, never properties of an integer: $Q_4$ by the quantum realisation (D4), the triality centre by the strong realisation (D6). The inference runs structure $\\to$ congruence (A3); a laboratory pattern instantiates the residue or does not (10:E9).",
+   "statement": "\\textbf{The substrate residue}: the quarter-turn ($4\\mid\\Om-1$, B3) and the triality centre ($3\\mid\\Om+1$, B4) jointly hold iff $\\Om\\equiv5\\pmod{12}$. Both are relations certified through the namings, never properties of an integer: $Q_4$ by the quantum naming (D4), the triality centre by the strong naming (D6). The inference runs structure $\\to$ congruence (A3); a laboratory pattern instantiates the residue or does not (10:E9).",
    "origin_row": "00:B5",
    "tag": "T",
    "name": "substrate_residue",
@@ -3200,9 +3192,9 @@
   {
    "key": "p00050",
    "origin": "00",
-   "statement": "\\textbf{The observable is a small residue}: an observable is a Subject count (D7), so an observable stable object carries a small exact residue (particle $+$ binding wrap) --- the confined hadron, the light nucleus, the stable atom; decay is frame-normalisation toward it. Falsifier: a stable observable object carrying no small exact residue --- a stable coloured state, or strong/electromagnetic proton decay.",
+   "statement": "\\textbf{The observable is a small residue}: an observable is a Subject count (D7), so an observable stable object carries a small exact residue (particle $+$ binding wrap) --- the confined hadron, the light nucleus, the stable atom; decay is frame-normalisation toward it. Falsifier: a stable observable object carrying no small exact residue --- a stable coloured state, or strong/electromagnetic proton decay (35:P4).",
    "origin_row": "00:D9",
-   "tag": "R",
+   "tag": "D",
    "name": null,
    "tier": null,
    "check": null,
@@ -3238,9 +3230,9 @@
   {
    "key": "p00140",
    "origin": "00",
-   "statement": "The Subject registers its past cone, one chronon per decoherence step (D1, D3), through the cone chart (C19, C22), fixing the antipode $[1{:}0]$, $-1$ on the torus (C25). Falsifier: a registration on the direct branch whose value is not the Object's drive state at $\\chron -k$ for its decoherence count $k$, read modulo $\\p -1$, or a registration off the past cone.",
+   "statement": "The Subject registers its past cone, one chronon per decoherence step (D1, D3), through the cone chart (C19, C22; 7:C4), fixing the antipode $[1{:}0]$, $-1$ on the torus (C25). Falsifier (38:P2): a direct-branch registration whose value is not the Object's drive state at $\\chron -k$ for its decoherence count $k$, read modulo $\\p -1$, or a registration off the past cone.",
    "origin_row": "00:D13",
-   "tag": "R",
+   "tag": "D",
    "name": null,
    "tier": null,
    "check": {
@@ -3405,7 +3397,7 @@
   {
    "key": "p00056",
    "origin": "00",
-   "statement": "\\textbf{Gravity} (the floor's faces): collapse yields no event horizon and no singularity but an operationally black body at $r_f=r_s/\\ln\\Om$, clock rate $1/\\sqrt\\Om$, its interior a microscopic slip core. The global drive enters local physics only through the floor: preferred-frame parameters are $O(1/\\sqrt\\Om)\\sim3\\times10^{-62}$, Lense--Thirring at the GR value. Falsifier: a registered event horizon or singularity, or a preferred-frame parameter above $O(1/\\sqrt\\Om)$.",
+   "statement": "\\textbf{Gravity} (the floor's faces): collapse yields no event horizon and no singularity but a body black inward of the operational cut (21:C12), its interior a microscopic slip core. The global drive enters local physics only through the floor: preferred-frame parameters are $O(1/\\sqrt\\Om)\\sim3\\times10^{-62}$, Lense--Thirring at the GR value. Falsifier: a registered event horizon or singularity, or a preferred-frame parameter above $O(1/\\sqrt\\Om)$.",
    "origin_row": "00:E5",
    "tag": "T",
    "name": "gravity_floor_faces",
@@ -3697,7 +3689,7 @@
   {
    "key": "p00178",
    "origin": "00",
-   "statement": "Electromagnetism (exact), on the force realisation D6: charge $=$ quantised winding index; the photon is massless, the observable residue $2$ of the split torus $C_{\\Om-1}$ (two helicities $=$ two $\\F_\\Om$-fixed lines $=N(1{-}\\im)$; D2, D8); Maxwell is the unique \\emph{relevant} action (E1). The bare coupling: Z8.",
+   "statement": "Electromagnetism (exact), on the force naming D6: charge $=$ quantised winding index; the photon is massless, the residue $2$ of the split torus of the Subject's plane (two helicities $=$ the two lines it fixes $=N(1{-}\\im)$; D2, D8); Maxwell is the unique \\emph{relevant} action (E1). The bare coupling: Z8.",
    "origin_row": "00:G1",
    "tag": "T",
    "name": "electromagnetism_exact",
@@ -3705,7 +3697,7 @@
    "check": {
     "href": "py/master.interactions.html#p00178",
     "script": "frc/ledgers/master/interactions.py",
-    "line": 222,
+    "line": 219,
     "verdict": "pass"
    },
    "declarations": [
@@ -3726,7 +3718,7 @@
   {
    "key": "p00067",
    "origin": "00",
-   "statement": "\\textbf{Weak} (amplitudes): the chiral $V\\!-\\!A$ current and four-fermion $G_F=1/(\\sqrt2\\,v^2)$ derived; $W,Z$ scattering unitarised (equivalence theorem).",
+   "statement": "\\textbf{Weak} (amplitudes): the chiral $V\\!-\\!A$ current and four-fermion $G_F=1/(\\sqrt2\\,v^2)$, the imported electroweak template evaluated on the namings 27:B3 and 27:B5 (27:C6); $W,Z$ scattering unitarised (equivalence theorem).",
    "origin_row": "00:G2",
    "tag": "T",
    "name": "weak_amplitudes",
@@ -3734,7 +3726,7 @@
    "check": {
     "href": "py/master.interactions.html#p00067",
     "script": "frc/ledgers/master/interactions.py",
-    "line": 262,
+    "line": 259,
     "verdict": "pass"
    },
    "declarations": [
@@ -3770,7 +3762,7 @@
   {
    "key": "p00069",
    "origin": "00",
-   "statement": "\\textbf{Strong} (structure): $\\SU(3)$ $=$ the special unitary transformations of a Hermitian three-form, its rank \\emph{forced} as the minimal triality frame (the cubic of $\\Om\\equiv5\\pmod{12}$, B5); the confining area law derived from the positivity of $S_\\rho$, the gluon the residue $0$ of the norm-one residue pairs (no $\\F_\\Om$-fixed line).",
+   "statement": "\\textbf{Strong} (structure): colour is a Subject's unitary frame $\\SU(3)$ over its own extension, the type declared from the Carrier's triality (B5; 46:B5); its rank three is the internal frame's five (27:B10) less the spinor plane's two, the block the drive fixes (27:C19); its centre has order $\\gcd(3,\\p+1)$ (46:C2); the gluon has residue $0$, the adjoint fixing no line (46:B1).",
    "origin_row": "00:G4",
    "tag": "T",
    "name": "strong_structure",
@@ -3778,7 +3770,7 @@
    "check": {
     "href": "py/master.interactions.html#p00069",
     "script": "frc/ledgers/master/interactions.py",
-    "line": 286,
+    "line": 283,
     "verdict": "pass"
    },
    "declarations": [
@@ -3805,7 +3797,7 @@
    "check": {
     "href": "py/master.interactions.html#p00070",
     "script": "frc/ledgers/master/interactions.py",
-    "line": 304,
+    "line": 301,
     "verdict": "pass"
    },
    "declarations": [
@@ -3916,7 +3908,7 @@
   {
    "key": "p00074",
    "origin": "00",
-   "statement": "\\textbf{Strong} (the residue series): the observable baryon is the Carrier residue $1$, the determinant $\\Lambda^3(\\mathbf3){=}\\varepsilon_{abc}$, forced by the gluon residue $0$ ($N{=}3$ from $\\Lambda^N{=}\\det$); the meson is residue $1$ (the $q\\bar q$ trace); series closed: photon $2$, gluon $0$, baryon $1$, meson $1$ (G1). Selector, stability: the minimal-wrap state is the stable proton, decay frame-normalisation toward it (D9).",
+   "statement": "\\textbf{Strong} (the residue series): the observable baryon has residue $1$, a count of frame-invariant lines: the determinant $\\Lambda^3(\\mathbf3){=}\\varepsilon_{abc}$, forced by the gluon residue $0$ ($N{=}3$ from $\\Lambda^N{=}\\det$); the meson has residue $1$ (the $q\\bar q$ trace); series closed: photon $2$, gluon $0$, baryon $1$, meson $1$ (G1). Selector, stability: the minimal-wrap state is the stable proton, decay frame-normalisation toward it (D9).",
    "origin_row": "00:G9",
    "tag": "T",
    "name": "strong_residue_series",
@@ -3938,9 +3930,7 @@
    "rows": [
     "00:G9"
    ],
-   "realisations": [
-    "p00050"
-   ]
+   "realisations": []
   },
   {
    "key": "p00075",
@@ -4007,7 +3997,7 @@
   {
    "key": "p00155",
    "origin": "00",
-   "statement": "Read with the quarter-turn ($4\\mid\\Om-1$), the Carrier's four representation charts are four directions; their reflection algebra has basis $e_S$, $S\\subseteq\\{1,2,3,4\\}$, $16$ elements, $e_Se_T=\\pm e_{S\\cup T}$ for disjoint $S,T$, else $0$. The quarter-turn as fifth direction maps $e_S\\mapsto e_S$ ($|S|$ even), $e_Se_5$ ($|S|$ odd) onto the even basis of five directions: the chiral spinor $\\mathbf{16}$. On the realisation 27:B5 matter is this spinor.",
+   "statement": "Read with the quarter-turn ($4\\mid\\Om-1$), the Carrier's four representation charts are four directions; their reflection algebra has basis $e_S$, $S\\subseteq\\{1,2,3,4\\}$, $16$ elements, $e_Se_T=\\pm e_{S\\cup T}$ for disjoint $S,T$, else $0$. The quarter-turn as fifth direction maps $e_S\\mapsto e_S$ ($|S|$ even), $e_Se_5$ ($|S|$ odd) onto the even basis of five directions: the chiral spinor $\\mathbf{16}$. On the naming 27:B5 matter is this spinor.",
    "origin_row": "00:G12",
    "tag": "T",
    "name": "one_generation_origin",
@@ -4015,7 +4005,7 @@
    "check": {
     "href": "py/master.interactions.html#p00155",
     "script": "frc/ledgers/master/interactions.py",
-    "line": 109,
+    "line": 106,
     "verdict": "pass"
    },
    "declarations": [
@@ -4049,7 +4039,7 @@
   {
    "key": "p00079",
    "origin": "00",
-   "statement": "Count/generate split: one bosonic carrier $+$ three fermion generations (the cubic $C_3$), chirality fixed by the drive, on the role-to-matter realisation (27:B6); $\\SO(10)$ unification forced by the relational ontology, the automorphism lemma reduced to the horizon (Z5).",
+   "statement": "Count/generate split: one bosonic carrier $+$ three fermion generations (the cubic $C_3$), chirality fixed by the drive, on the role-to-matter naming (27:B6); $\\SO(10)$ unification declared (27:B7), not forced: the $3+2$ split is the fixed space of the drive's lift (27:C19).",
    "origin_row": "00:G14",
    "tag": "D",
    "name": null,
@@ -4093,7 +4083,7 @@
   {
    "key": "p00081",
    "origin": "00",
-   "statement": "\\textbf{Flavour} (Koide): the charged-lepton ratio $Q=2/3$ is the cube-root generation orbit at the self-dual quarter-turn, $Q=\\tfrac13+\\tfrac23\\rho^2$ exact, the value $\\rho^2=2^{-1}$ the quarter-turn realisation (28-flav B5; falsifier: $Q_\\ell$ off $\\tfrac23$ beyond the $\\tau$-mass tolerance $\\pm7\\times10^{-6}$); the winding-phase selection onto that orientation is bedrock, $\\Om$-hard in magnitude, its $\\Z_2$ sign the derived drive orientation (C7); the sub-horizon reading is $\\delta_0=Q/3=2/9$ (radians).",
+   "statement": "\\textbf{Flavour} (Koide): the charged-lepton ratio $Q=2/3$ is the cube-root generation orbit at the self-dual quarter-turn, $Q=\\tfrac13+\\tfrac23\\rho^2$ exact, the value $\\rho^2=2^{-1}$ the quarter-turn naming (28-flav B5; falsifier: $Q_\\ell$ off $\\tfrac23$ beyond the $\\tau$-mass tolerance $\\pm7\\times10^{-6}$); the winding-phase selection onto that orientation is bedrock, $\\Om$-hard in magnitude, its $\\Z_2$ sign the derived drive orientation (C7); the sub-horizon reading is $\\delta_0=Q/3=2/9$ (radians).",
    "origin_row": "00:G16",
    "tag": "T",
    "name": "flavour_koide",
@@ -4101,7 +4091,7 @@
    "check": {
     "href": "py/master.interactions.html#p00081",
     "script": "frc/ledgers/master/interactions.py",
-    "line": 170,
+    "line": 167,
     "verdict": "pass"
    },
    "declarations": [
@@ -4120,7 +4110,7 @@
   {
    "key": "p00179",
    "origin": "00",
-   "statement": "\\textbf{Flavour} (exact ratios): Koide $2/3$ (G16), the factor $3$ of Georgi--Jarlskog, the squared amplitudes the split/non-split norms $N(1{-}\\im){=}2$, $N(1{-}\\omega){=}3$ on the realisation 28:B5 (G1, G4), trimaximal $|F_{jk}|^2{=}\\tfrac13$, maximal Jarlskog $J^2{=}\\tfrac1{108}$, the $\\lambda$-texture from role depths, and the charged sectors locked by $\\delta_\\ell{:}\\delta_d{:}\\delta_u=1{:}\\tfrac12{:}\\tfrac13$ to $\\delta_0$.",
+   "statement": "\\textbf{Flavour} (exact ratios): Koide $2/3$ (G16), the factor $3$ of Georgi--Jarlskog, the squared amplitudes the split/non-split norms $N(1{-}\\im){=}2$, $N(1{-}\\omega){=}3$ on the naming 28:B5 (G1, G4), trimaximal $|F_{jk}|^2{=}\\tfrac13$, maximal Jarlskog $J^2{=}\\tfrac1{108}$, the $\\lambda$-texture from role depths, and the charged sectors locked by $\\delta_\\ell{:}\\delta_d{:}\\delta_u=1{:}\\tfrac12{:}\\tfrac13$ to $\\delta_0$.",
    "origin_row": "00:G17",
    "tag": "T",
    "name": "flavour_exact_ratios",
@@ -4155,7 +4145,7 @@
    "check": {
     "href": "py/master.interactions.html#p00083",
     "script": "frc/ledgers/master/interactions.py",
-    "line": 358,
+    "line": 355,
     "verdict": "pass"
    },
    "declarations": [
@@ -4277,7 +4267,7 @@
   {
    "key": "p00092",
    "origin": "00",
-   "statement": "Every order-one constant reduces to two geometric numbers, the solid angle $4\\pi$ ($G$, $\\alpha_{\\mathrm{bare}}$, the $\\tfrac14$ law) and the cycle $2\\pi$ ($a_0$, horizon temperatures), both [chart] (C1). In the Carrier register the calibration congruence $4\\dS\\equiv-1$, the realisation, fixes them alone ($G=2\\dS$). The chart relations ($G=1/4\\pi\\varkappa$, $G=\\hbar c/m_P^2$) hold in the chart; no exact formula equates a chart constant to a residue.",
+   "statement": "Every order-one constant reduces to two geometric numbers, the solid angle $4\\pi$ ($G$, $\\alpha_{\\mathrm{bare}}$, the $\\tfrac14$ law) and the cycle $2\\pi$ ($a_0$, horizon temperatures), both [chart] (C1). In the Carrier register the calibration congruence $4\\dS\\equiv-1$ fixes them alone ($G=2\\dS$). The chart relations ($G=1/4\\pi\\varkappa$, $G=\\hbar c/m_P^2$) hold in the chart; no exact formula equates a chart constant to a residue.",
    "origin_row": "00:N2",
    "tag": "D",
    "name": null,
@@ -4317,7 +4307,7 @@
    "check": {
     "href": "py/master.chart.html#p00133",
     "script": "frc/ledgers/master/chart.py",
-    "line": 206,
+    "line": 177,
     "verdict": "pass"
    },
    "declarations": [
@@ -4363,7 +4353,7 @@
   {
    "key": "p00180",
    "origin": "00",
-   "statement": "\\textbf{Flavour} (targets): the Georgi--Jarlskog double ratio $9$; the locks of G17 read in the $\\overline{\\mathrm{MS}}$ scheme; the $m_1{=}0$ floor, $\\sum m_\\nu=58.8$ meV at NuFIT 6.0, on the boundary-branch realisation (28:B6). Falsifier: inverted ordering, a degenerate spectrum, or $\\sum m_\\nu$ off $58.8$ meV beyond the fit's tolerance. Confrontation: the data give $10.4\\pm0.5$, an open $15\\%$ tension (28:X5).",
+   "statement": "\\textbf{Flavour} (targets): the Georgi--Jarlskog double ratio $9$; the locks of G17 read in the $\\overline{\\mathrm{MS}}$ scheme; the $m_1{=}0$ floor, $\\sum m_\\nu=58.8$ meV at NuFIT 6.0, on the boundary-branch hypothesis (28:Y2). Falsifier: inverted ordering, a degenerate spectrum, or $\\sum m_\\nu$ off $58.8$ meV beyond the fit's tolerance. Confrontation: the data give $10.4\\pm0.5$, an open $15\\%$ tension (28:X5).",
    "origin_row": "00:P3",
    "tag": "T",
    "name": "flavour_targets",
@@ -4390,7 +4380,7 @@
   {
    "key": "p00091",
    "origin": "00",
-   "statement": "No fourth generation, no fifth force, an empty desert, no TeV supersymmetry, no new dark-matter particle, no beyond-SM $(g{-}2)_\\mu$, and the proton effectively stable ($\\tau_p\\gtrsim10^{45}$ yr; G9). Entailed by the closed ladder of the rank-five frame ($\\dim\\Lambda^{\\mathrm{even}}=16$, D6), given the role-to-matter realisation (27:B6, 27:C10) and completeness (A3). Falsifier: any excluded object observed. Confrontation: none observed.",
+   "statement": "No fourth generation, no fifth force, an empty desert, no TeV supersymmetry, no new dark-matter particle, no beyond-SM $(g{-}2)_\\mu$, and the proton effectively stable ($\\tau_p\\gtrsim10^{45}$ yr; G9). Entailed by the closed ladder of the rank-five frame ($\\dim\\Lambda^{\\mathrm{even}}=16$, D6), given the role-to-matter naming (27:B6, 27:C10) and completeness (A3). Falsifier: any excluded object observed. Confrontation: none observed.",
    "origin_row": "00:P4",
    "tag": "T",
    "name": "empty_desert",
@@ -4398,7 +4388,7 @@
    "check": {
     "href": "py/master.interactions.html#p00091",
     "script": "frc/ledgers/master/interactions.py",
-    "line": 408,
+    "line": 376,
     "verdict": "pass"
    },
    "declarations": [
@@ -4457,7 +4447,7 @@
    "check": {
     "href": "py/master.chart.html#p00192",
     "script": "frc/ledgers/master/chart.py",
-    "line": 117,
+    "line": 115,
     "verdict": "pass"
    },
    "declarations": [
@@ -4484,7 +4474,7 @@
    "check": {
     "href": "py/master.chart.html#p00193",
     "script": "frc/ledgers/master/chart.py",
-    "line": 141,
+    "line": 139,
     "verdict": "pass"
    },
    "declarations": [
@@ -4511,7 +4501,7 @@
    "check": {
     "href": "py/master.chart.html#p00087",
     "script": "frc/ledgers/master/chart.py",
-    "line": 239,
+    "line": 210,
     "verdict": "pass"
    },
    "declarations": [
@@ -4558,29 +4548,18 @@
    ]
   },
   {
-   "key": "p00148",
+   "key": "p00209",
    "origin": "00",
-   "statement": "$n_s=1$ is the scale-dilation fixed point (Harrison--Zel'dovich [import]). The tilt's committed form is $n_s-1=-\\pi^2/\\ln\\Om$ [chart], $\\ln\\Om$ the e-fold count of the frame's scale range from $1/\\sqrt\\Om$ to $\\sqrt\\Om$, a hypothesis fixed by the measured tilt: $-0.0348$ [approx] at $\\ln\\Om=283.5$ (A7), $+0.07\\sigma$ from Planck 2018's $-0.0351\\pm0.0042$ [import]. The count $\\tfrac12\\ln\\Om$ is excluded at $8.2\\sigma$. Falsifier: a Planck-resolution deviation from $-\\pi^2/\\ln\\Om$.",
-   "origin_row": "00:Y10",
+   "statement": "\\textbf{The source of the tilt}: full-cycle readings of the drive are scale-free (21:C18); the measured red tilt needs a non-stationary reading. Conjecture: the Subject's drift against its chart of the Carrier, $1/(\\Om-1)$ of the cycle per chronon (7:F1), accumulated over the record, reddens the registered spectrum. Waits on the registered spectrum of a drifting Subject.",
+   "origin_row": "00:Y11",
    "tag": "O",
-   "name": "primordial_tilt_realisation",
-   "tier": 2,
-   "check": {
-    "href": "py/master.chart.html#p00148",
-    "script": "frc/ledgers/master/chart.py",
-    "line": 179,
-    "verdict": "pass"
-   },
-   "declarations": [
-    {
-     "lib": "FrcMathlib",
-     "module": "FrcMathlib/Master",
-     "name": "FRC.Master.primordial_tilt_realisation"
-    }
-   ],
+   "name": null,
+   "tier": null,
+   "check": null,
+   "declarations": [],
    "aliases": [],
    "rows": [
-    "00:Y10"
+    "00:Y11"
    ]
   },
   {
@@ -4654,36 +4633,6 @@
    "rows": [
     "00:Z4"
    ]
-  },
-  {
-   "key": "p27021",
-   "origin": "27",
-   "statement": "Simple unification: the cell-local reframings between the colour and the isospin directions of the rank-five frame are declared gauge, so the frame's group is the simple $\\SU(5)\\subset\\SO(10)$; the counts of the declared frame are C9. Falsifier: P2, a new particle below the substrate scale. A proton decay within reach tests the mass assumed in P4.",
-   "origin_row": "27:B7",
-   "tag": "T",
-   "name": "simple_unification_forced",
-   "tier": 0,
-   "check": {
-    "href": "py/master.interactions.html#p27021",
-    "script": "frc/ledgers/master/interactions.py",
-    "line": 379,
-    "verdict": "pass"
-   },
-   "declarations": [
-    {
-     "lib": "FrcCore",
-     "module": "FrcCore/Master",
-     "name": "FRC.Master.simple_unification_forced"
-    }
-   ],
-   "aliases": [
-    "p00113"
-   ],
-   "rows": [
-    "00:Z5",
-    "27:B7"
-   ],
-   "realisations": []
   },
   {
    "key": "p00114",
@@ -10687,7 +10636,7 @@
    "check": {
     "href": "py/gravity.html#p21052",
     "script": "p21_gravity.py",
-    "line": 604,
+    "line": 623,
     "verdict": "pass"
    },
    "declarations": [
@@ -21285,7 +21234,7 @@
    "check": {
     "href": "py/gravity.html#p21025",
     "script": "p21_gravity.py",
-    "line": 565,
+    "line": 584,
     "verdict": "pass"
    },
    "declarations": [
@@ -21624,7 +21573,7 @@
    "check": {
     "href": "py/gravity.html#p21032",
     "script": "p21_gravity.py",
-    "line": 571,
+    "line": 590,
     "verdict": "pass"
    },
    "declarations": [
@@ -21663,15 +21612,15 @@
   {
    "key": "p21033",
    "origin": "21",
-   "statement": "The primordial spectrum: $n_s=1$ the scale-dilation fixed point; the tilt's committed form $-\\pi^{2}/\\ln\\Omega$, $\\ln\\Omega$ the e-fold count of the frame's scale range, a realisation with the measured tilt its falsifier ($\\tfrac12\\ln\\Omega$ excluded at $8.2\\sigma$; the linearity condition undefined on a shell); the wrapped chart's cutoff at the low multipoles (P9).",
+   "statement": "The primordial spectrum: a reading over the full drive cycle meets every set of units equally often from every starting unit, so it is scale-free, $n_s=1$, the scale-dilation fixed point; with the generator fixed, a reading over less than a cycle depends on its starting unit. Confrontation: the measured red tilt, $n_s-1=-0.0351\\pm0.0042$ (Planck 2018 \\citep{planck}, $8.4\\sigma$ from zero under $\\Lambda$CDM), its source open (the master's Y11); the wrapped chart's cutoff at the low multipoles (P9).",
    "origin_row": "21:C18",
    "tag": "T",
    "name": "primordial_spectrum",
-   "tier": 2,
+   "tier": 0,
    "check": {
     "href": "py/gravity.html#p21033",
     "script": "p21_gravity.py",
-    "line": 502,
+    "line": 515,
     "verdict": "pass"
    },
    "declarations": [
@@ -21681,9 +21630,34 @@
      "name": "FRC.Gravity.scale_invariance_iff"
     },
     {
-     "lib": "FrcMathlib",
-     "module": "FrcMathlib/Gravity",
-     "name": "FRC.Gravity.tilt_bracket"
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Static",
+     "name": "FRC.Static.full_cycle_reading"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Static",
+     "name": "FRC.Static.full_cycle_13"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Static",
+     "name": "FRC.Static.full_cycle_173"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Static",
+     "name": "FRC.Static.full_cycle_30089"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Static",
+     "name": "FRC.Static.start_dependent_13"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Static",
+     "name": "FRC.Static.start_dependent_173"
     }
    ],
    "aliases": [],
@@ -22175,7 +22149,7 @@
    "check": {
     "href": "py/gravity.html#p21049",
     "script": "p21_gravity.py",
-    "line": 533,
+    "line": 552,
     "verdict": "pass"
    },
    "declarations": [
@@ -22217,7 +22191,7 @@
    "check": {
     "href": "py/gravity.html#p21051",
     "script": "p21_gravity.py",
-    "line": 565,
+    "line": 584,
     "verdict": "pass"
    },
    "declarations": [
@@ -22244,7 +22218,7 @@
    "check": {
     "href": "py/gravity.html#p21053",
     "script": "p21_gravity.py",
-    "line": 618,
+    "line": 637,
     "verdict": "pass"
    },
    "declarations": [
@@ -22286,7 +22260,7 @@
    "check": {
     "href": "py/gravity.html#p21054",
     "script": "p21_gravity.py",
-    "line": 642,
+    "line": 649,
     "verdict": "pass"
    },
    "declarations": [
@@ -22345,7 +22319,7 @@
    "check": {
     "href": "py/gravity.html#p21050",
     "script": "p21_gravity.py",
-    "line": 553,
+    "line": 572,
     "verdict": "pass"
    },
    "declarations": [
@@ -22362,33 +22336,6 @@
    "realisations": []
   },
   {
-   "key": "p21060",
-   "origin": "21",
-   "statement": "The primordial tilt $n_s-1=-\\pi^{2}/\\ln\\Omega=-0.0348$ [approx] at $\\ln\\Omega=283.5$ (the scale import from the measured $\\Lambda$ \\citep{planck}), against Planck 2018 $-0.0351\\pm0.0042$ ($+0.07\\sigma$), ACT DR6 $-0.026\\pm0.003$ ($-2.9\\sigma$) and the SPT--Planck--ACT combination $-0.0321\\pm0.0033$ ($-0.8\\sigma$), under $\\Lambda$CDM; $0.24\\%$ per factor two in $S$; the neighbouring count $\\tfrac12\\ln\\Omega$ excluded at $8.2\\sigma$.",
-   "origin_row": "21:P8",
-   "tag": "T",
-   "name": "primordial_tilt",
-   "tier": 2,
-   "check": {
-    "href": "py/gravity.html#p21060",
-    "script": "p21_gravity.py",
-    "line": 634,
-    "verdict": "pass"
-   },
-   "declarations": [
-    {
-     "lib": "FrcMathlib",
-     "module": "FrcMathlib/Gravity",
-     "name": "FRC.Gravity.tilt_bracket"
-    }
-   ],
-   "aliases": [],
-   "rows": [
-    "21:P8"
-   ],
-   "realisations": []
-  },
-  {
    "key": "p21046",
    "origin": "21",
    "statement": "\\textbf{The wrapped chart's cutoff.} The chart's Fourier dual has no character below $k_1=2\\pi/(\\sqrt\\Omega\\,\\ell_P)=\\sqrt{\\pi\\Lambda/3}$ [chart] (Remark~\\ref{rem:anomaly}): $3.3\\times10^{-4}\\,\\mathrm{Mpc^{-1}}$ at the measured $\\Lambda$ \\citep{planck}, no continuous parameter. Read as an isotropic cutoff of the primordial spectrum, the low multipoles fall to $0.13$, $0.44$, $0.78$, $0.94$ of the $\\Lambda$CDM values at $\\ell=2$--$5$ (Sachs--Wolfe [approx]). Confrontation: Planck 2018's low-$\\ell$ temperature spectrum, $\\Delta(-2\\ln L)=+0.3$ against $\\Lambda$CDM over $\\ell=2$--$10$ (cosmic-variance likelihood [approx]), undecided; a spatial identification at this period excluded by the matched-circles bound \\citep{plancktopology}. Falsifier: the low multipoles, in temperature and polarisation (the latter not computed here), at the unwrapped chart's values beyond cosmic variance.",
@@ -22399,7 +22346,7 @@
    "check": {
     "href": "py/gravity.html#p21046",
     "script": "p21_gravity.py",
-    "line": 662,
+    "line": 669,
     "verdict": "pass"
    },
    "declarations": [],
@@ -22449,7 +22396,7 @@
    "check": {
     "href": "py/gravity.html#p21042",
     "script": "p21_gravity.py",
-    "line": 612,
+    "line": 631,
     "verdict": "pass"
    },
    "declarations": [
@@ -27582,6 +27529,21 @@
    ]
   },
   {
+   "key": "p27066",
+   "origin": "27",
+   "statement": "Simple unification: the cell-local reframings between the colour and the isospin directions of the rank-five frame are declared gauge, so the frame's group is the simple $\\SU(5)\\subset\\SO(10)$; the counts of the declared frame are C9. Falsifier: P2, a new particle below the substrate scale. A proton decay within reach tests the mass assumed in P4.",
+   "origin_row": "27:B7",
+   "tag": "D",
+   "name": null,
+   "tier": null,
+   "check": null,
+   "declarations": [],
+   "aliases": [],
+   "rows": [
+    "27:B7"
+   ]
+  },
+  {
    "key": "p28011",
    "origin": "28",
    "statement": "A colourless sector (charged leptons, neutrinos) carries the undressed quarter-turn amplitude $r=\\sqrt2$, i.e.\\ $Q=2/3$: the one input of the Koide chain (C2). Falsifier: $Q_\\ell\\neq2/3$ at improved charged-lepton precision; for neutrinos, inverted ordering, a degenerate spectrum, or $\\sum m_\\nu\\gtrsim120$\\,meV; its prediction rows are P1 and P5, with X1.",
@@ -30189,36 +30151,6 @@
    ]
   },
   {
-   "key": "p28043",
-   "origin": "28",
-   "statement": "The ledger file \\texttt{frc/ledgers/p28\\_flavour.py} of the \\texttt{finite-ring-space} framework decides the rows of blocks B, C, X, P and the readings of Y and Z: thirty-four checks in eight blocks, each naming the rows it witnesses, the deciding check cited in each row's \\textsf{py} token; its notebook runs one predicate per cell.",
-   "origin_row": "28:V1",
-   "tag": "D",
-   "name": null,
-   "tier": null,
-   "check": null,
-   "declarations": [],
-   "aliases": [],
-   "rows": [
-    "28:V1"
-   ]
-  },
-  {
-   "key": "p28044",
-   "origin": "28",
-   "statement": "Two kinds per check: \\textsf{EXACT}, an identity decided on the Subject $173$ and its extension, in $\\Q(\\omega)$ or in the rationals with no tolerance (sixteen checks), and \\textsf{CHART}, a reading of the measured masses, mixings and splittings against a rational bound (eighteen checks, labelled [chart]); the Lean declarations of each row are its \\textsf{lean} tokens.",
-   "origin_row": "28:V2",
-   "tag": "D",
-   "name": null,
-   "tier": null,
-   "check": null,
-   "declarations": [],
-   "aliases": [],
-   "rows": [
-    "28:V2"
-   ]
-  },
-  {
    "key": "p28025",
    "origin": "28",
    "statement": "\\textbf{The Koide ratio} is exactly $2/3$ given the quarter-turn naming B5, the cube-root generation orbit bisected at the quarter-turn ($\\rho^2=2^{-1}$), an exact value rather than an unexplained empirical coincidence.",
@@ -31606,9 +31538,9 @@
   {
    "key": "p32013",
    "origin": "32",
-   "statement": "The lensing enhancement is the coherence-weighted amplitude, following the bulk-coherent components. Falsifier: a merger lensing peak tracking the shocked gas; the cluster-core residual off the amplitude-sum form over the core's composites is the exposure of the conjecture Y1.",
+   "statement": "The lensing enhancement is the coherence-weighted amplitude, following the bulk-coherent components. Falsifier: a merger lensing peak tracking the shocked gas; its prediction row is P5. The cluster-core residual off the amplitude-sum form over the core's composites is the exposure of the conjecture Y1.",
    "origin_row": "32:B6",
-   "tag": "R",
+   "tag": "D",
    "name": null,
    "tier": null,
    "check": null,
@@ -32031,9 +31963,7 @@
    "rows": [
     "32:C10"
    ],
-   "realisations": [
-    "p32013"
-   ]
+   "realisations": []
   },
   {
    "key": "p32026",
@@ -32173,9 +32103,7 @@
    "rows": [
     "32:P4"
    ],
-   "realisations": [
-    "p32013"
-   ]
+   "realisations": []
   },
   {
    "key": "p32042",
@@ -32207,9 +32135,7 @@
    "rows": [
     "32:P5"
    ],
-   "realisations": [
-    "p32013"
-   ]
+   "realisations": []
   },
   {
    "key": "p32043",
@@ -32237,36 +32163,6 @@
     "32:P6"
    ],
    "realisations": []
-  },
-  {
-   "key": "p32044",
-   "origin": "32",
-   "statement": "The ledger file \\texttt{frc/ledgers/p32\\_dark.py} of the \\texttt{finite-ring-space} framework decides the rows of blocks C, X, P and the reading of Z: twenty-three checks in eight blocks, each naming the rows it witnesses, the deciding check cited in each row's \\textsf{py} token; its notebook runs one predicate per cell.",
-   "origin_row": "32:V1",
-   "tag": "D",
-   "name": null,
-   "tier": null,
-   "check": null,
-   "declarations": [],
-   "aliases": [],
-   "rows": [
-    "32:V1"
-   ]
-  },
-  {
-   "key": "p32045",
-   "origin": "32",
-   "statement": "Two kinds per check: \\textsf{EXACT}, an identity decided in the rationals, $\\Z[i]$, $\\Z[\\omega]$ or $\\F_{p^2}$ with no tolerance (nine checks), and \\textsf{CHART}, a continuum reading or a confrontation with the SPARC tables against a rational bound (fourteen checks, labelled [chart]); the Lean declarations of each row are its \\textsf{lean} tokens.",
-   "origin_row": "32:V2",
-   "tag": "D",
-   "name": null,
-   "tier": null,
-   "check": null,
-   "declarations": [],
-   "aliases": [],
-   "rows": [
-    "32:V2"
-   ]
   },
   {
    "key": "p32027",
@@ -33904,9 +33800,7 @@
    "rows": [
     "35:P4"
    ],
-   "realisations": [
-    "p00050"
-   ]
+   "realisations": []
   },
   {
    "key": "p35055",
@@ -34372,9 +34266,7 @@
    "rows": [
     "35:X7"
    ],
-   "realisations": [
-    "p00050"
-   ]
+   "realisations": []
   },
   {
    "key": "p35045",
@@ -35467,21 +35359,6 @@
    "realisations": []
   },
   {
-   "key": "p38028",
-   "origin": "38",
-   "statement": "The photon travels scales: absorption is the completed decoherence cascade; nothing crosses the Observer.",
-   "origin_row": "38:D4",
-   "tag": "R",
-   "name": null,
-   "tier": null,
-   "check": null,
-   "declarations": [],
-   "aliases": [],
-   "rows": [
-    "38:D4"
-   ]
-  },
-  {
    "key": "p38029",
    "origin": "38",
    "statement": "Four rays realise the four quarter classes (Theorem~\\ref{th:channel}), each a fiber geodesic to the quarter fold $a=13/4$.",
@@ -35772,6 +35649,27 @@
    "aliases": [],
    "rows": [
     "38:P1"
+   ],
+   "realisations": []
+  },
+  {
+   "key": "p38055",
+   "origin": "38",
+   "statement": "Registration on the past cone (the master's D13): at the pair $(13,233)$ the row of lookback $k$ registers the cell's drive state at $\\chron-k$, the label $k\\,\\gen^{\\chron-k}$, one chronon of lookback per row (B1). Falsifier: a registration on the direct branch whose value is not the drive state at $\\chron-k$, or a registration off the past cone.",
+   "origin_row": "38:P2",
+   "tag": "T",
+   "name": "past_cone_registration",
+   "tier": null,
+   "check": {
+    "href": "py/s13.html#p38055",
+    "script": "p38_s13.py",
+    "line": 291,
+    "verdict": "pass"
+   },
+   "declarations": [],
+   "aliases": [],
+   "rows": [
+    "38:P2"
    ],
    "realisations": []
   },
@@ -37739,7 +37637,7 @@
   {
    "key": "p00113",
    "successors": [
-    "p27021"
+    "p27066"
    ]
   },
   {
@@ -37838,6 +37736,13 @@
    "key": "p00146",
    "successors": [
     "p00153"
+   ]
+  },
+  {
+   "key": "p00148",
+   "successors": [
+    "p00209",
+    "p21033"
    ]
   },
   {
@@ -38325,6 +38230,13 @@
    "successors": []
   },
   {
+   "key": "p21060",
+   "successors": [
+    "p00209",
+    "p21033"
+   ]
+  },
+  {
    "key": "p21061",
    "successors": []
   },
@@ -38381,6 +38293,10 @@
    "successors": []
   },
   {
+   "key": "p27050",
+   "successors": []
+  },
+  {
    "key": "p28020",
    "successors": [
     "p28056"
@@ -38400,6 +38316,14 @@
    ]
   },
   {
+   "key": "p28043",
+   "successors": []
+  },
+  {
+   "key": "p28044",
+   "successors": []
+  },
+  {
    "key": "p28045",
    "successors": []
   },
@@ -38415,6 +38339,14 @@
     "p32050",
     "p32051"
    ]
+  },
+  {
+   "key": "p32044",
+   "successors": []
+  },
+  {
+   "key": "p32045",
+   "successors": []
   },
   {
    "key": "p32046",
@@ -38435,6 +38367,10 @@
    "successors": [
     "p00048"
    ]
+  },
+  {
+   "key": "p38028",
+   "successors": []
   },
   {
    "key": "p38038",
@@ -38712,7 +38648,7 @@
    "tag": "I",
    "name": "Scale, the sole quantitative import",
    "lean_name": "scale_import",
-   "statement": "Scale, the sole quantitative import: the de Sitter entropy of the observable universe fixes the cardinality exactly, $\\Om=4\\dS+1$. Its chart numeral is $\\dS=\\pi(r_H/\\ell_P)^2=3.3\\times10^{122}$ [chart] at $r_H=c/H_\\Lambda$ (14-entr), so $\\Om=1.3\\times10^{123}$ [chart]. The Carrier congruences are certified by the realisations (B5, C8), not imported. Metrology: L2.",
+   "statement": "Scale, the sole quantitative import: the de Sitter entropy of the observable universe fixes the cardinality exactly, $\\Om=4\\dS+1$. Its chart numeral is $\\dS=\\pi(r_H/\\ell_P)^2=3.3\\times10^{122}$ [chart] at $r_H=c/H_\\Lambda$ (14-entr), so $\\Om=1.3\\times10^{123}$ [chart]. The Carrier congruences are certified by the theorems B5 and C8, not imported. Metrology: L2.",
    "source": "21-grav, 14-entr",
    "page": "ledger.html#A7",
    "witness": {
@@ -38720,7 +38656,7 @@
     "py": {
      "href": "py/master.chart.html#p00009",
      "script": "frc/ledgers/master/chart.py",
-     "line": 85,
+     "line": 83,
      "verdict": "pass"
     },
     "lean": [
@@ -38743,7 +38679,7 @@
     "21-grav",
     "14-entr"
    ],
-   "text": "Scale, the sole quantitative import: Scale, the sole quantitative import: the de Sitter entropy of the observable universe fixes the cardinality exactly, $\\Om=4\\dS+1$. Its chart numeral is $\\dS=\\pi(r_H/\\ell_P)^2=3.3\\times10^{122}$ [chart] at $r_H=c/H_\\Lambda$ (14-entr), so $\\Om=1.3\\times10^{123}$ [chart]. The Carrier congruences are certified by the realisations (B5, C8), not imported. Metrology: L2. 21-grav, 14-entr"
+   "text": "Scale, the sole quantitative import: Scale, the sole quantitative import: the de Sitter entropy of the observable universe fixes the cardinality exactly, $\\Om=4\\dS+1$. Its chart numeral is $\\dS=\\pi(r_H/\\ell_P)^2=3.3\\times10^{122}$ [chart] at $r_H=c/H_\\Lambda$ (14-entr), so $\\Om=1.3\\times10^{123}$ [chart]. The Carrier congruences are certified by the theorems B5 and C8, not imported. Metrology: L2. 21-grav, 14-entr"
   },
   {
    "paper": "00",
@@ -39059,7 +38995,7 @@
    "tag": "T",
    "name": "The substrate residue",
    "lean_name": "substrate_residue",
-   "statement": "\\textbf{The substrate residue}: the quarter-turn ($4\\mid\\Om-1$, B3) and the triality centre ($3\\mid\\Om+1$, B4) jointly hold iff $\\Om\\equiv5\\pmod{12}$. Both are relations certified by realisations, never properties of an integer: $Q_4$ by the quantum realisation (D4), the triality centre by the strong realisation (D6). The inference runs structure $\\to$ congruence (A3); a laboratory pattern instantiates the residue or does not (10:E9).",
+   "statement": "\\textbf{The substrate residue}: the quarter-turn ($4\\mid\\Om-1$, B3) and the triality centre ($3\\mid\\Om+1$, B4) jointly hold iff $\\Om\\equiv5\\pmod{12}$. Both are relations certified through the namings, never properties of an integer: $Q_4$ by the quantum naming (D4), the triality centre by the strong naming (D6). The inference runs structure $\\to$ congruence (A3); a laboratory pattern instantiates the residue or does not (10:E9).",
    "source": "27-fld",
    "page": "ledger.html#B5",
    "witness": {
@@ -39092,7 +39028,7 @@
    "sources": [
     "27-fld"
    ],
-   "text": "The substrate residue: The substrate residue: the quarter-turn ($4\\mid\\Om-1$, B3) and the triality centre ($3\\mid\\Om+1$, B4) jointly hold iff $\\Om\\equiv5\\pmod{12}$. Both are relations certified by realisations, never properties of an integer: $Q_4$ by the quantum realisation (D4), the triality centre by the strong realisation (D6). The inference runs structure $\\to$ congruence (A3); a laboratory pattern instantiates the residue or does not (10:E9). 27-fld 27:p27_fields.py"
+   "text": "The substrate residue: The substrate residue: the quarter-turn ($4\\mid\\Om-1$, B3) and the triality centre ($3\\mid\\Om+1$, B4) jointly hold iff $\\Om\\equiv5\\pmod{12}$. Both are relations certified through the namings, never properties of an integer: $Q_4$ by the quantum naming (D4), the triality centre by the strong naming (D6). The inference runs structure $\\to$ congruence (A3); a laboratory pattern instantiates the residue or does not (10:E9). 27-fld 27:p27_fields.py"
   },
   {
    "paper": "00",
@@ -40540,10 +40476,10 @@
    "key": "p00050",
    "label": "D9",
    "block": "D",
-   "tag": "R",
+   "tag": "D",
    "name": "The observable is a small residue",
    "lean_name": null,
-   "statement": "\\textbf{The observable is a small residue}: an observable is a Subject count (D7), so an observable stable object carries a small exact residue (particle $+$ binding wrap) --- the confined hadron, the light nucleus, the stable atom; decay is frame-normalisation toward it. Falsifier: a stable observable object carrying no small exact residue --- a stable coloured state, or strong/electromagnetic proton decay.",
+   "statement": "\\textbf{The observable is a small residue}: an observable is a Subject count (D7), so an observable stable object carries a small exact residue (particle $+$ binding wrap) --- the confined hadron, the light nucleus, the stable atom; decay is frame-normalisation toward it. Falsifier: a stable observable object carrying no small exact residue --- a stable coloured state, or strong/electromagnetic proton decay (35:P4).",
    "source": "27-fld, 28-flav",
    "page": "ledger.html#D9",
    "witness": {
@@ -40552,13 +40488,14 @@
     "lean": []
    },
    "refs": [
-    "p00048"
+    "p00048",
+    "p35054"
    ],
    "sources": [
     "27-fld",
     "28-flav"
    ],
-   "text": "The observable is a small residue: The observable is a small residue: an observable is a Subject count (D7), so an observable stable object carries a small exact residue (particle $+$ binding wrap) — the confined hadron, the light nucleus, the stable atom; decay is frame-normalisation toward it. Falsifier: a stable observable object carrying no small exact residue — a stable coloured state, or strong/electromagnetic proton decay. 27-fld, 28-flav"
+   "text": "The observable is a small residue: The observable is a small residue: an observable is a Subject count (D7), so an observable stable object carries a small exact residue (particle $+$ binding wrap) — the confined hadron, the light nucleus, the stable atom; decay is frame-normalisation toward it. Falsifier: a stable observable object carrying no small exact residue — a stable coloured state, or strong/electromagnetic proton decay (35:P4). 27-fld, 28-flav"
   },
   {
    "paper": "00",
@@ -40592,10 +40529,10 @@
    "key": "p00140",
    "label": "D13",
    "block": "D",
-   "tag": "R",
+   "tag": "D",
    "name": "Observation is the Hopf section",
    "lean_name": null,
-   "statement": "The Subject registers its past cone, one chronon per decoherence step (D1, D3), through the cone chart (C19, C22), fixing the antipode $[1{:}0]$, $-1$ on the torus (C25). Falsifier: a registration on the direct branch whose value is not the Object's drive state at $\\chron -k$ for its decoherence count $k$, read modulo $\\p -1$, or a registration off the past cone.",
+   "statement": "The Subject registers its past cone, one chronon per decoherence step (D1, D3), through the cone chart (C19, C22; 7:C4), fixing the antipode $[1{:}0]$, $-1$ on the torus (C25). Falsifier (38:P2): a direct-branch registration whose value is not the Object's drive state at $\\chron -k$ for its decoherence count $k$, read modulo $\\p -1$, or a registration off the past cone.",
    "source": "38-s13, 1-alg",
    "page": "ledger.html#D13",
    "witness": {
@@ -40608,13 +40545,15 @@
     "p00044",
     "p00139",
     "p00152",
-    "p00190"
+    "p00190",
+    "p07008",
+    "p38055"
    ],
    "sources": [
     "38-s13",
     "1-alg"
    ],
-   "text": "Observation is the Hopf section: The Subject registers its past cone, one chronon per decoherence step (D1, D3), through the cone chart (C19, C22), fixing the antipode $[1{:}0]$, $-1$ on the torus (C25). Falsifier: a registration on the direct branch whose value is not the Object's drive state at $\\chron -k$ for its decoherence count $k$, read modulo $\\p -1$, or a registration off the past cone. 38-s13, 1-alg 38:p38_s13.py"
+   "text": "Observation is the Hopf section: The Subject registers its past cone, one chronon per decoherence step (D1, D3), through the cone chart (C19, C22; 7:C4), fixing the antipode $[1{:}0]$, $-1$ on the torus (C25). Falsifier (38:P2): a direct-branch registration whose value is not the Object's drive state at $\\chron -k$ for its decoherence count $k$, read modulo $\\p -1$, or a registration off the past cone. 38-s13, 1-alg 38:p38_s13.py"
   },
   {
    "paper": "00",
@@ -40852,7 +40791,7 @@
    "tag": "T",
    "name": "Gravity (the floor's faces)",
    "lean_name": "gravity_floor_faces",
-   "statement": "\\textbf{Gravity} (the floor's faces): collapse yields no event horizon and no singularity but an operationally black body at $r_f=r_s/\\ln\\Om$, clock rate $1/\\sqrt\\Om$, its interior a microscopic slip core. The global drive enters local physics only through the floor: preferred-frame parameters are $O(1/\\sqrt\\Om)\\sim3\\times10^{-62}$, Lense--Thirring at the GR value. Falsifier: a registered event horizon or singularity, or a preferred-frame parameter above $O(1/\\sqrt\\Om)$.",
+   "statement": "\\textbf{Gravity} (the floor's faces): collapse yields no event horizon and no singularity but a body black inward of the operational cut (21:C12), its interior a microscopic slip core. The global drive enters local physics only through the floor: preferred-frame parameters are $O(1/\\sqrt\\Om)\\sim3\\times10^{-62}$, Lense--Thirring at the GR value. Falsifier: a registered event horizon or singularity, or a preferred-frame parameter above $O(1/\\sqrt\\Om)$.",
    "source": "21-grav, 22-qm",
    "page": "ledger.html#E5",
    "witness": {
@@ -40874,12 +40813,14 @@
      }
     ]
    },
-   "refs": [],
+   "refs": [
+    "p21027"
+   ],
    "sources": [
     "21-grav",
     "22-qm"
    ],
-   "text": "Gravity (the floor's faces): Gravity (the floor's faces): collapse yields no event horizon and no singularity but an operationally black body at $r_f=r_s/\\ln\\Om$, clock rate $1/\\sqrt\\Om$, its interior a microscopic slip core. The global drive enters local physics only through the floor: preferred-frame parameters are $O(1/\\sqrt\\Om)\\sim3\\times10^{-62}$, Lense–Thirring at the GR value. Falsifier: a registered event horizon or singularity, or a preferred-frame parameter above $O(1/\\sqrt\\Om)$. 21-grav, 22-qm 21:validate_strongfield.py"
+   "text": "Gravity (the floor's faces): Gravity (the floor's faces): collapse yields no event horizon and no singularity but a body black inward of the operational cut (21:C12), its interior a microscopic slip core. The global drive enters local physics only through the floor: preferred-frame parameters are $O(1/\\sqrt\\Om)\\sim3\\times10^{-62}$, Lense–Thirring at the GR value. Falsifier: a registered event horizon or singularity, or a preferred-frame parameter above $O(1/\\sqrt\\Om)$. 21-grav, 22-qm 21:validate_strongfield.py"
   },
   {
    "paper": "00",
@@ -41305,7 +41246,7 @@
    "tag": "T",
    "name": "Electromagnetism (exact)",
    "lean_name": "electromagnetism_exact",
-   "statement": "Electromagnetism (exact), on the force realisation D6: charge $=$ quantised winding index; the photon is massless, the observable residue $2$ of the split torus $C_{\\Om-1}$ (two helicities $=$ two $\\F_\\Om$-fixed lines $=N(1{-}\\im)$; D2, D8); Maxwell is the unique \\emph{relevant} action (E1). The bare coupling: Z8.",
+   "statement": "Electromagnetism (exact), on the force naming D6: charge $=$ quantised winding index; the photon is massless, the residue $2$ of the split torus of the Subject's plane (two helicities $=$ the two lines it fixes $=N(1{-}\\im)$; D2, D8); Maxwell is the unique \\emph{relevant} action (E1). The bare coupling: Z8.",
    "source": "27-fld, 28-flav",
    "page": "ledger.html#G1",
    "witness": {
@@ -41313,7 +41254,7 @@
     "py": {
      "href": "py/master.interactions.html#p00178",
      "script": "frc/ledgers/master/interactions.py",
-     "line": 222,
+     "line": 219,
      "verdict": "pass"
     },
     "lean": [
@@ -41338,7 +41279,7 @@
     "27-fld",
     "28-flav"
    ],
-   "text": "Electromagnetism (exact): Electromagnetism (exact), on the force realisation D6: charge $=$ quantised winding index; the photon is massless, the observable residue $2$ of the split torus $C_{\\Om-1}$ (two helicities $=$ two $\\F_\\Om$-fixed lines $=N(1{-}\\im)$; D2, D8); Maxwell is the unique relevant action (E1). The bare coupling: Z8. 27-fld, 28-flav 27:p27_fields.py"
+   "text": "Electromagnetism (exact): Electromagnetism (exact), on the force naming D6: charge $=$ quantised winding index; the photon is massless, the residue $2$ of the split torus of the Subject's plane (two helicities $=$ the two lines it fixes $=N(1{-}\\im)$; D2, D8); Maxwell is the unique relevant action (E1). The bare coupling: Z8. 27-fld, 28-flav 27:p27_fields.py"
   },
   {
    "paper": "00",
@@ -41350,7 +41291,7 @@
    "tag": "T",
    "name": "Weak (amplitudes)",
    "lean_name": "weak_amplitudes",
-   "statement": "\\textbf{Weak} (amplitudes): the chiral $V\\!-\\!A$ current and four-fermion $G_F=1/(\\sqrt2\\,v^2)$ derived; $W,Z$ scattering unitarised (equivalence theorem).",
+   "statement": "\\textbf{Weak} (amplitudes): the chiral $V\\!-\\!A$ current and four-fermion $G_F=1/(\\sqrt2\\,v^2)$, the imported electroweak template evaluated on the namings 27:B3 and 27:B5 (27:C6); $W,Z$ scattering unitarised (equivalence theorem).",
    "source": "27-fld",
    "page": "ledger.html#G2",
    "witness": {
@@ -41358,7 +41299,7 @@
     "py": {
      "href": "py/master.interactions.html#p00067",
      "script": "frc/ledgers/master/interactions.py",
-     "line": 262,
+     "line": 259,
      "verdict": "pass"
     },
     "lean": [
@@ -41372,11 +41313,15 @@
      }
     ]
    },
-   "refs": [],
+   "refs": [
+    "p27009",
+    "p27011",
+    "p27018"
+   ],
    "sources": [
     "27-fld"
    ],
-   "text": "Weak (amplitudes): Weak (amplitudes): the chiral $V\\!-\\!A$ current and four-fermion $G_F=1/(\\sqrt2 v^2)$ derived; $W,Z$ scattering unitarised (equivalence theorem). 27-fld 27:p27_fields.py"
+   "text": "Weak (amplitudes): Weak (amplitudes): the chiral $V\\!-\\!A$ current and four-fermion $G_F=1/(\\sqrt2 v^2)$, the imported electroweak template evaluated on the namings 27:B3 and 27:B5 (27:C6); $W,Z$ scattering unitarised (equivalence theorem). 27-fld 27:p27_fields.py"
   },
   {
    "paper": "00",
@@ -41415,7 +41360,7 @@
    "tag": "T",
    "name": "Strong (structure)",
    "lean_name": "strong_structure",
-   "statement": "\\textbf{Strong} (structure): $\\SU(3)$ $=$ the special unitary transformations of a Hermitian three-form, its rank \\emph{forced} as the minimal triality frame (the cubic of $\\Om\\equiv5\\pmod{12}$, B5); the confining area law derived from the positivity of $S_\\rho$, the gluon the residue $0$ of the norm-one residue pairs (no $\\F_\\Om$-fixed line).",
+   "statement": "\\textbf{Strong} (structure): colour is a Subject's unitary frame $\\SU(3)$ over its own extension, the type declared from the Carrier's triality (B5; 46:B5); its rank three is the internal frame's five (27:B10) less the spinor plane's two, the block the drive fixes (27:C19); its centre has order $\\gcd(3,\\p+1)$ (46:C2); the gluon has residue $0$, the adjoint fixing no line (46:B1).",
    "source": "27-fld, 28-flav",
    "page": "ledger.html#G4",
    "witness": {
@@ -41423,7 +41368,7 @@
     "py": {
      "href": "py/master.interactions.html#p00069",
      "script": "frc/ledgers/master/interactions.py",
-     "line": 286,
+     "line": 283,
      "verdict": "pass"
     },
     "lean": [
@@ -41438,13 +41383,18 @@
     ]
    },
    "refs": [
-    "p00015"
+    "p00015",
+    "p27054",
+    "p27062",
+    "p46007",
+    "p46011",
+    "p46063"
    ],
    "sources": [
     "27-fld",
     "28-flav"
    ],
-   "text": "Strong (structure): Strong (structure): $\\SU(3)$ $=$ the special unitary transformations of a Hermitian three-form, its rank forced as the minimal triality frame (the cubic of $\\Om\\equiv5\\pmod{12}$, B5); the confining area law derived from the positivity of $S_\\rho$, the gluon the residue $0$ of the norm-one residue pairs (no $\\F_\\Om$-fixed line). 27-fld, 28-flav 27:p27_fields.py"
+   "text": "Strong (structure): Strong (structure): colour is a Subject's unitary frame $\\SU(3)$ over its own extension, the type declared from the Carrier's triality (B5; 46:B5); its rank three is the internal frame's five (27:B10) less the spinor plane's two, the block the drive fixes (27:C19); its centre has order $\\gcd(3,\\p+1)$ (46:C2); the gluon has residue $0$, the adjoint fixing no line (46:B1). 27-fld, 28-flav 27:p27_fields.py"
   },
   {
    "paper": "00",
@@ -41464,7 +41414,7 @@
     "py": {
      "href": "py/master.interactions.html#p00070",
      "script": "frc/ledgers/master/interactions.py",
-     "line": 304,
+     "line": 301,
      "verdict": "pass"
     },
     "lean": [
@@ -41530,7 +41480,7 @@
     "py": {
      "href": "py/master.interactions.html#p27043",
      "script": "frc/ledgers/master/interactions.py",
-     "line": 327,
+     "line": 324,
      "verdict": "pass"
     },
     "lean": [
@@ -41601,7 +41551,7 @@
    "tag": "T",
    "name": "Strong (the residue series)",
    "lean_name": "strong_residue_series",
-   "statement": "\\textbf{Strong} (the residue series): the observable baryon is the Carrier residue $1$, the determinant $\\Lambda^3(\\mathbf3){=}\\varepsilon_{abc}$, forced by the gluon residue $0$ ($N{=}3$ from $\\Lambda^N{=}\\det$); the meson is residue $1$ (the $q\\bar q$ trace); series closed: photon $2$, gluon $0$, baryon $1$, meson $1$ (G1). Selector, stability: the minimal-wrap state is the stable proton, decay frame-normalisation toward it (D9).",
+   "statement": "\\textbf{Strong} (the residue series): the observable baryon has residue $1$, a count of frame-invariant lines: the determinant $\\Lambda^3(\\mathbf3){=}\\varepsilon_{abc}$, forced by the gluon residue $0$ ($N{=}3$ from $\\Lambda^N{=}\\det$); the meson has residue $1$ (the $q\\bar q$ trace); series closed: photon $2$, gluon $0$, baryon $1$, meson $1$ (G1). Selector, stability: the minimal-wrap state is the stable proton, decay frame-normalisation toward it (D9).",
    "source": "35-hadr, 27-fld",
    "page": "ledger.html#G9",
    "witness": {
@@ -41631,7 +41581,7 @@
     "35-hadr",
     "27-fld"
    ],
-   "text": "Strong (the residue series): Strong (the residue series): the observable baryon is the Carrier residue $1$, the determinant $\\Lambda^3(\\mathbf3){=}\\varepsilon_{abc}$, forced by the gluon residue $0$ ($N{=}3$ from $\\Lambda^N{=}\\det$); the meson is residue $1$ (the $q\\bar q$ trace); series closed: photon $2$, gluon $0$, baryon $1$, meson $1$ (G1). Selector, stability: the minimal-wrap state is the stable proton, decay frame-normalisation toward it (D9). 35-hadr, 27-fld 35:p35_hadrons.py"
+   "text": "Strong (the residue series): Strong (the residue series): the observable baryon has residue $1$, a count of frame-invariant lines: the determinant $\\Lambda^3(\\mathbf3){=}\\varepsilon_{abc}$, forced by the gluon residue $0$ ($N{=}3$ from $\\Lambda^N{=}\\det$); the meson has residue $1$ (the $q\\bar q$ trace); series closed: photon $2$, gluon $0$, baryon $1$, meson $1$ (G1). Selector, stability: the minimal-wrap state is the stable proton, decay frame-normalisation toward it (D9). 35-hadr, 27-fld 35:p35_hadrons.py"
   },
   {
    "paper": "00",
@@ -41683,7 +41633,7 @@
    "tag": "T",
    "name": "One generation (content)",
    "lean_name": "standard_model_generation_spinor",
-   "statement": "\\textbf{One generation} (content): $=$ the spinor $\\mathbf{16}$ of the rank-five frame --- all gauge reps, hypercharges, charges, anomaly-free, $\\nu_R$ --- recovered in the compact theory, where the frame is $\\C^3\\oplus\\C^2$, via the correspondence: the imported $\\mathrm{SO}(10)$ template evaluated on the realisation (27-fld B5).",
+   "statement": "\\textbf{One generation} (content): $=$ the spinor $\\mathbf{16}$ of the rank-five frame --- all gauge reps, hypercharges, charges, anomaly-free, $\\nu_R$ --- recovered in the compact theory, where the frame is $\\C^3\\oplus\\C^2$, via the correspondence: the imported $\\mathrm{SO}(10)$ template evaluated on the naming (27-fld B5).",
    "source": "27-fld, 28-flav",
    "page": "ledger.html#G11",
    "witness": {
@@ -41691,7 +41641,7 @@
     "py": {
      "href": "py/master.interactions.html#p27020",
      "script": "frc/ledgers/master/interactions.py",
-     "line": 133,
+     "line": 130,
      "verdict": "pass"
     },
     "lean": [
@@ -41712,7 +41662,7 @@
     "27-fld",
     "28-flav"
    ],
-   "text": "One generation (content): One generation (content): $=$ the spinor $\\mathbf{16}$ of the rank-five frame — all gauge reps, hypercharges, charges, anomaly-free, $\\nu_R$ — recovered in the compact theory, where the frame is $\\C^3\\oplus\\C^2$, via the correspondence: the imported $\\mathrm{SO}(10)$ template evaluated on the realisation (27-fld B5). 27-fld, 28-flav 27:p27_fields.py"
+   "text": "One generation (content): One generation (content): $=$ the spinor $\\mathbf{16}$ of the rank-five frame — all gauge reps, hypercharges, charges, anomaly-free, $\\nu_R$ — recovered in the compact theory, where the frame is $\\C^3\\oplus\\C^2$, via the correspondence: the imported $\\mathrm{SO}(10)$ template evaluated on the naming (27-fld B5). 27-fld, 28-flav 27:p27_fields.py"
   },
   {
    "paper": "00",
@@ -41724,7 +41674,7 @@
    "tag": "T",
    "name": "One generation (origin)",
    "lean_name": "one_generation_origin",
-   "statement": "Read with the quarter-turn ($4\\mid\\Om-1$), the Carrier's four representation charts are four directions; their reflection algebra has basis $e_S$, $S\\subseteq\\{1,2,3,4\\}$, $16$ elements, $e_Se_T=\\pm e_{S\\cup T}$ for disjoint $S,T$, else $0$. The quarter-turn as fifth direction maps $e_S\\mapsto e_S$ ($|S|$ even), $e_Se_5$ ($|S|$ odd) onto the even basis of five directions: the chiral spinor $\\mathbf{16}$. On the realisation 27:B5 matter is this spinor.",
+   "statement": "Read with the quarter-turn ($4\\mid\\Om-1$), the Carrier's four representation charts are four directions; their reflection algebra has basis $e_S$, $S\\subseteq\\{1,2,3,4\\}$, $16$ elements, $e_Se_T=\\pm e_{S\\cup T}$ for disjoint $S,T$, else $0$. The quarter-turn as fifth direction maps $e_S\\mapsto e_S$ ($|S|$ even), $e_Se_5$ ($|S|$ odd) onto the even basis of five directions: the chiral spinor $\\mathbf{16}$. On the naming 27:B5 matter is this spinor.",
    "source": "27-fld, 28-flav",
    "page": "ledger.html#G12",
    "witness": {
@@ -41732,7 +41682,7 @@
     "py": {
      "href": "py/master.interactions.html#p00155",
      "script": "frc/ledgers/master/interactions.py",
-     "line": 109,
+     "line": 106,
      "verdict": "pass"
     },
     "lean": [
@@ -41753,7 +41703,7 @@
     "27-fld",
     "28-flav"
    ],
-   "text": "One generation (origin): Read with the quarter-turn ($4\\mid\\Om-1$), the Carrier's four representation charts are four directions; their reflection algebra has basis $e_S$, $S\\subseteq\\{1,2,3,4\\}$, $16$ elements, $e_Se_T=\\pm e_{S\\cup T}$ for disjoint $S,T$, else $0$. The quarter-turn as fifth direction maps $e_S\\mapsto e_S$ ($|S|$ even), $e_Se_5$ ($|S|$ odd) onto the even basis of five directions: the chiral spinor $\\mathbf{16}$. On the realisation 27:B5 matter is this spinor. 27-fld, 28-flav"
+   "text": "One generation (origin): Read with the quarter-turn ($4\\mid\\Om-1$), the Carrier's four representation charts are four directions; their reflection algebra has basis $e_S$, $S\\subseteq\\{1,2,3,4\\}$, $16$ elements, $e_Se_T=\\pm e_{S\\cup T}$ for disjoint $S,T$, else $0$. The quarter-turn as fifth direction maps $e_S\\mapsto e_S$ ($|S|$ even), $e_Se_5$ ($|S|$ odd) onto the even basis of five directions: the chiral spinor $\\mathbf{16}$. On the naming 27:B5 matter is this spinor. 27-fld, 28-flav"
   },
   {
    "paper": "00",
@@ -41795,7 +41745,7 @@
    "tag": "D",
    "name": "Count/generate split: one bosonic carrier + three fermion",
    "lean_name": null,
-   "statement": "Count/generate split: one bosonic carrier $+$ three fermion generations (the cubic $C_3$), chirality fixed by the drive, on the role-to-matter realisation (27:B6); $\\SO(10)$ unification forced by the relational ontology, the automorphism lemma reduced to the horizon (Z5).",
+   "statement": "Count/generate split: one bosonic carrier $+$ three fermion generations (the cubic $C_3$), chirality fixed by the drive, on the role-to-matter naming (27:B6); $\\SO(10)$ unification declared (27:B7), not forced: the $3+2$ split is the fixed space of the drive's lift (27:C19).",
    "source": "27-fld, 28-flav",
    "page": "ledger.html#G14",
    "witness": {
@@ -41805,13 +41755,14 @@
    },
    "refs": [
     "p00047",
-    "p27021"
+    "p27062",
+    "p27066"
    ],
    "sources": [
     "27-fld",
     "28-flav"
    ],
-   "text": "Count/generate split: one bosonic carrier + three fermion: Count/generate split: one bosonic carrier $+$ three fermion generations (the cubic $C_3$), chirality fixed by the drive, on the role-to-matter realisation (27:B6); $\\SO(10)$ unification forced by the relational ontology, the automorphism lemma reduced to the horizon (Z5). 27-fld, 28-flav 27:p27_fields.py"
+   "text": "Count/generate split: one bosonic carrier + three fermion: Count/generate split: one bosonic carrier $+$ three fermion generations (the cubic $C_3$), chirality fixed by the drive, on the role-to-matter naming (27:B6); $\\SO(10)$ unification declared (27:B7), not forced: the $3+2$ split is the fixed space of the drive's lift (27:C19). 27-fld, 28-flav 27:p27_fields.py"
   },
   {
    "paper": "00",
@@ -41864,7 +41815,7 @@
    "tag": "T",
    "name": "Flavour (Koide)",
    "lean_name": "flavour_koide",
-   "statement": "\\textbf{Flavour} (Koide): the charged-lepton ratio $Q=2/3$ is the cube-root generation orbit at the self-dual quarter-turn, $Q=\\tfrac13+\\tfrac23\\rho^2$ exact, the value $\\rho^2=2^{-1}$ the quarter-turn realisation (28-flav B5; falsifier: $Q_\\ell$ off $\\tfrac23$ beyond the $\\tau$-mass tolerance $\\pm7\\times10^{-6}$); the winding-phase selection onto that orientation is bedrock, $\\Om$-hard in magnitude, its $\\Z_2$ sign the derived drive orientation (C7); the sub-horizon reading is $\\delta_0=Q/3=2/9$ (radians).",
+   "statement": "\\textbf{Flavour} (Koide): the charged-lepton ratio $Q=2/3$ is the cube-root generation orbit at the self-dual quarter-turn, $Q=\\tfrac13+\\tfrac23\\rho^2$ exact, the value $\\rho^2=2^{-1}$ the quarter-turn naming (28-flav B5; falsifier: $Q_\\ell$ off $\\tfrac23$ beyond the $\\tau$-mass tolerance $\\pm7\\times10^{-6}$); the winding-phase selection onto that orientation is bedrock, $\\Om$-hard in magnitude, its $\\Z_2$ sign the derived drive orientation (C7); the sub-horizon reading is $\\delta_0=Q/3=2/9$ (radians).",
    "source": "27-fld, 28-flav",
    "page": "ledger.html#G16",
    "witness": {
@@ -41872,7 +41823,7 @@
     "py": {
      "href": "py/master.interactions.html#p00081",
      "script": "frc/ledgers/master/interactions.py",
-     "line": 170,
+     "line": 167,
      "verdict": "pass"
     },
     "lean": [
@@ -41894,7 +41845,7 @@
     "27-fld",
     "28-flav"
    ],
-   "text": "Flavour (Koide): Flavour (Koide): the charged-lepton ratio $Q=2/3$ is the cube-root generation orbit at the self-dual quarter-turn, $Q=\\tfrac13+\\tfrac23\\rho^2$ exact, the value $\\rho^2=2^{-1}$ the quarter-turn realisation (28-flav B5; falsifier: $Q_\\ell$ off $\\tfrac23$ beyond the $\\tau$-mass tolerance $\\pm7\\times10^{-6}$); the winding-phase selection onto that orientation is bedrock, $\\Om$-hard in magnitude, its $\\Z_2$ sign the derived drive orientation (C7); the sub-horizon reading is $\\delta_0=Q/3=2/9$ (radians). 27-fld, 28-flav 27:p27_fields.py"
+   "text": "Flavour (Koide): Flavour (Koide): the charged-lepton ratio $Q=2/3$ is the cube-root generation orbit at the self-dual quarter-turn, $Q=\\tfrac13+\\tfrac23\\rho^2$ exact, the value $\\rho^2=2^{-1}$ the quarter-turn naming (28-flav B5; falsifier: $Q_\\ell$ off $\\tfrac23$ beyond the $\\tau$-mass tolerance $\\pm7\\times10^{-6}$); the winding-phase selection onto that orientation is bedrock, $\\Om$-hard in magnitude, its $\\Z_2$ sign the derived drive orientation (C7); the sub-horizon reading is $\\delta_0=Q/3=2/9$ (radians). 27-fld, 28-flav 27:p27_fields.py"
   },
   {
    "paper": "00",
@@ -41906,7 +41857,7 @@
    "tag": "T",
    "name": "Flavour (exact ratios)",
    "lean_name": "flavour_exact_ratios",
-   "statement": "\\textbf{Flavour} (exact ratios): Koide $2/3$ (G16), the factor $3$ of Georgi--Jarlskog, the squared amplitudes the split/non-split norms $N(1{-}\\im){=}2$, $N(1{-}\\omega){=}3$ on the realisation 28:B5 (G1, G4), trimaximal $|F_{jk}|^2{=}\\tfrac13$, maximal Jarlskog $J^2{=}\\tfrac1{108}$, the $\\lambda$-texture from role depths, and the charged sectors locked by $\\delta_\\ell{:}\\delta_d{:}\\delta_u=1{:}\\tfrac12{:}\\tfrac13$ to $\\delta_0$.",
+   "statement": "\\textbf{Flavour} (exact ratios): Koide $2/3$ (G16), the factor $3$ of Georgi--Jarlskog, the squared amplitudes the split/non-split norms $N(1{-}\\im){=}2$, $N(1{-}\\omega){=}3$ on the naming 28:B5 (G1, G4), trimaximal $|F_{jk}|^2{=}\\tfrac13$, maximal Jarlskog $J^2{=}\\tfrac1{108}$, the $\\lambda$-texture from role depths, and the charged sectors locked by $\\delta_\\ell{:}\\delta_d{:}\\delta_u=1{:}\\tfrac12{:}\\tfrac13$ to $\\delta_0$.",
    "source": "27-fld, 28-flav",
    "page": "ledger.html#G17",
    "witness": {
@@ -41938,7 +41889,7 @@
     "27-fld",
     "28-flav"
    ],
-   "text": "Flavour (exact ratios): Flavour (exact ratios): Koide $2/3$ (G16), the factor $3$ of Georgi–Jarlskog, the squared amplitudes the split/non-split norms $N(1{-}\\im){=}2$, $N(1{-}\\omega){=}3$ on the realisation 28:B5 (G1, G4), trimaximal $|F_{jk}|^2{=}\\tfrac13$, maximal Jarlskog $J^2{=}\\tfrac1{108}$, the $\\lambda$-texture from role depths, and the charged sectors locked by $\\delta_\\ell{:}\\delta_d{:}\\delta_u=1{:}\\tfrac12{:}\\tfrac13$ to $\\delta_0$. 27-fld, 28-flav 28:p28_flavour.py"
+   "text": "Flavour (exact ratios): Flavour (exact ratios): Koide $2/3$ (G16), the factor $3$ of Georgi–Jarlskog, the squared amplitudes the split/non-split norms $N(1{-}\\im){=}2$, $N(1{-}\\omega){=}3$ on the naming 28:B5 (G1, G4), trimaximal $|F_{jk}|^2{=}\\tfrac13$, maximal Jarlskog $J^2{=}\\tfrac1{108}$, the $\\lambda$-texture from role depths, and the charged sectors locked by $\\delta_\\ell{:}\\delta_d{:}\\delta_u=1{:}\\tfrac12{:}\\tfrac13$ to $\\delta_0$. 27-fld, 28-flav 28:p28_flavour.py"
   },
   {
    "paper": "00",
@@ -41958,7 +41909,7 @@
     "py": {
      "href": "py/master.interactions.html#p00083",
      "script": "frc/ledgers/master/interactions.py",
-     "line": 358,
+     "line": 355,
      "verdict": "pass"
     },
     "lean": [
@@ -42142,7 +42093,7 @@
    "tag": "D",
    "name": "Parameter-freeness",
    "lean_name": null,
-   "statement": "Every order-one constant reduces to two geometric numbers, the solid angle $4\\pi$ ($G$, $\\alpha_{\\mathrm{bare}}$, the $\\tfrac14$ law) and the cycle $2\\pi$ ($a_0$, horizon temperatures), both [chart] (C1). In the Carrier register the calibration congruence $4\\dS\\equiv-1$, the realisation, fixes them alone ($G=2\\dS$). The chart relations ($G=1/4\\pi\\varkappa$, $G=\\hbar c/m_P^2$) hold in the chart; no exact formula equates a chart constant to a residue.",
+   "statement": "Every order-one constant reduces to two geometric numbers, the solid angle $4\\pi$ ($G$, $\\alpha_{\\mathrm{bare}}$, the $\\tfrac14$ law) and the cycle $2\\pi$ ($a_0$, horizon temperatures), both [chart] (C1). In the Carrier register the calibration congruence $4\\dS\\equiv-1$ fixes them alone ($G=2\\dS$). The chart relations ($G=1/4\\pi\\varkappa$, $G=\\hbar c/m_P^2$) hold in the chart; no exact formula equates a chart constant to a residue.",
    "source": "21-grav, 27-fld, 32-dark",
    "page": "ledger.html#N2",
    "witness": {
@@ -42158,7 +42109,7 @@
     "27-fld",
     "32-dark"
    ],
-   "text": "Parameter-freeness: Every order-one constant reduces to two geometric numbers, the solid angle $4\\pi$ ($G$, $\\alpha_{\\mathrm{bare}}$, the $\\tfrac14$ law) and the cycle $2\\pi$ ($a_0$, horizon temperatures), both [chart] (C1). In the Carrier register the calibration congruence $4\\dS\\equiv-1$, the realisation, fixes them alone ($G=2\\dS$). The chart relations ($G=1/4\\pi\\varkappa$, $G=\\hbar c/m_P^2$) hold in the chart; no exact formula equates a chart constant to a residue. 21-grav, 27-fld, 32-dark 21:validate_orderone.py"
+   "text": "Parameter-freeness: Every order-one constant reduces to two geometric numbers, the solid angle $4\\pi$ ($G$, $\\alpha_{\\mathrm{bare}}$, the $\\tfrac14$ law) and the cycle $2\\pi$ ($a_0$, horizon temperatures), both [chart] (C1). In the Carrier register the calibration congruence $4\\dS\\equiv-1$ fixes them alone ($G=2\\dS$). The chart relations ($G=1/4\\pi\\varkappa$, $G=\\hbar c/m_P^2$) hold in the chart; no exact formula equates a chart constant to a residue. 21-grav, 27-fld, 32-dark 21:validate_orderone.py"
   },
   {
    "paper": "00",
@@ -42200,7 +42151,7 @@
     "py": {
      "href": "py/master.chart.html#p00133",
      "script": "frc/ledgers/master/chart.py",
-     "line": 206,
+     "line": 177,
      "verdict": "pass"
     },
     "lean": [
@@ -42277,7 +42228,7 @@
    "tag": "T",
    "name": "Flavour (targets)",
    "lean_name": "flavour_targets",
-   "statement": "\\textbf{Flavour} (targets): the Georgi--Jarlskog double ratio $9$; the locks of G17 read in the $\\overline{\\mathrm{MS}}$ scheme; the $m_1{=}0$ floor, $\\sum m_\\nu=58.8$ meV at NuFIT 6.0, on the boundary-branch realisation (28:B6). Falsifier: inverted ordering, a degenerate spectrum, or $\\sum m_\\nu$ off $58.8$ meV beyond the fit's tolerance. Confrontation: the data give $10.4\\pm0.5$, an open $15\\%$ tension (28:X5).",
+   "statement": "\\textbf{Flavour} (targets): the Georgi--Jarlskog double ratio $9$; the locks of G17 read in the $\\overline{\\mathrm{MS}}$ scheme; the $m_1{=}0$ floor, $\\sum m_\\nu=58.8$ meV at NuFIT 6.0, on the boundary-branch hypothesis (28:Y2). Falsifier: inverted ordering, a degenerate spectrum, or $\\sum m_\\nu$ off $58.8$ meV beyond the fit's tolerance. Confrontation: the data give $10.4\\pm0.5$, an open $15\\%$ tension (28:X5).",
    "source": "27-fld, 28-flav (B4/B5/B6/Y1)",
    "page": "predictions.html#P3",
    "witness": {
@@ -42303,13 +42254,14 @@
     "p00179",
     "p28010",
     "p28011",
-    "p28029"
+    "p28029",
+    "p28051"
    ],
    "sources": [
     "27-fld",
     "28-flav"
    ],
-   "text": "Flavour (targets): Flavour (targets): the Georgi–Jarlskog double ratio $9$; the locks of G17 read in the $\\overline{\\mathrm{MS}}$ scheme; the $m_1{=}0$ floor, $\\sum m_\\nu=58.8$ meV at NuFIT 6.0, on the boundary-branch realisation (28:B6). Falsifier: inverted ordering, a degenerate spectrum, or $\\sum m_\\nu$ off $58.8$ meV beyond the fit's tolerance. Confrontation: the data give $10.4\\pm0.5$, an open $15%$ tension (28:X5). 27-fld, 28-flav (B4/B5/B6/Y1) 28:p28_flavour.py"
+   "text": "Flavour (targets): Flavour (targets): the Georgi–Jarlskog double ratio $9$; the locks of G17 read in the $\\overline{\\mathrm{MS}}$ scheme; the $m_1{=}0$ floor, $\\sum m_\\nu=58.8$ meV at NuFIT 6.0, on the boundary-branch hypothesis (28:Y2). Falsifier: inverted ordering, a degenerate spectrum, or $\\sum m_\\nu$ off $58.8$ meV beyond the fit's tolerance. Confrontation: the data give $10.4\\pm0.5$, an open $15%$ tension (28:X5). 27-fld, 28-flav (B4/B5/B6/Y1) 28:p28_flavour.py"
   },
   {
    "paper": "00",
@@ -42321,7 +42273,7 @@
    "tag": "T",
    "name": "Exclusion predictions",
    "lean_name": "empty_desert",
-   "statement": "No fourth generation, no fifth force, an empty desert, no TeV supersymmetry, no new dark-matter particle, no beyond-SM $(g{-}2)_\\mu$, and the proton effectively stable ($\\tau_p\\gtrsim10^{45}$ yr; G9). Entailed by the closed ladder of the rank-five frame ($\\dim\\Lambda^{\\mathrm{even}}=16$, D6), given the role-to-matter realisation (27:B6, 27:C10) and completeness (A3). Falsifier: any excluded object observed. Confrontation: none observed.",
+   "statement": "No fourth generation, no fifth force, an empty desert, no TeV supersymmetry, no new dark-matter particle, no beyond-SM $(g{-}2)_\\mu$, and the proton effectively stable ($\\tau_p\\gtrsim10^{45}$ yr; G9). Entailed by the closed ladder of the rank-five frame ($\\dim\\Lambda^{\\mathrm{even}}=16$, D6), given the role-to-matter naming (27:B6, 27:C10) and completeness (A3). Falsifier: any excluded object observed. Confrontation: none observed.",
    "source": "27-fld (B6/C10), 32-dark, 35-hadr",
    "page": "predictions.html#P4",
    "witness": {
@@ -42329,7 +42281,7 @@
     "py": {
      "href": "py/master.interactions.html#p00091",
      "script": "frc/ledgers/master/interactions.py",
-     "line": 408,
+     "line": 376,
      "verdict": "pass"
     },
     "lean": [
@@ -42362,7 +42314,7 @@
     "32-dark",
     "35-hadr"
    ],
-   "text": "Exclusion predictions: No fourth generation, no fifth force, an empty desert, no TeV supersymmetry, no new dark-matter particle, no beyond-SM $(g{-}2)_\\mu$, and the proton effectively stable ($\\tau_p\\gtrsim10^{45}$ yr; G9). Entailed by the closed ladder of the rank-five frame ($\\dim\\Lambda^{\\mathrm{even}}=16$, D6), given the role-to-matter realisation (27:B6, 27:C10) and completeness (A3). Falsifier: any excluded object observed. Confrontation: none observed. 27-fld (B6/C10), 32-dark, 35-hadr 27:p27_fields.py"
+   "text": "Exclusion predictions: No fourth generation, no fifth force, an empty desert, no TeV supersymmetry, no new dark-matter particle, no beyond-SM $(g{-}2)_\\mu$, and the proton effectively stable ($\\tau_p\\gtrsim10^{45}$ yr; G9). Entailed by the closed ladder of the rank-five frame ($\\dim\\Lambda^{\\mathrm{even}}=16$, D6), given the role-to-matter naming (27:B6, 27:C10) and completeness (A3). Falsifier: any excluded object observed. Confrontation: none observed. 27-fld (B6/C10), 32-dark, 35-hadr 27:p27_fields.py"
   },
   {
    "paper": "00",
@@ -42424,7 +42376,7 @@
     "py": {
      "href": "py/master.chart.html#p00192",
      "script": "frc/ledgers/master/chart.py",
-     "line": 117,
+     "line": 115,
      "verdict": "pass"
     },
     "lean": [
@@ -42471,7 +42423,7 @@
     "py": {
      "href": "py/master.chart.html#p00193",
      "script": "frc/ledgers/master/chart.py",
-     "line": 141,
+     "line": 139,
      "verdict": "pass"
     },
     "lean": [
@@ -42512,7 +42464,7 @@
     "py": {
      "href": "py/master.chart.html#p00087",
      "script": "frc/ledgers/master/chart.py",
-     "line": 239,
+     "line": 210,
      "verdict": "pass"
     },
     "lean": [
@@ -42587,8 +42539,7 @@
    },
    "refs": [
     "p00024",
-    "p00166",
-    "p00197"
+    "p00166"
    ],
    "sources": [
     "4-rep"
@@ -42598,42 +42549,30 @@
   {
    "paper": "00",
    "no": 0,
-   "rid": "00:Y10",
-   "key": "p00148",
-   "label": "Y10",
+   "rid": "00:Y11",
+   "key": "p00209",
+   "label": "Y11",
    "block": "Y",
    "tag": "O",
-   "name": "The primordial tilt",
-   "lean_name": "primordial_tilt_realisation",
-   "statement": "$n_s=1$ is the scale-dilation fixed point (Harrison--Zel'dovich [import]). The tilt's committed form is $n_s-1=-\\pi^2/\\ln\\Om$ [chart], $\\ln\\Om$ the e-fold count of the frame's scale range from $1/\\sqrt\\Om$ to $\\sqrt\\Om$, a hypothesis fixed by the measured tilt: $-0.0348$ [approx] at $\\ln\\Om=283.5$ (A7), $+0.07\\sigma$ from Planck 2018's $-0.0351\\pm0.0042$ [import]. The count $\\tfrac12\\ln\\Om$ is excluded at $8.2\\sigma$. Falsifier: a Planck-resolution deviation from $-\\pi^2/\\ln\\Om$.",
-   "source": "21-grav",
-   "page": "ledger.html#Y10",
+   "name": "The source of the tilt",
+   "lean_name": null,
+   "statement": "\\textbf{The source of the tilt}: full-cycle readings of the drive are scale-free (21:C18); the measured red tilt needs a non-stationary reading. Conjecture: the Subject's drift against its chart of the Carrier, $1/(\\Om-1)$ of the cycle per chronon (7:F1), accumulated over the record, reddens the registered spectrum. Waits on the registered spectrum of a drifting Subject.",
+   "source": "21-grav, 7-st",
+   "page": "ledger.html#Y11",
    "witness": {
-    "script": "21:validate_primordial.py",
-    "py": {
-     "href": "py/master.chart.html#p00148",
-     "script": "frc/ledgers/master/chart.py",
-     "line": 179,
-     "verdict": "pass"
-    },
-    "lean": [
-     {
-      "lib": "FrcMathlib",
-      "module": "FrcMathlib/Master",
-      "name": "FRC.Master.primordial_tilt_realisation",
-      "tier": 2,
-      "ok": true,
-      "page": "lean/ml/Master.html#FRC.Master.primordial_tilt_realisation"
-     }
-    ]
+    "script": null,
+    "py": null,
+    "lean": []
    },
    "refs": [
-    "p00009"
+    "p07044",
+    "p21033"
    ],
    "sources": [
-    "21-grav"
+    "21-grav",
+    "7-st"
    ],
-   "text": "The primordial tilt: $n_s=1$ is the scale-dilation fixed point (Harrison–Zel'dovich [import]). The tilt's committed form is $n_s-1=-\\pi^2/\\ln\\Om$ [chart], $\\ln\\Om$ the e-fold count of the frame's scale range from $1/\\sqrt\\Om$ to $\\sqrt\\Om$, a hypothesis fixed by the measured tilt: $-0.0348$ [approx] at $\\ln\\Om=283.5$ (A7), $+0.07\\sigma$ from Planck 2018's $-0.0351\\pm0.0042$ [import]. The count $\\tfrac12\\ln\\Om$ is excluded at $8.2\\sigma$. Falsifier: a Planck-resolution deviation from $-\\pi^2/\\ln\\Om$. 21-grav 21:validate_primordial.py"
+   "text": "The source of the tilt: The source of the tilt: full-cycle readings of the drive are scale-free (21:C18); the measured red tilt needs a non-stationary reading. Conjecture: the Subject's drift against its chart of the Carrier, $1/(\\Om-1)$ of the cycle per chronon (7:F1), accumulated over the record, reddens the registered spectrum. Waits on the registered spectrum of a drifting Subject. 21-grav, 7-st"
   },
   {
    "paper": "00",
@@ -42773,48 +42712,6 @@
     "13-epi"
    ],
    "text": "The four certificates: RH = every cell of the cycle clean: RH $=$ every cell of the cycle clean (20:D5); Goldbach $=$ the uniform per-$n$ parity positivity; P-vs-NP $=$ the forward-invertibility of the scale descent; Kurepa $=$ the left factorial nonzero on every odd shell (13:Z1). Each a uniform check over the totality, in no embedded reader's window; per-instance statements frame-decided (Z10, Z11); the whole-state certificate $\\Om$-hard as a tally (20:Z1). 20-rh, 26-pnp, 13-epi"
-  },
-  {
-   "paper": "00",
-   "no": 0,
-   "rid": "00:Z5",
-   "key": "p27021",
-   "label": "Z5",
-   "block": "Z",
-   "tag": "T",
-   "name": "The horizon forces structure, not only leaves it open",
-   "lean_name": "simple_unification_forced",
-   "statement": "The horizon \\emph{forces} structure, not only leaves it open: the $3+2$ split is beyond the horizon (above $\\sqrt{\\Om}$), so the off-block reframings are gauge and unification is the simple $\\SO(10)$ (G14); the automorphism lemma reduces to Observation (A4).",
-   "source": "27-fld, 20-rh",
-   "page": "ledger.html#Z5",
-   "witness": {
-    "script": "27:p27_fields.py",
-    "py": {
-     "href": "py/master.interactions.html#p27021",
-     "script": "frc/ledgers/master/interactions.py",
-     "line": 379,
-     "verdict": "pass"
-    },
-    "lean": [
-     {
-      "lib": "FrcCore",
-      "module": "FrcCore/Master",
-      "name": "FRC.Master.simple_unification_forced",
-      "tier": 0,
-      "ok": true,
-      "page": "lean/core/Master.html#FRC.Master.simple_unification_forced"
-     }
-    ]
-   },
-   "refs": [
-    "p00079",
-    "p00197"
-   ],
-   "sources": [
-    "27-fld",
-    "20-rh"
-   ],
-   "text": "The horizon forces structure, not only leaves it open: The horizon forces structure, not only leaves it open: the $3+2$ split is beyond the horizon (above $\\sqrt{\\Om}$), so the off-block reframings are gauge and unification is the simple $\\SO(10)$ (G14); the automorphism lemma reduces to Observation (A4). 27-fld, 20-rh 27:p27_fields.py"
   },
   {
    "paper": "00",
@@ -51463,7 +51360,7 @@
     "py": {
      "href": "py/spacetime.html#p00042",
      "script": "p07_spacetime.py",
-     "line": 263,
+     "line": 236,
      "verdict": "pass"
     },
     "lean": [
@@ -51843,10 +51740,10 @@
    "key": "p00140",
    "label": "A27",
    "block": "A",
-   "tag": "R",
+   "tag": "D",
    "name": null,
    "lean_name": null,
-   "statement": "Observation is the Hopf section: the Subject registers its past cone through the cone chart, one chronon of lookback per station. Falsifier: a registration off the past cone.",
+   "statement": "Observation is the Hopf section: the Subject registers its past cone through the cone chart, one chronon of lookback per station. Falsifier: a registration off the past cone; its prediction row is 38-s13's P2.",
    "source": "Real.~\\ref{real:carried}(ii); \\citep{akhtman2026s13}; \\href{https://finitering.space/ledger.html#D13}{00:D13}",
    "page": "7-spacetime/index.html#A27",
    "witness": {
@@ -51854,9 +51751,10 @@
     "lean": []
    },
    "refs": [
-    "p00140"
+    "p00140",
+    "p07054"
    ],
-   "text": "Observation is the Hopf section: the Subject registers its past cone through the cone chart, one chronon of lookback per station. Falsifier: a registration off the past cone. Real. real:carried(ii); [akhtman2026s13]; 00:D13"
+   "text": "Observation is the Hopf section: the Subject registers its past cone through the cone chart, one chronon of lookback per station. Falsifier: a registration off the past cone; its prediction row is 38-s13's P2. Real. real:carried(ii); [akhtman2026s13]; 00:D13"
   },
   {
    "paper": "7-st",
@@ -51968,7 +51866,7 @@
     "py": {
      "href": "py/spacetime.html#p21052",
      "script": "p07_spacetime.py",
-     "line": 260,
+     "line": 262,
      "verdict": "pass"
     },
     "lean": [
@@ -52012,7 +51910,7 @@
     "py": {
      "href": "py/spacetime.html#p00032",
      "script": "p07_spacetime.py",
-     "line": 251,
+     "line": 253,
      "verdict": "pass"
     },
     "lean": [
@@ -52096,7 +51994,7 @@
     "py": {
      "href": "py/spacetime.html#p00165",
      "script": "p07_spacetime.py",
-     "line": 244,
+     "line": 246,
      "verdict": "pass"
     },
     "lean": [
@@ -67584,7 +67482,7 @@
     "py": {
      "href": "py/gravity.html#p21025",
      "script": "p21_gravity.py",
-     "line": 565,
+     "line": 584,
      "verdict": "pass"
     },
     "lean": [
@@ -68103,7 +68001,7 @@
     "py": {
      "href": "py/gravity.html#p21032",
      "script": "p21_gravity.py",
-     "line": 571,
+     "line": 590,
      "verdict": "pass"
     },
     "lean": [
@@ -68168,14 +68066,14 @@
    "tag": "T",
    "name": null,
    "lean_name": "primordial_spectrum",
-   "statement": "The primordial spectrum: $n_s=1$ the scale-dilation fixed point; the tilt's committed form $-\\pi^{2}/\\ln\\Omega$, $\\ln\\Omega$ the e-fold count of the frame's scale range, a realisation with the measured tilt its falsifier ($\\tfrac12\\ln\\Omega$ excluded at $8.2\\sigma$; the linearity condition undefined on a shell); the wrapped chart's cutoff at the low multipoles (P9).",
-   "source": "Prop.~\\ref{prop:primordial}\\newline \\pywit{gravity}{p21033}{C18}, \\leanwit{FrcMathlib}{p21033}{C18}; rests on A1, 00:L8 \\lean{Gravity.scale\\_invariance\\_iff, Gravity.tilt\\_bracket}",
+   "statement": "The primordial spectrum: a reading over the full drive cycle meets every set of units equally often from every starting unit, so it is scale-free, $n_s=1$, the scale-dilation fixed point; with the generator fixed, a reading over less than a cycle depends on its starting unit. Confrontation: the measured red tilt, $n_s-1=-0.0351\\pm0.0042$ (Planck 2018 \\citep{planck}, $8.4\\sigma$ from zero under $\\Lambda$CDM), its source open (the master's Y11); the wrapped chart's cutoff at the low multipoles (P9).",
+   "source": "Prop.~\\ref{prop:primordial}\\newline \\pywit{gravity}{p21033}{C18}, \\leanwit{FrcCore}{p21033}{C18}, \\leanwit{FrcMathlib}{p21033}{C18}; rests on A1 \\lean{Gravity.scale\\_invariance\\_iff, FRC.Static.full\\_cycle\\_reading, FRC.Static.full\\_cycle\\_13, FRC.Static.full\\_cycle\\_173, FRC.Static.full\\_cycle\\_30089, FRC.Static.start\\_dependent\\_13, FRC.Static.start\\_dependent\\_173}",
    "page": "21-gravity/index.html#C18",
    "witness": {
     "py": {
      "href": "py/gravity.html#p21033",
      "script": "p21_gravity.py",
-     "line": 502,
+     "line": 515,
      "verdict": "pass"
     },
     "lean": [
@@ -68188,21 +68086,60 @@
       "page": "lean/ml/Gravity.html#FRC.Gravity.scale_invariance_iff"
      },
      {
-      "lib": "FrcMathlib",
-      "module": "FrcMathlib/Gravity",
-      "name": "FRC.Gravity.tilt_bracket",
-      "tier": 2,
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Static",
+      "name": "FRC.Static.full_cycle_reading",
+      "tier": 0,
       "ok": true,
-      "page": "lean/ml/Gravity.html#FRC.Gravity.tilt_bracket"
+      "page": "lean/core/Theme.html#FRC.Static.full_cycle_reading"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Static",
+      "name": "FRC.Static.full_cycle_13",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Static.full_cycle_13"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Static",
+      "name": "FRC.Static.full_cycle_173",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Static.full_cycle_173"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Static",
+      "name": "FRC.Static.full_cycle_30089",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Static.full_cycle_30089"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Static",
+      "name": "FRC.Static.start_dependent_13",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Static.start_dependent_13"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Static",
+      "name": "FRC.Static.start_dependent_173",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Static.start_dependent_173"
      }
     ]
    },
    "refs": [
-    "p00148",
     "p21001",
     "p21046"
    ],
-   "text": "The primordial spectrum: $n_s=1$ the scale-dilation fixed point; the tilt's committed form $-\\pi^{2}/\\ln\\Omega$, $\\ln\\Omega$ the e-fold count of the frame's scale range, a realisation with the measured tilt its falsifier ($\\tfrac12\\ln\\Omega$ excluded at $8.2\\sigma$; the linearity condition undefined on a shell); the wrapped chart's cutoff at the low multipoles (P9). Prop. prop:primordial p21033, FrcMathlib{C18}; rests on A1, 00:L8 Gravity.scale_invariance_iff, Gravity.tilt_bracket"
+   "text": "The primordial spectrum: a reading over the full drive cycle meets every set of units equally often from every starting unit, so it is scale-free, $n_s=1$, the scale-dilation fixed point; with the generator fixed, a reading over less than a cycle depends on its starting unit. Confrontation: the measured red tilt, $n_s-1=-0.0351\\pm0.0042$ (Planck 2018 [planck], $8.4\\sigma$ from zero under $\\Lambda$CDM), its source open (the master's Y11); the wrapped chart's cutoff at the low multipoles (P9). Prop. prop:primordial p21033, FrcCore{C18}, FrcMathlib{C18}; rests on A1 Gravity.scale_invariance_iff, FRC.Static.full_cycle_reading, FRC.Static.full_cycle_13, FRC.Static.full_cycle_173, FRC.Static.full_cycle_30089, FRC.Static.start_dependent_13, FRC.Static.start_dependent_173"
   },
   {
    "paper": "21-grav",
@@ -68913,7 +68850,7 @@
     "py": {
      "href": "py/gravity.html#p21049",
      "script": "p21_gravity.py",
-     "line": 533,
+     "line": 552,
      "verdict": "pass"
     },
     "lean": [
@@ -68977,7 +68914,7 @@
     "py": {
      "href": "py/gravity.html#p21051",
      "script": "p21_gravity.py",
-     "line": 565,
+     "line": 584,
      "verdict": "pass"
     },
     "lean": [
@@ -69015,7 +68952,7 @@
     "py": {
      "href": "py/gravity.html#p21052",
      "script": "p21_gravity.py",
-     "line": 604,
+     "line": 623,
      "verdict": "pass"
     },
     "lean": [
@@ -69062,7 +68999,7 @@
     "py": {
      "href": "py/gravity.html#p21053",
      "script": "p21_gravity.py",
-     "line": 618,
+     "line": 637,
      "verdict": "pass"
     },
     "lean": [
@@ -69125,7 +69062,7 @@
     "py": {
      "href": "py/gravity.html#p21054",
      "script": "p21_gravity.py",
-     "line": 642,
+     "line": 649,
      "verdict": "pass"
     },
     "lean": [
@@ -69210,7 +69147,7 @@
     "py": {
      "href": "py/gravity.html#p21050",
      "script": "p21_gravity.py",
-     "line": 553,
+     "line": 572,
      "verdict": "pass"
     },
     "lean": [
@@ -69234,44 +69171,6 @@
   {
    "paper": "21-grav",
    "no": 21,
-   "rid": "21:P8",
-   "key": "p21060",
-   "label": "P8",
-   "block": "P",
-   "tag": "T",
-   "name": null,
-   "lean_name": "primordial_tilt",
-   "statement": "The primordial tilt $n_s-1=-\\pi^{2}/\\ln\\Omega=-0.0348$ [approx] at $\\ln\\Omega=283.5$ (the scale import from the measured $\\Lambda$ \\citep{planck}), against Planck 2018 $-0.0351\\pm0.0042$ ($+0.07\\sigma$), ACT DR6 $-0.026\\pm0.003$ ($-2.9\\sigma$) and the SPT--Planck--ACT combination $-0.0321\\pm0.0033$ ($-0.8\\sigma$), under $\\Lambda$CDM; $0.24\\%$ per factor two in $S$; the neighbouring count $\\tfrac12\\ln\\Omega$ excluded at $8.2\\sigma$.",
-   "source": "Prop.~\\ref{prop:primordial}\\newline \\pywit{gravity}{p21060}{P8}, \\leanwit{FrcMathlib}{p21060}{P8}; rests on A8, C18, 00:L8 \\lean{Gravity.tilt\\_bracket}",
-   "page": "21-gravity/index.html#P8",
-   "witness": {
-    "py": {
-     "href": "py/gravity.html#p21060",
-     "script": "p21_gravity.py",
-     "line": 634,
-     "verdict": "pass"
-    },
-    "lean": [
-     {
-      "lib": "FrcMathlib",
-      "module": "FrcMathlib/Gravity",
-      "name": "FRC.Gravity.tilt_bracket",
-      "tier": 2,
-      "ok": true,
-      "page": "lean/ml/Gravity.html#FRC.Gravity.tilt_bracket"
-     }
-    ]
-   },
-   "refs": [
-    "p00148",
-    "p21008",
-    "p21033"
-   ],
-   "text": "The primordial tilt $n_s-1=-\\pi^{2}/\\ln\\Omega=-0.0348$ [approx] at $\\ln\\Omega=283.5$ (the scale import from the measured $\\Lambda$ [planck]), against Planck 2018 $-0.0351\\pm0.0042$ ($+0.07\\sigma$), ACT DR6 $-0.026\\pm0.003$ ($-2.9\\sigma$) and the SPT–Planck–ACT combination $-0.0321\\pm0.0033$ ($-0.8\\sigma$), under $\\Lambda$CDM; $0.24%$ per factor two in $S$; the neighbouring count $\\tfrac12\\ln\\Omega$ excluded at $8.2\\sigma$. Prop. prop:primordial p21060, FrcMathlib{P8}; rests on A8, C18, 00:L8 Gravity.tilt_bracket"
-  },
-  {
-   "paper": "21-grav",
-   "no": 21,
    "rid": "21:P9",
    "key": "p21046",
    "label": "P9",
@@ -69280,25 +69179,24 @@
    "name": null,
    "lean_name": "wrapped_chart_cutoff",
    "statement": "\\textbf{The wrapped chart's cutoff.} The chart's Fourier dual has no character below $k_1=2\\pi/(\\sqrt\\Omega\\,\\ell_P)=\\sqrt{\\pi\\Lambda/3}$ [chart] (Remark~\\ref{rem:anomaly}): $3.3\\times10^{-4}\\,\\mathrm{Mpc^{-1}}$ at the measured $\\Lambda$ \\citep{planck}, no continuous parameter. Read as an isotropic cutoff of the primordial spectrum, the low multipoles fall to $0.13$, $0.44$, $0.78$, $0.94$ of the $\\Lambda$CDM values at $\\ell=2$--$5$ (Sachs--Wolfe [approx]). Confrontation: Planck 2018's low-$\\ell$ temperature spectrum, $\\Delta(-2\\ln L)=+0.3$ against $\\Lambda$CDM over $\\ell=2$--$10$ (cosmic-variance likelihood [approx]), undecided; a spatial identification at this period excluded by the matched-circles bound \\citep{plancktopology}. Falsifier: the low multipoles, in temperature and polarisation (the latter not computed here), at the unwrapped chart's values beyond cosmic variance.",
-   "source": "Rem.~\\ref{rem:anomaly}\\newline \\pywit{gravity}{p21046}{P9}; rests on A1, A8, C14, C18, 00:L8",
+   "source": "Rem.~\\ref{rem:anomaly}\\newline \\pywit{gravity}{p21046}{P9}; rests on A1, A8, C14, C18",
    "page": "21-gravity/index.html#P9",
    "witness": {
     "py": {
      "href": "py/gravity.html#p21046",
      "script": "p21_gravity.py",
-     "line": 662,
+     "line": 669,
      "verdict": "pass"
     },
     "lean": []
    },
    "refs": [
-    "p00148",
     "p21001",
     "p21008",
     "p21033",
     "p21063"
    ],
-   "text": "The wrapped chart's cutoff. The chart's Fourier dual has no character below $k_1=2\\pi/(\\sqrt\\Omega \\ell_P)=\\sqrt{\\pi\\Lambda/3}$ [chart] (Remark rem:anomaly): $3.3\\times10^{-4} \\mathrm{Mpc^{-1}}$ at the measured $\\Lambda$ [planck], no continuous parameter. Read as an isotropic cutoff of the primordial spectrum, the low multipoles fall to $0.13$, $0.44$, $0.78$, $0.94$ of the $\\Lambda$CDM values at $\\ell=2$–$5$ (Sachs–Wolfe [approx]). Confrontation: Planck 2018's low-$\\ell$ temperature spectrum, $\\Delta(-2\\ln L)=+0.3$ against $\\Lambda$CDM over $\\ell=2$–$10$ (cosmic-variance likelihood [approx]), undecided; a spatial identification at this period excluded by the matched-circles bound [plancktopology]. Falsifier: the low multipoles, in temperature and polarisation (the latter not computed here), at the unwrapped chart's values beyond cosmic variance. Rem. rem:anomaly p21046; rests on A1, A8, C14, C18, 00:L8"
+   "text": "The wrapped chart's cutoff. The chart's Fourier dual has no character below $k_1=2\\pi/(\\sqrt\\Omega \\ell_P)=\\sqrt{\\pi\\Lambda/3}$ [chart] (Remark rem:anomaly): $3.3\\times10^{-4} \\mathrm{Mpc^{-1}}$ at the measured $\\Lambda$ [planck], no continuous parameter. Read as an isotropic cutoff of the primordial spectrum, the low multipoles fall to $0.13$, $0.44$, $0.78$, $0.94$ of the $\\Lambda$CDM values at $\\ell=2$–$5$ (Sachs–Wolfe [approx]). Confrontation: Planck 2018's low-$\\ell$ temperature spectrum, $\\Delta(-2\\ln L)=+0.3$ against $\\Lambda$CDM over $\\ell=2$–$10$ (cosmic-variance likelihood [approx]), undecided; a spatial identification at this period excluded by the matched-circles bound [plancktopology]. Falsifier: the low multipoles, in temperature and polarisation (the latter not computed here), at the unwrapped chart's values beyond cosmic variance. Rem. rem:anomaly p21046; rests on A1, A8, C14, C18"
   },
   {
    "paper": "21-grav",
@@ -69355,7 +69253,7 @@
     "py": {
      "href": "py/gravity.html#p21042",
      "script": "p21_gravity.py",
-     "line": 612,
+     "line": 631,
      "verdict": "pass"
     },
     "lean": [
@@ -76903,7 +76801,7 @@
    "paper": "27-fld",
    "no": 27,
    "rid": "27:B7",
-   "key": "p27021",
+   "key": "p27066",
    "label": "B7",
    "block": "B",
    "tag": "D",
@@ -77568,7 +77466,7 @@
    "refs": [
     "p27004",
     "p27011",
-    "p27021"
+    "p27066"
    ],
    "text": "The counts of the simple frame: twelve of the twenty-four generators lie off the blocks, they act as automorphisms of the exterior algebra of the frame, and the sixteen states are one irreducible spinor. Prop. prop:unify; rests on A4, B5, B7 p27053, FrcCore{C9} FRC.Interactions.unification_counts, FRC.Interactions.fifth_direction, FRC.Interactions.offblock_automorphism"
   },
@@ -78429,11 +78327,11 @@
     "p00091",
     "p27011",
     "p27020",
-    "p27021",
     "p27022",
     "p27053",
     "p27054",
-    "p27058"
+    "p27058",
+    "p27066"
    ],
    "text": "A desert to the substrate scale [forced]. The gauge group is the block-diagonal subgroup of the frame of rank five (B10) until the substrate resolves the colour–isospin split; no new gauge boson, vector-like fermion, or extra scalar lies between the electroweak and substrate ($\\sim10^{16}$–$10^{19} $GeV) scales. Falsifier: a $Z'$, $W'$, leptoquark, second Higgs doublet, or compositeness signature. Prop. prop:unify; rests on B1, B5, B6, B7, B10, C8, C9, C10, C16 p27036, FrcCore{P2} FRC.Interactions.one_generation"
   },
@@ -78529,9 +78427,9 @@
     "p00091",
     "p27003",
     "p27006",
-    "p27021",
     "p27047",
-    "p27053"
+    "p27053",
+    "p27066"
    ],
    "text": "The proton is effectively stable at a substrate-scale mass [sector]. The $X,Y$ leptoquarks are the twelve colour–isospin off-block generators. With their mass at the substrate scale (Z1) the lifetime exceeds $10^{45}$ years; the mass is not derived, and the lifetime is the chart's dimensional estimate [chart]. Falsifier: an observed proton decay near $10^{34}$–$10^{35}$ years. Prop. prop:unify; rests on A3, A6, B7, C9, Z1 p27038, FrcCore{P4}, FrcMathlib{P4} FRC.Interactions.unification_counts, Fields.proton_lifetime"
   },
@@ -79290,8 +79188,8 @@
     "p00155",
     "p27004",
     "p27011",
-    "p27021",
-    "p27053"
+    "p27053",
+    "p27066"
    ],
    "text": "One complete generation is the spinor $\\mathbf{16}$ of the rank-five internal frame, so its hypercharges, charges, and anomaly freedom follow and a right-handed neutrino is present, with the simple unification declared (B7), rather than a hypercharge assignment whose anomaly cancellation is a coincidence; given B5, the anomaly cancellation is the imported $\\SO(10)$ fact (A4) evaluated on the declared content. Thm. thm:gen, Prop. prop:unify; rests on B5, B7, C9 p27031, FrcCore{X8} FRC.Interactions.one_generation, FRC.Interactions.offblock_automorphism"
   },
@@ -80890,46 +80788,6 @@
    },
    "refs": [],
    "text": "Derive the two quark phases, the neutrino phase $\\delta_\\nu\\simeq0.48$, which is fitted to the two splittings, and the quark CP phase, or show that they need the residue of $\\Om$. \\Ssec:winding, \\Ssec:neutrino"
-  },
-  {
-   "paper": "28-flav",
-   "no": 28,
-   "rid": "28:V1",
-   "key": "p28043",
-   "label": "V1",
-   "block": "V",
-   "tag": "D",
-   "name": null,
-   "lean_name": null,
-   "statement": "The ledger file \\texttt{frc/ledgers/p28\\_flavour.py} of the \\texttt{finite-ring-space} framework decides the rows of blocks B, C, X, P and the readings of Y and Z: thirty-four checks in eight blocks, each naming the rows it witnesses, the deciding check cited in each row's \\textsf{py} token; its notebook runs one predicate per cell.",
-   "source": "\\S\\ref{sec:repro}",
-   "page": "28-flavour/index.html#V1",
-   "witness": {
-    "py": null,
-    "lean": []
-   },
-   "refs": [],
-   "text": "The ledger file frc/ledgers/p28_flavour.py of the finite-ring-space framework decides the rows of blocks B, C, X, P and the readings of Y and Z: thirty-four checks in eight blocks, each naming the rows it witnesses, the deciding check cited in each row's py token; its notebook runs one predicate per cell. \\Ssec:repro"
-  },
-  {
-   "paper": "28-flav",
-   "no": 28,
-   "rid": "28:V2",
-   "key": "p28044",
-   "label": "V2",
-   "block": "V",
-   "tag": "D",
-   "name": null,
-   "lean_name": null,
-   "statement": "Two kinds per check: \\textsf{EXACT}, an identity decided on the Subject $173$ and its extension, in $\\Q(\\omega)$ or in the rationals with no tolerance (sixteen checks), and \\textsf{CHART}, a reading of the measured masses, mixings and splittings against a rational bound (eighteen checks, labelled [chart]); the Lean declarations of each row are its \\textsf{lean} tokens.",
-   "source": "\\S\\ref{sec:repro}",
-   "page": "28-flavour/index.html#V2",
-   "witness": {
-    "py": null,
-    "lean": []
-   },
-   "refs": [],
-   "text": "Two kinds per check: EXACT, an identity decided on the Subject $173$ and its extension, in $\\Q(\\omega)$ or in the rationals with no tolerance (sixteen checks), and CHART, a reading of the measured masses, mixings and splittings against a rational bound (eighteen checks, labelled [chart]); the Lean declarations of each row are its lean tokens. \\Ssec:repro"
   },
   {
    "paper": "28-flav",
@@ -82999,10 +82857,10 @@
    "key": "p32013",
    "label": "B6",
    "block": "B",
-   "tag": "R",
+   "tag": "D",
    "name": null,
    "lean_name": null,
-   "statement": "The lensing enhancement is the coherence-weighted amplitude, following the bulk-coherent components. Falsifier: a merger lensing peak tracking the shocked gas; the cluster-core residual off the amplitude-sum form over the core's composites is the exposure of the conjecture Y1.",
+   "statement": "The lensing enhancement is the coherence-weighted amplitude, following the bulk-coherent components. Falsifier: a merger lensing peak tracking the shocked gas; its prediction row is P5. The cluster-core residual off the amplitude-sum form over the core's composites is the exposure of the conjecture Y1.",
    "source": "\\S\\ref{sub:bullet}",
    "page": "32-dark/index.html#B6",
    "witness": {
@@ -83010,9 +82868,10 @@
     "lean": []
    },
    "refs": [
+    "p32042",
     "p32048"
    ],
-   "text": "The lensing enhancement is the coherence-weighted amplitude, following the bulk-coherent components. Falsifier: a merger lensing peak tracking the shocked gas; the cluster-core residual off the amplitude-sum form over the core's composites is the exposure of the conjecture Y1. \\Ssub:bullet"
+   "text": "The lensing enhancement is the coherence-weighted amplitude, following the bulk-coherent components. Falsifier: a merger lensing peak tracking the shocked gas; its prediction row is P5. The cluster-core residual off the amplitude-sum form over the core's composites is the exposure of the conjecture Y1. \\Ssub:bullet"
   },
   {
    "paper": "32-dark",
@@ -83936,46 +83795,6 @@
   {
    "paper": "32-dark",
    "no": 32,
-   "rid": "32:V1",
-   "key": "p32044",
-   "label": "V1",
-   "block": "V",
-   "tag": "D",
-   "name": null,
-   "lean_name": null,
-   "statement": "The ledger file \\texttt{frc/ledgers/p32\\_dark.py} of the \\texttt{finite-ring-space} framework decides the rows of blocks C, X, P and the reading of Z: twenty-three checks in eight blocks, each naming the rows it witnesses, the deciding check cited in each row's \\textsf{py} token; its notebook runs one predicate per cell.",
-   "source": "App.~\\ref{app:methods}",
-   "page": "32-dark/index.html#V1",
-   "witness": {
-    "py": null,
-    "lean": []
-   },
-   "refs": [],
-   "text": "The ledger file frc/ledgers/p32_dark.py of the finite-ring-space framework decides the rows of blocks C, X, P and the reading of Z: twenty-three checks in eight blocks, each naming the rows it witnesses, the deciding check cited in each row's py token; its notebook runs one predicate per cell. App. app:methods"
-  },
-  {
-   "paper": "32-dark",
-   "no": 32,
-   "rid": "32:V2",
-   "key": "p32045",
-   "label": "V2",
-   "block": "V",
-   "tag": "D",
-   "name": null,
-   "lean_name": null,
-   "statement": "Two kinds per check: \\textsf{EXACT}, an identity decided in the rationals, $\\Z[i]$, $\\Z[\\omega]$ or $\\F_{p^2}$ with no tolerance (nine checks), and \\textsf{CHART}, a continuum reading or a confrontation with the SPARC tables against a rational bound (fourteen checks, labelled [chart]); the Lean declarations of each row are its \\textsf{lean} tokens.",
-   "source": "App.~\\ref{app:methods}",
-   "page": "32-dark/index.html#V2",
-   "witness": {
-    "py": null,
-    "lean": []
-   },
-   "refs": [],
-   "text": "Two kinds per check: EXACT, an identity decided in the rationals, $\\Z[i]$, $\\Z[\\omega]$ or $\\F_{p^2}$ with no tolerance (nine checks), and CHART, a continuum reading or a confrontation with the SPARC tables against a rational bound (fourteen checks, labelled [chart]); the Lean declarations of each row are its lean tokens. App. app:methods"
-  },
-  {
-   "paper": "32-dark",
-   "no": 32,
    "rid": "32:X1",
    "key": "p32027",
    "label": "X1",
@@ -84878,10 +84697,10 @@
    "key": "p00050",
    "label": "B5",
    "block": "B",
-   "tag": "R",
+   "tag": "D",
    "name": null,
    "lean_name": null,
-   "statement": "The observable is a small residue and stability is its indicator: an observable is a count of the Subject, so a stable colourless object carries a small exact residue (the proton), and decay is frame normalisation toward it. Falsifier: a stable coloured state, a stable state of baryon number one below the proton, or strong or electromagnetic proton decay.",
+   "statement": "The observable is a small residue and stability is its indicator: an observable is a count of the Subject, so a stable colourless object carries a small exact residue (the proton), and decay is frame normalisation toward it. Falsifier: a stable coloured state, a stable state of baryon number one below the proton, or strong or electromagnetic proton decay; its prediction row is P4.",
    "source": "\\S\\ref{sec:residue}; \\href{https://finitering.space/ledger.html#D9}{00:D9}",
    "page": "35-hadrons/index.html#B5",
    "witness": {
@@ -84890,9 +84709,10 @@
    },
    "refs": [
     "p00050",
-    "p00074"
+    "p00074",
+    "p35054"
    ],
-   "text": "The observable is a small residue and stability is its indicator: an observable is a count of the Subject, so a stable colourless object carries a small exact residue (the proton), and decay is frame normalisation toward it. Falsifier: a stable coloured state, a stable state of baryon number one below the proton, or strong or electromagnetic proton decay. \\Ssec:residue; 00:D9"
+   "text": "The observable is a small residue and stability is its indicator: an observable is a count of the Subject, so a stable colourless object carries a small exact residue (the proton), and decay is frame normalisation toward it. Falsifier: a stable coloured state, a stable state of baryon number one below the proton, or strong or electromagnetic proton decay; its prediction row is P4. \\Ssec:residue; 00:D9"
   },
   {
    "paper": "35-hadr",
@@ -88745,26 +88565,6 @@
   {
    "paper": "38-s13",
    "no": 38,
-   "rid": "38:D4",
-   "key": "p38028",
-   "label": "D4",
-   "block": "D",
-   "tag": "R",
-   "name": null,
-   "lean_name": null,
-   "statement": "The photon travels scales: absorption is the completed decoherence cascade; nothing crosses the Observer.",
-   "source": "\\S\\ref{sec:meridians}",
-   "page": "38-s13/index.html#D4",
-   "witness": {
-    "py": null,
-    "lean": []
-   },
-   "refs": [],
-   "text": "The photon travels scales: absorption is the completed decoherence cascade; nothing crosses the Observer. \\Ssec:meridians"
-  },
-  {
-   "paper": "38-s13",
-   "no": 38,
    "rid": "38:D5",
    "key": "p38029",
    "label": "D5",
@@ -89156,6 +88956,34 @@
     "p38045"
    ],
    "text": "The registration floor $a_{0}=cH_{0}/2\\pi$, read from the pair's $\\kap$-free per-chronon leak rate (C11): parameter-free, tracking $H(z)$. Falsifier: a measured floor off $cH_{0}/2\\pi$ beyond the $H_{0}$ uncertainty, or one not tracking $H(z)$ (\\Ssec:predictions, item 5; the dark sector's L1). \\Ssec:predictions p38049, FrcMathlib{P1}; rests on C10, C11, 00:L1 S13.floor_value, S13.running_floor"
+  },
+  {
+   "paper": "38-s13",
+   "no": 38,
+   "rid": "38:P2",
+   "key": "p38055",
+   "label": "P2",
+   "block": "P",
+   "tag": "T",
+   "name": null,
+   "lean_name": "past_cone_registration",
+   "statement": "Registration on the past cone (the master's D13): at the pair $(13,233)$ the row of lookback $k$ registers the cell's drive state at $\\chron-k$, the label $k\\,\\gen^{\\chron-k}$, one chronon of lookback per row (B1). Falsifier: a registration on the direct branch whose value is not the drive state at $\\chron-k$, or a registration off the past cone.",
+   "source": "\\S\\ref{sec:sky}; rests on B1\\newline \\pywit{s13}{p38055}{P2}",
+   "page": "38-s13/index.html#P2",
+   "witness": {
+    "py": {
+     "href": "py/s13.html#p38055",
+     "script": "p38_s13.py",
+     "line": 291,
+     "verdict": "pass"
+    },
+    "lean": []
+   },
+   "refs": [
+    "p38009",
+    "p38037"
+   ],
+   "text": "Registration on the past cone (the master's D13): at the pair $(13,233)$ the row of lookback $k$ registers the cell's drive state at $\\chron-k$, the label $k \\gen^{\\chron-k}$, one chronon of lookback per row (B1). Falsifier: a registration on the direct branch whose value is not the drive state at $\\chron-k$, or a registration off the past cone. \\Ssec:sky; rests on B1 p38055"
   },
   {
    "paper": "38-s13",

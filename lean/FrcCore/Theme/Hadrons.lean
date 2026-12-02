@@ -150,7 +150,7 @@ def weyl : LP :=
     (lpAdd [(0, -1, 1)] (lpNeg [(1, 1, 1)]))
   lpMul d db
 
-/-- `6 E[χ^a χ̄^b]`: the constant term of `|Δ|² χ^a χ̄^b` (the Weyl integration formula; the Haar moment is one sixth). -/
+/-- `6 E[χ^a χ̄^b]`: the constant term of `|Δ|² χ^a χ̄^b` (six times the singlet multiplicity of `𝟛^a ⊗ 𝟛̄^b`, an integer; the compact group's moment is its chart). -/
 def moment6 (a b : Nat) : Int := ct (lpMul (lpMul weyl (lpPow chi a)) (lpPow chib b))
 
 /-- 35:C14 — the classical count of the adjoint channel, as moments of `SU(3)` by the Weyl constant term:

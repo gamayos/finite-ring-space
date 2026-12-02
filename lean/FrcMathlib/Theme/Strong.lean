@@ -19,7 +19,7 @@ metric (no ergoregion at `O(a)`), and the `O(a²)` ergosurface `r⁴e^{−4/r} =
 `0 < a < 1`, growing with the spin. The crossover: the
 registration root `η` of `wη² − 2η + w = 0` in `(0, 1)`, the crossover squeezed between its deep and Newtonian
 limits, the Tully–Fisher algebra (21:C19, P4, X2); the discriminant `0.051` at `g_N = 5a₀` against the simple
-interpolant (21:P4). The primordial fixed point `n_s = 1` (21:C18; the tilt at `283.5` is `Chart.tilt_ledger`).
+interpolant (21:P4). The primordial fixed point `n_s = 1` (21:C18).
 The dispersion symbol and the locked sum on `ℂ` (21:C15, C1). The series: the exponential reading composes and the
 isotropic Schwarzschild factor is `e^{−2 artanh(U/2)}` (21:C11); the post-Newtonian Taylor brackets (21:C8, P6); the
 preferred-frame scale `1/√Ω` at `1.3 × 10¹²³` (21:P2, C10); cardinality dilution (21:X8, C5). Classical (tier 2) on

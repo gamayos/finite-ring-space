@@ -7,7 +7,7 @@ accretion efficiency, the operational cut and the capacity ratio, the echo facto
 and the crossover (the root η against e^{−√x}, the crossover's slopes, the Tully–Fisher deep limit, the RAR identity,
 the discriminant against the simple interpolant), the turnaround radius, the preferred-frame scale, the gravitomagnetic
 dipole's Lense–Thirring rate and the ergosurface, the radiative dispersion and the helicity, the two readings of the nonlinear completion, the
-2PN periastron excess of PSR J0737−3039, the tilt and the scale-path probe, the wrapped chart's cutoff (the fundamental
+2PN periastron excess of PSR J0737−3039, the wrapped chart's cutoff (the fundamental
 wavenumber from Λ, the Sachs–Wolfe shares of the low multipoles against Planck 2018's spectrum, S_1/2 of the expectation spectrum
 and the expectation of the statistic, the torus inradius; 21:P9), the seeded Kuramoto chain of the
 flux-conservation lemma, and the ringdown of the exponential reading (the eikonal pair and the ℓ = 2 mode of the chart's wave
@@ -21,7 +21,7 @@ import random
 from frc import chart as C
 from frc import relaxation as RX
 
-LN_OMEGA = float(C.LN_OMEGA)                       # the ledger's ln Ω (00:A7, 00:L8)
+LN_OMEGA = float(C.LN_OMEGA)                       # the ledger's ln Ω (00:A7)
 OMEGA = math.exp(LN_OMEGA)                         # Ω on the chart, 1.3 × 10¹²³
 G_SI, MSUN, MPC_M = 6.674e-11, 1.989e30, float(C.MPC_KM) * 1e3
 A0_FIT, A0_SYST = float(C.A0_FIT[0]), float(C.A0_FIT[1])
@@ -466,21 +466,6 @@ def periastron_excess(M_solar=2.5871, Pb=8834.535, ecc=0.0878):
     p_slr = a * (1 - ecc ** 2)
     Up = G_SI * M / (c ** 2 * p_slr)
     return Up, Up * (2 + ecc ** 2 / 2) / 6.0
-
-
-# ---- the primordial tilt (21:C18, P8) ---------------------------------------------------------------------------------------
-def tilt():
-    return C.tilt()
-
-
-def tilt_sensitivity():
-    """The tilt's sensitivity to the count: d(ln ln Ω) per factor two in S is ln 2/ln Ω = 0.244 % at 283.5 (21:P8)."""
-    return math.log(2.0) / LN_OMEGA
-
-
-def scale_path_probe(K):
-    """K² λ₁ with λ₁ = 4 sin²(π/(2(K + 1))), the first eigenvalue of the finite scale-path Laplacian, against π²."""
-    return K * K * 4 * math.sin(math.pi / (2 * (K + 1))) ** 2
 
 
 # ---- the wrapped chart's cutoff (21:P9) --------------------------------------------------------------------------------------

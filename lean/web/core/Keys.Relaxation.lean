@@ -6445,6 +6445,13 @@ prime shell, with no axioms:
   the return chain; the returns below `T ≥ 1` are `0` and the multiples of the first return, `⌊(T − 1)/T_def⌋ + 1`
   (`FRC.Drift.return_iff`), and the leakage is the rest. The count of multiples is pinned without division first
   (`count_multiples_spec`: `T ≤ c · d < T + d`), then read through `FRC.Nat.div_unique`.
+* `cycleReading`, `full_cycle_reading`, `distinct_powers`, `full_cycle_13`, `full_cycle_173`, `full_cycle_30089`,
+  `start_dependent_13`, `start_dependent_173` — the full-cycle reading of the primordial spectrum (21:C18; 1–2 December
+  2026). On every shell, for a generator `g` (its `p − 1` powers distinct, `g` invertible) and any invertible starting
+  unit, the count of the chronons of one drive cycle at which the unit lies in a window is the number of units in the
+  window: `n ↦ x·gⁿ mod p` permutes the units (`FRC.Grav.nsum_perm`). The distinct powers follow from a scan with no
+  return to `1` below `p − 1` (`noReturn`). The laboratory Subjects `13`, `173`, `30089` instantiate it with their
+  symmetric windows; with the generator fixed, a quarter-cycle reading depends on the starting unit (`13`, `173`).
 -/
 
 namespace FRC.Static
@@ -6643,6 +6650,152 @@ theorem leakage_eq (L a T : Nat) (hL : 0 < L) (hT : 1 ≤ T) :
   calc leakage L a T = leakage L a T + returns L a T - returns L a T := (FRC.Nat.add_sub_cancel _ _).symm
     _ = T - returns L a T := by rw [e]
 
+/-! ## The full-cycle reading (21:C18) -/
+
+/-- The count of the chronons `n < m` at which the unit `x`, driven by `g`, lies in the window `w` on the shell `p`:
+`#{n < m : w (x·gⁿ mod p)}`. -/
+def cycleReading (p g m : Nat) (w : Nat → Bool) (x : Nat) : Nat :=
+  natCount (fun n => w ((x * g ^ n) % p) = true) m
+
+/-- The symmetric window `0 < y ≤ q` or `p − q ≤ y < p` of the shell `p`. -/
+def symWindow (p q y : Nat) : Bool := decide (0 < y ∧ (y ≤ q ∨ p - q ≤ y))
+
+/-- Cancelling an invertible factor modulo `p`: `y·x ≡ 1` gives `y·(x·a) ≡ a`. -/
+theorem cancel_mod {p x y : Nat} (hp : 0 < p) (hyx : y * x % p = 1) (a : Nat) : y * (x * a) % p = a % p := by
+  rw [← FRC.Nat.mul_assoc, FRC.Nat.mul_mod_left' (y * x) a p hp, hyx, Nat.one_mul]
+
+/-- A power of an invertible residue is invertible: `h·g ≡ 1` gives `hⁿ·gⁿ ≡ 1`. -/
+theorem pow_inv_mod {p g h : Nat} (hp : 1 < p) (hhg : h * g % p = 1) : ∀ n, h ^ n * g ^ n % p = 1
+  | 0 => FRC.Nat.mod_eq_of_lt hp
+  | n + 1 => by
+    have p0 : 0 < p := Nat.lt_trans Nat.zero_lt_one hp
+    have e : h ^ (n + 1) * g ^ (n + 1) = (h ^ n * g ^ n) * (h * g) := by
+      rw [FRC.Nat.pow_succ', FRC.Nat.pow_succ', FRC.Nat.mul_assoc, FRC.Nat.mul_assoc,
+        FRC.Nat.mul_left_comm h (g ^ n) g]
+    rw [e, FRC.Nat.mul_mod _ _ p p0, pow_inv_mod hp hhg n, hhg, Nat.one_mul]
+    exact FRC.Nat.mod_eq_of_lt hp
+
+/-- 21:C18 on every shell: for a generator `g` of the unit cycle (its `p − 1` powers distinct modulo `p`, `g`
+invertible) and any invertible starting unit `x`, the reading over the full drive cycle counts the units of the window,
+the same from every starting unit: `#{n < p − 1 : w (x·gⁿ mod p)} = #{y < p − 1 : w (y + 1)}`. -/
+theorem full_cycle_reading (p g x : Nat) (w : Nat → Bool) (hp : 1 < p)
+    (hx : ∃ y, y * x % p = 1) (hg : ∃ h, h * g % p = 1)
+    (hord : ∀ i j, i < p - 1 → j < p - 1 → g ^ i % p = g ^ j % p → i = j) :
+    cycleReading p g (p - 1) w x = natCount (fun y => w (y + 1) = true) (p - 1) := by
+  have p0 : 0 < p := Nat.lt_trans Nat.zero_lt_one hp
+  match hx, hg with
+  | ⟨y, hyx⟩, ⟨h, hhg⟩ =>
+    -- the residue x·gⁿ mod p is never 0
+    have hnz : ∀ n, x * g ^ n % p ≠ 0 := fun n hz => by
+      have h1 : (y * h ^ n) * (x * g ^ n) % p = 1 := by
+        have e : (y * h ^ n) * (x * g ^ n) = (y * x) * (h ^ n * g ^ n) := by
+          rw [FRC.Nat.mul_assoc, FRC.Nat.mul_assoc, FRC.Nat.mul_left_comm (h ^ n) x (g ^ n)]
+        rw [e, FRC.Nat.mul_mod _ _ p p0, hyx, pow_inv_mod hp hhg n, Nat.one_mul]
+        exact FRC.Nat.mod_eq_of_lt hp
+      rw [FRC.Nat.mul_mod _ _ p p0, hz, Nat.mul_zero] at h1
+      exact Nat.noConfusion h1
+    let σ : Nat → Nat := fun n => x * g ^ n % p - 1
+    have hσ : ∀ n, σ n + 1 = x * g ^ n % p := fun n =>
+      FRC.Nat.sub_add_cancel (Nat.pos_of_ne_zero (hnz n))
+    have hlt : ∀ j, j < p - 1 → σ j < p - 1 := fun j _ =>
+      FRC.Nat.sub_lt_of_lt_add (by rw [Nat.add_comm, FRC.Nat.sub_add_cancel (Nat.le_of_lt hp)]; exact Nat.mod_lt _ p0)
+        (Nat.pos_of_ne_zero (hnz j))
+    have hinj : ∀ i j, i < p - 1 → j < p - 1 → σ i = σ j → i = j := fun i j hi hj e => by
+      have e1 : x * g ^ i % p = x * g ^ j % p := by rw [← hσ i, ← hσ j, e]
+      apply hord i j hi hj
+      rw [← cancel_mod p0 hyx (g ^ i), ← cancel_mod p0 hyx (g ^ j), FRC.Nat.mul_mod y (x * g ^ i) p p0,
+        FRC.Nat.mul_mod y (x * g ^ j) p p0, e1]
+    have c1 : cycleReading p g (p - 1) w x = natCount (fun n => w (σ n + 1) = true) (p - 1) :=
+      natCount_congr _ _ (p - 1) (fun n _ => by rw [hσ n])
+    rw [c1, FRC.Grav.natCount_eq_nsum, FRC.Grav.natCount_eq_nsum]
+    exact FRC.Grav.nsum_perm (fun y => if w (y + 1) = true then 1 else 0) σ (p - 1) hlt hinj
+
+
+/-- The scan of `k` successive residues `c, c·g, c·g², …` modulo `p`: `true` when none is `1`. -/
+def noReturn (p g : Nat) : Nat → Nat → Bool
+  | 0, _ => true
+  | k + 1, c => if c % p = 1 then false else noReturn p g k (c * g % p)
+
+theorem noReturn_spec (p g : Nat) (hp : 0 < p) : ∀ k c, noReturn p g k c = true → ∀ i, i < k → c * g ^ i % p ≠ 1
+  | 0, _, _, i, hi => absurd hi (Nat.not_lt_zero i)
+  | k + 1, c, h, i, hi => by
+    match Nat.decEq (c % p) 1 with
+    | isTrue e1 =>
+      have h0 : noReturn p g (k + 1) c = false := ite_eq_left e1
+      rw [h0] at h; exact Bool.noConfusion h
+    | isFalse e1 =>
+      have h0 : noReturn p g (k + 1) c = noReturn p g k (c * g % p) := ite_eq_right e1
+      rw [h0] at h
+      match i with
+      | 0 => intro e; rw [Nat.pow_zero, Nat.mul_one] at e; exact e1 e
+      | i + 1 =>
+        intro e
+        apply noReturn_spec p g hp k (c * g % p) h i (Nat.lt_of_succ_lt_succ hi)
+        rw [FRC.Nat.mod_mul_mod _ _ p hp, FRC.Nat.mul_assoc,
+          show g * g ^ i = g ^ (i + 1) by rw [FRC.Nat.pow_succ', Nat.mul_comm]]
+        exact e
+
+/-- A generator from the scan: if `g` is invertible modulo `p` and none of `g¹, …, g^{p−2}` is `1`, the `p − 1` powers
+`g⁰, …, g^{p−2}` are distinct modulo `p`. -/
+theorem distinct_powers (p g h : Nat) (hp : 1 < p) (hhg : h * g % p = 1) (hs : noReturn p g (p - 2) (g % p) = true) :
+    ∀ i j, i < p - 1 → j < p - 1 → g ^ i % p = g ^ j % p → i = j := by
+  have p0 : 0 < p := Nat.lt_trans Nat.zero_lt_one hp
+  have hp1 : p - 1 = 1 + (p - 2) := by
+    have e : 1 + (p - 2) + 1 = p := by rw [Nat.add_comm 1 (p - 2)]; exact FRC.Nat.sub_add_cancel hp
+    have c := FRC.Nat.add_sub_cancel (1 + (p - 2)) 1
+    rw [e] at c; exact c
+  have key : ∀ i j, i < j → j < p - 1 → g ^ i % p = g ^ j % p → False := fun i j hij hj e => by
+    have h1j : 1 ≤ j - i := FRC.Nat.le_sub_of_add_le (by rw [Nat.add_comm]; exact Nat.succ_le_of_lt hij)
+    have hd : j = i + ((j - i - 1) + 1) := by
+      rw [FRC.Nat.sub_add_cancel h1j, FRC.Nat.add_sub_of_le (Nat.le_of_lt hij)]
+    have e2 : g ^ ((j - i - 1) + 1) % p = 1 := by
+      have c := cancel_mod (x := g ^ i) (y := h ^ i) p0 (pow_inv_mod hp hhg i) (g ^ ((j - i - 1) + 1))
+      rw [← FRC.Nat.pow_add, ← hd, FRC.Nat.mul_mod (h ^ i) (g ^ j) p p0, ← e, ← FRC.Nat.mul_mod (h ^ i) (g ^ i) p p0,
+        pow_inv_mod hp hhg i] at c
+      exact c.symm
+    have hj1 : j < 1 + (p - 2) := hp1 ▸ hj
+    have hlt : j - i - 1 < p - 2 :=
+      Nat.lt_of_le_of_lt (Nat.sub_le_sub_right (Nat.sub_le j i) 1)
+        (FRC.Nat.sub_lt_of_lt_add hj1 (Nat.le_trans h1j (Nat.sub_le j i)))
+    apply noReturn_spec p g p0 (p - 2) (g % p) hs (j - i - 1) hlt
+    rw [FRC.Nat.mod_mul_mod _ _ p p0, show g * g ^ (j - i - 1) = g ^ (j - i - 1 + 1) by rw [FRC.Nat.pow_succ', Nat.mul_comm]]
+    exact e2
+  intro i j hi hj e
+  match Nat.lt_trichotomy i j with
+  | Or.inl h1 => exact (key i j h1 hj e).elim
+  | Or.inr (Or.inl h1) => exact h1
+  | Or.inr (Or.inr h1) => exact (key j i h1 hi e.symm).elim
+
+
+/-- The generator scan of `3` on `30089`: none of `3¹, …, 3^{30087}` is `1` modulo `30089`. -/
+theorem gen_30089 : noReturn 30089 3 30087 (3 % 30089) = true := by decide +kernel
+/-- The symmetric window `|y| ≤ 173` of `30089` holds `346` units. -/
+theorem window_30089 : natCount (fun y => symWindow 30089 173 (y + 1) = true) 30088 = 346 := by decide +kernel
+/-- 21:C18 at `13` (`g = 2`) — with the frame's generator fixed, a reading over a quarter cycle (`3` chronons)
+of the window `|y| ≤ 3` meets it twice from the unit `1` and once from the unit `2`. -/
+theorem start_dependent_13 : cycleReading 13 2 3 (symWindow 13 3) 1 = 2 ∧ cycleReading 13 2 3 (symWindow 13 3) 2 = 1 := by decide
+/-- 21:C18 at `173` (`g = 2`) — over a quarter cycle (`43` chronons) the window `|y| ≤ 13` is met `11` times from
+the unit `1` and `10` times from the unit `2`. -/
+theorem start_dependent_173 : cycleReading 173 2 43 (symWindow 173 13) 1 = 11 ∧ cycleReading 173 2 43 (symWindow 173 13) 2 = 10 := by decide
+
+
+/-- 21:C18 at `30089` (`g = 3`) — the full-cycle reading of the window `|y| ≤ 173` is `346` from every unit, by
+`full_cycle_reading`. -/
+theorem full_cycle_30089 (x : Nat) (hx : ∃ y, y * x % 30089 = 1) :
+    cycleReading 30089 3 30088 (symWindow 30089 173) x = 346 :=
+  (full_cycle_reading 30089 3 x _ (by decide) hx ⟨10030, by decide⟩
+    (distinct_powers 30089 3 10030 (by decide) (by decide) gen_30089)).trans window_30089
+/-- 21:C18 at `173` (`g = 2`) — the full-cycle reading of the window `|y| ≤ 13` is `26` from every unit. -/
+theorem full_cycle_173 (x : Nat) (hx : ∃ y, y * x % 173 = 1) :
+    cycleReading 173 2 172 (symWindow 173 13) x = 26 :=
+  (full_cycle_reading 173 2 x _ (by decide) hx ⟨87, by decide⟩
+    (distinct_powers 173 2 87 (by decide) (by decide) (by decide +kernel))).trans (by decide +kernel)
+/-- 21:C18 at `13` (`g = 2`) — the full-cycle reading of the window `|y| ≤ 3` is `6` from every unit. -/
+theorem full_cycle_13 (x : Nat) (hx : ∃ y, y * x % 13 = 1) :
+    cycleReading 13 2 12 (symWindow 13 3) x = 6 :=
+  (full_cycle_reading 13 2 x _ (by decide) hx ⟨7, by decide⟩
+    (distinct_powers 13 2 7 (by decide) (by decide) (by decide))).trans (by decide)
+
 end FRC.Static
 
 /-! FrcCore/Keys/Relaxation.lean -/
@@ -6679,6 +6832,9 @@ theorem p21026 : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Sh
 /-- p21027 — 21:C12. The exact static profile in cut form: on an equitable radial partition a static locked exterior exists exactly where the enclosed demand is within the capacity of every cut, $Q_r\le\varkappa A_r$ (the condition necessary on every chart), and ends at the first cut that fails, the slip core ($\sqrt{m/30}\le r_*\le\lceil\sqrt{m/12}\,\rceil$ on the graph balls at unit capacity, $r_*=\sqrt{Gm}$ in the isotropic chart with $4\pi r^{2}$ its [chart] reading); horizonless, operationally black at $r_f=r_s/\ln\Omega$ [chart], the operational cut the outermost cut whose composed rate (the product of the per-cell ratios of counts) registers no tick in a window of $\lfloor\sqrt\Omega\rfloor$ far ticks, the window registering $\lfloor P\lfloor\sqrt\Omega\rfloor\rfloor$ ticks of a clock of rate $P$ (the readout of B12), a count decided on the laboratory Carrier, the first cut outside it registering exactly one tick when $2M\le r_f(r_f+1)$; the $r_f$-anchored claims stated in the substrate coordinate, $r_*<r_f<M$ for $M>(\ln\Omega/2)^{2}$ Planck masses. -/
 theorem p21027 : (∀ (κ : Nat) (A Q : Nat → Nat), (∃ t, FRC.Static.Static κ A Q t) ↔ ∀ (r : Nat), Q r ≤ κ * A r) ∧ (∀ (κ : Nat) (A Q : Nat → Nat) (r : Nat), κ * A r < Q r → ¬∃ t, FRC.Static.Static κ A Q t) ∧ (∀ (κ m r : Nat), m ≤ (12 : Nat) * κ * (r * r) → m ≤ κ * FRC.Static.cutArea r) ∧ (∀ (κ m r : Nat), (1 : Nat) ≤ r → (30 : Nat) * κ * (r * r) < m → κ * FRC.Static.cutArea r < m) ∧ ((10000 : Nat) ≤ (1 : Nat) * FRC.Static.cutArea (29 : Nat) ∧ (1 : Nat) * FRC.Static.cutArea (28 : Nat) < (10000 : Nat)) ∧ (∀ (L M : Nat), L * L < (4 : Nat) * M → (2 : Nat) < L → (0 : Nat) < M → L * L * M < (2 : Nat) * M * ((2 : Nat) * M) ∧ (2 : Nat) * M < L * M) ∧ (∀ (a b H : Nat), (0 : Nat) < b → (FRC.Relaxation.clockTicks a b H = (0 : Nat) ↔ a * H < b)) ∧ ∀ (a b H q M : Nat), M < q → (2 : Nat) * M ≤ q → a * H < b → b * (q - M) ≤ a * q * H → FRC.Relaxation.clockTicks (a * q) (b * (q - M)) H = (1 : Nat) :=
   And.intro @FRC.Static.static_iff (And.intro @FRC.Static.slip_of_exceeds (And.intro @FRC.Static.exterior_of_sq (And.intro @FRC.Static.slip_of_sq (And.intro @FRC.Static.slip_instance (And.intro @FRC.Drift.cut_ordering (And.intro @FRC.Relaxation.no_tick_iff (@FRC.Relaxation.one_tick_outside)))))))
+/-- p21033 — 21:C18. The primordial spectrum: a reading over the full drive cycle meets every set of units equally often from every starting unit, so it is scale-free, $n_s=1$, the scale-dilation fixed point; with the generator fixed, a reading over less than a cycle depends on its starting unit. Confrontation: the measured red tilt, $n_s-1=-0.0351\pm0.0042$ (Planck 2018 \citep{planck}, $8.4\sigma$ from zero under $\Lambda$CDM), its source open (the master's Y11); the wrapped chart's cutoff at the low multipoles (P9). -/
+theorem p21033 : (∀ (p g x : Nat) (w : Nat → Bool), (1 : Nat) < p → (∃ y, y * x % p = (1 : Nat)) → (∃ h, h * g % p = (1 : Nat)) → (∀ (i j : Nat), i < p - (1 : Nat) → j < p - (1 : Nat) → g ^ i % p = g ^ j % p → i = j) → FRC.Static.cycleReading p g (p - (1 : Nat)) w x = FRC.Shell.Frame.natCount (fun y => w (y + (1 : Nat)) = true) (p - (1 : Nat))) ∧ (∀ (x : Nat), (∃ y, y * x % (13 : Nat) = (1 : Nat)) → FRC.Static.cycleReading (13 : Nat) (2 : Nat) (12 : Nat) (FRC.Static.symWindow (13 : Nat) (3 : Nat)) x = (6 : Nat)) ∧ (∀ (x : Nat), (∃ y, y * x % (173 : Nat) = (1 : Nat)) → FRC.Static.cycleReading (173 : Nat) (2 : Nat) (172 : Nat) (FRC.Static.symWindow (173 : Nat) (13 : Nat)) x = (26 : Nat)) ∧ (∀ (x : Nat), (∃ y, y * x % (30089 : Nat) = (1 : Nat)) → FRC.Static.cycleReading (30089 : Nat) (3 : Nat) (30088 : Nat) (FRC.Static.symWindow (30089 : Nat) (173 : Nat)) x = (346 : Nat)) ∧ (FRC.Static.cycleReading (13 : Nat) (2 : Nat) (3 : Nat) (FRC.Static.symWindow (13 : Nat) (3 : Nat)) (1 : Nat) = (2 : Nat) ∧ FRC.Static.cycleReading (13 : Nat) (2 : Nat) (3 : Nat) (FRC.Static.symWindow (13 : Nat) (3 : Nat)) (2 : Nat) = (1 : Nat)) ∧ FRC.Static.cycleReading (173 : Nat) (2 : Nat) (43 : Nat) (FRC.Static.symWindow (173 : Nat) (13 : Nat)) (1 : Nat) = (11 : Nat) ∧ FRC.Static.cycleReading (173 : Nat) (2 : Nat) (43 : Nat) (FRC.Static.symWindow (173 : Nat) (13 : Nat)) (2 : Nat) = (10 : Nat) :=
+  And.intro @FRC.Static.full_cycle_reading (And.intro @FRC.Static.full_cycle_13 (And.intro @FRC.Static.full_cycle_173 (And.intro @FRC.Static.full_cycle_30089 (And.intro @FRC.Static.start_dependent_13 (@FRC.Static.start_dependent_173)))))
 /-- p21036 — 21:C21. The defect chain: relative-cycle defect with exact recurrence; the compression identity (relaxation $=$ unresolved leakage, recurrence retained), the leakage over a window counted as the chronons at which the registered outcome fails to close; the pair-tally current (the current $z-z^{-1}$ derived, the sine its chart, conditional on channel unity); binding bookkeeping decided --- substrate winding sources the field, the defect registered-side, $\eta_{\mathrm{Nordtvedt}}=0$ on that bookkeeping, the three coefficients of a bound composite not derived separately. -/
 theorem p21036 : (∀ (L a t : Nat), (0 : Nat) < L → (t * a % L = (0 : Nat) ↔ FRC.Drift.firstReturn L a ∣ t)) ∧ ((420 / 28 : Nat) = (15 : Nat) ∧ (420 / 60 : Nat) = (7 : Nat) ∧ (420 : Nat) % (28 : Nat) = (0 : Nat) ∧ (420 : Nat) % (60 : Nat) = (0 : Nat) ∧ (60 : Nat) % (4 : Nat) = (0 : Nat) ∧ (28 : Nat) % (4 : Nat) = (0 : Nat) ∧ ((15 : Nat) - (7 : Nat)) % (420 : Nat) = (8 : Nat) ∧ FRC.Drift.firstReturn (105 : Nat) (8 : Nat) = (105 : Nat) ∧ FRC.Drift.firstReturn (420 : Nat) (8 : Nat) = (105 : Nat)) ∧ (∀ {p : Nat} [FRC.Pos p] (z w : FRC.Shell p), z * w = (1 : FRC.Shell p) → (z + -w) * (z + -w) = -(((1 : FRC.Shell p) + (1 : FRC.Shell p) + -z + -w) * ((1 : FRC.Shell p) + (1 : FRC.Shell p) + z + w))) ∧ (∀ {p : Nat} [FRC.Pos p] (n : Nat), (0 : Nat) < n → ∀ (P f : Nat → FRC.Shell p), (∀ (x : Nat), P x * P x = P x) → FRC.Shell.sumRange (fun x => P x * (P ((x + (1 : Nat)) % n) * f ((x + (1 : Nat)) % n) * (P ((x + (1 : Nat)) % n) * f ((x + (1 : Nat)) % n)))) n + FRC.Shell.sumRange (fun x => ((1 : FRC.Shell p) + -P x) * (P ((x + (1 : Nat)) % n) * f ((x + (1 : Nat)) % n) * (P ((x + (1 : Nat)) % n) * f ((x + (1 : Nat)) % n)))) n = FRC.Shell.sumRange (fun x => P x * (f x * f x)) n) ∧ (∀ (L a T : Nat), FRC.Static.leakage L a T + FRC.Static.returns L a T = T) ∧ ∀ (L a T : Nat), (0 : Nat) < L → (1 : Nat) ≤ T → FRC.Static.leakage L a T = T - ((T - (1 : Nat)) / FRC.Drift.firstReturn L a + (1 : Nat)) :=
   And.intro @FRC.Drift.return_iff (And.intro @FRC.Drift.defect_instance (And.intro @FRC.Drift.pair_tally (And.intro @FRC.Drift.compression (And.intro @FRC.Static.leakage_add_returns (@FRC.Static.leakage_eq)))))
@@ -6712,6 +6868,7 @@ end FRC.Ledger
 #print axioms FRC.Ledger.p21024
 #print axioms FRC.Ledger.p21026
 #print axioms FRC.Ledger.p21027
+#print axioms FRC.Ledger.p21033
 #print axioms FRC.Ledger.p21036
 #print axioms FRC.Ledger.p21037
 #print axioms FRC.Ledger.p21044

@@ -3,7 +3,7 @@
  "tree": "7-spacetime-20261027",
  "title": "Emergent Lorentzian Spacetime over Finite Holographic Substrate",
  "doi": "https://doi.org/10.20944/preprints202611.0720.v1",
- "generated": "21 November 2026",
+ "generated": "1 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -219,8 +219,8 @@
     },
     {
      "label": "A27",
-     "predicate": "Observation is the Hopf section: the Subject registers its past cone through the cone chart, one chronon of lookback per station. Falsifier: a registration off the past cone.",
-     "tag": "R",
+     "predicate": "Observation is the Hopf section: the Subject registers its past cone through the cone chart, one chronon of lookback per station. Falsifier: a registration off the past cone; its prediction row is 38-s13's P2.",
+     "tag": "D",
      "source": "Real.~\\ref{real:carried}(ii); \\citep{akhtman2026s13}; \\href{https://finitering.space/ledger.html#D13}{00:D13}",
      "key": "p00140",
      "name": null

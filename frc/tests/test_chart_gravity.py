@@ -1,7 +1,6 @@
 """frc/chart_gravity.py (the chart theme; 21-gravity): the chart readings against closed forms and known constants — the
 lattice Green's function against Watson's constant and G(1) = G(0) − 1/6, the deflection against 4Gm/b, the photon
-sphere and the ISCO against their closed forms, the operational cut against the scale import, the tilt against the
-chart theme, the Kuramoto chain's quiet run against its exact fixed point."""
+sphere and the ISCO against their closed forms, the operational cut against the scale import, the Kuramoto chain's quiet run against its exact fixed point."""
 import math
 import unittest
 
@@ -46,9 +45,8 @@ class StrongFieldTest(unittest.TestCase):
 
 
 class FloorTest(unittest.TestCase):
-    def test_floor_tilt_and_crossover(self):
+    def test_floor_and_crossover(self):
         self.assertAlmostEqual(CG.floor(), float(C.floor()), places=20)
-        self.assertAlmostEqual(CG.tilt(), -math.pi ** 2 / 283.5, places=12)
         self.assertAlmostEqual(CG.ratio(1e-4) * math.sqrt(1e-4), 1.0, delta=0.01)   # deep: ratio ≈ 1/√x
         self.assertAlmostEqual(CG.loglog_slope(1e-8), 0.5, places=3)
         r, nu, d = CG.interpolant_discriminant(5.0)
@@ -59,7 +57,6 @@ class FloorTest(unittest.TestCase):
         drag = CG.dragging_field(J=0.5, r=4.0)
         self.assertAlmostEqual(drag['axis'], 2 * 0.5 / 64, delta=1e-7)
         self.assertAlmostEqual(drag['equator'], -0.5 / 64, delta=1e-7)
-        self.assertAlmostEqual(CG.tilt_sensitivity(), math.log(2) / 283.5, places=6)
         u0, floor, bound, low = CG.horizonless()
         self.assertLess(u0, bound); self.assertGreater(floor, 0); self.assertAlmostEqual(low, floor, places=12)
         self.assertAlmostEqual(u0, 2.622, delta=0.002)

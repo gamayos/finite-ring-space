@@ -854,7 +854,6 @@ import FrcMathlib
 #print axioms FRC.Gravity.dft
 #print axioms FRC.Gravity.central_difference_adjoint
 #print axioms FRC.Gravity.shift_theorem
-#print axioms FRC.Gravity.tilt_bracket
 #print axioms FRC.Gravity.floor_value
 #print axioms FRC.Gravity.running_floor
 #print axioms FRC.Gravity.finite_substrate
@@ -881,7 +880,6 @@ import FrcMathlib
 #print axioms FRC.Gravity.weakness_gravity_cardinality_dilution
 #print axioms FRC.Gravity.strong_field_signatures
 #print axioms FRC.Gravity.floor_surface_signatures
-#print axioms FRC.Gravity.primordial_tilt
 #print axioms FRC.Gravity.preferred_frame_effects
 #print axioms FRC.Gravity.weak_acceleration_floor
 #print axioms FRC.Gravity.radial_acceleration_relation
@@ -969,7 +967,6 @@ import FrcMathlib
 #print axioms FRC.LedgerML.p00087
 #print axioms FRC.LedgerML.p00091
 #print axioms FRC.LedgerML.p00133
-#print axioms FRC.LedgerML.p00148
 #print axioms FRC.LedgerML.p00180
 #print axioms FRC.LedgerML.p00192
 #print axioms FRC.LedgerML.p00193
@@ -1001,7 +998,6 @@ import FrcMathlib
 #print axioms FRC.LedgerML.p21053
 #print axioms FRC.LedgerML.p21054
 #print axioms FRC.LedgerML.p21055
-#print axioms FRC.LedgerML.p21060
 #print axioms FRC.LedgerML.p21062
 #print axioms FRC.LedgerML.p21063
 #print axioms FRC.LedgerML.p21064
@@ -1241,7 +1237,6 @@ import FrcMathlib
 #print axioms FRC.Master.cosmology_dark_sector
 #print axioms FRC.Master.octant_record_depth
 #print axioms FRC.Master.registrable_triangle_realisation
-#print axioms FRC.Master.primordial_tilt_realisation
 #print axioms FRC.Octant.confrontation_pulls
 #print axioms FRC.Octant.ratio_above_octant
 #print axioms FRC.Octant.matter_fraction
@@ -1477,8 +1472,6 @@ import FrcMathlib
 #print axioms FRC.Chart.floor_fine
 #print axioms FRC.Chart.running_floor
 #print axioms FRC.Chart.ladder_monotone
-#print axioms FRC.Chart.tilt_ledger
-#print axioms FRC.Chart.efold_count
 #print axioms FRC.Chart.chi
 #print axioms FRC.Chart.coef
 #print axioms FRC.Chart.chi_conj

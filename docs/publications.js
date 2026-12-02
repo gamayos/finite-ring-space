@@ -448,20 +448,20 @@ const PUBLICATIONS = [
       {
         "href": "https://colab.research.google.com/github/gamayos/finite-ring-space/blob/main/frc/ledgers/p21_gravity.ipynb",
         "label": "python",
-        "count": 46,
-        "title": "46 predicates checked, all passing: the notebook p21_gravity.ipynb on Google Colab, one cell per predicate"
+        "count": 45,
+        "title": "45 predicates checked, all passing: the notebook p21_gravity.ipynb on Google Colab, one cell per predicate"
       },
       {
         "href": "https://live.lean-lang.org/#project=lean-v4.34.0&url=https://finitering.space/lean/web/core/Gravity.lean",
         "label": "lean",
-        "count": 34,
-        "title": "34 predicates proved in the core (no axioms), 19 of them also on Mathlib: the core module Gravity as one executable file (plain Lean, no Mathlib) in Lean Live"
+        "count": 35,
+        "title": "35 predicates proved in the core (no axioms), 20 of them also on Mathlib: the core module Gravity as one executable file (plain Lean, no Mathlib) in Lean Live"
       },
       {
         "href": "https://live.lean-lang.org/#project=mathlib-stable&url=https://finitering.space/lean/web/ml/Gravity.lean",
         "label": "lean-mathlib",
-        "count": 30,
-        "title": "30 predicates proved on Mathlib (classical), 19 of them also in the core: the module Gravity as one file on Mathlib in Lean Live"
+        "count": 29,
+        "title": "29 predicates proved on Mathlib (classical), 20 of them also in the core: the module Gravity as one file on Mathlib in Lean Live"
       }
     ]
   },
@@ -504,8 +504,8 @@ const PUBLICATIONS = [
     "status": {
       "kind": "preprint"
     },
-    "doi": "https://doi.org/10.20944/preprints202607.0850.v1",
-    "doiLabel": "pp202607.0850.v1",
+    "doi": "https://www.alphaxiv.org/abs/2611.incompleteness-without-infinity",
+    "doiLabel": "2611.incompleteness-without-infinity",
     "ledger": "25-godel/index.html",
     "schema": true,
     "links": [
@@ -730,8 +730,8 @@ const PUBLICATIONS = [
       {
         "href": "https://colab.research.google.com/github/gamayos/finite-ring-space/blob/main/frc/ledgers/p38_s13.ipynb",
         "label": "python",
-        "count": 43,
-        "title": "43 predicates checked, all passing: the notebook p38_s13.ipynb on Google Colab, one cell per predicate"
+        "count": 44,
+        "title": "44 predicates checked, all passing: the notebook p38_s13.ipynb on Google Colab, one cell per predicate"
       },
       {
         "href": "https://live.lean-lang.org/#project=lean-v4.34.0&url=https://finitering.space/lean/web/core/S13.lean",
@@ -759,8 +759,8 @@ const PUBLICATIONS = [
     "status": {
       "kind": "preprint"
     },
-    "doi": "https://doi.org/10.20944/preprints202611.1528.v1",
-    "doiLabel": "pp202611.1528.v1",
+    "doi": "https://www.alphaxiv.org/abs/2611.yang-mills-finite-holographic-substrate",
+    "doiLabel": "2611.yang-mills-finite-holographic-substrate",
     "ledger": "46-yangmills/index.html",
     "schema": true,
     "links": [
@@ -866,4 +866,4 @@ const PUBLICATIONS = [
   }
 ];
 
-const GENERATED = "27 November 2026";
+const GENERATED = "2 December 2026";

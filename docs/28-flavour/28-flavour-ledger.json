@@ -3,7 +3,7 @@
  "tree": "28-flavour-20260626",
  "title": "Fermion Flavour Sector over Finite Substrate",
  "doi": "https://doi.org/10.20944/preprints202606.2124.v1",
- "generated": "21 November 2026",
+ "generated": "1 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -352,28 +352,6 @@
      "source": "C10\\newline \\pywit{flavour}{p28042}{P8}, \\leanwit{FrcCore}{p28042}{P8}, \\leanwit{FrcMathlib}{p28042}{P8}; rests on Y4 \\lean{FRC.Flavour.protected\\_column, FRC.Flavour.trimaximal, Flavour.jarlskog, Flavour.tm2\\_at\\_maximal}",
      "key": "p28042",
      "name": "leptonic_cp_locked_octant"
-    }
-   ]
-  },
-  {
-   "letter": "V",
-   "title": "Machine verification",
-   "rows": [
-    {
-     "label": "V1",
-     "predicate": "The ledger file \\texttt{frc/ledgers/p28\\_flavour.py} of the \\texttt{finite-ring-space} framework decides the rows of blocks B, C, X, P and the readings of Y and Z: thirty-four checks in eight blocks, each naming the rows it witnesses, the deciding check cited in each row's \\textsf{py} token; its notebook runs one predicate per cell.",
-     "tag": "D",
-     "source": "\\S\\ref{sec:repro}",
-     "key": "p28043",
-     "name": null
-    },
-    {
-     "label": "V2",
-     "predicate": "Two kinds per check: \\textsf{EXACT}, an identity decided on the Subject $173$ and its extension, in $\\Q(\\omega)$ or in the rationals with no tolerance (sixteen checks), and \\textsf{CHART}, a reading of the measured masses, mixings and splittings against a rational bound (eighteen checks, labelled [chart]); the Lean declarations of each row are its \\textsf{lean} tokens.",
-     "tag": "D",
-     "source": "\\S\\ref{sec:repro}",
-     "key": "p28044",
-     "name": null
     }
    ]
   },

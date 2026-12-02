@@ -3,7 +3,7 @@
  "tree": "32-dark-20260627",
  "title": "The Dark Sector over Finite Substrate",
  "doi": "https://doi.org/10.20944/preprints202606.1689.v1",
- "generated": "21 November 2026",
+ "generated": "1 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -69,7 +69,7 @@
   },
   {
    "letter": "B",
-   "title": "The constitutive moves: namings with their falsifiers, one theorem, one realisation and one convention",
+   "title": "The constitutive moves: namings with their falsifiers, one theorem and one convention",
    "rows": [
     {
      "label": "B1",
@@ -113,8 +113,8 @@
     },
     {
      "label": "B6",
-     "predicate": "The lensing enhancement is the coherence-weighted amplitude, following the bulk-coherent components. Falsifier: a merger lensing peak tracking the shocked gas; the cluster-core residual off the amplitude-sum form over the core's composites is the exposure of the conjecture Y1.",
-     "tag": "R",
+     "predicate": "The lensing enhancement is the coherence-weighted amplitude, following the bulk-coherent components. Falsifier: a merger lensing peak tracking the shocked gas; its prediction row is P5. The cluster-core residual off the amplitude-sum form over the core's composites is the exposure of the conjecture Y1.",
+     "tag": "D",
      "source": "\\S\\ref{sub:bullet}",
      "key": "p32013",
      "name": null
@@ -384,28 +384,6 @@
      "source": "B1, B3; \\S\\ref{sec:predictions}\\newline \\pywit{dark}{p32043}{P6}, \\leanwit{FrcMathlib}{p32043}{P6}; rests on C9 \\lean{Dark.rar\\_monotone}",
      "key": "p32043",
      "name": "global_isotropic_scale"
-    }
-   ]
-  },
-  {
-   "letter": "V",
-   "title": "Machine verification",
-   "rows": [
-    {
-     "label": "V1",
-     "predicate": "The ledger file \\texttt{frc/ledgers/p32\\_dark.py} of the \\texttt{finite-ring-space} framework decides the rows of blocks C, X, P and the reading of Z: twenty-three checks in eight blocks, each naming the rows it witnesses, the deciding check cited in each row's \\textsf{py} token; its notebook runs one predicate per cell.",
-     "tag": "D",
-     "source": "App.~\\ref{app:methods}",
-     "key": "p32044",
-     "name": null
-    },
-    {
-     "label": "V2",
-     "predicate": "Two kinds per check: \\textsf{EXACT}, an identity decided in the rationals, $\\Z[i]$, $\\Z[\\omega]$ or $\\F_{p^2}$ with no tolerance (nine checks), and \\textsf{CHART}, a continuum reading or a confrontation with the SPARC tables against a rational bound (fourteen checks, labelled [chart]); the Lean declarations of each row are its \\textsf{lean} tokens.",
-     "tag": "D",
-     "source": "App.~\\ref{app:methods}",
-     "key": "p32045",
-     "name": null
     }
    ]
   },

@@ -22,7 +22,7 @@ frc/chart_hadrons.py. The Lean side is lean/FrcCore/Theme/Hadrons.lean; the Math
                                           the frame fixes, by elimination over F_4 (2 at (2, 2), 0 at (3, 1) and (2, 0))
     triality(nq, nqbar)                   (n_q − n_q̄) mod 3
     hermitian_invariant(F, G)             g†g = I on every element: the q q̄ contraction is invariant
-    weyl_moments()                        E[χ^a χ̄^b] over SU(3) (interactions.su3_moment) and the contents they decide
+    weyl_moments()                        the singlet multiplicities E[χ^a χ̄^b] (interactions.su3_moment) and the contents they decide
     casimir(N), colour_factor(), g_spin(n), hyperfine_eigenvalues(), pair_correlators(), charge_structure(qs)
     character_coefficients(N)             c₁ = β/(2N²), c_adj = β²/(2N)² at leading order
     gmo_vector(), spacing_vectors(), third_difference(), hyperfine_links(), coleman_glashow(), vector_spacing()
@@ -252,8 +252,8 @@ def fixed_dim(F, G, a, b):
 
 # ---- the Weyl constant terms of SU(3) --------------------------------------------------------------------------------------
 def weyl_moments():
-    """E[χ^a χ̄^b] for the pairs the hadron rows use, and the contents they decide: the singlet of 3 ⊗ 3̄ (1), none in
-    3 ⊗ 3 (0), the adjoint once in 3 ⊗ 3̄ (E[χ²χ̄²] − E[χχ̄] = 1) and absent from 3 ⊗ 3 (E[χ³χ̄] − E[χ²] = 0), one singlet in
+    """The singlet multiplicities E[χ^a χ̄^b] (integers, interactions.su3_moment) for the pairs the hadron rows use, and
+    the contents they decide: the singlet of 3 ⊗ 3̄ (1), none in 3 ⊗ 3 (0), the adjoint once in 3 ⊗ 3̄ (E[χ²χ̄²] − E[χχ̄] = 1) and absent from 3 ⊗ 3 (E[χ³χ̄] − E[χ²] = 0), one singlet in
     3 ⊗ 3 ⊗ 3 (1), the adjoint twice there (E[χ⁴χ̄] − E[χ³] = 2), the squared multiplicities Σ m² = E[χ³χ̄³] = 6."""
     E = {(a, b): I.su3_moment(a, b) for (a, b) in [(1, 1), (2, 0), (2, 2), (3, 1), (3, 0), (4, 1), (3, 3)]}
     content = dict(singlet_3x3bar=E[(1, 1)], singlet_3x3=E[(2, 0)], adjoint_in_3x3bar=E[(2, 2)] - E[(1, 1)],

@@ -42,13 +42,13 @@ class LedgerTest(unittest.TestCase):
         data = json.loads((ROOT / "docs" / "21-gravity" / "21-gravity-ledger.json").read_text(encoding="utf-8"))
         keys = {r["label"]: r["key"] for b in data["blocks"] for r in b["rows"]}
         text = Path(L.__file__).read_text(encoding="utf-8")
-        found = 0
+        found = set()                                    # a predicate decided by two checks (P9: A8, F8) carries a marker at each
         for line in text.splitlines():
             if re.match(r"\s*# 21:[A-Z]+\d+ \(p21\d{3}\)", line):
                 for lab, key in re.findall(r"21:([A-Z]+\d+) \((p21\d{3})\)", line):
-                    self.assertEqual(keys[lab], key); found += 1
+                    self.assertEqual(keys[lab], key); found.add(lab)
                     if L.KEYS: self.assertEqual(L.KEYS[lab], key)
-        self.assertEqual(found, len(L.PREDICATES))
+        self.assertEqual(found, {k[3:] for k in L.PREDICATES})
 
     def test_rows_cited_exist(self):
         from frc.ledgers import p21_gravity as L

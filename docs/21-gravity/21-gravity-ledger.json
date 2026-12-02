@@ -3,7 +3,7 @@
  "tree": "21-gravity-20260623",
  "title": "Gravitation as the Relaxation of Frame Drift over Finite Substrate",
  "doi": "https://doi.org/10.20944/preprints202606.1018.v3",
- "generated": "22 November 2026",
+ "generated": "2 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -319,9 +319,9 @@
     },
     {
      "label": "C18",
-     "predicate": "The primordial spectrum: $n_s=1$ the scale-dilation fixed point; the tilt's committed form $-\\pi^{2}/\\ln\\Omega$, $\\ln\\Omega$ the e-fold count of the frame's scale range, a realisation with the measured tilt its falsifier ($\\tfrac12\\ln\\Omega$ excluded at $8.2\\sigma$; the linearity condition undefined on a shell); the wrapped chart's cutoff at the low multipoles (P9).",
+     "predicate": "The primordial spectrum: a reading over the full drive cycle meets every set of units equally often from every starting unit, so it is scale-free, $n_s=1$, the scale-dilation fixed point; with the generator fixed, a reading over less than a cycle depends on its starting unit. Confrontation: the measured red tilt, $n_s-1=-0.0351\\pm0.0042$ (Planck 2018 \\citep{planck}, $8.4\\sigma$ from zero under $\\Lambda$CDM), its source open (the master's Y11); the wrapped chart's cutoff at the low multipoles (P9).",
      "tag": "T",
-     "source": "Prop.~\\ref{prop:primordial}\\newline \\pywit{gravity}{p21033}{C18}, \\leanwit{FrcMathlib}{p21033}{C18}; rests on A1, 00:L8 \\lean{Gravity.scale\\_invariance\\_iff, Gravity.tilt\\_bracket}",
+     "source": "Prop.~\\ref{prop:primordial}\\newline \\pywit{gravity}{p21033}{C18}, \\leanwit{FrcCore}{p21033}{C18}, \\leanwit{FrcMathlib}{p21033}{C18}; rests on A1 \\lean{Gravity.scale\\_invariance\\_iff, FRC.Static.full\\_cycle\\_reading, FRC.Static.full\\_cycle\\_13, FRC.Static.full\\_cycle\\_173, FRC.Static.full\\_cycle\\_30089, FRC.Static.start\\_dependent\\_13, FRC.Static.start\\_dependent\\_173}",
      "key": "p21033",
      "name": "primordial_spectrum"
     },
@@ -490,18 +490,10 @@
      "name": "floor_surface_signatures"
     },
     {
-     "label": "P8",
-     "predicate": "The primordial tilt $n_s-1=-\\pi^{2}/\\ln\\Omega=-0.0348$ [approx] at $\\ln\\Omega=283.5$ (the scale import from the measured $\\Lambda$ \\citep{planck}), against Planck 2018 $-0.0351\\pm0.0042$ ($+0.07\\sigma$), ACT DR6 $-0.026\\pm0.003$ ($-2.9\\sigma$) and the SPT--Planck--ACT combination $-0.0321\\pm0.0033$ ($-0.8\\sigma$), under $\\Lambda$CDM; $0.24\\%$ per factor two in $S$; the neighbouring count $\\tfrac12\\ln\\Omega$ excluded at $8.2\\sigma$.",
-     "tag": "T",
-     "source": "Prop.~\\ref{prop:primordial}\\newline \\pywit{gravity}{p21060}{P8}, \\leanwit{FrcMathlib}{p21060}{P8}; rests on A8, C18, 00:L8 \\lean{Gravity.tilt\\_bracket}",
-     "key": "p21060",
-     "name": "primordial_tilt"
-    },
-    {
      "label": "P9",
      "predicate": "\\textbf{The wrapped chart's cutoff.} The chart's Fourier dual has no character below $k_1=2\\pi/(\\sqrt\\Omega\\,\\ell_P)=\\sqrt{\\pi\\Lambda/3}$ [chart] (Remark~\\ref{rem:anomaly}): $3.3\\times10^{-4}\\,\\mathrm{Mpc^{-1}}$ at the measured $\\Lambda$ \\citep{planck}, no continuous parameter. Read as an isotropic cutoff of the primordial spectrum, the low multipoles fall to $0.13$, $0.44$, $0.78$, $0.94$ of the $\\Lambda$CDM values at $\\ell=2$--$5$ (Sachs--Wolfe [approx]). Confrontation: Planck 2018's low-$\\ell$ temperature spectrum, $\\Delta(-2\\ln L)=+0.3$ against $\\Lambda$CDM over $\\ell=2$--$10$ (cosmic-variance likelihood [approx]), undecided; a spatial identification at this period excluded by the matched-circles bound \\citep{plancktopology}. Falsifier: the low multipoles, in temperature and polarisation (the latter not computed here), at the unwrapped chart's values beyond cosmic variance.",
      "tag": "T",
-     "source": "Rem.~\\ref{rem:anomaly}\\newline \\pywit{gravity}{p21046}{P9}; rests on A1, A8, C14, C18, 00:L8",
+     "source": "Rem.~\\ref{rem:anomaly}\\newline \\pywit{gravity}{p21046}{P9}; rests on A1, A8, C14, C18",
      "key": "p21046",
      "name": "wrapped_chart_cutoff"
     },
@@ -629,12 +621,6 @@
    "E6",
    "E7",
    "D15"
-  ],
-  "C18": [
-   "Y10"
-  ],
-  "P8": [
-   "Y10"
   ],
   "P5": [
    "P1"
@@ -1199,7 +1185,7 @@
    {
     "name": "FRC.Static.graded_mul",
     "module": "FrcCore/Theme/Static",
-    "line": 98,
+    "line": 105,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1208,7 +1194,7 @@
    {
     "name": "FRC.Static.equivariant_graded",
     "module": "FrcCore/Theme/Static",
-    "line": 112,
+    "line": 119,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1217,7 +1203,7 @@
    {
     "name": "FRC.Static.selection",
     "module": "FrcCore/Theme/Static",
-    "line": 122,
+    "line": 129,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1241,7 +1227,7 @@
    {
     "name": "FRC.Static.static_iff",
     "module": "FrcCore/Theme/Static",
-    "line": 44,
+    "line": 51,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1250,7 +1236,7 @@
    {
     "name": "FRC.Static.slip_of_exceeds",
     "module": "FrcCore/Theme/Static",
-    "line": 49,
+    "line": 56,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1259,7 +1245,7 @@
    {
     "name": "FRC.Static.exterior_of_sq",
     "module": "FrcCore/Theme/Static",
-    "line": 61,
+    "line": 68,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1268,7 +1254,7 @@
    {
     "name": "FRC.Static.slip_of_sq",
     "module": "FrcCore/Theme/Static",
-    "line": 69,
+    "line": 76,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1277,7 +1263,7 @@
    {
     "name": "FRC.Static.slip_instance",
     "module": "FrcCore/Theme/Static",
-    "line": 87,
+    "line": 94,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1596,17 +1582,58 @@
     "doc": "21:C18 — the fixed point: for a power law `P(k) = k^n` the dimensionless `k³P(k)` is the same at every scale `k > 0` exactly when `n = −3`, i.e. `n_s − 1 = n + 3 = 0`, the Harrison–Zel'dovich `n_s = 1`, uniquely; that the drive's jitter spectrum is this fixed point is the paper's argument. (`FRC.Strong.scale_invariance_iff`, `Theme/Strong.lean`)."
    },
    {
-    "name": "FRC.Gravity.tilt_bracket",
-    "module": "FrcMathlib/Gravity",
-    "line": 355,
-    "axioms": [
-     "Classical.choice",
-     "Quot.sound",
-     "propext"
-    ],
-    "tier": 2,
+    "name": "FRC.Static.full_cycle_reading",
+    "module": "FrcCore/Theme/Static",
+    "line": 263,
+    "axioms": [],
+    "tier": 0,
     "ok": true,
-    "doc": "21:C18, 21:P8 — the tilt's numerals at the ledger's `ln Ω = 283.5` (`FRC.Chart.tilt_ledger`, the scale import 00:A7; before 10 October 2026 this name bracketed the tilt at `281`): `−π²/283.5` between `−0.03482` and `−0.03481` (the row's `−0.0348`), `+0.07σ` from Planck 2018's `−0.0351 ± 0.0042` [data], and `½ ln Ω` excluded at `8.2σ`."
+    "doc": "21:C18 on every shell: for a generator `g` of the unit cycle (its `p − 1` powers distinct modulo `p`, `g` invertible) and any invertible starting unit `x`, the reading over the full drive cycle counts the units of the window, the same from every starting unit: `#{n < p − 1 : w (x·gⁿ mod p)} = #{y < p − 1 : w (y + 1)}`."
+   },
+   {
+    "name": "FRC.Static.full_cycle_13",
+    "module": "FrcCore/Theme/Static",
+    "line": 376,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "21:C18 at `13` (`g = 2`) — the full-cycle reading of the window `|y| ≤ 3` is `6` from every unit."
+   },
+   {
+    "name": "FRC.Static.full_cycle_173",
+    "module": "FrcCore/Theme/Static",
+    "line": 371,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "21:C18 at `173` (`g = 2`) — the full-cycle reading of the window `|y| ≤ 13` is `26` from every unit."
+   },
+   {
+    "name": "FRC.Static.full_cycle_30089",
+    "module": "FrcCore/Theme/Static",
+    "line": 366,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "21:C18 at `30089` (`g = 3`) — the full-cycle reading of the window `|y| ≤ 173` is `346` from every unit, by `full_cycle_reading`."
+   },
+   {
+    "name": "FRC.Static.start_dependent_13",
+    "module": "FrcCore/Theme/Static",
+    "line": 358,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "21:C18 at `13` (`g = 2`) — with the frame's generator fixed, a reading over a quarter cycle (`3` chronons) of the window `|y| ≤ 3` meets it twice from the unit `1` and once from the unit `2`."
+   },
+   {
+    "name": "FRC.Static.start_dependent_173",
+    "module": "FrcCore/Theme/Static",
+    "line": 361,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "21:C18 at `173` (`g = 2`) — over a quarter cycle (`43` chronons) the window `|y| ≤ 13` is met `11` times from the unit `1` and `10` times from the unit `2`."
    }
   ],
   "C19": [
@@ -1732,7 +1759,7 @@
    {
     "name": "FRC.Static.leakage_add_returns",
     "module": "FrcCore/Theme/Static",
-    "line": 141,
+    "line": 148,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1741,7 +1768,7 @@
    {
     "name": "FRC.Static.leakage_eq",
     "module": "FrcCore/Theme/Static",
-    "line": 221,
+    "line": 228,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -2149,7 +2176,7 @@
    {
     "name": "FRC.Static.selection",
     "module": "FrcCore/Theme/Static",
-    "line": 122,
+    "line": 129,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -2280,21 +2307,6 @@
     "doc": "21:C12, 21:P7 — the operational cut and the slip core in the substrate coordinate (`G = 1`, `M` in Planck masses, `L = ln Ω`): `r_f = 2M/L` carries `e^{2M/r_f} = Ω` (the round-trip delay's factor); `r_* = √M < r_f` exactly when `M > (L/2)²`, and `r_f < M` exactly when `L > 2` (master E10). (`FRC.Strong.operational_cut`, `Theme/Strong.lean`)."
    }
   ],
-  "P8": [
-   {
-    "name": "FRC.Gravity.tilt_bracket",
-    "module": "FrcMathlib/Gravity",
-    "line": 355,
-    "axioms": [
-     "Classical.choice",
-     "Quot.sound",
-     "propext"
-    ],
-    "tier": 2,
-    "ok": true,
-    "doc": "21:C18, 21:P8 — the tilt's numerals at the ledger's `ln Ω = 283.5` (`FRC.Chart.tilt_ledger`, the scale import 00:A7; before 10 October 2026 this name bracketed the tilt at `281`): `−π²/283.5` between `−0.03482` and `−0.03481` (the row's `−0.0348`), `+0.07σ` from Planck 2018's `−0.0351 ± 0.0042` [data], and `½ ln Ω` excluded at `8.2σ`."
-   }
-  ],
   "P2": [
    {
     "name": "FRC.Gravity.preferred_frame_scale",
@@ -2323,7 +2335,7 @@
    {
     "name": "FRC.Gravity.floor_value",
     "module": "FrcMathlib/Gravity",
-    "line": 363,
+    "line": 354,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -2392,7 +2404,7 @@
    {
     "name": "FRC.Gravity.running_floor",
     "module": "FrcMathlib/Gravity",
-    "line": 374,
+    "line": 365,
     "axioms": [
      "Classical.choice",
      "Quot.sound",

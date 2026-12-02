@@ -642,13 +642,6 @@
    "note": "19 October 2026 (the master's witnesses, A + B of claude/00-ledger-unwitnessed-t-rows-20261019.md): G5's key is 2T = SU(2, 𝔽₃) (tetrahedral_group) and the SU(3) Haar moments by the Weyl constant term (FRC.Hadrons.adjoint_channel), the data of the tension's closed form and series; 27:C7's key is the colour centre, the gluon commutator and the rank tower; the clause they share, σ = −ln c₁ > 0 from positivity, is 27-fields' Mathlib area_law_positive, no core clause in common"
   },
   {
-   "master": "Z5",
-   "paper": "27:C9",
-   "status": "shared theorem",
-   "lean": "FRC.Interactions.unification_counts, FRC.Interactions.fifth_direction, FRC.Interactions.offblock_automorphism, FRC.Interactions.torsion_beyond_horizon",
-   "note": "19 October 2026 (the master's witnesses, A + B of claude/00-ledger-unwitnessed-t-rows-20261019.md): one key (p27021): the master's Z5 and the paper's C9 are the forced simple unification — the off-block counts, the fifth direction, the colour–isospin transpositions as automorphisms, the torsion period beyond every horizon count"
-  },
-  {
    "master": "G1",
    "paper": "27:C3",
    "status": "shared theorem",

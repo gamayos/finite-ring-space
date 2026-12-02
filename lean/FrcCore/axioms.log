@@ -3079,6 +3079,21 @@
 'FRC.Static.returns_eq_count' does not depend on any axioms
 'FRC.Static.returns_eq_div' does not depend on any axioms
 'FRC.Static.leakage_eq' does not depend on any axioms
+'FRC.Static.cycleReading' does not depend on any axioms
+'FRC.Static.symWindow' does not depend on any axioms
+'FRC.Static.cancel_mod' does not depend on any axioms
+'FRC.Static.pow_inv_mod' does not depend on any axioms
+'FRC.Static.full_cycle_reading' does not depend on any axioms
+'FRC.Static.noReturn' does not depend on any axioms
+'FRC.Static.noReturn_spec' does not depend on any axioms
+'FRC.Static.distinct_powers' does not depend on any axioms
+'FRC.Static.gen_30089' does not depend on any axioms
+'FRC.Static.window_30089' does not depend on any axioms
+'FRC.Static.start_dependent_13' does not depend on any axioms
+'FRC.Static.start_dependent_173' does not depend on any axioms
+'FRC.Static.full_cycle_30089' does not depend on any axioms
+'FRC.Static.full_cycle_173' does not depend on any axioms
+'FRC.Static.full_cycle_13' does not depend on any axioms
 'FRC.Quantum.mod_zero_of_eq_mul' does not depend on any axioms
 'FRC.Quantum.eq_mul_of_mod_zero' does not depend on any axioms
 'FRC.Quantum.mul_mod_zero' does not depend on any axioms
@@ -4712,6 +4727,7 @@
 'FRC.Ledger.p21024' does not depend on any axioms
 'FRC.Ledger.p21026' does not depend on any axioms
 'FRC.Ledger.p21027' does not depend on any axioms
+'FRC.Ledger.p21033' does not depend on any axioms
 'FRC.Ledger.p21036' does not depend on any axioms
 'FRC.Ledger.p21037' does not depend on any axioms
 'FRC.Ledger.p21044' does not depend on any axioms
@@ -4782,7 +4798,6 @@
 'FRC.Ledger.p27018' does not depend on any axioms
 'FRC.Ledger.p27019' does not depend on any axioms
 'FRC.Ledger.p27020' does not depend on any axioms
-'FRC.Ledger.p27021' does not depend on any axioms
 'FRC.Ledger.p27023' does not depend on any axioms
 'FRC.Ledger.p27024' does not depend on any axioms
 'FRC.Ledger.p27025' does not depend on any axioms
@@ -5650,6 +5665,7 @@
 'FRC.Gravity.area_law_entropy' does not depend on any axioms
 'FRC.Gravity.radiative_sector' does not depend on any axioms
 'FRC.Gravity.order_one_constants_determined' does not depend on any axioms
+'FRC.Gravity.primordial_spectrum' does not depend on any axioms
 'FRC.Gravity.registration_crossover_exact' does not depend on any axioms
 'FRC.Gravity.two_shift_update_law' does not depend on any axioms
 'FRC.Gravity.defect_chain' does not depend on any axioms
@@ -6119,7 +6135,6 @@
 'FRC.Master.equal_force_unequal_entanglement' does not depend on any axioms
 'FRC.Master.empty_desert' does not depend on any axioms
 'FRC.Master.godel_vacuous' does not depend on any axioms
-'FRC.Master.simple_unification_forced' does not depend on any axioms
 'FRC.Master.no_compression_any_coding' does not depend on any axioms
 'FRC.Master.shell_theorem' does not depend on any axioms
 'FRC.Shell.IsPrimitive' does not depend on any axioms
