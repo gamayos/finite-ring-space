@@ -17,13 +17,13 @@
   "Z": "The horizon (the limits of the bounded observer)"
  },
  "tags": {
-  "G": "ground — the single given that conditions the discourse",
+  "G": "ground — the one statement that FRC takes as given",
   "T": "theorem — derived within the framework",
-  "D": "definition — a naming or set-up move, no empirical content",
-  "R": "realisation — a Subject count read in a Carrier unit (D7), stating the falsifier that kills it; a naming of a Subject structure by a physical term keeps `R` until its prediction row stands",
+  "D": "definition — a name or a convention, no empirical content",
+  "R": "realisation — a Subject count read in a Carrier unit (D7); the entry states the observation that would refute it; a naming of a Subject structure by a physical term keeps `R` until its prediction row stands",
   "I": "import — a standard result or measured datum, used without reproof",
-  "Ω": "Ω-hard — a value in no embedded reader's window, not closeable by a bounded observer; host-decided on any laboratory Carrier; never applied to a relation",
-  "O": "open — genuinely unresolved"
+  "Ω": "Ω-hard — a value that lies in no embedded reader's window; no bounded observer can close it; host-decided on any laboratory Carrier; the status never applies to a relation",
+  "O": "open — unresolved"
  },
  "rows": [
   {
