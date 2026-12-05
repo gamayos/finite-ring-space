@@ -19,17 +19,17 @@ from frc.registry import MARKER
 ROOT = Path(__file__).resolve().parents[2]
 
 # the checks that are continuum readings, and the chart clauses split from an exact parent
-CHART_CHECKS = {"A2", "B2c", "B3c", "C1c", "C2c", "D1", "D2", "E2c", "F1", "G1", "G2", "G3", "G4", "G5"}
+CHART_CHECKS = {"A2", "B2c", "B3c", "C1c", "C2c", "D1", "D2", "D4", "E2c", "E3", "F1", "F3", "G1", "G2", "G3", "G5"}
 SUFFIXED = ("B2c", "B3c", "C1c", "C2c", "E2c")                       # the chart clauses beside an exact parent
 SPLIT = ("B3c", "C2c", "E2c")                                         # of them, those reproducing their parent's record (B2c and C1c reproduce deep_regime_fp and interpolation)
 # the rows the ledger file decides or corroborates beyond the package's records, and the package rows left unwitnessed
-ADDED_ROWS = {"32:C9", "32:X6", "32:C11", "32:X9", "32:X10", "32:X11", "32:P5", "32:P6", "32:Z1"}
-DROPPED_ROWS = {"32:B8", "32:Y1", "32:Y2", "32:V2"}
+ADDED_ROWS = {"32:A9", "32:A14", "32:C9", "32:C12", "32:X6", "32:C11", "32:X9", "32:X10", "32:X11", "32:P3", "32:P5", "32:P6", "32:Z1"}
+DROPPED_ROWS = {"32:B8", "32:Y1", "32:Y2", "32:V2", "32:X8", "32:P4", "32:X7"}   # rows that the published package cites and the ledger file does not witness
 NOT_REPRODUCED = {"dark.deep_regime", "dark.make_figures"}                     # the seeded simulation and the figure script (D5)
 # the theorem rows that are readings alone (no core declaration), and the rows with a Mathlib reading
-READINGS = {"C2", "C8", "C9", "C11", "X2", "X5", "X6", "X9", "X10", "X11", "P1", "P2", "P3", "P4", "P6"}
-ML_ROWS = {"C2", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "X2", "X3", "X4", "X5", "X6", "X7", "X8", "X9", "X10",
-           "X11", "P1", "P2", "P3", "P4", "P6"}
+READINGS = {"X5", "X6", "X9", "X11", "P3", "P6"}
+ML_ROWS = {"A14", "C1", "C2", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "C12", "X2", "X3", "X4", "X5", "X6", "X9",
+           "X10", "X11", "P1", "P2", "P3", "P6"}
 
 
 def _rows(s): return [t.strip() for t in s.split(",") if t.strip()]
@@ -178,17 +178,19 @@ class ChartDarkTest(unittest.TestCase):
 
     def test_predictions(self):
         pct, a1, rise = CD.ez_quarter()
-        om = 0.315
+        om = 0.316
         for p, z in zip(pct, (0.5, 1.0, 2.0)):
             self.assertAlmostEqual(p / 100 + 1, (om * (1 + z) ** 3 + 1 - om) ** 0.125, places=12)
         self.assertAlmostEqual(a1, CD.floor() * math.sqrt(om * 8 + 1 - om), places=22)
-        for s, gb_a0, y, n, pct_ in CD.wide_binaries():
-            self.assertAlmostEqual(y, gb_a0 + 1.8, places=12)
-            self.assertAlmostEqual(n, CD.nu(y), places=12)
-        o1, o2 = CD.coherence_offsets()
-        self.assertAlmostEqual(o1, 0.5 * math.log10(0.8), places=15)
-        self.assertAlmostEqual(o2, -0.5 * math.log10(2), places=15)
+        ge = CD.galactic_field()
+        self.assertAlmostEqual(ge * CD.nu(ge), (229.0e3) ** 2 / (8.122 * 3.0856775814913673e19) / CD.floor(), places=9)
+        mean, lo, hi, anti, along = CD.pair_orientation(40, 0.75, 0.75)
+        self.assertAlmostEqual(mean, CD.nu(ge), places=3)                # the wide limit of the pair is the member's factor
+        self.assertAlmostEqual(CD.pair_factor(10, 0.3, 1e-9, 0.75), CD.nu(math.sqrt(ge * ge + (0.75 * CD._si()[0] * CD._si()[1] / (1e4 * CD._si()[3]) ** 2 / CD.floor()) ** 2 + 2 * ge * 0.3 * 0.75 * CD._si()[0] * CD._si()[1] / (1e4 * CD._si()[3]) ** 2 / CD.floor())), places=6)
+        self.assertAlmostEqual(CD.baryonic_of_registered(0), 0.0, places=15)
+        self.assertAlmostEqual(CD.omega_lambda_octant(), math.tanh(3 * math.pi / 8) ** 2, places=15)
         self.assertAlmostEqual(CD.passage_reduction(1e-4), 1 / 6, places=5)
+        self.assertAlmostEqual(CD.passage_reduction(1e-4, linear=True), 5 / 12, places=4)
         diff, wrap = CD.wrap_term(40, 5, 0.05)
         d = math.acosh(math.exp(0.05)); f = math.exp(-d)
         self.assertAlmostEqual(diff, (f ** 5 + f ** 35) / (1 + f ** 40) - f ** 5, places=14)
@@ -212,9 +214,9 @@ class LedgerTest(unittest.TestCase):
             for lab in READINGS: self.assertEqual(L.LEAN[lab], "ml", lab)
             self.assertEqual({lab for lab, v in L.LEAN.items() if "ml" in v}, ML_ROWS)
         self.assertEqual(sorted(L.FAMILY), sorted(L.LEDGER))
-        # the kinds: EXACT or CHART, one per check, 23 checks, the chart ones labelled [chart]
+        # the kinds: EXACT or CHART, one per check, 26 checks, the chart ones labelled [chart]
         kinds = {r["id"]: r["kind"] for r in L.R.results}
-        self.assertEqual(len(kinds), 23)
+        self.assertEqual(len(kinds), 29)
         self.assertEqual(sorted(kinds), sorted(L.LEDGER))
         self.assertEqual(set(kinds.values()), {"EXACT", "CHART"})
         self.assertEqual({pid for pid, k in kinds.items() if k == "CHART"}, CHART_CHECKS)
@@ -229,7 +231,8 @@ class LedgerTest(unittest.TestCase):
         rows = [r for b in led["blocks"] for r in b["rows"]]
         if not any(r["label"] == "V3" for r in rows):                       # the ledger JSON carries the migrated rows
             trows = {f"32:{r['label']}" for r in rows if r["tag"] == "T"}
-            self.assertEqual(trows, {k for k in L.PREDICATES if k[3] in "CXP"})
+            self.assertEqual(trows - set(L.PREDICATES), {"32:B2"})                 # 32:B2, a T row with no python check (ticket T32, 2 December 2026)
+            self.assertEqual({k for k in L.PREDICATES if k[3] in "ACXP"}, trows - {"32:B2"})         # the carried theorems A9 and A14 among them
             self.assertEqual({r["label"]: r["key"] for r in rows}, L.KEYS)
         self.assertEqual({k for k in L.PREDICATES if k[3] == "Z"}, {"32:Z1"})
         # the markers: one marker line per decided predicate, on the line before its deciding check, with the row's key
@@ -255,7 +258,7 @@ class LedgerTest(unittest.TestCase):
         recs = {r["id"]: r for r in json.loads((ROOT / "src" / "32-dark" / "results.json").read_text(encoding="utf-8"))}
         families = {"dark." + f for f in L.FAMILY.values() if f}
         self.assertEqual(sorted(families | NOT_REPRODUCED), sorted(recs))
-        self.assertEqual({pid for pid, f in L.FAMILY.items() if f is None}, {"D2", "F1", "Z1"})
+        self.assertEqual({pid for pid, f in L.FAMILY.items() if f is None}, {"C3", "D2", "D3", "D4", "D5", "E3", "F1", "F2", "F3", "G3", "Z1"})
         kinds = {r["id"]: r["kind"] for r in L.R.results}
         witnessed = set()
         for pid, fam in L.FAMILY.items():

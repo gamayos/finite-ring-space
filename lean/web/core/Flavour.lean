@@ -5636,11 +5636,13 @@ hypothesis), and no axiom enters.
   `(8, 4, 0)` (`texture_exponents`); the two-by-two texture with a vanishing `(1,1)` entry has `tan²θ = −m₁/m₂`
   (`gst_relation`); the Cabibbo modulus `|s_d c_u − c_d s_u z|² = s_d² c_u² + c_d² s_u² − s_d c_u c_d s_u T(z)` on a
   unit `z` (`cabibbo_modulus`).
-* **The mixing (28:C8, C10, X8, X10, P8).** `(A B)ᵀ = Bᵀ Aᵀ` and `(L D Rᵀ)ᵀ = R D Lᵀ` for a diagonal `D`
+* **The mixing (28:C8, C10, C13, X8, X10, P8).** `(A B)ᵀ = Bᵀ Aᵀ` and `(L D Rᵀ)ᵀ = R D Lᵀ` for a diagonal `D`
   (`transpose_mul`, `transpose_exchanges`); the shift fixes `(1, 1, 1)` and fixes no multiple of `(2, −1, −1)`
   (`protected_column`); `N(ω) = N(ω²) = 1` (`trimaximal`); `4(−ν h²) = 3`, that is `108 J² = 1` (`jarlskog_sq`);
   the trace relations `T(z²) = T(z)² − 2`, `T(z³) = T(z)³ − 3T(z)` of a unit (`trace_double`, `trace_triple`), the
   lock relations of 28:C5.
+  The lopsided texture with every entry of its `1`–`2` block free, `M_d = (x y' 0; y z 0; 0 σ 1)` and `M_e = M_dᵀ` with a
+  factor `k` on the `(2,2)` entry, has `det M_d = x z − y y'` and `det M_e = x (k z) − y y'` (`lopsided_det`, 28:C13).
 * **The seesaw (28:C11, X11).** `A · adj A = det A · 1` (`mul_adj`); `adj (c A) = c² adj A`; the seesaw of circulants is
   circulant (`seesaw_circulant`); with `M_R = c m_D` it collapses to `c² det(m_D) · m_Dᵀ` (`transpose_fixed_point`).
 -/
@@ -5866,7 +5868,7 @@ theorem cabibbo_modulus (sd cu cd su z : Ext p ν) (hz : z * Ext.conj z = 1) :
   have hz' : z * Ext.conj z + -1 = 0 := by rw [hz, x_add_neg]
   exact (xred1 (xsound (xlook [sd, cu, cd, su, z, Ext.conj z]) (.mul (.add (.mul (.var 0) (.var 1)) (.neg (.mul (.mul (.var 2) (.var 3)) (.var 4)))) (.add (.mul (.var 0) (.var 1)) (.neg (.mul (.mul (.var 2) (.var 3)) (.var 5))))) (.add (.add (.add (.mul (.mul (.var 0) (.var 1)) (.mul (.var 0) (.var 1))) (.mul (.mul (.var 2) (.var 3)) (.mul (.var 2) (.var 3)))) (.neg (.mul (.mul (.mul (.var 0) (.var 1)) (.mul (.var 2) (.var 3))) (.add (.var 4) (.var 5))))) (.mul (.add (.mul (.var 4) (.var 5)) (.neg .one)) (.mul (.mul (.mul (.var 2) (.var 2)) (.var 3)) (.var 3)))) (by decide +kernel) : (sd * cu + -(cd * su * z)) * (sd * cu + -(cd * su * Ext.conj z)) = sd * cu * (sd * cu) + cd * su * (cd * su) + -(sd * cu * (cd * su) * (z + Ext.conj z)) + (z * Ext.conj z + -1) * (cd * cd * su * su)) hz')
 
-/-! ## The mixing (28:C8, 28:C10, 28:X8, 28:X10, 28:P8) -/
+/-! ## The mixing (28:C8, 28:C10, 28:C13, 28:X8, 28:X10, 28:P8) -/
 
 theorem transpose_entry (a00 a01 a02 a10 a11 a12 a20 a21 a22 b00 b01 b02 b10 b11 b12 b20 b21 b22 : Ext p ν) :
     transpose (mmul ⟨a00, a01, a02, a10, a11, a12, a20, a21, a22⟩ ⟨b00, b01, b02, b10, b11, b12, b20, b21, b22⟩) =
@@ -5896,6 +5898,15 @@ off-diagonal entry sits in the right-handed rotation `R` (invisible to the quark
 theorem transpose_exchanges (L R : M3 p ν) (x y z : Ext p ν) :
     transpose (mmul (mmul L (diag x y z)) (transpose R)) = mmul (mmul R (diag x y z)) (transpose L) := by
   rw [transpose_mul, transpose_mul, transpose_transpose, transpose_diag, mmul_assoc]
+
+/-- 28:C13 — the determinants of the lopsided texture with every entry of its `1`–`2` block free. For
+`M_d = (x y' 0; y z 0; 0 σ 1)` and `M_e = M_dᵀ` with the factor `k` on the `(2,2)` entry, `det M_d = x z − y y'` and
+`det M_e = x (k z) − y y'`. At the texture zero `x = 0` the two determinants are equal. -/
+theorem lopsided_det (x y y' z σ k : Ext p ν) :
+    det (⟨x, y', 0, y, z, 0, 0, σ, 1⟩ : M3 p ν) = x * z + -(y * y') ∧
+    det (⟨x, y, 0, y', k * z, σ, 0, 0, 1⟩ : M3 p ν) = x * (k * z) + -(y * y') :=
+  ⟨(xsound (xlook [x, y, y', z, σ, k]) (.add (.add (.mul (.var 0) (.add (.mul (.var 3) .one) (.neg (.mul .zero (.var 4))))) (.neg (.mul (.var 2) (.add (.mul (.var 1) .one) (.neg (.mul .zero .zero)))))) (.mul .zero (.add (.mul (.var 1) (.var 4)) (.neg (.mul (.var 3) .zero))))) (.add (.mul (.var 0) (.var 3)) (.neg (.mul (.var 1) (.var 2)))) (by decide +kernel) : x * (z * 1 + -(0 * σ)) + -(y' * (y * 1 + -(0 * 0))) + 0 * (y * σ + -(z * 0)) = x * z + -(y * y')),
+   (xsound (xlook [x, y, y', z, σ, k]) (.add (.add (.mul (.var 0) (.add (.mul (.mul (.var 5) (.var 3)) .one) (.neg (.mul (.var 4) .zero)))) (.neg (.mul (.var 1) (.add (.mul (.var 2) .one) (.neg (.mul (.var 4) .zero)))))) (.mul .zero (.add (.mul (.var 2) .zero) (.neg (.mul (.mul (.var 5) (.var 3)) .zero))))) (.add (.mul (.var 0) (.mul (.var 5) (.var 3))) (.neg (.mul (.var 1) (.var 2)))) (by decide +kernel) : x * (k * z * 1 + -(σ * 0)) + -(y * (y' * 1 + -(σ * 0))) + 0 * (y' * 0 + -(k * z * 0)) = x * (k * z) + -(y * y'))⟩
 
 /-- The matrix applied to a column vector `(x, y, z)`. -/
 def mulvec (A : M3 p ν) (x y z : Ext p ν) : Ext p ν × Ext p ν × Ext p ν :=
@@ -8732,6 +8743,9 @@ theorem p28042 : (∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p}, FRC.Flavour.mulv
 /-- p28050 — 28:C11b. Both orderings solved: on the hypothesis Y5 the signed $r_\nu=\sqrt2$ circulant solves both neutrino orderings exactly, so the boundary branch (Y2) is the sole ordering assumption. -/
 theorem p28050 : (∀ {p : Nat} [FRC.Pos p] (a₀ a₁ a₂ ω : FRC.Shell p), ω * ω + ω + (1 : FRC.Shell p) = (0 : FRC.Shell p) → ((3 : FRC.Shell p) * (a₀ * a₀ + a₁ * a₁ + a₂ * a₂) = (2 : FRC.Shell p) * ((a₀ + a₁ + a₂) * (a₀ + a₁ + a₂)) ↔ (2 : FRC.Shell p) * ((a₀ + a₁ * ω + a₂ * (ω * ω)) * (a₀ + a₁ * (ω * ω) + a₂ * ω)) = (a₀ + a₁ + a₂) * (a₀ + a₁ + a₂))) ∧ ∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p} (a b c ω : FRC.Extension.Ext p ν), ω * ω + ω + (1 : FRC.Extension.Ext p ν) = (0 : FRC.Extension.Ext p ν) → (a + b + c) * (a + b + c) + (a + b * ω + c * (ω * ω)) * (a + b * ω + c * (ω * ω)) + (a + b * (ω * ω) + c * ω) * (a + b * (ω * ω) + c * ω) = ((1 : FRC.Extension.Ext p ν) + (1 : FRC.Extension.Ext p ν) + (1 : FRC.Extension.Ext p ν)) * (a * a) + ((1 : FRC.Extension.Ext p ν) + (1 : FRC.Extension.Ext p ν) + (1 : FRC.Extension.Ext p ν) + (1 : FRC.Extension.Ext p ν) + (1 : FRC.Extension.Ext p ν) + (1 : FRC.Extension.Ext p ν)) * (b * c) :=
   And.intro @FRC.Interactions.koide_two_thirds (@FRC.Flavour.eigen_sumsq)
+/-- p28057 — 28:C13. The lopsided texture \eqref{eq:lopsided} has $\det M_d=xz-yy'$ and $\det M_e=xkz-yy'$ over $K$. The chart clause assumes the colour count $k=\pm\Nc$ (B4), a diagonal up-quark matrix, the order $|x|<\min(y,y')$, $\max(y,y')<z$, $|k|z<1$ of the role depths (B3), and a neutrino matrix that mixes only the first two generations. The solutions of the texture at the measured mass ratios ($m_s/m_d=20.0\pm1.0$), Cabibbo angle and $\theta_{23}$ ($41^\circ$ to $50.6^\circ$; A6), found by enumeration, give $\sin\theta_{13}\le0.13$ against the measured $0.1488\pm0.0019$, and none has $\sin\theta_{13}=\sin\theta_C/\sqrt2$ [chart]. -/
+theorem p28057 : ∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p} (x y y' z σ k : FRC.Extension.Ext p ν), FRC.Unitary.det { a00 := x, a01 := y', a02 := (0 : FRC.Extension.Ext p ν), a10 := y, a11 := z, a12 := (0 : FRC.Extension.Ext p ν), a20 := (0 : FRC.Extension.Ext p ν), a21 := σ, a22 := (1 : FRC.Extension.Ext p ν) } = x * z + -(y * y') ∧ FRC.Unitary.det { a00 := x, a01 := y, a02 := (0 : FRC.Extension.Ext p ν), a10 := y', a11 := k * z, a12 := σ, a20 := (0 : FRC.Extension.Ext p ν), a21 := (0 : FRC.Extension.Ext p ν), a22 := (1 : FRC.Extension.Ext p ν) } = x * (k * z) + -(y * y') :=
+  @FRC.Flavour.lopsided_det
 -- end keys
 
 end FRC.Ledger
@@ -8796,6 +8810,9 @@ theorem both_orderings_solved : (∀ {p : Nat} [FRC.Pos p] (a₀ a₁ a₂ ω : 
 /-- 28:C12 (p28024) — The generation $\mathbf{16}$ is the four-chart reflection algebra $\Lambda^{\bullet}(\C^4)\cong\Lambda^{\mathrm{even}}(\C^5)$, the quarter-turn the fifth direction; projection anchored at $\nu^c=\Lambda^0$. -/
 theorem generation_reflection_algebra : (((List.range (16 : Nat)).all fun S => (List.range (16 : Nat)).all fun T => decide ((FRC.Interactions.emul S T).snd < (16 : Nat))) = true ∧ ((List.range (16 : Nat)).all fun S => (List.range (16 : Nat)).all fun T => (List.range (16 : Nat)).all fun U => FRC.Interactions.assocL S T U == FRC.Interactions.assocR S T U) = true ∧ ((List.range (4 : Nat)).all fun i => (List.range (4 : Nat)).all fun j => if (i == j) = true then FRC.Interactions.emul ((2 : Nat) ^ i) ((2 : Nat) ^ j) == ((0 : Int), (0 : Nat)) else FRC.Interactions.emul ((2 : Nat) ^ i) ((2 : Nat) ^ j) == (-(FRC.Interactions.emul ((2 : Nat) ^ j) ((2 : Nat) ^ i)).fst, (FRC.Interactions.emul ((2 : Nat) ^ j) ((2 : Nat) ^ i)).snd)) = true) ∧ FRC.Interactions.gen16.length = (16 : Nat) ∧ ((List.range (16 : Nat)).all fun S => FRC.Interactions.gen16.contains (FRC.Interactions.fifth S)) = true ∧ ((List.range (16 : Nat)).all fun S => (List.range (16 : Nat)).all fun T => decide ((FRC.Interactions.fifth S == FRC.Interactions.fifth T) = true → (S == T) = true)) = true ∧ (FRC.Interactions.gen16.all fun R => (List.range (16 : Nat)).any fun S => FRC.Interactions.fifth S == R) = true ∧ ((List.range (16 : Nat)).all fun S => FRC.Interactions.cnt S (0 : Nat) (4 : Nat) % (2 : Nat) == (0 : Nat) || FRC.Interactions.emul S (16 : Nat) == ((1 : Int), FRC.Interactions.fifth S)) = true :=
   @FRC.Ledger.p28024
+/-- 28:C13 (p28057) — The lopsided texture \eqref{eq:lopsided} has $\det M_d=xz-yy'$ and $\det M_e=xkz-yy'$ over $K$. The chart clause assumes the colour count $k=\pm\Nc$ (B4), a diagonal up-quark matrix, the order $|x|<\min(y,y')$, $\max(y,y')<z$, $|k|z<1$ of the role depths (B3), and a neutrino matrix that mixes only the first two generations. The solutions of the texture at the measured mass ratios ($m_s/m_d=20.0\pm1.0$), Cabibbo angle and $\theta_{23}$ ($41^\circ$ to $50.6^\circ$; A6), found by enumeration, give $\sin\theta_{13}\le0.13$ against the measured $0.1488\pm0.0019$, and none has $\sin\theta_{13}=\sin\theta_C/\sqrt2$ [chart]. -/
+theorem charged_lepton_reactor_bound : ∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p} (x y y' z σ k : FRC.Extension.Ext p ν), FRC.Unitary.det { a00 := x, a01 := y', a02 := (0 : FRC.Extension.Ext p ν), a10 := y, a11 := z, a12 := (0 : FRC.Extension.Ext p ν), a20 := (0 : FRC.Extension.Ext p ν), a21 := σ, a22 := (1 : FRC.Extension.Ext p ν) } = x * z + -(y * y') ∧ FRC.Unitary.det { a00 := x, a01 := y, a02 := (0 : FRC.Extension.Ext p ν), a10 := y', a11 := k * z, a12 := σ, a20 := (0 : FRC.Extension.Ext p ν), a21 := (0 : FRC.Extension.Ext p ν), a22 := (1 : FRC.Extension.Ext p ν) } = x * (k * z) + -(y * y') :=
+  @FRC.Ledger.p28057
 /-- 28:X1 (p28025) — \textbf{The Koide ratio} is exactly $2/3$ given the quarter-turn naming B5, the cube-root generation orbit bisected at the quarter-turn ($\rho^2=2^{-1}$), an exact value rather than an unexplained empirical coincidence. -/
 theorem koide_ratio_quarter_turn : (∀ {p : Nat} [FRC.Pos p] (a₀ a₁ a₂ ω : FRC.Shell p), ω * ω + ω + (1 : FRC.Shell p) = (0 : FRC.Shell p) → (3 : FRC.Shell p) * (a₀ * a₀ + a₁ * a₁ + a₂ * a₂) = (a₀ + a₁ + a₂) * (a₀ + a₁ + a₂) + (2 : FRC.Shell p) * ((a₀ + a₁ * ω + a₂ * (ω * ω)) * (a₀ + a₁ * (ω * ω) + a₂ * ω))) ∧ (∀ {p : Nat} [FRC.Pos p] (a₀ a₁ a₂ ω : FRC.Shell p), ω * ω + ω + (1 : FRC.Shell p) = (0 : FRC.Shell p) → ((3 : FRC.Shell p) * (a₀ * a₀ + a₁ * a₁ + a₂ * a₂) = (2 : FRC.Shell p) * ((a₀ + a₁ + a₂) * (a₀ + a₁ + a₂)) ↔ (2 : FRC.Shell p) * ((a₀ + a₁ * ω + a₂ * (ω * ω)) * (a₀ + a₁ * (ω * ω) + a₂ * ω)) = (a₀ + a₁ + a₂) * (a₀ + a₁ + a₂))) ∧ (∀ {p : Nat} [FRC.Pos p] {ν h : FRC.Shell p}, h + h = (1 : FRC.Shell p) → ν + (1 : FRC.Shell p) + (1 : FRC.Shell p) + (1 : FRC.Shell p) = (0 : FRC.Shell p) → ∀ (a₀ a₁ a₂ : FRC.Shell p), FRC.Interactions.omega3 ν h * FRC.Interactions.omega3 ν h + FRC.Interactions.omega3 ν h + (1 : FRC.Extension.Ext p ν) = (0 : FRC.Extension.Ext p ν) ∧ FRC.Interactions.hat2 ν h a₀ a₁ a₂ = (FRC.Interactions.hat1 ν h a₀ a₁ a₂).conj ∧ FRC.Interactions.hat1 ν h a₀ a₁ a₂ * FRC.Interactions.hat2 ν h a₀ a₁ a₂ = FRC.Extension.Ext.ofShell (FRC.Interactions.hat1 ν h a₀ a₁ a₂).norm ∧ (3 : FRC.Shell p) * (a₀ * a₀ + a₁ * a₁ + a₂ * a₂) = (a₀ + a₁ + a₂) * (a₀ + a₁ + a₂) + (2 : FRC.Shell p) * (FRC.Interactions.hat1 ν h a₀ a₁ a₂).norm ∧ ((3 : FRC.Shell p) * (a₀ * a₀ + a₁ * a₁ + a₂ * a₂) = (2 : FRC.Shell p) * ((a₀ + a₁ + a₂) * (a₀ + a₁ + a₂)) ↔ (2 : FRC.Shell p) * (FRC.Interactions.hat1 ν h a₀ a₁ a₂).norm = (a₀ + a₁ + a₂) * (a₀ + a₁ + a₂))) ∧ ∀ {p : Nat} [FRC.Pos p] {κ : Nat}, p = (4 : Nat) * κ + (1 : Nat) → FRC.Shell.ofNat ((2 : Nat) * κ + (1 : Nat)) + FRC.Shell.ofNat ((2 : Nat) * κ + (1 : Nat)) = (1 : FRC.Shell p) ∧ (-3 : FRC.Shell p) + (1 : FRC.Shell p) + (1 : FRC.Shell p) + (1 : FRC.Shell p) = (0 : FRC.Shell p) :=
   @FRC.Ledger.p28025
@@ -8865,6 +8882,7 @@ end FRC.Flavour
 #print axioms FRC.Flavour.seesaw_circulants_koide
 #print axioms FRC.Flavour.both_orderings_solved
 #print axioms FRC.Flavour.generation_reflection_algebra
+#print axioms FRC.Flavour.charged_lepton_reactor_bound
 #print axioms FRC.Flavour.koide_ratio_quarter_turn
 #print axioms FRC.Flavour.up_quark_koide_framed
 #print axioms FRC.Flavour.flavour_charges_role_depths

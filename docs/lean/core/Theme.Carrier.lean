@@ -11,7 +11,7 @@ bound, the quarter-turn criterion.
 * **B5, the substrate residue.** `4 ∣ Ω − 1` and `3 ∣ Ω + 1` jointly hold iff `Ω ≡ 5 (mod 12)`; on a prime
   `Ω > 3` the same as structure: a quarter-turn `ħ² = −1` and no triality root `ω² + ω + 1 = 0` iff `Ω ≡ 5 (mod 12)`.
 * **B7, the register in `S` alone.** `c² := 2S + 1 = 2⁻¹`; `G := 2S = −c²`, `2G = −1`, `G` the only solution;
-  `ħ² = −1` solvable; `c` exists iff `S` is even; `k_B c = ħ` forces `k_B² = −2`; each defining square fixes its
+  `ħ² = −1` solvable; `c` exists iff `S` is even; `k_B c = −ħ` forces `k_B² = −2`; each defining square fixes its
   root up to sign; `h := −ħ` the distinct partner of `ħ`.
 * **B8, the window ladder.** A nested Subject `p² < Ω` has its horizon below the Carrier's quarter-root and its
   shell below the coherence horizon; the saturating Subject `p² < Ω ≤ (p + 1)²` locks both; one square root per
@@ -20,6 +20,12 @@ bound, the quarter-turn criterion.
   the faces `x²` pair-invariant and `{ħ, −ħ}` two distinct roots of `−1`.
 * **B14, the octant sector.** An element of order eight exists iff `S` is even.
 * **B15, the two-power tower.** The marks of level `j`, the roots of `x^(2^j) = −1`: existence, order, bound, squaring.
+* **B16, the register's product.** `ħ c k_B = 1`, `(ħc)² = G`, `G k_B² = 1`.
+* **B20, the scale tour.** Squaring fixes the unit alone, returns to the unit at the count `Ω − 1` alone, and is exact on the
+  counts of an Object and of a nested Subject (`tour_fixed_point`, `tour_closure`, `tour_chain`, `tour_labs`).
+* **B17, the octant assignment.** `ħ = ζ²`, `c = (ζ + ζ⁷)/2`, `k_B = −(ζ + ζ³)` for `ζ⁴ = −1`, and back by `ζ = c(1 + ħ)`.
+* **B18, the Planck monomials.** Their squares are `k_B`, `2k_B`, `k_B/4`; `c⁴ = G²`; the fourth powers are powers of `G`.
+* **B19, the character of `c`.** `ħ`, `G`, `S` squares; `c` a square iff `k_B` iff `ħc` iff `2` is a fourth power.
 
 Since task LM24 the chart's generic lemmas (`chart_gt_two`, the octant sector, the Tsirelson square, the half-square
 behind `c_exists_iff`, the parity flip) are `Shell.Prime`'s in `Theme/Field.lean`; the old names here are aliases.
@@ -211,13 +217,13 @@ theorem two_ne_zero {S : Nat} (hS : Ω = 4 * S + 1) (hp : FRC.Nat.isPrime Ω) : 
   have h := two_mul_half hS
   rw [e, zero_mul] at h; exact one_ne_zero hp h.symm
 
-/-- `k_B c = ħ` with `c² = 2⁻¹` and `ħ² = −1` forces `k_B² = −2`. -/
+/-- `k_B c = −ħ` (`k_B := −ħ/c`, B13) with `c² = 2⁻¹` and `ħ² = −1` forces `k_B² = −2`. -/
 theorem kB_sq {S : Nat} (hS : Ω = 4 * S + 1) {c ħ k : Shell Ω} (hc : c * c = csq Ω S)
-    (hħ : ħ * ħ = -1) (hk : k * c = ħ) : k * k = -2 :=
+    (hħ : ħ * ħ = -1) (hk : k * c = -ħ) : k * k = -2 :=
   calc k * k = k * k * 1 := (mul_one _).symm
     _ = k * k * ((2 : Shell Ω) * csq Ω S) := by rw [two_mul_half hS]
     _ = 2 * (k * k * (c * c)) := by rw [hc, mul_left_comm]
-    _ = 2 * (ħ * ħ) := by rw [mul_mul_mul_comm, hk]
+    _ = 2 * (ħ * ħ) := by rw [mul_mul_mul_comm, hk, neg_mul_neg]
     _ = -2 := by rw [hħ, ← mul_neg, mul_one]
 
 /-- The root-pair partner: `h := −ħ` is a second, distinct root of `−1`. -/
@@ -241,7 +247,7 @@ theorem c_exists_iff (hp : FRC.Nat.isPrime Ω) {S : Nat} (hS : Ω = 4 * S + 1) :
 
 /-- 00:B7 (p00165), 7:A33 — **the register in `S` alone**, on the chart `Ω = 4S + 1`, `Ω` prime, without a generator:
 `c² := 2S + 1` (`csq`) is `2⁻¹`; `G := 2S` (`grav`) is `−c²`, `2G = −1`, and `G` is the only solution (exact);
-`ħ² = −1` has a solution; `c` exists iff `S` is even; `k_B c = ħ` forces `k_B² = −2`; a square fixes its root up to
+`ħ² = −1` has a solution; `c` exists iff `S` is even; `k_B c = −ħ` forces `k_B² = −2`; a square fixes its root up to
 sign; `h := −ħ` is a second, distinct root of `−1`. -/
 theorem register {Ω : Nat} [Pos Ω] (S : Nat) (hp : FRC.Nat.isPrime Ω) (hS : Ω = 4 * S + 1) :
     (2 : Shell Ω) * csq Ω S = 1 ∧
@@ -249,7 +255,7 @@ theorem register {Ω : Nat} [Pos Ω] (S : Nat) (hp : FRC.Nat.isPrime Ω) (hS : �
     (2 : Shell Ω) * grav Ω S = -1 ∧ (∀ x : Shell Ω, 2 * x = -1 → x = grav Ω S) ∧
     (∃ ħ : Shell Ω, ħ * ħ = -1) ∧
     ((∃ c : Shell Ω, c * c = csq Ω S) ↔ S % 2 = 0) ∧
-    (∀ c ħ k : Shell Ω, c * c = csq Ω S → ħ * ħ = -1 → k * c = ħ → k * k = -2) ∧
+    (∀ c ħ k : Shell Ω, c * c = csq Ω S → ħ * ħ = -1 → k * c = -ħ → k * k = -2) ∧
     (∀ x y : Shell Ω, x * x = y * y → x = y ∨ x = -y) ∧
     (∀ ħ : Shell Ω, ħ * ħ = -1 → (-ħ) * (-ħ) = -1 ∧ -ħ ≠ ħ) := by
   have hG2 : (2 : Shell Ω) * grav Ω S = -1 := by rw [grav_eq hS, ← mul_neg, two_mul_half hS]
@@ -389,6 +395,250 @@ theorem two_power_tower {Ω : Nat} [Pos Ω] (S : Nat) (hp : FRC.Nat.isPrime Ω) 
     have v : y ^ 2 ^ j % Ω = (Ω - 1) % Ω := val_injective e
     rw [FRC.Nat.mod_eq_of_lt (Nat.lt_trans h hlt), FRC.Nat.mod_eq_of_lt hlt] at v
     exact absurd v (Nat.ne_of_lt h)
+
+/-! ## B16–B19: the register's corollaries (ticket T59, decision D8 (b), 2 December 2026) -/
+
+/-- 00:B16 (p00210) — **the register's product**, on the chart `Ω = 4S + 1`, without a generator: with `k_B := −ħ/c`
+(B13), so `k_B c = −ħ`, the product `ħ c k_B` is `1`; its square reads `(ħc)² = G`, and `G k_B² = 1`. No sign choice of
+`ħ` or `c` enters: `ħc` is the inverse of `k_B` on every assignment. -/
+theorem register_product {Ω : Nat} [Pos Ω] {S : Nat} (hS : Ω = 4 * S + 1) {c ħ k : Shell Ω} (hc : c * c = csq Ω S)
+    (hħ : ħ * ħ = -1) (hk : k * c = -ħ) :
+    ħ * c * k = 1 ∧ (ħ * c) * (ħ * c) = grav Ω S ∧ grav Ω S * (k * k) = 1 := by
+  have h1 : ħ * c * k = 1 := by
+    rw [mul_assoc, mul_comm c k, hk, ← mul_neg, hħ, neg_neg]
+  have h2 : (ħ * c) * (ħ * c) = grav Ω S := by
+    rw [mul_mul_mul_comm, hħ, hc, grav_eq hS, ← neg_mul, one_mul]
+  have h3 : grav Ω S * (k * k) = 1 := by
+    rw [grav_eq hS, ← hc, ← neg_mul, mul_mul_mul_comm, mul_comm c k, hk, neg_mul_neg, hħ, neg_neg]
+  exact ⟨h1, h2, h3⟩
+
+/-- `(1 + u)² = 2u` for a quarter-turn `u² = −1`. -/
+theorem one_add_sq {u : Shell Ω} (hu : u * u = -1) : (1 + u) * (1 + u) = (1 + 1) * u := by
+  rw [left_distrib, right_distrib, right_distrib, one_mul, one_mul, mul_one, hu, right_distrib, one_mul,
+    add_comm u (-1), add_add_add_comm, add_neg, zero_add]
+
+/-- `(1 + u)(1 − u) = 2` for a quarter-turn `u² = −1`. -/
+theorem one_add_mul_one_sub {u : Shell Ω} (hu : u * u = -1) : (1 + u) * (1 + -u) = 1 + 1 := by
+  rw [left_distrib, right_distrib, right_distrib, one_mul, one_mul, mul_one, ← mul_neg, hu, neg_neg,
+    add_assoc, ← add_assoc u (-u) 1, add_neg, zero_add]
+
+/-- 00:B17 (p00211) — **the octant assignment**, on the chart `Ω = 4S + 1`, `Ω` prime, without a generator. A `ζ` with
+`ζ⁴ = −1` (B14) and `2c = ζ + ζ⁷` gives the register: `ħ := ζ²` has `ħ² = −1`, `c² = 2⁻¹`, `k_B := −(ζ + ζ³)` has
+`k_B c = −ħ`, and `2cζ = 1 + ħ`; on the way `(ζ + ζ⁷)² = 2` and `(ζ + ζ³)² = −2`. Back, any assignment `c² = 2⁻¹`,
+`ħ² = −1` is one: `ζ := c(1 + ħ)` has `ζ⁴ = −1`, `ζ² = ħ` and `ζ + ζ⁷ = 2c`. -/
+theorem octant_assignment {Ω : Nat} [Pos Ω] (S : Nat) (hp : FRC.Nat.isPrime Ω) (hS : Ω = 4 * S + 1) :
+    (∀ ζ c : Shell Ω, ζ ^ 4 = -1 → 2 * c = ζ + ζ ^ 7 →
+      ζ ^ 2 * ζ ^ 2 = -1 ∧ c * c = csq Ω S ∧ (-(ζ + ζ ^ 3)) * c = -(ζ ^ 2) ∧ 2 * (c * ζ) = 1 + ζ ^ 2 ∧
+      (ζ + ζ ^ 7) * (ζ + ζ ^ 7) = 2 ∧ (ζ + ζ ^ 3) * (ζ + ζ ^ 3) = -2) ∧
+    (∀ c ħ : Shell Ω, c * c = csq Ω S → ħ * ħ = -1 →
+      (c * (1 + ħ)) ^ 4 = -1 ∧ (c * (1 + ħ)) ^ 2 = ħ ∧ c * (1 + ħ) + (c * (1 + ħ)) ^ 7 = 2 * c) := by
+  have h2 := two_ne_zero hS hp
+  have hh' : csq Ω S * (1 + 1) = 1 := by rw [mul_comm, ← two_eq]; exact two_mul_half hS
+  refine ⟨fun ζ c h4 hc => ?_, fun c ħ hc hħ => ?_⟩
+  · have hu : ζ ^ 2 * ζ ^ 2 = -1 := by rw [← pow_add]; exact h4
+    have p3 : ζ ^ 3 = ζ ^ 2 * ζ := pow_succ ζ 2
+    have p7 : ζ ^ 7 = -(ζ ^ 2) * ζ := by
+      rw [show (7 : Nat) = 4 + 3 from rfl, pow_add, h4, p3, neg_one_mul, neg_mul]
+    have hA : ζ + ζ ^ 7 = (1 + -ζ ^ 2) * ζ := by rw [p7, right_distrib, one_mul]
+    have hB : ζ + ζ ^ 3 = (1 + ζ ^ 2) * ζ := by rw [p3, right_distrib, one_mul]
+    have ts := tsirelson h4
+    have hzz : ζ * ζ = ζ ^ 2 := (pow_two ζ).symm
+    -- (ζ + ζ³)² = (1 + ħ)² ħ = 2ħ · ħ = −2
+    have eB : (ζ + ζ ^ 3) * (ζ + ζ ^ 3) = -2 := by
+      rw [hB, mul_mul_mul_comm, one_add_sq hu, hzz, mul_assoc, hu, ← mul_neg, mul_one, ← two_eq]
+    -- 2 (k_B c) = −(1 + ħ)(1 − ħ) ħ = −2ħ
+    have eK : (-(ζ + ζ ^ 3)) * c = -(ζ ^ 2) := by
+      apply mul_left_cancel hp h2
+      rw [mul_left_comm, hc, hA, hB, ← neg_mul, mul_mul_mul_comm, one_add_mul_one_sub hu, hzz, ← two_eq, ← mul_neg]
+    -- 2 (c ζ) = (1 − ħ) ζ² = 1 + ħ
+    have eZ : 2 * (c * ζ) = 1 + ζ ^ 2 := by
+      rw [← mul_assoc, hc, hA, mul_assoc, hzz, right_distrib, one_mul, ← neg_mul, hu, neg_neg, add_comm]
+    -- 2 · 2c² = (2c)² = 2, so 2c² = 1 = 2 · 2⁻¹
+    have eC : c * c = csq Ω S := by
+      apply mul_left_cancel hp h2
+      rw [two_mul_half hS]
+      apply mul_left_cancel hp h2
+      rw [mul_one, ← mul_assoc, mul_mul_mul_comm, hc, ts]
+    exact ⟨hu, eC, eK, eZ, ts, eB⟩
+  · have hw : (c * (1 + ħ)) * (c * (1 + ħ)) = ħ := by
+      rw [mul_mul_mul_comm, hc, one_add_sq hħ, ← mul_assoc, hh', one_mul]
+    have hw2 : (c * (1 + ħ)) ^ 2 = ħ := by rw [pow_two]; exact hw
+    have hw4 : (c * (1 + ħ)) ^ 4 = -1 := by
+      rw [show (4 : Nat) = 2 + 2 from rfl, pow_add, hw2, hħ]
+    have hw7 : (c * (1 + ħ)) ^ 7 = c * (1 + -ħ) := by
+      rw [show (7 : Nat) = (4 + 2) + 1 from rfl, pow_succ, pow_add, hw4, hw2, neg_one_mul, mul_left_comm,
+        left_distrib, mul_one, ← neg_mul, hħ, neg_neg, add_comm]
+    refine ⟨hw4, hw2, ?_⟩
+    rw [hw7, ← left_distrib, add_add_add_comm, add_neg, add_zero, mul_comm, ← two_eq]
+
+/-- 00:B18 (p00212) — **the Planck monomials**, on the chart `Ω = 4S + 1`, without a generator. With `k_B c = −ħ`, the
+monomials of 10:E1 read: `l_P² = ħG/c³` is `k_B` (`k_B c³ = ħG`), `t_P² = ħG/c⁵` is `2k_B` (`2k_B c⁵ = ħG`),
+`m_P² = ħc/G` is `k_B` (`k_B G = ħc`), `E_P² = ħc⁵/G` is `k_B/4` (`k_B G = 4ħc⁵`), and the Planck force `c⁴/G` is `G`
+(`c⁴ = G²`). The fourth powers `l_P⁴ = m_P⁴ = G⁻¹` (`G k_B² = 1`) and `t_P⁴ = G⁻³` (`G³ (2k_B)² = 1`) are free of
+every sign choice. -/
+theorem planck_squares {Ω : Nat} [Pos Ω] {S : Nat} (hS : Ω = 4 * S + 1) {c ħ k : Shell Ω} (hc : c * c = csq Ω S)
+    (hħ : ħ * ħ = -1) (hk : k * c = -ħ) :
+    k * (c * c * c) = ħ * grav Ω S ∧ (2 * k) * (c * c * (c * c) * c) = ħ * grav Ω S ∧ k * grav Ω S = ħ * c ∧
+    k * grav Ω S = (2 * 2) * (ħ * (c * c * (c * c) * c)) ∧ c * c * (c * c) = grav Ω S * grav Ω S ∧
+    grav Ω S * (k * k) = 1 ∧ (grav Ω S * grav Ω S * grav Ω S) * ((2 * k) * (2 * k)) = 1 := by
+  have h2 := two_mul_half (Ω := Ω) hS
+  have hG : grav Ω S = -(c * c) := by rw [grav_eq hS, hc]
+  have e1 : k * (c * c * c) = ħ * grav Ω S := by
+    rw [hG, mul_comm (c * c) c, ← mul_assoc, hk, ← mul_neg, ← neg_mul]
+  have h4 : (2 * 2) * (c * c * (c * c)) = 1 := by
+    rw [mul_mul_mul_comm, hc, h2, one_mul]
+  have e2 : (2 * k) * (c * c * (c * c) * c) = ħ * grav Ω S := by
+    rw [mul_assoc (c * c) (c * c) c, mul_mul_mul_comm 2 k (c * c) (c * c * c), mul_left_comm k (c * c) c, hc, h2,
+      one_mul, hk, hG, ← hc, mul_comm ħ, ← mul_neg, ← neg_mul]
+  have e3 : k * grav Ω S = ħ * c := by
+    rw [hG, ← mul_neg, ← mul_assoc, hk, ← neg_mul, neg_neg]
+  have e4 : k * grav Ω S = (2 * 2) * (ħ * (c * c * (c * c) * c)) := by
+    rw [e3, mul_left_comm (2 * 2) ħ, ← mul_assoc (2 * 2) (c * c * (c * c)) c, h4, one_mul]
+  have e5 : c * c * (c * c) = grav Ω S * grav Ω S := by rw [hG, neg_mul_neg]
+  have e6 : grav Ω S * (k * k) = 1 := (register_product hS hc hħ hk).2.2
+  have e7 : (grav Ω S * grav Ω S * grav Ω S) * ((2 * k) * (2 * k)) = 1 := by
+    rw [mul_mul_mul_comm 2 k 2 k, mul_mul_mul_comm (grav Ω S * grav Ω S) (grav Ω S) (2 * 2) (k * k), e6, mul_one,
+      mul_comm, ← e5, h4]
+  exact ⟨e1, e2, e3, e4, e5, e6, e7⟩
+
+/-- Euler's obstruction: on the chart `Ω = 4S + 1`, `Ω` prime, a residue with `x^(2S) = −1` is no square. -/
+theorem not_square_of_euler (hp : FRC.Nat.isPrime Ω) {S : Nat} (hS : Ω = 4 * S + 1) {x : Shell Ω}
+    (h : x ^ (2 * S) = -1) : ¬ ∃ y : Shell Ω, y * y = x := fun ⟨y, hy⟩ => by
+  have h2 := chart_gt_two hp hS
+  match decEq y 0 with
+  | .isTrue e =>
+    rw [e, zero_mul] at hy
+    rw [← hy] at h
+    match S, hS with
+    | 0, hS0 => exact absurd (hS0 ▸ h2) (by decide)
+    | m + 1, _ =>
+      rw [show 2 * (m + 1) = (2 * m + 1) + 1 from rfl, pow_succ, mul_zero] at h
+      exact neg_one_ne_zero hp h.symm
+  | .isFalse h0 =>
+    have hf := fermat hp h0
+    have e : Ω - 1 = 2 * (2 * S) := by rw [hS, FRC.Nat.add_sub_cancel, ← FRC.Nat.mul_assoc]
+    rw [e, pow_mul, pow_two, hy, h] at hf
+    exact neg_one_ne_one h2 hf
+
+/-- 00:B19 (p00213) — **the character of `c`**, on the chart `Ω = 4S + 1`, `Ω` prime, without a generator, given the
+register (`c² = 2⁻¹`, `ħ² = −1`, `k_B c = −ħ`; `S` even). `ħ = (c(1 + ħ))²`, `G = (ħc)²` and `S = (ħc²)²` are squares;
+`k_B = (1 − ħ)² c` and `c = ((1 + ħ)c²)² k_B`. So `c` is a square iff `k_B` is, iff `ħc` is, iff `2` is a fourth power. -/
+theorem character_of_c {Ω : Nat} [Pos Ω] {S : Nat} (hp : FRC.Nat.isPrime Ω) (hS : Ω = 4 * S + 1) {c ħ k : Shell Ω}
+    (hc : c * c = csq Ω S) (hħ : ħ * ħ = -1) (hk : k * c = -ħ) :
+    (c * (1 + ħ)) * (c * (1 + ħ)) = ħ ∧ (ħ * c) * (ħ * c) = grav Ω S ∧
+    (ħ * (c * c)) * (ħ * (c * c)) = ofNat S ∧
+    k = (1 + -ħ) * (1 + -ħ) * c ∧ c = ((1 + ħ) * (c * c)) * ((1 + ħ) * (c * c)) * k ∧
+    ((∃ y : Shell Ω, y * y = c) ↔ (∃ y : Shell Ω, y * y = k)) ∧
+    ((∃ y : Shell Ω, y * y = c) ↔ (∃ y : Shell Ω, y * y = ħ * c)) ∧
+    ((∃ y : Shell Ω, y * y = c) ↔ (∃ z : Shell Ω, z * z * (z * z) = 2)) := by
+  have h2 := two_ne_zero hS hp
+  have h2c : 2 * (c * c) = 1 := by rw [hc]; exact two_mul_half hS
+  have hh' : csq Ω S * (1 + 1) = 1 := by rw [mul_comm, ← two_eq]; exact two_mul_half hS
+  have hG : grav Ω S = -(c * c) := by rw [grav_eq hS, hc]
+  have hu' : (-ħ) * (-ħ) = -1 := by rw [neg_mul_neg]; exact hħ
+  -- the witnesses: ħ = (c(1 + ħ))², −ħ = (c(1 − ħ))²
+  have hw : (c * (1 + ħ)) * (c * (1 + ħ)) = ħ := by
+    rw [mul_mul_mul_comm, hc, one_add_sq hħ, ← mul_assoc, hh', one_mul]
+  have hv : (c * (1 + -ħ)) * (c * (1 + -ħ)) = -ħ := by
+    rw [mul_mul_mul_comm, hc, one_add_sq hu', ← mul_assoc, hh', one_mul]
+  have hhc : (ħ * c) * (ħ * c) = grav Ω S := by
+    rw [mul_mul_mul_comm, hħ, hG, neg_one_mul]
+  -- S = −c⁴ = (ħc²)², from 2S = G = −c² and 2c² = 1
+  have hSq : (ħ * (c * c)) * (ħ * (c * c)) = ofNat S := by
+    apply mul_left_cancel hp h2
+    rw [show (2 : Shell Ω) * ofNat S = grav Ω S from ofNat_mul 2 S, hG, mul_mul_mul_comm, hħ, neg_one_mul,
+      ← mul_neg, ← mul_assoc, h2c, one_mul]
+  -- k_B = k_B · 2c² = 2c (k_B c) = −2ħ c = (1 − ħ)² c
+  have hkt : k = (1 + -ħ) * (1 + -ħ) * c := by
+    calc k = k * (2 * (c * c)) := by rw [h2c, mul_one]
+      _ = 2 * c * (k * c) := by rw [← mul_assoc 2 c c, mul_comm k, mul_assoc (2 * c) c k, mul_comm c k]
+      _ = 2 * (-ħ * c) := by rw [hk, mul_assoc, mul_comm c]
+      _ = (1 + -ħ) * (1 + -ħ) * c := by rw [one_add_sq hu', ← two_eq, mul_assoc]
+  have hst : ((1 + ħ) * (c * c)) * (1 + -ħ) = 1 := by
+    rw [mul_comm (1 + ħ) (c * c), mul_assoc, one_add_mul_one_sub hħ, ← two_eq, mul_comm, h2c]
+  have hcs : c = ((1 + ħ) * (c * c)) * ((1 + ħ) * (c * c)) * k := by
+    rw [hkt, ← mul_assoc, mul_mul_mul_comm ((1 + ħ) * (c * c)) ((1 + ħ) * (c * c)) (1 + -ħ) (1 + -ħ), hst, one_mul,
+      one_mul]
+  refine ⟨hw, hhc, hSq, hkt, hcs, ⟨fun ⟨y, hy⟩ => ⟨(1 + -ħ) * y, ?_⟩, fun ⟨y, hy⟩ => ⟨((1 + ħ) * (c * c)) * y, ?_⟩⟩,
+    ⟨fun ⟨y, hy⟩ => ⟨(c * (1 + ħ)) * y, ?_⟩, fun ⟨y, hy⟩ => ⟨(c * (1 + -ħ)) * y, ?_⟩⟩,
+    ⟨fun ⟨y, hy⟩ => ⟨2 * c * y, ?_⟩, fun ⟨z, hz⟩ => ?_⟩⟩
+  · rw [hkt, mul_mul_mul_comm, hy]
+  · exact (by rw [mul_mul_mul_comm, hy] : _ = ((1 + ħ) * (c * c)) * ((1 + ħ) * (c * c)) * k).trans hcs.symm
+  · rw [mul_mul_mul_comm, hw, hy]
+  · rw [mul_mul_mul_comm, hv, hy, ← mul_assoc, ← neg_mul, hħ, neg_neg, one_mul]
+  · have e2 : (2 * c) * (2 * c) = 2 := by rw [mul_mul_mul_comm, mul_assoc, h2c, mul_one]
+    have ez : (2 * c * y) * (2 * c * y) = 2 * c := by rw [mul_mul_mul_comm, e2, hy]
+    rw [ez, e2]
+  · have hq : (c * (z * z)) * (c * (z * z)) = 1 := by rw [mul_mul_mul_comm, hz, hc, mul_comm, two_mul_half hS]
+    match sq_eq_one hp hq with
+    | .inl e => exact ⟨c * z, by rw [mul_mul_mul_comm, mul_assoc, e, mul_one]⟩
+    | .inr e => exact ⟨ħ * (c * z), by
+        rw [mul_mul_mul_comm, hħ, mul_mul_mul_comm, mul_assoc, e, ← mul_neg, mul_one, neg_one_mul, neg_neg]⟩
+
+/-- 00:B19 (p00213) — **the character of `c` is a value**, decided on five charts with `S` even. On the Carriers
+233, 30 089 and 2 408 561 the register's `c` (159, 27 765, 2 237 455; `c² = 2S + 1`) is a square, of 25, 3 940 and
+1 461 494. On 41 and 137, which satisfy the same congruences, `c` (12, 53) has `c^(2S) = −1` and is no square. -/
+theorem character_labs :
+    ((159 : Shell 233) * 159 = csq 233 58 ∧ (25 : Shell 233) * 25 = 159) ∧
+    ((27765 : Shell 30089) * 27765 = csq 30089 7522 ∧ (3940 : Shell 30089) * 3940 = 27765) ∧
+    ((2237455 : Shell 2408561) * 2237455 = csq 2408561 602140 ∧ (1461494 : Shell 2408561) * 1461494 = 2237455) ∧
+    ((12 : Shell 41) * 12 = csq 41 10 ∧ ¬ ∃ y : Shell 41, y * y = 12) ∧
+    ((53 : Shell 137) * 53 = csq 137 34 ∧ ¬ ∃ y : Shell 137, y * y = 53) := by
+  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, ⟨by decide +kernel, ?_⟩, ⟨by decide +kernel, ?_⟩⟩
+  · exact not_square_of_euler (S := 10) (by decide +kernel) rfl (by decide +kernel)
+  · exact not_square_of_euler (S := 34) (by decide +kernel) rfl (by decide +kernel)
+
+/-! ## The scale tour (00:B20; 3 December 2026) -/
+
+/-- **B20 (p00205), the scale tour: the fixed point.** On a prime Carrier a state that is its own square is `0` or the unit:
+`y² = y` gives `y(y − 1) = 0`, and a prime shell has no zero divisors. -/
+theorem tour_fixed_point (hp : FRC.Nat.isPrime Ω) (y : Shell Ω) (h : y * y = y) : y = 0 ∨ y = 1 := by
+  have e : y * (y + -1) = 0 := by rw [left_distrib, h, ← mul_neg, mul_one, add_neg]
+  cases Prime.mul_eq_zero hp e with
+  | inl h0 => exact Or.inl h0
+  | inr h1 => exact Or.inr (by rw [eq_neg_of_add_eq_zero h1, neg_neg])
+
+/-- **B20 (p00205), the scale tour: the closure.** On a prime Carrier a state whose square is the unit is the unit or `−1`,
+the count `Ω − 1` (`two_power_tower`): `y² = 1` gives `(y − 1)(y + 1) = 0`. Squaring returns to the unit at the Carrier's
+count and at no other count. -/
+theorem tour_closure (hp : FRC.Nat.isPrime Ω) (y : Shell Ω) (h : y * y = 1) : y = 1 ∨ y = -1 := by
+  have e : (y + -1) * (y + 1) = 0 := by
+    rw [right_distrib, left_distrib, left_distrib, h, mul_one, neg_one_mul, neg_one_mul, add_assoc,
+      ← add_assoc y (-y) (-1), add_neg, zero_add, add_neg]
+  cases Prime.mul_eq_zero hp e with
+  | inl h1 => exact Or.inl (by rw [eq_neg_of_add_eq_zero h1, neg_neg])
+  | inr h2 => exact Or.inr (eq_neg_of_add_eq_zero h2)
+
+/-- **B20 (p00205), the scale tour: the chain of exact squares.** For a count `q ≥ 2` of the window of a Subject `p`,
+`q² < p`, nested in the Carrier `Ω = 4S + 1`, `p² < Ω`: `1 < q < q² < p < p² < Ω − 1` and `q⁴ < Ω − 1`. Every square below
+the Carrier's count is exact, and none is the unit or the count (`p²` is odd and `4S` is even). -/
+theorem tour_chain (q p S : Nat) (hq : 2 ≤ q) (hp : p % 2 = 1) (h1 : q * q < p) (h2 : p * p < 4 * S + 1) :
+    1 < q ∧ q < q * q ∧ q * q < p ∧ p < p * p ∧ p * p < 4 * S + 1 - 1 ∧ (q * q) * (q * q) < 4 * S + 1 - 1 := by
+  have sq : ∀ n : Nat, 2 ≤ n → n < n * n := fun n hn =>
+    have h1' : 1 ≤ n := Nat.le_trans (by decide) hn
+    Nat.lt_of_lt_of_le (Nat.lt_of_lt_of_le (Nat.lt_succ_self n) ((Nat.two_mul n) ▸ Nat.add_le_add_left h1' n))
+      (Nat.mul_le_mul_right n hn)
+  have hqq : q < q * q := sq q hq
+  have hp2 : 2 ≤ p := Nat.le_trans hq (Nat.le_of_lt (Nat.lt_trans hqq h1))
+  have p0 : 0 < p := Nat.lt_of_lt_of_le (by decide) hp2
+  have e1 : p * p ≤ 4 * S := Nat.le_of_lt_succ h2
+  have e2 : p * p % 2 = 1 := by rw [FRC.Nat.mul_mod p p 2 (by decide), hp]
+  have e3 : 4 * S % 2 = 0 := by rw [FRC.Nat.mul_mod 4 S 2 (by decide)]; show 0 * (S % 2) % 2 = 0; rw [Nat.zero_mul]
+  have e4 : p * p ≠ 4 * S := fun e => by rw [e] at e2; rw [e3] at e2; exact Nat.zero_ne_one e2
+  have hn : p * p < 4 * S + 1 - 1 := by rw [Nat.add_sub_cancel]; exact Nat.lt_of_le_of_ne e1 e4
+  have hb : (q * q) * p + p ≤ p * p := by
+    have := Nat.mul_le_mul_right p h1
+    rwa [Nat.succ_mul] at this
+  have h4 : (q * q) * (q * q) < p * p :=
+    Nat.lt_of_le_of_lt (Nat.mul_le_mul_left (q * q) (Nat.le_of_lt h1))
+      (Nat.lt_of_lt_of_le (Nat.lt_add_of_pos_right p0) hb)
+  exact ⟨hq, hqq, h1, sq p hp2, hn, Nat.lt_trans h4 hn⟩
+
+/-- **B20 (p00205), the scale tour: the three laboratory pairs** with the largest count of each window, `(3, 13, 233)`,
+`(13, 173, 30089)` and `(39, 1549, 2408561)`. -/
+theorem tour_labs : 3 * 3 < 13 ∧ 13 * 13 < 233 - 1 ∧ (3 * 3) * (3 * 3) < 233 - 1 ∧
+    13 * 13 < 173 ∧ 173 * 173 < 30089 - 1 ∧ (13 * 13) * (13 * 13) < 30089 - 1 ∧
+    39 * 39 < 1549 ∧ 1549 * 1549 < 2408561 - 1 ∧ (39 * 39) * (39 * 39) < 2408561 - 1 := by decide
 
 /-! ## Old names (task LM24): the chart's lemmas are `Shell.Prime`'s, in `Theme/Field.lean` -/
 

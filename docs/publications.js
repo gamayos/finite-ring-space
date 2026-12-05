@@ -448,8 +448,8 @@ const PUBLICATIONS = [
       {
         "href": "https://colab.research.google.com/github/gamayos/finite-ring-space/blob/main/frc/ledgers/p21_gravity.ipynb",
         "label": "python",
-        "count": 45,
-        "title": "45 predicates checked, all passing: the notebook p21_gravity.ipynb on Google Colab, one cell per predicate"
+        "count": 47,
+        "title": "47 predicates checked, all passing: the notebook p21_gravity.ipynb on Google Colab, one cell per predicate"
       },
       {
         "href": "https://live.lean-lang.org/#project=lean-v4.34.0&url=https://finitering.space/lean/web/core/Gravity.lean",
@@ -480,14 +480,14 @@ const PUBLICATIONS = [
       {
         "href": "https://colab.research.google.com/github/gamayos/finite-ring-space/blob/main/frc/ledgers/p22_quantum.ipynb",
         "label": "python",
-        "count": 49,
-        "title": "49 predicates checked, all passing: the notebook p22_quantum.ipynb on Google Colab, one cell per predicate"
+        "count": 50,
+        "title": "50 predicates checked, all passing: the notebook p22_quantum.ipynb on Google Colab, one cell per predicate"
       },
       {
         "href": "https://live.lean-lang.org/#project=lean-v4.34.0&url=https://finitering.space/lean/web/core/Quantum.lean",
         "label": "lean",
-        "count": 46,
-        "title": "46 predicates proved in the core (no axioms), 13 of them also on Mathlib: the core module Quantum as one executable file (plain Lean, no Mathlib) in Lean Live"
+        "count": 47,
+        "title": "47 predicates proved in the core (no axioms), 13 of them also on Mathlib: the core module Quantum as one executable file (plain Lean, no Mathlib) in Lean Live"
       },
       {
         "href": "https://live.lean-lang.org/#project=mathlib-stable&url=https://finitering.space/lean/web/ml/Quantum.lean",
@@ -614,8 +614,8 @@ const PUBLICATIONS = [
       {
         "href": "https://live.lean-lang.org/#project=lean-v4.34.0&url=https://finitering.space/lean/web/core/Flavour.lean",
         "label": "lean",
-        "count": 30,
-        "title": "30 predicates proved in the core (no axioms), 21 of them also on Mathlib: the core module Flavour as one executable file (plain Lean, no Mathlib) in Lean Live"
+        "count": 31,
+        "title": "31 predicates proved in the core (no axioms), 21 of them also on Mathlib: the core module Flavour as one executable file (plain Lean, no Mathlib) in Lean Live"
       },
       {
         "href": "https://live.lean-lang.org/#project=mathlib-stable&url=https://finitering.space/lean/web/ml/Flavour.lean",
@@ -672,14 +672,14 @@ const PUBLICATIONS = [
       {
         "href": "https://live.lean-lang.org/#project=lean-v4.34.0&url=https://finitering.space/lean/web/core/Dark.lean",
         "label": "lean",
-        "count": 13,
-        "title": "13 predicates proved in the core (no axioms), 9 of them also on Mathlib: the core module Dark as one executable file (plain Lean, no Mathlib) in Lean Live"
+        "count": 21,
+        "title": "21 predicates proved in the core (no axioms), 17 of them also on Mathlib: the core module Dark as one executable file (plain Lean, no Mathlib) in Lean Live"
       },
       {
         "href": "https://live.lean-lang.org/#project=mathlib-stable&url=https://finitering.space/lean/web/ml/Dark.lean",
         "label": "lean-mathlib",
         "count": 24,
-        "title": "24 predicates proved on Mathlib (classical), 9 of them also in the core: the module Dark as one file on Mathlib in Lean Live"
+        "title": "24 predicates proved on Mathlib (classical), 17 of them also in the core: the module Dark as one file on Mathlib in Lean Live"
       }
     ]
   },
@@ -866,4 +866,4 @@ const PUBLICATIONS = [
   }
 ];
 
-const GENERATED = "2 December 2026";
+const GENERATED = "5 December 2026";

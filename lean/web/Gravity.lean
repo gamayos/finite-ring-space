@@ -3434,14 +3434,15 @@ The clauses of 32-dark that read the continuum law or measured data against the 
 the SPARC-derived accelerations), every conclusion is a rational bound or an inequality, and the exponentials are
 bracketed by their Taylor sums (`Real.exp_bound`) as `FRC.Strong.interpolant_discriminant` does. The first-passage
 factor as an algebraic identity (`passage_factor`, 32:C7); the reduction `arcosh e^s = √(2s)(1 + O(s))` as a bracket
-(`passage_reduction`, 32:C7); the registration theorem's conditional count and chart angle (`rar_from_count`, 32:C6);
+(`passage_reduction`, 32:C7); the registration theorem's conditional count and rotation angle (`rar_from_count`, 32:C6);
 the relation as a strictly increasing function of the one variable (`rar_monotone`, 32:X11, P6); the external field
 lowering the boost (`nu_antitone`, `collinear_bound`, 32:C9, X6); the scatter's deep rise (`scatter_deep`, 32:C8, X5,
-P2); the coherence weight in `[0, 1]` and the bounds `1 ≤ N_eff ≤ N` (`coherence_weight`, `neff_bounds`, 32:C10, X7,
-X8); the small-tilt slope one of an odd response (`odd_linear_response`, 32:C4); the sign of `Λ` (`lambda_positive`,
-32:C11, X9); the Tully–Fisher zero-point at redshift (`ez_quarter_brackets`, 32:P1); the wide-binary enhancement
-(`wide_binary_band`, 32:P3); the pressure-supported offset (`coherence_offset`, 32:P4); the Λ-face floor
-(`floor_lambda_face`, 32:C2).
+P2); the coherence weight in `[0, 1]` and the bounds `1 ≤ N_eff ≤ N` (`coherence_weight`, `neff_bounds`, 32:C10,
+C12); the small-tilt slope one of an odd response (`odd_linear_response`, 32:C4); the sign of `Λ` (`lambda_positive`,
+32:C11, X9); the Tully–Fisher zero-point at redshift (`ez_quarter_brackets`, 32:P1); the factor of a wide pair
+(`wide_pair_factor`, 32:P3); the factor of a pair between those of its members (`pair_fraction`, 32:C9); the count
+of the coefficient of `Λ` (`laplacian_quadratic`, 32:C11); the finite law of the deep regime (`deep_regime_bound`, 32:C4);
+the Λ-face floor (`floor_lambda_face`, 32:C2).
 -/
 
 namespace FRC.DarkML
@@ -3624,9 +3625,9 @@ theorem scatter_deep (x y : ℝ) (hx : 0 < x) (hxy : x < y) :
     have := Real.add_one_lt_exp (ne_of_gt hsx)
     exact one_div_lt_one_div_of_lt hsx (by linarith)
 
-/-! ## The coherence law (32:C10, X7, X8, B9) -/
+/-! ## The coherence law (32:C10, C12, B9) -/
 
-/-- 32:C10, 32:X7, 32:B9 — the bulk-coherence weight of unit phasors is at most one, `‖Σ z_k / n‖² ≤ 1`, and equals one
+/-- 32:C10, 32:B9 — the bulk-coherence weight of unit phasors is at most one, `‖Σ z_k / n‖² ≤ 1`, and equals one
 for a clump sharing one phase. -/
 theorem coherence_weight (n : ℕ) (hn : 0 < n) (z : Fin n → ℂ) (h : ∀ k, ‖z k‖ = 1) (z₀ : ℂ) (h₀ : ‖z₀‖ = 1) :
     ‖(∑ k, z k) / n‖ ^ 2 ≤ 1 ∧ ‖(∑ _k : Fin n, z₀) / n‖ ^ 2 = 1 := by
@@ -3643,7 +3644,7 @@ theorem coherence_weight (n : ℕ) (hn : 0 < n) (z : Fin n → ℂ) (h : ∀ k, 
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_div_assoc,
       show (n : ℂ) * (z₀ / n) = z₀ by field_simp, h₀]; norm_num
 
-/-- 32:X8, 32:C10 — the effective number of coherent composites, `N_eff = (Σ√g_i)²/Σ g_i`, lies between one and `N`:
+/-- 32:C12, 32:C10 — the effective number of coherent composites, `N_eff = (Σ√g_i)²/Σ g_i`, lies between one and `N`:
 `Σ g ≤ (Σ √g)² ≤ N · Σ g` for non-negative `g` (the cross terms non-negative; Cauchy–Schwarz). -/
 theorem neff_bounds (n : ℕ) (g : Fin n → ℝ) (hg : ∀ k, 0 ≤ g k) :
     ∑ k, g k ≤ (∑ k, √(g k)) ^ 2 ∧ (∑ k, √(g k)) ^ 2 ≤ n * ∑ k, g k := by
@@ -3689,7 +3690,7 @@ theorem lambda_positive (r S : ℝ) (hr : r ≠ 0) (hS : r ^ 2 = S / π) : 0 < 3
   refine ⟨by positivity, ?_⟩
   rw [hS]; field_simp
 
-/-! ## The predictions (32:P1, P3, P4) and the Λ-face floor (32:C2) -/
+/-! ## The predictions (32:P1, P3) and the Λ-face floor (32:C2) -/
 
 /-- A bracket of `√a` from a bracket of `a` and the squares of the ends. -/
 theorem sqrt_step (a lo hi lo' hi' : ℝ) (h1 : lo < a) (h2 : a < hi) (h3 : lo' ^ 2 ≤ lo) (h4 : hi ≤ hi' ^ 2)
@@ -3786,29 +3787,26 @@ theorem nu_chain (y s₁ s₂ lo hi a b : ℝ) (hs1 : 1 ≤ s₁) (hy1 : s₁ ^ 
   · have := (Real.lt_sqrt ha0.le).mpr hν1; linarith
   · have := (Real.sqrt_lt' hb0).mpr hν2; linarith
 
-/-- 32:P3 — wide binaries with the Galactic field `g_ext = 1.8a₀`: at the total `y = (g_b + g_ext)/a₀` of `2.6535`,
-`2.0134` and `1.8533` (10, 20 and 40 kAU for `1.5 M_⊙`) the velocity enhancement `√ν − 1` lies between `0.115` and
-`0.116`, between `0.148` and `0.149`, and between `0.159` and `0.160`: the paper's `12–16 %`. -/
-theorem wide_binary_band :
-    (0.115 : ℝ) < √(1 / (1 - exp (-√2.6535))) - 1 ∧ √(1 / (1 - exp (-√2.6535))) - 1 < 0.116 ∧
-    (0.148 : ℝ) < √(1 / (1 - exp (-√2.0134))) - 1 ∧ √(1 / (1 - exp (-√2.0134))) - 1 < 0.149 ∧
-    (0.159 : ℝ) < √(1 / (1 - exp (-√1.8533))) - 1 ∧ √(1 / (1 - exp (-√1.8533))) - 1 < 0.160 := by
-  have e1 := exp_tail_bounds 0.6289 0.6290 1.875545 1.875735 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+/-- 32:P3 — wide pairs in the Galactic field of `1.39 a₀`: at wide separation the factor of the pair is the factor of a
+member, `ν(1.39) = 1/(1 − e^{−√1.39})`, between `1.44` and `1.45`, and the velocity factor `√ν − 1` lies between `0.201`
+and `0.202`: the paper's `1.44` in acceleration and `20 %` in velocity. -/
+theorem wide_pair_factor :
+    (0.201 : ℝ) < √(1 / (1 - exp (-√1.39))) - 1 ∧ √(1 / (1 - exp (-√1.39))) - 1 < 0.202 ∧
+    (1.44 : ℝ) < 1 / (1 - exp (-√1.39)) ∧ 1 / (1 - exp (-√1.39)) < 1.45 := by
+  have e1 := exp_tail_bounds 0.1789 0.1790 1.195901 1.196022 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ, Nat.factorial]) (by norm_num [Finset.sum_range_succ, Nat.factorial])
-  have e2 := exp_tail_bounds 0.4189 0.4190 1.520287 1.520441 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num [Finset.sum_range_succ, Nat.factorial]) (by norm_num [Finset.sum_range_succ, Nat.factorial])
-  have e3 := exp_tail_bounds 0.3613 0.3614 1.435193 1.435338 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num [Finset.sum_range_succ, Nat.factorial]) (by norm_num [Finset.sum_range_succ, Nat.factorial])
-  have c1 := nu_chain 2.6535 1.6289 1.6290 1.875545 1.875735 0.115 0.116 (by norm_num) (by norm_num) (by norm_num)
+  have c1 := nu_chain 1.39 1.1789 1.1790 1.195901 1.196022 0.201 0.202 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num at e1 ⊢; exact e1.1) (by norm_num at e1 ⊢; exact e1.2) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num)
-  have c2 := nu_chain 2.0134 1.4189 1.4190 1.520287 1.520441 0.148 0.149 (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num at e2 ⊢; exact e2.1) (by norm_num at e2 ⊢; exact e2.2) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num) (by norm_num)
-  have c3 := nu_chain 1.8533 1.3613 1.3614 1.435193 1.435338 0.159 0.160 (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num at e3 ⊢; exact e3.1) (by norm_num at e3 ⊢; exact e3.2) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num) (by norm_num)
-  exact ⟨c1.1, c1.2, c2.1, c2.2, c3.1, c3.2⟩
+  have hpos : (0 : ℝ) < √1.39 := Real.sqrt_pos.mpr (by norm_num)
+  have hlt : exp (-√1.39) < 1 := by
+    have h := Real.exp_lt_exp.mpr (neg_lt_zero.mpr hpos)
+    rwa [Real.exp_zero] at h
+  have hν : (0 : ℝ) ≤ 1 / (1 - exp (-√1.39)) := by
+    apply div_nonneg (by norm_num); linarith
+  have hsq := Real.sq_sqrt hν
+  have hs0 := Real.sqrt_nonneg (1 / (1 - exp (-√1.39)))
+  refine ⟨c1.1, c1.2, ?_, ?_⟩ <;> nlinarith [c1.1, c1.2]
 
 /-- `log 1.25` by the series of `−log(1 − 0.2)` to eight terms: between `0.2231428` and `0.2231443`. -/
 theorem log_five_fourths_bounds : (0.2231428 : ℝ) < Real.log 1.25 ∧ Real.log 1.25 < 0.2231443 := by
@@ -3831,26 +3829,6 @@ theorem log_ten_bounds : (2.3025843 : ℝ) < Real.log 10 ∧ Real.log 10 < 2.302
   rw [e]
   constructor <;> linarith [h5.1, h5.2]
 
-/-- 32:P4 — pressure-supported systems lie below the cold-disk relation by `log₁₀ √w`, `w = 1/(1 + (σ_v/v)²)`:
-between `−0.0485` and `−0.0484` at `σ_v/v = 1/2` and between `−0.1506` and `−0.1505` at `σ_v/v = 1`
-(`log₁₀ √w = −log(1 + r²)/(2 log 10)`): the paper's `−0.05` to `−0.15 dex`. -/
-theorem coherence_offset :
-    (-0.0485 : ℝ) < -Real.log (1 + (1 / 2) ^ 2) / (2 * Real.log 10) ∧ -Real.log (1 + (1 / 2) ^ 2) / (2 * Real.log 10) < -0.0484 ∧
-    (-0.1506 : ℝ) < -Real.log (1 + 1 ^ 2) / (2 * Real.log 10) ∧ -Real.log (1 + 1 ^ 2) / (2 * Real.log 10) < -0.1505 := by
-  have h10 := log_ten_bounds
-  have h5 := log_five_fourths_bounds
-  have h2a := Real.log_two_gt_d9
-  have h2b := Real.log_two_lt_d9
-  have e1 : (1 : ℝ) + (1 / 2) ^ 2 = 1.25 := by norm_num
-  have e2 : (1 : ℝ) + 1 ^ 2 = 2 := by norm_num
-  rw [e1, e2]
-  have hpos : 0 < 2 * Real.log 10 := by linarith [h10.1]
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [lt_div_iff₀ hpos]; nlinarith [h5.2, h10.1]
-  · rw [div_lt_iff₀ hpos]; nlinarith [h5.1, h10.2]
-  · rw [lt_div_iff₀ hpos]; nlinarith [h2b, h10.1]
-  · rw [div_lt_iff₀ hpos]; nlinarith [h2a, h10.2]
-
 /-- 32:C2, 32:X2, 32:X10 — the Λ-face floor: with the Carrier's horizon `r_H = √(S/π)·ℓ_P` at `S = 3.3 × 10¹²²` [data] and
 `H_Λ = c/r_H`, the constant floor `cH_Λ/2π = c²/(2ℓ_P√(πS))` lies between `8.63` and `8.64 × 10⁻¹¹ m s⁻²` (the
 text's `0.86 × 10⁻¹⁰`), the branch the running floor excludes. -/
@@ -3867,6 +3845,43 @@ theorem floor_lambda_face (c lP S : ℝ) (hc : c = 299792458) (hl : lP = 1.61625
   constructor
   · rw [lt_div_iff₀ hden]; nlinarith
   · rw [div_lt_iff₀ hden]; nlinarith
+
+/-- 32:C9 — the factor of a pair lies between the factors of its members: for positive masses and `ν₁ ≤ ν₂` the factor
+`1/f₁₂ = (m₂ν₁ + m₁ν₂)/(m₁ + m₂)` lies between `ν₁` and `ν₂`. -/
+theorem pair_fraction (m₁ m₂ ν₁ ν₂ : ℝ) (h1 : 0 < m₁) (h2 : 0 < m₂) (h : ν₁ ≤ ν₂) :
+    ν₁ ≤ (m₂ * ν₁ + m₁ * ν₂) / (m₁ + m₂) ∧ (m₂ * ν₁ + m₁ * ν₂) / (m₁ + m₂) ≤ ν₂ := by
+  have hM : 0 < m₁ + m₂ := by linarith
+  constructor
+  · rw [le_div_iff₀ hM]; nlinarith
+  · rw [div_le_iff₀ hM]; nlinarith
+
+/-- 32:C11 — the count of the coefficient `3` of `Λ = 3/r_H²`: over the six neighbours of a cell of the three-dimensional
+lattice the differences of `(x² + y² + z²)/2` sum to `3`, one unit for each axis. -/
+theorem laplacian_quadratic (x y z : ℝ) :
+    (((x + 1) ^ 2 + y ^ 2 + z ^ 2) / 2 - (x ^ 2 + y ^ 2 + z ^ 2) / 2) + (((x - 1) ^ 2 + y ^ 2 + z ^ 2) / 2 - (x ^ 2 + y ^ 2 + z ^ 2) / 2)
+      + ((x ^ 2 + (y + 1) ^ 2 + z ^ 2) / 2 - (x ^ 2 + y ^ 2 + z ^ 2) / 2) + ((x ^ 2 + (y - 1) ^ 2 + z ^ 2) / 2 - (x ^ 2 + y ^ 2 + z ^ 2) / 2)
+      + ((x ^ 2 + y ^ 2 + (z + 1) ^ 2) / 2 - (x ^ 2 + y ^ 2 + z ^ 2) / 2) + ((x ^ 2 + y ^ 2 + (z - 1) ^ 2) / 2 - (x ^ 2 + y ^ 2 + z ^ 2) / 2) = 3 := by
+  ring
+
+/-- 32:C4 — the finite law of the deep regime: with `t = √x` the registered acceleration over the geometric mean is
+`t/(1 − e^{−t})`, and for every `t > 0` it lies between `1` and `1 + t`. The geometric mean `√(g_b a₀)` is the value for small `x`
+with the stated bound, and no limit is taken. -/
+theorem deep_regime_bound (t : ℝ) (ht : 0 < t) :
+    1 < t / (1 - exp (-t)) ∧ t / (1 - exp (-t)) < 1 + t := by
+  have hlt : exp (-t) < 1 := by
+    have h := Real.exp_lt_exp.mpr (neg_lt_zero.mpr ht)
+    rwa [Real.exp_zero] at h
+  have hpos : 0 < 1 - exp (-t) := by linarith
+  have h1 : -t + 1 < exp (-t) := Real.add_one_lt_exp (by linarith)
+  have h2 : t + 1 < exp t := Real.add_one_lt_exp (by linarith)
+  have hen : 0 < exp (-t) := Real.exp_pos _
+  have he : exp t * exp (-t) = 1 := by rw [← Real.exp_add]; simp
+  have h3 : (t + 1) * exp (-t) < 1 := by
+    have := mul_lt_mul_of_pos_right h2 hen
+    linarith
+  constructor
+  · rw [lt_div_iff₀ hpos]; linarith
+  · rw [div_lt_iff₀ hpos]; nlinarith
 
 end FRC.DarkML
 
@@ -5012,6 +5027,9 @@ theorem p00201 : (∀ (M : ℝ), (0 : ℝ) < M → (∀ (r : ℝ), r ≠ (0 : �
 /-- p01028 — 1:E4. Continuous symmetry, the abelian case: $\Fpx\simeq C_{\p-1}$ is a $\pi/(\p-1)$-net of $U(1)$ under $k\mapsto e^{2\pi\im k/(\p-1)}$; the rounding of a framed turn $u/v$ to $C_{\p-1}$ lies within half a step, and its group-law defect is at most one step. -/
 theorem p01028 : (∀ (N : ℕ), (0 : ℕ) < N → ∀ (θ : ℝ), |θ - (2 : ℝ) * Real.pi * ↑(round (↑N * θ / ((2 : ℝ) * Real.pi))) / ↑N| ≤ Real.pi / ↑N) ∧ ∀ (N : ℕ) (θ₁ θ₂ : ℝ), |round (↑N * θ₁ / ((2 : ℝ) * Real.pi)) + round (↑N * θ₂ / ((2 : ℝ) * Real.pi)) - round (↑N * (θ₁ + θ₂) / ((2 : ℝ) * Real.pi))| ≤ (1 : ℤ) :=
   And.intro @FRC.AlgebraML.circle_net (@FRC.AlgebraML.group_law_defect)
+/-- p14024 — 14:C7, 32:A14. The dark-energy fraction $\Omega_\Lambda=\tanh^{2}(3\pi/8)=0.684$ [chart], against the fitted $0.685\pm0.007$. It rests on the closure budget of its paper, an open hypothesis there. -/
+theorem p14024 : (FRC.Chart.lcdmAge (Real.tanh ((3 : ℝ) * Real.pi / (8 : ℝ)) ^ (2 : ℕ)) = Real.pi / (4 : ℝ) ∧ ∀ (Ω : ℝ), (0 : ℝ) ≤ Ω → Ω < (1 : ℝ) → FRC.Chart.lcdmAge Ω = Real.pi / (4 : ℝ) → Ω = Real.tanh ((3 : ℝ) * Real.pi / (8 : ℝ)) ^ (2 : ℕ)) ∧ 0.68368 < Real.tanh ((3 : ℝ) * Real.pi / (8 : ℝ)) ^ (2 : ℕ) ∧ Real.tanh ((3 : ℝ) * Real.pi / (8 : ℝ)) ^ (2 : ℕ) < 0.68369 ∧ 0.18 * 7e-3 < 0.685 - Real.tanh ((3 : ℝ) * Real.pi / (8 : ℝ)) ^ (2 : ℕ) ∧ 0.685 - Real.tanh ((3 : ℝ) * Real.pi / (8 : ℝ)) ^ (2 : ℕ) < 0.19 * 7e-3 :=
+  And.intro @FRC.Chart.octant_inversion (@FRC.Chart.landing_bracket)
 /-- p14038 — 14:P3. The age--rate locus $t_{\mathrm{age}}H_0=(\pi/4)/\tanh(3\pi/8)=0.950$, exact for the realisation set. Read on the fit-independent stellar age ($13.61\pm0.34$ Gyr): $H_0=68.2\pm1.7$ km/s/Mpc \apx, $0.5\sigma$ from Planck, $0.65\sigma$ from TRGB, $2.4\sigma$ from the Cepheid ladder --- the framework favours the CMB/TRGB value at that significance, and forbids the $\Omega_\Lambda\approx0.76$ by which the rival chart would accommodate the ladder value at the same age. Read on the channel-1 $\Lambda$ it returns the channel-1 $H_0$ (to $0.1\%$): a consistency, not a prediction (C8). Falsifier: a confirmed ladder $H_0$ with the stellar age standing ($t_\star H_0\ge1.0$ against $0.950$). -/
 theorem p14038 : (∀ (t H0 HΛ Ω : ℝ), t * HΛ = Real.pi / (4 : ℝ) → HΛ = H0 * √Ω → Ω = Real.tanh ((3 : ℝ) * Real.pi / (8 : ℝ)) ^ (2 : ℕ) → t * H0 = Real.pi / (4 : ℝ) / Real.tanh ((3 : ℝ) * Real.pi / (8 : ℝ))) ∧ 0.9498 < Real.pi / (4 : ℝ) / Real.tanh ((3 : ℝ) * Real.pi / (8 : ℝ)) ∧ Real.pi / (4 : ℝ) / Real.tanh ((3 : ℝ) * Real.pi / (8 : ℝ)) < 0.9499 :=
   And.intro @FRC.Chart.age_rate_locus (@FRC.Chart.locus_bracket)
@@ -5057,7 +5075,7 @@ theorem p21027 : ∀ (M L Ω : ℝ), (0 : ℝ) < M → (0 : ℝ) < L → L = Rea
 /-- p21030 — 21:C15. The radiative sector: the quarter-turn conjugate momentum makes the dynamics a wave equation: two helicity-$\pm2$ gravitons at speed $c$, quadrupole radiation; gauge leaves two polarisations; the symbols of the central complex on the odd cycle $C_\p$ decided in the cyclotomic chart ($\Z[\zeta_\p]$ and $\C$), each vanishing at the zero mode alone, the $\F_\p$ character symbol the core's, and $K$ a quarter of the incidence Laplacian transported by $x\mapsto2x$. -/
 theorem p21030 : (∀ (k : ℝ), (2 : ℝ) - (2 : ℝ) * Real.cos k = (4 : ℝ) * Real.sin (k / (2 : ℝ)) ^ (2 : ℕ)) ∧ ∀ {p : ℕ}, Nat.Prime p → p ≠ (2 : ℕ) → ∀ {ζ : ℂ}, IsPrimitiveRoot ζ p → ∀ {k : ℕ}, (0 : ℕ) < k → k < p → ζ ^ k - ζ⁻¹ ^ k ≠ (0 : ℂ) ∧ (2 : ℂ) - ζ ^ ((2 : ℕ) * k) - ζ⁻¹ ^ ((2 : ℕ) * k) ≠ (0 : ℂ) :=
   And.intro @FRC.Strong.dispersion_symbol (@FRC.Strong.central_symbol_nonzero)
-/-- p21032 — 21:C17. The rotating solution as the gravitomagnetic (quarter-turn) dual: frame-dragging $=$ Lense--Thirring, horizonless, shadow split at $O(a)$; the ergoregion is an $O(a^2)$ feature of the rapid-rotation residue. -/
+/-- p21032 — 21:C17. The rotating solution as the gravitomagnetic (quarter-turn) dual: frame-dragging $=$ Lense--Thirring, horizonless, shadow split at $O(a)$; the ergoregion is the $O(a^2)$ shift term of B13. -/
 theorem p21032 : (∀ (J x y z : ℝ), (0 : ℝ) < x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ) → HasDerivAt (fun t => -J * y / √(t ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (3 : ℕ)) ((3 : ℝ) * J * x * y / √(x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (5 : ℕ)) x ∧ HasDerivAt (fun t => J * x / √(x ^ (2 : ℕ) + t ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (3 : ℕ)) (-((3 : ℝ) * J * x * y / √(x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (5 : ℕ))) y ∧ (3 : ℝ) * J * x * y / √(x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (5 : ℕ) + -((3 : ℝ) * J * x * y / √(x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (5 : ℕ)) = (0 : ℝ)) ∧ (∀ (J z : ℝ), (0 : ℝ) < z → HasDerivAt (fun t => J * t / √(t ^ (2 : ℕ) + (0 : ℝ) ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (3 : ℕ)) (J / z ^ (3 : ℕ)) (0 : ℝ) ∧ HasDerivAt (fun t => -J * t / √((0 : ℝ) ^ (2 : ℕ) + t ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (3 : ℕ)) (-(J / z ^ (3 : ℕ))) (0 : ℝ) ∧ J / z ^ (3 : ℕ) - -(J / z ^ (3 : ℕ)) = (2 : ℝ) * J / z ^ (3 : ℕ)) ∧ (∀ (u c : ℝ), c ≠ (0 : ℝ) → -Real.exp ((-2 : ℝ) * u) * c ^ (2 : ℕ) < (0 : ℝ)) ∧ (∀ (a : ℝ), (0 : ℝ) < a → a < (1 : ℝ) → ∃! r, (0 : ℝ) < r ∧ r ^ (4 : ℕ) * Real.exp ((-4 : ℝ) / r) = (4 : ℝ) * a ^ (2 : ℕ)) ∧ ∀ {a₁ a₂ r₁ r₂ : ℝ}, (0 : ℝ) < a₁ → a₁ < a₂ → (0 : ℝ) < r₁ → (0 : ℝ) < r₂ → r₁ ^ (4 : ℕ) * Real.exp ((-4 : ℝ) / r₁) = (4 : ℝ) * a₁ ^ (2 : ℕ) → r₂ ^ (4 : ℕ) * Real.exp ((-4 : ℝ) / r₂) = (4 : ℝ) * a₂ ^ (2 : ℕ) → r₁ < r₂ :=
   And.intro @FRC.Strong.dipole_divergence_free (And.intro @FRC.Strong.lense_thirring_axis (And.intro @FRC.Strong.slow_rotation_timelike (And.intro @FRC.Strong.ergosurface (@FRC.Strong.ergosurface_mono))))
 /-- p21033 — 21:C18. The primordial spectrum: a reading over the full drive cycle meets every set of units equally often from every starting unit, so it is scale-free, $n_s=1$, the scale-dilation fixed point; with the generator fixed, a reading over less than a cycle depends on its starting unit. Confrontation: the measured red tilt, $n_s-1=-0.0351\pm0.0042$ (Planck 2018 \citep{planck}, $8.4\sigma$ from zero under $\Lambda$CDM), its source open (the master's Y11); the wrapped chart's cutoff at the low multipoles (P9). -/
@@ -5078,7 +5096,7 @@ theorem p21050 : ∀ (M L Ω : ℝ), (0 : ℝ) < M → (0 : ℝ) < L → L = Rea
 /-- p21051 — 21:P2. Preferred-frame effects at $O(1/\sqrt\Omega)=O(10^{-62})$ ($3\times10^{-62}$ at $\Omega=1.3\times10^{123}$): the drive's in-principle signature, far below current $10^{-5}$ bounds. -/
 theorem p21051 : 27e-63 < (1 : ℝ) / √13e122 ∧ (1 : ℝ) / √13e122 < 28e-63 :=
   @FRC.Strong.preferred_frame_scale
-/-- p21052 — 7:A31, 21:P3. The weak-acceleration floor $a_0=cH_0/2\pi=1.04\times10^{-10}\,\mathrm{m\,s^{-2}}$ at the measured $H_0=67.4$ \citep{planck}, against the fitted $1.20\pm0.24\times10^{-10}$: $13\%$ low, $0.7\sigma$ of the systematic-dominated error, no free parameter; the $2\pi$ the dictionary's full cycle \citep{dimensions}, the one-cycle-per-period threshold a realisation with its discrete falsifier. -/
+/-- p21052 — 7:A31, 21:P3, 32:C2. The acceleration floor $\az=c\Hzero/2\pi=1.04\times10^{-10}\,\mathrm{m\,s^{-2}}$ at the measured $\Hzero$ [chart], with no free parameter: $13\%$ below the fitted transition, at $0.7\sigma$ of one fit and $1.5\sigma$ of a second [approx]. -/
 theorem p21052 : ∀ (c H0 : ℝ), c = (299792458 : ℝ) → H0 = 674e2 / 30856775814913673e6 → 104e-12 < c * H0 / ((2 : ℝ) * Real.pi) ∧ c * H0 / ((2 : ℝ) * Real.pi) < 105e-12 ∧ 0.868 < c * H0 / ((2 : ℝ) * Real.pi) / 12e-11 ∧ c * H0 / ((2 : ℝ) * Real.pi) / 12e-11 < 0.870 ∧ 0.65 < (12e-11 - c * H0 / ((2 : ℝ) * Real.pi)) / 24e-12 ∧ (12e-11 - c * H0 / ((2 : ℝ) * Real.pi)) / 24e-12 < 0.67 :=
   @FRC.Chart.floor_value
 /-- p21053 — 21:P4. The radial acceleration relation, $g_{\mathrm{obs}}=g_N/(1-e^{-\sqrt{g_N/a_0}})$, no fitted function beyond the barrier identification (B9), the form the data selected across the four observed acceleration decades, its approach to Newton the discriminant ($0.05$ at $g_N\approx5a_0$ against the simple rational interpolant); the deep limit gives the baryonic Tully--Fisher relation $v^4=GMa_0$. -/
@@ -5096,7 +5114,7 @@ theorem p21062 : (∀ (κ : ℕ), (4 : ℕ) * (κ * ((4 : ℕ) * κ + (2 : ℕ))
 /-- p21063 — 21:C14. The magnitude of dark energy, $\Lambda\sim1/\Omega$ in Planck units, the curvature of the finite chart (B8), the fine-tuning problem unasked; the CMB large-angle anomaly read as the wrapped chart's cutoff, undecided (P9). -/
 theorem p21063 : ∀ (S rH : ℝ), (0 : ℝ) < rH → S = Real.pi * rH ^ (2 : ℕ) → (3 : ℝ) / rH ^ (2 : ℕ) = (3 : ℝ) * Real.pi / S ∧ (3 : ℝ) / rH ^ (2 : ℕ) * ((4 : ℝ) * S + (1 : ℝ) - (1 : ℝ)) = (12 : ℝ) * Real.pi ∧ (3 : ℝ) / rH ^ (2 : ℕ) * S = (3 : ℝ) * Real.pi ∧ ((2 : ℝ) * Real.pi * rH / ((4 : ℝ) * S)) ^ (2 : ℕ) = Real.pi / ((4 : ℝ) * S) ∧ (rH / ((2 : ℝ) * Real.pi * rH / ((4 : ℝ) * S))) ^ (2 : ℕ) = ((2 : ℝ) * S / Real.pi) ^ (2 : ℕ) :=
   @FRC.Strong.curvature_datum
-/-- p21064 — 21:C19. The registration crossover made exact: the killed walk is the noise sector, first passage the masking event, the window attribution the framed-rational tally ratio $g_N/f$, and the orbital response now derived (Theorem~\ref{thm:twoshift} with the registered-inertia identity); it rests on the masking barrier (B9) and the unified sampling clause of \citep{quantum}. -/
+/-- p21064 — 21:C19, 32:C6. The registration crossover: the masking event of the killed walk has the weight $q$ of \eqref{eq:exactfp}, a framed rational read on a shell where $U_{L-1}(1/w)$ is a unit. The resolved fraction is $f=1-q$, and the window attributes the flux $\gb/f$ to its registered chronons. -/
 theorem p21064 : (∀ (w : ℝ), (0 : ℝ) < w → w < (1 : ℝ) → w * (((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w) ^ (2 : ℕ) - (2 : ℝ) * (((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w) + w = (0 : ℝ) ∧ (0 : ℝ) < ((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w ∧ ((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w < (1 : ℝ) ∧ (1 : ℝ) < ((1 : ℝ) + √((1 : ℝ) - w ^ (2 : ℕ))) / w ∧ ∀ (x : ℝ), w * x ^ (2 : ℕ) - (2 : ℝ) * x + w = (0 : ℝ) → x = ((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w ∨ x = ((1 : ℝ) + √((1 : ℝ) - w ^ (2 : ℕ))) / w) ∧ (∀ (t : ℝ), (0 : ℝ) < t → (0 : ℝ) < (1 : ℝ) - Real.exp (-t) ∧ (1 : ℝ) ≤ t / ((1 : ℝ) - Real.exp (-t)) ∧ (t ≤ (1 : ℝ) → t / ((1 : ℝ) - Real.exp (-t)) ≤ (1 : ℝ) / ((1 : ℝ) - (3 : ℝ) * t / (4 : ℝ))) ∧ ∀ (G M r a₀ v : ℝ), (0 : ℝ) < r → (0 : ℝ) ≤ G * M → (0 : ℝ) ≤ a₀ → v ^ (2 : ℕ) = √(G * M / r ^ (2 : ℕ) * a₀) * r → v ^ (4 : ℕ) = G * M * a₀) ∧ Filter.Tendsto (fun t => t / ((1 : ℝ) - Real.exp (-t))) (nhdsWithin (0 : ℝ) (Set.Ioi (0 : ℝ))) (nhds (1 : ℝ)) :=
   And.intro @FRC.Strong.registration_root (And.intro @FRC.Strong.crossover_limits (@FRC.Strong.crossover_deep_limit))
 set_option linter.defProp false in
@@ -5219,78 +5237,66 @@ theorem p28041 : ∀ (dm21 dm31 s12sq s13sq : ℝ), dm21 = 749e-7 → dm31 = 251
 /-- p28042 — 28:P8. Leptonic CP on the form TM2 (Y4): the relation \eqref{eq:tm2} gives $|\delta_{\mathrm{CP}}|\in[50^\circ,156^\circ]$ over the $3\sigma$ range of $\theta_{23}$, $\pm124^\circ$ and $\pm74^\circ$ at the NuFIT~6.0 best fits, and the solar value $\sin^2\theta_{12}=0.341$ (measured $0.3092\pm0.0087$ \cite{juno2026}). The sign of $\sin\delta_{\mathrm{CP}}$ is not fixed. Falsifier: CP-conserving $\delta_{\mathrm{CP}}$, a pair $(\theta_{23},\delta_{\mathrm{CP}})$ off the relation, or a solar angle off the TM2 value. -/
 theorem p28042 : ((1 : ℝ) / ((6 : ℝ) * √(3 : ℝ)) = √(3 : ℝ) / (18 : ℝ) ∧ ((1 : ℝ) / ((6 : ℝ) * √(3 : ℝ))) ^ (2 : ℕ) = (1 / 108 : ℝ)) ∧ ∀ (s13 : ℝ), Real.cos ((2 : ℝ) * (Real.pi / (4 : ℝ))) / Real.sin ((2 : ℝ) * (Real.pi / (4 : ℝ))) * (((1 : ℝ) - (2 : ℝ) * s13 ^ (2 : ℕ)) / (s13 * √((2 : ℝ) - (3 : ℝ) * s13 ^ (2 : ℕ)))) = (0 : ℝ) ∧ Real.arccos (0 : ℝ) = Real.pi / (2 : ℝ) :=
   And.intro @FRC.FlavourML.jarlskog (@FRC.FlavourML.tm2_at_maximal)
-/-- p32017 — 32:C2. The acceleration floor $\az=c\Hzero/2\pi$, parameter-free, $13\%$ below the fitted value ($0.7\sigma$ of its systematic band). -/
-theorem p32017 : (∀ (c H0 : ℝ), c = (299792458 : ℝ) → H0 = 674e2 / 30856775814913673e6 → 104e-12 < c * H0 / ((2 : ℝ) * Real.pi) ∧ c * H0 / ((2 : ℝ) * Real.pi) < 105e-12 ∧ 0.868 < c * H0 / ((2 : ℝ) * Real.pi) / 12e-11 ∧ c * H0 / ((2 : ℝ) * Real.pi) / 12e-11 < 0.870 ∧ 0.65 < (12e-11 - c * H0 / ((2 : ℝ) * Real.pi)) / 24e-12 ∧ (12e-11 - c * H0 / ((2 : ℝ) * Real.pi)) / 24e-12 < 0.67) ∧ ∀ (c lP S : ℝ), c = (299792458 : ℝ) → lP = 1616255e-41 → S = 33e121 → 863e-13 < c ^ (2 : ℕ) / ((2 : ℝ) * lP * √(Real.pi * S)) ∧ c ^ (2 : ℕ) / ((2 : ℝ) * lP * √(Real.pi * S)) < 864e-13 :=
-  And.intro @FRC.Chart.floor_value (@FRC.DarkML.floor_lambda_face)
-/-- p32019 — 32:C4. The deep-regime geometric mean $\geff=\sqrt{\gb\az}$, given the amplitude reading B4; the mean force of the link is Newtonian at every noise level (exactly so in the stationary solution), so the law is registration, not force modification. -/
-theorem p32019 : Filter.Tendsto (fun t => t / ((1 : ℝ) - Real.exp (-t))) (nhdsWithin (0 : ℝ) (Set.Ioi (0 : ℝ))) (nhds (1 : ℝ)) ∧ ∀ (f : ℝ → ℝ) (χ : ℝ), (∀ (T : ℝ), f (-T) = -f T) → HasDerivAt f χ (0 : ℝ) → χ ≠ (0 : ℝ) → Filter.Tendsto (fun T => f T / (χ * T)) (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds (1 : ℝ)) :=
-  And.intro @FRC.Strong.crossover_deep_limit (@FRC.DarkML.odd_linear_response)
-/-- p32020 — 32:C5. Flat rotation curves and the baryonic Tully--Fisher relation $v^4=GM\az$. -/
+/-- p32019 — 32:C4. The deep regime: for every count ratio $x$ the crossover gives $\sqrt{\gb\az}<\gobs<(1+\sqrt{x})\sqrt{\gb\az}$ [chart], the geometric mean \eqref{eq:spectral} for small $x$. The registered force is an amplitude and the conserved flux a count, and the mean force of a link stays Newtonian at every noise level. -/
+theorem p32019 : (∀ (t : ℝ), (0 : ℝ) < t → (1 : ℝ) < t / ((1 : ℝ) - Real.exp (-t)) ∧ t / ((1 : ℝ) - Real.exp (-t)) < (1 : ℝ) + t) ∧ Filter.Tendsto (fun t => t / ((1 : ℝ) - Real.exp (-t))) (nhdsWithin (0 : ℝ) (Set.Ioi (0 : ℝ))) (nhds (1 : ℝ)) ∧ ∀ (f : ℝ → ℝ) (χ : ℝ), (∀ (T : ℝ), f (-T) = -f T) → HasDerivAt f χ (0 : ℝ) → χ ≠ (0 : ℝ) → Filter.Tendsto (fun T => f T / (χ * T)) (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds (1 : ℝ)) :=
+  And.intro @FRC.DarkML.deep_regime_bound (And.intro @FRC.Strong.crossover_deep_limit (@FRC.DarkML.odd_linear_response))
+/-- p32020 — 32:C5. Flat rotation curves and the baryonic Tully--Fisher relation $v^{4}=GM\az$ [chart]. -/
 theorem p32020 : ∀ (t : ℝ), (0 : ℝ) < t → (0 : ℝ) < (1 : ℝ) - Real.exp (-t) ∧ (1 : ℝ) ≤ t / ((1 : ℝ) - Real.exp (-t)) ∧ (t ≤ (1 : ℝ) → t / ((1 : ℝ) - Real.exp (-t)) ≤ (1 : ℝ) / ((1 : ℝ) - (3 : ℝ) * t / (4 : ℝ))) ∧ ∀ (G M r a₀ v : ℝ), (0 : ℝ) < r → (0 : ℝ) ≤ G * M → (0 : ℝ) ≤ a₀ → v ^ (2 : ℕ) = √(G * M / r ^ (2 : ℕ) * a₀) * r → v ^ (4 : ℕ) = G * M * a₀ :=
   @FRC.Strong.crossover_limits
-/-- p32021 — 32:C6. The registration theorem: the finite coincidence count, its first-passage law, and flux conservation give the radial acceleration relation given B8; the fitting function of \citet{mcgaugh2016} is this form with $g_\dagger$ for $\az$. -/
-theorem p32021 : (∀ (w : ℝ), (0 : ℝ) < w → w < (1 : ℝ) → w * (((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w) ^ (2 : ℕ) - (2 : ℝ) * (((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w) + w = (0 : ℝ) ∧ (0 : ℝ) < ((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w ∧ ((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w < (1 : ℝ) ∧ (1 : ℝ) < ((1 : ℝ) + √((1 : ℝ) - w ^ (2 : ℕ))) / w ∧ ∀ (x : ℝ), w * x ^ (2 : ℕ) - (2 : ℝ) * x + w = (0 : ℝ) → x = ((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w ∨ x = ((1 : ℝ) + √((1 : ℝ) - w ^ (2 : ℕ))) / w) ∧ (∀ (t : ℝ), (0 : ℝ) < t → (0 : ℝ) < (1 : ℝ) - Real.exp (-t) ∧ (1 : ℝ) ≤ t / ((1 : ℝ) - Real.exp (-t)) ∧ (t ≤ (1 : ℝ) → t / ((1 : ℝ) - Real.exp (-t)) ≤ (1 : ℝ) / ((1 : ℝ) - (3 : ℝ) * t / (4 : ℝ))) ∧ ∀ (G M r a₀ v : ℝ), (0 : ℝ) < r → (0 : ℝ) ≤ G * M → (0 : ℝ) ≤ a₀ → v ^ (2 : ℕ) = √(G * M / r ^ (2 : ℕ) * a₀) * r → v ^ (4 : ℕ) = G * M * a₀) ∧ (1.11966 < (1 : ℝ) / ((1 : ℝ) - Real.exp (-√(5 : ℝ))) ∧ (1 : ℝ) / ((1 : ℝ) - Real.exp (-√(5 : ℝ))) < 1.11967 ∧ 1.17082 < (1 / 2 : ℝ) + √((1 / 4 : ℝ) + (1 / 5 : ℝ)) ∧ (1 / 2 : ℝ) + √((1 / 4 : ℝ) + (1 / 5 : ℝ)) < 1.17083 ∧ 511e-4 < (1 / 2 : ℝ) + √((1 / 4 : ℝ) + (1 / 5 : ℝ)) - (1 : ℝ) / ((1 : ℝ) - Real.exp (-√(5 : ℝ))) ∧ (1 / 2 : ℝ) + √((1 / 4 : ℝ) + (1 / 5 : ℝ)) - (1 : ℝ) / ((1 : ℝ) - Real.exp (-√(5 : ℝ))) < 512e-4) ∧ ∀ (x gb gobs : ℝ), (0 : ℝ) < x → (0 : ℝ) < (1 : ℝ) - Real.exp (-√x) ∧ (((1 : ℝ) - Real.exp (-√x)) * gobs = gb ↔ gobs = gb / ((1 : ℝ) - Real.exp (-√x))) ∧ Real.sin (Real.arcsin √(Real.exp (-√x))) ^ (2 : ℕ) = Real.exp (-√x) ∧ Real.cos (Real.arcsin √(Real.exp (-√x))) ^ (2 : ℕ) = (1 : ℝ) - Real.exp (-√x) :=
-  And.intro @FRC.Strong.registration_root (And.intro @FRC.Strong.crossover_limits (And.intro @FRC.Strong.interpolant_discriminant (@FRC.DarkML.rar_from_count)))
-/-- p32022 — 32:C7. The finite-cycle first-passage law: $e^{-\sqrt x}$ is carrier-exact (amplitude identity) and the resolvable reading of the exact transform, to $O(\Om^{-1/2})$. -/
+/-- p32022 — 32:C7. The masking weight on a cycle of $L$ steps is $q$ of \eqref{eq:exactfp}. For the root $\eta$ below one it is $\eta^{a}$ up to the term of the long route, and in the scaling regime $f=1-e^{-\sqrt{x}}$ [chart]. -/
 theorem p32022 : (∀ (u : ℝ), (1 : ℝ) ≤ u → ((1 : ℝ) - √((1 : ℝ) - ((1 : ℝ) / u) ^ (2 : ℕ))) / ((1 : ℝ) / u) = u - √(u ^ (2 : ℕ) - (1 : ℝ)) ∧ (u - √(u ^ (2 : ℕ) - (1 : ℝ))) * (u + √(u ^ (2 : ℕ) - (1 : ℝ))) = (1 : ℝ) ∧ Real.exp (-Real.log (u + √(u ^ (2 : ℕ) - (1 : ℝ)))) = u - √(u ^ (2 : ℕ) - (1 : ℝ))) ∧ ∀ (s : ℝ), (0 : ℝ) < s → √((2 : ℝ) * s) ≤ Real.log (Real.exp s + √(Real.exp s ^ (2 : ℕ) - (1 : ℝ))) ∧ Real.log (Real.exp s + √(Real.exp s ^ (2 : ℕ) - (1 : ℝ))) ≤ √((2 : ℝ) * s) * Real.exp (s / (2 : ℝ)) :=
   And.intro @FRC.DarkML.passage_factor (@FRC.DarkML.passage_reduction)
-/-- p32023 — 32:C8. The intrinsic-scatter relation, smallest at high acceleration and rising as $x^{-1/4}$. -/
+/-- p32023 — 32:C8. The intrinsic-scatter relation \eqref{eq:scatter} [chart] is first-order in the spread. For $\delta\alpha\le3.5^{\circ}$ and $u=\tan\alpha\tan\delta\alpha$ below $0.16$, two phases scatter by the spread times $2\tan\alpha/\ln10$ within $1\%$ [approx]. The coefficient rises as $x^{-1/4}$ in the deep regime. For phases on a shell where $\cos\alpha\cos\delta$, $1+u$ and $1-u$ are units, the accelerations at $\alpha\pm\delta$ have the exact ratio $((1+u)/(1-u))^{2}$. -/
 theorem p32023 : ∀ (x y : ℝ), (0 : ℝ) < x → x < y → (1 : ℝ) / (Real.exp √y - (1 : ℝ)) < (1 : ℝ) / (Real.exp √x - (1 : ℝ)) ∧ (x ≤ (1 : ℝ) → ((1 : ℝ) - √x) / √x ≤ (1 : ℝ) / (Real.exp √x - (1 : ℝ)) ∧ (1 : ℝ) / (Real.exp √x - (1 : ℝ)) < (1 : ℝ) / √x) :=
   @FRC.DarkML.scatter_deep
-/-- p32024 — 32:C9. The external-field effect from the total-field dependence of the registration. -/
-theorem p32024 : (∀ (y₁ y₂ : ℝ), (0 : ℝ) < y₁ → y₁ < y₂ → (1 : ℝ) / ((1 : ℝ) - Real.exp (-√y₂)) < (1 : ℝ) / ((1 : ℝ) - Real.exp (-√y₁))) ∧ ∀ (gin gext : EuclideanSpace ℝ (Fin (3 : ℕ))), ‖gin + gext‖ ≤ ‖gin‖ + ‖gext‖ :=
-  And.intro @FRC.DarkML.nu_antitone (@FRC.DarkML.collinear_bound)
-/-- p32026 — 32:C11. The cosmological constant $\Lambda\sim1/\Om$, sign positive, $w=-1$ de Sitter section; no $120$-order cancellation. -/
-theorem p32026 : ∀ (r S : ℝ), r ≠ (0 : ℝ) → r ^ (2 : ℕ) = S / Real.pi → (0 : ℝ) < (3 : ℝ) / r ^ (2 : ℕ) ∧ (3 : ℝ) / r ^ (2 : ℕ) * S = (3 : ℝ) * Real.pi :=
-  @FRC.DarkML.lambda_positive
-/-- p32028 — 32:X2. \textbf{The acceleration scale $\az=c\Hzero/2\pi$} is the phase-coherence threshold, the acceleration whose winding frequency reaches the drive's cyclic rate, the $2\pi$ the radian-to-cycle conversion of the angular Hubble rate, parameter-free, $13\%$ below the fitted value at the entailed $\Hzero$. -/
+/-- p32026 — 32:C11. The cosmological constant $\Lambda\ell_P^{2}=3\pi/\dS$ [chart]: positive, of order $1/\Om$ in Planck units, and constant, with $w_\Lambda=-1$. It is no sum over modes, and no cancellation of $120$ orders arises. -/
+theorem p32026 : (∀ (r S : ℝ), r ≠ (0 : ℝ) → r ^ (2 : ℕ) = S / Real.pi → (0 : ℝ) < (3 : ℝ) / r ^ (2 : ℕ) ∧ (3 : ℝ) / r ^ (2 : ℕ) * S = (3 : ℝ) * Real.pi) ∧ ∀ (x y z : ℝ), ((x + (1 : ℝ)) ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) / (2 : ℝ) - (x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) / (2 : ℝ) + (((x - (1 : ℝ)) ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) / (2 : ℝ) - (x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) / (2 : ℝ)) + ((x ^ (2 : ℕ) + (y + (1 : ℝ)) ^ (2 : ℕ) + z ^ (2 : ℕ)) / (2 : ℝ) - (x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) / (2 : ℝ)) + ((x ^ (2 : ℕ) + (y - (1 : ℝ)) ^ (2 : ℕ) + z ^ (2 : ℕ)) / (2 : ℝ) - (x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) / (2 : ℝ)) + ((x ^ (2 : ℕ) + y ^ (2 : ℕ) + (z + (1 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ) - (x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) / (2 : ℝ)) + ((x ^ (2 : ℕ) + y ^ (2 : ℕ) + (z - (1 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ) - (x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) / (2 : ℝ)) = (3 : ℝ) :=
+  And.intro @FRC.DarkML.lambda_positive (@FRC.DarkML.laplacian_quadratic)
+/-- p32028 — 32:X2. \textbf{The acceleration scale $\az=c\Hzero/2\pi$} is the threshold of one cycle of winding per period of the drive, and its $2\pi$ is the full turn of the phase cycle. It has no free parameter and lies $13\%$ below the fitted transition at the measured $\Hzero$ [chart]. -/
 theorem p32028 : (∀ (c H0 : ℝ), c = (299792458 : ℝ) → H0 = 674e2 / 30856775814913673e6 → 104e-12 < c * H0 / ((2 : ℝ) * Real.pi) ∧ c * H0 / ((2 : ℝ) * Real.pi) < 105e-12 ∧ 0.868 < c * H0 / ((2 : ℝ) * Real.pi) / 12e-11 ∧ c * H0 / ((2 : ℝ) * Real.pi) / 12e-11 < 0.870 ∧ 0.65 < (12e-11 - c * H0 / ((2 : ℝ) * Real.pi)) / 24e-12 ∧ (12e-11 - c * H0 / ((2 : ℝ) * Real.pi)) / 24e-12 < 0.67) ∧ ∀ (c lP S : ℝ), c = (299792458 : ℝ) → lP = 1616255e-41 → S = 33e121 → 863e-13 < c ^ (2 : ℕ) / ((2 : ℝ) * lP * √(Real.pi * S)) ∧ c ^ (2 : ℕ) / ((2 : ℝ) * lP * √(Real.pi * S)) < 864e-13 :=
   And.intro @FRC.Chart.floor_value (@FRC.DarkML.floor_lambda_face)
-/-- p32029 — 32:X3. \textbf{Flat rotation curves and the baryonic Tully--Fisher relation} $v^{4}=GM\az$ are the deep-regime geometric mean $\geff=\sqrt{\gb\az}$, the amplitude reading of the field below the floor. -/
+/-- p32029 — 32:X3. \textbf{Flat rotation curves and the baryonic Tully--Fisher relation} $v^{4}=GM\az$ are the geometric mean $\sqrt{\gb\az}$ of the deep regime [chart]. -/
 theorem p32029 : ∀ (t : ℝ), (0 : ℝ) < t → (0 : ℝ) < (1 : ℝ) - Real.exp (-t) ∧ (1 : ℝ) ≤ t / ((1 : ℝ) - Real.exp (-t)) ∧ (t ≤ (1 : ℝ) → t / ((1 : ℝ) - Real.exp (-t)) ≤ (1 : ℝ) / ((1 : ℝ) - (3 : ℝ) * t / (4 : ℝ))) ∧ ∀ (G M r a₀ v : ℝ), (0 : ℝ) < r → (0 : ℝ) ≤ G * M → (0 : ℝ) ≤ a₀ → v ^ (2 : ℕ) = √(G * M / r ^ (2 : ℕ) * a₀) * r → v ^ (4 : ℕ) = G * M * a₀ :=
   @FRC.Strong.crossover_limits
-/-- p32030 — 32:X4. \textbf{The radial acceleration relation carries no fitted function}: its interpolation is the finite first-passage registration given one declared identification, the amplitude barrier (B8), and it is the curve the data selected. -/
+/-- p32030 — 32:X4. \textbf{The radial acceleration relation has no fitted function}: $\gobs=\gb/(1-e^{-\sqrt{\gb/\az}})$ [chart] is the registration crossover, given the amplitude barrier B8 and the sampling clause A8. The fit of the relation adopted this function at a fitted scale. -/
 theorem p32030 : (∀ (w : ℝ), (0 : ℝ) < w → w < (1 : ℝ) → w * (((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w) ^ (2 : ℕ) - (2 : ℝ) * (((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w) + w = (0 : ℝ) ∧ (0 : ℝ) < ((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w ∧ ((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w < (1 : ℝ) ∧ (1 : ℝ) < ((1 : ℝ) + √((1 : ℝ) - w ^ (2 : ℕ))) / w ∧ ∀ (x : ℝ), w * x ^ (2 : ℕ) - (2 : ℝ) * x + w = (0 : ℝ) → x = ((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w ∨ x = ((1 : ℝ) + √((1 : ℝ) - w ^ (2 : ℕ))) / w) ∧ (1.11966 < (1 : ℝ) / ((1 : ℝ) - Real.exp (-√(5 : ℝ))) ∧ (1 : ℝ) / ((1 : ℝ) - Real.exp (-√(5 : ℝ))) < 1.11967 ∧ 1.17082 < (1 / 2 : ℝ) + √((1 / 4 : ℝ) + (1 / 5 : ℝ)) ∧ (1 / 2 : ℝ) + √((1 / 4 : ℝ) + (1 / 5 : ℝ)) < 1.17083 ∧ 511e-4 < (1 / 2 : ℝ) + √((1 / 4 : ℝ) + (1 / 5 : ℝ)) - (1 : ℝ) / ((1 : ℝ) - Real.exp (-√(5 : ℝ))) ∧ (1 / 2 : ℝ) + √((1 / 4 : ℝ) + (1 / 5 : ℝ)) - (1 : ℝ) / ((1 : ℝ) - Real.exp (-√(5 : ℝ))) < 512e-4) ∧ ∀ (x gb gobs : ℝ), (0 : ℝ) < x → (0 : ℝ) < (1 : ℝ) - Real.exp (-√x) ∧ (((1 : ℝ) - Real.exp (-√x)) * gobs = gb ↔ gobs = gb / ((1 : ℝ) - Real.exp (-√x))) ∧ Real.sin (Real.arcsin √(Real.exp (-√x))) ^ (2 : ℕ) = Real.exp (-√x) ∧ Real.cos (Real.arcsin √(Real.exp (-√x))) ^ (2 : ℕ) = (1 : ℝ) - Real.exp (-√x) :=
   And.intro @FRC.Strong.registration_root (And.intro @FRC.Strong.interpolant_discriminant (@FRC.DarkML.rar_from_count))
-/-- p32031 — 32:X5. \textbf{The relation is tight}, its intrinsic scatter ($0.04$\,dex at the knee, SPARC at fixed $\az$) smallest at high acceleration and rising as $x^{-1/4}$ into the deep regime, the spread of the collective phase. -/
+/-- p32031 — 32:X5. \textbf{The form of the intrinsic scatter}: to first order the scatter is the spread of the collective phase times the coefficient of C8, which rises as $x^{-1/4}$ in the deep regime [chart]. On the quoted errors $0.04$\,dex at $x=1$ corresponds to a spread of $3.5^{\circ}$ [approx], and the SPARC bins do not test the form. -/
 theorem p32031 : ∀ (x y : ℝ), (0 : ℝ) < x → x < y → (1 : ℝ) / (Real.exp √y - (1 : ℝ)) < (1 : ℝ) / (Real.exp √x - (1 : ℝ)) ∧ (x ≤ (1 : ℝ) → ((1 : ℝ) - √x) / √x ≤ (1 : ℝ) / (Real.exp √x - (1 : ℝ)) ∧ (1 : ℝ) / (Real.exp √x - (1 : ℝ)) < (1 : ℝ) / √x) :=
   @FRC.DarkML.scatter_deep
-/-- p32032 — 32:X6. \textbf{The external-field effect breaks the strong equivalence principle}, the internal dynamics depending on the total field through the registration. -/
+/-- p32032 — 32:X6. \textbf{The external-field effect breaks the strong equivalence principle}: given the naming B11, the internal dynamics of a bound system depend on the outside field [chart]. -/
 theorem p32032 : ∀ (y₁ y₂ : ℝ), (0 : ℝ) < y₁ → y₁ < y₂ → (1 : ℝ) / ((1 : ℝ) - Real.exp (-√y₂)) < (1 : ℝ) / ((1 : ℝ) - Real.exp (-√y₁)) :=
   @FRC.DarkML.nu_antitone
-set_option linter.defProp false in
-/-- p32033 — 32:X7. \textbf{The merging-cluster lensing offset} is a selection: the coherence-weighted enhancement follows the collisionless galaxies and drops the shock-decohered gas ($C_{ij}\to0$), not a coincidence. -/
-def p32033 := @FRC.DarkML.coherence_weight
-/-- p32034 — 32:X8. \textbf{The cluster-core residual} is referred to the coherent amplitude addition $\sqrt{N_{\mathrm{eff}}}$ over the core's separately virialised composites, the one law that also gives the merger selection (C10); the quantitative closure, with $N_{\mathrm{eff}}$ uncomputed, is the conjecture Y1. -/
+/-- p32034 — 32:C12. The coherent amplitude addition \eqref{eq:cohsum} of mutually coherent components boosts the registered amplitude by $\sqrt{N_{\mathrm{eff}}}$, with $N_{\mathrm{eff}}$ between $1$ and the number of components. On the $K$-band population of X-ray clusters $N_{\mathrm{eff}}$ rises outward where the residual falls: the addition does not supply the cluster-core residual [chart]. -/
 theorem p32034 : ∀ (n : ℕ) (g : Fin n → ℝ), (∀ (k : Fin n), (0 : ℝ) ≤ g k) → ∑ k, g k ≤ (∑ k, √(g k)) ^ (2 : ℕ) ∧ (∑ k, √(g k)) ^ (2 : ℕ) ≤ ↑n * ∑ k, g k :=
   @FRC.DarkML.neff_bounds
-/-- p32035 — 32:X9. \textbf{The cosmological constant is small}, $\Lambda\sim1/\Om$, the curvature of the finite chart and a reading of the one cardinality rather than a mode-sum vacuum energy, so no $120$-order cancellation arises. -/
+/-- p32035 — 32:X9. \textbf{The cosmological constant is small}: $\Lambda$ is of order $1/\Om$ in Planck units [chart], the capacity read as a curvature and no vacuum energy summed over modes, so no cancellation of $120$ orders arises. -/
 theorem p32035 : ∀ (r S : ℝ), r ≠ (0 : ℝ) → r ^ (2 : ℕ) = S / Real.pi → (0 : ℝ) < (3 : ℝ) / r ^ (2 : ℕ) ∧ (3 : ℝ) / r ^ (2 : ℕ) * S = (3 : ℝ) * Real.pi :=
   @FRC.DarkML.lambda_positive
-/-- p32036 — 32:X10. \textbf{The dark-matter and dark-energy scales coincide} because both are readings of the one cardinality $\Om$, the floor $\az=c\Hzero/2\pi$ and the curvature $\Lambda\sim1/\Om$ fixed together. -/
+/-- p32036 — 32:X10. \textbf{The galactic and the cosmological scale are of one order} because both follow the one capacity: the floor $\az=c\Hzero/2\pi$ and the constant floor $cH_\Lambda/2\pi$ of the capacity differ by the factor $\sqrt{\Omega_\Lambda}$ [chart]. -/
 theorem p32036 : (∀ (c H0 : ℝ), c = (299792458 : ℝ) → H0 = 674e2 / 30856775814913673e6 → 104e-12 < c * H0 / ((2 : ℝ) * Real.pi) ∧ c * H0 / ((2 : ℝ) * Real.pi) < 105e-12 ∧ 0.868 < c * H0 / ((2 : ℝ) * Real.pi) / 12e-11 ∧ c * H0 / ((2 : ℝ) * Real.pi) / 12e-11 < 0.870 ∧ 0.65 < (12e-11 - c * H0 / ((2 : ℝ) * Real.pi)) / 24e-12 ∧ (12e-11 - c * H0 / ((2 : ℝ) * Real.pi)) / 24e-12 < 0.67) ∧ (∀ (c lP S : ℝ), c = (299792458 : ℝ) → lP = 1616255e-41 → S = 33e121 → 863e-13 < c ^ (2 : ℕ) / ((2 : ℝ) * lP * √(Real.pi * S)) ∧ c ^ (2 : ℕ) / ((2 : ℝ) * lP * √(Real.pi * S)) < 864e-13) ∧ ∀ (r S : ℝ), r ≠ (0 : ℝ) → r ^ (2 : ℕ) = S / Real.pi → (0 : ℝ) < (3 : ℝ) / r ^ (2 : ℕ) ∧ (3 : ℝ) / r ^ (2 : ℕ) * S = (3 : ℝ) * Real.pi :=
   And.intro @FRC.Chart.floor_value (And.intro @FRC.DarkML.floor_lambda_face (@FRC.DarkML.lambda_positive))
-/-- p32037 — 32:X11. \textbf{The dark sector adds no particle}: the registered acceleration is a strictly increasing function of the baryonic acceleration and the one global $\az$, so one registered acceleration fixes one baryonic acceleration with no room for a second component; the galactic discrepancy is the amplitude reading of the baryonic field, the direct-detection and axion nulls are consistent, and no dark subhaloes exist. -/
+/-- p32037 — 32:X11. \textbf{The galactic discrepancy needs no second component}: the registered acceleration is a strictly increasing function of the baryonic acceleration at the one global $\az$ [chart], so one baryonic acceleration corresponds to each registered one. The absence of a dark particle is the commitment of B1, which P6 tests. -/
 theorem p32037 : StrictMonoOn (fun x => x / ((1 : ℝ) - Real.exp (-√x))) (Set.Ioi (0 : ℝ)) :=
   @FRC.DarkML.rar_monotone
-/-- p32038 — 32:P1. The redshift law $\az(z)=cH(z)/2\pi$: the knee shifts and the Tully--Fisher zero-point evolves, $v_{\mathrm{flat}}\propto E(z)^{1/4}$ ($+7\%$, $+16\%$, $+32\%$ at $z=0.5,1,2$ for $\Omega_m=0.315$), parameter-free; shape resolvable, value in Z1. Falsifier: a high-$z$ knee away from $cH(z)/2\pi$, or a non-evolving Tully--Fisher zero-point. Confrontation: \S\ref{sub:running} and the master's P1. -/
+/-- p32038 — 32:P1. The redshift law $\az(z)=cH(z)/2\pi$ [chart]: the transition and the Tully--Fisher zero-point follow the expansion rate, $v_{\mathrm{flat}}\propto E(z)^{1/4}$. Falsifier: a transition at redshift away from $cH(z)/2\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34\%$ above the floor; a baryonic Tully--Fisher zero point does not evolve; decompositions at redshift $2$ imply the local scale: three tensions. -/
 theorem p32038 : (∀ (c G M : ℝ) (H a v : ℝ → ℝ) (z : ℝ), (0 : ℝ) < c → (0 : ℝ) < G → (0 : ℝ) < M → (0 : ℝ) < H (0 : ℝ) → (0 : ℝ) < H z → (∀ (z : ℝ), a z = c * H z / ((2 : ℝ) * Real.pi)) → (0 : ℝ) < v (0 : ℝ) → (0 : ℝ) < v z → (∀ (z : ℝ), v z ^ (4 : ℕ) = G * M * a z) → a z / a (0 : ℝ) = H z / H (0 : ℝ) ∧ v z / v (0 : ℝ) = (H z / H (0 : ℝ)) ^ (1 / 4 : ℝ)) ∧ 1.072 < √√√(0.315 * 1.5 ^ (3 : ℕ) + 0.685) ∧ √√√(0.315 * 1.5 ^ (3 : ℕ) + 0.685) < 1.073 ∧ 1.156 < √√√(0.315 * (2 : ℝ) ^ (3 : ℕ) + 0.685) ∧ √√√(0.315 * (2 : ℝ) ^ (3 : ℕ) + 0.685) < 1.158 ∧ 1.319 < √√√(0.315 * (3 : ℝ) ^ (3 : ℕ) + 0.685) ∧ √√√(0.315 * (3 : ℝ) ^ (3 : ℕ) + 0.685) < 1.320 :=
   And.intro @FRC.Chart.running_floor (@FRC.DarkML.ez_quarter_brackets)
-/-- p32039 — 32:P2. The scatter is the two-variable form $\sigma=(2\tan\alpha/\ln10)\,\delta\alpha$, vanishing for cold high-$x$ systems and rising as $x^{-1/4}$; SPARC at fixed $\az$: intrinsic $0.038$\,dex overall, $0.04$ at the knee, $0.13$ at $x\simeq0.02$, bounding $\delta\alpha\lesssim3.5^{\circ}$. Falsifier: a deep-regime intrinsic scatter that does not rise, or a measured collective spread the scatter does not track. -/
+/-- p32039 — 32:P2. The scatter has the two-variable form of C8: zero at zero spread, and rising with the coefficient at fixed spread [chart]. Falsifier: at spreads measured independently, a scatter that does not follow the coefficient of C8. Confrontation: not tested; the SPARC bins neither confirm nor reject one spread [approx]. -/
 theorem p32039 : ∀ (x y : ℝ), (0 : ℝ) < x → x < y → (1 : ℝ) / (Real.exp √y - (1 : ℝ)) < (1 : ℝ) / (Real.exp √x - (1 : ℝ)) ∧ (x ≤ (1 : ℝ) → ((1 : ℝ) - √x) / √x ≤ (1 : ℝ) / (Real.exp √x - (1 : ℝ)) ∧ (1 : ℝ) / (Real.exp √x - (1 : ℝ)) < (1 : ℝ) / √x) :=
   @FRC.DarkML.scatter_deep
-/-- p32040 — 32:P3. Wide binaries ($\gtrsim10$\,kAU) follow $\gb/(1-e^{-\sqrt{x}})$ with the global $\az$ and the vector Galactic field $\gext\simeq1.8\az$: a $10$--$30\%$ velocity enhancement ($12$--$16\%$ at $10$--$40$\,kAU on the collinear estimate), the exponential knee distinct from Newtonian and rational forms. Falsifier: Newtonian wide-binary motion, or a knee of the wrong shape. -/
-theorem p32040 : 0.115 < √((1 : ℝ) / ((1 : ℝ) - Real.exp (-√2.6535))) - (1 : ℝ) ∧ √((1 : ℝ) / ((1 : ℝ) - Real.exp (-√2.6535))) - (1 : ℝ) < 0.116 ∧ 0.148 < √((1 : ℝ) / ((1 : ℝ) - Real.exp (-√2.0134))) - (1 : ℝ) ∧ √((1 : ℝ) / ((1 : ℝ) - Real.exp (-√2.0134))) - (1 : ℝ) < 0.149 ∧ 0.159 < √((1 : ℝ) / ((1 : ℝ) - Real.exp (-√1.8533))) - (1 : ℝ) ∧ √((1 : ℝ) / ((1 : ℝ) - Real.exp (-√1.8533))) - (1 : ℝ) < 0.160 :=
-  @FRC.DarkML.wide_binary_band
-/-- p32041 — 32:P4. Pressure-supported systems (ellipticals, dSphs, UDGs) lie below the cold-disk relation by the coherence factor $\sqrt{w}$, $w=1/(1+(\sigma_v/v)^{2})$, by $0.05$--$0.15$\,dex for $\sigma_v/v=0.5$--$1$, correlating with $\sigma_v/v$. Falsifier: pressure-supported systems on the cold-disk relation. -/
-theorem p32041 : -485e-4 < -Real.log ((1 : ℝ) + (1 / 2 : ℝ) ^ (2 : ℕ)) / ((2 : ℝ) * Real.log (10 : ℝ)) ∧ -Real.log ((1 : ℝ) + (1 / 2 : ℝ) ^ (2 : ℕ)) / ((2 : ℝ) * Real.log (10 : ℝ)) < -484e-4 ∧ -0.1506 < -Real.log ((1 : ℝ) + (1 : ℝ) ^ (2 : ℕ)) / ((2 : ℝ) * Real.log (10 : ℝ)) ∧ -Real.log ((1 : ℝ) + (1 : ℝ) ^ (2 : ℕ)) / ((2 : ℝ) * Real.log (10 : ℝ)) < -0.1505 :=
-  @FRC.DarkML.coherence_offset
-/-- p32043 — 32:P6. A global, isotropic scale and no dark substructure: the registered acceleration depends on the baryonic field and the one global $\az$ alone, strictly increasing, with no direction or environment in the law once the external field is in its argument; no new dark-matter state and no dark subhaloes, so stream perturbations and the satellite abundance trace baryons alone. Falsifier: a directional or density dependence of $\az$ beyond the external-field effect, or stream gaps and substructure lensing with no baryonic counterpart. -/
+/-- p32040 — 32:P3. Wide pairs beyond $10$\,kAU close with the factor $1.44$ in acceleration, the orientation mean in the Galactic field of $1.39\,\az$, and $20\%$ in velocity [approx]. Falsifier: Newtonian wide pairs, which no attribution on registered inertia allows. Confrontation: four analyses find Newtonian motion, one excluding the excess at $16\sigma$ and one $3.9\sigma$ below the prediction; two find the anomaly. -/
+theorem p32040 : 0.201 < √((1 : ℝ) / ((1 : ℝ) - Real.exp (-√1.39))) - (1 : ℝ) ∧ √((1 : ℝ) / ((1 : ℝ) - Real.exp (-√1.39))) - (1 : ℝ) < 0.202 ∧ 1.44 < (1 : ℝ) / ((1 : ℝ) - Real.exp (-√1.39)) ∧ (1 : ℝ) / ((1 : ℝ) - Real.exp (-√1.39)) < 1.45 :=
+  @FRC.DarkML.wide_pair_factor
+/-- p32043 — 32:P6. A global, isotropic scale and no dark substructure: the registered acceleration depends on the baryonic field and the one $\az$ alone [chart]. Falsifier: a dependence of $\az$ on direction or density beyond the outside field, or stream gaps and lensing perturbers with no baryonic counterpart. Confrontation: lensing perturbers without detected light and one stream gap are candidates, undecided. -/
 theorem p32043 : StrictMonoOn (fun x => x / ((1 : ℝ) - Real.exp (-√x))) (Set.Ioi (0 : ℝ)) :=
   @FRC.DarkML.rar_monotone
 set_option linter.defProp false in
-/-- p32050 — 32:C10. The merging-cluster lensing offset onto the coherent component, the enhancement sourced by $\sum_c w_c\Sigma_c$ (B6, B9). -/
+/-- p32050 — 32:C10. The enhancement of a cluster is sourced by the surface densities weighted by $w_c$ [chart], so the shocked gas of a merger leaves it. The registered surface density adds the Newtonian part of all baryons, and \eqref{eq:peak} is the condition that it is larger at the galaxies than at the gas peak [chart]. -/
 def p32050 := @FRC.DarkML.coherence_weight
+/-- p32057 — 32:C9. The law of the pair, given the naming B11: a pair has the one fraction $f_{12}$ of \eqref{eq:pair}. Its internal accelerations cancel in the barycentre, and its closing acceleration is the Newtonian one divided by $f_{12}$. In the chart $f_{12}$ lies between the fractions of its members, and a light member has the acceleration \eqref{eq:efe} [chart]. -/
+theorem p32057 : (∀ (m₁ m₂ ν₁ ν₂ : ℝ), (0 : ℝ) < m₁ → (0 : ℝ) < m₂ → ν₁ ≤ ν₂ → ν₁ ≤ (m₂ * ν₁ + m₁ * ν₂) / (m₁ + m₂) ∧ (m₂ * ν₁ + m₁ * ν₂) / (m₁ + m₂) ≤ ν₂) ∧ (∀ (y₁ y₂ : ℝ), (0 : ℝ) < y₁ → y₁ < y₂ → (1 : ℝ) / ((1 : ℝ) - Real.exp (-√y₂)) < (1 : ℝ) / ((1 : ℝ) - Real.exp (-√y₁))) ∧ ∀ (gin gext : EuclideanSpace ℝ (Fin (3 : ℕ))), ‖gin + gext‖ ≤ ‖gin‖ + ‖gext‖ :=
+  And.intro @FRC.DarkML.pair_fraction (And.intro @FRC.DarkML.nu_antitone (@FRC.DarkML.collinear_bound))
 /-- p38010 — 38:B2. The radial ladder: shells at $R\sin(2a\pi/13)$ [chart]; capacity $4a<\p\Leftrightarrow a\le\kap$. -/
 theorem p38010 : ∀ (R : ℝ), (0 : ℝ) < R → (0 : ℝ) < R * Real.sin ((2 : ℝ) * Real.pi / (13 : ℝ)) ∧ R * Real.sin ((2 : ℝ) * Real.pi / (13 : ℝ)) < R * Real.sin ((4 : ℝ) * Real.pi / (13 : ℝ)) ∧ R * Real.sin ((4 : ℝ) * Real.pi / (13 : ℝ)) < R * Real.sin ((6 : ℝ) * Real.pi / (13 : ℝ)) ∧ R * Real.sin ((6 : ℝ) * Real.pi / (13 : ℝ)) < R :=
   @FRC.Chart.ladder_monotone
@@ -5339,7 +5345,7 @@ theorem p21001 : (∀ {K : Type u_1} [Field K] (S : ℕ), ↑((4 : ℕ) * S + (1
 theorem p21009 : (∀ (β γ : ℚ), (((2 : ℚ) - β + (2 : ℚ) * γ) / (3 / 2 : ℚ) = (2 : ℚ) ↔ (2 : ℚ) * γ - β = (1 : ℚ)) ∧ ((2 : ℚ) - β + (2 : ℚ) * γ) / (3 / 2 : ℚ) - (2 : ℚ) = (2 / 3 : ℚ) * ((2 : ℚ) * γ - β - (1 : ℚ)) ∧ (γ = (1 : ℚ) → ((1 : ℚ) + γ) / (2 : ℚ) = (1 : ℚ) ∧ ((2 : ℚ) * γ - β = (1 : ℚ) → β = (1 : ℚ) ∧ ((2 : ℚ) + (2 : ℚ) * γ - β) / (3 : ℚ) = (1 : ℚ)))) ∧ ∀ (p : ℕ), p % (4 : ℕ) = (1 : ℕ) → (p - (1 : ℕ)).gcd ((2 : ℕ) * (p + (1 : ℕ))) = (4 : ℕ) :=
   And.intro @FRC.GravML.cover_forcing (@FRC.GravML.channel_q4)
 set_option linter.defProp false in
-/-- p21017 — 21:C2. Newton's law $F=-Gm_1m_2/r^2$ with $G=1/4\pi\varkappa$ [chart] (register value $G=2S$): the exact balance $\partial J+s=0$ on every closed region with the neutral return chain (the Gauss law), the product $m_1m_2$ from coherent additivity, the sign from the one drive; the $r^{-2}$ the chart's, the Coulomb asymptotics of the three frame freedoms in the decoherence distance (the isotropic inverse-correlation count, not the shortest-path count), the discrete Poisson equation solvable on the finite chart under the spanning-tree condition. -/
+/-- p21017 — 21:C2, 32:C1. Newton's inverse-square law [chart] from the exact Gauss law of the flux. -/
 def p21017 := @FRC.GravML.newton_register
 /-- p21024 — 21:C9. The discrete Fierz--Pauli functional, exactly gauge-invariant and the unique adjacency-local stiffness on the shell (the spin-one case is unique-Maxwell). -/
 theorem p21024 : ∀ {N : ℕ} [NeZero N] {R : Type u_1} [CommRing R] (f g : ZMod N → R), ∑ x, f x * (g (x + (1 : ZMod N)) - g (x - (1 : ZMod N))) = -∑ x, (f (x + (1 : ZMod N)) - f (x - (1 : ZMod N))) * g x ∧ ∑ x, f x * (g (x + (1 : ZMod N)) - g x) = -∑ x, (f x - f (x - (1 : ZMod N))) * g x :=
@@ -5402,7 +5408,7 @@ theorem calibration_congruence (S : ℕ) (hΩ : ((4 * S + 1 : ℕ) : K) = 0) :
     ((4 * S : ℕ) : K) = -1 ∧ ((4 * S : ℕ) : K) ^ 2 = 1 :=
   FRC.GravML.calibration_congruence S hΩ
 
-/-- 21:C2, 21:C5, 21:C16 — the register value of the Newton constant, `G = 2S`, on the Carrier chart
+/-- 21:C2, 21:C5, 21:C16, 32:C1 — the register value of the Newton constant, `G = 2S`, on the Carrier chart
 `4S + 1 = 0`: `2G = −1` (the half-cycle); `(−2) G = 1`, the face convention `4π ↦ −2` with `G = (−2)⁻¹`; the
 Gauss count `(2 · 4S) G = 1`; `c² = 2⁻¹ = 2S + 1` and `G = −c²` (the chart ratio `4π/2π = 2` is read as
 `(−2)/(−1)`). The uniqueness of the linear solution is `Dimensions.G_unique`. (`FRC.GravML.newton_register`, `Theme/Gravity.lean`). -/
@@ -5574,7 +5580,7 @@ theorem ergosurface_mono {a₁ a₂ r₁ r₂ : ℝ} (ha : 0 < a₁) (hab : a₁
     (e1 : r₁ ^ 4 * exp (-4 / r₁) = 4 * a₁ ^ 2) (e2 : r₂ ^ 4 * exp (-4 / r₂) = 4 * a₂ ^ 2) : r₁ < r₂ :=
   FRC.Strong.ergosurface_mono ha hab h1 h2 e1 e2
 
-/-- 21:C19, 21:P4 — the registration root: for `0 < w < 1` the quadratic `wη² − 2η + w = 0` (rational in the
+/-- 21:C19, 21:P4, 32:C6 — the registration root: for `0 < w < 1` the quadratic `wη² − 2η + w = 0` (rational in the
 paper's `w`, here over `ℝ`) has
 exactly the roots `(1 ∓ √(1 − w²))/w`; the smaller, `η = (1 − √(1 − w²))/w`, lies in `(0, 1)` and the larger
 exceeds `1`, so the in-`(0, 1)` root that fixes the resolved fraction `f = 1 − η^a` is unique. (`FRC.Strong.registration_root`, `Theme/Strong.lean`). -/
@@ -5586,7 +5592,7 @@ theorem registration_root (w : ℝ) (hw0 : 0 < w) (hw1 : w < 1) :
       x = (1 - √(1 - w ^ 2)) / w ∨ x = (1 + √(1 - w ^ 2)) / w) :=
   FRC.Strong.registration_root w hw0 hw1
 
-/-- 21:C19, 21:P4 — the crossover `g_obs = g_N/(1 − e^{−√x})`, `x = g_N/a₀`, squeezed: with `t = √x > 0`,
+/-- 21:C19, 21:P4, 32:C6 — the crossover `g_obs = g_N/(1 − e^{−√x})`, `x = g_N/a₀`, squeezed: with `t = √x > 0`,
 `1 ≤ t/(1 − e^{−t})`, and `t/(1 − e^{−t}) ≤ 1/(1 − 3t/4)` for `t ≤ 1`; and the Tully–Fisher algebra is
 exact: `v² = g_obs r` with `g_obs = √(g_N a₀)`, `g_N = GM/r²`, gives `v⁴ = GMa₀`. (`FRC.Strong.crossover_limits`, `Theme/Strong.lean`). -/
 theorem crossover_limits (t : ℝ) (ht : 0 < t) :
@@ -5596,7 +5602,7 @@ theorem crossover_limits (t : ℝ) (ht : 0 < t) :
       v ^ 2 = √(G * M / r ^ 2 * a₀) * r → v ^ 4 = G * M * a₀) :=
   FRC.Strong.crossover_limits t ht
 
-/-- 21:C19, 21:P4, 21:X2 — the deep limit: `t/(1 − e^{−t}) → 1` as `t → 0⁺`, so `g_obs/√(g_N a₀) → 1` — the
+/-- 21:C19, 21:P4, 21:X2, 32:C6 — the deep limit: `t/(1 − e^{−t}) → 1` as `t → 0⁺`, so `g_obs/√(g_N a₀) → 1` — the
 deep regime `g_obs = √(g_N a₀)`, the floor read as noise with no dark sector. (`FRC.Strong.crossover_deep_limit`, `Theme/Strong.lean`). -/
 theorem crossover_deep_limit :
     Filter.Tendsto (fun t : ℝ => t / (1 - exp (-t))) (nhdsWithin 0 (Set.Ioi 0)) (nhds 1) :=
@@ -5709,7 +5715,7 @@ theorem shift_theorem (ζ : R) (hζ : ζ ^ N = 1) (f : ZMod N → R) (a k : ZMod
 
 end lattice
 
-/-- 21:P3 — the floor `a₀ = cH₀/2π` at the entailed `H₀ = 67.4`: between `1.04` and `1.05 × 10⁻¹⁰ m s⁻²`, `13 %`
+/-- 21:P3, 32:C2 — the floor `a₀ = cH₀/2π` at the entailed `H₀ = 67.4`: between `1.04` and `1.05 × 10⁻¹⁰ m s⁻²`, `13 %`
 low and `0.7σ` against the fitted `1.20 ± 0.24 × 10⁻¹⁰`. -/
 theorem floor_value (c H0 : ℝ) (hc : c = 299792458) (hH : H0 = 67.4e3 / 3.0856775814913673e22) :
     (1.04e-10 : ℝ) < c * H0 / (2 * π) ∧ c * H0 / (2 * π) < 1.05e-10 ∧
@@ -5774,7 +5780,7 @@ theorem radiative_sector : (∀ (k : ℝ), (2 : ℝ) - (2 : ℝ) * Real.cos k = 
 set_option linter.defProp false in
 /-- 21:C16 (p21031) — The order-one constants are determined: $c_S'=\tfrac14$ (the $Q_4$ gauge quotient, counted on an instantiated shell and carried by the Carrier identity), the floor's $2\pi$ the full cycle of the angle--count dictionary \citep{dimensions}, its threshold a realisation (Proposition~\ref{prop:afloor}), the recurring constant the solid angle $4\pi$, reducing in the Carrier register to the calibration congruence $(4S)^{2}\equiv1$ (one residue relation). -/
 def order_one_constants_determined := @FRC.LedgerML.p21031
-/-- 21:C17 (p21032) — The rotating solution as the gravitomagnetic (quarter-turn) dual: frame-dragging $=$ Lense--Thirring, horizonless, shadow split at $O(a)$; the ergoregion is an $O(a^2)$ feature of the rapid-rotation residue. -/
+/-- 21:C17 (p21032) — The rotating solution as the gravitomagnetic (quarter-turn) dual: frame-dragging $=$ Lense--Thirring, horizonless, shadow split at $O(a)$; the ergoregion is the $O(a^2)$ shift term of B13. -/
 theorem rotating_solution_gravitomagnetic : (∀ (J x y z : ℝ), (0 : ℝ) < x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ) → HasDerivAt (fun t => -J * y / √(t ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (3 : ℕ)) ((3 : ℝ) * J * x * y / √(x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (5 : ℕ)) x ∧ HasDerivAt (fun t => J * x / √(x ^ (2 : ℕ) + t ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (3 : ℕ)) (-((3 : ℝ) * J * x * y / √(x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (5 : ℕ))) y ∧ (3 : ℝ) * J * x * y / √(x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (5 : ℕ) + -((3 : ℝ) * J * x * y / √(x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (5 : ℕ)) = (0 : ℝ)) ∧ (∀ (J z : ℝ), (0 : ℝ) < z → HasDerivAt (fun t => J * t / √(t ^ (2 : ℕ) + (0 : ℝ) ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (3 : ℕ)) (J / z ^ (3 : ℕ)) (0 : ℝ) ∧ HasDerivAt (fun t => -J * t / √((0 : ℝ) ^ (2 : ℕ) + t ^ (2 : ℕ) + z ^ (2 : ℕ)) ^ (3 : ℕ)) (-(J / z ^ (3 : ℕ))) (0 : ℝ) ∧ J / z ^ (3 : ℕ) - -(J / z ^ (3 : ℕ)) = (2 : ℝ) * J / z ^ (3 : ℕ)) ∧ (∀ (u c : ℝ), c ≠ (0 : ℝ) → -Real.exp ((-2 : ℝ) * u) * c ^ (2 : ℕ) < (0 : ℝ)) ∧ (∀ (a : ℝ), (0 : ℝ) < a → a < (1 : ℝ) → ∃! r, (0 : ℝ) < r ∧ r ^ (4 : ℕ) * Real.exp ((-4 : ℝ) / r) = (4 : ℝ) * a ^ (2 : ℕ)) ∧ ∀ {a₁ a₂ r₁ r₂ : ℝ}, (0 : ℝ) < a₁ → a₁ < a₂ → (0 : ℝ) < r₁ → (0 : ℝ) < r₂ → r₁ ^ (4 : ℕ) * Real.exp ((-4 : ℝ) / r₁) = (4 : ℝ) * a₁ ^ (2 : ℕ) → r₂ ^ (4 : ℕ) * Real.exp ((-4 : ℝ) / r₂) = (4 : ℝ) * a₂ ^ (2 : ℕ) → r₁ < r₂ :=
   @FRC.LedgerML.p21032
 /-- 21:C18 (p21033) — The primordial spectrum: a reading over the full drive cycle meets every set of units equally often from every starting unit, so it is scale-free, $n_s=1$, the scale-dilation fixed point; with the generator fixed, a reading over less than a cycle depends on its starting unit. Confrontation: the measured red tilt, $n_s-1=-0.0351\pm0.0042$ (Planck 2018 \citep{planck}, $8.4\sigma$ from zero under $\Lambda$CDM), its source open (the master's Y11); the wrapped chart's cutoff at the low multipoles (P9). -/

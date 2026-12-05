@@ -3,7 +3,7 @@
  "tree": "28-flavour-20260626",
  "title": "Fermion Flavour Sector over Finite Substrate",
  "doi": "https://doi.org/10.20944/preprints202606.2124.v1",
- "generated": "1 December 2026",
+ "generated": "4 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -204,6 +204,14 @@
      "source": "Prop.~\\ref{prop:reflection}\\newline \\pywit{flavour}{p28024}{C12}, \\leanwit{FrcCore}{p28024}{C12} \\lean{FRC.Interactions.reflection\\_algebra, FRC.Interactions.fifth\\_direction}",
      "key": "p28024",
      "name": "generation_reflection_algebra"
+    },
+    {
+     "label": "C13",
+     "predicate": "The lopsided texture \\eqref{eq:lopsided} has $\\det M_d=xz-yy'$ and $\\det M_e=xkz-yy'$ over $K$. The chart clause assumes the colour count $k=\\pm\\Nc$ (B4), a diagonal up-quark matrix, the order $|x|<\\min(y,y')$, $\\max(y,y')<z$, $|k|z<1$ of the role depths (B3), and a neutrino matrix that mixes only the first two generations. The solutions of the texture at the measured mass ratios ($m_s/m_d=20.0\\pm1.0$), Cabibbo angle and $\\theta_{23}$ ($41^\\circ$ to $50.6^\\circ$; A6), found by enumeration, give $\\sin\\theta_{13}\\le0.13$ against the measured $0.1488\\pm0.0019$, and none has $\\sin\\theta_{13}=\\sin\\theta_C/\\sqrt2$ [chart].",
+     "tag": "T",
+     "source": "\\S\\ref{sec:cp}\\newline \\pywit{flavour}{p28057}{C13}, \\leanwit{FrcCore}{p28057}{C13}; rests on A4, A6, B3, B4, C8; the core declaration is the two determinants \\lean{FRC.Flavour.lopsided\\_det}",
+     "key": "p28057",
+     "name": "charged_lepton_reactor_bound"
     }
    ]
   },
@@ -434,14 +442,6 @@
      "source": "\\S\\ref{sec:neutrino}",
      "key": "p28055",
      "name": null
-    },
-    {
-     "label": "Y6",
-     "predicate": "The estimate of the reactor angle, $\\sin\\theta_{13}\\simeq\\sin\\theta_C/\\sqrt2=0.159$ (quark--lepton complementarity), against the measured $0.1488\\pm0.0019$: $7\\,\\%$ and five standard deviations high. The estimate does not hold on exact TM2 (Y4), no correction is derived, and it is not a prediction. A derived correction decides it.",
-     "tag": "O",
-     "source": "\\S\\ref{sec:cp}",
-     "key": "p28056",
-     "name": null
     }
    ]
   }
@@ -533,7 +533,7 @@
    {
     "name": "FRC.Flavour.frobenius_characters",
     "module": "FrcCore/Theme/Flavour",
-    "line": 473,
+    "line": 484,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -544,7 +544,7 @@
    {
     "name": "FRC.Flavour.shift_commutant",
     "module": "FrcCore/Theme/Flavour",
-    "line": 432,
+    "line": 443,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -553,7 +553,7 @@
    {
     "name": "FRC.Flavour.circ_comm",
     "module": "FrcCore/Theme/Flavour",
-    "line": 460,
+    "line": 471,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -562,7 +562,7 @@
    {
     "name": "FRC.Flavour.circ_dag",
     "module": "FrcCore/Theme/Flavour",
-    "line": 469,
+    "line": 480,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -571,7 +571,7 @@
    {
     "name": "FRC.Flavour.hermitian_circulant_fixed",
     "module": "FrcCore/Theme/Flavour",
-    "line": 483,
+    "line": 494,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -580,7 +580,7 @@
    {
     "name": "FRC.Flavour.circ_eigen",
     "module": "FrcCore/Theme/Flavour",
-    "line": 115,
+    "line": 117,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -589,7 +589,7 @@
    {
     "name": "FRC.Flavour.eigen_sum",
     "module": "FrcCore/Theme/Flavour",
-    "line": 124,
+    "line": 126,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -598,7 +598,7 @@
    {
     "name": "FRC.Flavour.eigen_sumsq",
     "module": "FrcCore/Theme/Flavour",
-    "line": 130,
+    "line": 132,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -636,7 +636,7 @@
    {
     "name": "FRC.Flavour.eigen_sumsq",
     "module": "FrcCore/Theme/Flavour",
-    "line": 130,
+    "line": 132,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -647,7 +647,7 @@
    {
     "name": "FRC.Flavour.quarter_turn_boundary",
     "module": "FrcCore/Theme/Flavour",
-    "line": 140,
+    "line": 142,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -656,7 +656,7 @@
    {
     "name": "FRC.Flavour.lo_eigen",
     "module": "FrcCore/Theme/Flavour",
-    "line": 149,
+    "line": 151,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -665,7 +665,7 @@
    {
     "name": "FRC.Flavour.lo_ratio_sq",
     "module": "FrcCore/Theme/Flavour",
-    "line": 158,
+    "line": 160,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -674,7 +674,7 @@
    {
     "name": "FRC.Flavour.delta_lo",
     "module": "FrcCore/Theme/Flavour",
-    "line": 164,
+    "line": 166,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -698,7 +698,7 @@
    {
     "name": "FRC.Flavour.norm_one_sub_i",
     "module": "FrcCore/Theme/Flavour",
-    "line": 170,
+    "line": 172,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -707,7 +707,7 @@
    {
     "name": "FRC.Flavour.norm_one_sub_omega",
     "module": "FrcCore/Theme/Flavour",
-    "line": 180,
+    "line": 182,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -716,7 +716,7 @@
    {
     "name": "FRC.Flavour.koide_five_sixths",
     "module": "FrcCore/Theme/Flavour",
-    "line": 193,
+    "line": 195,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -725,7 +725,7 @@
    {
     "name": "FRC.Flavour.koide_five_sixths_quadratic",
     "module": "FrcCore/Theme/Flavour",
-    "line": 501,
+    "line": 512,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -749,7 +749,7 @@
    {
     "name": "FRC.Flavour.trace_double",
     "module": "FrcCore/Theme/Flavour",
-    "line": 333,
+    "line": 344,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -758,7 +758,7 @@
    {
     "name": "FRC.Flavour.trace_triple",
     "module": "FrcCore/Theme/Flavour",
-    "line": 341,
+    "line": 352,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -767,7 +767,7 @@
    {
     "name": "FRC.Flavour.circ_det",
     "module": "FrcCore/Theme/Flavour",
-    "line": 107,
+    "line": 109,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -778,7 +778,7 @@
    {
     "name": "FRC.Flavour.gst_relation",
     "module": "FrcCore/Theme/Flavour",
-    "line": 245,
+    "line": 247,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -787,7 +787,7 @@
    {
     "name": "FRC.Flavour.cabibbo_modulus",
     "module": "FrcCore/Theme/Flavour",
-    "line": 254,
+    "line": 256,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -811,7 +811,7 @@
    {
     "name": "FRC.Flavour.texture_exponents",
     "module": "FrcCore/Theme/Flavour",
-    "line": 235,
+    "line": 237,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -835,7 +835,7 @@
    {
     "name": "FRC.Flavour.transpose_exchanges",
     "module": "FrcCore/Theme/Flavour",
-    "line": 286,
+    "line": 288,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -844,7 +844,7 @@
    {
     "name": "FRC.Flavour.transpose_mul",
     "module": "FrcCore/Theme/Flavour",
-    "line": 276,
+    "line": 278,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -855,7 +855,7 @@
    {
     "name": "FRC.Flavour.protected_column",
     "module": "FrcCore/Theme/Flavour",
-    "line": 297,
+    "line": 308,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -864,7 +864,7 @@
    {
     "name": "FRC.Flavour.trimaximal",
     "module": "FrcCore/Theme/Flavour",
-    "line": 314,
+    "line": 325,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -873,7 +873,7 @@
    {
     "name": "FRC.Flavour.jarlskog_sq",
     "module": "FrcCore/Theme/Flavour",
-    "line": 325,
+    "line": 336,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -923,7 +923,7 @@
    {
     "name": "FRC.Flavour.circ_mul",
     "module": "FrcCore/Theme/Flavour",
-    "line": 74,
+    "line": 76,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -932,7 +932,7 @@
    {
     "name": "FRC.Flavour.circ_adj",
     "module": "FrcCore/Theme/Flavour",
-    "line": 92,
+    "line": 94,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -941,7 +941,7 @@
    {
     "name": "FRC.Flavour.circ_transpose",
     "module": "FrcCore/Theme/Flavour",
-    "line": 89,
+    "line": 91,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -950,7 +950,7 @@
    {
     "name": "FRC.Flavour.seesaw_circulant",
     "module": "FrcCore/Theme/Flavour",
-    "line": 416,
+    "line": 427,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -959,7 +959,7 @@
    {
     "name": "FRC.Flavour.symmetric_circulant_spectrum",
     "module": "FrcCore/Theme/Flavour",
-    "line": 492,
+    "line": 503,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -968,7 +968,7 @@
    {
     "name": "FRC.Flavour.transpose_fixed_point",
     "module": "FrcCore/Theme/Flavour",
-    "line": 424,
+    "line": 435,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -988,7 +988,7 @@
    {
     "name": "FRC.Flavour.eigen_sumsq",
     "module": "FrcCore/Theme/Flavour",
-    "line": 130,
+    "line": 132,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1013,6 +1013,17 @@
     "tier": 0,
     "ok": true,
     "doc": "00:G12, 27:C9, 28:C12 — the quarter-turn as the fifth direction maps the sixteen `e_S` of four directions one-to-one onto the sixteen even subsets of five directions, the chiral spinor `16`; for `|S|` odd the image is the product `e_S e_4` with sign `+1`."
+   }
+  ],
+  "C13": [
+   {
+    "name": "FRC.Flavour.lopsided_det",
+    "module": "FrcCore/Theme/Flavour",
+    "line": 295,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "28:C13 — the determinants of the lopsided texture with every entry of its `1`–`2` block free. For `M_d = (x y' 0; y z 0; 0 σ 1)` and `M_e = M_dᵀ` with the factor `k` on the `(2,2)` entry, `det M_d = x z − y y'` and `det M_e = x (k z) − y y'`. At the texture zero `x = 0` the two determinants are equal."
    }
   ],
   "X1": [
@@ -1070,7 +1081,7 @@
    {
     "name": "FRC.Flavour.norm_one_sub_omega",
     "module": "FrcCore/Theme/Flavour",
-    "line": 180,
+    "line": 182,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1079,7 +1090,7 @@
    {
     "name": "FRC.Flavour.koide_five_sixths",
     "module": "FrcCore/Theme/Flavour",
-    "line": 193,
+    "line": 195,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1088,7 +1099,7 @@
    {
     "name": "FRC.Flavour.koide_five_sixths_quadratic",
     "module": "FrcCore/Theme/Flavour",
-    "line": 501,
+    "line": 512,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1121,7 +1132,7 @@
    {
     "name": "FRC.Flavour.texture_exponents",
     "module": "FrcCore/Theme/Flavour",
-    "line": 235,
+    "line": 237,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1145,7 +1156,7 @@
    {
     "name": "FRC.Flavour.gst_relation",
     "module": "FrcCore/Theme/Flavour",
-    "line": 245,
+    "line": 247,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1154,7 +1165,7 @@
    {
     "name": "FRC.Flavour.cabibbo_modulus",
     "module": "FrcCore/Theme/Flavour",
-    "line": 254,
+    "line": 256,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1178,7 +1189,7 @@
    {
     "name": "FRC.Flavour.colour_count",
     "module": "FrcCore/Theme/Flavour",
-    "line": 216,
+    "line": 218,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1202,7 +1213,7 @@
    {
     "name": "FRC.Flavour.texture_exponents",
     "module": "FrcCore/Theme/Flavour",
-    "line": 235,
+    "line": 237,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1226,7 +1237,7 @@
    {
     "name": "FRC.Flavour.quarter_turn_boundary",
     "module": "FrcCore/Theme/Flavour",
-    "line": 140,
+    "line": 142,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1235,7 +1246,7 @@
    {
     "name": "FRC.Flavour.lo_eigen",
     "module": "FrcCore/Theme/Flavour",
-    "line": 149,
+    "line": 151,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1244,7 +1255,7 @@
    {
     "name": "FRC.Flavour.lo_ratio_sq",
     "module": "FrcCore/Theme/Flavour",
-    "line": 158,
+    "line": 160,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1268,7 +1279,7 @@
    {
     "name": "FRC.Flavour.transpose_exchanges",
     "module": "FrcCore/Theme/Flavour",
-    "line": 286,
+    "line": 288,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1277,7 +1288,7 @@
    {
     "name": "FRC.Flavour.transpose_mul",
     "module": "FrcCore/Theme/Flavour",
-    "line": 276,
+    "line": 278,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1288,7 +1299,7 @@
    {
     "name": "FRC.Flavour.trimaximal",
     "module": "FrcCore/Theme/Flavour",
-    "line": 314,
+    "line": 325,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1297,7 +1308,7 @@
    {
     "name": "FRC.Flavour.jarlskog_sq",
     "module": "FrcCore/Theme/Flavour",
-    "line": 325,
+    "line": 336,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1321,7 +1332,7 @@
    {
     "name": "FRC.Flavour.eigen_sumsq",
     "module": "FrcCore/Theme/Flavour",
-    "line": 130,
+    "line": 132,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1330,7 +1341,7 @@
    {
     "name": "FRC.Flavour.neutrino_floor_brackets",
     "module": "FrcCore/Theme/Flavour",
-    "line": 508,
+    "line": 519,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1387,7 +1398,7 @@
    {
     "name": "FRC.Flavour.norm_one_sub_omega",
     "module": "FrcCore/Theme/Flavour",
-    "line": 180,
+    "line": 182,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1396,7 +1407,7 @@
    {
     "name": "FRC.Flavour.koide_five_sixths",
     "module": "FrcCore/Theme/Flavour",
-    "line": 193,
+    "line": 195,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1405,7 +1416,7 @@
    {
     "name": "FRC.Flavour.koide_five_sixths_quadratic",
     "module": "FrcCore/Theme/Flavour",
-    "line": 501,
+    "line": 512,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1429,7 +1440,7 @@
    {
     "name": "FRC.Flavour.cabibbo_modulus",
     "module": "FrcCore/Theme/Flavour",
-    "line": 254,
+    "line": 256,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1438,7 +1449,7 @@
    {
     "name": "FRC.Flavour.gst_relation",
     "module": "FrcCore/Theme/Flavour",
-    "line": 245,
+    "line": 247,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1462,7 +1473,7 @@
    {
     "name": "FRC.Flavour.eigen_sumsq",
     "module": "FrcCore/Theme/Flavour",
-    "line": 130,
+    "line": 132,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1486,7 +1497,7 @@
    {
     "name": "FRC.Flavour.neutrino_floor_brackets",
     "module": "FrcCore/Theme/Flavour",
-    "line": 508,
+    "line": 519,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1510,7 +1521,7 @@
    {
     "name": "FRC.Flavour.majorana_brackets",
     "module": "FrcCore/Theme/Flavour",
-    "line": 515,
+    "line": 526,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1534,7 +1545,7 @@
    {
     "name": "FRC.Flavour.protected_column",
     "module": "FrcCore/Theme/Flavour",
-    "line": 297,
+    "line": 308,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1543,7 +1554,7 @@
    {
     "name": "FRC.Flavour.trimaximal",
     "module": "FrcCore/Theme/Flavour",
-    "line": 314,
+    "line": 325,
     "axioms": [],
     "tier": 0,
     "ok": true,

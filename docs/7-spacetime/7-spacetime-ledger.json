@@ -3,7 +3,7 @@
  "tree": "7-spacetime-20261027",
  "title": "Emergent Lorentzian Spacetime over Finite Holographic Substrate",
  "doi": "https://doi.org/10.20944/preprints202611.0720.v1",
- "generated": "1 December 2026",
+ "generated": "3 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -69,7 +69,7 @@
      "label": "A8",
      "predicate": "The counts of the two four-dimensional classes: $\\p^{3}+\\p^{2}-\\p$ null vectors for the hyperbolic class, $\\p^{3}-\\p^{2}+\\p$ for the elliptic.",
      "tag": "T",
-     "source": "Prop.~\\ref{prop:forms}(iii); \\citep{akhtman2025lorentzian}; \\href{https://finitering.space/3-causality/index.html#B4}{3:B4}\\newline \\pywit{spacetime}{p03008}{A8}, \\leanwit{FrcCore}{p03008}{A8} \\lean{FRC.Shell.Frame.null13, FRC.Shell.Frame.euclid13, FRC.Shell.Frame.null5, FRC.Shell.Frame.null17}",
+     "source": "Prop.~\\ref{prop:forms}(iii); \\citep{akhtman2025lorentzian}; \\href{https://finitering.space/3-causality/index.html#B4}{3:B4}\\newline \\pywit{spacetime}{p03008}{A8}, \\leanwit{FrcCore}{p03008}{A8} \\lean{FRC.Causal.null\\_elliptic, FRC.Causal.null\\_hyperbolic, FRC.Causal.plane\\_zero\\_aniso, FRC.Causal.plane\\_zero\\_split}",
      "key": "p03008",
      "name": "dichotomy_on_shell"
     },
@@ -77,7 +77,7 @@
      "label": "A9",
      "predicate": "For $\\nu$ a nonsquare the two classes of non-null vectors of $Q_{\\nu}$ are equal in size, $(\\p-1)(\\p^{3}+\\p)/2$ each, and invariant under the orthogonal group and under rescaling.",
      "tag": "T",
-     "source": "Prop.~\\ref{prop:forms}(iv); \\citep{akhtman2025lorentzian}; \\href{https://finitering.space/3-causality/index.html#B7}{3:B7}\\newline \\pywit{spacetime}{p03011}{A9}, \\leanwit{FrcCore}{p03011}{A9} \\lean{FRC.Lorentz.similitude}",
+     "source": "Prop.~\\ref{prop:forms}(iv); \\citep{akhtman2025lorentzian}; \\href{https://finitering.space/3-causality/index.html#B7}{3:B7}\\newline \\pywit{spacetime}{p03011}{A9}, \\leanwit{FrcCore}{p03011}{A9} \\lean{FRC.Causal.similitude, FRC.Causal.class\\_flip, FRC.Causal.null\\_elliptic}",
      "key": "p03011",
      "name": "causal_classes"
     },
@@ -85,7 +85,7 @@
      "label": "A10",
      "predicate": "The norm-one group of the plane form $-\\nu t^{2}+x^{2}$ is the cycle $C_{\\p+1}$, the non-split torus, for $\\nu$ a nonsquare, and the split torus $C_{\\p-1}$ for $\\nu$ a square.",
      "tag": "T",
-     "source": "Prop.~\\ref{prop:forms}(v); \\citep{akhtman2025lorentzian}; \\href{https://finitering.space/3-causality/index.html#C2}{3:C2}\\newline \\pywit{spacetime}{p03013}{A10}, \\leanwit{FrcCore}{p03013}{A10} \\lean{FRC.Shell.Frame.boost\\_preserves, FRC.Shell.Frame.boost\\_comp\\_t, FRC.Shell.Frame.boost\\_comp\\_x, FRC.Shell.Frame.norm\\_one\\_mul, FRC.Shell.Frame.normOne\\_values}",
+     "source": "Prop.~\\ref{prop:forms}(v); \\citep{akhtman2025lorentzian}; \\href{https://finitering.space/3-causality/index.html#C2}{3:C2}\\newline \\pywit{spacetime}{p03013}{A10}, \\leanwit{FrcCore}{p03013}{A10} \\lean{FRC.Shell.Frame.boost\\_preserves, FRC.Shell.Frame.boost\\_comp\\_t, FRC.Shell.Frame.boost\\_comp\\_x, FRC.Shell.Frame.norm\\_one\\_mul, FRC.Causal.plane\\_nonzero}",
      "key": "p03013",
      "name": "finite_boost"
     },
@@ -139,9 +139,9 @@
     },
     {
      "label": "A17",
-     "predicate": "Time is the drive: each Subject's clock is its own drive $x\\mapsto\\gen x$. A chronon is one drive step; a registered duration is the count of chronons, the Subject's chart count, injective on every registrable depth; the Carrier has no clock.",
+     "predicate": "Time is the drive: each Subject's clock is its own drive $x\\mapsto\\gen x$. A chronon is one drive step; a registered duration is the count of chronons within the Subject's window, where no state recurs; the Carrier has no clock.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:time}; \\citep{akhtman2026gravity}; \\href{https://finitering.space/ledger.html#D1}{00:D1}\\newline \\pywit{spacetime}{p00042}{A17}, \\leanwit{FrcCore}{p00042}{A17} \\lean{FRC.Subject.frame\\_web, FRC.Lorentz.drift\\_one\\_directional, FRC.Lorentz.nesting\\_depth, FRC.Lorentz.drift\\_instance\\_pairs}",
+     "source": "Thm.~\\ref{thm:time}; \\citep{akhtman2026gravity}; \\href{https://finitering.space/ledger.html#D1}{00:D1}\\newline \\pywit{spacetime}{p00042}{A17}, \\leanwit{FrcCore}{p00042}{A17} \\lean{FRC.Subject.frame\\_web, FRC.Register.window\\_below\\_period, FRC.Register.lab\\_windows}",
      "key": "p00042",
      "name": "time_is_scale_dilation"
     },
@@ -187,7 +187,7 @@
     },
     {
      "label": "A23",
-     "predicate": "Completeness is primality: the Carrier's chart $\\F_{\\Om}$ is a field and has no proper nonzero ideal.",
+     "predicate": "Completeness is primality: $\\F_{\\Om}$, the Carrier in a Subject's frame, is a field and has no proper nonzero ideal.",
      "tag": "T",
      "source": "Prop.~\\ref{prop:drift}(i); \\citep{akhtman2025algebra}; \\href{https://finitering.space/ledger.html#A10}{00:A10}\\newline \\pywit{spacetime}{p00162}{A23}, \\leanwit{FrcCore}{p00162}{A23} \\lean{FRC.Shell.Prime.isPrime\\_iff\\_complete}",
      "key": "p00162",
@@ -195,7 +195,7 @@
     },
     {
      "label": "A24",
-     "predicate": "The per-chronon drift rate: an embedded shell's chart count, its position in its own chart of the Carrier's cycle, advances by $1/(\\Om-1)$ of the cycle per chronon; on a hosted Carrier the host's clock drives every shell at that rate.",
+     "predicate": "The per-chronon drift rate: in one chronon an embedded shell passes to its successor state, one of the $\\Om-1$ nonzero states of $\\FOm$ in the Subject's frame, the fraction $1/(\\Om-1)$ of them; on a hosted Carrier the host's clock drives every shell at that rate.",
      "tag": "T",
      "source": "Prop.~\\ref{prop:drift}(iii); \\citep{akhtman2026s13}; \\href{https://finitering.space/38-s13/index.html#C10}{38:C10}\\newline \\pywit{spacetime}{p38044}{A24}, \\leanwit{FrcCore}{p38044}{A24} \\lean{FRC.Pair.leak\\_rate, FRC.Pair.two\\_faces}",
      "key": "p38044",
@@ -203,7 +203,7 @@
     },
     {
      "label": "A25",
-     "predicate": "The joint cycle of a hosted pair: the advance per shell revolution is $\\kap/\\dS=(\\p-1)/(\\Om-1)$ of the Carrier's chart cycle, and on a hosted Carrier run through its cycle the joint state returns after $\\mathrm{lcm}(\\p-1,\\Om-1)$ chronons.",
+     "predicate": "The joint cycle of a hosted pair: one revolution of the shell passes $\\p-1$ states, the fraction $\\kap/\\dS=(\\p-1)/(\\Om-1)$ of the $\\Om-1$ nonzero states in its frame; on a hosted Carrier the pair of the shell's state and the host's count returns after $\\mathrm{lcm}(\\p-1,\\Om-1)$ of the host's chronons.",
      "tag": "T",
      "source": "Prop.~\\ref{prop:drift}(iv); \\citep{akhtman2026s13}; \\href{https://finitering.space/38-s13/index.html#C14}{38:C14}\\newline \\pywit{spacetime}{p38054}{A25}, \\leanwit{FrcCore}{p38054}{A25} \\lean{FRC.Pair.joint\\_cycle, FRC.Pair.joint\\_cycle\\_frame, FRC.Pair.joint\\_return\\_iff, FRC.Pair.joint\\_return\\_eight, FRC.Pair.leak\\_rate, FRC.Pair.recurrence}",
      "key": "p38054",
@@ -219,7 +219,7 @@
     },
     {
      "label": "A27",
-     "predicate": "Observation is the Hopf section: the Subject registers its past cone through the cone chart, one chronon of lookback per station. Falsifier: a registration off the past cone; its prediction row is 38-s13's P2.",
+     "predicate": "Observation is the Hopf section: the Subject registers its past cone on the causal rays, one chronon of lookback per station. Falsifier: a registration off the past cone; its prediction row is 38-s13's P2.",
      "tag": "D",
      "source": "Real.~\\ref{real:carried}(ii); \\citep{akhtman2026s13}; \\href{https://finitering.space/ledger.html#D13}{00:D13}",
      "key": "p00140",
@@ -235,7 +235,7 @@
     },
     {
      "label": "A29",
-     "predicate": "The Carrier: a timeless torsor of $\\Om$ attribute-free manifestations, its cardinality its one absolute characteristic; a Subject's frame charts it as the prime field $\\FOm$, the frame's chart and never the Carrier.",
+     "predicate": "The Carrier: a timeless torsor of $\\Om$ attribute-free manifestations, its cardinality its one absolute characteristic; a Subject's frame coordinatises it as the prime field $\\FOm$, the frame's field and never the Carrier.",
      "tag": "D",
      "source": "Def.~\\ref{def:carrier}; \\citep{akhtman2025algebra}; \\href{https://finitering.space/ledger.html#A6}{00:A6}",
      "key": "p00008",
@@ -243,7 +243,7 @@
     },
     {
      "label": "A30",
-     "predicate": "Thermodynamic entropy is the registration count: the entropy of the first law is the record $\\kap(\\p+1)=(\\p^{2}-1)/4$, one $k_B$ per channel, $S_{\\mathrm{th}}=k_B\\,\\kap(\\p+1)$ [chart], the count itself and not its logarithm.",
+     "predicate": "Thermodynamic entropy is the channel count: the entropy of the first law is $\\kap(\\p+1)=(\\p^{2}-1)/4$, one $k_B$ per channel, $S_{\\mathrm{th}}=k_B\\,\\kap(\\p+1)$ [chart], the count itself and not its logarithm.",
      "tag": "T",
      "source": "Prop.~\\ref{prop:entropy}; \\citep{akhtman2026gravity}; \\href{https://finitering.space/ledger.html#D15}{00:D15}\\newline \\pywit{spacetime}{p00153}{A30}",
      "key": "p00153",
@@ -280,6 +280,30 @@
      "source": "Prop.~\\ref{prop:temperature}(ii); \\citep{gibbons1977}",
      "key": "p07053",
      "name": null
+    },
+    {
+     "label": "A35",
+     "predicate": "The Subject's window: a count $n$ that the Subject registers coherently has $n^{2}<\\p$.",
+     "tag": "I",
+     "source": "Prop.~\\ref{prop:drift}(vii); \\citep{akhtman2026dimensions}; \\href{https://finitering.space/10-dimensions/index.html#A5}{10:A5}",
+     "key": "p10005",
+     "name": null
+    },
+    {
+     "label": "A36",
+     "predicate": "The law of transition gives each state of an embedded system one successor; a Subject's is its drive. The Carrier determines the law of transition, so every embedded system is fully deterministic. The Subject is a timeful progression, a cycle, of states over the Carrier.",
+     "tag": "D",
+     "source": "Def.~\\ref{def:law}; rests on A4",
+     "key": "p07059",
+     "name": null
+    },
+    {
+     "label": "A37",
+     "predicate": "A physical quantity is a Subject count read in a Carrier unit. Falsifier: an embedded observer registering an absolute unit value.",
+     "tag": "R",
+     "source": "Real.~\\ref{real:carried}(iii); \\citep{akhtman2026dimensions}; \\href{https://finitering.space/ledger.html#D7}{00:D7}",
+     "key": "p00048",
+     "name": null
     }
    ]
   },
@@ -305,9 +329,9 @@
     },
     {
      "label": "B3",
-     "predicate": "Registration: the Subject registers the orbits of an action, of size moves over stabiliser, named at each use (the drive on the register, the trivial action on the register pair, the quarter-turn group on the nonzero pairs); a move, a label or a coordinate is not registered, and a count of registrations is a count of orbits.",
+     "predicate": "Registration: the Subject registers the orbits of an action, of size moves over stabiliser, named at each use (the drive on the register, the trivial action on the register and the register pair, the quarter-turn group on the nonzero pairs); a move, a label or a coordinate is not registered, and a count of registrations is a count of orbits.",
      "tag": "D",
-     "source": "Def.~\\ref{def:registration}(i)",
+     "source": "Def.~\\ref{def:registration}(i); rests on A35",
      "key": "p07038",
      "name": null
     },
@@ -321,11 +345,11 @@
     },
     {
      "label": "B5",
-     "predicate": "The registrable depth: the Subject's register pair takes $\\p^{2}$ values, the pair space of the nesting condition, and the states of a registrable duration are pairwise distinct, so a registrable duration has at most $\\p^{2}$ chronons.",
+     "predicate": "The window lies below the order of the drive: a registrable duration of $n$ chronons has $n^{2}<\\p$, so $n<\\p-1$, and the nonzero states that the Subject passes on it are pairwise distinct.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:arrow}(ii); rests on A21, A24, A25, B7\\newline \\pywit{spacetime}{p07049}{B5}, \\leanwit{FrcCore}{p07049}{B5} \\lean{FRC.Pigeonhole.length\\_le\\_of\\_nodup\\_lt, FRC.Lorentz.nesting\\_depth}",
-     "key": "p07049",
-     "name": "registrable_depth"
+     "source": "Thm.~\\ref{thm:arrow}(ii); rests on A4, A24, A25, A35, B7\\newline \\pywit{spacetime}{p07058}{B5}, \\leanwit{FrcCore}{p07058}{B5} \\lean{FRC.Register.window\\_below\\_period, FRC.Register.lab\\_windows}",
+     "key": "p07058",
+     "name": "window_below_drive"
     },
     {
      "label": "B6",
@@ -337,9 +361,9 @@
     },
     {
      "label": "B7",
-     "predicate": "The registrable duration and the record: a registrable duration is a sequence of chronons whose register-pair states are pairwise distinct, since registration distinguishes states only; its record is the sequence of chart counts registered along it, one per chronon, and contains the record of each initial segment.",
+     "predicate": "The registrable duration and the record: a registrable duration is a sequence of chronons whose count $n$ lies in the Subject's window, $n^{2}<\\p$. Its record is the sequence of counts registered along it, one per chronon, and contains the record of each initial segment.",
      "tag": "D",
-     "source": "Def.~\\ref{def:registration}(ii)",
+     "source": "Def.~\\ref{def:registration}(ii); rests on A35",
      "key": "p07055",
      "name": null
     }
@@ -375,7 +399,7 @@
     },
     {
      "label": "C4",
-     "predicate": "Space and the causal rays: the $\\p+1$ points of $\\mathbb{P}^{1}(\\Fp)$ are the null directions inside space; the $\\p(\\p-1)$ others, the finite upper half-plane, carry a time component and are the cone chart.",
+     "predicate": "Space and the causal rays: the $\\p+1$ points of $\\mathbb{P}^{1}(\\Fp)$ are the null directions inside space; the $\\p(\\p-1)$ others, the finite upper half-plane, carry a time component and are the causal rays.",
      "tag": "T",
      "source": "Thm.~\\ref{thm:hopf}(ii)\\newline \\pywit{spacetime}{p07008}{C4}, \\leanwit{FrcCore}{p07008}{C4} \\lean{FRC.Lorentz.cone\\_time, FRC.Lorentz.null\\_count\\_13, FRC.Lorentz.cone\\_count\\_13, FRC.Lorentz.cone\\_count\\_173, FRC.Lorentz.cone\\_count\\_1549}",
      "key": "p07008",
@@ -497,7 +521,7 @@
    "rows": [
     {
      "label": "F1",
-     "predicate": "Every embedded shell drifts against its own chart of the Carrier by $1/(\\Om-1)$ of the cycle per chronon and $\\kap/\\dS$ per revolution, below $1/(\\sqrt{\\Om}+1)$ exactly when $\\p^{2}<\\Om$ [chart]; the cycle's order $\\Om-1$ is the same for every Subject, and no rate between two Subjects is defined.",
+     "predicate": "Every embedded shell passes one of the $\\Om-1$ nonzero states of $\\FOm$ in its frame per chronon and the fraction $\\kap/\\dS$ of them per revolution, below $1/(\\sqrt{\\Om}+1)$ exactly when $\\p^{2}<\\Om$ [chart]; the count $\\Om-1$ is the same for every Subject, and no rate between two Subjects is defined.",
      "tag": "T",
      "source": "Thm.~\\ref{thm:arrow}(iii); rests on A21, A23, A24, A25, A29, B3\\newline \\pywit{spacetime}{p07044}{F1}, \\leanwit{FrcCore}{p07044}{F1} \\lean{FRC.Pair.leak\\_rate}",
      "key": "p07044",
@@ -513,23 +537,23 @@
     },
     {
      "label": "F4",
-     "predicate": "The drift is one-directional: one chronon is one step of the Carrier's chart cycle, a registered duration has at most $\\p^{2}<\\Om-1$ chronons, so the chart count is injective on every registrable depth and no recurrence is registrable; on a hosted Carrier the pair returns after $\\mathrm{lcm}(4\\kap,4\\dS)$ chronons, the laboratory's period.",
+     "predicate": "The drift is one-directional: a registrable duration of $n$ chronons has $n<\\p-1$, the order of the drive, so no state recurs on it; on a hosted Carrier the pair of the shell's state and the host's count returns after $\\mathrm{lcm}(4\\kap,4\\dS)$ of the host's chronons, the laboratory's period.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:arrow}(ii); rests on A21, A24, A25, B7\\newline \\pywit{spacetime}{p07047}{F4}, \\leanwit{FrcCore}{p07047}{F4} \\lean{FRC.Lorentz.drift\\_one\\_directional, FRC.Lorentz.nesting\\_depth, FRC.Lorentz.drift\\_instance\\_pairs, FRC.Lorentz.joint\\_period, FRC.Lorentz.drift\\_injective, FRC.Lorentz.drift\\_injective\\_gcd, FRC.Lorentz.drift\\_instance, FRC.Lorentz.drift\\_instance\\_gcd}",
+     "source": "Thm.~\\ref{thm:arrow}(ii); rests on A4, A24, A25, A35, B7\\newline \\pywit{spacetime}{p07047}{F4}, \\leanwit{FrcCore}{p07047}{F4} \\lean{FRC.Register.window\\_below\\_period, FRC.Lorentz.drift\\_instance\\_pairs, FRC.Lorentz.joint\\_period, FRC.Lorentz.drift\\_injective, FRC.Lorentz.drift\\_injective\\_gcd, FRC.Lorentz.drift\\_instance, FRC.Lorentz.drift\\_instance\\_gcd}",
      "key": "p07047",
      "name": "one_directional_drift"
     },
     {
      "label": "F5",
-     "predicate": "The second law of the record: along a registrable duration the record gains one chart count per chronon, its entries pairwise distinct, and no count recurs below $\\Om-1$; its entropy $S_{\\mathrm{th}}(n)=k_B\\,n$ [chart] never decreases on a registrable duration; the record holds at most $\\p^{2}=4\\kap(\\p+1)+1$ entries, the $\\kap(\\p+1)$ orbits of the quarter-turn group on the nonzero pair states plus the origin.",
+     "predicate": "The second law of the record: along a registrable duration the record gains one count per chronon, its entries pairwise distinct, and no state recurs within the window; its entropy $S_{\\mathrm{th}}(n)=k_B\\,n$ [chart] never decreases on a registrable duration; the register pair has $\\p^{2}=4\\kap(\\p+1)+1$ states, the $\\kap(\\p+1)$ orbits of the quarter-turn group on the nonzero pair states plus the origin.",
      "tag": "T",
-     "source": "Cor.~\\ref{cor:second}; rests on A4, A17, A30, B5, B7, F4\\newline \\pywit{spacetime}{p07052}{F5}, \\leanwit{FrcCore}{p07052}{F5} \\lean{FRC.Register.record\\_second\\_law, FRC.Register.record\\_quarter, FRC.Register.record\\_quarter\\_pairs, FRC.Lorentz.drift\\_one\\_directional, FRC.Lorentz.nesting\\_depth}",
+     "source": "Cor.~\\ref{cor:second}; rests on A4, A17, A37, B5, B7, F4\\newline \\pywit{spacetime}{p07052}{F5}, \\leanwit{FrcCore}{p07052}{F5} \\lean{FRC.Register.window\\_below\\_period, FRC.Register.record\\_quarter, FRC.Register.record\\_quarter\\_pairs}",
      "key": "p07052",
      "name": "second_law"
     },
     {
      "label": "F6",
-     "predicate": "One drift rate for every observer: every Subject's chronon is one step of the Carrier's chart cycle, so the drift has one rate for every observer, read as the Hubble rate [chart]; the arithmetic defines no rate between two Subjects (F1). Falsifier: a drift rate that differs between observers at one epoch, at fixed $\\Om$ (32-dark P1).",
+     "predicate": "One drift rate for every observer: in one chronon every Subject passes to one of the $\\Om-1$ nonzero states in its frame, so the drift has one rate, read as the Hubble rate [chart]; the arithmetic defines no rate between two Subjects (F1). Falsifier: a drift rate that differs between observers at one epoch, at fixed $\\Om$ (32-dark P1).",
      "tag": "D",
      "source": "Def.~\\ref{real:rate}; \\href{https://finitering.space/21-gravity/index.html#B10}{21:B10}",
      "key": "p21069",
@@ -575,9 +599,9 @@
     },
     {
      "label": "X6",
-     "predicate": "Why causality has an arrow: every embedded shell's chart count is a one-directional count on a cycle of one order for every observer, it orders the shell's revolutions, and the time reversal is not a Lorentz move.",
+     "predicate": "Why causality has an arrow: no state recurs on a registrable duration, the Carrier has $\\Om-1$ nonzero states in every Subject's frame, and the time reversal is not a Lorentz move.",
      "tag": "T",
-     "source": "Cor.~\\ref{cor:explains}(v); rests on A17, B5, F1, F3, F4\\newline \\pywit{spacetime}{p07048}{X6}, \\leanwit{FrcCore}{p07048}{X6} \\lean{FRC.Lorentz.no\\_time\\_reversal, FRC.Lorentz.no\\_reflection, FRC.Lorentz.no\\_inversion, FRC.Lorentz.drift\\_one\\_directional}",
+     "source": "Cor.~\\ref{cor:explains}(v); rests on A17, B5, F1, F3, F4\\newline \\pywit{spacetime}{p07048}{X6}, \\leanwit{FrcCore}{p07048}{X6} \\lean{FRC.Lorentz.no\\_time\\_reversal, FRC.Lorentz.no\\_reflection, FRC.Lorentz.no\\_inversion, FRC.Register.window\\_below\\_period}",
      "key": "p07048",
      "name": "why_arrow"
     },
@@ -671,51 +695,69 @@
   ],
   "A8": [
    {
-    "name": "FRC.Shell.Frame.null13",
-    "module": "FrcCore/Theme/Extension",
-    "line": 339,
+    "name": "FRC.Causal.null_elliptic",
+    "module": "FrcCore/Theme/Causal",
+    "line": 180,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A8, 3:B4, 3:D1 [value] — the null cone of `Q_2` on `𝔽₁₃` has `2041 = 13³ − 13² + 13` points: the elliptic type."
+    "doc": "3:B4, 3:B7, 3:E1, 7:A8, 7:A9 — the null cone of `Q_ν` for a nonsquare `ν`: `p³ − p² + p` points, the elliptic count (written `N + p² = p³ + p`)."
    },
    {
-    "name": "FRC.Shell.Frame.euclid13",
-    "module": "FrcCore/Theme/Extension",
-    "line": 341,
+    "name": "FRC.Causal.null_hyperbolic",
+    "module": "FrcCore/Theme/Causal",
+    "line": 187,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A8, 3:B4, 3:D1 [value] — the Euclidean form (`ν = 1`) on `𝔽₁₃` has `2353 = 13³ + 13² − 13` zeros: the hyperbolic type."
+    "doc": "3:B4, 3:B2, 7:A8 — the null cone of `Q_ν` for a square `ν = w²`, `w ≠ 0`: `p³ + p² − p` points, the hyperbolic count (written `N + p = p³ + p²`)."
    },
    {
-    "name": "FRC.Shell.Frame.null5",
-    "module": "FrcCore/Theme/Extension",
-    "line": 343,
+    "name": "FRC.Causal.plane_zero_aniso",
+    "module": "FrcCore/Theme/Causal",
+    "line": 108,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A8, 3:B4 [value] — `𝔽₅`, `ν = 2`: `105 = 5³ − 5² + 5` null points; `ν = 1`: `145`."
+    "doc": "3:B4, 7:A8 — for a nonsquare `ν` the plane `x² − ν t²` vanishes only at the origin: one point."
    },
    {
-    "name": "FRC.Shell.Frame.null17",
-    "module": "FrcCore/Theme/Extension",
-    "line": 345,
+    "name": "FRC.Causal.plane_zero_split",
+    "module": "FrcCore/Theme/Causal",
+    "line": 128,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A8, 3:B4 [value] — `𝔽₁₇`, `ν = 3`: `4641 = 17³ − 17² + 17` null points."
+    "doc": "3:B4, 7:A8 — for a square `ν = w²`, `w ≠ 0`, the plane `x² − w² t²` vanishes on `2p − 1` points: the two lines `x = ±wt`."
    }
   ],
   "A9": [
    {
-    "name": "FRC.Lorentz.similitude",
-    "module": "FrcCore/Theme/Lorentz",
-    "line": 226,
+    "name": "FRC.Causal.similitude",
+    "module": "FrcCore/Theme/Causal",
+    "line": 345,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A9, 7:X5, 7:C6 — with `a² + b² = ν`, the map `(x₀, x₁, x₂, x₃) ↦ (ν x₂, a x₁ − b x₃, x₀, b x₁ + a x₃)` multiplies the form by `ν`: `⟨1, 1, 1, ν⟩ ≅ ⟨1, ν, ν, ν⟩`, a similitude of multiplier `ν` exchanging the two non-null classes."
+    "doc": "3:B7, 3:E1, 7:A9 — the similitude `(t, x, y, z) ↦ (cz, ax − by, bx + ay, cνt)` with `a² + b² = ν` and `c² = −1` multiplies `Q_ν = −ν t² + x² + y² + z²` by `ν`."
+   },
+   {
+    "name": "FRC.Causal.class_flip",
+    "module": "FrcCore/Theme/Causal",
+    "line": 367,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "3:B7, 3:E1, 7:A9 — multiplication by the drive exchanges the two square classes of the nonzero residues."
+   },
+   {
+    "name": "FRC.Causal.null_elliptic",
+    "module": "FrcCore/Theme/Causal",
+    "line": 180,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "3:B4, 3:B7, 3:E1, 7:A8, 7:A9 — the null cone of `Q_ν` for a nonsquare `ν`: `p³ − p² + p` points, the elliptic count (written `N + p² = p³ + p`)."
    }
   ],
   "A10": [
@@ -756,13 +798,13 @@
     "doc": "7:A10, 3:C2, 3:E1, 8:D15 — the norm-one elements form a group: `N(z₁z₂) = N(z₁)N(z₂) = 1`."
    },
    {
-    "name": "FRC.Shell.Frame.normOne_values",
-    "module": "FrcCore/Theme/Extension",
-    "line": 347,
+    "name": "FRC.Causal.plane_nonzero",
+    "module": "FrcCore/Theme/Causal",
+    "line": 313,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A10, 3:C2, 3:D1 [value] — the boosts number `p + 1`: `6`, `14`, `18`, `30` on `𝔽₅`, `𝔽₁₃`, `𝔽₁₇`, `𝔽₂₉`."
+    "doc": "3:C2, 3:B6, 3:E1, 7:A10 — for the drive `g` the plane `x² − g t²` takes every nonzero value `p + 1` times: the norm-one cycle of `𝔽_p(√g)` (the boosts, `γ² − g b² = 1`) has `p + 1` elements."
    }
   ],
   "A11": [
@@ -1058,31 +1100,22 @@
     "doc": "7:A4, 7:A17, **C1 (p00021), the frame's web.** On every frame, `π = 2κ` and `i = −g^κ`: `2π ≡ −1`, `g^π = −1`, `−π = 2⁻¹`, `i² = −1`; `0` and `1` are squares and the drive is not, the one nonsquare frame datum."
    },
    {
-    "name": "FRC.Lorentz.drift_one_directional",
-    "module": "FrcCore/Theme/Lorentz",
-    "line": 717,
+    "name": "FRC.Register.window_below_period",
+    "module": "FrcCore/Theme/Register",
+    "line": 97,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:F5, 7:X6, 7:F4, 7:A17 — **a count below the Carrier's cycle is its own residue**: the chart count of a duration `n < Ω − 1` is `n`."
+    "doc": "7:B5, 7:F4, 7:F5, 7:A17, 7:X6 — **the window lies below the order of the drive.** On a shell `p ≥ 5` a count `n` of the Subject's window, `n² < p`, has `n + 1 < p`, that is `n < p − 1`, the order of the drive: were `p ≤ n + 1`, then `n ≥ 4` and `p ≤ n + 1 ≤ 2n ≤ n²`. The states `g x, …, gⁿ x` that the Subject passes on a registrable duration are therefore distinct."
    },
    {
-    "name": "FRC.Lorentz.nesting_depth",
-    "module": "FrcCore/Theme/Lorentz",
-    "line": 721,
+    "name": "FRC.Register.lab_windows",
+    "module": "FrcCore/Theme/Register",
+    "line": 108,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:F5, 7:B5, 7:F4, 7:A17 — **the nesting bound keeps every registrable depth below the cycle.** For an odd `p` with `p² < Ω = 4S + 1`, `p²` is odd and `4S` even, so `p² ≤ 4S − 1`, and a registered duration `n ≤ p²` has `n < Ω − 1`: the cycle never acts."
-   },
-   {
-    "name": "FRC.Lorentz.drift_instance_pairs",
-    "module": "FrcCore/Theme/Lorentz",
-    "line": 731,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "7:F4, 7:A17 — the three laboratory pairs and `(13, 181)`: `p² < Ω − 1` on each, and the hosted joint periods all exceed `p²`."
+    "doc": "7:B5, 7:A17 — **the windows of the three laboratory Subjects** are `3`, `13` and `39` chronons, the largest counts with `n² < p` at `p = 13, 173, 1549`."
    }
   ],
   "A21": [
@@ -1325,11 +1358,11 @@
    {
     "name": "FRC.Carrier.register",
     "module": "FrcCore/Theme/Carrier",
-    "line": 246,
+    "line": 252,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "00:B7 (p00165), 7:A33 — **the register in `S` alone**, on the chart `Ω = 4S + 1`, `Ω` prime, without a generator: `c² := 2S + 1` (`csq`) is `2⁻¹`; `G := 2S` (`grav`) is `−c²`, `2G = −1`, and `G` is the only solution (exact); `ħ² = −1` has a solution; `c` exists iff `S` is even; `k_B c = ħ` forces `k_B² = −2`; a square fixes its root up to sign; `h := −ħ` is a second, distinct root of `−1`."
+    "doc": "00:B7 (p00165), 7:A33 — **the register in `S` alone**, on the chart `Ω = 4S + 1`, `Ω` prime, without a generator: `c² := 2S + 1` (`csq`) is `2⁻¹`; `G := 2S` (`grav`) is `−c²`, `2G = −1`, and `G` is the only solution (exact); `ħ² = −1` has a solution; `c` exists iff `S` is even; `k_B c = −ħ` forces `k_B² = −2`; a square fixes its root up to sign; `h := −ħ` is a second, distinct root of `−1`."
    }
   ],
   "B1": [
@@ -1392,22 +1425,22 @@
   ],
   "B5": [
    {
-    "name": "FRC.Pigeonhole.length_le_of_nodup_lt",
-    "module": "FrcCore/Pigeonhole",
-    "line": 141,
+    "name": "FRC.Register.window_below_period",
+    "module": "FrcCore/Theme/Register",
+    "line": 97,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:B5 — the same with the range `[0, n)`: a list of distinct numbers below `n` has at most `n` entries (the registrable depth)."
+    "doc": "7:B5, 7:F4, 7:F5, 7:A17, 7:X6 — **the window lies below the order of the drive.** On a shell `p ≥ 5` a count `n` of the Subject's window, `n² < p`, has `n + 1 < p`, that is `n < p − 1`, the order of the drive: were `p ≤ n + 1`, then `n ≥ 4` and `p ≤ n + 1 ≤ 2n ≤ n²`. The states `g x, …, gⁿ x` that the Subject passes on a registrable duration are therefore distinct."
    },
    {
-    "name": "FRC.Lorentz.nesting_depth",
-    "module": "FrcCore/Theme/Lorentz",
-    "line": 721,
+    "name": "FRC.Register.lab_windows",
+    "module": "FrcCore/Theme/Register",
+    "line": 108,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:F5, 7:B5, 7:F4, 7:A17 — **the nesting bound keeps every registrable depth below the cycle.** For an odd `p` with `p² < Ω = 4S + 1`, `p²` is odd and `4S` even, so `p² ≤ 4S − 1`, and a registered duration `n ≤ p²` has `n < Ω − 1`: the cycle never acts."
+    "doc": "7:B5, 7:A17 — **the windows of the three laboratory Subjects** are `3`, `13` and `39` chronons, the largest counts with `n² < p` at `p = 13, 173, 1549`."
    }
   ],
   "B6": [
@@ -1592,7 +1625,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A9, 7:X5, 7:C6 — with `a² + b² = ν`, the map `(x₀, x₁, x₂, x₃) ↦ (ν x₂, a x₁ − b x₃, x₀, b x₁ + a x₃)` multiplies the form by `ν`: `⟨1, 1, 1, ν⟩ ≅ ⟨1, ν, ν, ν⟩`, a similitude of multiplier `ν` exchanging the two non-null classes."
+    "doc": "7:X5, 7:C6 — with `a² + b² = ν`, the map `(x₀, x₁, x₂, x₃) ↦ (ν x₂, a x₁ − b x₃, x₀, b x₁ + a x₃)` multiplies the form by `ν`: `⟨1, 1, 1, ν⟩ ≅ ⟨1, ν, ν, ν⟩`, a similitude of multiplier `ν` exchanging the two non-null classes."
    },
    {
     "name": "FRC.Lorentz.two_squares",
@@ -1911,22 +1944,13 @@
   ],
   "F4": [
    {
-    "name": "FRC.Lorentz.drift_one_directional",
-    "module": "FrcCore/Theme/Lorentz",
-    "line": 717,
+    "name": "FRC.Register.window_below_period",
+    "module": "FrcCore/Theme/Register",
+    "line": 97,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:F5, 7:X6, 7:F4, 7:A17 — **a count below the Carrier's cycle is its own residue**: the chart count of a duration `n < Ω − 1` is `n`."
-   },
-   {
-    "name": "FRC.Lorentz.nesting_depth",
-    "module": "FrcCore/Theme/Lorentz",
-    "line": 721,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "7:F5, 7:B5, 7:F4, 7:A17 — **the nesting bound keeps every registrable depth below the cycle.** For an odd `p` with `p² < Ω = 4S + 1`, `p²` is odd and `4S` even, so `p² ≤ 4S − 1`, and a registered duration `n ≤ p²` has `n < Ω − 1`: the cycle never acts."
+    "doc": "7:B5, 7:F4, 7:F5, 7:A17, 7:X6 — **the window lies below the order of the drive.** On a shell `p ≥ 5` a count `n` of the Subject's window, `n² < p`, has `n + 1 < p`, that is `n < p − 1`, the order of the drive: were `p ≤ n + 1`, then `n ≥ 4` and `p ≤ n + 1 ≤ 2n ≤ n²`. The states `g x, …, gⁿ x` that the Subject passes on a registrable duration are therefore distinct."
    },
    {
     "name": "FRC.Lorentz.drift_instance_pairs",
@@ -1985,13 +2009,13 @@
   ],
   "F5": [
    {
-    "name": "FRC.Register.record_second_law",
+    "name": "FRC.Register.window_below_period",
     "module": "FrcCore/Theme/Register",
-    "line": 75,
+    "line": 97,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:F5 — **the record is strictly increasing below the cycle.** For `n < m < Ω − 1` the chart counts are `n` and `m` themselves, so the record of `m` chronons holds the record of `n` and one entry more per chronon, the entries distinct."
+    "doc": "7:B5, 7:F4, 7:F5, 7:A17, 7:X6 — **the window lies below the order of the drive.** On a shell `p ≥ 5` a count `n` of the Subject's window, `n² < p`, has `n + 1 < p`, that is `n < p − 1`, the order of the drive: were `p ≤ n + 1`, then `n ≥ 4` and `p ≤ n + 1 ≤ 2n ≤ n²`. The states `g x, …, gⁿ x` that the Subject passes on a registrable duration are therefore distinct."
    },
    {
     "name": "FRC.Register.record_quarter",
@@ -2000,7 +2024,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:F5 — **the saturated record is four channel counts plus the origin**: `(4κ + 1)² = 4 · κ(4κ + 2) + 1`, and `κ(4κ + 2)` is the channel count `κ(p + 1)` of the first law (00:D15); the entropy of the first law is the record's quarter."
+    "doc": "7:F5 — **the register pair has four channel counts of states plus the origin**: `(4κ + 1)² = 4 · κ(4κ + 2) + 1`, and `κ(4κ + 2)` is the channel count `κ(p + 1)` of the first law (00:D15), a count of states and no count of chronons."
    },
    {
     "name": "FRC.Register.record_quarter_pairs",
@@ -2009,25 +2033,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:F5 — **the three laboratory pairs**: `p² = 4κ(p + 1) + 1` at `p = 13, 173, 1549`, and `p² < Ω − 1` in the Carriers `233, 30089, 2408561`, so the record saturates below the cycle."
-   },
-   {
-    "name": "FRC.Lorentz.drift_one_directional",
-    "module": "FrcCore/Theme/Lorentz",
-    "line": 717,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "7:F5, 7:X6, 7:F4, 7:A17 — **a count below the Carrier's cycle is its own residue**: the chart count of a duration `n < Ω − 1` is `n`."
-   },
-   {
-    "name": "FRC.Lorentz.nesting_depth",
-    "module": "FrcCore/Theme/Lorentz",
-    "line": 721,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "7:F5, 7:B5, 7:F4, 7:A17 — **the nesting bound keeps every registrable depth below the cycle.** For an odd `p` with `p² < Ω = 4S + 1`, `p²` is odd and `4S` even, so `p² ≤ 4S − 1`, and a registered duration `n ≤ p²` has `n < Ω − 1`: the cycle never acts."
+    "doc": "7:F5 — **the three laboratory pairs**: `p² = 4κ(p + 1) + 1` at `p = 13, 173, 1549`, and `p² < Ω − 1` in the Carriers `233, 30089, 2408561`."
    }
   ],
   "X1": [
@@ -2125,7 +2131,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A9, 7:X5, 7:C6 — with `a² + b² = ν`, the map `(x₀, x₁, x₂, x₃) ↦ (ν x₂, a x₁ − b x₃, x₀, b x₁ + a x₃)` multiplies the form by `ν`: `⟨1, 1, 1, ν⟩ ≅ ⟨1, ν, ν, ν⟩`, a similitude of multiplier `ν` exchanging the two non-null classes."
+    "doc": "7:X5, 7:C6 — with `a² + b² = ν`, the map `(x₀, x₁, x₂, x₃) ↦ (ν x₂, a x₁ − b x₃, x₀, b x₁ + a x₃)` multiplies the form by `ν`: `⟨1, 1, 1, ν⟩ ≅ ⟨1, ν, ν, ν⟩`, a similitude of multiplier `ν` exchanging the two non-null classes."
    }
   ],
   "X6": [
@@ -2157,13 +2163,13 @@
     "doc": "7:X6, 7:F3 — **the total inversion is not a Lorentz move**: no matrix of determinant one carries the basis as `X ↦ −X`."
    },
    {
-    "name": "FRC.Lorentz.drift_one_directional",
-    "module": "FrcCore/Theme/Lorentz",
-    "line": 717,
+    "name": "FRC.Register.window_below_period",
+    "module": "FrcCore/Theme/Register",
+    "line": 97,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:F5, 7:X6, 7:F4, 7:A17 — **a count below the Carrier's cycle is its own residue**: the chart count of a duration `n < Ω − 1` is `n`."
+    "doc": "7:B5, 7:F4, 7:F5, 7:A17, 7:X6 — **the window lies below the order of the drive.** On a shell `p ≥ 5` a count `n` of the Subject's window, `n² < p`, has `n + 1 < p`, that is `n < p − 1`, the order of the drive: were `p ≤ n + 1`, then `n ≥ 4` and `p ≤ n + 1 ≤ 2n ≤ n²`. The states `g x, …, gⁿ x` that the Subject passes on a registrable duration are therefore distinct."
    }
   ],
   "X7": [
@@ -2255,20 +2261,20 @@
    {
     "name": "FRC.Register.floor_is_temperature",
     "module": "FrcCore/Theme/Register",
-    "line": 94,
+    "line": 112,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:P2 — **the floor is the Carrier's temperature.** With the chart's unit `k_B c = ħ` (00:B7), `k_B · (cH) = ħ · H`: the de Sitter temperature `ħH/(2π k_B)` and the floor `cH/2π` are one number, `k_B T_dS = (ħ/c) a₀`."
+    "doc": "7:P2 — **the floor is the Carrier's temperature.** With the chart's unit `|k_B| c = ħ` (00:B7), `|k_B| · (cH) = ħ · H`: the de Sitter temperature `ħH/(2π k_B)` and the floor `cH/2π` are one number, `k_B T_dS = (ħ/c) a₀`."
    },
    {
     "name": "FRC.Register.kB_c_carriers",
     "module": "FrcCore/Theme/Register",
-    "line": 99,
+    "line": 118,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:P2 — **`k_B c ≡ ħ`, `ħ² ≡ −1` and `k_B² ≡ −2` on the three Carriers**: the residues of the register at `Ω = 233` (`c = 159`, `ħ = 144`, `k_B = 124`), `30089` (`27765`, `22003`, `2567`) and `2408561` (`2237455`, `18688`, `1880160`)."
+    "doc": "7:P2 — **`k_B c ≡ −ħ = h`, `ħ² ≡ −1` and `k_B² ≡ −2` on the three Carriers** (`k_B := −ħ/c`, 00:B13): the residues of the register at `Ω = 233` (`c = 159`, `ħ = 144`, `h = 89`, `k_B = 109`), `30089` (`27765`, `22003`, `8086`, `27522`) and `2408561` (`2237455`, `18688`, `2389873`, `528401`)."
    }
   ]
  }

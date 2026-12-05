@@ -50,8 +50,8 @@ def marks(Om, j):
 
 def register(S):
     """The Carrier register generator-free in S (master B7): Ω = 4S + 1; c² = 2S + 1 = 2⁻¹; G = 2S = −c²; ħ = a^S with
-    a^(2S) = −1; h = −ħ; when S is even, c = (ζ + ζ⁷)·c² from the octant's ζ (c² = 2⁻¹, (ζ + ζ⁷)² = 2) and k_B = ħ c⁻¹,
-    so k_B c = ħ and k_B² = −2. When S is odd, c and k_B are None: 2⁻¹ is no square (B7, B14). Representatives are fixed
+    a^(2S) = −1; h = −ħ; when S is even, c = (ζ + ζ⁷)·c² from the octant's ζ (c² = 2⁻¹, (ζ + ζ⁷)² = 2) and k_B = −ħ c⁻¹ (the master's
+    B13, k_B := −ħ/c), so k_B c = −ħ = h and k_B² = −2. When S is odd, c and k_B are None: 2⁻¹ is no square (B7, B14). Representatives are fixed
     by the construction (the least non-residue); the pairs {±c}, {±ħ}, {±k_B} are the register's content (B10)."""
     Om = 4 * S + 1
     capacity(Om)
@@ -59,7 +59,7 @@ def register(S):
     hbar = quarter_turn(Om)
     z = octant(Om)
     c = (z + pow(z, 7, Om)) * c2 % Om if z is not None else None
-    kB = hbar * arith.inverse(c, Om) % Om if c is not None else None
+    kB = (Om - hbar) * arith.inverse(c, Om) % Om if c is not None else None     # k_B := −ħ/c (00:B13; T59, 2 December 2026)
     return {"Om": Om, "S": S, "G": G, "c2": c2, "hbar": hbar, "h": (Om - hbar) % Om, "c": c, "kB": kB}
 
 

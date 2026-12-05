@@ -3,7 +3,7 @@
  "tree": "22-quantum-20260625",
  "title": "Quantum Observation over Finite Holographic Substrate",
  "doi": "https://doi.org/10.20944/preprints202606.1160.v3",
- "generated": "21 November 2026",
+ "generated": "2 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -93,7 +93,7 @@
   },
   {
    "letter": "B",
-   "title": "The constitutive moves: namings, the theorems that state them, and one realisation",
+   "title": "The constitutive moves: namings and the theorems that state them",
    "rows": [
     {
      "label": "B1",
@@ -161,8 +161,8 @@
     },
     {
      "label": "B9",
-     "predicate": "The registered frequency at a fixed setting is the framed readout of the structural weight at the protocol's resolution: a protocol of $B$ runs registers the readout grid point of Definition~\\ref{def:readout}, one stratum of the setting ensemble (the master's sampling clause D10). Falsifier: fixed-setting frequencies that differ from the structural weight beyond the protocol's resolution and its stated statistical allowance.",
-     "tag": "R",
+     "predicate": "The registered frequency at a fixed setting is the framed readout of the structural weight at the protocol's resolution: a protocol of $B$ runs registers the readout grid point of Definition~\\ref{def:readout}, one stratum of the setting ensemble (the master's sampling clause D10). Falsifier (P6): fixed-setting frequencies that differ from the structural weight beyond the protocol's resolution and its stated statistical allowance.",
+     "tag": "D",
      "source": "Rem.~\\ref{rem:strata}, Rem.~\\ref{rem:borndomain}, Def.~\\ref{def:readout}; \\href{https://finitering.space/ledger.html#D10}{00:D10}",
      "key": "p00051",
      "name": null
@@ -560,6 +560,14 @@
      "source": "Prop.~\\ref{prop:granularity}; rests on Z3, C14\\newline \\pywit{quantum}{p22056}{P5}, \\leanwit{FrcCore}{p22056}{P5}, \\leanwit{FrcMathlib}{p22056}{P5} \\lean{FRC.Interference.tally\\_norm\\_mono, FRC.Interference.ceiling\\_641, FRC.Interference.hadamard\\_even, Quantum.ceiling\\_bracket, Quantum.gaussian\\_minimal}",
      "key": "p22056",
      "name": "quantum_computation_standard"
+    },
+    {
+     "label": "P6",
+     "predicate": "The fixed-setting frequency reads the structural weight: a protocol of $B$ runs at a fixed setting registers the readout grid point of that setting's structural weight (B9, Definition~\\ref{def:readout}), and over a complete joint recurrence the counts are the exact tallies (C11). Falsifier: fixed-setting frequencies that differ from the structural weight beyond the protocol's resolution and its stated statistical allowance.",
+     "tag": "T",
+     "source": "Rem.~\\ref{rem:strata}, Def.~\\ref{def:readout}; rests on B9, C11\\newline \\pywit{quantum}{p22073}{P6}, \\leanwit{FrcCore}{p22073}{P6} \\lean{FRC.Extension.conjugate\\_pair\\_tally, FRC.Extension.trace\\_recurrence, FRC.Extension.dial\\_shift, FRC.Extension.dial\\_tally, FRC.Extension.framed\\_readout}",
+     "key": "p22073",
+     "name": "fixed_setting_frequency"
     }
    ]
   },
@@ -987,7 +995,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "00:C10 (S5–S7), 22:C10, 22:C11, 22:X6 — a registered probability is a framed rational, decided by the kernel: the grid bound `s_n² ≤ 2 · 9ⁿ < (s_n + 1)²` at every scale `n ≤ 8` and the readouts nest, `3 s_n ≤ s_{n+1} ≤ 3 s_n + 2`; the readout `R_4((2 + √2)/8) = (2 · 3⁴ + 114)/(8 · 3⁴) = 23/54`; the `√3` instance `s_3 = 46`; the largest-remainder allocation at `B = 81` of `(23/54, 23/54, 4/54, 4/54)` is `35 + 34 + 6 + 6` (the floors `34 + 34 + 6 + 6`, the one seat left to the first of the two remainders `27/54`). A readout computation over the naturals of the laboratory host (decision Q20)."
+    "doc": "00:C10 (S5–S7), 22:C10, 22:C11, 22:X6, 22:P6 — a registered probability is a framed rational, decided by the kernel: the grid bound `s_n² ≤ 2 · 9ⁿ < (s_n + 1)²` at every scale `n ≤ 8` and the readouts nest, `3 s_n ≤ s_{n+1} ≤ 3 s_n + 2`; the readout `R_4((2 + √2)/8) = (2 · 3⁴ + 114)/(8 · 3⁴) = 23/54`; the `√3` instance `s_3 = 46`; the largest-remainder allocation at `B = 81` of `(23/54, 23/54, 4/54, 4/54)` is `35 + 34 + 6 + 6` (the floors `34 + 34 + 6 + 6`, the one seat left to the first of the two remainders `27/54`). A readout computation over the naturals of the laboratory host (decision Q20)."
    },
    {
     "name": "FRC.Observation.window_lift",
@@ -1025,7 +1033,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "00:C10 (S9), 22:C11 — the conjugate-pair trace tally: a flip-summed pair of conjugate string weights is core-valued, `z^k z̄^(k+m) + z̄^k z^(k+m) = N(z)^k · tr(z^m)` on the tally line, for every weight `z` of every quadratic extension."
+    "doc": "00:C10 (S9), 22:C11, 22:P6 — the conjugate-pair trace tally: a flip-summed pair of conjugate string weights is core-valued, `z^k z̄^(k+m) + z̄^k z^(k+m) = N(z)^k · tr(z^m)` on the tally line, for every weight `z` of every quadratic extension."
    },
    {
     "name": "FRC.Extension.trace_recurrence",
@@ -1034,7 +1042,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "00:C10 (S9), 22:C11 — the trace sequence `t_m = tr(z^m)` obeys `t_{m+2} + N(z) t_m = tr(z) t_{m+1}`; for `W₊` (`tr = 4`, `N = 2`): `t_0 = 2`, `t_1 = 4`, `t_{m+2} = 4 t_{m+1} − 2 t_m`, so `t_2 = 12`, `t_3 = 40` (on `Ω = 641`)."
+    "doc": "00:C10 (S9), 22:C11, 22:P6 — the trace sequence `t_m = tr(z^m)` obeys `t_{m+2} + N(z) t_m = tr(z) t_{m+1}`; for `W₊` (`tr = 4`, `N = 2`): `t_0 = 2`, `t_1 = 4`, `t_{m+2} = 4 t_{m+1} − 2 t_m`, so `t_2 = 12`, `t_3 = 40` (on `Ω = 641`)."
    },
    {
     "name": "FRC.Extension.dial_shift",
@@ -1043,7 +1051,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "00:C10 (S9), 22:C11 — the dial-shift conjugation: on a dial of `2M` settings (`ζ^(2M) = 1`, `ζ^M ≠ 1`, `η = ζ⁻¹`), the weight at the shifted setting is the conjugate weight, `w₊(M − θ) = w₋(θ)` for `θ ≤ M` (the witness: `M = 40` in `ℤ[x]/(x⁴⁰ + 1)`, `w₊(40 − D) = w₋(D)`)."
+    "doc": "00:C10 (S9), 22:C11, 22:P6 — the dial-shift conjugation: on a dial of `2M` settings (`ζ^(2M) = 1`, `ζ^M ≠ 1`, `η = ζ⁻¹`), the weight at the shifted setting is the conjugate weight, `w₊(M − θ) = w₋(θ)` for `θ ≤ M` (the witness: `M = 40` in `ℤ[x]/(x⁴⁰ + 1)`, `w₊(40 − D) = w₋(D)`)."
    },
    {
     "name": "FRC.Extension.dial_tally",
@@ -1052,7 +1060,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "00:C10 (S10), 22:C11 — the dial-ensemble Parseval tally: over a dial of `N` settings closed under `ζ` (`ζ^N = 1`, `ζ² ≠ 1`, `η = ζ⁻¹`) on a frame, the weights `w±(θ) = 2 ± (ζ^θ + η^θ)` sum to `2N`, and so do the products `w₊(θ) w₋(θ)`: the cross terms cancel by the character sums (the frame: no zero divisors)."
+    "doc": "00:C10 (S10), 22:C11, 22:P6 — the dial-ensemble Parseval tally: over a dial of `N` settings closed under `ζ` (`ζ^N = 1`, `ζ² ≠ 1`, `η = ζ⁻¹`) on a frame, the weights `w±(θ) = 2 ± (ζ^θ + η^θ)` sum to `2N`, and so do the products `w₊(θ) w₋(θ)`: the cross terms cancel by the character sums (the frame: no zero divisors)."
    },
    {
     "name": "FRC.Extension.framed_readout",
@@ -1061,7 +1069,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "00:C10 (S5–S7), 22:C10, 22:C11, 22:X6 — a registered probability is a framed rational, decided by the kernel: the grid bound `s_n² ≤ 2 · 9ⁿ < (s_n + 1)²` at every scale `n ≤ 8` and the readouts nest, `3 s_n ≤ s_{n+1} ≤ 3 s_n + 2`; the readout `R_4((2 + √2)/8) = (2 · 3⁴ + 114)/(8 · 3⁴) = 23/54`; the `√3` instance `s_3 = 46`; the largest-remainder allocation at `B = 81` of `(23/54, 23/54, 4/54, 4/54)` is `35 + 34 + 6 + 6` (the floors `34 + 34 + 6 + 6`, the one seat left to the first of the two remainders `27/54`). A readout computation over the naturals of the laboratory host (decision Q20)."
+    "doc": "00:C10 (S5–S7), 22:C10, 22:C11, 22:X6, 22:P6 — a registered probability is a framed rational, decided by the kernel: the grid bound `s_n² ≤ 2 · 9ⁿ < (s_n + 1)²` at every scale `n ≤ 8` and the readouts nest, `3 s_n ≤ s_{n+1} ≤ 3 s_n + 2`; the readout `R_4((2 + √2)/8) = (2 · 3⁴ + 114)/(8 · 3⁴) = 23/54`; the `√3` instance `s_3 = 46`; the largest-remainder allocation at `B = 81` of `(23/54, 23/54, 4/54, 4/54)` is `35 + 34 + 6 + 6` (the floors `34 + 34 + 6 + 6`, the one seat left to the first of the two remainders `27/54`). A readout computation over the naturals of the laboratory host (decision Q20)."
    }
   ],
   "C12": [
@@ -2097,7 +2105,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "00:C10 (S5–S7), 22:C10, 22:C11, 22:X6 — a registered probability is a framed rational, decided by the kernel: the grid bound `s_n² ≤ 2 · 9ⁿ < (s_n + 1)²` at every scale `n ≤ 8` and the readouts nest, `3 s_n ≤ s_{n+1} ≤ 3 s_n + 2`; the readout `R_4((2 + √2)/8) = (2 · 3⁴ + 114)/(8 · 3⁴) = 23/54`; the `√3` instance `s_3 = 46`; the largest-remainder allocation at `B = 81` of `(23/54, 23/54, 4/54, 4/54)` is `35 + 34 + 6 + 6` (the floors `34 + 34 + 6 + 6`, the one seat left to the first of the two remainders `27/54`). A readout computation over the naturals of the laboratory host (decision Q20)."
+    "doc": "00:C10 (S5–S7), 22:C10, 22:C11, 22:X6, 22:P6 — a registered probability is a framed rational, decided by the kernel: the grid bound `s_n² ≤ 2 · 9ⁿ < (s_n + 1)²` at every scale `n ≤ 8` and the readouts nest, `3 s_n ≤ s_{n+1} ≤ 3 s_n + 2`; the readout `R_4((2 + √2)/8) = (2 · 3⁴ + 114)/(8 · 3⁴) = 23/54`; the `√3` instance `s_3 = 46`; the largest-remainder allocation at `B = 81` of `(23/54, 23/54, 4/54, 4/54)` is `35 + 34 + 6 + 6` (the floors `34 + 34 + 6 + 6`, the one seat left to the first of the two remainders `27/54`). A readout computation over the naturals of the laboratory host (decision Q20)."
    }
   ],
   "X7": [
@@ -2360,6 +2368,53 @@
     "tier": 1,
     "ok": true,
     "doc": "22:C14, 22:P5 — `2` does not divide `i^m (1 + i)`: the minimal denominator (`FRC.QuantumML.gaussian_minimal`, `Theme/Quantum.lean`)."
+   }
+  ],
+  "P6": [
+   {
+    "name": "FRC.Extension.conjugate_pair_tally",
+    "module": "FrcCore/Theme/Extension",
+    "line": 485,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "00:C10 (S9), 22:C11, 22:P6 — the conjugate-pair trace tally: a flip-summed pair of conjugate string weights is core-valued, `z^k z̄^(k+m) + z̄^k z^(k+m) = N(z)^k · tr(z^m)` on the tally line, for every weight `z` of every quadratic extension."
+   },
+   {
+    "name": "FRC.Extension.trace_recurrence",
+    "module": "FrcCore/Theme/Extension",
+    "line": 493,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "00:C10 (S9), 22:C11, 22:P6 — the trace sequence `t_m = tr(z^m)` obeys `t_{m+2} + N(z) t_m = tr(z) t_{m+1}`; for `W₊` (`tr = 4`, `N = 2`): `t_0 = 2`, `t_1 = 4`, `t_{m+2} = 4 t_{m+1} − 2 t_m`, so `t_2 = 12`, `t_3 = 40` (on `Ω = 641`)."
+   },
+   {
+    "name": "FRC.Extension.dial_shift",
+    "module": "FrcCore/Theme/Extension",
+    "line": 527,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "00:C10 (S9), 22:C11, 22:P6 — the dial-shift conjugation: on a dial of `2M` settings (`ζ^(2M) = 1`, `ζ^M ≠ 1`, `η = ζ⁻¹`), the weight at the shifted setting is the conjugate weight, `w₊(M − θ) = w₋(θ)` for `θ ≤ M` (the witness: `M = 40` in `ℤ[x]/(x⁴⁰ + 1)`, `w₊(40 − D) = w₋(D)`)."
+   },
+   {
+    "name": "FRC.Extension.dial_tally",
+    "module": "FrcCore/Theme/Extension",
+    "line": 553,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "00:C10 (S10), 22:C11, 22:P6 — the dial-ensemble Parseval tally: over a dial of `N` settings closed under `ζ` (`ζ^N = 1`, `ζ² ≠ 1`, `η = ζ⁻¹`) on a frame, the weights `w±(θ) = 2 ± (ζ^θ + η^θ)` sum to `2N`, and so do the products `w₊(θ) w₋(θ)`: the cross terms cancel by the character sums (the frame: no zero divisors)."
+   },
+   {
+    "name": "FRC.Extension.framed_readout",
+    "module": "FrcCore/Theme/Extension",
+    "line": 628,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "00:C10 (S5–S7), 22:C10, 22:C11, 22:X6, 22:P6 — a registered probability is a framed rational, decided by the kernel: the grid bound `s_n² ≤ 2 · 9ⁿ < (s_n + 1)²` at every scale `n ≤ 8` and the readouts nest, `3 s_n ≤ s_{n+1} ≤ 3 s_n + 2`; the readout `R_4((2 + √2)/8) = (2 · 3⁴ + 114)/(8 · 3⁴) = 23/54`; the `√3` instance `s_3 = 46`; the largest-remainder allocation at `B = 81` of `(23/54, 23/54, 4/54, 4/54)` is `35 + 34 + 6 + 6` (the floors `34 + 34 + 6 + 6`, the one seat left to the first of the two remainders `27/54`). A readout computation over the naturals of the laboratory host (decision Q20)."
    }
   ],
   "Z2": [

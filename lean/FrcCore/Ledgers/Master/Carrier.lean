@@ -37,3 +37,28 @@ fails if a key's axioms change (no axioms). Nothing imports this file; `lake bui
 /-- info: 'FRC.Ledger.p00204' does not depend on any axioms -/
 #guard_msgs in
 #print axioms FRC.Ledger.p00204
+
+-- 00:B20 (p00205)
+/-- info: 'FRC.Ledger.p00205' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p00205
+
+-- 00:B16 (p00210)
+/-- info: 'FRC.Ledger.p00210' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p00210
+
+-- 00:B17 (p00211)
+/-- info: 'FRC.Ledger.p00211' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p00211
+
+-- 00:B18 (p00212)
+/-- info: 'FRC.Ledger.p00212' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p00212
+
+-- 00:B19 (p00213)
+/-- info: 'FRC.Ledger.p00213' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p00213

@@ -568,7 +568,7 @@ theorem calibration (F : Frame p κ g) :
     exact h2
   exact ⟨h, by rw [h, Shell.neg_mul_neg, Shell.one_mul]⟩
 
-/-- 21:C2, 21:C5, 21:C16 — the register value of the Newton constant on every frame, `G = 2κ`, the half-cycle:
+/-- 21:C2, 21:C5, 21:C16, 32:C1 — the register value of the Newton constant on every frame, `G = 2κ`, the half-cycle:
 `2G = −1`; `(−2) G = 1` (the face convention `4π ↦ −2`, `G = (−2)⁻¹`); the Gauss count `(2 · 4κ) G = 1`;
 `c² = 2⁻¹ = 2κ + 1` with `2c² = 1`; and `G = −c²`. -/
 theorem newton_residue (F : Frame p κ g) :

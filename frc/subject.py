@@ -249,14 +249,16 @@ def least_return(p, Om):
     return t
 
 
-def drift_depth(p, Om):
-    """7:F4, 7:A17 — the drift is one-directional on the physical pair: with p = 4κ + 1 and Ω = 4S + 1, the registrable depth p²
-    (the Subject's states across its lifetime, the count the nesting p² < Ω places in the Carrier) lies below the cycle, p² < Ω − 1,
-    so the chart count n mod (Ω − 1) is n itself on every registered duration n ≤ p². Returns (p² < Ω − 1, the counts 0..p² all
-    distinct, p², Ω − 1)."""
-    d, cyc = p * p, Om - 1
-    counts = [n % cyc for n in range(d + 1)]
-    return d < cyc, len(set(counts)) == d + 1 and counts == list(range(d + 1)), d, cyc
+def subject_window(p, g):
+    """7:B5, 7:F4, 7:A17 — the Subject's window: the counts n with n² < p. With w the largest of them, w + 1 < p, that is w < p − 1,
+    the order of the drive, so the states g, g², …, g^w that the Subject passes from the cell 1 on a registrable duration are pairwise
+    distinct and differ from 1 (from any nonzero cell x the states are these times x). Returns (w, w + 1 < p, the w states distinct
+    and none of them 1, the state returns at n = p − 1)."""
+    w = 0
+    while (w + 1) * (w + 1) < p: w += 1
+    states, x = [], 1
+    for _ in range(w): x = x * g % p; states.append(x)
+    return w, w + 1 < p, len(set(states)) == w and 1 not in states, pow(g, p - 1, p) == 1
 
 
 def drift_order(p, Om):

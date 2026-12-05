@@ -3,7 +3,7 @@
  "tree": "21-gravity-20260623",
  "title": "Gravitation as the Relaxation of Frame Drift over Finite Substrate",
  "doi": "https://doi.org/10.20944/preprints202606.1018.v3",
- "generated": "2 December 2026",
+ "generated": "4 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -174,6 +174,14 @@
      "source": "Prop.~\\ref{prop:operational}; Lem.~\\ref{lem:isopair}",
      "key": "p21071",
      "name": null
+    },
+    {
+     "label": "B13",
+     "predicate": "The lapse and the shift: the moving and rotating reading in the $3+1$ form of the chart, the lapse the clock of the frame the rotation drags, $N=e^{-u}$ (C7, C17), the spatial metric $e^{2u}\\delta_{ij}$ (C8), the gravitomagnetic field the shift $\\beta$: $ds^{2}=-e^{-2u}c^{2}dt^{2}+e^{2u}\\delta_{ij}(dx^{i}+\\beta^{i}dt)(dx^{j}+\\beta^{j}dt)$ [chart]; its $O(J)$ slice is C17's metric, its $O(J^{2})$ term $e^{2u}\\omega^{2}r^{2}\\sin^{2}\\theta$ in $g_{tt}$ is C17's ergoregion, the coefficient of $V_kV_k$ in $g_{00}$ is $16$; a source of rest cardinality $m$ demands $m\\,e^{-u}$ per far tick (B11).",
+     "tag": "D",
+     "source": "Def.~\\ref{def:lapseshift}\\newline \\pywit{gravity}{p21072}{B13}",
+     "key": "p21072",
+     "name": "lapse_shift_reading"
     }
    ]
   },
@@ -311,7 +319,7 @@
     },
     {
      "label": "C17",
-     "predicate": "The rotating solution as the gravitomagnetic (quarter-turn) dual: frame-dragging $=$ Lense--Thirring, horizonless, shadow split at $O(a)$; the ergoregion is an $O(a^2)$ feature of the rapid-rotation residue.",
+     "predicate": "The rotating solution as the gravitomagnetic (quarter-turn) dual: frame-dragging $=$ Lense--Thirring, horizonless, shadow split at $O(a)$; the ergoregion is the $O(a^2)$ shift term of B13.",
      "tag": "T",
      "source": "Prop.~\\ref{prop:rotating}\\newline \\pywit{gravity}{p21032}{C17}, \\leanwit{FrcMathlib}{p21032}{C17}; rests on B6, C10, C11, C12 \\lean{Gravity.dipole\\_divergence\\_free, Gravity.lense\\_thirring\\_axis, Gravity.slow\\_rotation\\_timelike, Gravity.ergosurface, Gravity.ergosurface\\_mono}",
      "key": "p21032",
@@ -321,7 +329,7 @@
      "label": "C18",
      "predicate": "The primordial spectrum: a reading over the full drive cycle meets every set of units equally often from every starting unit, so it is scale-free, $n_s=1$, the scale-dilation fixed point; with the generator fixed, a reading over less than a cycle depends on its starting unit. Confrontation: the measured red tilt, $n_s-1=-0.0351\\pm0.0042$ (Planck 2018 \\citep{planck}, $8.4\\sigma$ from zero under $\\Lambda$CDM), its source open (the master's Y11); the wrapped chart's cutoff at the low multipoles (P9).",
      "tag": "T",
-     "source": "Prop.~\\ref{prop:primordial}\\newline \\pywit{gravity}{p21033}{C18}, \\leanwit{FrcCore}{p21033}{C18}, \\leanwit{FrcMathlib}{p21033}{C18}; rests on A1 \\lean{Gravity.scale\\_invariance\\_iff, FRC.Static.full\\_cycle\\_reading, FRC.Static.full\\_cycle\\_13, FRC.Static.full\\_cycle\\_173, FRC.Static.full\\_cycle\\_30089, FRC.Static.start\\_dependent\\_13, FRC.Static.start\\_dependent\\_173}",
+     "source": "Prop.~\\ref{prop:primordial}\\newline \\pywit{gravity}{p21033}{C18}, \\leanwit{FrcCore}{p21033}{C18}, \\leanwit{FrcMathlib}{p21033}{C18}; rests on A1 \\lean{Gravity.scale\\_invariance\\_iff, FRC.Static.full\\_cycle\\_reading, FRC.Static.full\\_cycle\\_13, FRC.Static.full\\_cycle\\_173, FRC.Static.full\\_cycle\\_1549, FRC.Static.start\\_dependent\\_13, FRC.Static.start\\_dependent\\_173, FRC.Static.start\\_dependent\\_1549}",
      "key": "p21033",
      "name": "primordial_spectrum"
     },
@@ -404,6 +412,14 @@
      "source": "Lem.~\\ref{lem:windowrelax}; \\citep{quantum}\\newline \\pywit{gravity}{p21068}{C29}, \\leanwit{FrcCore}{p21068}{C29}; rests on C26, 22:C11 \\lean{FRC.Relaxation.readout\\_c8, FRC.Relaxation.readout\\_c12, FRC.Relaxation.isSqrt\\_nest, FRC.Relaxation.isSqrt\\_unique}",
      "key": "p21068",
      "name": "window_count_readout"
+    },
+    {
+     "label": "C30",
+     "predicate": "The slip-free conserved stress: the Fierz--Pauli operator (C9) is identically divergence-free, so its source is conserved; a bound system's dust is not, and the Newtonian field stress $t_{ij}$ restores the momentum balance and enters free of slip, $S_{ij}=T_{ij}+t_{ij}-(\\partial_i\\partial_j-\\delta_{ij}\\nabla^{2})\\pi_S[T+t]$, the slip of the whole stress removed by channel unity (C7) and $S_{00}$ the demand (C11); for one static mass $S_{ij}$ vanishes outside it (C8 unchanged), and along the wave the removed term is a pure transverse trace, so the radiation is $(2G/rc^{4})\\ddot I^{\\mathrm{TT}}_{ij}$ (C15) [chart].",
+     "tag": "T",
+     "source": "Prop.~\\ref{prop:stress}\\newline \\pywit{gravity}{p21073}{C30}; rests on C6, C7, C8, C9, C11",
+     "key": "p21073",
+     "name": "slip_free_stress"
     }
    ]
   },
@@ -1593,7 +1609,7 @@
    {
     "name": "FRC.Static.full_cycle_13",
     "module": "FrcCore/Theme/Static",
-    "line": 376,
+    "line": 381,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1602,20 +1618,20 @@
    {
     "name": "FRC.Static.full_cycle_173",
     "module": "FrcCore/Theme/Static",
-    "line": 371,
+    "line": 376,
     "axioms": [],
     "tier": 0,
     "ok": true,
     "doc": "21:C18 at `173` (`g = 2`) — the full-cycle reading of the window `|y| ≤ 13` is `26` from every unit."
    },
    {
-    "name": "FRC.Static.full_cycle_30089",
+    "name": "FRC.Static.full_cycle_1549",
     "module": "FrcCore/Theme/Static",
-    "line": 366,
+    "line": 371,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "21:C18 at `30089` (`g = 3`) — the full-cycle reading of the window `|y| ≤ 173` is `346` from every unit, by `full_cycle_reading`."
+    "doc": "21:C18 at `1549` (`g = 2`) — the full-cycle reading of the window `|y| ≤ 39` is `78` from every unit, by `full_cycle_reading`."
    },
    {
     "name": "FRC.Static.start_dependent_13",
@@ -1634,6 +1650,15 @@
     "tier": 0,
     "ok": true,
     "doc": "21:C18 at `173` (`g = 2`) — over a quarter cycle (`43` chronons) the window `|y| ≤ 13` is met `11` times from the unit `1` and `10` times from the unit `2`."
+   },
+   {
+    "name": "FRC.Static.start_dependent_1549",
+    "module": "FrcCore/Theme/Static",
+    "line": 364,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "21:C18 at `1549` (`g = 2`) — over a quarter cycle (`387` chronons) the window `|y| ≤ 39` is met `32` times from the unit `1` and `31` times from the unit `2`."
    }
   ],
   "C19": [

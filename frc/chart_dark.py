@@ -6,12 +6,12 @@ The chart theme holds the floats (frc/themes.py, rank 31 since 19 October 2026, 
 readings with rational bounds (it converts each float exactly, with Fraction). Each function computes what one script
 of the paper's validation package (src/32-dark) computes in floating point, with the same inputs: the floor a₀ = cH₀/2π
 and its comparison with the fitted g_†, the Λ-face of the floor and Λ = 3π/S, the interpolation ν(x) = 1/(1 − e^{−√x})
-against the simple rational form, the deep and Newtonian slopes, the chart angle, the Tully–Fisher speed and slope, the
+against the simple rational form, the deep and Newtonian slopes, the rotation angle, the Tully–Fisher speed and slope, the
 exponential disk's rotation curve (the Bessel kernel by quadrature) with and without an external field, the scatter law
 and its bound, the SPARC residuals at the fixed floor (the tables under frc/data/sparc/, read by their published byte
 layout), the within-galaxy scatter and the amplitude-sum boost from the rotation curves, the binned shape test of the
-two forms, the stationary Fokker–Planck slope of the noisy link, E(z)^{1/4}, the wide-binary and pressure-supported
-numbers, and the first-passage reduction's coefficient and wrap term. The standard library only.
+two forms, the stationary Fokker–Planck slope of the noisy link, E(z)^{1/4}, the factor of a wide pair,
+and the first-passage reduction's coefficient and wrap term. The standard library only.
 
 The measured constants are declared data (DATA), each with its source. The three SPARC tables (Lelli, McGaugh and
 Schombert 2016, Table 1; Lelli et al. 2017, the data behind Figure 2; the rotation-curve decompositions Rotmod_LTG) are
@@ -20,6 +20,7 @@ the paper's confrontation data (row A7), copied from the package's data/ into fr
 import io
 import math
 import os
+import random
 import zipfile
 from fractions import Fraction as Q
 
@@ -30,11 +31,24 @@ DATA = {
     "constants": dict(c=Q(CH.C_LIGHT), G=Q("6.67430e-11"), M_sun=Q("1.98847e30"), AU=Q("1.495978707e11"),
                       Mpc_m=CH.MPC_KM * 1000, l_P=CH.PLANCK_LENGTH),            # SI; CODATA 2018 G, IAU 2015 M_⊙ and 2012 AU
     "cosmology": dict(H0=CH.H0_ENTAILED, g_dagger=CH.A0_FIT[0], g_dagger_err=CH.A0_FIT[1],   # km s⁻¹ Mpc⁻¹; m s⁻² (McGaugh 2016)
-                      S=Q("3.3e122"), Omega_m=Q("0.315")),                      # the de Sitter entropy (32:A1); Planck 2018 Ω_m
-    "galactic": dict(g_ext_over_a0=Q("1.8"), binary_mass=Q("1.5"),               # the Galactic field at the Sun in units of a₀; M_⊙
+                      S=Q("3.3e122"), Omega_m=Q("0.316"),                       # the de Sitter entropy (32:A1); 1 − tanh²(3π/8)
+                      g_dagger2=Q("1.19e-10"), g_dagger2_err=(Q("0.04e-10"), Q("0.09e-10")),      # the second fit, stat. and syst.
+                      g_dagger_stat=Q("0.02e-10"), H0_ladder=Q("73.04")),      # the first fit's statistical error; km s⁻¹ Mpc⁻¹
+    "galactic": dict(sun=(Q("229.0"), Q("8.122")),                              # the rotation speed at the Sun, km s⁻¹, and R₀, kpc
+                     pair=(Q("0.75"), Q("0.75")), pair_unequal=(Q(1), Q("0.5")),      # the masses of a wide pair, M_⊙
+                     sun_accel_dr4=Q("2.69e-10"),                                # the acceleration of the solar system, m s⁻²
                      efe_disk=(Q("6e10"), Q(3), Q(40)),                          # M_⊙, R_d in kpc, the outer radius in kpc (eq. efe)
                      disk=(Q("5e10"), Q(3)), btfr_mass=Q("5e10"),                # the figure's disk and the Tully–Fisher mass, M_⊙
-                     efe_fields=(Q(0), Q("0.03"), Q("0.1"), Q("0.5"))),          # g_ext/a₀ of the four curves
+                     efe_fields=(Q(0), Q("0.03"), Q("0.1"), Q("0.5"))),          # the registered outside acceleration of the four curves, in a₀
+    "cluster": dict(gas_mass=Q("1.4e14"), gas_core_kpc=Q(150), gas_radius_kpc=Q(2000), central_mass=Q("1e12"),   # the paper's cluster
+                    M200=Q("1e15"), c200=Q(5), r200_kpc=Q(2000),                 # (validation/cluster_coherent.py, part 2), M_⊙
+                    N500=Q(56), N500_pivot=Q("2e14"), N500_slope=Q("0.84"), c_gal=Q("2.9"),      # Lin, Mohr & Stanford 2004:
+                    schechter=((Q("-0.84"), Q("-24.02")), (Q("-1.1"), Q("-24.34"))),             # satellites to M_K = −21 inside r₅₀₀,
+                    MK_sun=Q("3.39"), upsilon_K=Q("0.75")),                      # their profile and K-band functions; M/L in the K band
+    "merger": dict(radius_kpc=Q(100),                                            # 1E 0657-558 (Clowe et al. 2006, Table 2): within 100 kpc
+                   apertures={"main": ((Q("5.5"), Q("0.54"), Q("0.36")), (Q("6.6"), Q("0.23"), Q("0.05"))),      # (gas, stars in 10¹² M_⊙,
+                              "sub": ((Q("2.7"), Q("0.58"), Q("0.20")), (Q("5.8"), Q("0.12"), Q("0.02")))},      #  mean convergence): galaxies, gas peak
+                   z_lens=Q("0.296"), z_source=(Q("0.85"), Q("1.2")), Om=Q("0.3"), h=Q("0.7")),               # the lens and the range of sources
     "link": dict(D=(Q("0.3"), Q("0.6")), tilts=(Q("0.01"), Q("0.02"), Q("0.04"), Q("0.08"), Q("0.16"), Q("0.32"))),
     "sparc": dict(dir=os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "sparc"),
                   rar="RAR.mrt", sample="SPARC_Lelli2016c.mrt", rotmod="Rotmod_LTG.zip",
@@ -46,6 +60,8 @@ BIN_EDGES = ("-2", "-1.5", "-1", "-0.5", "0", "0.5", "1", "1.5")           # the
 
 
 def _f(x): return float(x)
+def reading(x): return float(x)          # the chart reading of an exact value, for a ledger file (an exact tier calls no float)
+def sqrt(x): return math.sqrt(x)          # the chart square root of a reading
 
 
 # ---- the floor and the cosmological constant ------------------------------------------------------------------------------------------
@@ -180,11 +196,69 @@ def disk_curve(mass_sun, rd_kpc, radii_kpc, g_ext_over_a0=0.0):
     return vb, vo
 
 
+def _root(f, lo, hi):
+    """The root of an increasing f on [lo, hi], by bisection."""
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        if f(mid) > 0: hi = mid
+        else: lo = mid
+    return (lo + hi) / 2
+
+
+def baryonic_of_registered(a_over_a0):
+    """The baryonic field g (in a₀) whose registered acceleration g ν(g) is the given one (in a₀)."""
+    a = _f(a_over_a0)
+    return 0.0 if a == 0 else _root(lambda g: g * nu(g) - a, 1e-12, 50.0)
+
+
+def galactic_field(accel=None):
+    """The baryonic Galactic field at the Sun in a₀: the root of g ν(g) = v²/(R₀ a₀) at the declared rotation speed and
+    R₀, or of g ν(g) = accel/a₀ for a measured acceleration in m s⁻² (32:C9, 32:P3)."""
+    G, Msun, kpc, AU = _si(); a0 = floor()
+    if accel is None:
+        v, R0 = (_f(x) for x in DATA["galactic"]["sun"]); accel = (v * 1e3) ** 2 / (R0 * kpc)
+    return baryonic_of_registered(_f(accel) / a0)
+
+
 def efe_speeds():
-    """The outer rotation speed of the fixed disk (DATA galactic.efe_disk) at g_ext/a₀ = 0, 0.03, 0.1, 0.5: the
-    external-field downturn (32:C9, 32:X6)."""
+    """The outer rotation speed of the fixed disk (DATA galactic.efe_disk) in an outside field whose registered
+    acceleration is 0, 0.03, 0.1, 0.5 a₀: [(the baryonic outside field in a₀, the speed for a field perpendicular to the
+    disk, the speeds on the side where the two fields add and on the opposite side)] in km s⁻¹ (32:C9, 32:X6)."""
+    G, Msun, kpc, AU = _si(); a0 = floor()
     M, Rd, rout = (_f(v) for v in DATA["galactic"]["efe_disk"])
-    return [disk_curve(M, Rd, [rout], _f(ge))[1][0] for ge in DATA["galactic"]["efe_fields"]]
+    r = rout * kpc; gin = (disk_curve(M, Rd, [rout])[0][0] * 1e3) ** 2 / r / a0
+    out = []
+    for areg in DATA["galactic"]["efe_fields"]:
+        gb = baryonic_of_registered(areg)
+        sp = lambda y: math.sqrt(gin * nu(y) * a0 * r) / 1e3
+        out.append((gb, sp(math.hypot(gin, gb)), sp(gin + gb), sp(abs(gin - gb))))
+    return out
+
+
+def pair_factor(s_kau, cos_theta, m1, m2, ge=None):
+    """The factor 1/f₁₂ = (m₂ν₁ + m₁ν₂)/(m₁ + m₂) on the closing acceleration of a pair of masses m₁, m₂ (M_⊙) at the
+    separation s (kAU) in the outside field ge (a₀): cos θ is taken between the outside field and the internal field at
+    member 1, and the internal field at member 2 is opposite (32:C9)."""
+    G, Msun, kpc, AU = _si(); a0 = floor()
+    ge = galactic_field() if ge is None else _f(ge); m1, m2, c = _f(m1), _f(m2), _f(cos_theta)
+    r = _f(s_kau) * 1e3 * AU
+    g1 = G * m2 * Msun / r ** 2 / a0; g2 = G * m1 * Msun / r ** 2 / a0
+    y1 = math.sqrt(ge * ge + g1 * g1 + 2 * ge * g1 * c); y2 = math.sqrt(ge * ge + g2 * g2 - 2 * ge * g2 * c)
+    return (m2 * nu(y1) + m1 * nu(y2)) / (m1 + m2)
+
+
+def pair_orientation(s_kau, m1, m2, ge=None, n=2001):
+    """Over the orientations of a pair, uniform in cos θ: (the mean of the factor, its least and largest value, its value
+    with the internal field at member 1 against the outside field, and along it) (32:C9, 32:P3)."""
+    ge = galactic_field() if ge is None else _f(ge)
+    v = [pair_factor(s_kau, -1 + 2 * k / (n - 1), m1, m2, ge) for k in range(n)]
+    return (sum(v) - 0.5 * (v[0] + v[-1])) / (n - 1), min(v), max(v), v[0], v[-1]
+
+
+def pair_crossing(m=None):
+    """The separation (kAU) at which the internal field of an equal pair equals the Galactic field."""
+    G, Msun, kpc, AU = _si(); a0 = floor(); m = _f(DATA["galactic"]["pair"][0] if m is None else m)
+    return math.sqrt(G * m * Msun / (galactic_field() * a0)) / AU / 1e3
 
 
 def rotation_curve():
@@ -223,7 +297,7 @@ def _path(key): return os.path.join(DATA["sparc"]["dir"], DATA["sparc"][key])
 
 
 def load_rar():
-    """The 2692 points of the radial acceleration relation (Lelli et al. 2017, the data behind Figure 2): the columns
+    """The 2693 points of the radial acceleration relation (Lelli et al. 2017, the data behind Figure 2): the columns
     log g_bar, its error, log g_obs, its error, by the file's byte layout (bytes 1–6, 8–11, 13–18, 20–23)."""
     rows = []
     with open(_path("rar"), encoding="utf-8") as fh:
@@ -330,7 +404,7 @@ def sparc_residuals():
 def sparc_within_galaxy():
     """The within-galaxy intrinsic scatter of the SPARC disks (Q ≤ 2, i > 30°, V_flat > 0, points with δV/V < 10 %, at
     least five of them) against 1/V_flat: (the number of disks, the median within-galaxy intrinsic scatter, Spearman's ρ
-    of the intrinsic scatter with 1/V_flat) (32:Y2's exposure, read in 32:C8's check)."""
+    of the intrinsic scatter with 1/V_flat) (read in 32:C8's check)."""
     a0 = floor(); G, Msun, kpc, AU = _si(); S = DATA["sparc"]
     sample = load_sample(); curves = load_rotmods()
     mld, mlb, maxrel, minc, minn = _f(S["ml_disk"]), _f(S["ml_bulge"]), _f(S["max_rel_err"]), _f(S["min_inc"]), S["min_points"]
@@ -353,7 +427,7 @@ def sparc_within_galaxy():
 def sparc_amplitude_boost():
     """If a galaxy's gas, disk and bulge added as amplitudes, the RAR would rise by ½ log₁₀ N_eff with
     N_eff = (Σ√g_i)²/Σg_i over its components at each radius: (the number of points, the median boost in dex, the 16th
-    and 84th percentiles) (32:Y1's within-galaxy constraint, read in 32:C8's check)."""
+    and 84th percentiles) (the within-galaxy constraint on the coherent addition, read in 32:C8's check)."""
     S = DATA["sparc"]; mld, mlb = _f(S["ml_disk"]), _f(S["ml_bulge"])
     boost = []
     for rows in load_rotmods().values():
@@ -367,24 +441,24 @@ def sparc_amplitude_boost():
 
 def binned_shape(grid=(0.8e-10, 1.6e-10, 801)):
     """The named test of 32:B8 on the binned relation: 0.2-dex bins of log g_b with at least ten points, each bin's
-    mean log g_obs with its scatter as the uncertainty; both forms with a₀ free on a grid. Returns (the bin count,
-    the exponential form's best a₀ and χ², the simple form's best a₀ and χ², floor/fit, the largest departure of the
-    binned relation from the exponential form in the band 2 < x < 10 as a fraction of the bin scatter, the band's χ²
-    of both forms, the fixed-floor χ² of both forms) (32:C6, 32:X4, 32:X11, 32:P6)."""
+    mean of the pointwise residuals log g_obs − log(g_b ν(g_b/a₀)) with their scatter as the uncertainty; both forms with
+    a₀ free on a grid. Returns (the bin count, the exponential form's best a₀ and χ², the simple form's best a₀ and χ²,
+    floor/fit, the largest mean residual from the exponential form in the band 2 < x < 10 as a fraction of the bin
+    scatter, the band's χ² of both forms, the fixed-floor χ² of both forms) (32:C6, 32:X4, 32:X11, 32:P6)."""
     a0 = floor(); rows = load_rar()
     edges = [-12.0 + 0.2 * k for k in range(18)]
     bins = []
     for lo, hi in zip(edges[:-1], edges[1:]):
-        sel = [lgo for lgb, egb, lgo, ego in rows if lo <= lgb < hi]
+        sel = [(lgb, lgo) for lgb, egb, lgo, ego in rows if lo <= lgb < hi]
         if len(sel) < 10: continue
-        bins.append((0.5 * (lo + hi), _mean(sel), _std(sel)))
+        bins.append((0.5 * (lo + hi), sel))
 
     def chi2(form, a, band=False):
         tot = 0.0; worst = 0.0
-        for cb, mb, eb in bins:
-            x = 10 ** cb / a
-            if band and not (2 < x < 10): continue
-            r = (mb - math.log10(10 ** cb * form(x))) / eb
+        for cb, sel in bins:
+            if band and not (2 < 10 ** cb / a < 10): continue
+            res = [lgo - lgb - math.log10(form(10 ** lgb / a)) for lgb, lgo in sel]
+            r = _mean(res) / _std(res)
             tot += r * r; worst = max(worst, abs(r))
         return tot, worst
 
@@ -450,33 +524,66 @@ def ez_quarter():
     return [100 * (tully_fisher_shift(z) - 1) for z in (0.5, 1.0, 2.0)], a0 * e_of_z(1.0), a0 * (e_of_z(1.0) - 1)
 
 
-def wide_binaries(separations_kau=(10, 20, 40)):
-    """At the separations (kAU), a 1.5 M_⊙ pair in the Galactic field g_ext = 1.8 a₀: [(s, g_b/a₀, y = (g_b + g_ext)/a₀,
-    ν(y), the velocity enhancement √ν − 1 in per cent)] (32:P3)."""
-    G, Msun, kpc, AU = _si(); a0 = floor()
-    gext = _f(DATA["galactic"]["g_ext_over_a0"]) * a0; M = _f(DATA["galactic"]["binary_mass"]) * Msun
-    out = []
-    for s in separations_kau:
-        g = G * M / (s * 1e3 * AU) ** 2; y = (g + gext) / a0; n = nu(y)
-        out.append((s, g / a0, y, n, 100 * (math.sqrt(n) - 1)))
-    return out
-
-
-def coherence_offsets(ratios=(0.5, 1.0)):
-    """log₁₀ √w with w = 1/(1 + (σ_v/v)²) at the dispersion ratios: the pressure-supported offset in dex (32:P4)."""
-    return [0.5 * math.log10(1 / (1 + r * r)) for r in ratios]
+def omega_lambda_octant():
+    """The dark-energy fraction of the octant lemma, tanh²(3π/8) (14-entropy's row C7, carried as 32:A14)."""
+    return math.tanh(3 * math.pi / 8) ** 2
 
 
 def nu_core(xs=(0.1, 0.25)):
-    """ν at the cluster-core accelerations g_b/a₀ = 0.1, 0.25, and the boosts √6 and √(8/3) (32:X8)."""
+    """ν at the cluster-core accelerations g_b/a₀ = 0.1, 0.25, and the boosts √6 and √(8/3) (32:C12)."""
     return [nu(x) for x in xs], math.sqrt(6), math.sqrt(8 / 3)
 
 
+def _inc_gamma(a, x_lo, x_hi=60.0, n=4000):
+    """∫ x^{a−1} e^{−x} dx from x_lo to x_hi, by Simpson's rule in ln x."""
+    l0, l1 = math.log(x_lo), math.log(x_hi); h = (l1 - l0) / n
+    return sum((1 if i in (0, n) else 4 if i % 2 else 2) * math.exp(a * (l0 + i * h) - math.exp(l0 + i * h)) for i in range(n + 1)) * h / 3
+
+
+def cluster_core(radii_kpc=(100, 250, 1000, 1500)):
+    """The coherent amplitude sum on the paper's representative cluster with the galaxy population of X-ray clusters
+    (Lin, Mohr & Stanford 2004). The cluster: a β-model gas, a central galaxy and an NFW total (DATA["cluster"]).
+    The components: the gas, the central galaxy and the satellites inside r, each by its enclosed mass. Returns a dict:
+      residual[r]     M_obs/(ν(g_b/a₀) M_bar), the residual of the registered acceleration; its square is the N_eff needed
+      neff[name][r]   N_eff = (Σ√M_i)²/ΣM_i for six selections of components: "bright", "all", "steep" (the gas coherent;
+                      satellites to M_K = −21, to L*/10⁴, and with α = −1.1), "nogas" (bright satellites, the gas added as a
+                      count), "major" (satellites above L*, the gas coherent), "major_nogas"
+      satellites      the number of satellites brighter than M_K = −21 inside r₅₀₀; r500_kpc, M500 in M_⊙."""
+    d = DATA["cluster"]; G, Msun, Mpc, a0 = _si()[0], _si()[1], float(DATA["constants"]["Mpc_m"]), floor()
+    kpc = Mpc / 1000; rc, rmax, r200 = (float(d[k]) * kpc for k in ("gas_core_kpc", "gas_radius_kpc", "r200_kpc"))
+    mgas, mbcg, m200, c200, cg = (float(d[k]) for k in ("gas_mass", "central_mass", "M200", "c200", "c_gal"))
+    beta = lambda r: r / rc - math.atan(r / rc)
+    nfw = lambda r, c: math.log(1 + c * r / r200) - (c * r / r200) / (1 + c * r / r200)
+    m_gas = lambda r: mgas * beta(r) / beta(rmax); m_tot = lambda r: m200 * nfw(r, c200) / nfw(r200, c200)
+    lo, hi = 0.05 * r200, r200
+    for _ in range(100):
+        mid = 0.5 * (lo + hi); lo, hi = (mid, hi) if m_tot(mid) / mid ** 3 > 2.5 * m200 / r200 ** 3 else (lo, mid)
+    r500 = 0.5 * (lo + hi); m500 = m_tot(r500); n500 = float(d["N500"]) * (m500 / float(d["N500_pivot"])) ** float(d["N500_slope"])
+
+    def population(alpha, mstar, x_cut):
+        lstar = 10 ** (-0.4 * (mstar - float(d["MK_sun"]))); a = n500 / _inc_gamma(alpha + 1, 10 ** (-0.4 * (-21.0 - mstar)))
+        ups = float(d["upsilon_K"])
+        return a * math.sqrt(ups * lstar) * _inc_gamma(alpha + 1.5, x_cut), a * ups * lstar * _inc_gamma(alpha + 2, x_cut)
+
+    (a1, m1), (a2, m2) = ((float(v) for v in pair) for pair in d["schechter"]); x21 = 10 ** (-0.4 * (-21.0 - m1))
+    pops = {"bright": (population(a1, m1, x21), True), "all": (population(a1, m1, 1e-4), True), "steep": (population(a2, m2, 1e-4), True),
+            "nogas": (population(a1, m1, x21), False), "major": (population(a1, m1, 1.0), True), "major_nogas": (population(a1, m1, 1.0), False)}
+    out = {"residual": {}, "neff": {k: {} for k in pops}, "satellites": n500, "r500_kpc": r500 / kpc, "M500": m500}
+    for rk in radii_kpc:
+        r = rk * kpc; mb = m_gas(r) + mbcg; x = G * mb * Msun / r ** 2 / a0
+        out["residual"][rk] = m_tot(r) / mb / nu(x); f = nfw(r, cg) / nfw(r500, cg)
+        for name, ((s_half, s_one), gas) in pops.items():
+            roots, total = math.sqrt(mbcg) + f * s_half, mbcg + f * s_one
+            out["neff"][name][rk] = ((roots + math.sqrt(m_gas(r))) ** 2 if gas else roots ** 2 + m_gas(r)) / (total + m_gas(r))
+    return out
+
+
 # ---- the first-passage reduction ---------------------------------------------------------------------------------------------------
-def passage_reduction(s):
-    """(arccosh(e^s)/√(2s) − 1)/s → 1/6: the coefficient of the controlled reduction (32:C7)."""
-    s = _f(s)
-    return (math.acosh(math.exp(s)) / math.sqrt(2 * s) - 1) / s
+def passage_reduction(s, linear=False):
+    """The coefficient of the reduction of the exponent to √(2s): (arccosh(1/w)/√(2s) − 1)/s, which is 1/6 at the weight
+    w = e^{−s} and 5/12 at the weight w = 1 − s of the crossover (linear=True) (32:C7)."""
+    s = _f(s); inv_w = 1 / (1 - s) if linear else math.exp(s)
+    return (math.acosh(inv_w) / math.sqrt(2 * s) - 1) / s
 
 
 def wrap_term(N=200, a=8, s=0.02):
@@ -485,3 +592,69 @@ def wrap_term(N=200, a=8, s=0.02):
     d = math.acosh(math.exp(s)); f = math.exp(-d)
     wrap = f ** (N - a)
     return wrap * (1 - f ** (2 * a)) / (1 + f ** N), wrap
+
+
+def merger_apertures():
+    """The registered lensing mass of the four apertures of the merging cluster 1E 0657-558 (32:P5, 32:C10): the Newtonian
+    part of all baryons and the enhancement (ν − 1) of the coherent part, with ν at the field of the coherent part alone,
+    each aperture by its own enclosed mass. Returns {name: (model at the galaxies, model at the gas peak with the gas at
+    weight zero, model at the galaxies with every baryon coherent, the first two with ν at the total field)} in 10¹² M_⊙,
+    and the range of the measured lensing mass of the galaxy apertures over the model, for the two source redshifts at
+    the cosmology of the measurement (Ω_m = 0.3, h = 0.7)."""
+    d = DATA["merger"]; G, Msun, kpc, AU = _si(); a0 = floor(); R = _f(d["radius_kpc"]) * kpc
+    xof = lambda M: G * M * 1e12 * Msun / R ** 2 / a0
+    def lens(MX, Ms, wgas):
+        Mc = Ms + wgas * MX
+        return MX + Ms + (nu(xof(Mc)) - 1) * Mc
+    out = {}
+    for name, (gal, gas) in d["apertures"].items():
+        tot = lambda MX, Ms: MX + Ms + (nu(xof(MX + Ms)) - 1) * Ms                 # ν at the total field, as in eq. (efe)
+        out[name] = (lens(_f(gal[0]), _f(gal[1]), 0.0), lens(_f(gas[0]), _f(gas[1]), 0.0), lens(_f(gal[0]), _f(gal[1]), 1.0),
+                     tot(_f(gal[0]), _f(gal[1])), tot(_f(gas[0]), _f(gas[1])))
+    Om, h, zl = _f(d["Om"]), _f(d["h"]), _f(d["z_lens"])
+    Dc = lambda z: _simpson(lambda t: 1 / math.sqrt(Om * (1 + t) ** 3 + 1 - Om), 0, z) * _f(DATA["constants"]["c"]) / (h * 1e5) * 1e3   # kpc
+    ratios = []
+    for zs in d["z_source"]:
+        zs = _f(zs); Dl = Dc(zl) / (1 + zl); Ds = Dc(zs) / (1 + zs); Dls = (Dc(zs) - Dc(zl)) / (1 + zs)
+        Sc = _f(DATA["constants"]["c"]) ** 2 / (4 * math.pi * G) * Ds / (Dl * Dls) / kpc / Msun * kpc ** 2        # M_⊙ per kpc²
+        for name, (gal, gas) in d["apertures"].items():
+            ratios.append(_f(gal[2]) * Sc * math.pi * _f(d["radius_kpc"]) ** 2 / 1e12 / out[name][0])
+    return out, (min(ratios), max(ratios))
+
+
+def sparc_one_spread(blocks=153, resamples=400):
+    """The binned intrinsic scatter of the SPARC points at the fixed floor against the first-order form at one spread
+    (32:P2, 32:X5). Returns (bins, spread in degrees, χ² with the points taken as independent, the correlation of
+    neighbouring residuals of the table, χ² with the variances resampled in contiguous blocks of the table, the deepest
+    bin's intrinsic variance in its block standard errors). A bin is (lo, hi, n, the variance of the residuals, the mean
+    squared error, the mean squared coefficient, the sampling error v√(2/n) of the variance for independent points).
+    The fit takes the five bins below x = 3. The points of the table stand in the order of the galaxies."""
+    a0 = floor(); res, err, lx = [], [], []
+    for lgb, egb, lgo, ego in load_rar():
+        gb = 10 ** lgb; x = gb / a0
+        res.append(lgo - math.log10(gb * nu(x))); err.append(math.sqrt(ego ** 2 + (residual_slope(x) * egb) ** 2)); lx.append(math.log10(x))
+    coef2 = lambda x: (2 / math.log(10)) ** 2 / math.expm1(math.sqrt(x))
+    bins = []
+    for lo, hi in zip(BIN_EDGES[:-1], BIN_EDGES[1:]):
+        idx = [i for i, v in enumerate(lx) if float(lo) <= v < float(hi)]; n = len(idx)
+        rr = [res[i] for i in idx]; m = sum(rr) / n; var = sum((r - m) ** 2 for r in rr) / n
+        bins.append((lo, hi, n, var, _mean([err[i] ** 2 for i in idx]), _mean([coef2(10 ** lx[i]) for i in idx]), var * math.sqrt(2 / n)))
+    low = bins[:5]
+    d2 = sum((v - e) * c / s ** 2 for _, _, _, v, e, c, s in low) / sum(c * c / s ** 2 for _, _, _, v, e, c, s in low)
+    chi = sum(((v - e - c * d2) / s) ** 2 for _, _, _, v, e, c, s in low)
+    n = len(res); m = sum(res) / n
+    lag1 = sum((res[i] - m) * (res[i + 1] - m) for i in range(n - 1)) / sum((r - m) ** 2 for r in res)
+    def intr(ix):                                                              # the intrinsic variance of the five bins on a resample
+        out = []
+        for lo, hi in zip(BIN_EDGES[:5], BIN_EDGES[1:6]):
+            idx = [i for i in ix if float(lo) <= lx[i] < float(hi)]
+            if len(idx) < 2: return None
+            rr = [res[i] for i in idx]; mm = sum(rr) / len(rr)
+            out.append(sum((r - mm) ** 2 for r in rr) / len(rr) - _mean([err[i] ** 2 for i in idx]))
+        return out
+    rng = random.Random(blocks); size = n / blocks; B = [list(range(int(b * size), int((b + 1) * size))) for b in range(blocks)]
+    samp = [s for s in (intr([i for b in (rng.randrange(blocks) for _ in range(blocks)) for i in B[b]]) for _ in range(resamples)) if s]
+    se = [_std([s[j] for s in samp]) for j in range(5)]
+    b2 = sum((v - e) * c / s ** 2 for (_, _, _, v, e, c, _), s in zip(low, se)) / sum(c * c / s ** 2 for (_, _, _, v, e, c, _), s in zip(low, se))
+    chi_b = sum(((v - e - c * b2) / s) ** 2 for (_, _, _, v, e, c, _), s in zip(low, se))
+    return bins, math.degrees(math.sqrt(d2)), chi, lag1, chi_b, (low[0][3] - low[0][4]) / se[0]

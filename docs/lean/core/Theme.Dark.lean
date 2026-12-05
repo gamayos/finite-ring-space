@@ -3,7 +3,7 @@ import FrcCore.Theme.Drift
 /-!
 # FrcCore.Theme.Dark — the dark theme: 32-dark's exact content (18 October 2026)
 
-The dark sector of *The Dark Sector over Finite Relational Substrate* (32-dark), on the gravity theme's Gauss law
+The dark sector of *The Dark Sector over Finite Holographic Substrate* (32-dark), on the gravity theme's Gauss law
 (`FRC.Drift.gauss_law`, 00:E3) and locked sum, the frame theme's vanishing cycle sum and the extension norm of
 `Theme/Quadratic`. Every statement is on a shell `Shell p` or its quadratic extension `Ext p ν`; every proof is the
 kernel's (`decide +kernel` through the normaliser `RE.sound`, with explicit cofactors for the identities that hold
@@ -11,7 +11,7 @@ modulo a hypothesis) or a structural induction, and no axiom enters.
 
 * **The first-passage law (32:C7, B8, C6, X4).** With `z(f² + 1) = 2f` (the single-step generating factor of the
   first-passage quadratic), the sequence `u_k = f^k` satisfies the walk's recursion `z(u_{k−1} + u_{k+1}) = 2u_k` at
-  every step (`passage_step`, `line_passage`), and so does the two-image sum `f^{·} + f^{N−·}` on the cycle `Z_N`
+  every step (`passage_step`, `line_passage`), and so does the two-image sum `f^{·} + f^{N−·}` on the cycle `C_N`
   (`cycle_passage`): divided by `1 + f^N` it is the exact escape transform with the absorbing point at distance
   `a` one way and `N − a` the other, the second image the wrap correction. Two distinct roots of the quadratic have
   `z(f + g) = 2` and `fg = 1` (`passage_vieta`): the second root is `1/f`, the long route round the cycle.
@@ -21,12 +21,21 @@ modulo a hypothesis) or a structural induction, and no axiom enters.
   phasor have norm `n² N(u)` (`coherent_stack`); the norms of the `2^n` signed sums add up to `2^n Σ N(u_k)`
   (`tot_eq`, `incoherent_mean`), so the mean squared amplitude of an incoherent ensemble of unit phasors is `n`, its
   amplitude `√n`.
-* **The coherence sums (32:C10, X7, X8, P5, B9).** `(s₁ + s₂ + s₃)² = Σ s_i² + 2Σ_{i<j} s_i s_j` (`cohsum_three`), the
+* **The coherence sums (32:C10, C12, P5, B9).** `(s₁ + s₂ + s₃)² = Σ s_i² + 2Σ_{i<j} s_i s_j` (`cohsum_three`), the
   amplitude law at `C_ij = 1`; `N` equal components give `(Σ s)² = N Σ s²` (`neff_equal`), `N_eff = N`.
 * **The enclosed flux (32:C1, X1, C4).** For antisymmetric link currents with divergence `src`, the flux through a
   region's boundary is the enclosed source (`enclosed_flux`); a source-free current has zero flux (`source_free_flux`);
   fluxes superpose (`flux_superposition`). A unit source gives unit flux through every enclosing surface, and the
   floor noise, source-free, leaves the mean force unchanged.
+* **The law of the pair (32:C9).** With `m₁γ₁ + m₂γ₂ = 0` the internal accelerations `γ_i n` at one common factor
+  `n = 1/f₁₂` leave the barycentre at rest (`pair_internal`, `pair_barycentre`); with `(m₁ + m₂)n = m₂ν₁ + m₁ν₂` and the
+  two equations of motion at that factor the closing acceleration has `m₁m₂(a₁ + a₂) = (m₂ν₁ + m₁ν₂)F` (`pair_series`).
+* **The count of the coefficient of Λ (32:C11).** The six neighbour values of `x² + y² + z²` exceed six times its value
+  by `6` (`laplacian_count`): the lattice Laplacian of `(x² + y² + z²)/2` is `3`.
+* **The exact law of the scatter (32:C8, X5, P2).** Two phases compose on the unit circle of the shell (`phase_compose`),
+  and the resolved fractions at `α − δ` and `α + δ` have `f₋(1 − u)² = f₊(1 + u)²` with `u = tan α · tan δ`
+  (`scatter_two_point`): the two registered accelerations stand in the ratio `((1 + u)/(1 − u))²` where `c₁c₂`, `1 + u` and `1 − u` are units.
+* **The two floors (32:X10).** Two floors stand in the ratio of their rates (`floor_ratio`, over `FRC.Drift.floor_period`).
 -/
 
 namespace FRC.Dark
@@ -58,7 +67,7 @@ theorem line_passage (z f : Shell p) (h : z * (f * f + 1) + -(f + f) = 0) (k : N
   have e1 : f ^ (k + 1) = f ^ k * f := pow_succ f k
   rw [e2, e1]; exact passage_step z f (f ^ k) h
 
-/-- 32:C7, 32:B8 — the two-image solution on the cycle `Z_N` with the absorbing point at distance `k+1` one way and `j+1` the
+/-- 32:C7, 32:B8 — the two-image solution on the cycle `C_N` with the absorbing point at distance `k+1` one way and `j+1` the
 other (`N = k + j + 2`): `u = f^{·} + f^{N−·}` satisfies the same recursion, `z(u_{k} + u_{k+2}) = 2u_{k+1}`, written
 with the two exponents `k, j`; the normalisation by `1 + f^N` makes the absorbing value one. -/
 theorem cycle_passage (z f : Shell p) (h : z * (f * f + 1) + -(f + f) = 0) (k j : Nat) :
@@ -166,15 +175,15 @@ theorem incoherent_mean (us : List (Ext p ν)) : tot 0 us = ofNat (2 ^ us.length
     rw [mul_zero, mul_zero, neg_zero, add_zero]
   rw [h0, zero_add]
 
-/-! ## The coherence sums (32:C10, X8, P5, B9) -/
+/-! ## The coherence sums (32:C10, C12, P5, B9) -/
 
-/-- 32:C10, 32:X7, 32:X8, 32:P5 — three mutually coherent components add as amplitudes: `(s₁ + s₂ + s₃)² = Σ s_i² + 2Σ_{i<j} s_i s_j`, the law
+/-- 32:C10, 32:C12, 32:P5 — three mutually coherent components add as amplitudes: `(s₁ + s₂ + s₃)² = Σ s_i² + 2Σ_{i<j} s_i s_j`, the law
 `g²_amp/a₀ = Σ g_i + 2Σ_{i<j} √(g_i g_j) Re C_ij` at `C_ij = 1`; at `C_ij = 0` only `Σ g_i` remains. -/
 theorem cohsum_three (s1 s2 s3 : Shell p) :
     (s1 + s2 + s3) * (s1 + s2 + s3) = s1 * s1 + s2 * s2 + s3 * s3 + (s1 * s2 + s1 * s2 + (s1 * s3 + s1 * s3) + (s2 * s3 + s2 * s3)) :=
   RE.sound (look [s1, s2, s3]) (.mul (.add (.add (.var 0) (.var 1)) (.var 2)) (.add (.add (.var 0) (.var 1)) (.var 2))) (.add (.add (.add (.mul (.var 0) (.var 0)) (.mul (.var 1) (.var 1))) (.mul (.var 2) (.var 2))) (.add (.add (.add (.mul (.var 0) (.var 1)) (.mul (.var 0) (.var 1))) (.add (.mul (.var 0) (.var 2)) (.mul (.var 0) (.var 2)))) (.add (.mul (.var 1) (.var 2)) (.mul (.var 1) (.var 2))))) (by decide +kernel)
 
-/-- 32:X8 — `N` equal coherent components: `(Σ√g)² = N² g = N · Σ g`, so `N_eff = N` (the coherent core's `√N_eff` boost). -/
+/-- 32:C12 — `N` equal coherent components: `(Σ√g)² = N² g = N · Σ g`, so `N_eff = N` (the coherent core's `√N_eff` boost). -/
 theorem neff_equal (s : Shell p) (N : Nat) : sumRange (fun _ => s) N * sumRange (fun _ => s) N = ofNat N * sumRange (fun _ => s * s) N := by
   rw [locked_sum, locked_sum]
   exact RE.sound (look [ofNat N, s]) (.mul (.mul (.var 0) (.var 1)) (.mul (.var 0) (.var 1))) (.mul (.var 0) (.mul (.var 0) (.mul (.var 1) (.var 1)))) (by decide +kernel)
@@ -209,5 +218,91 @@ theorem flux_superposition (n : Nat) (J K : Nat → Nat → Shell p) (R : Nat �
     rw [← left_distrib, ← sum_add]
     congr 1
     exact sum_congr n (fun y _ => by rw [left_distrib]))
+
+/-! ## The law of the pair (32:C9) -/
+
+/-- 32:C9 — the internal accelerations of a pair at one common factor: `m₁(γ₁n) + m₂(γ₂n) = (m₁γ₁ + m₂γ₂)n`, a ring identity
+on the shell, with `n` standing for `1/f₁₂`. -/
+theorem pair_internal (m₁ m₂ γ₁ γ₂ n : Shell p) :
+    m₁ * (γ₁ * n) + m₂ * (γ₂ * n) = (m₁ * γ₁ + m₂ * γ₂) * n :=
+  RE.sound (look [m₁, m₂, γ₁, γ₂, n]) (.add (.mul (.var 0) (.mul (.var 2) (.var 4))) (.mul (.var 1) (.mul (.var 3) (.var 4)))) (.mul (.add (.mul (.var 0) (.var 2)) (.mul (.var 1) (.var 3))) (.var 4)) (by decide +kernel)
+
+/-- 32:C9 — the barycentre of a pair: the internal fields have `m₁γ₁ + m₂γ₂ = 0` (Newton's third law), so the internal
+accelerations `γ_i n` at one common factor leave the barycentre at rest, `m₁(γ₁n) + m₂(γ₂n) = 0`. -/
+theorem pair_barycentre (m₁ m₂ γ₁ γ₂ n : Shell p) (h : m₁ * γ₁ + m₂ * γ₂ = 0) :
+    m₁ * (γ₁ * n) + m₂ * (γ₂ * n) = 0 := by
+  rw [pair_internal, h, zero_mul]
+
+/-- 32:C9 — the two registered inertias in series, at the one fraction of the pair: with the common factor `n` of
+`(m₁ + m₂)n = m₂ν₁ + m₁ν₂` (`n` standing for `1/f₁₂`, `ν_i` for `1/f_i`) and the equations of motion of the two members
+under the one internal force, `m₁a₁ = nF` and `m₂a₂ = nF`, the closing acceleration `a₁ + a₂` has
+`m₁m₂(a₁ + a₂) = (m₂ν₁ + m₁ν₂)F`: the Newtonian closing acceleration `(m₁ + m₂)F/(m₁m₂)` times `1/f₁₂`. Division-free. -/
+theorem pair_series (m₁ m₂ ν₁ ν₂ n F a₁ a₂ : Shell p) (hn : (m₁ + m₂) * n = m₂ * ν₁ + m₁ * ν₂)
+    (h₁ : m₁ * a₁ = n * F) (h₂ : m₂ * a₂ = n * F) :
+    m₁ * m₂ * (a₁ + a₂) = (m₂ * ν₁ + m₁ * ν₂) * F := by
+  have e : m₁ * m₂ * (a₁ + a₂) = m₂ * (m₁ * a₁) + m₁ * (m₂ * a₂) :=
+    RE.sound (look [m₁, m₂, a₁, a₂]) (.mul (.mul (.var 0) (.var 1)) (.add (.var 2) (.var 3))) (.add (.mul (.var 1) (.mul (.var 0) (.var 2))) (.mul (.var 0) (.mul (.var 1) (.var 3)))) (by decide +kernel)
+  rw [e, h₁, h₂, ← hn]
+  exact RE.sound (look [m₁, m₂, n, F]) (.add (.mul (.var 1) (.mul (.var 2) (.var 3))) (.mul (.var 0) (.mul (.var 2) (.var 3)))) (.mul (.mul (.add (.var 0) (.var 1)) (.var 2)) (.var 3)) (by decide +kernel)
+
+/-! ## The count of the coefficient of Λ (32:C11) -/
+
+/-- 32:C11 — the count of the coefficient `3` of `Λ = 3/r_H²` on the shell: along each of the three axes the two neighbour
+values of the square, `(x + 1)²` and `(x − 1)²`, sum to twice the square and `1 + 1`. The three axes give `(1 + 1) + (1 + 1) + (1 + 1)`,
+so the lattice Laplacian of `(x² + y² + z²)/2` is `3`, one unit for each axis. Division-free. -/
+theorem laplacian_count (x y z : Shell p) :
+    ((x + 1) * (x + 1) + (x + -1) * (x + -1)) + ((y + 1) * (y + 1) + (y + -1) * (y + -1)) + ((z + 1) * (z + 1) + (z + -1) * (z + -1))
+      = ((x * x + y * y + z * z) + (x * x + y * y + z * z)) + ((1 + 1) + (1 + 1) + (1 + 1)) :=
+  RE.sound (look [x, y, z])
+    (.add (.add (.add (.mul (.add (.var 0) .one) (.add (.var 0) .one)) (.mul (.add (.var 0) (.neg .one)) (.add (.var 0) (.neg .one))))
+                (.add (.mul (.add (.var 1) .one) (.add (.var 1) .one)) (.mul (.add (.var 1) (.neg .one)) (.add (.var 1) (.neg .one)))))
+          (.add (.mul (.add (.var 2) .one) (.add (.var 2) .one)) (.mul (.add (.var 2) (.neg .one)) (.add (.var 2) (.neg .one)))))
+    (.add (.add (.add (.add (.mul (.var 0) (.var 0)) (.mul (.var 1) (.var 1))) (.mul (.var 2) (.var 2)))
+                (.add (.add (.mul (.var 0) (.var 0)) (.mul (.var 1) (.var 1))) (.mul (.var 2) (.var 2))))
+          (.add (.add (.add .one .one) (.add .one .one)) (.add .one .one)))
+    (by decide +kernel)
+
+/-! ## The exact law of the scatter (32:C8, X5, P2) -/
+
+/-- 32:C8 — the composition of two phases on the shell: for `(c₁, s₁)` and `(c₂, s₂)` with `c² + s² = 1`, the composed
+phase `(c₁c₂ − s₁s₂, s₁c₂ + c₁s₂)` has `c² + s² = 1`. The resolved fraction of the composed phase is `(c₁c₂ − s₁s₂)²`. -/
+theorem phase_compose (c₁ s₁ c₂ s₂ : Shell p) (h₁ : c₁ * c₁ + s₁ * s₁ = 1) (h₂ : c₂ * c₂ + s₂ * s₂ = 1) :
+    (c₁ * c₂ + -(s₁ * s₂)) * (c₁ * c₂ + -(s₁ * s₂)) + (s₁ * c₂ + c₁ * s₂) * (s₁ * c₂ + c₁ * s₂) = 1 := by
+  have e : (c₁ * c₂ + -(s₁ * s₂)) * (c₁ * c₂ + -(s₁ * s₂)) + (s₁ * c₂ + c₁ * s₂) * (s₁ * c₂ + c₁ * s₂)
+      = (c₁ * c₁ + s₁ * s₁) * (c₂ * c₂ + s₂ * s₂) :=
+    RE.sound (look [c₁, s₁, c₂, s₂])
+      (.add (.mul (.add (.mul (.var 0) (.var 2)) (.neg (.mul (.var 1) (.var 3)))) (.add (.mul (.var 0) (.var 2)) (.neg (.mul (.var 1) (.var 3)))))
+            (.mul (.add (.mul (.var 1) (.var 2)) (.mul (.var 0) (.var 3))) (.add (.mul (.var 1) (.var 2)) (.mul (.var 0) (.var 3)))))
+      (.mul (.add (.mul (.var 0) (.var 0)) (.mul (.var 1) (.var 1))) (.add (.mul (.var 2) (.var 2)) (.mul (.var 3) (.var 3))))
+      (by decide +kernel)
+  rw [e, h₁, h₂, FRC.Shell.one_mul]
+
+/-- 32:C8, 32:X5, 32:P2 — the exact two-point law of the scatter: for the phase `(c₁, s₁)` and the excursion `(c₂, s₂)`,
+with `u` standing for `tan α · tan δ` (`u c₁c₂ = s₁s₂`), the resolved fractions `f₋ = (c₁c₂ + s₁s₂)²` at `α − δ` and
+`f₊ = (c₁c₂ − s₁s₂)²` at `α + δ` have `f₋ (1 − u)² = f₊ (1 + u)²`. The registered accelerations `g_b/f` at the two phases
+therefore stand in the ratio `((1 + u)/(1 − u))²`, with no expansion in the excursion, where `c₁c₂`, `1 + u` and `1 − u` are units of
+the shell; the identity is division-free and holds without that condition. The unit norm of the composed phase is `phase_compose`. -/
+theorem scatter_two_point (c₁ s₁ c₂ s₂ u : Shell p) (h : u * (c₁ * c₂) = s₁ * s₂) :
+    (c₁ * c₂ + s₁ * s₂) * (c₁ * c₂ + s₁ * s₂) * ((1 + -u) * (1 + -u))
+      = (c₁ * c₂ + -(s₁ * s₂)) * (c₁ * c₂ + -(s₁ * s₂)) * ((1 + u) * (1 + u)) := by
+  rw [← h]
+  exact RE.sound (look [c₁, c₂, u])
+    (.mul (.mul (.add (.mul (.var 0) (.var 1)) (.mul (.var 2) (.mul (.var 0) (.var 1)))) (.add (.mul (.var 0) (.var 1)) (.mul (.var 2) (.mul (.var 0) (.var 1)))))
+          (.mul (.add .one (.neg (.var 2))) (.add .one (.neg (.var 2)))))
+    (.mul (.mul (.add (.mul (.var 0) (.var 1)) (.neg (.mul (.var 2) (.mul (.var 0) (.var 1))))) (.add (.mul (.var 0) (.var 1)) (.neg (.mul (.var 2) (.mul (.var 0) (.var 1))))))
+          (.mul (.add .one (.var 2)) (.add .one (.var 2))))
+    (by decide +kernel)
+
+/-! ## The two floors (32:X10) -/
+
+/-- 32:X10 — two floors stand in the ratio of their rates: with `a τ = c H` and `a' τ = c H'` (`FRC.Drift.floor_period` at
+two rates of the drive), `a H' τ = a' H τ`. The floor at the measured rate and the constant floor of the capacity differ by
+the ratio of the two rates, `√Ω_Λ` in the chart. -/
+theorem floor_ratio (a a' H H' τ c : Nat) (h : a * τ = c * H) (h' : a' * τ = c * H') : a * H' * τ = a' * H * τ := by
+  calc a * H' * τ = a * τ * H' := by rw [Nat.mul_assoc, Nat.mul_comm H', ← Nat.mul_assoc]
+    _ = c * H * H' := by rw [h]
+    _ = c * H' * H := by rw [Nat.mul_assoc, Nat.mul_comm H, ← Nat.mul_assoc]
+    _ = a' * τ * H := by rw [h']
+    _ = a' * H * τ := by rw [Nat.mul_assoc, Nat.mul_comm τ, ← Nat.mul_assoc]
 
 end FRC.Dark

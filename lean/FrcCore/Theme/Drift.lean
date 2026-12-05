@@ -216,7 +216,7 @@ theorem tally_weight (z w : Shell p) : (1 + 1 + -z + -w) + (1 + 1 + z + w) = 1 +
 
 /-! ## 21:C1 — the locked sum; 21:C11 — the character composition -/
 
-/-- 21:C1, 21:C2, 32:C10, 32:X7, 32:P5 — `m` cells of one phase `z` sum to `m·z`, the coherent coefficient (a virialised clump's weight one). -/
+/-- 21:C1, 21:C2, 32:C1, 32:C10, 32:P5 — `m` cells of one phase `z` sum to `m·z`, the coherent coefficient (a virialised clump's weight one). -/
 theorem locked_sum (z : Shell p) (m : Nat) : sumRange (fun _ => z) m = ofNat m * z := sum_const z m
 
 /-- 21:C11, 21:C8, 00:C21, 00:E4 — the exponential reading is the character: `g^{a+b} = g^a g^b`. -/
@@ -311,7 +311,7 @@ theorem frobenius_trace (m a b ν : Shell p) :
 
 /-! ## 21:C19 — the registration root -/
 
-/-- 21:C19 — where `1 − w² = s²` is a square and `w ≠ 0`, the residue `η` with `wη = 1 − s` solves the registration
+/-- 21:C19, 32:C6 — where `1 − w² = s²` is a square and `w ≠ 0`, the residue `η` with `wη = 1 − s` solves the registration
 quadratic `wη² − 2η + w = 0`, on every frame. -/
 theorem registration_root {κ : Nat} {g : Shell p} (F : Frame p κ g) {w s η : Shell p}
     (hs : s * s = 1 + -(w * w)) (hw : w ≠ 0) (hη : w * η = 1 + -s) :
@@ -392,7 +392,7 @@ theorem character_unique (f : Nat → Shell p) (h0 : f 0 = 1) (hf : ∀ a b, f (
   | 0 => h0
   | a + 1 => by rw [hf a 1, character_unique f h0 hf a, pow_succ]
 
-/-- 21:P3, 7:A31 — **the floor as the speed over the drive period.** With `a₀ T_H = c` (the floor is the speed per period)
+/-- 21:P3, 7:A31, 32:C2, 32:X2, 32:P1 — **the floor as the speed over the drive period.** With `a₀ T_H = c` (the floor is the speed per period)
 and `T_H H = τ` (the period times the rate is the full cycle, `2π` in the chart), `a₀ τ = c H`: the identity
 `a₀ = c/T_H = cH₀/2π` in every value of the symbols. The number at `H₀ = 67.4` is the chart's, on Mathlib
 (`FRC.Chart.floor_value`). -/

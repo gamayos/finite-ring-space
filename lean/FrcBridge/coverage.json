@@ -713,13 +713,6 @@
   },
   {
    "master": "G8",
-   "paper": "35:C6",
-   "status": "shared theorem",
-   "lean": "FRC.Hadrons.adjoint_channel",
-   "note": "19 October 2026 (the master's witnesses, A + B of claude/00-ledger-unwitnessed-t-rows-20261019.md): both keys conjoin the adjoint channel's Weyl moments (the colour-magnetic curvature invariant); 35:C6's key adds its Mathlib readings (character_coefficients, a_light)"
-  },
-  {
-   "master": "G8",
    "paper": "35:C7",
    "status": "shared theorem",
    "lean": "FRC.Hadrons.coleman_glashow",
@@ -920,6 +913,20 @@
    "status": "shared theorem",
    "lean": "FRC.Drift.cut_ordering",
    "note": "T5 (8 November 2026): the same theorem; E10's key adds the fold's return and collision clauses, the cut area's monotonicity and the cycle's period."
+  },
+  {
+   "master": "G8",
+   "paper": "35:C10",
+   "status": "shared theorem",
+   "lean": "FRC.Hadrons.hqs_identity",
+   "note": "2 December 2026 (T70): both keys conjoin the heavy-quark identity; 35:C10's key adds its numeral reading hqs_pdg. The entry with 35:C6 left: that row is no longer in 35-hadrons' ledger"
+  },
+  {
+   "master": "C3",
+   "paper": "3:E1",
+   "status": "no shared clause",
+   "lean": null,
+   "note": "2 December 2026 (T70): 3:E1's key is the minimal extension and the causal classes (neg_sq_is_square, no_causal_root, Theme/Causal.lean's similitude, class_flip, null_elliptic, plane_nonzero, Ext.w_sq); C3's key is the signature and the half class (FRC.Subject.signature, half_class), no clause in common"
   }
  ]
 }

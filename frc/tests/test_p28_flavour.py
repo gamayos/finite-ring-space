@@ -2,7 +2,7 @@
 theme's exact algebra it uses (frc/flavour.py) and the chart file of its readings (frc/chart_flavour.py): each helper
 computed two ways, and the ledger green, every check EXACT or CHART, its markers on its deciding checks, its checks
 reproducing the package's 16 records (the rows the package cited on the import A2 and the realisations B3, B4 carry no
-witness after the migration; the rows the ledger file witnesses beyond the package are 28:X8, P3, P7, C12)."""
+witness after the migration; the rows the ledger file witnesses beyond the package are listed in ADDED_ROWS below)."""
 import json
 import math
 import random
@@ -22,8 +22,9 @@ CHART_CHECKS = {"A3c", "B1c", "B2c", "B3c", "C1c", "C2c", "C3c", "D1", "D2c", "E
                 "Z4", "Z4b"}
 SPLIT = ("A3c", "B1c", "B2c", "B3c", "C1c", "C2c", "C3c")             # D2c and E2c reproduce records of their own (tm2_jointfit, neutrino)
 # the rows the ledger file decides or corroborates beyond the package's records, and the package rows left unwitnessed
-# (the revision of 20 November 2026: B2, Y3 and Y6 gain checks; C9 and X9 became the hypothesis Y6; Z1 and Z2 are the tasks T1, T2)
-ADDED_ROWS = {"28:X8", "28:P3", "28:P7", "28:C12", "28:B2", "28:Y3", "28:Y6", "28:T1", "28:T2"}
+# (the revision of 20 November 2026: B2 and Y3 gain checks; Z1 and Z2 are the tasks T1, T2; 4 December 2026: the theorem row C13,
+# the charged-lepton contribution to θ₁₃, decided by the check D1, which also evaluates the relation sin θ_C/√2 of flv.theta13)
+ADDED_ROWS = {"28:X8", "28:P3", "28:P7", "28:C12", "28:C13", "28:B2", "28:Y3", "28:T1", "28:T2"}
 DROPPED_ROWS = {"28:A2", "28:B3", "28:B4", "28:C9", "28:X9", "28:Z1", "28:Z2"}
 NO_RECORD = {"revision4"}                                             # the checks of that revision reproduce no package record
 # the rows with a Mathlib reading (the chart theme's FrcMathlib/Theme/Flavour.lean)
@@ -122,8 +123,9 @@ class ChartFlavourTest(unittest.TestCase):
         self.assertAlmostEqual(Umu2_sq, 1 / 3, places=12)                        # TM2: the second column trimaximal, |U_μ2|² = 1/3
         at, band, drive, solar, signs = CFL.tm2_readings()
         self.assertAlmostEqual(drive[0], 360 - band[1], places=12)
-        ckm, pmns, right = CFL.lopsided()
-        self.assertAlmostEqual(pmns, right, places=9)
+        ckm, pmns, rot, right = CFL.lopsided()
+        self.assertAlmostEqual(rot, right, places=9)                             # the rotation is the hidden right angle of M_d
+        self.assertLess(pmns, rot)                                               # the mixing-matrix angle, smaller by the 1–2 rotation
 
     def test_neutrinos(self):
         tot, m2, m3 = CFL.neutrino_floor()
@@ -145,6 +147,75 @@ class ChartFlavourTest(unittest.TestCase):
             Hv = [sum(H[i][k] * v[k] for k in range(3)) for i in range(3)]
             for i in range(3): self.assertAlmostEqual(Hv[i], vals[j] * v[i], places=10)
         self.assertEqual(vals, sorted(vals))
+
+
+class ReactorBoundTest(unittest.TestCase):
+    """The lopsided texture of 28:C13 (frc/chart_flavour.py): the Hermitian Jacobi routine against the symmetric one, the
+    determinants of the texture (the core theorem lopsided_det), the real solutions at one point, and the enumeration of
+    the solutions from random starts."""
+
+    def test_hermitian_jacobi(self):
+        rng = random.Random(5)
+        for _ in range(20):
+            M = [[rng.uniform(-1, 1) for _ in range(3)] for _ in range(3)]
+            H = [[sum(M[i][l] * M[j][l] for l in range(3)) for j in range(3)] for i in range(3)]
+            w, V = CFL._jacobi_eig(H); wh, Vh = CFL._jacobi_eig_h(H)
+            for a, b in zip(w, wh): self.assertAlmostEqual(a, b, places=10)
+            for i in range(3):
+                for j in range(3): self.assertAlmostEqual(abs(V[i][j]), abs(Vh[i][j]), places=7)
+        # a Hermitian matrix with complex entries: H v = w v on every eigenvector
+        z = [[complex(rng.uniform(-1, 1), rng.uniform(-1, 1)) for _ in range(3)] for _ in range(3)]
+        H = [[sum(z[i][l] * z[j][l].conjugate() for l in range(3)) for j in range(3)] for i in range(3)]
+        w, V = CFL._jacobi_eig_h(H)
+        for c in range(3):
+            for i in range(3):
+                self.assertAlmostEqual(abs(sum(H[i][j] * V[j][c] for j in range(3)) - w[c] * V[i][c]), 0, places=10)
+
+    def test_texture(self):
+        sig, y, y2, z, x, k = 1.2, 0.015, 0.0125, 0.049, 0.0018, 3
+        Md, Me = CFL.lopsided_texture(sig, y, y2, z, x, k)
+        det = lambda M: (M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0])
+                         + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]))
+        self.assertAlmostEqual(det(Md), x * z - y * y2, places=15)              # FRC.Flavour.lopsided_det
+        self.assertAlmostEqual(det(Me), x * k * z - y * y2, places=15)
+        self.assertEqual([Me[i][j] for i in range(3) for j in range(3) if (i, j) != (1, 1)],
+                         [Md[j][i] for i in range(3) for j in range(3) if (i, j) != (1, 1)])   # M_e = M_dᵀ off the (2,2) entry
+        o = CFL.lopsided_read(sig, y, y2, z, x, k)
+        self.assertAlmostEqual(o["t23"], sig, delta=0.05)                        # tan θ₂₃ is σ cos θ₁₂ᵉ
+        self.assertAlmostEqual(o["R"], k, delta=0.5)                             # m_μ/m_s is k at leading order (second-order term 0.35 here)
+        self.assertTrue(CFL.role_order([sig, math.log(y), math.log(y2), math.log(z), math.log(x), k]))
+        self.assertFalse(CFL.role_order([sig, math.log(0.176), math.log(0.05), math.log(0.081), math.log(0.039), k]))
+
+    def test_solutions(self):
+        top, phase, t12, R, sols = CFL.reactor_bound(3, 50.6, 19.0, step_deg=0)
+        self.assertEqual(sorted(round(v[1], 4) for v in sols), [0.0701, 0.1247])  # the two real solutions at k = +3, phase 0
+        self.assertEqual(phase, 0)
+        self.assertEqual(sorted(round(v[1], 4) for v in CFL.reactor_bound(-3, 50.6, 19.0, step_deg=0)[4]), [0.0342, 0.0575])
+        self.assertEqual(CFL.reactor_bound(3, 50.6, 21.0, step_deg=0, tC=5.0)[4], [])            # no start, no error
+        u, t, k, g, v = CFL.reactor_zero(50.6, 19.0)
+        self.assertAlmostEqual(u, 0.0532, places=4)
+        self.assertAlmostEqual(g, 1.0, delta=0.01)                               # the Gatto relation with the factor y' c/y
+        self.assertLess(v, 0.2)                                                  # equal entries: the leading term falls below 0.2
+        self.assertAlmostEqual(k * k, (105.6583755 / 0.51099895) / 19.0, delta=1.5)              # at the zero the double ratio is k² at leading order
+        s2 = (0.2243 ** 2 - 2.16 / 1270) / (1 - 2 * 2.16 / 1270)                                 # at 90°: sin²θ_d cos²θ_u + cos²θ_d sin²θ_u = V²
+        self.assertAlmostEqual(CFL.down_angle(90) ** 2, s2 / (1 - s2), places=9)
+
+    def test_enumeration(self):
+        """Random starts over nine decades at the top corner, k = +3, phase 0: the two solutions in the order of the role
+        depths, and solutions with the (2,1) entry of M_d above its (2,2) entry; no other."""
+        found = CFL.reactor_enumeration(3, 0, 50.6, 19.0, 200, 1)
+        self.assertEqual(sorted(round(v[0], 4) for v in found if v[1]), [0.0701, 0.1247])
+        for ue3, ordered, q in found:
+            if not ordered:
+                self.assertGreater(q[1], q[3])                                                    # y > z
+                self.assertGreater(ue3, 0.8)
+        self.assertEqual(CFL.reactor_enumeration(3, 90, 50.6, 19.0, 60, 2), [])                   # no solution at phase 90°
+        # the corner with the least value outside the order, and the other sign of k at phase 0 (no solution in the order)
+        found = CFL.reactor_enumeration(3, 0, 41.0, 19.0, 120, 7)
+        self.assertEqual(sorted(round(v[0], 4) for v in found if v[1]), [0.0596, 0.1062])
+        self.assertEqual(sorted(round(v[0], 4) for v in found if not v[1]), [0.8407, 0.8872])
+        found = CFL.reactor_enumeration(-3, 0, 41.0, 19.0, 120, 7)
+        self.assertTrue(found and all(not v[1] and v[0] > 0.84 for v in found))
 
 
 class LedgerTest(unittest.TestCase):
@@ -177,7 +248,7 @@ class LedgerTest(unittest.TestCase):
             parent = pid[:-1]
             self.assertEqual(kinds[parent], "EXACT", pid)
             self.assertEqual(L.FAMILY[pid], L.FAMILY[parent], pid)
-        # every T row of the paper is decided by one check; the open rows T1, T2, Y3, Y6 and the Ω rows Z3, Z4 by readings
+        # every T row of the paper is decided by one check; the open rows T1, T2, Y3 and the Ω rows Z3, Z4 by readings
         led = json.loads((ROOT / "docs" / "28-flavour" / "28-flavour-ledger.json").read_text(encoding="utf-8"))
         trows = {f"28:{r['label']}" for b in led["blocks"] for r in b["rows"] if r["tag"] == "T" and not r["label"].startswith("V")}
         self.assertEqual(trows, {k for k in L.PREDICATES if k[3] in "BCXP"})

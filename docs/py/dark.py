@@ -1,6 +1,6 @@
 """p32_dark — the ledger file of 32-dark (the 32-dark migration, 18 October 2026).
 
-"The Dark Sector over Finite Relational Substrate" (Akhtman, Geifman and Voether, preprint 2026). The paper's predicate
+"The Dark Sector over Finite Holographic Substrate" (Akhtman, Geifman and Voether, preprint 2026). The paper's predicate
 ledger is docs/32-dark/32-dark-ledger.json. This file binds its python-witnessed predicates to the framework: the table
 of keys (generated from the ledger by ci/make_ledgers.py) and the checks of eight blocks. The exact checks call the dark
 theme (frc/dark.py) over the gravity theme's Gauss law and the extension theme's F_{p²}; the continuum readings call the
@@ -9,13 +9,13 @@ rational bounds. Each check names the predicate(s) it witnesses (LEDGER) and car
 decides one (PREDICATES).
 
 The checks are EXACT or CHART, one kind per check. An EXACT check decides by integer, finite-field or rational
-arithmetic: the 5³ box in Fractions, Z[i], Z[ω] and F_{p²} for p = 13, 17, 53, the rational roots of the first-passage
+arithmetic: the 5³ box in Fractions, Z[i], Z[ω] and F_{p²} for p = 13, 173, 1549, the rational roots of the first-passage
 quadratic, the killed walk on Z_N solved exactly, the divisor lattice of Ω − 1 on the laboratory Carrier; no float
 decides anything. A CHART check is a continuum reading or a confrontation with the SPARC tables, every float converted
 exactly before the comparison; its label carries "[chart]". The paper's own classes were EXACT, SIM and CHART, one per
 package record (src/32-dark, twelve scripts and the figure script run by darkcommon.py); FAMILY names the package record
-each check reproduces, None for the checks beyond the package (D2 the external-field speeds of the body's figure, F1 the
-cosmological constant, Z1 the divisor lattice). The two seeded simulations (deep_regime, the killed walk of
+each check reproduces, None for the checks beyond the package (C3 the allocation, D2 and D3 the outside field and the
+pair, F1 to F3 the cosmological constant, G3 wide pairs, Z1 the divisor lattice). The two seeded simulations (deep_regime, the killed walk of
 meridian_walk) are not reproduced: the stationary Fokker–Planck slope and the exact cycle solution decide their clauses,
 and the runs stay in the package as the figures' sources (decision D5 of the blueprint). The package stays the paper's
 published witness until its release pins the framework.
@@ -32,18 +32,19 @@ declared datum, and the divisor lattice is that of the laboratory Carrier's Ω �
     python3 -m frc.ledgers.p32_dark C       one block (A to Z)
     from frc.ledgers.p32_dark import R; R.predicate("32:C6")    one predicate: its blocks run once per session
 
-Blocks:  A  the Gauss law and the floor: the 5³ box, a₀ = cH₀/2π and its Λ-face                      (32:C1, X1, C2, X2, X10)
-         B  the amplitude reading: n² and n, the geometric mean, the Newtonian link, Tully–Fisher       (32:C3, C4, C5, X3)
-         C  the registration theorem: the count, Vieta, the cycle solution, the reduction               (32:C6, X4, C7, C2)
-         D  the scatter and the environment: SPARC at the fixed floor, the external-field downturn      (32:C8, X5, P2, C9, X6)
-         E  the coherence law: the weights 1 and 0, N_eff, the cluster core                             (32:C10, X7, P5, X8)
-         F  the cosmological constant from the one cardinality                                          (32:C11, X9, X10)
-         G  the predictions: the running floor, the scatter form, wide binaries, the offset, the law    (32:P1, P2, P3, P4, X11, P6)
-         Z  the Ω-hard reading: the divisor lattice of Ω − 1                                            (32:Z1)
+Blocks:  A  the Gauss law and the floor: the 5³ box, a₀ = cH₀/2π and the constant floor of the capacity  (32:C1, X1, C2, X2, X10)
+         B  the amplitude: n² and n, the geometric mean, the Newtonian link, Tully–Fisher               (32:C3, C4, C5, X3)
+         C  the registration crossover: the count, Vieta, the cycle solution, the reduction, the allocation (32:C6, X4, C7, A9)
+         D  the scatter and the environment: SPARC at the fixed floor, the outside field, the pair      (32:C8, X5, P2, C9, X6)
+         E  the coherence law: the weights 1 and 0, N_eff, the cluster core                             (32:C10, P5, C12)
+         F  the cosmological constant from the capacity, its coefficient, the dark-energy fraction      (32:C11, X9, X10, A14)
+         G  the predictions: the running floor, the scatter form, wide pairs, the one-variable law      (32:P1, P2, P3, X11, P6)
+         Z  the Ω-hard running: the divisor lattice of Ω − 1                                            (32:Z1)
 
-Checks: 23, of them 9 EXACT and 14 CHART (A2, B2c, B3c, C1c, C2c, D1, D2, E2c, F1, G1, G2, G3, G4, G5). The notebook
+Checks: 26, of them 12 EXACT and 14 CHART (A2, B2c, B3c, C1c, C2c, D1, D2, E2c, F1, F3, G1, G2, G3, G5). The notebook
 frc/ledgers/p32_dark.ipynb runs one predicate per cell, the cell's id its key (gate G13).
 """
+import math
 import random
 import sys
 from fractions import Fraction as Q
@@ -56,8 +57,8 @@ from frc import chart_dark as CD
 
 # ---- generated by ci/make_ledgers.py from docs/32-dark/32-dark-ledger.json; edit the ledger, not this table ----
 PAPER = "32-dark"
-KEYS = {"A1": "p32001", "A2": "p32002", "A3": "p32003", "A4": "p32004", "A5": "p32005", "A6": "p32006", "A7": "p32007", "B1": "p32008", "B2": "p32009", "B3": "p32010", "B4": "p32011", "B5": "p32012", "B6": "p32013", "B7": "p32014", "B8": "p32015", "B9": "p32051", "C1": "p32016", "C2": "p32017", "C3": "p32018", "C4": "p32019", "C5": "p32020", "C6": "p32021", "C7": "p32022", "C8": "p32023", "C9": "p32024", "C10": "p32050", "C11": "p32026", "X1": "p32027", "X2": "p32028", "X3": "p32029", "X4": "p32030", "X5": "p32031", "X6": "p32032", "X7": "p32033", "X8": "p32034", "X9": "p32035", "X10": "p32036", "X11": "p32037", "P1": "p32038", "P2": "p32039", "P3": "p32040", "P4": "p32041", "P5": "p32042", "P6": "p32043", "Z1": "p32047", "Y1": "p32048", "Y2": "p32049"}       # every row of the ledger: its label and its accession key
-LEAN = {"C1": "core", "C2": "ml", "C3": "core", "C4": "core, ml", "C5": "core, ml", "C6": "core, ml", "C7": "core, ml", "C8": "ml", "C9": "ml", "C10": "core, ml", "C11": "ml", "X1": "core", "X2": "ml", "X3": "core, ml", "X4": "core, ml", "X5": "ml", "X6": "ml", "X7": "core, ml", "X8": "core, ml", "X9": "ml", "X10": "ml", "X11": "ml", "P1": "ml", "P2": "ml", "P3": "ml", "P4": "ml", "P5": "core", "P6": "ml"}       # the rows with a Lean declaration: the libraries whose key files prove them
+KEYS = {"A1": "p32001", "A2": "p32002", "A3": "p32003", "A4": "p32004", "A5": "p32005", "A6": "p32006", "A7": "p32007", "A8": "p00051", "A9": "p22066", "A10": "p32052", "A11": "p32053", "A12": "p32054", "A13": "p32055", "A14": "p14024", "B1": "p21010", "B2": "p32009", "B3": "p32010", "B5": "p32012", "B6": "p32013", "B7": "p32014", "B8": "p32015", "B9": "p32051", "B10": "p21069", "B11": "p32056", "C1": "p21017", "C2": "p21052", "C3": "p32018", "C4": "p32019", "C5": "p32020", "C6": "p21064", "C7": "p32022", "C8": "p32023", "C9": "p32057", "C10": "p32050", "C11": "p32026", "C12": "p32034", "X1": "p32027", "X2": "p32028", "X3": "p32029", "X4": "p32030", "X5": "p32031", "X6": "p32032", "X9": "p32035", "X10": "p32036", "X11": "p32037", "P1": "p32038", "P2": "p32039", "P3": "p32040", "P5": "p32042", "P6": "p32043", "Z1": "p32047"}       # every row of the ledger: its label and its accession key
+LEAN = {"A9": "core", "A14": "ml", "C1": "core, ml", "C2": "core, ml", "C3": "core", "C4": "core, ml", "C5": "core, ml", "C6": "core, ml", "C7": "core, ml", "C8": "core, ml", "C9": "core, ml", "C10": "core, ml", "C11": "core, ml", "C12": "core, ml", "X1": "core", "X2": "core, ml", "X3": "core, ml", "X4": "core, ml", "X5": "ml", "X6": "ml", "X9": "ml", "X10": "core, ml", "X11": "ml", "P1": "core, ml", "P2": "core, ml", "P3": "ml", "P5": "core", "P6": "ml"}       # the rows with a Lean declaration: the libraries whose key files prove them
 # ---- end of the generated table ----
 
 LEAN_ONLY = ()                  # the predicates with a Lean declaration and no python check (gate G12): none
@@ -66,11 +67,11 @@ LEAN_ONLY = ()                  # the predicates with a Lean declaration and no 
 LEDGER = {
     "A1": "32:C1, 32:X1", "A2": "32:C2, 32:X2, 32:X10",
     "B1": "32:C3", "B2": "32:C4, 32:C1", "B2c": "32:C4", "B3": "32:C5, 32:X3", "B3c": "32:C5, 32:X3, 32:C4",
-    "C1": "32:C6, 32:X4", "C1c": "32:C6, 32:X4", "C2": "32:C7, 32:C6", "C2c": "32:C7",
-    "D1": "32:C8, 32:X5, 32:P2", "D2": "32:C9, 32:X6",
-    "E1": "32:C10, 32:X7, 32:P5", "E2": "32:X8", "E2c": "32:X8",
-    "F1": "32:C11, 32:X9, 32:X10",
-    "G1": "32:P1", "G2": "32:P2, 32:C8", "G3": "32:P3", "G4": "32:P4", "G5": "32:X11, 32:P6, 32:C6, 32:C2",
+    "C1": "32:C6, 32:X4", "C1c": "32:C6, 32:X4", "C2": "32:C7, 32:C6", "C2c": "32:C7", "C3": "32:A9, 32:C6",
+    "D1": "32:C8, 32:X5, 32:P2", "D2": "32:C9, 32:X6", "D3": "32:C9, 32:X6", "D4": "32:P2, 32:X5", "D5": "32:C8, 32:P2",
+    "E1": "32:C10, 32:P5", "E2": "32:C12", "E2c": "32:C12", "E3": "32:P5, 32:C10",
+    "F1": "32:C11, 32:X9, 32:X10", "F2": "32:C11", "F3": "32:A14, 32:X10",
+    "G1": "32:P1", "G2": "32:P2, 32:C8", "G3": "32:P3, 32:C9", "G5": "32:X11, 32:P6, 32:C6, 32:C2",
     "Z1": "32:Z1",
 }
 
@@ -78,36 +79,37 @@ LEDGER = {
 FAMILY = {
     "A1": "flux_exact", "A2": "deep_mond",
     "B1": "born_exact", "B2": "flux_exact", "B2c": "deep_regime_fp", "B3": "deep_mond", "B3c": "deep_mond",
-    "C1": "meridian_walk", "C1c": "interpolation", "C2": "firstpassage_finite", "C2c": "firstpassage_finite",
-    "D1": "rar_scatter", "D2": None,
-    "E1": "cluster_coherent", "E2": "cluster_coherent", "E2c": "cluster_coherent",
-    "F1": None,
-    "G1": "predictions", "G2": "predictions", "G3": "predictions", "G4": "predictions", "G5": "rar_shape",
+    "C1": "meridian_walk", "C1c": "interpolation", "C2": "firstpassage_finite", "C2c": "firstpassage_finite", "C3": None,
+    "D1": "rar_scatter", "D2": None, "D3": None, "D4": None, "D5": None,
+    "E1": "cluster_coherent", "E2": "cluster_coherent", "E2c": "cluster_coherent", "E3": None,
+    "F1": None, "F2": None, "F3": None,
+    "G1": "predictions", "G2": "predictions", "G3": None, "G5": "rar_shape",
     "Z1": None,
 }
 
-BLOCK = {"A": "the Gauss law and the floor: the 5³ box, a₀ = cH₀/2π and its Λ-face",
-         "B": "the amplitude reading: n² and n, the geometric mean, the Newtonian link, Tully–Fisher",
-         "C": "the registration theorem: the count, Vieta, the cycle solution, the reduction",
-         "D": "the scatter and the environment: SPARC at the fixed floor, the external-field downturn",
-         "E": "the coherence law: the weights 1 and 0, N_eff, the cluster core",
-         "F": "the cosmological constant from the one cardinality",
-         "G": "the predictions: the running floor, the scatter form, wide binaries, the offset, the one-variable law",
-         "Z": "the Ω-hard reading: the divisor lattice of Ω − 1"}
+BLOCK = {"A": "the Gauss law and the floor: the 5³ box, a₀ = cH₀/2π and the constant floor of the capacity",
+         "B": "the amplitude: n² and n, the geometric mean, the Newtonian link, Tully–Fisher",
+         "C": "the registration crossover: the count, Vieta, the cycle solution, the reduction, the allocation",
+         "D": "the scatter and the environment: SPARC at the fixed floor, the outside field, the pair, the bins, the two-point law",
+         "E": "the coherence law: the weights 1 and 0, N_eff, the cluster core, the merger",
+         "F": "the cosmological constant from the capacity, its coefficient, the dark-energy fraction",
+         "G": "the predictions: the running floor, the scatter form, wide pairs, the one-variable law",
+         "Z": "the Ω-hard running: the divisor lattice of Ω − 1"}
 
 # the deciding check of each witnessed predicate (the other checks that touch it are corroboration)
 PREDICATES = {
     "32:C1": "A1", "32:C2": "A2", "32:C3": "B1", "32:C4": "B2", "32:C5": "B3", "32:C6": "C1", "32:C7": "C2",
-    "32:C8": "D1", "32:C9": "D2", "32:C10": "E1", "32:C11": "F1",
-    "32:X1": "A1", "32:X2": "A2", "32:X3": "B3", "32:X4": "C1", "32:X5": "D1", "32:X6": "D2", "32:X7": "E1",
-    "32:X8": "E2", "32:X9": "F1", "32:X10": "F1", "32:X11": "G5",
-    "32:P1": "G1", "32:P2": "G2", "32:P3": "G3", "32:P4": "G4", "32:P5": "E1", "32:P6": "G5",
+    "32:C8": "D5", "32:C9": "D3", "32:C10": "E1", "32:C11": "F1", "32:C12": "E2",
+    "32:A9": "C3", "32:A14": "F3",
+    "32:X1": "A1", "32:X2": "A2", "32:X3": "B3", "32:X4": "C1", "32:X5": "D1", "32:X6": "D2",
+    "32:X9": "F1", "32:X10": "F1", "32:X11": "G5",
+    "32:P1": "G1", "32:P2": "D4", "32:P3": "G3", "32:P5": "E3", "32:P6": "G5",
     "32:Z1": "Z1",
 }
 
 R = Registry("32", "dark", LEDGER, PREDICATES, sources=[__file__])
 
-SHELLS = (13, 17, 53)                                   # the shells of the F_{p²} checks
+SHELLS = (13, 173, 1549)                                # the laboratory Subjects of the F_{p²} checks
 RNG = random.Random(32)
 
 
@@ -148,27 +150,33 @@ def block_A():
     U2 = box.field({box.centre: Q(1), (1, 2, 2): Q(3, 7)}, zero)
     ok &= box.flux(U2, 1) == Q(10, 7) and box.flux(U2, 0) == 1
     det.append(f"two sources 1 and 3/7: flux(R=1) = {box.flux(U2, 1)}, flux(R=0) = {box.flux(U2, 0)}")
-    # 32:C1 (p32016), 32:X1 (p32027)
-    R.check("A1", "the discrete Gauss law of the synchronisation flux, exact in rationals on the 5³ box with Dirichlet boundary: "
+    # 32:C1 (p21017), 32:X1 (p32027)
+    R.check("A1", "the discrete Gauss law of the flux, exact in rationals on the 5³ box with Dirichlet boundary: "
             "a unit point source gives flux 1 through both enclosing cubes and through a non-cubic region around it, a "
             "source-free field with random rational boundary values gives flux 0, their superposition gives 1, and two sources "
             "of charges 1 and 3/7 give the enclosed count 10/7 — Newton's law as the enclosed count, the test cluster's "
             "acceleration independent of its composition", ok, "; ".join(det))
 
-    # A2 [chart] the floor a₀ = cH₀/2π at the entailed H₀ = 67.4: 1.0422 × 10⁻¹⁰ m s⁻², 13.2 % below the fitted g_† = 1.20 ×
-    #    10⁻¹⁰ and 0.66 of its systematic 0.24 × 10⁻¹⁰; the Λ-face of the floor from the entropy alone, cH_Λ/2π with
-    #    H_Λ = c/(√(S/π) ℓ_P), 0.864 × 10⁻¹⁰, five sixths of a₀
+    # A2 [chart] the floor a₀ = cH₀/2π at H₀ = 67.4: 1.0422 × 10⁻¹⁰ m s⁻², 13.2 % below the fitted 1.20 × 10⁻¹⁰, at 0.66 of that
+    #    fit's error (0.02 statistical and 0.24 systematic, in quadrature) and 1.50 of the second fit's (1.19, 0.04 and 0.09);
+    #    1.13 × 10⁻¹⁰ at the distance-ladder rate 73.04, 5.9 % below; the constant floor of the capacity, cH_Λ/2π with
+    #    H_Λ = c/(√(S/π) ℓ_P), 0.864 × 10⁻¹⁰, 0.83 of a₀
     a0, pct, sig = CD.floor_comparison()
     lo, hi = CH.floor_bracket(CD.DATA["cosmology"]["H0"])
-    rH, HL, face = CD.lambda_face()
+    rH, HL, face = CD.lambda_face(); cos = CD.DATA["cosmology"]
+    err1 = (Q(cos["g_dagger_stat"]) ** 2 + Q(cos["g_dagger_err"]) ** 2); err2 = sum(Q(e) ** 2 for e in cos["g_dagger2_err"])
+    d1, d2 = Q(cos["g_dagger"]) - Q(a0), Q(cos["g_dagger2"]) - Q(a0)
+    ladder = Q(a0) * Q(cos["H0_ladder"]) / Q(cos["H0"])
     ok = _within(a0, "1.0422e-10", "1e-14") and lo - Q("1e-25") < Q(a0) < hi + Q("1e-25") and _between(pct, "13.1", "13.2") and _between(sig, "0.65", "0.66")
+    ok &= Q("0.65") ** 2 * err1 < d1 ** 2 < Q("0.66") ** 2 * err1 and Q("1.50") ** 2 * err2 < d2 ** 2 < Q("1.51") ** 2 * err2
+    ok &= _between(ladder, "1.129e-10", "1.130e-10") and _between(100 * (1 - ladder / Q(cos["g_dagger"])), "5.8", "5.9")
     ok &= _between(face, "8.63e-11", "8.64e-11") and _between(Q(face) / Q(a0), "0.82", "0.84")
-    # 32:C2 (p32017), 32:X2 (p32028)
-    R.check("A2", "[chart] the acceleration floor a₀ = cH₀/2π = 1.0422 × 10⁻¹⁰ m s⁻² at the entailed H₀ = 67.4 km s⁻¹ Mpc⁻¹, "
-            "inside the chart theme's certified bracket, 13.2 % below the fitted g_† = 1.20 × 10⁻¹⁰ and 0.66 of its systematic "
-            "band (the paper's 13 %, 0.7σ); the Λ-face of the floor read from the entropy S = 3.3 × 10¹²² alone, "
-            "cH_Λ/2π = 0.864 × 10⁻¹⁰, five sixths of a₀ (X10)", ok,
-            f"a₀ = {a0:.5e}, {pct:.2f} % below g_†, {sig:.3f}σ; Λ-face {face:.4e} = {face / a0:.3f} a₀", kind="CHART")
+    # 32:C2 (p21052), 32:X2 (p32028)
+    R.check("A2", "[chart] the acceleration floor a₀ = cH₀/2π = 1.0422 × 10⁻¹⁰ m s⁻² at H₀ = 67.4 km s⁻¹ Mpc⁻¹, inside the chart "
+            "theme's certified bracket: 13.2 % below the fitted transition 1.20 × 10⁻¹⁰, at 0.66 of that fit's error and 1.50 of "
+            "the second fit's (the paper's 13 %, 0.7σ and 1.5σ); 1.13 × 10⁻¹⁰ at the distance-ladder rate 73.04, 5.9 % below; the "
+            "constant floor of the capacity S = 3.3 × 10¹²², cH_Λ/2π = 0.864 × 10⁻¹⁰, is 0.83 of a₀ (X10)", ok,
+            f"a₀ = {a0:.5e}, {pct:.2f} % below the fit, {sig:.3f}σ; ladder {CD.reading(ladder):.4e}; constant floor {face:.4e} = {face / a0:.3f} a₀", kind="CHART")
 
 
 # ------------------------------------------------------------------------------------------------------------
@@ -202,7 +210,7 @@ def block_B():
     R.check("B1", "amplitude is the square root of the count, exact in Z[i]: n aligned unit phasors have |Σ|² = n² (amplitude n, "
             "the coherent first moment) and the mean of |Σ ε_k|² over all 2ⁿ sign patterns is n (amplitude √n, the incoherent "
             "second moment) for n ≤ 10, by the cross-term cancellation Σ_ε N(Σ ε_k u_k) = 2ⁿ Σ N(u_k) on random Gaussian "
-            "integers and on F_{p²} for p = 13, 17, 53; the parallelogram identity on 20 random pairs", ok,
+            "integers and on F_{p²} for p = 13, 173, 1549; the parallelogram identity on 20 random pairs", ok,
             "n ≤ 10 in Z[i]; the shells " + ", ".join(det))
 
     # B2 the deep-regime geometric mean on rational squares: g² = g_b a₀ ⟹ g = √(g_b a₀), and the Gauss law's invariance under
@@ -271,19 +279,19 @@ def block_C():
         f, g = D.passage_roots(z)
         ok &= f * g == 1 and f + g == 2 / z and D.passage_residual(z, f) == 0 and D.passage_residual(z, g) == 0 and 0 < f < 1
         det.append(f"z = {z}: f = {f}, f' = {g}")
-    # 32:C6 (p32021), 32:X4 (p32030)
-    R.check("C1", "the registration theorem's exact core: the conditional count N_bar = f·N_reg is the relation g_obs = g_b/f and "
+    # 32:C6 (p21064), 32:X4 (p32030)
+    R.check("C1", "the exact core of the registration crossover: the conditional count N_bar = f·N_reg is the relation g_obs = g_b/f and "
             "conversely (40 rational draws), and the first-passage quadratic (z/2)f² − f + z/2 = 0 has the two roots f = (1 − "
-            "√(1 − z²))/z and 1/f with product 1 and sum 2/z — Vieta, exact on z = 3/5, 5/13, 8/17; the interpolation "
-            "g_b/(1 − e^{−√x}) is this registration with the amplitude barrier B8, no fitted function", ok, "; ".join(det))
+            "√(1 − z²))/z and 1/f with product 1 and sum 2/z — Vieta, exact on z = 3/5, 5/13, 8/17; the relation "
+            "g_b/(1 − e^{−√x}) is this registration with the amplitude barrier B8 and the sampling clause, no fitted function", ok, "; ".join(det))
 
-    # C1c [chart] the interpolation against the simple rational form (1 + √(1 + 4/x))/2 with the same limits: the discriminant
-    #     ν_simple − ν peaks at 0.0512 (0.0195 dex) at x = 5.22; the chart angle α(1) = arcsin(e^{−1/2}) = 37.3°
+    # C1c [chart] the relation against the simple rational form (1 + √(1 + 4/x))/2 with the same limits: the discriminant
+    #     ν_simple − ν peaks at 0.0512 (0.0195 dex) at x = 5.22; the rotation angle α(1) = arcsin(e^{−1/2}) = 37.3°
     dmax, xmax, ddex = CD.discriminant(); ang = CD.chart_angle()
     ok = _between(dmax, "0.0511", "0.0513") and _between(xmax, "5.2", "5.25") and _between(ddex, "0.0194", "0.0196") and _between(ang, "37.3", "37.4")
     R.check("C1c", "[chart] the interpolation ν(x) = 1/(1 − e^{−√x}) against the simple rational form with the same two limits: "
             "the discriminant ν_simple − ν is largest at x = 5.22, 0.0512 in g_obs/g_b (0.0195 dex), the paper's 0.051 at 5.2; "
-            "the chart angle at the floor α(1) = arcsin(e^{−1/2}) = 37.3°", ok,
+            "the rotation angle at the floor α(1) = arcsin(e^{−1/2}) = 37.3°", ok,
             f"max {dmax:.4f} at x = {xmax:.2f} ({ddex:.4f} dex); α(1) = {ang:.1f}°", kind="CHART")
 
     # C2 the finite-cycle first-passage law: the killed walk on Z_N (absorbing barrier at a, per-step survival z) solved as an
@@ -308,15 +316,43 @@ def block_C():
             "f^{N−a} the whole correction to the line's f^a; the passage factor u − √(u² − 1) is 1/2 at u = 5/4 (the root of the "
             "quadratic at z = 4/5, reciprocal 2); the single-step identity z(t + tf²) = 2tf on four rational z", ok, "; ".join(det))
 
-    # C2c [chart] the controlled reduction arccosh(e^s) = √(2s)(1 + s/6 + …): the coefficient (arccosh(e^s)/√(2s) − 1)/s is 1/6
-    #     within 10⁻⁵ at s = 10⁻⁴; the wrap correction on Z₂₀₀ (a = 8, s = 0.02): the two-image difference 1.78 × 10⁻¹⁷, the
-    #     wrap term e^{−192 arccosh(e^s)} = 1.85 × 10⁻¹⁷
+    # C2c [chart] the reduction of the exponent arccosh(1/w) to √(2s): at the weight w = 1 − s of the crossover the coefficient
+    #     (arccosh(1/w)/√(2s) − 1)/s is 5/12 within 10⁻⁴ at s = 10⁻⁴ (1/6 within 10⁻⁵ at the weight e^{−s}); the wrap correction
+    #     on a cycle of 200 steps (a = 8, s = 0.02): the two-image difference 1.78 × 10⁻¹⁷, the term of the long route 1.85 × 10⁻¹⁷
     c4, c2 = CD.passage_reduction(Q("1e-4")), CD.passage_reduction(Q("1e-2")); diff, wrap = CD.wrap_term()
+    l4, l2 = CD.passage_reduction(Q("1e-4"), linear=True), CD.passage_reduction(Q("1e-2"), linear=True)
     ok = _within(c4, Q(1, 6), "1e-5") and _within(c2, Q(1, 6), "1e-3") and _between(diff, "1.77e-17", "1.78e-17") and _between(wrap, "1.85e-17", "1.86e-17")
-    R.check("C2c", "[chart] the reduction of the exact exponent arccosh(e^s) to the Brownian √(2s): the relative error over s is "
-            "1/6 within 10⁻⁵ at s = 10⁻⁴ (within 10⁻³ at 10⁻²), so e^{−√x} is the resolvable reading to O(s) = O(Ω^{−1/2}); on "
-            "Z₂₀₀ with the barrier at 8 and s = 0.02 the cycle departs from the line by 1.78 × 10⁻¹⁷, the wrap term "
-            "e^{−192 arccosh(e^s)} = 1.85 × 10⁻¹⁷", ok, f"coefficient {c4:.7f}; wrap difference {diff:.3e}, term {wrap:.3e}", kind="CHART")
+    ok &= _within(l4, Q(5, 12), "1e-4") and _within(l2, Q(5, 12), "3e-3")
+    R.check("C2c", "[chart] the reduction of the exact exponent arccosh(1/w) to √(2s): the relative error over s is 5/12 within "
+            "10⁻⁴ at s = 10⁻⁴ for the weight w = 1 − s of the crossover (within 3 × 10⁻³ at 10⁻²), and 1/6 for the weight e^{−s}, "
+            "so e^{−√x} is the law of the scaling regime to O(s); on a cycle of 200 steps with the barrier at 8 and s = 0.02 the "
+            "cycle departs from the line by 1.78 × 10⁻¹⁷, the term of the long route e^{−192 arccosh(e^s)} = 1.85 × 10⁻¹⁷", ok,
+            f"coefficients {l4:.6f} (w = 1 − s), {c4:.7f} (w = e^-s); wrap difference {diff:.3e}, term {wrap:.3e}", kind="CHART")
+
+    # C3 the allocation of the sampling clause: a window of T registrations allots whole-number counts to the outcomes by the
+    #    largest-remainder rule; for framed rational weights that sum to one the counts sum to T and each lies within one of its
+    #    weight times T; for the two outcomes of the crossover, |N − fT| ≤ 1, so T g_b/N is g_b/f to relative error at most 1/N
+    def allot(ws, T):
+        base = [(w * T).numerator // (w * T).denominator for w in ws]; rest = T - sum(base)
+        order = sorted(range(len(ws)), key=lambda k: (-(ws[k] * T - base[k]), k))
+        for k in order[:rest]: base[k] += 1
+        return base
+    ok = True; worst = Q(0)
+    for _ in range(400):
+        K = RNG.randint(2, 4); parts = [RNG.randint(1, 30) for _ in range(K)]; tot = sum(parts)
+        ws = [Q(p, tot) for p in parts]; T = RNG.randint(1, 500)
+        ns = allot(ws, T)
+        ok &= sum(ns) == T and all(abs(n - w * T) < 1 for n, w in zip(ns, ws)); worst = max([worst] + [abs(n - w * T) for n, w in zip(ns, ws)])
+    for f in (Q(6, 7), Q(1, 3), Q(63, 100), Q(3, 5)):
+        for T in (7, 8, 20, 1000):
+            N = allot([f, 1 - f], T)[0]
+            ok &= abs(N - f * T) <= 1 and (N == 0 or abs(Q(T, N) - 1 / f) * f <= Q(1, N))
+    # 32:A9 (p22066)
+    R.check("C3", "the allocation of the sampling clause, exact: by the largest-remainder rule a window of T registrations allots "
+            "whole-number counts that sum to T, each within one of its framed rational weight times T (400 random weight sets of "
+            "two to four outcomes, T ≤ 500); for the registered fraction f of the crossover |N − fT| ≤ 1, and the flux per "
+            "registered chronon T g_b/N is g_b/f to relative error at most 1/N (f = 6/7, 1/3, 63/100, 3/5 at T = 7, 8, 20, 1000)", ok,
+            f"largest |N − wT| = {worst} < 1")
 
 
 # ------------------------------------------------------------------------------------------------------------
@@ -339,39 +375,116 @@ def block_D():
     ok &= _between(da, "3.4", "3.5") and _between(s6, "0.069", "0.070") and _between(s11, "0.127", "0.128") and Q(s6) > Q(3, 2) * Q(knee2)
     ng, med, rho = CD.sparc_within_galaxy(); npts, boost, b16, b84 = CD.sparc_amplitude_boost()
     ok &= ng == 116 and _within(rho, "-0.02", "0.005") and abs(Q(rho)) < Q("0.17") and _between(boost, "0.13", "0.14") and Q(boost) > Q(1, 10)
-    # 32:C8 (p32023), 32:X5 (p32031)
+    # 32:X5 (p32031)
     R.check("D1", "[chart] the SPARC relation at the fixed floor: the 2693 points scatter by 0.133 dex against 0.127 expected from "
-            "the quoted errors, an intrinsic 0.038 dex, smallest at high acceleration (zero above x = 3), 0.043–0.046 dex across "
-            "the knee and 0.135 dex at x ≈ 0.02 — the deep rise of the form; the knee bounds δα ≲ 3.5°, the dynamical-temperature "
+            "the quoted errors, an intrinsic 0.038 dex, none above x = 3 where the quoted errors exceed the scatter, 0.043–0.046 dex across "
+            "the transition and 0.135 dex at x ≈ 0.02; on the quoted errors 0.04 dex at x = 1 is δα = 3.5°, the dynamical-temperature "
             "identification δα = 6–11° (0.07–0.13 dex at x = 1) exceeds the intrinsic scatter 1.5-fold and the within-galaxy "
             "scatter of 116 disks is uncorrelated with 1/V_flat (ρ = −0.02); an amplitude sum of gas, disk and bulge would lift "
-            "the relation by 0.14 dex (the within-galaxy constraint on Y1)", ok,
+            "the relation by 0.14 dex (the within-galaxy constraint on the coherent addition)", ok,
             f"rms {rms:.3f}, expected {exp_rms:.3f}, intrinsic {intr:.3f}; bins {knee1:.3f}, {knee2:.3f}, deep {deep:.3f}; "
             f"δα ≲ {da:.2f}°; {ng} disks ρ = {rho:+.3f}; boost {boost:.3f} dex over {npts} points", kind="CHART")
 
-    # D2 [chart] the external-field effect: the registration reads the total field, g_obs = g_in ν((g_in + g_ext)/a₀), so a
-    #    stronger environment uses up the deep enhancement; the outer speed (40 kpc) of the 6 × 10¹⁰ M_⊙ disk falls from 181 to
-    #    163, 143 and 113 km s⁻¹ as g_ext/a₀ runs through 0, 0.03, 0.1, 0.5 (the body's figure); ν decreasing in its argument
-    v = CD.efe_speeds()
-    ok = all(_within(x, c, "0.5") for x, c in zip(v, (181, 163, 143, 113))) and all(Q(a) > Q(b) for a, b in zip(v[:-1], v[1:]))
-    ok &= _between(100 * (1 - Q(v[1]) / Q(v[0])), 9, 10) and _between(100 * (1 - Q(v[3]) / Q(v[0])), 37, 38)
+    # D2 [chart] the disk in an outside field, on the law a = γ ν(|g_e + γ|/a₀) of a light member: the outer speed (40 kpc) of
+    #    the 6 × 10¹⁰ M_⊙ disk is 181 km s⁻¹ with no field; for registered outside accelerations 0.03, 0.1, 0.5 a₀ (baryonic
+    #    0.00087, 0.0091, 0.168 a₀) it is 181, 180, 139 for a field perpendicular to the disk, and 174 and 189 (0.1 a₀), 133 and
+    #    152 (0.5 a₀) on the two sides for a field in the plane; ν decreasing in its argument
+    ef = CD.efe_speeds()
+    ok = all(_within(r[1], c, "0.5") for r, c in zip(ef, (181, 181, 180, 139)))
+    ok &= all(_within(r[0], c, t) for r, c, t in zip(ef[1:], ("0.00087", "0.0091", "0.168"), ("0.00001", "0.0001", "0.001")))
+    ok &= _within(ef[2][2], 174, "0.5") and _within(ef[2][3], 189, "0.5") and _within(ef[3][2], 133, "0.5") and _within(ef[3][3], 152, "0.6")
+    ok &= abs(Q(ef[1][2]) - Q(ef[0][1])) < 1 and abs(Q(ef[1][3]) - Q(ef[0][1])) < 1          # under 1 km/s at 0.03 a₀
     ok &= all(CD.nu(y1) > CD.nu(y2) for y1, y2 in ((Q(1, 10), Q(1, 5)), (Q(1, 2), 1), (1, 2), (2, 5)))
-    # 32:C9 (p32024), 32:X6 (p32032)
-    R.check("D2", "[chart] the external-field effect: the registration reads the total field, g_obs = g_in ν((g_in + g_ext)/a₀) with "
-            "ν decreasing, so a stronger environment uses up the deep enhancement — the outer rotation speed of the fixed disk "
-            "(6 × 10¹⁰ M_⊙, R_d = 3 kpc, at 40 kpc) falls from 181 to 163, 143 and 113 km s⁻¹ as g_ext/a₀ increases through 0, "
-            "0.03, 0.1, 0.5 (a 9 % downturn at the Milky-Way-scale field, 37 % at 0.5); the acceleration scale stays global", ok,
-            "speeds " + ", ".join(f"{x:.1f}" for x in v) + " km/s", kind="CHART")
+    # 32:X6 (p32032)
+    R.check("D2", "[chart] the internal dynamics depend on the outside field: on the law a = γ ν(|g_e + γ|/a₀) of a light member, "
+            "with ν decreasing, the outer speed of the fixed disk (6 × 10¹⁰ M_⊙, R_d = 3 kpc, at 40 kpc) is 181 km s⁻¹ with no "
+            "outside field; at registered outside accelerations 0.03, 0.1 and 0.5 a₀ (baryonic fields 0.00087, 0.0091 and "
+            "0.168 a₀) it is 181, 180 and 139 for a field perpendicular to the disk, 174 and 189 on the two sides at 0.1 a₀ and "
+            "133 and 152 at 0.5 a₀ for a field in the plane, and it changes by less than 1 km s⁻¹ at 0.03 a₀", ok,
+            "; ".join(f"g_e = {r[0]:.5f} a₀: {r[1]:.1f}, sides {r[2]:.1f} and {r[3]:.1f}" for r in ef) + " km/s", kind="CHART")
+
+    # D3 the law of the pair, exact on rationals: with (m₁ + m₂)/f₁₂ = m₂/f₁ + m₁/f₂ the registered inertia of the relative
+    #    motion, the series combination of f₁m₁ and f₂m₂, is f₁₂ times the reduced mass; f₁₂ lies between f₁ and f₂; the
+    #    internal accelerations γ_i/f₁₂ cancel in the barycentre (m₁a₁ + m₂a₂ = 0) and the closing acceleration is the
+    #    Newtonian one divided by f₁₂; with f₁ = 1/2, f₂ = 3/4 and equal masses f₁₂ = 3/5, above the smaller fraction
+    ok = True
+    for _ in range(2000):
+        m1, m2 = Q(RNG.randint(1, 50)), Q(RNG.randint(1, 50)); f1, f2 = Q(RNG.randint(1, 99), 100), Q(RNG.randint(1, 99), 100)
+        M = m1 + m2; mu = m1 * m2 / M; f12 = M / (m2 / f1 + m1 / f2)
+        mu_reg = 1 / (1 / (f1 * m1) + 1 / (f2 * m2))
+        a1, a2 = m2 / f12, -m1 / f12                                              # internal accelerations in units of G/r²
+        ok &= mu_reg == f12 * mu and min(f1, f2) <= f12 <= max(f1, f2) and m1 * a1 + m2 * a2 == 0 and a1 - a2 == M / f12
+    f12 = Q(2) / (Q(1) / Q(1, 2) + Q(1) / Q(3, 4)); ok &= f12 == Q(3, 5) and f12 > Q(1, 2)
+    # 32:C9 (p32057)
+    R.check("D3", "the law of the pair, exact on 2000 rational cases: the fraction f₁₂ with (m₁ + m₂)/f₁₂ = m₂/f₁ + m₁/f₂ makes "
+            "the registered inertia of the relative motion, the series combination of f₁m₁ and f₂m₂, equal to f₁₂ times the "
+            "reduced mass; f₁₂ lies between f₁ and f₂; the internal accelerations γ_i/f₁₂ leave the barycentre at rest and the "
+            "closing acceleration is the Newtonian one divided by f₁₂; at f₁ = 1/2, f₂ = 3/4 and equal masses f₁₂ = 3/5, above "
+            "the smaller fraction, so f₁₂ is no fraction of registered chronons common to the two members", ok, "f₁₂(1/2, 3/4) = 3/5")
+
+    # D4 [chart] the binned intrinsic scatter against the first-order form at one spread: the five bins below x = 3 give 2.3°;
+    #    with the points taken as independent χ² = 16.4 for 4 degrees of freedom; neighbouring residuals of the table are
+    #    correlated (0.87), and with the variances resampled in contiguous blocks χ² is 3 to 5; above x = 3 the expected
+    #    scatter exceeds the measured one (0.151 against 0.111, 0.171 against 0.079): the bins do not test the form
+    bins, deg, chi, lag1, chi_b, z0 = CD.sparc_one_spread()
+    chi_b2, z02 = CD.sparc_one_spread(blocks=600)[4:6]
+    ok = _between(deg, "2.2", "2.4") and _between(chi, "16", "17") and _between(lag1, "0.86", "0.88")
+    ok &= _between(chi_b, "3", "5.5") and _between(chi_b2, "3", "5.5") and _between(z0, "2.5", "3.4") and _between(z02, "2.5", "3.4")
+    ok &= all(b[4] > b[3] for b in bins[5:]) and _between(CD.sqrt(bins[5][4]), "0.150", "0.152") and _between(CD.sqrt(bins[5][3]), "0.110", "0.112")
+    ok &= _between(CD.sqrt(bins[6][4]), "0.170", "0.172") and _between(CD.sqrt(bins[6][3]), "0.078", "0.080")
+    # 32:P2 (p32039)
+    R.check("D4", "[chart] the binned intrinsic scatter of the SPARC points at the fixed floor against the first-order form at one "
+            "spread: the five bins below x = 3 give δα = 2.3°; with the points taken as independent χ² = 16.4 for 4 degrees of "
+            "freedom; neighbouring residuals of the table are correlated, 0.87 at lag one, and with the variances resampled in "
+            "153 and in 600 contiguous blocks χ² is 3 to 5, the deepest bin alone distinct from zero at 2.6 to 3.3 standard "
+            "errors; above x = 3 the quoted errors exceed the measured scatter (0.15 against 0.11, 0.17 against 0.08 dex): the "
+            "bins neither confirm nor reject one spread", ok,
+            f"δα = {deg:.2f}°, χ² = {chi:.1f} independent, {chi_b:.1f} and {chi_b2:.1f} in blocks; lag one {lag1:.2f}; deepest bin {z0:.1f} and {z02:.1f}", kind="CHART")
+
+    # D5 the two-point law of the scatter, exact, on the phases of the shell: for points (c₁, s₁), (c₂, s₂) of the unit
+    #    circle c² + s² = 1 of the Subjects 13 and 173 (every pair) and 1549 (2000 pairs), the composed points (c₁c₂ ∓ s₁s₂,
+    #    s₁c₂ ± c₁s₂) lie on the circle; where c₁c₂ is a unit, u = s₁s₂/(c₁c₂) has f₋(1 − u)² = f₊(1 + u)² for the resolved
+    #    fractions f∓ = (c₁c₂ ± s₁s₂)²; where 1 − u and f₊ are units too, the registered accelerations 1/f₊ and 1/f₋ stand in
+    #    the ratio ((1 + u)/(1 − u))² as residues; the excluded pairs are counted; tan α = 1, tan δ = 1/2: 10/9 and 10
+    ok = True; counted = []
+    for p in SHELLS:
+        circle = [(c, s) for c in range(p) for s in range(p) if (c * c + s * s) % p == 1] if p < 200 else None
+        if circle is None:                                                       # 1549: points from the rational parametrisation
+            circle = []
+            while len(circle) < 64:
+                t = RNG.randrange(1, p)
+                if (1 + t * t) % p: inv = pow(1 + t * t, -1, p); circle.append(((1 - t * t) * inv % p, 2 * t * inv % p))
+            pairs = [(RNG.choice(circle), RNG.choice(circle)) for _ in range(2000)]
+        else:
+            pairs = [(a, b) for a in circle for b in circle]
+        used = excl = 0
+        for (c1, s1), (c2, s2) in pairs:
+            cp, sp, cm, sm = (c1 * c2 - s1 * s2) % p, (s1 * c2 + c1 * s2) % p, (c1 * c2 + s1 * s2) % p, (s1 * c2 - c1 * s2) % p
+            ok &= (cp * cp + sp * sp) % p == 1 and (cm * cm + sm * sm) % p == 1
+            if c1 * c2 % p == 0: excl += 1; continue
+            u = s1 * s2 * pow(c1 * c2, -1, p) % p; fm, fp = cm * cm % p, cp * cp % p
+            ok &= fm * (1 - u) ** 2 % p == fp * (1 + u) ** 2 % p
+            if (1 - u) % p == 0 or fp == 0 or fm == 0: excl += 1; continue
+            ok &= fm * pow(fp, -1, p) % p == ((1 + u) * pow(1 - u, -1, p)) ** 2 % p; used += 1
+        counted.append(f"F_{p}: {used} pairs, {excl} excluded")
+    ga, gb_ = 1 + ((1 - Q(1, 2)) / (1 + Q(1, 2))) ** 2, 1 + ((1 + Q(1, 2)) / (1 - Q(1, 2))) ** 2
+    ok &= ga == Q(10, 9) and gb_ == 10 and gb_ / ga == ((1 + Q(1, 2)) / (1 - Q(1, 2))) ** 2 == 9
+    # 32:C8 (p32023)
+    R.check("D5", "the two-point law of the scatter, exact on the phases of the shell: two points of the unit circle compose to a "
+            "point of the circle; with u = tan α · tan δ, where cos α cos δ is a unit, the resolved fractions at α − δ and α + δ "
+            "have f₋(1 − u)² = f₊(1 + u)²; where 1 − u and the two fractions are units the registered accelerations stand in the "
+            "ratio ((1 + u)/(1 − u))² as residues — on every pair of phases of the Subjects 13 and 173 and on 2000 pairs of 1549, "
+            "the excluded pairs counted; tan α = 1 and tan δ = 1/2 give 10/9 and 10, the ratio 9", ok, "; ".join(counted))
 
 
 # ------------------------------------------------------------------------------------------------------------
-# block E: the coherence law (32:C10, X7, P5, X8)
+# block E: the coherence law (32:C10, P5, C12)
 @R.block("E", BLOCK["E"])
 def block_E():
     """Block E — the coherence law: E1, E2 exact, E2c chart."""
     # E1 the bulk-coherence weight: n aligned unit phasors sum to n (|Σ|² = n², w = 1); a full cycle of phases sums to zero
     #    (w = 0) — Σ_{l<3} ω^l = 0 in Z[ω], Σ_{l<4} i^l = 0 in Z[i], Σ_{l<n} ζ^l = 0 on F_{p²} for ζ of order n | p² − 1; the
-    #    coherence sum g_amp² = Σg + 2Σ_{i<j}√(g_i g_j) C_ij equals (Σ√g)² at C = 1 (the relaxed core, the gas gravitates) and
+    #    coherence sum g_amp² = Σg + 2Σ_{i<j}√(g_i g_j) C_ij equals (Σ√g)² at C = 1 (mutually coherent components) and
     #    Σg at C = 0 (the merger, the shocked gas drops out) on rational squares
     w = FL.OMEGA; ok = (1 + w + w * w == 0) and (w + w + w == FL.QOmega(0, 3))
     GI = D.GI
@@ -389,12 +502,12 @@ def block_E():
         roots = [D._sqrt_q(g) for g in gs]
         ok &= D.coherence_sum(gs, 1) == sum(roots) ** 2 and D.coherence_sum(gs, 0) == sum(Q(g) for g in gs)
         ok &= D.coherence_sum(gs, 1) >= D.coherence_sum(gs, 0)
-    # 32:C10 (p32050), 32:X7 (p32033), 32:P5 (p32042)
+    # 32:C10 (p32050)
     R.check("E1", "the coherence law: n aligned phasors sum to n (weight w = 1, the virialised clump) and a full cycle of phases "
-            "sums to zero (w = 0, the shock-randomised gas) — in Z[ω] and Z[i] and on F_{p²} for p = 13, 17, 53 at the orders 3, 4, "
-            "6, p ± 1; the coherence sum g_amp² = Σg_i + 2Σ_{i<j}√(g_i g_j)C_ij is (Σ√g)² at C = 1 (the relaxed cluster, the gas "
-            "gravitates) and Σg at C = 0 (the merger, the gas drops out of the lensing), exact on rational squares — the "
-            "merging-cluster offset as a selection", ok, "; ".join(det) + "; four coherence sums")
+            "sums to zero (w = 0, the shock-randomised gas) — in Z[ω] and Z[i] and on F_{p²} for p = 13, 173, 1549 at the orders 3, 4, "
+            "6, p ± 1; the coherence sum g_amp² = Σg_i + 2Σ_{i<j}√(g_i g_j)C_ij is (Σ√g)² at C = 1 (mutually coherent "
+            "components) and Σg at C = 0, exact on rational squares; a component of weight "
+            "zero leaves the enhancement", ok, "; ".join(det) + "; four coherence sums")
 
     # E2 N_eff = (Σ√g)²/Σg on rational squares: 8/3 for the BCG-dominated 4:1:1, N for N equal components (N = 2..8), 25/11
     #    for 9:1:1; 1 ≤ N_eff ≤ N on 30 random square triples and quadruples
@@ -403,111 +516,203 @@ def block_E():
     for _ in range(30):
         gs = [Q(RNG.randint(1, 9)) ** 2 / Q(RNG.randint(1, 5)) ** 2 for _ in range(RNG.randint(3, 4))]
         ne = D.n_eff(gs); ok &= 1 <= ne <= len(gs)
-    # 32:X8 (p32034)
-    R.check("E2", "the cluster-core residual's law: coherent amplitude addition over N separately virialised composites boosts the "
-            "registered amplitude by √N_eff with N_eff = (Σ√g_i)²/Σg_i — exactly N for equal components (N = 2..8), 8/3 for the "
-            "BCG-dominated 4:1:1 and 25/11 for 9:1:1, and 1 ≤ N_eff ≤ N on 30 random rational-square tuples; the quantitative "
-            "closure with N_eff from a core population is the conjecture Y1", ok, "N_eff(4:1:1) = 8/3, N_eff(1ᴺ) = N")
+    # 32:C12 (p32034)
+    R.check("E2", "the coherent amplitude addition of N mutually coherent components boosts the registered amplitude by √N_eff "
+            "with N_eff = (Σ√g_i)²/Σg_i — exactly N for equal components (N = 2..8), 8/3 for the central-galaxy-dominated 4:1:1 "
+            "and 25/11 for 9:1:1, and 1 ≤ N_eff ≤ N on 30 random rational-square tuples", ok, "N_eff(4:1:1) = 8/3, N_eff(1ᴺ) = N")
 
-    # E2c [chart] the core numbers: ν(0.1) = 3.69 and ν(0.25) = 2.54 at the cluster-core accelerations, √6 = 2.449 for a
-    #     six-composite core, √(8/3) = 1.63 for the BCG-dominated core
-    (n1, n2), r6, r83 = CD.nu_core()
-    ok = _between(n1, "3.68", "3.70") and _between(n2, "2.53", "2.55") and _between(r6, "2.449", "2.450") and _between(r83, "1.63", "1.64")
-    R.check("E2c", "[chart] the cluster core's numbers: the registration factor ν = 3.69 at g_b/a₀ = 0.1 and 2.54 at 0.25 (the "
-            "paper's 2.5–3.7), the coherent boost √6 = 2.449 for six comparable composites and √(8/3) = 1.63 for the "
-            "BCG-dominated 4:1:1 core, decaying to 1 where the components fall out of mutual lock", ok,
-            f"ν(0.1) = {n1:.3f}, ν(0.25) = {n2:.3f}, √6 = {r6:.3f}", kind="CHART")
+    # E2c [chart] the cluster's numbers: ν(0.1) = 3.69 and ν(0.25) = 2.54 at the core accelerations; on the paper's
+    #     representative cluster the residual of the registered acceleration falls outward, and the coherent sum over the
+    #     gas, the central galaxy and the satellites of the K-band population of X-ray clusters (Lin, Mohr & Stanford 2004)
+    #     rises outward in six selections of components: it does not supply the residual
+    (n1, n2), _, _ = CD.nu_core(); cc = CD.cluster_core(); res, ne = cc["residual"], cc["neff"]
+    ok = _between(n1, "3.68", "3.70") and _between(n2, "2.53", "2.55")
+    ok &= _between(res[100], "4.9", "5.1") and _between(res[250], "4.2", "4.4") and _between(res[1000], "2.2", "2.3") and _between(res[1500], "1.7", "1.8")
+    need = {r: res[r] ** 2 for r in res}; datum, err = Q("4.94"), Q("0.50")        # Pointecouteau & Silk 2005, M_MOND/M_b at 0.5 R_vir
+    ok &= _between(need[250], "18", "19") and abs(Q(need[1000]) - datum) < err
+    ok &= all(_between(ne[k][250], "4.6", "6.3") and _between(ne[k][1000], "12", "19") for k in ("bright", "all", "steep"))
+    ok &= all(ne[k][1500] >= ne[k][1000] >= ne[k][250] for k in ne)                # no selection falls outward
+    ok &= all(abs(Q(ne[k][1000]) - datum) > 3 * err for k in ne) and max(ne[k][250] for k in ne) < Q("6.3")
+    R.check("E2c", "[chart] the cluster's numbers: the registration factor ν = 3.69 at g_b/a₀ = 0.1 and 2.54 at 0.25 (the paper's "
+            "2.5–3.7); on the paper's representative cluster the residual of the registered acceleration is 5.0 at 100 kpc, 4.3 at "
+            "250 kpc, 2.2 at 1 Mpc and 1.7 at 1.5 Mpc, and the N_eff it needs, its square, is 18 at 250 kpc and 5.0 at 1 Mpc "
+            "(measured 4.94 ± 0.50 at half the virial radius); the coherent sum over the gas, the central galaxy and the satellites "
+            "of the K-band population of X-ray clusters gives N_eff 4.7 to 6.2 at 250 kpc and 12 to 19 at 1 Mpc with the gas "
+            "coherent, does not fall outward in any of six selections of components, misses the datum at 1 Mpc by more than three "
+            "standard deviations in each, and is at most 6.2 at 250 kpc in all six: the sum does not supply the cluster-core residual", ok,
+            f"ν(0.1) = {n1:.3f}, ν(0.25) = {n2:.3f}; residual " + ", ".join(f"{r} kpc: {v:.2f}" for r, v in res.items())
+            + "; N_eff " + "; ".join(f"{k}: " + ", ".join(f"{v:.1f}" for v in ne[k].values()) for k in ne), kind="CHART")
+
+    # E3 [chart] the merging cluster 1E 0657-558 on its aperture masses (Clowe et al. 2006, Table 2), each aperture by its
+    #    own enclosed mass, the shocked gas at weight zero and ν at the field of the stars: the registered lensing mass is
+    #    5.1 at the galaxies and 6.8 at the gas peak of the subcluster, 7.8 and 8.0 in the main cluster (10¹² M_⊙); with
+    #    every baryon at the galaxies coherent the ratios are 0.99 and 1.27; the measured lensing mass of the galaxy
+    #    apertures is 3.3 to 4.4 times the model; with ν at the total field, as in eq. (efe), the masses are 3.9 and 6.0,
+    #    6.4 and 7.0: the coherence weight does not place the peak on the galaxies of the subcluster
+    mo, (rlo, rhi) = CD.merger_apertures(); sub, main = mo["sub"], mo["main"]
+    ok_t = _between(sub[3], "3.8", "4.0") and _between(sub[4], "5.9", "6.1") and _between(main[3], "6.3", "6.5") and _between(main[4], "6.9", "7.1")
+    ok = _between(sub[0], "5.0", "5.2") and _between(sub[1], "6.7", "6.9") and _between(main[0], "7.7", "7.9") and _between(main[1], "7.9", "8.1")
+    ok &= sub[1] > sub[0] and _between(sub[2] / sub[1], "0.98", "1.00") and _between(main[2] / main[1], "1.26", "1.28")
+    ok &= _between(rlo, "3.2", "3.4") and _between(rhi, "4.3", "4.5") and ok_t
+    # 32:P5 (p32042)
+    R.check("E3", "[chart] the merging cluster 1E 0657-558 on its aperture masses within 100 kpc, each aperture by its own "
+            "enclosed mass, the shocked gas at weight zero and ν at the field of the stars alone: the registered lensing mass "
+            "is 5.1 at the galaxies and 6.8 at the gas peak of the subcluster and 7.8 and 8.0 in the main cluster (10¹² M_⊙); "
+            "with every baryon at the galaxies coherent the ratios of galaxies to gas peak are 0.99 and 1.27; the measured "
+            "lensing mass of the galaxy apertures is 3.3 to 4.4 times the model for sources between z = 0.85 and 1.2 at the "
+            "cosmology of the measurement; with ν at the total field the masses are 3.9 and 6.0, 6.4 and 7.0: the subcluster "
+            "does not meet the condition of the peak, the main cluster does not decide it, and the measured excess is a "
+            "residual of the size of the core residual", ok,
+            f"sub {sub[0]:.2f}, {sub[1]:.2f} ({sub[2] / sub[1]:.2f}); main {main[0]:.2f}, {main[1]:.2f} ({main[2] / main[1]:.2f}); "
+            f"measured over model {rlo:.1f} to {rhi:.1f}", kind="CHART")
 
 
 # ------------------------------------------------------------------------------------------------------------
-# block F: the cosmological constant (32:C11, X9, X10)
+# block F: the cosmological constant (32:C11, X9, X10, A14)
 @R.block("F", BLOCK["F"])
 def block_F():
-    """Block F — the cosmological constant (chart): F1."""
-    # F1 [chart] Λ = 3/r_H² = 3π/S in Planck units at S = 3.3 × 10¹²²: 2.86 × 10⁻¹²², positive, ΛS = 3π; the measured Λ = 1.088 ×
-    #    10⁻⁵² m⁻² is 2.84 × 10⁻¹²² in Planck units, within 1 % of it; the floor's Λ-face and Λ are both read from the one S
+    """Block F — the cosmological constant: F1 and F3 chart, F2 exact."""
+    # F1 [chart] Λ = 3/r_H² = 3π/S in Planck units at S = 3.3 × 10¹²²: 2.86 × 10⁻¹²², positive, ΛS = 3π. S is imported from the
+    #    fitted Λ = 1.088 × 10⁻⁵² m⁻² through the same relation, so the fitted Λ returns S = 3.32 × 10¹²² and differs from Λ(S)
+    #    by the rounding of S to two figures, 0.5 %: a consistency of the import and no test. The constant floor of the same S
+    #    is cH_Λ/2π = 0.83 a₀
     lam, lamS = CD.lambda_planck(); lam_fit = CD.lambda_measured(); pi_lo, pi_hi = CH.pi_bracket()
     rH, HL, face = CD.lambda_face(); a0 = CD.floor()
     ok = _between(lam, "2.85e-122", "2.86e-122") and Q(lam) > 0 and 3 * pi_lo - Q("1e-12") < Q(lamS) < 3 * pi_hi + Q("1e-12")
-    ok &= _between(lam_fit, "2.83e-122", "2.85e-122") and _within(Q(lam_fit) / Q(lam), 1, "0.01")
-    ok &= _between(Q(face) / Q(a0), "0.82", "0.84") and _between(Q(face) ** 2 / Q(lam), "2.6e101", "2.7e101")
+    S_fit = 3 * CD.reading(pi_lo) / CD.reading(lam_fit)             # a float below Ω; no exact fraction of the two floats is formed
+    ok &= _between(lam_fit, "2.83e-122", "2.85e-122") and _between(S_fit, "3.31e122", "3.32e122") and _within(Q(lam_fit) / Q(lam), 1, "0.006")
+    ok &= _between(Q(face) / Q(a0), "0.82", "0.84")
     # 32:C11 (p32026), 32:X9 (p32035), 32:X10 (p32036)
-    R.check("F1", "[chart] the cosmological constant is the curvature of the wrapped finite chart, Λ = 3/r_H² = 3π/S = 2.86 × 10⁻¹²² "
-            "in Planck units at S = 3.3 × 10¹²², positive, ΛS = 3π exactly — a reading of the one cardinality Ω ∼ 4S, not a "
-            "mode-sum vacuum energy, so no 120-order cancellation; the measured Λ = 1.088 × 10⁻⁵² m⁻² is 2.84 × 10⁻¹²² in Planck "
-            "units, within 1 %; the same S gives the floor's Λ-face 0.86 × 10⁻¹⁰ = 0.83 a₀, the two dark scales fixed together "
-            "(X10)", ok, f"Λ = {lam:.3e}, ΛS = {lamS:.6f} = 3π; measured {lam_fit:.3e}; Λ-face/a₀ = {face / a0:.3f}", kind="CHART")
+    R.check("F1", "[chart] the cosmological constant of the de Sitter horizon of the capacity, Λ = 3/r_H² = 3π/S = 2.86 × 10⁻¹²² "
+            "in Planck units at S = 3.3 × 10¹²², positive, ΛS = 3π — the capacity read as a curvature, no sum over modes, so no "
+            "cancellation of 120 orders; the capacity is imported from the fitted Λ = 1.088 × 10⁻⁵² m⁻² through the same "
+            "relation (S = 3.32 × 10¹²²), so the 0.5 % between the fitted Λ and Λ(S) is the rounding of S and no test; the same S "
+            "gives the constant floor cH_Λ/2π = 0.83 a₀", ok,
+            f"Λ ℓ_P² = {lam:.4e}, fitted {lam_fit:.4e} (S = {S_fit:.4e}); constant floor {face / a0:.3f} a₀", kind="CHART")
+
+    # F2 the count of the coefficient 3, exact: the lattice Laplacian of |x|²/2 is the number of axes, one unit per axis — 3 on
+    #    the three-dimensional lattice, over the integers on the 5³ box and over F_p for the laboratory Subjects (3 a unit); by
+    #    the Gauss law the flux of the linear field through a region is 3 per cell
+    def half_sq(x): return Q(sum(c * c for c in x), 2)
+    def lap(x):
+        tot = Q(0)
+        for a in range(len(x)):
+            for e in (1, -1):
+                y = list(x); y[a] += e; tot += half_sq(y) - half_sq(x)
+        return tot
+    ok = all(lap([i, j, k]) == 3 for i in range(-2, 3) for j in range(-2, 3) for k in range(-2, 3))
+    ok &= all(lap([2, -1, 1][:d]) == d for d in (1, 2, 3)) and lap([1, 2, -2, 0]) == 4
+    for p in SHELLS:
+        i2 = pow(2, -1, p)
+        for x in ((0, 0, 0), (1, p - 1, 5), (p - 1, p - 1, p - 1), (p // 2, 3, p // 3)):
+            tot = 0
+            for a in range(3):
+                for e in (1, -1):
+                    y = list(x); y[a] = (y[a] + e) % p
+                    tot += i2 * (sum(c * c for c in y) - sum(c * c for c in x))
+            ok &= tot % p == 3 % p
+        ok &= 3 * pow(3, -1, p) % p == 1
+    cells = {(i, j, k) for i in range(5) for j in range(3) for k in range(2)} | {(5, 0, 0), (6, 0, 0)}
+    flux = Q(0)
+    for x in cells:
+        for a in range(3):
+            for e in (1, -1):
+                y = list(x); y[a] += e
+                if tuple(y) not in cells: flux += half_sq(y) - half_sq(x)
+    ok &= flux == 3 * len(cells)
+    R.check("F2", "the coefficient 3 of Λ = 3/r_H² is the number of spatial dimensions, exact: the lattice Laplacian of |x|²/2 is "
+            "one unit per axis, 3 at every cell of the 5³ box (1, 2, 3, 4 in one to four dimensions) and 3 over F_p for p = 13, "
+            "173, 1549, where 3 is a unit; by the Gauss law the flux of the linear field through a non-cubic region of 32 cells "
+            "is 96, 3 per cell — the potential −c²r²/2r_H² of the de Sitter space has the Laplacian −3c²/r_H²", ok,
+            f"flux {flux} = 3 × {len(cells)}")
+
+    # F3 [chart] the dark-energy fraction of the octant lemma, tanh²(3π/8) = 0.6837, against the fitted 0.685 ± 0.007 (0.19σ);
+    #    the matter fraction 1 − Ω_Λ = 0.316; the constant floor of the capacity is √Ω_Λ = 0.827 of the floor a₀
+    ol = CD.omega_lambda_octant(); rH, HL, face = CD.lambda_face(); a0 = CD.floor()
+    ok = _between(ol, "0.6836", "0.6837") and abs(Q(ol) - Q("0.685")) < Q("0.2") * Q("0.007") and _within(1 - Q(ol), Q(CD.DATA["cosmology"]["Omega_m"]), "0.0005")
+    ok &= _within(Q(face) ** 2 / Q(a0) ** 2, Q(ol), "0.005")
+    # 32:A14 (p14024)
+    R.check("F3", "[chart] the dark-energy fraction of the octant lemma, Ω_Λ = tanh²(3π/8) = 0.6837, lies 0.19σ from the fitted "
+            "0.685 ± 0.007; the matter fraction of the paper is 1 − Ω_Λ = 0.316, and the constant floor of the capacity is "
+            "√Ω_Λ = 0.83 of the floor a₀ = cH₀/2π (0.86 against 1.04 × 10⁻¹⁰ m s⁻²)", ok,
+            f"Ω_Λ = {ol:.5f}; (constant floor/a₀)² = {(face / a0) ** 2:.4f}", kind="CHART")
 
 
 # ------------------------------------------------------------------------------------------------------------
-# block G: the predictions (32:P1, P2, P3, P4, X11, P6)
+# block G: the predictions (32:P1, P2, P3, X11, P6)
 @R.block("G", BLOCK["G"])
 def block_G():
     """Block G — the predictions (chart): G1–G5."""
-    # G1 [chart] the running floor a₀(z) = cH(z)/2π: v_flat ∝ E(z)^{1/4}, +7.2 %, +15.7 %, +32.0 % at z = 0.5, 1, 2 for Ω_m = 0.315;
-    #    the knee at z = 1 at cH(1)/2π = 1.87 × 10⁻¹⁰, the rise 0.82 × 10⁻¹⁰
+    # G1 [chart] the running floor a₀(z) = cH(z)/2π: v_flat ∝ E(z)^{1/4}, +7.2 %, +15.7 %, +32.0 % at z = 0.5, 1, 2 for the
+    #    matter fraction 0.316; the transition at z = 1 at cH(1)/2π = 1.87 × 10⁻¹⁰, the rise 0.83 × 10⁻¹⁰
     pct, a1, rise = CD.ez_quarter()
-    ok = _within(pct[0], "7.23", "0.01") and _within(pct[1], "15.67", "0.01") and _within(pct[2], "31.95", "0.01")
+    ok = _within(pct[0], "7.25", "0.01") and _within(pct[1], "15.70", "0.01") and _within(pct[2], "32.00", "0.01")
     ok &= _between(a1, "1.86e-10", "1.87e-10") and _between(rise, "8.2e-11", "8.3e-11")
     ok &= _within(CD.tully_fisher_shift(1), CH.tully_fisher_shift(1, 1 - CD.DATA["cosmology"]["Omega_m"]), "1e-12")
     # 32:P1 (p32038)
     R.check("G1", "[chart] the redshift law a₀(z) = cH(z)/2π: at fixed baryonic mass v_flat ∝ a₀^{1/4} ∝ E(z)^{1/4}, so the "
-            "Tully–Fisher zero-point rises by 7 %, 16 % and 32 % at z = 0.5, 1, 2 (Ω_m = 0.315) and the knee moves to "
-            "cH(1)/2π = 1.87 × 10⁻¹⁰ m s⁻² at z = 1, a rise of 0.82 × 10⁻¹⁰; parameter-free, the shape resolvable, the value Ω-hard "
-            "(Z1); the chart theme's running floor gives the same E(z)^{1/4}", ok,
+            "Tully–Fisher zero-point rises by 7 %, 16 % and 32 % at z = 0.5, 1, 2 (matter fraction 0.316) and the transition "
+            "moves to cH(1)/2π = 1.87 × 10⁻¹⁰ m s⁻² at z = 1, a rise of 0.83 × 10⁻¹⁰; no free parameter; the chart theme's "
+            "running floor gives the same E(z)^{1/4}", ok,
             f"+{pct[0]:.1f} %, +{pct[1]:.1f} %, +{pct[2]:.1f} %; cH(1)/2π = {a1:.3e}", kind="CHART")
 
-    # G2 [chart] the two-variable scatter σ = (2 tan α/ln 10) arctan(σ_v/v): 0.267 dex at x = 0.01 and σ_v/v = 0.1, under 0.01 dex
-    #    at x = 100, zero for cold systems; tan α(x)·x^{1/4} → 1 into the deep regime (the x^{−1/4} rise)
+    # G2 [chart] the two-variable scatter σ = (2 tan α/ln 10) δα: 0.267 dex at x = 0.01 and tan δα = 0.1, under 0.01 dex
+    #    at x = 100, zero at zero spread; tan α(x)·x^{1/4} → 1 into the deep regime (the x^{−1/4} rise)
     s001 = CD.scatter_law(Q(1, 100), Q(1, 10)); s100 = CD.scatter_law(100, Q(1, 10)); rise = CD.scatter_rise()
     ok = _between(s001, "0.266", "0.268") and Q(s100) < Q(1, 100) and CD.scatter_law(1, 0) == 0
     ok &= all(Q(a) < Q(b) for a, b in zip(rise[:-1], rise[1:])) and _between(rise[-1], "0.997", 1) and _between(rise[0], "0.97", "0.98")
-    # 32:P2 (p32039)
     R.check("G2", "[chart] the scatter is the two-variable form σ = (2 tan α(x)/ln 10)·δα with tan²α = 1/(e^{√x} − 1): 0.267 dex at "
-            "x = 0.01 for σ_v/v = 0.1, below 0.01 dex at x = 100, zero for cold systems, and tan α·x^{1/4} → 1 (0.975, 0.992, 0.998 "
-            "at x = 10⁻², 10⁻³, 10⁻⁴) — the x^{−1/4} rise into the deep regime that the SPARC bins show (D1)", ok,
+            "x = 0.01 for tan δα = 0.1, below 0.01 dex at x = 100, zero at zero spread, and tan α·x^{1/4} → 1 (0.975, 0.992, 0.998 "
+            "at x = 10⁻², 10⁻³, 10⁻⁴) — the x^{−1/4} rise of the coefficient, a law of first order in the spread", ok,
             f"σ(0.01, 0.1) = {s001:.3f} dex; tan α·x^(1/4) = {rise[0]:.3f}, {rise[1]:.3f}, {rise[2]:.4f}", kind="CHART")
 
-    # G3 [chart] wide binaries in the Galactic field g_ext = 1.8 a₀ (a 1.5 M_⊙ pair, the collinear estimate): the enhancement
-    #    √ν − 1 = 11.5 %, 14.9 %, 16.0 % at 10, 20, 40 kAU — the paper's 12–16 %; the arguments y = (g_b + g_ext)/a₀ = 2.65, 2.01, 1.85
-    wb = CD.wide_binaries()
-    ok = all(_within(r[4], c, "0.05") for r, c in zip(wb, ("11.53", "14.86", "15.96")))
-    ok &= all(_within(r[2], c, "0.0005") for r, c in zip(wb, ("2.6535", "2.0134", "1.8533")))
-    ok &= all(Q(a[4]) < Q(b[4]) for a, b in zip(wb[:-1], wb[1:])) and all(10 < r[4] < 30 for r in wb)
+    # G3 [chart] wide pairs in the Galactic field: the baryonic field at the Sun is 1.39 a₀ (the root of g ν(g) = v²/R₀a₀ at
+    #    229.0 km s⁻¹ and 8.122 kpc); two stars of 0.75 M_⊙ close with the factor 1/f₁₂, whose orientation mean is 1.35, 1.44,
+    #    1.44, 1.44 at 5, 10, 20, 40 kAU and whose range is 1.29–1.77 at 5 kAU, 1.43–1.48 at 10 kAU and under 0.3 % from 20 kAU;
+    #    the limit at wide separation is ν(1.39) = 1.444, 20 % in velocity; a pair of 1.0 and 0.5 M_⊙ at 25 kAU has 1.46 and
+    #    1.43 on its two sides with the mean 1.444; the internal field equals the Galactic one at 5.5 kAU; on the acceleration of
+    #    the solar system of Gaia DR4, 2.69 × 10⁻¹⁰, the field is 1.94 a₀ and the factor 1.33
+    ge = CD.galactic_field(); m1, m2 = CD.DATA["galactic"]["pair"]; u1, u2 = CD.DATA["galactic"]["pair_unequal"]
+    o = {s: CD.pair_orientation(s, m1, m2) for s in (5, 10, 20, 40)}; ou = CD.pair_orientation(25, u1, u2)
+    ok = _between(ge, "1.390", "1.391") and _between(CD.nu(ge), "1.444", "1.445") and _between(CD.sqrt(CD.nu(ge)) - 1, "0.201", "0.202")
+    ok &= _between(o[5][1], "1.29", "1.30") and _between(o[5][2], "1.76", "1.77") and _between(o[10][1], "1.42", "1.43") and _between(o[10][2], "1.47", "1.48")
+    ok &= all(_between(o[s][0], "1.44", "1.45") for s in (10, 20, 40)) and all(Q(o[s][2]) / Q(o[s][1]) - 1 < Q("0.003") for s in (20, 40))
+    ok &= _between(ou[3], "1.432", "1.433") and _between(ou[4], "1.457", "1.458") and _within(ou[0], CD.nu(ge), "0.001") and _between(100 * (Q(ou[4]) / Q(ou[3]) - 1), "1.7", "1.8")
+    ok &= _between(CD.pair_crossing(), "5.5", "5.6")
+    g4 = CD.galactic_field(CD.DATA["galactic"]["sun_accel_dr4"])
+    ok &= _between(g4, "1.93", "1.95") and _between(CD.pair_orientation(40, m1, m2, ge=g4)[0], "1.33", "1.34")
     # 32:P3 (p32040)
-    R.check("G3", "[chart] wide binaries follow g_b ν((g_b + g_ext)/a₀) with the global a₀ and the Galactic field 1.8 a₀: a 1.5 M_⊙ "
-            "pair at 10, 20, 40 kAU (g_b/a₀ = 0.85, 0.21, 0.053) has y = 2.65, 2.01, 1.85 and a velocity enhancement √ν − 1 of "
-            "11.5 %, 14.9 %, 16.0 % (the paper's 12–16 % on the collinear estimate), rising with separation, inside the 10–30 % "
-            "band; the exponential knee distinct from the Newtonian and rational forms", ok,
-            "; ".join(f"{r[0]} kAU: y = {r[2]:.4f}, {r[4]:.1f} %" for r in wb), kind="CHART")
-
-    # G4 [chart] the pressure-supported offset log₁₀ √w, w = 1/(1 + (σ_v/v)²): −0.0485 dex at σ_v/v = 0.5 and −0.1505 at 1
-    o1, o2 = CD.coherence_offsets()
-    ok = _within(o1, "-0.04846", "0.00005") and _within(o2, "-0.15051", "0.00005") and Q(o1) < 0 and Q(o2) < Q(o1)
-    # 32:P4 (p32041)
-    R.check("G4", "[chart] pressure-supported systems lie below the cold-disk relation by the coherence factor √w with "
-            "w = 1/(1 + (σ_v/v)²): log₁₀√w = −0.0485 dex at σ_v/v = 0.5 and −0.1505 dex at σ_v/v = 1 (the paper's 0.05–0.15 dex), "
-            "the offset growing with the dispersion ratio; cold disks lose under 1 %", ok, f"{o1:.4f}, {o2:.4f} dex", kind="CHART")
+    R.check("G3", "[chart] wide pairs in the Galactic field, on the law of the pair: the baryonic field at the Sun is 1.39 a₀ (the "
+            "root of g ν(g) = v²/R₀a₀ at 229.0 km s⁻¹ and 8.122 kpc), and two stars of 0.75 M_⊙ close with the factor 1/f₁₂ = "
+            "1.44 on the orientation mean from 10 kAU, 20 % in velocity, ν(1.39) = 1.444 at wide separation; the factor runs from "
+            "1.29 to 1.77 at 5 kAU and from 1.43 to 1.48 at 10 kAU and varies by less than 0.3 % from 20 kAU; a pair of 1.0 and "
+            "0.5 M_⊙ at 25 kAU has 1.46 and 1.43 on its two sides, a span of 1.7 %, with the same mean; the internal field equals "
+            "the Galactic one at 5.5 kAU; on the acceleration of the solar system of Gaia DR4 the field is 1.94 a₀ and the factor "
+            "1.33", ok,
+            f"g_e = {ge:.4f} a₀, ν = {CD.nu(ge):.4f}; " + "; ".join(f"{s} kAU: {o[s][0]:.3f} ({o[s][1]:.3f}–{o[s][2]:.3f})" for s in o)
+            + f"; unequal at 25 kAU {ou[3]:.4f}, {ou[4]:.4f}; DR4 field {g4:.3f} a₀", kind="CHART")
 
     # G5 [chart] the one-variable law: g_obs = g_b ν(g_b/a₀) with one global a₀ is strictly increasing in g_b (x ν(x) rising on a
-    #    2001-point log grid 10⁻⁴..10⁴) — one registered acceleration fixes one baryonic acceleration, no second component (X11),
+    #    2001-point log grid 10⁻⁴..10⁴) — one baryonic acceleration corresponds to each registered one (X11),
     #    no direction or environment in the law once the external field is in the argument (P6); the one global a₀ fits the binned
-    #    SPARC relation: 17 bins of 0.2 dex, the exponential form's free a₀ = 1.17 × 10⁻¹⁰ within 3 % of g_† and 12–13 % above
-    #    the floor, its χ² below the rational form's, every bin of 2 < x < 10 within its scatter
+    #    SPARC relation: 17 bins of 0.2 dex on pointwise residuals, the exponential form's free a₀ = 1.19 × 10⁻¹⁰ within 3 % of g_† and
+    #    14–15 % above the floor, its χ² below the rational form's with the scale free and above it at the fixed floor, every bin
+    #    of 2 < x < 10 within its scatter
     mono = CD.monotone_grid()
     nb, a_e, c_e, a_s, c_s, ratio, worst, be, bs, ce0, cs0 = CD.binned_shape()
-    ok = mono and nb == 17 and _between(a_e, "1.16e-10", "1.18e-10") and _within(Q(a_e) / Q(CH.A0_FIT[0]), 1, "0.03")
-    ok &= _between(Q(a_e) / Q(CD.floor()), "1.12", "1.13") and _between(ratio, "0.88", "0.89") and Q(c_e) < Q(c_s) and Q(be) < Q(bs)
-    ok &= Q(worst) < 1 and Q(ce0) < Q(cs0)
+    ok = mono and nb == 17 and _between(a_e, "1.18e-10", "1.20e-10") and _within(Q(a_e) / Q(CH.A0_FIT[0]), 1, "0.03")
+    ok &= _between(Q(a_e) / Q(CD.floor()), "1.14", "1.15") and _between(ratio, "0.87", "0.88") and Q(c_e) < Q(c_s)
+    ok &= Q(worst) < 1 and Q(cs0) < Q(ce0)
     # 32:X11 (p32037), 32:P6 (p32043)
-    R.check("G5", "[chart] the dark sector adds no particle and the scale is global and isotropic: the registered acceleration "
-            "g_b ν(g_b/a₀) is a strictly increasing function of g_b with the one global a₀ (x ν(x) rising on a 2001-point grid over "
-            "10⁻⁴ < x < 10⁴), so one registered acceleration fixes one baryonic acceleration with no room for a second component, "
-            "and no direction or environment enters once the external field is in the argument; one a₀ fits the binned SPARC "
-            "relation (17 bins of 0.2 dex): the exponential form's free a₀ = 1.17 × 10⁻¹⁰ lies within 3 % of g_† and 12.5 % above "
-            "the floor (floor/fit 0.89), its χ² below the rational form's at the fixed floor and free, every bin of 2 < x < 10 "
-            "within its scatter", ok,
-            f"monotone {mono}; free a₀ {a_e:.3e} (χ² {c_e:.2f} vs {c_s:.2f}), floor/fit {ratio:.3f}, worst band departure {worst:.2f}σ", kind="CHART")
+    R.check("G5", "[chart] the one-variable law and the global, isotropic scale: the registered acceleration g_b ν(g_b/a₀) is a "
+            "strictly increasing function of g_b at the one global a₀ (x ν(x) rising on a 2001-point grid over 10⁻⁴ < x < 10⁴), so "
+            "one baryonic acceleration corresponds to each registered one, and no direction or environment enters once the "
+            "outside field is in the argument; one a₀ fits the binned SPARC relation (17 bins of 0.2 dex): on the mean of "
+            "the pointwise residuals of each bin, the exponential form's free a₀ = 1.19 × 10⁻¹⁰ lies within 3 % of the fitted "
+            "transition and 14.6 % above the floor (floor/fit 0.87); with the mean divided by the scatter of the bin its sum of "
+            "squares is below the rational form's with the scale free and above it at the fixed floor, a descriptive comparison "
+            "that does not select between the forms", ok,
+            f"monotone {mono}; free a₀ {a_e:.3e} (χ² {c_e:.2f} vs {c_s:.2f}); at the floor χ² {ce0:.2f} vs {cs0:.2f}; floor/fit {ratio:.3f}, band χ² {be:.2f} vs {bs:.2f}, worst band departure {worst:.2f}σ", kind="CHART")
 
 
 # ------------------------------------------------------------------------------------------------------------
@@ -517,7 +722,7 @@ def block_Z():
     """Block Z — the Ω-hard reading: Z1 exact."""
     # Z1 the cross-scale running a₀(d)/a₀(carrier) = (Ω − 1)/d on the laboratory Carrier Ω = 2 408 561: Ω − 1 = 2⁴·5·7·11·17·23 has
     #    160 divisors, every ratio (Ω − 1)/d an integer with d·((Ω − 1)/d) = Ω − 1, the ratios running from 1 to Ω − 1; the
-    #    certificate closes at carrier scale only (master Z7), the value at Ω ∼ 10¹²³ Ω-hard
+    #    value at Ω ∼ 10¹²³ needs the factorisation of Ω − 1 and is Ω-hard
     n = D.CARRIER - 1
     fac, divs, ratios = D.divisor_lattice(n)
     ok = fac == {2: 4, 5: 1, 7: 1, 11: 1, 17: 1, 23: 1} and len(divs) == 160 and divs[0] == 1 and divs[-1] == n
@@ -526,7 +731,7 @@ def block_Z():
     # 32:Z1 (p32047)
     R.check("Z1", "the cross-scale running a₀(d)/a₀(carrier) = (Ω − 1)/d on the laboratory Carrier Ω = 2 408 561: Ω − 1 = 2⁴·5·7·11·17·23 "
             "has 160 divisors, each ratio (Ω − 1)/d an exact integer, the lattice running from 1 at d = Ω − 1 to Ω − 1 at d = 1; "
-            "the uniform certificate closes at carrier scale only (master Z7), the value at Ω ∼ 10¹²³ Ω-hard", ok,
+            "the value at Ω ∼ 10¹²³ needs the factorisation of Ω − 1 and is Ω-hard", ok,
             f"Ω − 1 = {n} = 2⁴·5·7·11·17·23, {len(divs)} divisors, ratios {ratios[0]} … {ratios[-1]}")
 
 

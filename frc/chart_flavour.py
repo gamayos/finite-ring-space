@@ -10,7 +10,8 @@ the Georgi–Jarlskog dressing and double ratio, the cube invariants and the loc
 phase, the effective Froggatt–Nielsen powers, the leading-order spectrum, the reactor-angle estimate, the TM2 relation
 and its band, the lopsided split's two angles, the neutrino floor, the signed circulant on both orderings, the Majorana
 band, the scale readings and the fine-structure anchor. The standard library only: the eigenvectors of a symmetric
-3×3 matrix are computed by Jacobi rotations.
+3×3 matrix are computed by Jacobi rotations. One block reproduces no package script: the charged-lepton contribution to
+θ₁₃ on the lopsided texture (28:C13, 4 December 2026), solved by Newton's method with a Hermitian Jacobi routine.
 
 The measured constants are declared data (DATA), each table with its source: the masses as the validation suite states
 them (PDG; the leptons to the PDG precision, the light quarks MS-bar at 2 GeV, m_c(m_c), m_b(m_b), the pole top), the
@@ -27,11 +28,12 @@ from frc import chart_fields as CF
 DATA = {
     "leptons": dict(m_e=Q("0.51099895"), m_mu=Q("105.6583755"), m_tau=Q("1776.86")),                    # MeV, PDG
     "down": dict(m_d=Q("4.67"), m_s=Q("93.4"), m_b=Q("4180")),                                     # MeV, MS-bar 2 GeV, m_b(m_b)
+    "ratios": dict(ms_md=Q("20.0"), ms_md_err=Q("1.0")),                                             # m_s/m_d as the paper states it (§ Georgi–Jarlskog)
     "up": dict(m_u=Q("2.16"), m_c=Q("1270"), m_t=Q("172570")),                                       # MeV, the working scheme
     "up_pole": dict(m_u=Q("2.2"), m_c=Q("1670"), m_t=Q("172800")),                                   # MeV, pole charm and top
     "up_mz": dict(m_u=Q("1.27"), m_c=Q("619"), m_t=Q("168300")),                                     # MeV, MS-bar at M_Z
-    "ckm": dict(V_us=Q("0.2243"), lam_tier_b=Q("0.225"), sigma=Q("1.3")),                              # the Cabibbo parameter; tier_b's λ and σ
-    "pmns": dict(s12sq=Q("0.307"), s13sq=Q("0.02215"), s13=Q("0.1488"), th13_deg=Q("8.57"),
+    "ckm": dict(V_us=Q("0.2243"), V_us_err=Q("0.0008"), lam_tier_b=Q("0.225"), sigma=Q("1.3")),                              # the Cabibbo parameter; tier_b's λ and σ
+    "pmns": dict(s12sq=Q("0.307"), s13sq=Q("0.02215"), s13=Q("0.1488"), s13_err=Q("0.0019"), th13_deg=Q("8.57"),
                  th23_nosk=Q("48.5"), th23_sk=Q("43.3"), th23_lo=Q("41.0"), th23_hi=Q("50.6"),
                  dcp_sk_deg=Q("212")),                                                                 # NuFIT 6.0, normal ordering
     "nu": dict(dm21=Q("7.49e-5"), dm31=Q("2.513e-3"), dm32_io=Q("2.484e-3")),                         # eV², NuFIT 6.0
@@ -180,7 +182,8 @@ def lo_ratio():
 
 # ---- the mixing ----------------------------------------------------------------------------------------------------------
 def theta13():
-    """(sin θ_C/√2, the measured sin θ₁₃, the excess, θ₁₂ + θ_C in degrees)."""
+    """(sin θ_C/√2, the measured sin θ₁₃, the excess, θ₁₂ + θ_C in degrees): the relation of the package record
+    flv.theta13, which no solution of reactor_readings() has."""
     d = DATA["pmns"]; Vus = _f(DATA["ckm"]["V_us"])
     est = Vus / math.sqrt(2); s13 = _f(d["s13"])
     th12 = math.degrees(math.asin(math.sqrt(_f(d["s12sq"])))); thC = math.degrees(math.asin(Vus))
@@ -237,15 +240,272 @@ def _tr(A): return [[A[j][i] for j in range(3)] for i in range(3)]
 
 def lopsided():
     """tier_b's lopsided mechanism at λ = 0.225, σ = 1.3: M_d with σ in the (3,2) slot, M_u diagonal; the CKM θ₂₃ from
-    the left rotations of M_u and M_d, the PMNS θ₂₃ from the left rotation of M_e = M_dᵀ, the hidden right angle of M_d.
-    Returns (θ_CKM23, θ_PMNS23, θ_right) in degrees."""
+    the left rotations of M_u and M_d; from the left rotation U_e of M_e = M_dᵀ, the angle of the lepton mixing matrix for a
+    neutrino matrix that mixes only the first two generations, tan θ₂₃ = |U_μ3|/|U_τ3| = |(U_e)₃₂|/|(U_e)₃₃|, and the
+    charged-lepton 2–3 rotation |(U_e)₂₃|/|(U_e)₃₃|, which is the hidden right angle of M_d.
+    Returns (θ_CKM23, θ_PMNS23, the rotation, θ_right) in degrees."""
     lam = _f(DATA["ckm"]["lam_tier_b"]); sig = _f(DATA["ckm"]["sigma"])
     Md = [[lam ** 4, lam ** 3, 0.0], [lam ** 3, lam ** 2, 0.0], [0.0, sig, 1.0]]
     Mu = [[lam ** 8, 0.0, 0.0], [0.0, lam ** 4, 0.0], [0.0, 0.0, 1.0]]
     left = lambda M: _jacobi_eig(_mm(M, _tr(M)))[1]
     right = lambda M: _jacobi_eig(_mm(_tr(M), M))[1]
     th23 = lambda U: math.degrees(math.atan2(abs(U[1][2]), abs(U[2][2])))
-    return th23(_mm(_tr(left(Mu)), left(Md))), th23(left(_tr(Md))), th23(right(Md))
+    Ue = left(_tr(Md)); mix = math.degrees(math.atan2(abs(Ue[2][1]), abs(Ue[2][2])))
+    return th23(_mm(_tr(left(Mu)), left(Md))), mix, th23(Ue), th23(right(Md))
+
+
+# ---- the charged-lepton contribution to θ₁₃ on the lopsided texture (28:C13) ---------------------------------------------
+# The texture, every entry of its 1–2 block free:  M_d = (x y' 0; y z 0; 0 σ 1),  M_e = M_dᵀ with the factor k on its (2,2)
+# entry (the colour count, k = ±3);  x carries the one relative phase.  The up-quark matrix is diagonal, so the Cabibbo
+# angle is the down-quark angle.  Left rotations diagonalise M M†: columns are mass states, rows are flavours.  For a
+# neutrino matrix that mixes only the first two generations the third column of the lepton mixing matrix U = U_e† U_ν is
+# the conjugate of the third row of U_e:  |U_e3| = |(U_e)₃₁|  and  tan θ₂₃ = |U_μ3|/|U_τ3| = |(U_e)₃₂|/|(U_e)₃₃|.
+NC = 3                                                                  # the colour count on the (2,2) entry of M_e (28:B4)
+
+
+def _jacobi_eig_h(H, sweeps=60):
+    """Eigenvalues (ascending) and eigenvectors (columns) of a Hermitian 3×3 matrix by complex Jacobi rotations."""
+    A = [[complex(v) for v in row] for row in H]; V = [[1.0 + 0j if i == j else 0j for j in range(3)] for i in range(3)]
+    for _ in range(sweeps):
+        if sum(abs(A[i][j]) ** 2 for i in range(3) for j in range(3) if i != j) < 1e-40: break
+        for p in range(3):
+            for q in range(p + 1, 3):
+                r = abs(A[p][q])
+                if r == 0.0: continue
+                w = A[p][q] / r                                        # the phase of the entry
+                d = A[q][q].real - A[p][p].real                         # t = tan of the rotation angle, with no quotient by r
+                t = (1 if d >= 0 else -1) * 2 * r / (abs(d) + math.sqrt(d * d + 4 * r * r))
+                c = 1 / math.sqrt(t * t + 1); s = t * c
+                for k in range(3):                                     # columns: A J, with J_pp = c, J_qp = −s w̄, J_pq = s w, J_qq = c
+                    akp, akq = A[k][p], A[k][q]
+                    A[k][p], A[k][q] = c * akp - s * w.conjugate() * akq, s * w * akp + c * akq
+                for k in range(3):                                     # rows: J† A
+                    apk, aqk = A[p][k], A[q][k]
+                    A[p][k], A[q][k] = c * apk - s * w * aqk, s * w.conjugate() * apk + c * aqk
+                for k in range(3):
+                    vkp, vkq = V[k][p], V[k][q]
+                    V[k][p], V[k][q] = c * vkp - s * w.conjugate() * vkq, s * w * vkp + c * vkq
+    order = sorted(range(3), key=lambda i: A[i][i].real)
+    return [A[i][i].real for i in order], [[V[k][i] for i in order] for k in range(3)]
+
+
+def lopsided_texture(sig, y, y2, z, x, k):
+    """M_d = (x y2 0; y z 0; 0 σ 1) and M_e = M_dᵀ with the factor k on the (2,2) entry; x may be complex."""
+    return [[x, y2, 0.0], [y, z, 0.0], [0.0, sig, 1.0]], [[x, y, 0.0], [y2, k * z, sig], [0.0, 0.0, 1.0]]
+
+
+def lopsided_read(sig, y, y2, z, x, k):
+    """The readings of the texture: tan θ₂₃ = |(U_e)₃₂|/|(U_e)₃₃|, tan θ_C = |(U_d)₁₂|/|(U_d)₁₁|, m_d/m_s, m_e/m_μ, m_μ/m_τ,
+    m_μ/m_s (both matrices have the (3,3) entry 1), |U_e3| = |(U_e)₃₁| and tan θ₁₂ of the charged leptons."""
+    Md, Me = lopsided_texture(sig, y, y2, z, x, k)
+    herm = lambda M: [[sum(M[i][l] * complex(M[j][l]).conjugate() for l in range(3)) for j in range(3)] for i in range(3)]
+    wd, Ud = _jacobi_eig_h(herm(Md)); we, Ue = _jacobi_eig_h(herm(Me))
+    md = [math.sqrt(abs(v)) for v in wd]; me = [math.sqrt(abs(v)) for v in we]
+    return dict(t23=abs(Ue[2][1]) / abs(Ue[2][2]), tC=abs(Ud[0][1]) / abs(Ud[0][0]), rd=md[0] / md[1], re=me[0] / me[1],
+                rmu=me[1] / me[2], R=me[1] / md[1], ue3=abs(Ue[2][0]),
+                t12e=math.sqrt(max(0.0, 1 - abs(Ue[0][0]) ** 2)) / abs(Ue[0][0]))
+
+
+def role_order(q):
+    """The order of the role depths on a solution q = (σ, ln y, ln y2, ln z, ln |x|, k): |x| < min(y, y'), max(y, y') < z
+    and |k| z < 1."""
+    y, y2, z, x = (math.exp(v) for v in q[1:5])
+    return x < min(y, y2) and max(y, y2) < z and abs(q[5]) * z < 1
+
+
+def _solve_linear(J, r):
+    """Gaussian elimination with partial pivoting: the solution d of J d = r (None when J is singular)."""
+    n = len(r); M = [J[i][:] + [r[i]] for i in range(n)]
+    for c in range(n):
+        piv = max(range(c, n), key=lambda i: abs(M[i][c]))
+        if abs(M[piv][c]) < 1e-14: return None
+        M[c], M[piv] = M[piv], M[c]
+        for i in range(c + 1, n):
+            f = M[i][c] / M[c][c]
+            for j in range(c, n + 1): M[i][j] -= f * M[c][j]
+    d = [0.0] * n
+    for i in range(n - 1, -1, -1): d[i] = (M[i][n] - sum(M[i][j] * d[j] for j in range(i + 1, n))) / M[i][i]
+    return d
+
+
+def _targets(th23_deg, ms_md, tC=None):
+    """The five numbers a solution reproduces: tan θ₂₃, tan θ_C, m_d/m_s, m_e/m_μ, m_μ/m_τ (DATA; tC and a scale of m_μ
+    may be overridden for the sensitivities)."""
+    me, mmu, mtau = _masses("leptons")
+    return [math.tan(math.radians(th23_deg)), math.tan(math.asin(_f(DATA["ckm"]["V_us"]))) if tC is None else tC, 1 / ms_md, me / mmu, mmu / mtau]
+
+
+def lopsided_solve(tgt, phase_deg, start, zero=False, tol=1e-9):
+    """Newton's method on the five equations of the texture at one phase of x, for the unknowns q = (σ, ln y, ln y2, ln z,
+    ln |x|) at the fixed factor k = q[5], from the start q. With zero=True the (1,1) entry is the texture zero x = 0 and
+    the factor k is the fifth unknown. Returns (q, readings) or None when the iteration does not converge. No exponent
+    above 30 is formed."""
+    ph = complex(math.cos(math.radians(phase_deg)), math.sin(math.radians(phase_deg)))
+    free = (0, 1, 2, 3, 5) if zero else (0, 1, 2, 3, 4)
+    def res(q):
+        if max(abs(q[j]) for j in (1, 2, 3, 4)) > 30 or abs(q[0]) > 1e6 or abs(q[5]) > 1e6: return None, None
+        try:
+            o = lopsided_read(abs(q[0]), math.exp(q[1]), math.exp(q[2]), math.exp(q[3]), 0.0 if zero else math.exp(q[4]) * ph, q[5])
+            return [math.log(v / t) for v, t in zip((o["t23"], o["tC"], o["rd"], o["re"], o["rmu"]), tgt)], o
+        except (ValueError, ZeroDivisionError, OverflowError):
+            return None, None
+    q = list(start); r, o = res(q)
+    if r is None: return None
+    for _ in range(40):
+        nr = max(abs(v) for v in r)
+        if nr < tol: return q, o
+        J = [[0.0] * 5 for _ in range(5)]
+        for c, j in enumerate(free):
+            h = 1e-6 * max(1.0, abs(q[j])); q2 = q[:]; q2[j] += h; r2, _ = res(q2)
+            if r2 is None: return None
+            for i in range(5): J[i][c] = (r2[i] - r[i]) / h
+        d = _solve_linear(J, r)
+        if d is None: return None
+        step = 1.0
+        while step > 1e-4:                                              # damped step: the residual must fall
+            q2 = q[:]
+            for c, j in enumerate(free): q2[j] = q[j] - step * d[c]
+            r2, o2 = res(q2)
+            if r2 is not None and max(abs(v) for v in r2) < nr: break
+            step /= 2
+        else: return None
+        q, r, o = q2, r2, o2
+    return None
+
+
+def lopsided_starts(k, tgt):
+    """The two real solutions at leading order for the factor k, as starts of lopsided_solve: (phase, q). With u = x z/(y y')
+    and ρ = k² (m_e/m_μ)/(m_d/m_s), the two determinants give |1 − k u| = ρ |1 − u|: for k > 0, u = (1 − ρ)/(k − ρ) and
+    (1 + ρ)/(k + ρ) at phase 0; for k < 0, u = −(1 − ρ)/(|k| + ρ) and −(1 + ρ)/(|k| − ρ), that is phase 180. A value of
+    u ≥ 1 or a ρ ≥ |k| gives no start."""
+    t23, tC, rd, re, rmu = tgt; K = abs(k); rho = k * k * re / rd; c2 = 1 / (1 + t23 * t23); out = []
+    if not 0 < rho < K: return out
+    us = ((1 - rho) / (K - rho), (1 + rho) / (K + rho)) if k > 0 else (-(1 - rho) / (K + rho), -(1 + rho) / (K - rho))
+    for u in us:
+        if u == 0 or u >= 1: continue
+        z = rmu / (c2 * K); y2 = z * tC; y = rd * math.sqrt(c2) * z * z / (y2 * (1 - u)); x = abs(u) * y * y2 / z
+        out.append((0 if u > 0 else 180, [t23, math.log(y), math.log(y2), math.log(z), math.log(x), float(k)]))
+    return out
+
+
+def reactor_bound(k, th23_deg, ms_md, step_deg=30, tC=None):
+    """The charged-lepton contribution to θ₁₃ at one factor k and one (θ₂₃, m_s/m_d): the solutions reached from the two
+    real leading-order solutions by continuation in the phase of x in steps of step_deg (0: the real solutions alone),
+    those in the order of the role depths. Returns (the largest |U_e3|, its phase in degrees, its tan θ₁₂ of the charged
+    leptons, its m_μ/m_s, the list of (phase, |U_e3|) of every such solution); the largest value is 0.0 when there is none."""
+    tgt = _targets(th23_deg, ms_md, tC); sols = []
+    for phase0, start in lopsided_starts(k, tgt):
+        first = lopsided_solve(tgt, phase0, start)
+        if first is None: continue
+        if role_order(first[0]): sols.append((phase0, first[1]))
+        for sgn in (1, -1):                                              # continuation both ways until the branch folds
+            q, ph = first[0], phase0
+            for _ in range(180 // step_deg if step_deg else 0):
+                ph += sgn * step_deg; nxt = lopsided_solve(tgt, ph, q)
+                if nxt is None: break
+                q = nxt[0]
+                if role_order(q): sols.append((ph % 360, nxt[1]))
+    if not sols: return 0.0, None, 0.0, 0.0, []
+    top = max(sols, key=lambda v: v[1]["ue3"])
+    return top[1]["ue3"], top[0], top[1]["t12e"], top[1]["R"], [(v[0], v[1]["ue3"]) for v in sols]
+
+
+def reactor_zero(th23_deg, ms_md):
+    """The texture at the texture zero x = 0 (the hypothesis of the Gatto relation, 28:C6), the factor k solved from the
+    masses: (|U_e3|, tan θ₁₂ of the charged leptons, k, g, v) of the solution with a positive k; the solution with the
+    negative k has the same readings to the fourth decimal. With c the cosine of the right-handed 2–3 rotation of M_d
+    (tan = σ), g = tan²θ_C · y/(y' c · m_d/m_s), which is 1 when the Gatto relation holds with the factor y' c/y, and
+    v = √(c · m_d/m_s), the leading term of the relation for equal entries y = y'."""
+    tgt = _targets(th23_deg, ms_md); t23, tC, rd, re, rmu = tgt; c2 = 1 / (1 + t23 * t23); k = math.sqrt(rd / re)
+    z = rmu / (c2 * k); y2 = z * tC; y = rd * math.sqrt(c2) * z * z / y2
+    sol = lopsided_solve(tgt, 0, [t23, math.log(y), math.log(y2), math.log(z), 0.0, k], zero=True)
+    if sol is None: return None
+    c = 1 / math.sqrt(1 + sol[0][0] ** 2)
+    return (sol[1]["ue3"], sol[1]["t12e"], sol[0][5], tC * tC * math.exp(sol[0][1] - sol[0][2]) / (c * rd), math.sqrt(c * rd))
+
+
+def down_angle(phase_deg):
+    """tan of the down-quark 1–2 angle when the up-quark matrix has the 1–2 rotation sin θ_u = √(m_u/m_c) of the Gatto
+    relation at the relative phase φ: the θ_d with |sin θ_d cos θ_u − cos θ_d sin θ_u e^{iφ}| = V_us, by bisection."""
+    mu, mc, _ = _masses("up"); su = math.sqrt(mu / mc); cu = math.sqrt(1 - su * su); V = _f(DATA["ckm"]["V_us"])
+    cph = math.cos(math.radians(phase_deg))
+    f = lambda t: math.sqrt((math.sin(t) * cu) ** 2 + (math.cos(t) * su) ** 2 - 2 * math.sin(t) * math.cos(t) * su * cu * cph) - V
+    lo, hi = math.asin(su), math.pi / 4                                # f(lo) < 0 < f(hi)
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if f(mid) < 0: lo = mid
+        else: hi = mid
+    return math.tan((lo + hi) / 2)
+
+
+def reactor_enumeration(k, phase_deg, th23_deg, ms_md, n, seed):
+    """Every solution found from n random starts over nine decades of each entry, at one factor k and one phase: the
+    list of (|U_e3|, role-order flag, q), one entry per distinct solution."""
+    import random
+    rng = random.Random(seed); tgt = _targets(th23_deg, ms_md); out = []
+    for _ in range(n):
+        start = [rng.uniform(0.3, 3.0)] + [rng.uniform(-20.0, 0.7) for _ in range(4)] + [float(k)]
+        sol = lopsided_solve(tgt, phase_deg, start)
+        if sol is None: continue
+        if not any(abs(sol[1]["ue3"] - v[0]) < 1e-5 and abs(sol[0][3] - v[2][3]) < 1e-3 for v in out):
+            out.append((sol[1]["ue3"], role_order(sol[0]), sol[0]))
+    return out
+
+
+def reactor_readings():
+    """The readings of the check D1 of 28:C13, all floats, at the measured data (DATA): θ₂₃ on its 3σ range, m_s/m_d on its
+    band, the factor k = ±NC.
+      top, phase, sign, t12_top, R_top   the largest |U_e3| over the six corners, both signs of k and the 30° grid of phases
+      t12_max                            the largest tan θ₁₂ of the charged leptons over the six corners
+      R_range                            (least, largest) m_μ/m_s of the texture over the real solutions of the six corners
+      corners                            {(θ₂₃, m_s/m_d): largest |U_e3| over both signs, real solutions}
+      corner_is_top, top_real            the largest of them is at (θ₂₃ high, m_s/m_d low); its value
+      n_solutions, n_phases              of the continuation at the top corner
+      vus_lo, th23_paper                 the top corner with V_us one standard deviation low, and with θ₂₃ = 50.7° (lopsided()'s value)
+      up_75, up_85, up_95                the top corner with the up-quark term of the Gatto relation at its phase 85° ± 10°
+      up_140, up_141, up_180             the same at these phases (the datum lies between the first two)
+      k_266, k_267                       the top corner at the factors 2.66 and 2.67 (the datum lies between)
+      unordered                          (least |U_e3|, least y/z, count) of the two solution families outside the order of the
+                                         role depths (the (2,1) entry of M_d above its (2,2) entry), over the six corners
+      zero_top, zero_t12, zero_k         at the texture zero: the largest |U_e3|, the largest tan θ₁₂, the range of k
+      zero_gatto, zero_equal             at the texture zero: the range of tan²θ_C · y/(y' c · m_d/m_s) over the six corners, and the
+                                         range of √(c · m_d/m_s) at m_s/m_d = 20.0 (the leading Gatto term for equal entries y = y')
+      est, excess, tC                    sin θ_C/√2, its excess over the measured sin θ₁₃, tan θ_C"""
+    d = DATA["pmns"]; lo, hi = _f(d["th23_lo"]), _f(d["th23_hi"]); ms, err = _f(DATA["ratios"]["ms_md"]), _f(DATA["ratios"]["ms_md_err"])
+    V, Verr = _f(DATA["ckm"]["V_us"]), _f(DATA["ckm"]["V_us_err"]); out = {}
+    best = None; nsol = 0; phases = set()
+    for k in (NC, -NC):
+        b = reactor_bound(k, hi, ms - err)
+        nsol += len(b[4]); phases |= {p for p, _ in b[4]}
+        if best is None or b[0] > best[0]: best = b + (k,)
+    out.update(top=best[0], phase=best[1], t12_top=best[2], R_top=best[3], sign=best[5], n_solutions=nsol, n_phases=len(phases))
+    real = lambda t, m, **kw: max((reactor_bound(k, t, m, 0, **kw) for k in (NC, -NC)), key=lambda b: b[0])
+    corners = {(t, m): real(t, m) for t in (lo, hi) for m in (ms - err, ms, ms + err)}
+    out["corners"] = {c: b[0] for c, b in corners.items()}; out["t12_max"] = max(b[2] for b in corners.values())
+    out["corner_is_top"] = max(corners, key=lambda c: corners[c][0]) == (hi, ms - err); out["top_real"] = corners[(hi, ms - err)][0]
+    Rs = []
+    for t in (lo, hi):
+        for m in (ms - err, ms, ms + err):
+            for k in (NC, -NC):
+                for ph, st in lopsided_starts(k, _targets(t, m)):
+                    s = lopsided_solve(_targets(t, m), ph, st)
+                    if s is not None and role_order(s[0]): Rs.append(s[1]["R"])
+    out["R_range"] = (min(Rs), max(Rs))
+    out["vus_lo"] = real(hi, ms - err, tC=math.tan(math.asin(V - Verr)))[0]
+    out["th23_paper"] = real(lopsided()[1], ms - err)[0]
+    for ph in (75, 85, 95, 140, 141, 180): out[f"up_{ph}"] = real(hi, ms - err, tC=down_angle(ph))[0]
+    out["k_266"] = reactor_bound(2.66, hi, ms - err, 0)[0]; out["k_267"] = reactor_bound(2.67, hi, ms - err, 0)[0]
+    un = [lopsided_solve(_targets(t, m), 0, [sg] + [math.log(v) for v in ent] + [float(NC)])
+          for t in (lo, hi) for m in (ms - err, ms, ms + err)
+          for sg, ent in ((3.11, (0.176, 0.050, 0.081, 0.039)), (3.75, (0.214, 0.068, 0.094, 0.048)))]
+    un = [u for u in un if u is not None and not role_order(u[0])]
+    out["unordered"] = (min(u[1]["ue3"] for u in un), min(math.exp(u[0][1] - u[0][3]) for u in un), len(un)) if un else None
+    zero = [reactor_zero(t, m) for t in (lo, hi) for m in (ms - err, ms, ms + err)]
+    out.update(zero_top=max(v[0] for v in zero), zero_t12=max(v[1] for v in zero), zero_k=(min(v[2] for v in zero), max(v[2] for v in zero)))
+    out["zero_gatto"] = (min(v[3] for v in zero), max(v[3] for v in zero))
+    equal = [reactor_zero(t, ms)[4] for t in (lo, hi)]; out["zero_equal"] = (min(equal), max(equal))
+    est, s13, excess, _ = theta13(); out.update(est=est, excess=excess, tC=math.tan(math.asin(V)))
+    return out
 
 
 # ---- the neutrinos --------------------------------------------------------------------------------------------------------

@@ -4082,7 +4082,7 @@ theorem calibration (F : Frame p κ g) :
     exact h2
   exact ⟨h, by rw [h, Shell.neg_mul_neg, Shell.one_mul]⟩
 
-/-- 21:C2, 21:C5, 21:C16 — the register value of the Newton constant on every frame, `G = 2κ`, the half-cycle:
+/-- 21:C2, 21:C5, 21:C16, 32:C1 — the register value of the Newton constant on every frame, `G = 2κ`, the half-cycle:
 `2G = −1`; `(−2) G = 1` (the face convention `4π ↦ −2`, `G = (−2)⁻¹`); the Gauss count `(2 · 4κ) G = 1`;
 `c² = 2⁻¹ = 2κ + 1` with `2c² = 1`; and `G = −c²`. -/
 theorem newton_residue (F : Frame p κ g) :
@@ -4675,7 +4675,7 @@ theorem tally_weight (z w : Shell p) : (1 + 1 + -z + -w) + (1 + 1 + z + w) = 1 +
 
 /-! ## 21:C1 — the locked sum; 21:C11 — the character composition -/
 
-/-- 21:C1, 21:C2, 32:C10, 32:X7, 32:P5 — `m` cells of one phase `z` sum to `m·z`, the coherent coefficient (a virialised clump's weight one). -/
+/-- 21:C1, 21:C2, 32:C1, 32:C10, 32:P5 — `m` cells of one phase `z` sum to `m·z`, the coherent coefficient (a virialised clump's weight one). -/
 theorem locked_sum (z : Shell p) (m : Nat) : sumRange (fun _ => z) m = ofNat m * z := sum_const z m
 
 /-- 21:C11, 21:C8, 00:C21, 00:E4 — the exponential reading is the character: `g^{a+b} = g^a g^b`. -/
@@ -4770,7 +4770,7 @@ theorem frobenius_trace (m a b ν : Shell p) :
 
 /-! ## 21:C19 — the registration root -/
 
-/-- 21:C19 — where `1 − w² = s²` is a square and `w ≠ 0`, the residue `η` with `wη = 1 − s` solves the registration
+/-- 21:C19, 32:C6 — where `1 − w² = s²` is a square and `w ≠ 0`, the residue `η` with `wη = 1 − s` solves the registration
 quadratic `wη² − 2η + w = 0`, on every frame. -/
 theorem registration_root {κ : Nat} {g : Shell p} (F : Frame p κ g) {w s η : Shell p}
     (hs : s * s = 1 + -(w * w)) (hw : w ≠ 0) (hη : w * η = 1 + -s) :
@@ -4851,7 +4851,7 @@ theorem character_unique (f : Nat → Shell p) (h0 : f 0 = 1) (hf : ∀ a b, f (
   | 0 => h0
   | a + 1 => by rw [hf a 1, character_unique f h0 hf a, pow_succ]
 
-/-- 21:P3, 7:A31 — **the floor as the speed over the drive period.** With `a₀ T_H = c` (the floor is the speed per period)
+/-- 21:P3, 7:A31, 32:C2, 32:X2, 32:P1 — **the floor as the speed over the drive period.** With `a₀ T_H = c` (the floor is the speed per period)
 and `T_H H = τ` (the period times the rate is the full cycle, `2π` in the chart), `a₀ τ = c H`: the identity
 `a₀ = c/T_H = cH₀/2π` in every value of the symbols. The number at `H₀ = 67.4` is the chart's, on Mathlib
 (`FRC.Chart.floor_value`). -/
@@ -6445,13 +6445,13 @@ prime shell, with no axioms:
   the return chain; the returns below `T ≥ 1` are `0` and the multiples of the first return, `⌊(T − 1)/T_def⌋ + 1`
   (`FRC.Drift.return_iff`), and the leakage is the rest. The count of multiples is pinned without division first
   (`count_multiples_spec`: `T ≤ c · d < T + d`), then read through `FRC.Nat.div_unique`.
-* `cycleReading`, `full_cycle_reading`, `distinct_powers`, `full_cycle_13`, `full_cycle_173`, `full_cycle_30089`,
-  `start_dependent_13`, `start_dependent_173` — the full-cycle reading of the primordial spectrum (21:C18; 1–2 December
+* `cycleReading`, `full_cycle_reading`, `distinct_powers`, `full_cycle_13`, `full_cycle_173`, `full_cycle_1549`,
+  `start_dependent_13`, `start_dependent_173`, `start_dependent_1549` — the full-cycle reading of the primordial spectrum (21:C18; 1–2 December
   2026). On every shell, for a generator `g` (its `p − 1` powers distinct, `g` invertible) and any invertible starting
   unit, the count of the chronons of one drive cycle at which the unit lies in a window is the number of units in the
   window: `n ↦ x·gⁿ mod p` permutes the units (`FRC.Grav.nsum_perm`). The distinct powers follow from a scan with no
-  return to `1` below `p − 1` (`noReturn`). The laboratory Subjects `13`, `173`, `30089` instantiate it with their
-  symmetric windows; with the generator fixed, a quarter-cycle reading depends on the starting unit (`13`, `173`).
+  return to `1` below `p − 1` (`noReturn`). The laboratory Subjects `13`, `173`, `1549` instantiate it with their
+  symmetric windows; with the generator fixed, a quarter-cycle reading depends on the starting unit (all three).
 -/
 
 namespace FRC.Static
@@ -6767,24 +6767,29 @@ theorem distinct_powers (p g h : Nat) (hp : 1 < p) (hhg : h * g % p = 1) (hs : n
   | Or.inr (Or.inr h1) => exact (key j i h1 hi e.symm).elim
 
 
-/-- The generator scan of `3` on `30089`: none of `3¹, …, 3^{30087}` is `1` modulo `30089`. -/
-theorem gen_30089 : noReturn 30089 3 30087 (3 % 30089) = true := by decide +kernel
-/-- The symmetric window `|y| ≤ 173` of `30089` holds `346` units. -/
-theorem window_30089 : natCount (fun y => symWindow 30089 173 (y + 1) = true) 30088 = 346 := by decide +kernel
+/-- The generator scan of `2` on `1549`: none of `2¹, …, 2^{1547}` is `1` modulo `1549`. -/
+theorem gen_1549 : noReturn 1549 2 1547 (2 % 1549) = true := by decide +kernel
+/-- The symmetric window `|y| ≤ 39` of `1549` holds `78` units. -/
+theorem window_1549 : natCount (fun y => symWindow 1549 39 (y + 1) = true) 1548 = 78 := by decide +kernel
 /-- 21:C18 at `13` (`g = 2`) — with the frame's generator fixed, a reading over a quarter cycle (`3` chronons)
 of the window `|y| ≤ 3` meets it twice from the unit `1` and once from the unit `2`. -/
 theorem start_dependent_13 : cycleReading 13 2 3 (symWindow 13 3) 1 = 2 ∧ cycleReading 13 2 3 (symWindow 13 3) 2 = 1 := by decide
 /-- 21:C18 at `173` (`g = 2`) — over a quarter cycle (`43` chronons) the window `|y| ≤ 13` is met `11` times from
 the unit `1` and `10` times from the unit `2`. -/
 theorem start_dependent_173 : cycleReading 173 2 43 (symWindow 173 13) 1 = 11 ∧ cycleReading 173 2 43 (symWindow 173 13) 2 = 10 := by decide
+/-- 21:C18 at `1549` (`g = 2`) — over a quarter cycle (`387` chronons) the window `|y| ≤ 39` is met `32` times
+from the unit `1` and `31` times from the unit `2`. -/
+theorem start_dependent_1549 :
+    cycleReading 1549 2 387 (symWindow 1549 39) 1 = 32 ∧ cycleReading 1549 2 387 (symWindow 1549 39) 2 = 31 := by
+  decide +kernel
 
 
-/-- 21:C18 at `30089` (`g = 3`) — the full-cycle reading of the window `|y| ≤ 173` is `346` from every unit, by
+/-- 21:C18 at `1549` (`g = 2`) — the full-cycle reading of the window `|y| ≤ 39` is `78` from every unit, by
 `full_cycle_reading`. -/
-theorem full_cycle_30089 (x : Nat) (hx : ∃ y, y * x % 30089 = 1) :
-    cycleReading 30089 3 30088 (symWindow 30089 173) x = 346 :=
-  (full_cycle_reading 30089 3 x _ (by decide) hx ⟨10030, by decide⟩
-    (distinct_powers 30089 3 10030 (by decide) (by decide) gen_30089)).trans window_30089
+theorem full_cycle_1549 (x : Nat) (hx : ∃ y, y * x % 1549 = 1) :
+    cycleReading 1549 2 1548 (symWindow 1549 39) x = 78 :=
+  (full_cycle_reading 1549 2 x _ (by decide) hx ⟨775, by decide⟩
+    (distinct_powers 1549 2 775 (by decide) (by decide) gen_1549)).trans window_1549
 /-- 21:C18 at `173` (`g = 2`) — the full-cycle reading of the window `|y| ≤ 13` is `26` from every unit. -/
 theorem full_cycle_173 (x : Nat) (hx : ∃ y, y * x % 173 = 1) :
     cycleReading 173 2 172 (symWindow 173 13) x = 26 :=
@@ -6833,8 +6838,8 @@ theorem p21026 : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Sh
 theorem p21027 : (∀ (κ : Nat) (A Q : Nat → Nat), (∃ t, FRC.Static.Static κ A Q t) ↔ ∀ (r : Nat), Q r ≤ κ * A r) ∧ (∀ (κ : Nat) (A Q : Nat → Nat) (r : Nat), κ * A r < Q r → ¬∃ t, FRC.Static.Static κ A Q t) ∧ (∀ (κ m r : Nat), m ≤ (12 : Nat) * κ * (r * r) → m ≤ κ * FRC.Static.cutArea r) ∧ (∀ (κ m r : Nat), (1 : Nat) ≤ r → (30 : Nat) * κ * (r * r) < m → κ * FRC.Static.cutArea r < m) ∧ ((10000 : Nat) ≤ (1 : Nat) * FRC.Static.cutArea (29 : Nat) ∧ (1 : Nat) * FRC.Static.cutArea (28 : Nat) < (10000 : Nat)) ∧ (∀ (L M : Nat), L * L < (4 : Nat) * M → (2 : Nat) < L → (0 : Nat) < M → L * L * M < (2 : Nat) * M * ((2 : Nat) * M) ∧ (2 : Nat) * M < L * M) ∧ (∀ (a b H : Nat), (0 : Nat) < b → (FRC.Relaxation.clockTicks a b H = (0 : Nat) ↔ a * H < b)) ∧ ∀ (a b H q M : Nat), M < q → (2 : Nat) * M ≤ q → a * H < b → b * (q - M) ≤ a * q * H → FRC.Relaxation.clockTicks (a * q) (b * (q - M)) H = (1 : Nat) :=
   And.intro @FRC.Static.static_iff (And.intro @FRC.Static.slip_of_exceeds (And.intro @FRC.Static.exterior_of_sq (And.intro @FRC.Static.slip_of_sq (And.intro @FRC.Static.slip_instance (And.intro @FRC.Drift.cut_ordering (And.intro @FRC.Relaxation.no_tick_iff (@FRC.Relaxation.one_tick_outside)))))))
 /-- p21033 — 21:C18. The primordial spectrum: a reading over the full drive cycle meets every set of units equally often from every starting unit, so it is scale-free, $n_s=1$, the scale-dilation fixed point; with the generator fixed, a reading over less than a cycle depends on its starting unit. Confrontation: the measured red tilt, $n_s-1=-0.0351\pm0.0042$ (Planck 2018 \citep{planck}, $8.4\sigma$ from zero under $\Lambda$CDM), its source open (the master's Y11); the wrapped chart's cutoff at the low multipoles (P9). -/
-theorem p21033 : (∀ (p g x : Nat) (w : Nat → Bool), (1 : Nat) < p → (∃ y, y * x % p = (1 : Nat)) → (∃ h, h * g % p = (1 : Nat)) → (∀ (i j : Nat), i < p - (1 : Nat) → j < p - (1 : Nat) → g ^ i % p = g ^ j % p → i = j) → FRC.Static.cycleReading p g (p - (1 : Nat)) w x = FRC.Shell.Frame.natCount (fun y => w (y + (1 : Nat)) = true) (p - (1 : Nat))) ∧ (∀ (x : Nat), (∃ y, y * x % (13 : Nat) = (1 : Nat)) → FRC.Static.cycleReading (13 : Nat) (2 : Nat) (12 : Nat) (FRC.Static.symWindow (13 : Nat) (3 : Nat)) x = (6 : Nat)) ∧ (∀ (x : Nat), (∃ y, y * x % (173 : Nat) = (1 : Nat)) → FRC.Static.cycleReading (173 : Nat) (2 : Nat) (172 : Nat) (FRC.Static.symWindow (173 : Nat) (13 : Nat)) x = (26 : Nat)) ∧ (∀ (x : Nat), (∃ y, y * x % (30089 : Nat) = (1 : Nat)) → FRC.Static.cycleReading (30089 : Nat) (3 : Nat) (30088 : Nat) (FRC.Static.symWindow (30089 : Nat) (173 : Nat)) x = (346 : Nat)) ∧ (FRC.Static.cycleReading (13 : Nat) (2 : Nat) (3 : Nat) (FRC.Static.symWindow (13 : Nat) (3 : Nat)) (1 : Nat) = (2 : Nat) ∧ FRC.Static.cycleReading (13 : Nat) (2 : Nat) (3 : Nat) (FRC.Static.symWindow (13 : Nat) (3 : Nat)) (2 : Nat) = (1 : Nat)) ∧ FRC.Static.cycleReading (173 : Nat) (2 : Nat) (43 : Nat) (FRC.Static.symWindow (173 : Nat) (13 : Nat)) (1 : Nat) = (11 : Nat) ∧ FRC.Static.cycleReading (173 : Nat) (2 : Nat) (43 : Nat) (FRC.Static.symWindow (173 : Nat) (13 : Nat)) (2 : Nat) = (10 : Nat) :=
-  And.intro @FRC.Static.full_cycle_reading (And.intro @FRC.Static.full_cycle_13 (And.intro @FRC.Static.full_cycle_173 (And.intro @FRC.Static.full_cycle_30089 (And.intro @FRC.Static.start_dependent_13 (@FRC.Static.start_dependent_173)))))
+theorem p21033 : (∀ (p g x : Nat) (w : Nat → Bool), (1 : Nat) < p → (∃ y, y * x % p = (1 : Nat)) → (∃ h, h * g % p = (1 : Nat)) → (∀ (i j : Nat), i < p - (1 : Nat) → j < p - (1 : Nat) → g ^ i % p = g ^ j % p → i = j) → FRC.Static.cycleReading p g (p - (1 : Nat)) w x = FRC.Shell.Frame.natCount (fun y => w (y + (1 : Nat)) = true) (p - (1 : Nat))) ∧ (∀ (x : Nat), (∃ y, y * x % (13 : Nat) = (1 : Nat)) → FRC.Static.cycleReading (13 : Nat) (2 : Nat) (12 : Nat) (FRC.Static.symWindow (13 : Nat) (3 : Nat)) x = (6 : Nat)) ∧ (∀ (x : Nat), (∃ y, y * x % (173 : Nat) = (1 : Nat)) → FRC.Static.cycleReading (173 : Nat) (2 : Nat) (172 : Nat) (FRC.Static.symWindow (173 : Nat) (13 : Nat)) x = (26 : Nat)) ∧ (∀ (x : Nat), (∃ y, y * x % (1549 : Nat) = (1 : Nat)) → FRC.Static.cycleReading (1549 : Nat) (2 : Nat) (1548 : Nat) (FRC.Static.symWindow (1549 : Nat) (39 : Nat)) x = (78 : Nat)) ∧ (FRC.Static.cycleReading (13 : Nat) (2 : Nat) (3 : Nat) (FRC.Static.symWindow (13 : Nat) (3 : Nat)) (1 : Nat) = (2 : Nat) ∧ FRC.Static.cycleReading (13 : Nat) (2 : Nat) (3 : Nat) (FRC.Static.symWindow (13 : Nat) (3 : Nat)) (2 : Nat) = (1 : Nat)) ∧ (FRC.Static.cycleReading (173 : Nat) (2 : Nat) (43 : Nat) (FRC.Static.symWindow (173 : Nat) (13 : Nat)) (1 : Nat) = (11 : Nat) ∧ FRC.Static.cycleReading (173 : Nat) (2 : Nat) (43 : Nat) (FRC.Static.symWindow (173 : Nat) (13 : Nat)) (2 : Nat) = (10 : Nat)) ∧ FRC.Static.cycleReading (1549 : Nat) (2 : Nat) (387 : Nat) (FRC.Static.symWindow (1549 : Nat) (39 : Nat)) (1 : Nat) = (32 : Nat) ∧ FRC.Static.cycleReading (1549 : Nat) (2 : Nat) (387 : Nat) (FRC.Static.symWindow (1549 : Nat) (39 : Nat)) (2 : Nat) = (31 : Nat) :=
+  And.intro @FRC.Static.full_cycle_reading (And.intro @FRC.Static.full_cycle_13 (And.intro @FRC.Static.full_cycle_173 (And.intro @FRC.Static.full_cycle_1549 (And.intro @FRC.Static.start_dependent_13 (And.intro @FRC.Static.start_dependent_173 (@FRC.Static.start_dependent_1549))))))
 /-- p21036 — 21:C21. The defect chain: relative-cycle defect with exact recurrence; the compression identity (relaxation $=$ unresolved leakage, recurrence retained), the leakage over a window counted as the chronons at which the registered outcome fails to close; the pair-tally current (the current $z-z^{-1}$ derived, the sine its chart, conditional on channel unity); binding bookkeeping decided --- substrate winding sources the field, the defect registered-side, $\eta_{\mathrm{Nordtvedt}}=0$ on that bookkeeping, the three coefficients of a bound composite not derived separately. -/
 theorem p21036 : (∀ (L a t : Nat), (0 : Nat) < L → (t * a % L = (0 : Nat) ↔ FRC.Drift.firstReturn L a ∣ t)) ∧ ((420 / 28 : Nat) = (15 : Nat) ∧ (420 / 60 : Nat) = (7 : Nat) ∧ (420 : Nat) % (28 : Nat) = (0 : Nat) ∧ (420 : Nat) % (60 : Nat) = (0 : Nat) ∧ (60 : Nat) % (4 : Nat) = (0 : Nat) ∧ (28 : Nat) % (4 : Nat) = (0 : Nat) ∧ ((15 : Nat) - (7 : Nat)) % (420 : Nat) = (8 : Nat) ∧ FRC.Drift.firstReturn (105 : Nat) (8 : Nat) = (105 : Nat) ∧ FRC.Drift.firstReturn (420 : Nat) (8 : Nat) = (105 : Nat)) ∧ (∀ {p : Nat} [FRC.Pos p] (z w : FRC.Shell p), z * w = (1 : FRC.Shell p) → (z + -w) * (z + -w) = -(((1 : FRC.Shell p) + (1 : FRC.Shell p) + -z + -w) * ((1 : FRC.Shell p) + (1 : FRC.Shell p) + z + w))) ∧ (∀ {p : Nat} [FRC.Pos p] (n : Nat), (0 : Nat) < n → ∀ (P f : Nat → FRC.Shell p), (∀ (x : Nat), P x * P x = P x) → FRC.Shell.sumRange (fun x => P x * (P ((x + (1 : Nat)) % n) * f ((x + (1 : Nat)) % n) * (P ((x + (1 : Nat)) % n) * f ((x + (1 : Nat)) % n)))) n + FRC.Shell.sumRange (fun x => ((1 : FRC.Shell p) + -P x) * (P ((x + (1 : Nat)) % n) * f ((x + (1 : Nat)) % n) * (P ((x + (1 : Nat)) % n) * f ((x + (1 : Nat)) % n)))) n = FRC.Shell.sumRange (fun x => P x * (f x * f x)) n) ∧ (∀ (L a T : Nat), FRC.Static.leakage L a T + FRC.Static.returns L a T = T) ∧ ∀ (L a T : Nat), (0 : Nat) < L → (1 : Nat) ≤ T → FRC.Static.leakage L a T = T - ((T - (1 : Nat)) / FRC.Drift.firstReturn L a + (1 : Nat)) :=
   And.intro @FRC.Drift.return_iff (And.intro @FRC.Drift.defect_instance (And.intro @FRC.Drift.pair_tally (And.intro @FRC.Drift.compression (And.intro @FRC.Static.leakage_add_returns (@FRC.Static.leakage_eq)))))

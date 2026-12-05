@@ -2,43 +2,43 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://finitering.space/1-algebra/</loc>
-    <lastmod>2026-11-21</lastmod>
-  </url>
-  <url>
-    <loc>https://finitering.space/10-dimensions/</loc>
-    <lastmod>2026-11-21</lastmod>
-  </url>
-  <url>
-    <loc>https://finitering.space/13-epi/</loc>
-    <lastmod>2026-11-21</lastmod>
-  </url>
-  <url>
-    <loc>https://finitering.space/14-entropy/</loc>
-    <lastmod>2026-11-21</lastmod>
-  </url>
-  <url>
-    <loc>https://finitering.space/2-geometry/</loc>
-    <lastmod>2026-11-21</lastmod>
-  </url>
-  <url>
-    <loc>https://finitering.space/20-rh/</loc>
-    <lastmod>2026-11-28</lastmod>
-  </url>
-  <url>
-    <loc>https://finitering.space/21-gravity/</loc>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
+    <loc>https://finitering.space/10-dimensions/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://finitering.space/13-epi/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://finitering.space/14-entropy/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://finitering.space/2-geometry/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://finitering.space/20-rh/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://finitering.space/21-gravity/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
     <loc>https://finitering.space/22-quantum/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/25-godel/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/26-pnp/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/27-fields/</loc>
@@ -46,19 +46,19 @@
   </url>
   <url>
     <loc>https://finitering.space/28-flavour/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/29-finitism/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/3-causality/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/32-dark/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/35-hadrons/</loc>
@@ -70,39 +70,39 @@
   </url>
   <url>
     <loc>https://finitering.space/38-s13/lab.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-03</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/4-representation/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/46-yangmills/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/5-reductio/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/6-fourier/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/7-spacetime/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/8-dirac/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/explicability.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Algebra.html</loc>
@@ -122,7 +122,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Dark.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Dimensions.html</loc>
@@ -150,7 +150,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Flavour.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Fourier.html</loc>
@@ -174,7 +174,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Gravity.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Hadrons.html</loc>
@@ -190,7 +190,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Keys.Carrier.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Keys.Count.html</loc>
@@ -198,7 +198,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Keys.Dark.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Keys.Dirac.html</loc>
@@ -210,11 +210,11 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Keys.Extension.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Keys.Flavour.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Keys.Foundation.html</loc>
@@ -230,7 +230,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Keys.Gravity.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Keys.Hadrons.html</loc>
@@ -258,19 +258,19 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Keys.Projective.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Keys.Quantum.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Keys.Relaxation.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Keys.Subject.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Keys.Super.html</loc>
@@ -282,7 +282,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Master.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Meridian.html</loc>
@@ -302,7 +302,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Pigeonhole.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Pnp.html</loc>
@@ -314,7 +314,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Quantum.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Quaternion.html</loc>
@@ -350,7 +350,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Spacetime.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Sum.html</loc>
@@ -366,11 +366,11 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Theme.Carrier.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Theme.Causal.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Theme.Cayley.html</loc>
@@ -406,7 +406,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Theme.Dark.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Theme.Det.html</loc>
@@ -430,7 +430,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Theme.Drift.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Theme.Drive.html</loc>
@@ -450,7 +450,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Theme.Extension.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Theme.Field.html</loc>
@@ -462,7 +462,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Theme.Flavour.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Theme.Forced.html</loc>
@@ -490,7 +490,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Theme.Gravity.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Theme.Hadrons.html</loc>
@@ -538,7 +538,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Theme.Lorentz.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Theme.Loss.html</loc>
@@ -626,7 +626,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Theme.Register.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Theme.Relaxation.html</loc>
@@ -662,7 +662,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Theme.Static.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Theme.Steps.html</loc>
@@ -670,7 +670,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Theme.Strata.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Theme.Subject.html</loc>
@@ -730,7 +730,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/Transform.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/core/YangMills.html</loc>
@@ -738,11 +738,11 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/core/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/ml/Algebra.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/ml/Causality.html</loc>
@@ -750,7 +750,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/ml/Dark.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/ml/Dimensions.html</loc>
@@ -762,7 +762,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/ml/Entropy.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/ml/Epi.html</loc>
@@ -790,7 +790,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/ml/Gravity.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/ml/Hadrons.html</loc>
@@ -798,7 +798,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/ml/Keys.Chart.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/ml/Keys.Dirac.html</loc>
@@ -806,7 +806,7 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/ml/Keys.Gravity.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/ml/Master.html</loc>
@@ -854,11 +854,11 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/ml/Theme.Gravity.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/ml/Theme.Lorentz.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/lean/ml/Theme.Strong.html</loc>
@@ -874,19 +874,19 @@
   </url>
   <url>
     <loc>https://finitering.space/lean/ml/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/ledger.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/predictions.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/publications.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/algebra.html</loc>
@@ -894,7 +894,7 @@
   </url>
   <url>
     <loc>https://finitering.space/py/algebra.make_notebook.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/causality.html</loc>
@@ -902,19 +902,19 @@
   </url>
   <url>
     <loc>https://finitering.space/py/causality.make_notebook.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/dark.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/dimensions.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/dimensions.make_notebook.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/dirac.html</loc>
@@ -922,7 +922,7 @@
   </url>
   <url>
     <loc>https://finitering.space/py/dirac.make_notebook.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-10-22</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/entropy.html</loc>
@@ -930,15 +930,15 @@
   </url>
   <url>
     <loc>https://finitering.space/py/entropy.make_notebook.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/epi.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/epi.make_notebook.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/fields.html</loc>
@@ -946,23 +946,23 @@
   </url>
   <url>
     <loc>https://finitering.space/py/finitism.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/flavour.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/fourier.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/fourier.make_f13_C_figure.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/fourier.make_notebook.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/geometry.html</loc>
@@ -970,15 +970,15 @@
   </url>
   <url>
     <loc>https://finitering.space/py/geometry.make_notebook.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/godel.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/gravity.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/hadrons.html</loc>
@@ -986,15 +986,15 @@
   </url>
   <url>
     <loc>https://finitering.space/py/master.carrier.html</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/master.chart.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/master.extension.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/master.flavour.html</loc>
@@ -1002,15 +1002,15 @@
   </url>
   <url>
     <loc>https://finitering.space/py/master.foundation.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/master.fourier.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/master.frame.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/master.gravity.html</loc>
@@ -1034,7 +1034,7 @@
   </url>
   <url>
     <loc>https://finitering.space/py/master.projective.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/master.quantum.html</loc>
@@ -1042,7 +1042,7 @@
   </url>
   <url>
     <loc>https://finitering.space/py/master.subject.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/master.super.html</loc>
@@ -1050,11 +1050,11 @@
   </url>
   <url>
     <loc>https://finitering.space/py/pnp.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/quantum.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/reductio.html</loc>
@@ -1062,11 +1062,11 @@
   </url>
   <url>
     <loc>https://finitering.space/py/representation.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/representation.make_notebook.html</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/rh.html</loc>
@@ -1086,7 +1086,7 @@
   </url>
   <url>
     <loc>https://finitering.space/py/spacetime.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/py/yangmills.html</loc>
@@ -1094,26 +1094,26 @@
   </url>
   <url>
     <loc>https://finitering.space/releases/frc-20261004/</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/releases/frc-20261009/</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/releases/frc-20261015/</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/releases/frc-20261017/</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/releases/frc-20261017b/</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-05</lastmod>
   </url>
   <url>
     <loc>https://finitering.space/releases/</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
 </urlset>

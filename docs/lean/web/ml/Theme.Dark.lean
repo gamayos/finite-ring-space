@@ -2761,14 +2761,15 @@ The clauses of 32-dark that read the continuum law or measured data against the 
 the SPARC-derived accelerations), every conclusion is a rational bound or an inequality, and the exponentials are
 bracketed by their Taylor sums (`Real.exp_bound`) as `FRC.Strong.interpolant_discriminant` does. The first-passage
 factor as an algebraic identity (`passage_factor`, 32:C7); the reduction `arcosh e^s = √(2s)(1 + O(s))` as a bracket
-(`passage_reduction`, 32:C7); the registration theorem's conditional count and chart angle (`rar_from_count`, 32:C6);
+(`passage_reduction`, 32:C7); the registration theorem's conditional count and rotation angle (`rar_from_count`, 32:C6);
 the relation as a strictly increasing function of the one variable (`rar_monotone`, 32:X11, P6); the external field
 lowering the boost (`nu_antitone`, `collinear_bound`, 32:C9, X6); the scatter's deep rise (`scatter_deep`, 32:C8, X5,
-P2); the coherence weight in `[0, 1]` and the bounds `1 ≤ N_eff ≤ N` (`coherence_weight`, `neff_bounds`, 32:C10, X7,
-X8); the small-tilt slope one of an odd response (`odd_linear_response`, 32:C4); the sign of `Λ` (`lambda_positive`,
-32:C11, X9); the Tully–Fisher zero-point at redshift (`ez_quarter_brackets`, 32:P1); the wide-binary enhancement
-(`wide_binary_band`, 32:P3); the pressure-supported offset (`coherence_offset`, 32:P4); the Λ-face floor
-(`floor_lambda_face`, 32:C2).
+P2); the coherence weight in `[0, 1]` and the bounds `1 ≤ N_eff ≤ N` (`coherence_weight`, `neff_bounds`, 32:C10,
+C12); the small-tilt slope one of an odd response (`odd_linear_response`, 32:C4); the sign of `Λ` (`lambda_positive`,
+32:C11, X9); the Tully–Fisher zero-point at redshift (`ez_quarter_brackets`, 32:P1); the factor of a wide pair
+(`wide_pair_factor`, 32:P3); the factor of a pair between those of its members (`pair_fraction`, 32:C9); the count
+of the coefficient of `Λ` (`laplacian_quadratic`, 32:C11); the finite law of the deep regime (`deep_regime_bound`, 32:C4);
+the Λ-face floor (`floor_lambda_face`, 32:C2).
 -/
 
 namespace FRC.DarkML
@@ -2951,9 +2952,9 @@ theorem scatter_deep (x y : ℝ) (hx : 0 < x) (hxy : x < y) :
     have := Real.add_one_lt_exp (ne_of_gt hsx)
     exact one_div_lt_one_div_of_lt hsx (by linarith)
 
-/-! ## The coherence law (32:C10, X7, X8, B9) -/
+/-! ## The coherence law (32:C10, C12, B9) -/
 
-/-- 32:C10, 32:X7, 32:B9 — the bulk-coherence weight of unit phasors is at most one, `‖Σ z_k / n‖² ≤ 1`, and equals one
+/-- 32:C10, 32:B9 — the bulk-coherence weight of unit phasors is at most one, `‖Σ z_k / n‖² ≤ 1`, and equals one
 for a clump sharing one phase. -/
 theorem coherence_weight (n : ℕ) (hn : 0 < n) (z : Fin n → ℂ) (h : ∀ k, ‖z k‖ = 1) (z₀ : ℂ) (h₀ : ‖z₀‖ = 1) :
     ‖(∑ k, z k) / n‖ ^ 2 ≤ 1 ∧ ‖(∑ _k : Fin n, z₀) / n‖ ^ 2 = 1 := by
@@ -2970,7 +2971,7 @@ theorem coherence_weight (n : ℕ) (hn : 0 < n) (z : Fin n → ℂ) (h : ∀ k, 
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_div_assoc,
       show (n : ℂ) * (z₀ / n) = z₀ by field_simp, h₀]; norm_num
 
-/-- 32:X8, 32:C10 — the effective number of coherent composites, `N_eff = (Σ√g_i)²/Σ g_i`, lies between one and `N`:
+/-- 32:C12, 32:C10 — the effective number of coherent composites, `N_eff = (Σ√g_i)²/Σ g_i`, lies between one and `N`:
 `Σ g ≤ (Σ √g)² ≤ N · Σ g` for non-negative `g` (the cross terms non-negative; Cauchy–Schwarz). -/
 theorem neff_bounds (n : ℕ) (g : Fin n → ℝ) (hg : ∀ k, 0 ≤ g k) :
     ∑ k, g k ≤ (∑ k, √(g k)) ^ 2 ∧ (∑ k, √(g k)) ^ 2 ≤ n * ∑ k, g k := by
@@ -3016,7 +3017,7 @@ theorem lambda_positive (r S : ℝ) (hr : r ≠ 0) (hS : r ^ 2 = S / π) : 0 < 3
   refine ⟨by positivity, ?_⟩
   rw [hS]; field_simp
 
-/-! ## The predictions (32:P1, P3, P4) and the Λ-face floor (32:C2) -/
+/-! ## The predictions (32:P1, P3) and the Λ-face floor (32:C2) -/
 
 /-- A bracket of `√a` from a bracket of `a` and the squares of the ends. -/
 theorem sqrt_step (a lo hi lo' hi' : ℝ) (h1 : lo < a) (h2 : a < hi) (h3 : lo' ^ 2 ≤ lo) (h4 : hi ≤ hi' ^ 2)
@@ -3113,29 +3114,26 @@ theorem nu_chain (y s₁ s₂ lo hi a b : ℝ) (hs1 : 1 ≤ s₁) (hy1 : s₁ ^ 
   · have := (Real.lt_sqrt ha0.le).mpr hν1; linarith
   · have := (Real.sqrt_lt' hb0).mpr hν2; linarith
 
-/-- 32:P3 — wide binaries with the Galactic field `g_ext = 1.8a₀`: at the total `y = (g_b + g_ext)/a₀` of `2.6535`,
-`2.0134` and `1.8533` (10, 20 and 40 kAU for `1.5 M_⊙`) the velocity enhancement `√ν − 1` lies between `0.115` and
-`0.116`, between `0.148` and `0.149`, and between `0.159` and `0.160`: the paper's `12–16 %`. -/
-theorem wide_binary_band :
-    (0.115 : ℝ) < √(1 / (1 - exp (-√2.6535))) - 1 ∧ √(1 / (1 - exp (-√2.6535))) - 1 < 0.116 ∧
-    (0.148 : ℝ) < √(1 / (1 - exp (-√2.0134))) - 1 ∧ √(1 / (1 - exp (-√2.0134))) - 1 < 0.149 ∧
-    (0.159 : ℝ) < √(1 / (1 - exp (-√1.8533))) - 1 ∧ √(1 / (1 - exp (-√1.8533))) - 1 < 0.160 := by
-  have e1 := exp_tail_bounds 0.6289 0.6290 1.875545 1.875735 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+/-- 32:P3 — wide pairs in the Galactic field of `1.39 a₀`: at wide separation the factor of the pair is the factor of a
+member, `ν(1.39) = 1/(1 − e^{−√1.39})`, between `1.44` and `1.45`, and the velocity factor `√ν − 1` lies between `0.201`
+and `0.202`: the paper's `1.44` in acceleration and `20 %` in velocity. -/
+theorem wide_pair_factor :
+    (0.201 : ℝ) < √(1 / (1 - exp (-√1.39))) - 1 ∧ √(1 / (1 - exp (-√1.39))) - 1 < 0.202 ∧
+    (1.44 : ℝ) < 1 / (1 - exp (-√1.39)) ∧ 1 / (1 - exp (-√1.39)) < 1.45 := by
+  have e1 := exp_tail_bounds 0.1789 0.1790 1.195901 1.196022 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [Finset.sum_range_succ, Nat.factorial]) (by norm_num [Finset.sum_range_succ, Nat.factorial])
-  have e2 := exp_tail_bounds 0.4189 0.4190 1.520287 1.520441 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num [Finset.sum_range_succ, Nat.factorial]) (by norm_num [Finset.sum_range_succ, Nat.factorial])
-  have e3 := exp_tail_bounds 0.3613 0.3614 1.435193 1.435338 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num [Finset.sum_range_succ, Nat.factorial]) (by norm_num [Finset.sum_range_succ, Nat.factorial])
-  have c1 := nu_chain 2.6535 1.6289 1.6290 1.875545 1.875735 0.115 0.116 (by norm_num) (by norm_num) (by norm_num)
+  have c1 := nu_chain 1.39 1.1789 1.1790 1.195901 1.196022 0.201 0.202 (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num at e1 ⊢; exact e1.1) (by norm_num at e1 ⊢; exact e1.2) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num)
-  have c2 := nu_chain 2.0134 1.4189 1.4190 1.520287 1.520441 0.148 0.149 (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num at e2 ⊢; exact e2.1) (by norm_num at e2 ⊢; exact e2.2) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num) (by norm_num)
-  have c3 := nu_chain 1.8533 1.3613 1.3614 1.435193 1.435338 0.159 0.160 (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num at e3 ⊢; exact e3.1) (by norm_num at e3 ⊢; exact e3.2) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num) (by norm_num)
-  exact ⟨c1.1, c1.2, c2.1, c2.2, c3.1, c3.2⟩
+  have hpos : (0 : ℝ) < √1.39 := Real.sqrt_pos.mpr (by norm_num)
+  have hlt : exp (-√1.39) < 1 := by
+    have h := Real.exp_lt_exp.mpr (neg_lt_zero.mpr hpos)
+    rwa [Real.exp_zero] at h
+  have hν : (0 : ℝ) ≤ 1 / (1 - exp (-√1.39)) := by
+    apply div_nonneg (by norm_num); linarith
+  have hsq := Real.sq_sqrt hν
+  have hs0 := Real.sqrt_nonneg (1 / (1 - exp (-√1.39)))
+  refine ⟨c1.1, c1.2, ?_, ?_⟩ <;> nlinarith [c1.1, c1.2]
 
 /-- `log 1.25` by the series of `−log(1 − 0.2)` to eight terms: between `0.2231428` and `0.2231443`. -/
 theorem log_five_fourths_bounds : (0.2231428 : ℝ) < Real.log 1.25 ∧ Real.log 1.25 < 0.2231443 := by
@@ -3158,26 +3156,6 @@ theorem log_ten_bounds : (2.3025843 : ℝ) < Real.log 10 ∧ Real.log 10 < 2.302
   rw [e]
   constructor <;> linarith [h5.1, h5.2]
 
-/-- 32:P4 — pressure-supported systems lie below the cold-disk relation by `log₁₀ √w`, `w = 1/(1 + (σ_v/v)²)`:
-between `−0.0485` and `−0.0484` at `σ_v/v = 1/2` and between `−0.1506` and `−0.1505` at `σ_v/v = 1`
-(`log₁₀ √w = −log(1 + r²)/(2 log 10)`): the paper's `−0.05` to `−0.15 dex`. -/
-theorem coherence_offset :
-    (-0.0485 : ℝ) < -Real.log (1 + (1 / 2) ^ 2) / (2 * Real.log 10) ∧ -Real.log (1 + (1 / 2) ^ 2) / (2 * Real.log 10) < -0.0484 ∧
-    (-0.1506 : ℝ) < -Real.log (1 + 1 ^ 2) / (2 * Real.log 10) ∧ -Real.log (1 + 1 ^ 2) / (2 * Real.log 10) < -0.1505 := by
-  have h10 := log_ten_bounds
-  have h5 := log_five_fourths_bounds
-  have h2a := Real.log_two_gt_d9
-  have h2b := Real.log_two_lt_d9
-  have e1 : (1 : ℝ) + (1 / 2) ^ 2 = 1.25 := by norm_num
-  have e2 : (1 : ℝ) + 1 ^ 2 = 2 := by norm_num
-  rw [e1, e2]
-  have hpos : 0 < 2 * Real.log 10 := by linarith [h10.1]
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [lt_div_iff₀ hpos]; nlinarith [h5.2, h10.1]
-  · rw [div_lt_iff₀ hpos]; nlinarith [h5.1, h10.2]
-  · rw [lt_div_iff₀ hpos]; nlinarith [h2b, h10.1]
-  · rw [div_lt_iff₀ hpos]; nlinarith [h2a, h10.2]
-
 /-- 32:C2, 32:X2, 32:X10 — the Λ-face floor: with the Carrier's horizon `r_H = √(S/π)·ℓ_P` at `S = 3.3 × 10¹²²` [data] and
 `H_Λ = c/r_H`, the constant floor `cH_Λ/2π = c²/(2ℓ_P√(πS))` lies between `8.63` and `8.64 × 10⁻¹¹ m s⁻²` (the
 text's `0.86 × 10⁻¹⁰`), the branch the running floor excludes. -/
@@ -3194,5 +3172,42 @@ theorem floor_lambda_face (c lP S : ℝ) (hc : c = 299792458) (hl : lP = 1.61625
   constructor
   · rw [lt_div_iff₀ hden]; nlinarith
   · rw [div_lt_iff₀ hden]; nlinarith
+
+/-- 32:C9 — the factor of a pair lies between the factors of its members: for positive masses and `ν₁ ≤ ν₂` the factor
+`1/f₁₂ = (m₂ν₁ + m₁ν₂)/(m₁ + m₂)` lies between `ν₁` and `ν₂`. -/
+theorem pair_fraction (m₁ m₂ ν₁ ν₂ : ℝ) (h1 : 0 < m₁) (h2 : 0 < m₂) (h : ν₁ ≤ ν₂) :
+    ν₁ ≤ (m₂ * ν₁ + m₁ * ν₂) / (m₁ + m₂) ∧ (m₂ * ν₁ + m₁ * ν₂) / (m₁ + m₂) ≤ ν₂ := by
+  have hM : 0 < m₁ + m₂ := by linarith
+  constructor
+  · rw [le_div_iff₀ hM]; nlinarith
+  · rw [div_le_iff₀ hM]; nlinarith
+
+/-- 32:C11 — the count of the coefficient `3` of `Λ = 3/r_H²`: over the six neighbours of a cell of the three-dimensional
+lattice the differences of `(x² + y² + z²)/2` sum to `3`, one unit for each axis. -/
+theorem laplacian_quadratic (x y z : ℝ) :
+    (((x + 1) ^ 2 + y ^ 2 + z ^ 2) / 2 - (x ^ 2 + y ^ 2 + z ^ 2) / 2) + (((x - 1) ^ 2 + y ^ 2 + z ^ 2) / 2 - (x ^ 2 + y ^ 2 + z ^ 2) / 2)
+      + ((x ^ 2 + (y + 1) ^ 2 + z ^ 2) / 2 - (x ^ 2 + y ^ 2 + z ^ 2) / 2) + ((x ^ 2 + (y - 1) ^ 2 + z ^ 2) / 2 - (x ^ 2 + y ^ 2 + z ^ 2) / 2)
+      + ((x ^ 2 + y ^ 2 + (z + 1) ^ 2) / 2 - (x ^ 2 + y ^ 2 + z ^ 2) / 2) + ((x ^ 2 + y ^ 2 + (z - 1) ^ 2) / 2 - (x ^ 2 + y ^ 2 + z ^ 2) / 2) = 3 := by
+  ring
+
+/-- 32:C4 — the finite law of the deep regime: with `t = √x` the registered acceleration over the geometric mean is
+`t/(1 − e^{−t})`, and for every `t > 0` it lies between `1` and `1 + t`. The geometric mean `√(g_b a₀)` is the value for small `x`
+with the stated bound, and no limit is taken. -/
+theorem deep_regime_bound (t : ℝ) (ht : 0 < t) :
+    1 < t / (1 - exp (-t)) ∧ t / (1 - exp (-t)) < 1 + t := by
+  have hlt : exp (-t) < 1 := by
+    have h := Real.exp_lt_exp.mpr (neg_lt_zero.mpr ht)
+    rwa [Real.exp_zero] at h
+  have hpos : 0 < 1 - exp (-t) := by linarith
+  have h1 : -t + 1 < exp (-t) := Real.add_one_lt_exp (by linarith)
+  have h2 : t + 1 < exp t := Real.add_one_lt_exp (by linarith)
+  have hen : 0 < exp (-t) := Real.exp_pos _
+  have he : exp t * exp (-t) = 1 := by rw [← Real.exp_add]; simp
+  have h3 : (t + 1) * exp (-t) < 1 := by
+    have := mul_lt_mul_of_pos_right h2 hen
+    linarith
+  constructor
+  · rw [lt_div_iff₀ hpos]; linarith
+  · rw [div_lt_iff₀ hpos]; nlinarith
 
 end FRC.DarkML

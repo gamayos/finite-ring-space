@@ -27,13 +27,13 @@ prime shell, with no axioms:
   the return chain; the returns below `T ≥ 1` are `0` and the multiples of the first return, `⌊(T − 1)/T_def⌋ + 1`
   (`FRC.Drift.return_iff`), and the leakage is the rest. The count of multiples is pinned without division first
   (`count_multiples_spec`: `T ≤ c · d < T + d`), then read through `FRC.Nat.div_unique`.
-* `cycleReading`, `full_cycle_reading`, `distinct_powers`, `full_cycle_13`, `full_cycle_173`, `full_cycle_30089`,
-  `start_dependent_13`, `start_dependent_173` — the full-cycle reading of the primordial spectrum (21:C18; 1–2 December
+* `cycleReading`, `full_cycle_reading`, `distinct_powers`, `full_cycle_13`, `full_cycle_173`, `full_cycle_1549`,
+  `start_dependent_13`, `start_dependent_173`, `start_dependent_1549` — the full-cycle reading of the primordial spectrum (21:C18; 1–2 December
   2026). On every shell, for a generator `g` (its `p − 1` powers distinct, `g` invertible) and any invertible starting
   unit, the count of the chronons of one drive cycle at which the unit lies in a window is the number of units in the
   window: `n ↦ x·gⁿ mod p` permutes the units (`FRC.Grav.nsum_perm`). The distinct powers follow from a scan with no
-  return to `1` below `p − 1` (`noReturn`). The laboratory Subjects `13`, `173`, `30089` instantiate it with their
-  symmetric windows; with the generator fixed, a quarter-cycle reading depends on the starting unit (`13`, `173`).
+  return to `1` below `p − 1` (`noReturn`). The laboratory Subjects `13`, `173`, `1549` instantiate it with their
+  symmetric windows; with the generator fixed, a quarter-cycle reading depends on the starting unit (all three).
 -/
 
 namespace FRC.Static
@@ -349,24 +349,29 @@ theorem distinct_powers (p g h : Nat) (hp : 1 < p) (hhg : h * g % p = 1) (hs : n
   | Or.inr (Or.inr h1) => exact (key j i h1 hi e.symm).elim
 
 
-/-- The generator scan of `3` on `30089`: none of `3¹, …, 3^{30087}` is `1` modulo `30089`. -/
-theorem gen_30089 : noReturn 30089 3 30087 (3 % 30089) = true := by decide +kernel
-/-- The symmetric window `|y| ≤ 173` of `30089` holds `346` units. -/
-theorem window_30089 : natCount (fun y => symWindow 30089 173 (y + 1) = true) 30088 = 346 := by decide +kernel
+/-- The generator scan of `2` on `1549`: none of `2¹, …, 2^{1547}` is `1` modulo `1549`. -/
+theorem gen_1549 : noReturn 1549 2 1547 (2 % 1549) = true := by decide +kernel
+/-- The symmetric window `|y| ≤ 39` of `1549` holds `78` units. -/
+theorem window_1549 : natCount (fun y => symWindow 1549 39 (y + 1) = true) 1548 = 78 := by decide +kernel
 /-- 21:C18 at `13` (`g = 2`) — with the frame's generator fixed, a reading over a quarter cycle (`3` chronons)
 of the window `|y| ≤ 3` meets it twice from the unit `1` and once from the unit `2`. -/
 theorem start_dependent_13 : cycleReading 13 2 3 (symWindow 13 3) 1 = 2 ∧ cycleReading 13 2 3 (symWindow 13 3) 2 = 1 := by decide
 /-- 21:C18 at `173` (`g = 2`) — over a quarter cycle (`43` chronons) the window `|y| ≤ 13` is met `11` times from
 the unit `1` and `10` times from the unit `2`. -/
 theorem start_dependent_173 : cycleReading 173 2 43 (symWindow 173 13) 1 = 11 ∧ cycleReading 173 2 43 (symWindow 173 13) 2 = 10 := by decide
+/-- 21:C18 at `1549` (`g = 2`) — over a quarter cycle (`387` chronons) the window `|y| ≤ 39` is met `32` times
+from the unit `1` and `31` times from the unit `2`. -/
+theorem start_dependent_1549 :
+    cycleReading 1549 2 387 (symWindow 1549 39) 1 = 32 ∧ cycleReading 1549 2 387 (symWindow 1549 39) 2 = 31 := by
+  decide +kernel
 
 
-/-- 21:C18 at `30089` (`g = 3`) — the full-cycle reading of the window `|y| ≤ 173` is `346` from every unit, by
+/-- 21:C18 at `1549` (`g = 2`) — the full-cycle reading of the window `|y| ≤ 39` is `78` from every unit, by
 `full_cycle_reading`. -/
-theorem full_cycle_30089 (x : Nat) (hx : ∃ y, y * x % 30089 = 1) :
-    cycleReading 30089 3 30088 (symWindow 30089 173) x = 346 :=
-  (full_cycle_reading 30089 3 x _ (by decide) hx ⟨10030, by decide⟩
-    (distinct_powers 30089 3 10030 (by decide) (by decide) gen_30089)).trans window_30089
+theorem full_cycle_1549 (x : Nat) (hx : ∃ y, y * x % 1549 = 1) :
+    cycleReading 1549 2 1548 (symWindow 1549 39) x = 78 :=
+  (full_cycle_reading 1549 2 x _ (by decide) hx ⟨775, by decide⟩
+    (distinct_powers 1549 2 775 (by decide) (by decide) gen_1549)).trans window_1549
 /-- 21:C18 at `173` (`g = 2`) — the full-cycle reading of the window `|y| ≤ 13` is `26` from every unit. -/
 theorem full_cycle_173 (x : Nat) (hx : ∃ y, y * x % 173 = 1) :
     cycleReading 173 2 172 (symWindow 173 13) x = 26 :=

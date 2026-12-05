@@ -1,5 +1,5 @@
 {
- "generated": "2 December 2026",
+ "generated": "5 December 2026",
  "blocks": {
   "A": "Foundation: from existence to the finite carrier",
   "B": "The Carrier: the substrate structure",
@@ -183,7 +183,7 @@
     }
    ],
    "lean_name": null,
-   "statement": "\\textbf{The Carrier C}: A timeless torsor of $\\Om$ elements, its cardinality is its only absolute characteristic; reframings $x\\mapsto ax+b$ are automorphisms, so $0,1,-1$ are frame data; a Subject's frame charts it as the prime field $\\F_\\Om$ --- the frame's chart, never the Carrier (C1). Arena and numbers: B1."
+   "statement": "\\textbf{The Carrier C}: A timeless torsor of $\\Om$ elements, its cardinality is its only absolute characteristic; reframings $x\\mapsto ax+b$ are automorphisms, so $0,1,-1$ are frame data; a Subject's frame coordinatises it as the prime field $\\F_\\Om$ --- the frame's field, never the Carrier (C1). Arena and numbers: B1."
   },
   {
    "label": "A7",
@@ -671,6 +671,131 @@
    ],
    "lean_name": "two_power_tower",
    "statement": "\\textbf{The two-power tower}: in $\\F_\\Om$ the count $\\Om-1$ is $-1$. Its $2^{j}$-th roots, the marks of level $j$, exist exactly when $2^{j+1}\\mid4\\dS$ and have order $2^{j+1}$; no count $y$ with $y^{2^{j}}<\\Om-1$ is one (B8). Squaring raises a mark one level and closes at $(\\Om-1)^{2}=1$. Levels $1$, $2$: B3, B14; on a shell, $\\kap$ for $\\dS$."
+  },
+  {
+   "label": "B16",
+   "name": "The register's product",
+   "block": "B",
+   "key": "p00210",
+   "tag": "T",
+   "sources": [
+    "35-hadr"
+   ],
+   "witness": null,
+   "refs": [
+    {
+     "label": "B10",
+     "key": "p00168"
+    },
+    {
+     "label": "B13",
+     "key": "p00169"
+    }
+   ],
+   "lean_name": "register_product",
+   "statement": "\\textbf{The register's product}: with $k_B:=-\\hbar/c$ (B13), $\\hbar\\,c\\,k_B=1$ on every admissible assignment, so $\\hbar c$ is the inverse of $k_B$. Squaring gives $(\\hbar c)^2=G$ (35:C26) and $Gk_B^2=1$. No sign choice of B10 enters."
+  },
+  {
+   "label": "B17",
+   "name": "The octant assignment",
+   "block": "B",
+   "key": "p00211",
+   "tag": "T",
+   "sources": [],
+   "witness": null,
+   "refs": [
+    {
+     "label": "B7",
+     "key": "p00165"
+    },
+    {
+     "label": "B13",
+     "key": "p00169"
+    },
+    {
+     "label": "B14",
+     "key": "p00170"
+    }
+   ],
+   "lean_name": "octant_assignment",
+   "statement": "\\textbf{The octant assignment}: an element $\\zeta$ with $\\zeta^4=-1$ (B14) gives the register (B7, B13): $\\hbar=\\zeta^2$, $c=(\\zeta+\\zeta^{-1})/2$, $k_B=-(\\zeta+\\zeta^3)$, with $(\\zeta+\\zeta^{-1})^2=2$, $(\\zeta+\\zeta^3)^2=-2$ and $c\\zeta=(1+\\hbar)/2$. The four such $\\zeta$ give the four assignments, and $\\zeta=c(1+\\hbar)$ recovers each."
+  },
+  {
+   "label": "B18",
+   "name": "The Planck monomials",
+   "block": "B",
+   "key": "p00212",
+   "tag": "T",
+   "sources": [],
+   "witness": null,
+   "refs": [
+    {
+     "label": "B7",
+     "key": "p00165"
+    },
+    {
+     "label": "B16",
+     "key": "p00210"
+    }
+   ],
+   "lean_name": "planck_squares",
+   "statement": "\\textbf{The Planck monomials}: on the monomials of 10:E1 the register (B7, B16) gives $l_P^2=m_P^2=k_B$, $t_P^2=2k_B$, $E_P^2=k_B/4$, and the Planck force $c^4/G=G$. The fourth powers $l_P^4=m_P^4=G^{-1}$ and $t_P^4=G^{-3}$ are free of every sign choice, so the Planck unit of $L^aT^bM^d$ has fourth power $G^{-(a+3b+d)}$."
+  },
+  {
+   "label": "B19",
+   "name": "The character of $c$",
+   "block": "B",
+   "key": "p00213",
+   "tag": "T",
+   "sources": [],
+   "witness": null,
+   "refs": [
+    {
+     "label": "B7",
+     "key": "p00165"
+    },
+    {
+     "label": "B16",
+     "key": "p00210"
+    },
+    {
+     "label": "B17",
+     "key": "p00211"
+    }
+   ],
+   "lean_name": "character_of_c",
+   "statement": "\\textbf{The character of $c$}: on a chart with $\\dS$ even (B7), $\\hbar=(c(1+\\hbar))^2$ (B17), $G=(\\hbar c)^2$ (B16) and $\\dS=(\\hbar c^2)^2$ are squares, and $k_B=(1-\\hbar)^2c$. So $c$ is a square iff $k_B$ is, iff $\\hbar c$ is, iff $2$ is a fourth power. The character is a value, not a relation: $+1$ on $233$, $30\\,089$ and $2\\,408\\,561$, $-1$ on $41$ and $137$."
+  },
+  {
+   "label": "B20",
+   "name": "The scale tour",
+   "block": "B",
+   "key": "p00205",
+   "tag": "T",
+   "sources": [
+    "14-entr"
+   ],
+   "witness": null,
+   "refs": [
+    {
+     "label": "A10",
+     "key": "p00162"
+    },
+    {
+     "label": "B6",
+     "key": "p00016"
+    },
+    {
+     "label": "B8",
+     "key": "p00166"
+    },
+    {
+     "label": "B15",
+     "key": "p00204"
+    }
+   ],
+   "lean_name": "scale_tour",
+   "statement": "\\textbf{The scale tour}: four entities, four moves. The Host, the unit $1$, composes the Object of $\\q$ units (B6). Squares are exact below the Carrier's count and return to the unit at it: $1<\\q^2<\\p$ (10:A5), $\\p<\\p^2<\\Om-1$ (B8), $(\\Om-1)^2=1$ (B15). By primality (A10) only $\\Om-1$ and $1$ square to the unit. $\\dS$ even: marks of orders $8$, $4$, $2$, $1$."
   },
   {
    "label": "C1",
@@ -1183,8 +1308,8 @@
      "key": "p00021"
     },
     {
-     "label": "D15",
-     "key": "p00153"
+     "label": "D7",
+     "key": "p00048"
     },
     {
      "label": "F2",
@@ -1192,7 +1317,7 @@
     }
    ],
    "lean_name": "time_is_scale_dilation",
-   "statement": "\\textbf{Time is the drive}: a Subject's clock is its drive $x\\mapsto gx$, a chronon one step (C1); the timeless Carrier (A6, A4) has none. A registered duration is the one-directional chronon count on the depth $\\p^{2}<\\Om-1$ (7:F4): a record that gains and never recurs, its entropy (D15) non-decreasing (7:F5). A composite's conserved offset is observer-derived, its group the arena's divisors (F2)."
+   "statement": "\\textbf{Time is the drive}: a Subject's clock is its drive $x\\mapsto gx$, a chronon one step (C1); the timeless Carrier (A6, A4) has none. A registered duration is the chronon count in the Subject's window, $n^{2}<\\p$ (7:F4): the record gains one count per chronon, its entropy (D7) non-decreasing (7:F5). A composite's conserved offset is observer-derived, its group the arena's divisors (F2)."
   },
   {
    "label": "D2",
@@ -1370,15 +1495,20 @@
    "name": "The unified sampling clause",
    "block": "D",
    "key": "p00051",
-   "tag": "R",
+   "tag": "D",
    "sources": [
     "22-qm",
     "21-grav"
    ],
    "witness": "22:p22_quantum.py",
-   "refs": [],
+   "refs": [
+    {
+     "label": "C10",
+     "key": "p00030"
+    }
+   ],
    "lean_name": null,
-   "statement": "A registration protocol samples one stratum of a drive-presented ensemble. Over complete joint recurrences the counts are forced exact tallies (22-qm Rem.~strata), on incomplete batches the largest-remainder gauge, shared by the quantum readout and the gravity crossover. Falsifier: outcome tallies over a complete joint recurrence that are not exact ratios, or a fixed-setting protocol sampling more than one stratum."
+   "statement": "A registration protocol samples one stratum of a drive-presented ensemble, shared by the quantum readout and the gravity crossover. The tally clause is C10's (22:C11): exact tallies over complete joint recurrences, the largest-remainder gauge on incomplete batches. Falsifier (22:P6): fixed-setting frequencies that differ from the structural weight beyond the protocol's resolution and its stated statistical allowance."
   },
   {
    "label": "D13",
@@ -1471,7 +1601,7 @@
     }
    ],
    "lean_name": "entropy_is_channel_count",
-   "statement": "The first law's entropy (E7) is the record $\\kap(\\p+1)=(\\p^2-1)/4=|\\F_\\p^\\times|\\,|C_{\\p+1}|/4$ (7:B5), one $k_B$ per channel (D7), the quartet's pairing constant (10:E1), $S_{\\mathrm{th}}=k_B\\,\\kap(\\p+1)$ [chart]: the count, not its logarithm. It is the capacity of $\\F_{\\p^2}$, $\\p^2=4\\kap(\\p+1)+1$, as $\\dS$ is the Carrier's. Falsifier: a horizon whose Clausius entropy $\\int dM/T$ at the thermometer temperature differs from $k_B$ times its channel count beyond order $1/\\p$."
+   "statement": "The first law's entropy (E7) counts the channels, $\\kap(\\p+1)=(\\p^2-1)/4=|\\F_\\p^\\times|\\,|C_{\\p+1}|/4$ (7:F5), one $k_B$ per channel (D7), the quartet's pairing constant (10:E1), $S_{\\mathrm{th}}=k_B\\,\\kap(\\p+1)$ [chart]: the count, not its logarithm. It is the capacity of $\\F_{\\p^2}$, $\\p^2=4\\kap(\\p+1)+1$, as $\\dS$ is the Carrier's. Falsifier: a horizon whose Clausius entropy $\\int dM/T$ at the thermometer temperature differs from $k_B$ times its channel count beyond order $1/\\p$."
   },
   {
    "label": "D16",
@@ -2401,41 +2531,6 @@
    ],
    "lean_name": "registrable_triangle_realisation",
    "statement": "The mass--radius chart between the Compton and Schwarzschild walls, closed by the Planck apex and the totality wall $r_H$: the totality on its own horizon, the black-hole reading dissolved (A2). Width $61.0$ dex. The over-closure bound ${\\sim}1.8\\times10^{8}M_\\odot$ is the chart's one derived quantity, a bound, predicting no observed scale (14:C9, X5). A consistency chart, not a channel (L2). Falsifier: a single typical object of the condensed-density sequence heavier than the over-closure bound and not horizon-bound (14:X5)."
-  },
-  {
-   "label": "Y8",
-   "name": "The scale tour",
-   "block": "Y",
-   "key": "p00205",
-   "tag": "O",
-   "sources": [
-    "14-entr"
-   ],
-   "witness": null,
-   "refs": [
-    {
-     "label": "A3",
-     "key": "p00003"
-    },
-    {
-     "label": "B6",
-     "key": "p00016"
-    },
-    {
-     "label": "B8",
-     "key": "p00166"
-    },
-    {
-     "label": "B12",
-     "key": "p00167"
-    },
-    {
-     "label": "B15",
-     "key": "p00204"
-    }
-   ],
-   "lean_name": null,
-   "statement": "\\textbf{The scale tour}: four entities, four moves. The Host, the unit $1$, composes the Object of $\\q$ units (B6). Three squares: Object to Subject, $\\q^2<\\p$; Subject to Carrier, $\\p^2<\\Om$ (B8); the Carrier's count to the Host, $(\\Om-1)^2=1$ (B15). In $\\F_\\Om$, $\\dS$ even: the marks of orders $8$, $4$, $2$, $1$. Waits on one law relating the three squares (A3, B12)."
   },
   {
    "label": "Y9",

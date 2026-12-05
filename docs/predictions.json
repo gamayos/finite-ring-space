@@ -1,5 +1,5 @@
 {
- "generated": "2 December 2026",
+ "generated": "5 December 2026",
  "rows": [
   {
    "id": "00:P1",
@@ -356,6 +356,20 @@
    "page": "22-quantum/index.html"
   },
   {
+   "id": "22:P6",
+   "paper": "22-qm",
+   "label": "P6",
+   "key": "p22073",
+   "tag": "T",
+   "lean_name": "fixed_setting_frequency",
+   "predicate": "The fixed-setting frequency reads the structural weight: a protocol of $B$ runs at a fixed setting registers the readout grid point of that setting's structural weight (B9, Definition~\\ref{def:readout}), and over a complete joint recurrence the counts are the exact tallies (C11). Falsifier: fixed-setting frequencies that differ from the structural weight beyond the protocol's resolution and its stated statistical allowance.",
+   "source": "Rem.~\\ref{rem:strata}, Def.~\\ref{def:readout}; rests on B9, C11\\newline \\pywit{quantum}{p22073}{P6}, \\leanwit{FrcCore}{p22073}{P6} \\lean{FRC.Extension.conjugate\\_pair\\_tally, FRC.Extension.trace\\_recurrence, FRC.Extension.dial\\_shift, FRC.Extension.dial\\_tally, FRC.Extension.framed\\_readout}",
+   "master": [],
+   "restated": [],
+   "witnessed": false,
+   "page": "22-quantum/index.html"
+  },
+  {
    "id": "27:P1",
    "paper": "27-fld",
    "label": "P1",
@@ -610,8 +624,8 @@
    "key": "p32039",
    "tag": "T",
    "lean_name": "scatter_two_variable_form",
-   "predicate": "The scatter is the two-variable form $\\sigma=(2\\tan\\alpha/\\ln10)\\,\\delta\\alpha$, vanishing for cold high-$x$ systems and rising as $x^{-1/4}$; SPARC at fixed $\\az$: intrinsic $0.038$\\,dex overall, $0.04$ at the knee, $0.13$ at $x\\simeq0.02$, bounding $\\delta\\alpha\\lesssim3.5^{\\circ}$. Falsifier: a deep-regime intrinsic scatter that does not rise, or a measured collective spread the scatter does not track.",
-   "source": "\\S\\ref{sub:scatterderiv}, \\S\\ref{sec:predictions}\\newline \\pywit{dark}{p32039}{P2}, \\leanwit{FrcMathlib}{p32039}{P2}; rests on B5, C8 \\lean{Dark.scatter\\_deep}",
+   "predicate": "The scatter has the two-variable form of C8: zero at zero spread, and rising with the coefficient at fixed spread [chart]. Falsifier: at spreads measured independently, a scatter that does not follow the coefficient of C8. Confrontation: not tested; the SPARC bins neither confirm nor reject one spread [approx].",
+   "source": "\\S\\ref{sub:scatterderiv},\\,\\ref{sec:predictions}\\newline \\pywit{dark}{p32039}{P2}, \\leanwit{FrcCore}{p32039}{P2}, \\leanwit{FrcMathlib}{p32039}{P2}; rests on A7, B5, C8 \\lean{FRC.Dark.scatter\\_two\\_point, Dark.scatter\\_deep}",
    "master": [],
    "restated": [],
    "witnessed": false,
@@ -624,22 +638,8 @@
    "key": "p32040",
    "tag": "T",
    "lean_name": "wide_binaries",
-   "predicate": "Wide binaries ($\\gtrsim10$\\,kAU) follow $\\gb/(1-e^{-\\sqrt{x}})$ with the global $\\az$ and the vector Galactic field $\\gext\\simeq1.8\\az$: a $10$--$30\\%$ velocity enhancement ($12$--$16\\%$ at $10$--$40$\\,kAU on the collinear estimate), the exponential knee distinct from Newtonian and rational forms. Falsifier: Newtonian wide-binary motion, or a knee of the wrong shape.",
-   "source": "\\S\\ref{sec:predictions}\\newline \\pywit{dark}{p32040}{P3}, \\leanwit{FrcMathlib}{p32040}{P3}; rests on B4, B8, C6, C9 \\lean{Dark.wide\\_binary\\_band}",
-   "master": [],
-   "restated": [],
-   "witnessed": false,
-   "page": "32-dark/index.html"
-  },
-  {
-   "id": "32:P4",
-   "paper": "32-dark",
-   "label": "P4",
-   "key": "p32041",
-   "tag": "T",
-   "lean_name": "pressure_supported_systems",
-   "predicate": "Pressure-supported systems (ellipticals, dSphs, UDGs) lie below the cold-disk relation by the coherence factor $\\sqrt{w}$, $w=1/(1+(\\sigma_v/v)^{2})$, by $0.05$--$0.15$\\,dex for $\\sigma_v/v=0.5$--$1$, correlating with $\\sigma_v/v$. Falsifier: pressure-supported systems on the cold-disk relation.",
-   "source": "\\S\\ref{sec:predictions}\\newline \\pywit{dark}{p32041}{P4}, \\leanwit{FrcMathlib}{p32041}{P4}; rests on B4, B6, C10 \\lean{Dark.coherence\\_offset}",
+   "predicate": "Wide pairs beyond $10$\\,kAU close with the factor $1.44$ in acceleration, the orientation mean in the Galactic field of $1.39\\,\\az$, and $20\\%$ in velocity [approx]. Falsifier: Newtonian wide pairs, which no attribution on registered inertia allows. Confrontation: four analyses find Newtonian motion, one excluding the excess at $16\\sigma$ and one $3.9\\sigma$ below the prediction; two find the anomaly.",
+   "source": "\\S\\ref{sub:widepairs},\\,\\ref{sec:predictions}\\newline \\pywit{dark}{p32040}{P3}, \\leanwit{FrcMathlib}{p32040}{P3}; rests on A10, B11, C9 \\lean{Dark.wide\\_pair\\_factor}",
    "master": [],
    "restated": [],
    "witnessed": false,
@@ -652,8 +652,8 @@
    "key": "p32042",
    "tag": "T",
    "lean_name": "coherence_state_cluster_gas",
-   "predicate": "Coherence-state cluster gas: the X-ray gas gravitates only when bulk-coherent, contributing in a relaxed cluster ($C_{ij}\\to1$) and dropping out of a merger ($C_{ij}\\to0$), the lensing displacement growing with the shock Mach number; the quantitative core residual of the same law is the conjecture Y1. Falsifier: a merger lensing peak tracking the shocked gas, or no relaxed-versus-merging difference.",
-   "source": "Eq.~\\eqref{eq:cohsum}, \\S\\ref{sec:predictions}\\newline \\pywit{dark}{p32042}{P5}, \\leanwit{FrcCore}{p32042}{P5}; rests on B6, C10 \\lean{FRC.Dark.cohsum\\_three, FRC.Drift.locked\\_sum}",
+   "predicate": "Cluster gas enters the enhancement only while bulk-coherent, and leaves it in a merger. Falsifier: a lensing excess over the baryons that follows the shocked gas of a merger, or no difference between relaxed and merging clusters. Confrontation: undecided; in one merger the excess follows the galaxies, most of it the residual, and no relaxed cluster is compared [approx].",
+   "source": "Eq.~\\eqref{eq:cohsum}, \\S\\ref{sub:bullet},\\,\\ref{sec:predictions}\\newline \\pywit{dark}{p32042}{P5}, \\leanwit{FrcCore}{p32042}{P5}; rests on A7, B6, C10 \\lean{FRC.Dark.cohsum\\_three, FRC.Drift.locked\\_sum}",
    "master": [],
    "restated": [],
    "witnessed": false,
@@ -666,8 +666,8 @@
    "key": "p32043",
    "tag": "T",
    "lean_name": "global_isotropic_scale",
-   "predicate": "A global, isotropic scale and no dark substructure: the registered acceleration depends on the baryonic field and the one global $\\az$ alone, strictly increasing, with no direction or environment in the law once the external field is in its argument; no new dark-matter state and no dark subhaloes, so stream perturbations and the satellite abundance trace baryons alone. Falsifier: a directional or density dependence of $\\az$ beyond the external-field effect, or stream gaps and substructure lensing with no baryonic counterpart.",
-   "source": "B1, B3; \\S\\ref{sec:predictions}\\newline \\pywit{dark}{p32043}{P6}, \\leanwit{FrcMathlib}{p32043}{P6}; rests on C9 \\lean{Dark.rar\\_monotone}",
+   "predicate": "A global, isotropic scale and no dark substructure: the registered acceleration depends on the baryonic field and the one $\\az$ alone [chart]. Falsifier: a dependence of $\\az$ on direction or density beyond the outside field, or stream gaps and lensing perturbers with no baryonic counterpart. Confrontation: lensing perturbers without detected light and one stream gap are candidates, undecided.",
+   "source": "\\S\\ref{sec:predictions}\\newline \\pywit{dark}{p32043}{P6}, \\leanwit{FrcMathlib}{p32043}{P6}; rests on A12, B1, B3, B10, C9 \\lean{Dark.rar\\_monotone}",
    "master": [
     "P4"
    ],

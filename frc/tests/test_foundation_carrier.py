@@ -73,7 +73,7 @@ class CarrierTest(unittest.TestCase):
             self.assertEqual(bool(roots), S % 2 == 0)                                           # c exists iff S even, by search
             if S % 2 == 0:
                 self.assertIn(r["c"], roots)
-                self.assertEqual(r["kB"] * r["c"] % Om, r["hbar"]); self.assertEqual(r["kB"] ** 2 % Om, Om - 2)
+                self.assertEqual(r["kB"] * r["c"] % Om, r["h"]); self.assertEqual(r["kB"] ** 2 % Om, Om - 2)   # k_B := −ħ/c (00:B13; T59)
             else:
                 self.assertIsNone(r["c"]); self.assertIsNone(r["kB"])
 
