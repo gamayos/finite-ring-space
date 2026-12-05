@@ -3,7 +3,7 @@ import FrcCore.Theme.Drift
 import FrcCore.Transform
 import FrcCore.Keys.Dark
 import FrcCore.Keys.Gravity
-import FrcCore.Keys.Quantum
+import FrcCore.Keys.Strata
 
 /-!
 # FrcCore.Dark — 32-dark's paper module (18 October 2026)

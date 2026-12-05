@@ -1,5 +1,6 @@
 import FrcCore.Keys.Extension
 import FrcCore.Keys.Quantum
+import FrcCore.Keys.Strata
 
 /-!
 # FrcCore.Ledgers.P22Quantum — the certificate of the ledger of 22-quantum, core (ledger migration, task LM20)

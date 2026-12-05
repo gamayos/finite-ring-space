@@ -1,6 +1,6 @@
 import FrcCore.Keys.Dark
 import FrcCore.Keys.Gravity
-import FrcCore.Keys.Quantum
+import FrcCore.Keys.Strata
 
 /-!
 # FrcCore.Ledgers.P32Dark — the certificate of the ledger of 32-dark, core (ledger migration, task LM20)

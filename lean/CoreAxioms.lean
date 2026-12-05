@@ -4649,6 +4649,8 @@ import FrcBridge.Subject
 #print axioms FRC.Ledger.p02034
 #print axioms FRC.Ledger.p02036
 #print axioms FRC.Ledger.p02037
+#print axioms FRC.Ledger.p22065
+#print axioms FRC.Ledger.p22066
 #print axioms FRC.Ledger.p00003
 #print axioms FRC.Ledger.p00004
 #print axioms FRC.Ledger.p00162
@@ -4822,8 +4824,6 @@ import FrcBridge.Subject
 #print axioms FRC.Ledger.p22054
 #print axioms FRC.Ledger.p22055
 #print axioms FRC.Ledger.p22056
-#print axioms FRC.Ledger.p22065
-#print axioms FRC.Ledger.p22066
 #print axioms FRC.Ledger.p22068
 #print axioms FRC.Ledger.p22069
 #print axioms FRC.Ledger.p22071

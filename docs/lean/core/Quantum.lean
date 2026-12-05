@@ -3,6 +3,7 @@ import FrcCore.Theme.Interference
 import FrcCore.Theme.Composite
 import FrcCore.Keys.Extension
 import FrcCore.Keys.Quantum
+import FrcCore.Keys.Strata
 
 /-!
 # 22-quantum — the paper module: every theorem of *Quantum Observation over Finite Holographic Substrate* lives in the themes (15 October 2026)

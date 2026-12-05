@@ -108,6 +108,7 @@ import FrcCore.Keys.Logic
 import FrcCore.Keys.Dirac
 import FrcCore.Keys.Operator
 import FrcCore.Keys.Geometry
+import FrcCore.Keys.Strata
 import FrcCore.Keys.Foundation
 import FrcCore.Keys.Algebra
 import FrcCore.Keys.Carrier

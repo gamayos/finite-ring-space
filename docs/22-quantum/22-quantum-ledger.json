@@ -3,7 +3,7 @@
  "tree": "22-quantum-20260625",
  "title": "Quantum Observation over Finite Holographic Substrate",
  "doi": "https://doi.org/10.20944/preprints202606.1160.v3",
- "generated": "2 December 2026",
+ "generated": "5 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -1775,7 +1775,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "22:C29 — at scale `n = 4` every setting's integer part is certified by its isolating polynomial: `s₄(Δ)` is the grid cell of the root `c_Δ` for all 80 settings, decided by the kernel on the homogenised integers."
+    "doc": "22:C29, 32:A9 — at scale `n = 4` every setting's integer part is certified by its isolating polynomial: `s₄(Δ)` is the grid cell of the root `c_Δ` for all 80 settings, decided by the kernel on the homogenised integers."
    },
    {
     "name": "FRC.Strata.Readout.cells_P20",
@@ -1784,7 +1784,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "22:C29 — the cells of `P₂₀` on the grid of scale `81` over `[−2, 2]`: exactly the twenty integer parts of the odd settings, one cell per root and no cell holding two — the finite isolation of all twenty roots."
+    "doc": "22:C29, 32:A9 — the cells of `P₂₀` on the grid of scale `81` over `[−2, 2]`: exactly the twenty integer parts of the odd settings, one cell per root and no cell holding two — the finite isolation of all twenty roots."
    },
    {
     "name": "FRC.Strata.Readout.pair_sum",
@@ -1793,7 +1793,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "22:C29 — the readout pair of a setting, numerators over the denominator `bG`: the two weights `(u ± c)/b` share the integer part `s` of `Gc`, so their readouts sum to `2u/b` exactly, on counts: `(uG + s) + (uG − s) = uG + uG`."
+    "doc": "22:C29, 32:A9 — the readout pair of a setting, numerators over the denominator `bG`: the two weights `(u ± c)/b` share the integer part `s` of `Gc`, so their readouts sum to `2u/b` exactly, on counts: `(uG + s) + (uG − s) = uG + uG`."
    },
    {
     "name": "FRC.Strata.hamilton_count",
@@ -1802,7 +1802,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "22:C29 — the bounded-discrepancy law: for a readout `a/D` and `B` runs the provisional count `f = ⌊B a / D⌋` exists with `B a = D f + (B a mod D)`, and with any residual unit `δ ≤ 1` the registered count `f + δ` lies within one of `B a/D`."
+    "doc": "22:C29, 32:A9 — the bounded-discrepancy law: for a readout `a/D` and `B` runs the provisional count `f = ⌊B a / D⌋` exists with `B a = D f + (B a mod D)`, and with any residual unit `δ ≤ 1` the registered count `f + δ` lies within one of `B a/D`."
    },
    {
     "name": "FRC.Strata.Readout.tsirelson_restriction",
@@ -1811,7 +1811,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "22:C29 — restriction: at the Tsirelson setting the cell certificate of `X² − 2` is the two-sided bound of the integer square root of `2 · 81²`, `114² ≤ 2 · 81² < 115²` (`s₄ = 114`), and the readout numerators are `2 · 81 ± 114 = 276, 48` over `8 · 81 = 648`: the paper's `23/54` and `2/27`."
+    "doc": "22:C29, 32:A9 — restriction: at the Tsirelson setting the cell certificate of `X² − 2` is the two-sided bound of the integer square root of `2 · 81²`, `114² ≤ 2 · 81² < 115²` (`s₄ = 114`), and the readout numerators are `2 · 81 ± 114 = 276, 48` over `8 · 81 = 648`: the paper's `23/54` and `2/27`."
    },
    {
     "name": "FRC.Strata.Readout.classical_exact",
@@ -1820,7 +1820,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "22:C29 — the four classical settings read exactly: the cell is the exact point `Gc` (`hom = 0`), the readout is the weight."
+    "doc": "22:C29, 32:A9 — the four classical settings read exactly: the cell is the exact point `Gc` (`hom = 0`), the readout is the weight."
    }
   ],
   "C30": [

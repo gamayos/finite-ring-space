@@ -4636,6 +4636,8 @@
 'FRC.Ledger.p02034' does not depend on any axioms
 'FRC.Ledger.p02036' does not depend on any axioms
 'FRC.Ledger.p02037' does not depend on any axioms
+'FRC.Ledger.p22065' does not depend on any axioms
+'FRC.Ledger.p22066' does not depend on any axioms
 'FRC.Ledger.p00003' does not depend on any axioms
 'FRC.Ledger.p00004' does not depend on any axioms
 'FRC.Ledger.p00162' does not depend on any axioms
@@ -4809,8 +4811,6 @@
 'FRC.Ledger.p22054' does not depend on any axioms
 'FRC.Ledger.p22055' does not depend on any axioms
 'FRC.Ledger.p22056' does not depend on any axioms
-'FRC.Ledger.p22065' does not depend on any axioms
-'FRC.Ledger.p22066' does not depend on any axioms
 'FRC.Ledger.p22068' does not depend on any axioms
 'FRC.Ledger.p22069' does not depend on any axioms
 'FRC.Ledger.p22071' does not depend on any axioms
