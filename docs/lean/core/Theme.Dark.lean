@@ -14,7 +14,10 @@ modulo a hypothesis) or a structural induction, and no axiom enters.
   every step (`passage_step`, `line_passage`), and so does the two-image sum `f^{·} + f^{N−·}` on the cycle `C_N`
   (`cycle_passage`): divided by `1 + f^N` it is the exact escape transform with the absorbing point at distance
   `a` one way and `N − a` the other, the second image the wrap correction. Two distinct roots of the quadratic have
-  `z(f + g) = 2` and `fg = 1` (`passage_vieta`): the second root is `1/f`, the long route round the cycle.
+  `z(f + g) = 2` and `fg = 1` (`passage_vieta`): the second root is `1/f`, the long route round the cycle. A solution
+  of the step relation that vanishes at the barrier vanishes at every step where `U_{L−1}(1/w)` is no zero divisor
+  (`passage_unique`): the masking weight is the one solution. The inertia `f m` under the force `m g` has the
+  acceleration `g/f` (`inertia_count`, 32:X4).
 * **The deep regime (32:C4, C5, X3).** `s² = GMa₀` and `v² = s` give `v⁴ = GMa₀` (`tully_fisher`): the baryonic
   Tully–Fisher relation as a ring identity of the amplitude reading.
 * **The amplitude identity (32:C3).** `N(a + b) + N(a − b) = 2N(a) + 2N(b)` (`parallelogram`); `n` copies of one
@@ -105,6 +108,50 @@ theorem passage_vieta {κ : Nat} {g0 : Shell p} (F : Frame p κ g0) (z f g : She
       have := eq_neg_of_add_eq_zero h
       rw [this, neg_neg]
     exact e1.symm
+
+/-- 32:C7 — the masking weight is the one solution. Let `W` be the sequence with `W 0 = 0`, `W 1 = 1` and
+`W (k+2) = t W (k+1) − W k` (with `t = 2/w` it is `W k = U_{k−1}(1/w)`). A sequence `h` that satisfies the step
+relation `h (k+2) = t h (k+1) − h k` up to the step `L` and vanishes at both ends, `h 0 = 0 = h L` (the one barrier
+point of the cycle of `L` steps), vanishes at every step where `W L` is no zero divisor. Two solutions of the step
+relation with one value at the barrier differ by such an `h`: the solution is unique where `U_{L−1}(1/w)` is a unit. -/
+theorem passage_unique (t : Shell p) (h W : Nat → Shell p) (L : Nat)
+    (hW0 : W 0 = 0) (hW1 : W 1 = 1) (hW : ∀ k, W (k + 2) = t * W (k + 1) + -(W k))
+    (hh : ∀ k, k + 2 ≤ L → h (k + 2) = t * h (k + 1) + -(h k))
+    (h0 : h 0 = 0) (hL : h L = 0) (hu : ∀ c : Shell p, c * W L = 0 → c = 0) :
+    ∀ k, k ≤ L → h k = 0 := by
+  have key : ∀ k, (k ≤ L → h k = h 1 * W k) ∧ (k + 1 ≤ L → h (k + 1) = h 1 * W (k + 1)) := by
+    intro k
+    induction k with
+    | zero =>
+      refine ⟨fun _ => ?_, fun _ => ?_⟩
+      · rw [h0, hW0, mul_zero]
+      · rw [hW1, Shell.mul_one]
+    | succ k ih =>
+      refine ⟨ih.2, fun hk => ?_⟩
+      have e1 := ih.1 (Nat.le_of_succ_le (Nat.le_of_succ_le hk))
+      have e2 := ih.2 (Nat.le_of_succ_le hk)
+      have e : t * (h 1 * W (k + 1)) + -(h 1 * W k) = h 1 * (t * W (k + 1) + -(W k)) :=
+        RE.sound (look [t, h 1, W (k + 1), W k])
+          (.add (.mul (.var 0) (.mul (.var 1) (.var 2))) (.neg (.mul (.var 1) (.var 3))))
+          (.mul (.var 1) (.add (.mul (.var 0) (.var 2)) (.neg (.var 3)))) (by decide +kernel)
+      rw [hh k hk, e2, e1, e, hW k]
+  have h1 : h 1 = 0 := by
+    cases L with
+    | zero => exact hu (h 1) (by rw [hW0, mul_zero])
+    | succ n => exact hu (h 1) (by rw [← (key (n + 1)).1 (Nat.le_refl _)]; exact hL)
+  intro k hk
+  rw [(key k).1 hk, h1, zero_mul]
+
+/-- 32:X4 — the count of the registered inertia: if the inertia `f m` with the acceleration `a` balances the
+force `m g` on the mass `m ≠ 0`, then `f a = g`: the registered acceleration is the flux over the resolved fraction. -/
+theorem inertia_count {κ : Nat} {g0 : Shell p} (F : Frame p κ g0) (f m a g : Shell p) (hm : m ≠ 0)
+    (h : f * m * a + -(m * g) = 0) : f * a + -g = 0 := by
+  have e : m * (f * a + -g) = f * m * a + -(m * g) :=
+    RE.sound (look [f, m, a, g]) (.mul (.var 1) (.add (.mul (.var 0) (.var 2)) (.neg (.var 3))))
+      (.add (.mul (.mul (.var 0) (.var 1)) (.var 2)) (.neg (.mul (.var 1) (.var 3)))) (by decide +kernel)
+  rcases F.mul_eq_zero (e.trans h) with h' | h'
+  · exact absurd h' hm
+  · exact h'
 
 /-! ## The deep regime and Tully–Fisher (32:C4, C5, X3) -/
 
@@ -261,6 +308,17 @@ theorem laplacian_count (x y z : Shell p) :
                 (.add (.add (.mul (.var 0) (.var 0)) (.mul (.var 1) (.var 1))) (.mul (.var 2) (.var 2))))
           (.add (.add (.add .one .one) (.add .one .one)) (.add .one .one)))
     (by decide +kernel)
+
+/-- 32:C11 — the cosmological constant as a congruence of the shell: with `S ℓ² = π r²` (the capacity is the entropy of the horizon of
+radius `r`, in units of the Planck length `ℓ`) and `Λ r² = 3` (the cosmological constant of that horizon), `Λ ℓ² S = 3π`.
+The constants `S`, `ℓ`, `r`, `Λ` are the Carrier's and `π` is the Subject's half-period. Division-free. -/
+theorem lambda_congruence (lam l r S pi : Shell p) (hS : S * (l * l) + -(pi * (r * r)) = 0) (hL : lam * (r * r) + -(1 + 1 + 1) = 0) :
+    lam * (l * l) * S = (1 + 1 + 1) * pi :=
+  red2 (RE.sound (look [lam, l, r, S, pi]) (.mul (.mul (.var 0) (.mul (.var 1) (.var 1))) (.var 3))
+    (.add (.add (.mul (.add (.add .one .one) .one) (.var 4))
+                (.mul (.add (.mul (.var 3) (.mul (.var 1) (.var 1))) (.neg (.mul (.var 4) (.mul (.var 2) (.var 2))))) (.var 0)))
+          (.mul (.add (.mul (.var 0) (.mul (.var 2) (.var 2))) (.neg (.add (.add .one .one) .one))) (.var 4)))
+    (by decide +kernel)) hS hL
 
 /-! ## The exact law of the scatter (32:C8, X5, P2) -/
 

@@ -666,14 +666,14 @@ const PUBLICATIONS = [
       {
         "href": "https://colab.research.google.com/github/gamayos/finite-ring-space/blob/main/frc/ledgers/p32_dark.ipynb",
         "label": "python",
-        "count": 29,
-        "title": "29 predicates checked, all passing: the notebook p32_dark.ipynb on Google Colab, one cell per predicate"
+        "count": 30,
+        "title": "30 predicates checked, all passing: the notebook p32_dark.ipynb on Google Colab, one cell per predicate"
       },
       {
         "href": "https://live.lean-lang.org/#project=lean-v4.34.0&url=https://finitering.space/lean/web/core/Dark.lean",
         "label": "lean",
-        "count": 21,
-        "title": "21 predicates proved in the core (no axioms), 17 of them also on Mathlib: the core module Dark as one executable file (plain Lean, no Mathlib) in Lean Live"
+        "count": 22,
+        "title": "22 predicates proved in the core (no axioms), 17 of them also on Mathlib: the core module Dark as one executable file (plain Lean, no Mathlib) in Lean Live"
       },
       {
         "href": "https://live.lean-lang.org/#project=mathlib-stable&url=https://finitering.space/lean/web/ml/Dark.lean",
@@ -866,4 +866,4 @@ const PUBLICATIONS = [
   }
 ];
 
-const GENERATED = "5 December 2026";
+const GENERATED = "6 December 2026";

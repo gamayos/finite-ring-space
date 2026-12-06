@@ -31,15 +31,26 @@ DATA = {
     "constants": dict(c=Q(CH.C_LIGHT), G=Q("6.67430e-11"), M_sun=Q("1.98847e30"), AU=Q("1.495978707e11"),
                       Mpc_m=CH.MPC_KM * 1000, l_P=CH.PLANCK_LENGTH),            # SI; CODATA 2018 G, IAU 2015 M_⊙ and 2012 AU
     "cosmology": dict(H0=CH.H0_ENTAILED, g_dagger=CH.A0_FIT[0], g_dagger_err=CH.A0_FIT[1],   # km s⁻¹ Mpc⁻¹; m s⁻² (McGaugh 2016)
-                      S=Q("3.3e122"), Omega_m=Q("0.316"),                       # the de Sitter entropy (32:A1); 1 − tanh²(3π/8)
+                      S=Q(33 * 10 ** 121), Omega_m=Q("0.316"),                       # the de Sitter entropy (32:A1); 1 − tanh²(3π/8)
                       g_dagger2=Q("1.19e-10"), g_dagger2_err=(Q("0.04e-10"), Q("0.09e-10")),      # the second fit, stat. and syst.
                       g_dagger_stat=Q("0.02e-10"), H0_ladder=Q("73.04")),      # the first fit's statistical error; km s⁻¹ Mpc⁻¹
     "galactic": dict(sun=(Q("229.0"), Q("8.122")),                              # the rotation speed at the Sun, km s⁻¹, and R₀, kpc
                      pair=(Q("0.75"), Q("0.75")), pair_unequal=(Q(1), Q("0.5")),      # the masses of a wide pair, M_⊙
                      sun_accel_dr4=Q("2.69e-10"),                                # the acceleration of the solar system, m s⁻²
+                     jupiter=Q("9.55e-4"),                                       # the mass of Jupiter, M_⊙
                      efe_disk=(Q("6e10"), Q(3), Q(40)),                          # M_⊙, R_d in kpc, the outer radius in kpc (eq. efe)
                      disk=(Q("5e10"), Q(3)), btfr_mass=Q("5e10"),                # the figure's disk and the Tully–Fisher mass, M_⊙
                      efe_fields=(Q(0), Q("0.03"), Q("0.1"), Q("0.5"))),          # the registered outside acceleration of the four curves, in a₀
+    "pairs": dict(                                                               # Pasquini and others, arXiv:2610.28220v2, Table B.4:
+        log_accel=tuple(Q(x) for x in (                                          # the weighted median log₁₀ A_N (m s⁻²) of the 27 pairs below −9
+            "-9.50 -9.29 -9.18 -10.40 -9.93 -10.98 -9.05 -10.24 -9.27 -9.06 -9.93 -10.47 "        # HARPS 1, 3, 5, 6, 9, 12, 14, 19, 25, 26, 28, 31
+            "-11.92 -12.31 -12.03 -11.27 -11.47 -12.00 -11.05 -10.54 -10.36 "                     # Chanamé 1 to 6, 8, 9, 10
+            "-9.18 -9.92 -10.03 -9.70 -9.44 -10.63").split()),                                    # M stars 3, 7, 8, 10, 12, 17
+        gamma=(Q("0.98"), Q("0.93"), Q("1.03"))),                                # their fitted factor in velocity and its 1σ interval
+    "redshift": dict(refit=(Q("1.40e-10"), Q("0.03e-10")),                       # the amplitude A of a₀ = A·E(z) on the survey's four bins, m s⁻²
+                     bins=((Q("0.50"), Q("1.99e-10")), (Q("1.28"), Q("2.71e-10"))),  # the survey's first and last bins: z and the fitted scale
+                     slope=Q("1.59e-10"),                                        # the survey's linear rise a₁ of a₀(z) = a₀(0) + a₁z, m s⁻²
+                     btfr_zero=(Q(0), Q("0.06"))),                               # the evolution of the Tully–Fisher zero point of 95 lensed galaxies, dex
     "cluster": dict(gas_mass=Q("1.4e14"), gas_core_kpc=Q(150), gas_radius_kpc=Q(2000), central_mass=Q("1e12"),   # the paper's cluster
                     M200=Q("1e15"), c200=Q(5), r200_kpc=Q(2000),                 # (validation/cluster_coherent.py, part 2), M_⊙
                     N500=Q(56), N500_pivot=Q("2e14"), N500_slope=Q("0.84"), c_gal=Q("2.9"),      # Lin, Mohr & Stanford 2004:
@@ -253,6 +264,22 @@ def pair_orientation(s_kau, m1, m2, ge=None, n=2001):
     ge = galactic_field() if ge is None else _f(ge)
     v = [pair_factor(s_kau, -1 + 2 * k / (n - 1), m1, m2, ge) for k in range(n)]
     return (sum(v) - 0.5 * (v[0] + v[-1])) / (n - 1), min(v), max(v), v[0], v[-1]
+
+
+def pairs_confrontation(ge=None, n=401):
+    """The law of the pair on the 27 pairs below 10⁻⁹ m s⁻² of Pasquini and others, each at its weighted median
+    Newtonian acceleration A_N = GM/r², for equal masses and averaged over orientation: (the mean of the factor in
+    velocity, the root of the factor in acceleration; its least and largest value over the pairs; the distance of the
+    mean from the fitted factor, in the upper half of its 1σ interval). The comparison of a sample mean with one fitted
+    factor is an approximation (32:P3)."""
+    G, Msun, kpc, AU = _si(); m1, m2 = (_f(x) for x in DATA["galactic"]["pair"])
+    v = []
+    for la in DATA["pairs"]["log_accel"]:
+        s_kau = math.sqrt(G * (m1 + m2) * Msun / 10 ** _f(la)) / AU / 1e3           # the separation with this A_N at the declared masses
+        v.append(math.sqrt(pair_orientation(s_kau, m1, m2, ge=ge, n=n)[0]))
+    fit, lo, hi = (_f(x) for x in DATA["pairs"]["gamma"])
+    mean = sum(v) / len(v)
+    return mean, min(v), max(v), (mean - fit) / (hi - fit)
 
 
 def pair_crossing(m=None):
@@ -473,6 +500,103 @@ def binned_shape(grid=(0.8e-10, 1.6e-10, 801)):
     return (len(bins), a_e, c_e, a_s, c_s, a0 / a_e, band_e[1], band_e[0], band_s[0], chi2(nu, a0)[0], chi2(nu_simple, a0)[0])
 
 
+def binned_errors():
+    """The same 17 bins as binned_shape, with the mean residual of a bin divided by its standard error, the scatter of
+    the bin over √n: (the points in the bins, the points of the table; the sums of squares at the floor for the
+    exponential and the rational form; each form's best scale on the grid of binned_shape with its sum; the largest mean
+    difference of the two forms in a bin at the floor, dex; the median, the least and the largest scatter of a bin about
+    the exponential form at the floor). The best scale is searched on every tenth point of the grid and then on the
+    points around the best of those (32:C6, 32:X4)."""
+    a0 = floor(); rows = load_rar()
+    edges = [-12.0 + 0.2 * k for k in range(18)]
+    bins = []
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        sel = [(lgb, lgo) for lgb, egb, lgo, ego in rows if lo <= lgb < hi]
+        if len(sel) >= 10: bins.append(sel)
+
+    def total(form, a):
+        tot = 0.0
+        for sel in bins:
+            res = [lgo - lgb - math.log10(form(10 ** lgb / a)) for lgb, lgo in sel]
+            r = _mean(res) / (_std(res) / math.sqrt(len(res)))
+            tot += r * r
+        return tot
+
+    def best(form, lo=0.8e-10, hi=1.6e-10, n=801):
+        point = lambda k: lo + (hi - lo) * k / (n - 1)
+        k0 = min(range(0, n, 10), key=lambda k: total(form, point(k)))
+        k1 = min(range(max(0, k0 - 10), min(n, k0 + 11)), key=lambda k: total(form, point(k)))
+        return point(k1), total(form, point(k1))
+
+    sds, diffs = [], []
+    for sel in bins:
+        sds.append(_std([lgo - lgb - math.log10(nu(10 ** lgb / a0)) for lgb, lgo in sel]))
+        diffs.append(_mean([math.log10(nu_simple(10 ** lgb / a0)) - math.log10(nu(10 ** lgb / a0)) for lgb, lgo in sel]))
+    return (sum(len(sel) for sel in bins), len(rows), total(nu, a0), total(nu_simple, a0), best(nu), best(nu_simple),
+            max(diffs), _median(sds), min(sds), max(sds))
+
+
+def excluded_attributions():
+    """The two attributions of the flux that the data exclude (Section 5.2 of 32-dark). If every flux were attributed on
+    the member's phase: the radius (AU) inside which a planet of Jupiter's mass holds its star above the floor, the
+    Newtonian speed at the Sun (km s⁻¹) and the Newtonian acceleration of the solar system (m s⁻²). If each flux were
+    attributed at the fraction of its own gradient: the boost ν(g_N) of the closing acceleration of the declared pair at
+    10 and 40 kAU. Returns (radius, speed, acceleration, boost at 10 kAU, boost at 40 kAU) (32:B11, 32:C9)."""
+    G, Msun, kpc, AU = _si(); a0 = floor(); gal = DATA["galactic"]
+    v, R0 = (_f(x) for x in gal["sun"]); y = galactic_field(); m1, m2 = (_f(x) for x in gal["pair"])
+    radius = math.sqrt(G * _f(gal["jupiter"]) * Msun / a0) / AU
+    boost = lambda s: nu(G * (m1 + m2) * Msun / (s * 1e3 * AU) ** 2 / a0)
+    return radius, v / math.sqrt(nu(y)), y * a0, boost(10), boost(40)
+
+
+def pair_lower_bound(s_kau, ge=None):
+    """ν at the largest field at a member of the declared equal pair at the separation s (kAU): the outside field and
+    the companion's field aligned. Under any attribution of the flux the factor of the pair is at least this
+    (Proposition 3 (iii) of 32-dark; 32:P3)."""
+    G, Msun, kpc, AU = _si(); a0 = floor(); m = _f(DATA["galactic"]["pair"][0])
+    ge = galactic_field() if ge is None else _f(ge)
+    return nu(ge + G * m * Msun / (s_kau * 1e3 * AU) ** 2 / a0)
+
+
+def scale_response(x):
+    """n/(1 − n) with n = residual_slope(x): the shift of the fitted scale, in dex, for a shift of one dex of the baryonic
+    acceleration at fixed registered acceleration (32:P1)."""
+    n = residual_slope(_f(x))
+    return n / (1 - n)
+
+
+def mass_shift(z, x=None):
+    """The shift (dex) of the baryonic mass at fixed speed under the running floor at the redshift z: −log₁₀E(z) in the
+    deep regime (x None), −((1 − n)/n) log₁₀E(z) at the count ratio x, n = residual_slope(x) (32:P1)."""
+    lE = math.log10(e_of_z(_f(z)))
+    if x is None: return -lE
+    n = residual_slope(_f(x))
+    return -(1 - n) / n * lE
+
+
+def refit_excess():
+    """The amplitude A of the refit a₀ = A·E(z) of the survey's four bins against the floor: (A over the floor less one,
+    the same in dex, the difference in the refit's standard errors) (32:P1)."""
+    A, err = (_f(x) for x in DATA["redshift"]["refit"]); a0 = floor()
+    return A / a0 - 1, math.log10(A / a0), (A - a0) / err
+
+
+def offset_needed(k, x, law=True):
+    """The offset (dex) of the baryonic acceleration that takes the fitted scale of the survey's bin k (0 the first, 1
+    the last) to the running floor (law) or to the constant local fit, at the count ratio x: the excess of the fitted
+    scale in dex over scale_response(x) (32:P1)."""
+    z, fitted = (_f(v) for v in DATA["redshift"]["bins"][k])
+    target = floor() * e_of_z(z) if law else _f(DATA["cosmology"]["g_dagger"])
+    return math.log10(fitted / target) / scale_response(x)
+
+
+def zero_point_tension(x=None):
+    """The distance of the measured evolution of the Tully–Fisher zero point from mass_shift(1, x), in its standard
+    errors (32:P1)."""
+    value, err = (_f(v) for v in DATA["redshift"]["btfr_zero"])
+    return (value - mass_shift(1, x)) / err
+
+
 def monotone_grid(n=2001):
     """x ν(x) strictly increasing on a log grid 10⁻⁴..10⁴: True when every step rises (32:X11, 32:P6)."""
     xs = _logspace(-4, 4, n)
@@ -592,6 +716,65 @@ def wrap_term(N=200, a=8, s=0.02):
     d = math.acosh(math.exp(s)); f = math.exp(-d)
     wrap = f ** (N - a)
     return wrap * (1 - f ** (2 * a)) / (1 + f ** N), wrap
+
+
+def passage_decrement(s):
+    """arccosh(1/(1 − s))/√(2s), the decrement of the walk at the weight w = 1 − s over its chart value: between 1 and
+    1 + s for 0 < s ≤ 1/2 (32:C7)."""
+    s = _f(s)
+    return math.acosh(1 / (1 - s)) / math.sqrt(2 * s)
+
+
+def passage_law(a, x):
+    """The finite law of the first passage on the line at 2sa² = x, the weight w = 1 − s: (e^{−√x} − η^a, its bound
+    s·√x·e^{−√x}, the bound s/e of that bound) (32:C7)."""
+    x = _f(x); s = x / (2 * a * a); t = math.sqrt(x)
+    eta = math.exp(-math.acosh(1 / (1 - s)))
+    return math.exp(-t) - eta ** a, t * s * math.exp(-t), s / math.e
+
+
+def passage_law_grid(barriers=(1, 2, 5, 20, 100, 1000), xs=(0.05, 0.5, 1, 2, 5, 9, 20)):
+    """The law on a grid of barriers and count ratios with s = x/(2a²) ≤ 1/2: (the least gap, the largest gap over its
+    bound, the largest bound over s/e, the largest gap over s/e) (32:C7)."""
+    gaps = [(a, passage_law(a, x)) for a in barriers for x in xs if x <= a * a]
+    return (min(g[0] for _, g in gaps), max(g[0] / g[1] for _, g in gaps), max(g[1] / g[2] for _, g in gaps),
+            max(g[0] / g[2] for _, g in gaps))
+
+
+def cycle_route(L, a, s):
+    """The term of the long route on the cycle of L steps at the weight 1 − s: (q − η^a) over η^{L−a}, between 0 and 1
+    (32:C7)."""
+    eta = math.exp(-math.acosh(1 / (1 - _f(s))))
+    q = (eta ** a + eta ** (L - a)) / (1 + eta ** L)
+    return (q - eta ** a) / eta ** (L - a)
+
+
+def walk_scales(s):
+    """The mean-square displacement of the killed walk at its kill, (1 − s)/s steps, in squared decay lengths
+    1/arccosh(1/(1 − s))² of the walk: between 2(1 − s) and 2(1 − s)(1 + s)² (32:B8)."""
+    s = _f(s)
+    return (1 - s) / s * math.acosh(1 / (1 - s)) ** 2
+
+
+def barrier_rounding(s, a, d):
+    """The move of the line weight when the barrier of a steps is displaced by d steps, |e^{−√(2s)(a+d)} − e^{−√(2s)a}|,
+    over √(2s)·|d|: at most 1 (32:C7)."""
+    r = math.sqrt(2 * _f(s))
+    return abs(math.exp(-r * (a + d)) - math.exp(-r * a)) / (r * abs(d))
+
+
+def floor_sigmas(scale=1.0):
+    """The distances of scale·a₀ from the two fitted transitions, in units of their errors, statistical and systematic in
+    quadrature (32:C2)."""
+    a = scale * floor(); cos = DATA["cosmology"]
+    e1 = math.hypot(_f(cos["g_dagger_stat"]), _f(cos["g_dagger_err"])); e2 = math.hypot(*[_f(e) for e in cos["g_dagger2_err"]])
+    return (_f(cos["g_dagger"]) - a) / e1, (_f(cos["g_dagger2"]) - a) / e2
+
+
+def floor_neighbour():
+    """The transition of a barrier counted in root-mean-square displacements of the walk, cH₀/4π, and its distances from
+    the two fitted transitions in units of their errors (32:B8)."""
+    return (floor() / 2,) + floor_sigmas(0.5)
 
 
 def merger_apertures():

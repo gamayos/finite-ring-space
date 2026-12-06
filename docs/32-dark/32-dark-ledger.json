@@ -3,7 +3,7 @@
  "tree": "32-dark-20260627",
  "title": "The Dark Sector over Finite Substrate",
  "doi": "https://doi.org/10.20944/preprints202606.1689.v1",
- "generated": "5 December 2026",
+ "generated": "6 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -107,7 +107,7 @@
     },
     {
      "label": "A13",
-     "predicate": "In the chart the capacity is the entropy of a de Sitter horizon, $\\dS=\\pi(r_H/\\ell_P)^{2}$ [chart], and the de Sitter space of that horizon has the cosmological constant $\\Lambda=3/r_H^{2}$ [chart].",
+     "predicate": "The capacity is the entropy of a de Sitter horizon, $\\dS=\\pi(r_H/\\ell_P)^{2}$, and the de Sitter space of that horizon has the cosmological constant $\\Lambda=3/r_H^{2}$.",
      "tag": "I",
      "source": "\\S\\ref{sub:lambda}; \\citep{gibbonshawking1977}",
      "key": "p32055",
@@ -137,15 +137,15 @@
     },
     {
      "label": "B2",
-     "predicate": "Mass is winding rate, $E=hf$ an identity: an acceleration $g$ winds the local phase at the cyclic frequency $g/c$.",
+     "predicate": "Mass is winding rate, $E=hf$ an identity: a state has winding rate zero exactly when the drive leaves it invariant.",
      "tag": "T",
-     "source": "Prop.~\\ref{prop:floor}; \\citep{akhtman2026gravity}",
-     "key": "p32009",
-     "name": null
+     "source": "Prop.~\\ref{prop:floor}; \\citep{akhtman2026gravity}\\newline \\pywit{dark}{p21011}{B2}, \\leanwit{FrcCore}{p21011}{B2} \\lean{FRC.Domain.Lift.mass\\_energy\\_frequency, FRC.Shell.Prime.pow\\_eq\\_one\\_of\\_dvd, FRC.Shell.Prime.dvd\\_of\\_pow\\_eq\\_one}",
+     "key": "p21011",
+     "name": "mass_is_winding_rate"
     },
     {
      "label": "B3",
-     "predicate": "The acceleration floor is the threshold of one full cycle of winding per period of the drive. Falsifier: a measured floor at another fixed fraction of $cH$, or a floor that does not follow $H(z)$; its prediction rows are C2 and P1.",
+     "predicate": "The acceleration floor is the threshold of one full cycle of winding per period of the drive, where an acceleration $g$ winds the local phase at the cyclic frequency $g/c$. Falsifier: a measured floor at another fixed fraction of $cH$, or a floor that does not follow $H(z)$; its prediction rows are C2 and P1.",
      "tag": "D",
      "source": "Prop.~\\ref{prop:floor}(i)",
      "key": "p32010",
@@ -177,7 +177,7 @@
     },
     {
      "label": "B8",
-     "predicate": "The masking barrier is the coincidence amplitude of the signal, with coefficient one: registration fails when the noise walk first passes it. Falsifier: an approach to Newton that departs from $1-e^{-\\sqrt{x}}$ [chart] beyond the uncertainty of the binned relation, or a transition displaced from $c\\Hzero/2\\pi$; its prediction row is X4.",
+     "predicate": "The masking barrier is the coincidence amplitude of the signal in decay lengths of the walk, $2sa^{2}=x$: registration fails when the noise walk first passes it. Falsifier: a deep slope other than $\\tfrac12$, or an approach to Newton that departs from $1-e^{-\\sqrt{x}}$ [chart] beyond the uncertainty of the binned relation; its prediction rows are X3 and X4. The position of the transition tests its unit together with B3.",
      "tag": "D",
      "source": "Prop.~\\ref{thm:registration}(i); \\citep{akhtman2026gravity}",
      "key": "p32015",
@@ -241,7 +241,7 @@
      "label": "C4",
      "predicate": "The deep regime: for every count ratio $x$ the crossover gives $\\sqrt{\\gb\\az}<\\gobs<(1+\\sqrt{x})\\sqrt{\\gb\\az}$ [chart], the geometric mean \\eqref{eq:spectral} for small $x$. The registered force is an amplitude and the conserved flux a count, and the mean force of a link stays Newtonian at every noise level.",
      "tag": "T",
-     "source": "Eq.~\\eqref{eq:spectral}, \\S\\ref{sub:geomean}\\newline \\pywit{dark}{p32019}{C4}, \\leanwit{FrcCore}{p32019}{C4}, \\leanwit{FrcMathlib}{p32019}{C4}; rests on A5, C3, C6 \\lean{FRC.Dark.tully\\_fisher, FRC.Dark.source\\_free\\_flux, FRC.Drift.gauss\\_law, Dark.deep\\_regime\\_bound, Dark.crossover\\_deep\\_limit, Dark.odd\\_linear\\_response}",
+     "source": "Eq.~\\eqref{eq:spectral}, \\S\\ref{sub:geomean}\\newline \\pywit{dark}{p32019}{C4}, \\leanwit{FrcCore}{p32019}{C4}, \\leanwit{FrcMathlib}{p32019}{C4}; rests on A5, C3, C6 \\lean{FRC.Dark.tully\\_fisher, FRC.Dark.source\\_free\\_flux, FRC.Drift.gauss\\_law, Dark.deep\\_regime\\_bound, Dark.odd\\_linear\\_response}",
      "key": "p32019",
      "name": "deep_regime_geometric_mean"
     },
@@ -255,17 +255,17 @@
     },
     {
      "label": "C6",
-     "predicate": "The registration crossover: the masking event of the killed walk has the weight $q$ of \\eqref{eq:exactfp}, a framed rational read on a shell where $U_{L-1}(1/w)$ is a unit. The resolved fraction is $f=1-q$, and the window attributes the flux $\\gb/f$ to its registered chronons.",
+     "predicate": "The registration crossover: the masking event of the killed walk has the weight $q$ of \\eqref{eq:exactfp}, a framed rational read on a shell where $U_{L-1}(1/w)$ is a unit. The resolved fraction is $f=1-q$. The orbit is the registered sequence under the two-shift law of the gravity paper, so over a window the matter has the inertia $fm$ and the registered acceleration $\\gb/f$.",
      "tag": "T",
-     "source": "Prop.~\\ref{thm:registration}; \\citep{akhtman2026gravity}\\newline \\pywit{dark}{p21064}{C6}, \\leanwit{FrcCore}{p21064}{C6}, \\leanwit{FrcMathlib}{p21064}{C6}; rests on A8, A9, B8 \\lean{Dark.registration\\_root, Dark.crossover\\_limits, Dark.crossover\\_deep\\_limit, FRC.Drift.registration\\_root}",
+     "source": "Prop.~\\ref{thm:registration}; \\citep{akhtman2026gravity}\\newline \\pywit{dark}{p21064}{C6}, \\leanwit{FrcCore}{p21064}{C6}, \\leanwit{FrcMathlib}{p21064}{C6}; rests on A8, A9, B8, C1 \\lean{Dark.registration\\_root, Dark.crossover\\_limits, Dark.crossover\\_deep\\_limit, FRC.Drift.registration\\_root}",
      "key": "p21064",
      "name": "registration_crossover_exact"
     },
     {
      "label": "C7",
-     "predicate": "The masking weight on a cycle of $L$ steps is $q$ of \\eqref{eq:exactfp}. For the root $\\eta$ below one it is $\\eta^{a}$ up to the term of the long route, and in the scaling regime $f=1-e^{-\\sqrt{x}}$ [chart].",
+     "predicate": "The masking weight on a cycle of $L$ steps is $q$ of \\eqref{eq:exactfp}, the one solution of its recurrence where $U_{L-1}(1/w)$ is a unit. For $0<s\\le\\tfrac12$, $a\\le L$ and $2sa^{2}=x$ the resolved fraction obeys the finite law \\eqref{eq:finitelaw}: it lies within $\\eta^{L-a}$ below and $s/e$ above $1-e^{-\\sqrt{x}}$ [chart].",
      "tag": "T",
-     "source": "Prop.~\\ref{thm:registration}(ii), \\S\\ref{sub:firstpassage}\\newline \\pywit{dark}{p32022}{C7}, \\leanwit{FrcCore}{p32022}{C7}, \\leanwit{FrcMathlib}{p32022}{C7}; rests on C6 \\lean{FRC.Dark.passage\\_step, FRC.Dark.line\\_passage, FRC.Dark.cycle\\_passage, FRC.Dark.passage\\_vieta, Dark.passage\\_factor, Dark.passage\\_reduction}",
+     "source": "Prop.~\\ref{thm:registration}(ii), \\S\\ref{sub:firstpassage}\\newline \\pywit{dark}{p32022}{C7}, \\leanwit{FrcCore}{p32022}{C7}, \\leanwit{FrcMathlib}{p32022}{C7}; rests on C6 \\lean{FRC.Dark.passage\\_step, FRC.Dark.line\\_passage, FRC.Dark.cycle\\_passage, FRC.Dark.passage\\_vieta, FRC.Dark.passage\\_unique, Dark.passage\\_factor, Dark.passage\\_decrement, Dark.passage\\_law, Dark.cycle\\_route, Dark.finite\\_law}",
      "key": "p32022",
      "name": "finite_cycle_first_passage"
     },
@@ -295,9 +295,9 @@
     },
     {
      "label": "C11",
-     "predicate": "The cosmological constant $\\Lambda\\ell_P^{2}=3\\pi/\\dS$ [chart]: positive, of order $1/\\Om$ in Planck units, and constant, with $w_\\Lambda=-1$. It is no sum over modes, and no cancellation of $120$ orders arises.",
+     "predicate": "The cosmological constant $\\Lambda\\ell_P^{2}=3\\pi/\\dS$: positive, of order $1/\\Om$ in Planck units [chart], and constant, with $w_\\Lambda=-1$. It is no sum over modes, and no cancellation of $120$ orders arises.",
      "tag": "T",
-     "source": "Eq.~\\eqref{eq:lambda}\\newline \\pywit{dark}{p32026}{C11}, \\leanwit{FrcCore}{p32026}{C11}, \\leanwit{FrcMathlib}{p32026}{C11}; rests on A1, A13, B7 \\lean{FRC.Dark.laplacian\\_count, Dark.lambda\\_positive, Dark.laplacian\\_quadratic}",
+     "source": "Eq.~\\eqref{eq:lambda}\\newline \\pywit{dark}{p32026}{C11}, \\leanwit{FrcCore}{p32026}{C11}, \\leanwit{FrcMathlib}{p32026}{C11}; rests on A1, A13, B7 \\lean{FRC.Dark.laplacian\\_count, FRC.Dark.lambda\\_congruence, Dark.lambda\\_positive, Dark.laplacian\\_quadratic}",
      "key": "p32026",
      "name": "cosmological_constant_positive"
     },
@@ -341,9 +341,9 @@
     },
     {
      "label": "X4",
-     "predicate": "\\textbf{The radial acceleration relation has no fitted function}: $\\gobs=\\gb/(1-e^{-\\sqrt{\\gb/\\az}})$ [chart] is the registration crossover, given the amplitude barrier B8 and the sampling clause A8. The fit of the relation adopted this function at a fitted scale.",
+     "predicate": "\\textbf{The radial acceleration relation has no fitted function}: $\\gobs=\\gb/(1-e^{-\\sqrt{\\gb/\\az}})$ [chart] is the registration crossover at the floor of C2, given the amplitude barrier B8 and the sampling clause A8. The fit of the relation adopted this function at a fitted scale.",
      "tag": "T",
-     "source": "Prop.~\\ref{thm:registration}, Eq.~\\eqref{eq:interp}\\newline \\pywit{dark}{p32030}{X4}, \\leanwit{FrcCore}{p32030}{X4}, \\leanwit{FrcMathlib}{p32030}{X4}; rests on A8, B8, C6 \\lean{FRC.Dark.passage\\_vieta, FRC.Dark.line\\_passage, Dark.registration\\_root, Dark.interpolant\\_discriminant, Dark.rar\\_from\\_count}",
+     "source": "Prop.~\\ref{thm:registration}, Eq.~\\eqref{eq:interp}\\newline \\pywit{dark}{p32030}{X4}, \\leanwit{FrcCore}{p32030}{X4}, \\leanwit{FrcMathlib}{p32030}{X4}; rests on A8, B8, C2, C6 \\lean{FRC.Dark.passage\\_vieta, FRC.Dark.line\\_passage, FRC.Dark.inertia\\_count, Dark.registration\\_root, Dark.interpolant\\_discriminant, Dark.rar\\_from\\_count}",
      "key": "p32030",
      "name": "radial_acceleration_no_fit"
     },
@@ -395,7 +395,7 @@
    "rows": [
     {
      "label": "P1",
-     "predicate": "The redshift law $\\az(z)=cH(z)/2\\pi$ [chart]: the transition and the Tully--Fisher zero-point follow the expansion rate, $v_{\\mathrm{flat}}\\propto E(z)^{1/4}$. Falsifier: a transition at redshift away from $cH(z)/2\\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34\\%$ above the floor; a baryonic Tully--Fisher zero point does not evolve; decompositions at redshift $2$ imply the local scale: three tensions.",
+     "predicate": "The redshift law $\\az(z)=cH(z)/2\\pi$: the transition and the Tully--Fisher zero-point follow the expansion rate, $v_{\\mathrm{flat}}\\propto E(z)^{1/4}$ [chart]. Falsifier: a transition at redshift away from $cH(z)/2\\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34\\%$ above the floor; a baryonic Tully--Fisher zero point does not evolve; decompositions at redshift $2$ imply the local scale: three tensions.",
      "tag": "T",
      "source": "\\S\\ref{sub:running},\\,\\ref{sec:predictions}\\newline \\pywit{dark}{p32038}{P1}, \\leanwit{FrcCore}{p32038}{P1}, \\leanwit{FrcMathlib}{p32038}{P1}; rests on A12, B3, B10, C2 \\lean{FRC.Drift.floor\\_period, Dark.running\\_floor, Dark.ez\\_quarter\\_brackets}",
      "key": "p32038",
@@ -566,7 +566,7 @@
    {
     "name": "FRC.Dark.octant_inversion",
     "module": "FrcMathlib/Dark",
-    "line": 165,
+    "line": 186,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -579,7 +579,7 @@
    {
     "name": "FRC.Dark.landing_bracket",
     "module": "FrcMathlib/Dark",
-    "line": 171,
+    "line": 192,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -590,11 +590,40 @@
     "doc": "32:A14 — `Chart.landing_bracket`."
    }
   ],
+  "B2": [
+   {
+    "name": "FRC.Domain.Lift.mass_energy_frequency",
+    "module": "FrcCore/Theme/Domain",
+    "line": 134,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "00:D2, 32:B2 — `E = hf` in the domain lattice: `[E] = [ħ][T]⁻¹`, the phase count `[E][T][ħ]⁻¹` is neutral, and `[m] = [E][c]⁻² = [ħ][T]⁻¹[c]⁻²`, so a mass reads the count that a frequency reads."
+   },
+   {
+    "name": "FRC.Shell.Prime.pow_eq_one_of_dvd",
+    "module": "FrcCore/Theme/Drive",
+    "line": 132,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "00:D2, 32:B2 — an element of order `n` has `x ^ k = 1` at every multiple `k` of `n`: a winding of rate zero is invariant under the drive."
+   },
+   {
+    "name": "FRC.Shell.Prime.dvd_of_pow_eq_one",
+    "module": "FrcCore/Theme/Drive",
+    "line": 137,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "00:D2, 32:B2 — if `x ^ k = 1` for an element of order `n`, then `n` divides `k`: invariance under `k` steps of the drive has the order as a divisor of `k`."
+   }
+  ],
   "C1": [
    {
     "name": "FRC.Dark.newton_register",
     "module": "FrcMathlib/Dark",
-    "line": 177,
+    "line": 198,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -660,7 +689,7 @@
    {
     "name": "FRC.Dark.parallelogram",
     "module": "FrcCore/Theme/Dark",
-    "line": 122,
+    "line": 169,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -669,7 +698,7 @@
    {
     "name": "FRC.Dark.coherent_stack",
     "module": "FrcCore/Theme/Dark",
-    "line": 128,
+    "line": 175,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -678,7 +707,7 @@
    {
     "name": "FRC.Dark.incoherent_mean",
     "module": "FrcCore/Theme/Dark",
-    "line": 171,
+    "line": 218,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -689,7 +718,7 @@
    {
     "name": "FRC.Dark.tully_fisher",
     "module": "FrcCore/Theme/Dark",
-    "line": 114,
+    "line": 161,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -698,7 +727,7 @@
    {
     "name": "FRC.Dark.source_free_flux",
     "module": "FrcCore/Theme/Dark",
-    "line": 205,
+    "line": 252,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -716,7 +745,7 @@
    {
     "name": "FRC.Dark.deep_regime_bound",
     "module": "FrcMathlib/Dark",
-    "line": 160,
+    "line": 181,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -727,22 +756,9 @@
     "doc": "32:C4 — `DarkML.deep_regime_bound`."
    },
    {
-    "name": "FRC.Dark.crossover_deep_limit",
-    "module": "FrcMathlib/Dark",
-    "line": 62,
-    "axioms": [
-     "Classical.choice",
-     "Quot.sound",
-     "propext"
-    ],
-    "tier": 2,
-    "ok": true,
-    "doc": "32:C4, 32:C6 — `Strong.crossover_deep_limit`."
-   },
-   {
     "name": "FRC.Dark.odd_linear_response",
     "module": "FrcMathlib/Dark",
-    "line": 125,
+    "line": 146,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -757,7 +773,7 @@
    {
     "name": "FRC.Dark.tully_fisher",
     "module": "FrcCore/Theme/Dark",
-    "line": 114,
+    "line": 161,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -815,7 +831,7 @@
     ],
     "tier": 2,
     "ok": true,
-    "doc": "32:C4, 32:C6 — `Strong.crossover_deep_limit`."
+    "doc": "32:C6 — `Strong.crossover_deep_limit`."
    },
    {
     "name": "FRC.Drift.registration_root",
@@ -831,7 +847,7 @@
    {
     "name": "FRC.Dark.passage_step",
     "module": "FrcCore/Theme/Dark",
-    "line": 59,
+    "line": 62,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -840,7 +856,7 @@
    {
     "name": "FRC.Dark.line_passage",
     "module": "FrcCore/Theme/Dark",
-    "line": 64,
+    "line": 67,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -849,7 +865,7 @@
    {
     "name": "FRC.Dark.cycle_passage",
     "module": "FrcCore/Theme/Dark",
-    "line": 73,
+    "line": 76,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -858,11 +874,20 @@
    {
     "name": "FRC.Dark.passage_vieta",
     "module": "FrcCore/Theme/Dark",
-    "line": 84,
+    "line": 87,
     "axioms": [],
     "tier": 0,
     "ok": true,
     "doc": "32:C6, 32:X4, 32:C7 — Vieta for the first-passage quadratic: two distinct roots `f ≠ g` of `z(x² + 1) = 2x` have `z(f + g) = 2` and `f g = 1` (`z ≠ 0`): the second root is `1/f`, the long route round the cycle."
+   },
+   {
+    "name": "FRC.Dark.passage_unique",
+    "module": "FrcCore/Theme/Dark",
+    "line": 117,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "32:C7 — the masking weight is the one solution. Let `W` be the sequence with `W 0 = 0`, `W 1 = 1` and `W (k+2) = t W (k+1) − W k` (with `t = 2/w` it is `W k = U_{k−1}(1/w)`). A sequence `h` that satisfies the step relation `h (k+2) = t h (k+1) − h k` up to the step `L` and vanishes at both ends, `h 0 = 0 = h L` (the one barrier point of the cycle of `L` steps), vanishes at every step where `W L` is no zero divisor. Two solutions of the step relation with one value at the barrier differ by such an `h`: the solution is unique where `U_{L−1}(1/w)` is a unit."
    },
    {
     "name": "FRC.Dark.passage_factor",
@@ -878,7 +903,7 @@
     "doc": "32:C7 — `DarkML.passage_factor`."
    },
    {
-    "name": "FRC.Dark.passage_reduction",
+    "name": "FRC.Dark.passage_decrement",
     "module": "FrcMathlib/Dark",
     "line": 82,
     "axioms": [
@@ -888,14 +913,53 @@
     ],
     "tier": 2,
     "ok": true,
-    "doc": "32:C7 — `DarkML.passage_reduction`."
+    "doc": "32:C7 — `DarkML.passage_decrement`."
+   },
+   {
+    "name": "FRC.Dark.passage_law",
+    "module": "FrcMathlib/Dark",
+    "line": 88,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "tier": 2,
+    "ok": true,
+    "doc": "32:C7 — `DarkML.passage_law`."
+   },
+   {
+    "name": "FRC.Dark.cycle_route",
+    "module": "FrcMathlib/Dark",
+    "line": 95,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "tier": 2,
+    "ok": true,
+    "doc": "32:C7 — `DarkML.cycle_route`."
+   },
+   {
+    "name": "FRC.Dark.finite_law",
+    "module": "FrcMathlib/Dark",
+    "line": 101,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "tier": 2,
+    "ok": true,
+    "doc": "32:C7 — `DarkML.finite_law`."
    }
   ],
   "C8": [
    {
     "name": "FRC.Dark.phase_compose",
     "module": "FrcCore/Theme/Dark",
-    "line": 269,
+    "line": 327,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -904,7 +968,7 @@
    {
     "name": "FRC.Dark.scatter_two_point",
     "module": "FrcCore/Theme/Dark",
-    "line": 285,
+    "line": 343,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -913,7 +977,7 @@
    {
     "name": "FRC.Dark.scatter_deep",
     "module": "FrcMathlib/Dark",
-    "line": 109,
+    "line": 130,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -928,7 +992,7 @@
    {
     "name": "FRC.Dark.pair_barycentre",
     "module": "FrcCore/Theme/Dark",
-    "line": 232,
+    "line": 279,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -937,7 +1001,7 @@
    {
     "name": "FRC.Dark.pair_series",
     "module": "FrcCore/Theme/Dark",
-    "line": 240,
+    "line": 287,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -946,7 +1010,7 @@
    {
     "name": "FRC.Dark.pair_fraction",
     "module": "FrcMathlib/Dark",
-    "line": 148,
+    "line": 169,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -959,7 +1023,7 @@
    {
     "name": "FRC.Dark.nu_antitone",
     "module": "FrcMathlib/Dark",
-    "line": 100,
+    "line": 121,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -972,7 +1036,7 @@
    {
     "name": "FRC.Dark.collinear_bound",
     "module": "FrcMathlib/Dark",
-    "line": 105,
+    "line": 126,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -1005,7 +1069,7 @@
    {
     "name": "FRC.Dark.cohsum_three",
     "module": "FrcCore/Theme/Dark",
-    "line": 182,
+    "line": 229,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1014,7 +1078,7 @@
    {
     "name": "FRC.Dark.coherent_stack",
     "module": "FrcCore/Theme/Dark",
-    "line": 128,
+    "line": 175,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1023,7 +1087,7 @@
    {
     "name": "FRC.Dark.coherence_weight",
     "module": "FrcMathlib/Dark",
-    "line": 115,
+    "line": 136,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -1038,16 +1102,25 @@
    {
     "name": "FRC.Dark.laplacian_count",
     "module": "FrcCore/Theme/Dark",
-    "line": 253,
+    "line": 300,
     "axioms": [],
     "tier": 0,
     "ok": true,
     "doc": "32:C11 — the count of the coefficient `3` of `Λ = 3/r_H²` on the shell: along each of the three axes the two neighbour values of the square, `(x + 1)²` and `(x − 1)²`, sum to twice the square and `1 + 1`. The three axes give `(1 + 1) + (1 + 1) + (1 + 1)`, so the lattice Laplacian of `(x² + y² + z²)/2` is `3`, one unit for each axis. Division-free."
    },
    {
+    "name": "FRC.Dark.lambda_congruence",
+    "module": "FrcCore/Theme/Dark",
+    "line": 315,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "32:C11 — the cosmological constant as a congruence of the shell: with `S ℓ² = π r²` (the capacity is the entropy of the horizon of radius `r`, in units of the Planck length `ℓ`) and `Λ r² = 3` (the cosmological constant of that horizon), `Λ ℓ² S = 3π`. The constants `S`, `ℓ`, `r`, `Λ` are the Carrier's and `π` is the Subject's half-period. Division-free."
+   },
+   {
     "name": "FRC.Dark.lambda_positive",
     "module": "FrcMathlib/Dark",
-    "line": 131,
+    "line": 152,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -1060,7 +1133,7 @@
    {
     "name": "FRC.Dark.laplacian_quadratic",
     "module": "FrcMathlib/Dark",
-    "line": 153,
+    "line": 174,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -1075,7 +1148,7 @@
    {
     "name": "FRC.Dark.cohsum_three",
     "module": "FrcCore/Theme/Dark",
-    "line": 182,
+    "line": 229,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1084,7 +1157,7 @@
    {
     "name": "FRC.Dark.neff_equal",
     "module": "FrcCore/Theme/Dark",
-    "line": 187,
+    "line": 234,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1093,7 +1166,7 @@
    {
     "name": "FRC.Dark.neff_bounds",
     "module": "FrcMathlib/Dark",
-    "line": 120,
+    "line": 141,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -1117,7 +1190,7 @@
    {
     "name": "FRC.Dark.enclosed_flux",
     "module": "FrcCore/Theme/Dark",
-    "line": 196,
+    "line": 243,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1126,7 +1199,7 @@
    {
     "name": "FRC.Dark.source_free_flux",
     "module": "FrcCore/Theme/Dark",
-    "line": 205,
+    "line": 252,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1135,7 +1208,7 @@
    {
     "name": "FRC.Dark.flux_superposition",
     "module": "FrcCore/Theme/Dark",
-    "line": 212,
+    "line": 259,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1168,7 +1241,7 @@
    {
     "name": "FRC.Dark.floor_lambda_face",
     "module": "FrcMathlib/Dark",
-    "line": 185,
+    "line": 206,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -1183,7 +1256,7 @@
    {
     "name": "FRC.Dark.tully_fisher",
     "module": "FrcCore/Theme/Dark",
-    "line": 114,
+    "line": 161,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1207,7 +1280,7 @@
    {
     "name": "FRC.Dark.passage_vieta",
     "module": "FrcCore/Theme/Dark",
-    "line": 84,
+    "line": 87,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1216,11 +1289,20 @@
    {
     "name": "FRC.Dark.line_passage",
     "module": "FrcCore/Theme/Dark",
-    "line": 64,
+    "line": 67,
     "axioms": [],
     "tier": 0,
     "ok": true,
     "doc": "32:C7, 32:C6, 32:X4 — the line solution: `u_k = f^k` solves the recursion at every interior step, `z(f^k + f^{k+2}) = 2 f^{k+1}`."
+   },
+   {
+    "name": "FRC.Dark.inertia_count",
+    "module": "FrcCore/Theme/Dark",
+    "line": 147,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "32:X4 — the count of the registered inertia: if the inertia `f m` with the acceleration `a` balances the force `m g` on the mass `m ≠ 0`, then `f a = g`: the registered acceleration is the flux over the resolved fraction."
    },
    {
     "name": "FRC.Dark.registration_root",
@@ -1251,7 +1333,7 @@
    {
     "name": "FRC.Dark.rar_from_count",
     "module": "FrcMathlib/Dark",
-    "line": 88,
+    "line": 109,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -1266,7 +1348,7 @@
    {
     "name": "FRC.Dark.scatter_deep",
     "module": "FrcMathlib/Dark",
-    "line": 109,
+    "line": 130,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -1281,7 +1363,7 @@
    {
     "name": "FRC.Dark.nu_antitone",
     "module": "FrcMathlib/Dark",
-    "line": 100,
+    "line": 121,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -1296,7 +1378,7 @@
    {
     "name": "FRC.Dark.lambda_positive",
     "module": "FrcMathlib/Dark",
-    "line": 131,
+    "line": 152,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -1311,7 +1393,7 @@
    {
     "name": "FRC.Dark.floor_ratio",
     "module": "FrcCore/Theme/Dark",
-    "line": 301,
+    "line": 359,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1333,7 +1415,7 @@
    {
     "name": "FRC.Dark.floor_lambda_face",
     "module": "FrcMathlib/Dark",
-    "line": 185,
+    "line": 206,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -1346,7 +1428,7 @@
    {
     "name": "FRC.Dark.lambda_positive",
     "module": "FrcMathlib/Dark",
-    "line": 131,
+    "line": 152,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -1361,7 +1443,7 @@
    {
     "name": "FRC.Dark.rar_monotone",
     "module": "FrcMathlib/Dark",
-    "line": 96,
+    "line": 117,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -1398,7 +1480,7 @@
    {
     "name": "FRC.Dark.ez_quarter_brackets",
     "module": "FrcMathlib/Dark",
-    "line": 135,
+    "line": 156,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -1413,7 +1495,7 @@
    {
     "name": "FRC.Dark.scatter_two_point",
     "module": "FrcCore/Theme/Dark",
-    "line": 285,
+    "line": 343,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1422,7 +1504,7 @@
    {
     "name": "FRC.Dark.scatter_deep",
     "module": "FrcMathlib/Dark",
-    "line": 109,
+    "line": 130,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -1437,7 +1519,7 @@
    {
     "name": "FRC.Dark.wide_pair_factor",
     "module": "FrcMathlib/Dark",
-    "line": 142,
+    "line": 163,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -1452,7 +1534,7 @@
    {
     "name": "FRC.Dark.cohsum_three",
     "module": "FrcCore/Theme/Dark",
-    "line": 182,
+    "line": 229,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1472,7 +1554,7 @@
    {
     "name": "FRC.Dark.rar_monotone",
     "module": "FrcMathlib/Dark",
-    "line": 96,
+    "line": 117,
     "axioms": [
      "Classical.choice",
      "Quot.sound",

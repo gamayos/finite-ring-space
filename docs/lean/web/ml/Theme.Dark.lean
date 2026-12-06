@@ -2760,8 +2760,9 @@ The clauses of 32-dark that read the continuum law or measured data against the 
 `FrcCore/Theme/Dark.lean`. Every measured input enters as a hypothesis (the Hubble rate, the cosmological parameters,
 the SPARC-derived accelerations), every conclusion is a rational bound or an inequality, and the exponentials are
 bracketed by their Taylor sums (`Real.exp_bound`) as `FRC.Strong.interpolant_discriminant` does. The first-passage
-factor as an algebraic identity (`passage_factor`, 32:C7); the reduction `arcosh e^s = √(2s)(1 + O(s))` as a bracket
-(`passage_reduction`, 32:C7); the registration theorem's conditional count and rotation angle (`rar_from_count`, 32:C6);
+factor as an algebraic identity (`passage_factor`, 32:C7); the decrement at the weight `e^{−s}` as a bracket
+(`passage_reduction`) and at the weight `1 − s` of the crossover (`passage_decrement`), the first passage on the line
+(`passage_law`), the term of the long route (`cycle_route`) and the finite law on the cycle (`finite_law`, 32:C7); the registration theorem's conditional count and rotation angle (`rar_from_count`, 32:C6);
 the relation as a strictly increasing function of the one variable (`rar_monotone`, 32:X11, P6); the external field
 lowering the boost (`nu_antitone`, `collinear_bound`, 32:C9, X6); the scatter's deep rise (`scatter_deep`, 32:C8, X5,
 P2); the coherence weight in `[0, 1]` and the bounds `1 ≤ N_eff ≤ N` (`coherence_weight`, `neff_bounds`, 32:C10,
@@ -2845,6 +2846,156 @@ theorem passage_reduction (s : ℝ) (hs : 0 < s) :
       rw [Real.sqrt_mul (by positivity : (0 : ℝ) ≤ 2 * s), hsqe]
     rw [← hrhs]
     exact Real.le_sqrt_of_sq_le hδ2
+
+/-- 32:C7 — the walk's decrement at the killing rate `s` (the weight `w = 1 − s` of the crossover): for `0 < s ≤ 1/2` the `δ` with `cosh δ = 1/(1 − s)` lies between
+`√(2s)` and `√(2s)(1 + s)`. -/
+theorem passage_decrement (s : ℝ) (hs : 0 < s) (hs2 : s ≤ 1 / 2) :
+    √(2 * s) ≤ Real.log (1 / (1 - s) + √((1 / (1 - s)) ^ 2 - 1)) ∧
+    Real.log (1 / (1 - s) + √((1 / (1 - s)) ^ 2 - 1)) ≤ √(2 * s) * (1 + s) := by
+  set u := 1 / (1 - s) with hu
+  set δ := Real.log (u + √(u ^ 2 - 1)) with hδ
+  have h1s : 0 < 1 - s := by linarith
+  have hu1 : 1 < u := by rw [hu, lt_div_iff₀ h1s]; linarith
+  have hus : u * (1 - s) = 1 := by rw [hu]; field_simp
+  have hsq : 0 ≤ u ^ 2 - 1 := by nlinarith
+  have hr := Real.sq_sqrt hsq
+  have hpos : 0 < u + √(u ^ 2 - 1) := by positivity
+  have hδ0 : 0 ≤ δ := Real.log_nonneg (by linarith [Real.sqrt_nonneg (u ^ 2 - 1)])
+  have hcosh : cosh δ = u := by
+    rw [Real.cosh_eq, hδ, Real.exp_log hpos, Real.exp_neg, Real.exp_log hpos]
+    have hprod : (u - √(u ^ 2 - 1)) * (u + √(u ^ 2 - 1)) = 1 := by nlinarith [hr]
+    have hinv : (u + √(u ^ 2 - 1))⁻¹ = u - √(u ^ 2 - 1) :=
+      inv_eq_of_mul_eq_one_right (by rw [mul_comm]; exact hprod)
+    rw [hinv]; ring
+  constructor
+  · -- e^s ≤ 1/(1 − s) = cosh δ ≤ e^{δ²/2}
+    have h := Real.cosh_le_exp_half_sq δ
+    rw [hcosh] at h
+    have he : exp s ≤ u := by
+      have h0 := Real.add_one_le_exp (-s)
+      have h3 : exp s * exp (-s) = 1 := by rw [← Real.exp_add]; simp
+      have h4 : 0 < exp s := Real.exp_pos s
+      have h5 : exp s * (1 - s) ≤ 1 := by nlinarith
+      have : exp s * (1 - s) ≤ u * (1 - s) := by rw [hus]; exact h5
+      exact le_of_mul_le_mul_right this h1s
+    have h2 : s ≤ δ ^ 2 / 2 := Real.exp_le_exp.mp (he.trans h)
+    exact Real.sqrt_le_iff.mpr ⟨hδ0, by nlinarith⟩
+  · -- 1 + δ²/2 ≤ cosh δ = 1/(1 − s), and 1/(1 − s) ≤ 1 + s(1 + s)² for s ≤ 1/2
+    have hsinh : δ / 2 ≤ sinh (δ / 2) := Real.self_le_sinh_iff.mpr (by linarith)
+    have hc2 : cosh δ = 1 + 2 * sinh (δ / 2) ^ 2 := by
+      have := Real.cosh_two_mul (δ / 2)
+      rw [show 2 * (δ / 2) = δ by ring, Real.cosh_sq'] at this
+      linarith
+    have hlow : 1 + δ ^ 2 / 2 ≤ u := by
+      rw [← hcosh, hc2]; nlinarith [hsinh, show 0 ≤ δ / 2 by linarith]
+    have hup : u ≤ 1 + s * (1 + s) ^ 2 := by
+      have : u * (1 - s) ≤ (1 + s * (1 + s) ^ 2) * (1 - s) := by
+        rw [hus]; nlinarith [mul_pos hs hs, mul_pos (mul_pos hs hs) hs]
+      exact le_of_mul_le_mul_right this h1s
+    have hδ2 : δ ^ 2 ≤ (√(2 * s) * (1 + s)) ^ 2 := by
+      rw [mul_pow, Real.sq_sqrt (by positivity)]; nlinarith
+    have hnn : 0 ≤ √(2 * s) * (1 + s) := by positivity
+    have := Real.le_sqrt_of_sq_le hδ2
+    rwa [Real.sqrt_sq hnn] at this
+
+/-- 32:C7 — the finite law of the first passage on the line: with the barrier of `a` steps and `t = √(2s)·a` (so `t² = 2sa²`),
+the weight `η^a` of the root `η = u − √(u² − 1)`, `u = 1/(1 − s)`, lies below `e^{−t}` by at most `t·s·e^{−t}`. -/
+theorem passage_law (s : ℝ) (a : ℕ) (hs : 0 < s) (hs2 : s ≤ 1 / 2) :
+    0 ≤ exp (-(√(2 * s) * a)) - (1 / (1 - s) - √((1 / (1 - s)) ^ 2 - 1)) ^ a ∧
+    exp (-(√(2 * s) * a)) - (1 / (1 - s) - √((1 / (1 - s)) ^ 2 - 1)) ^ a
+      ≤ √(2 * s) * a * s * exp (-(√(2 * s) * a)) := by
+  obtain ⟨hlo, hhi⟩ := passage_decrement s hs hs2
+  set u := 1 / (1 - s) with hu
+  set δ := Real.log (u + √(u ^ 2 - 1)) with hδ
+  have h1s : 0 < 1 - s := by linarith
+  have hu1 : 1 < u := by rw [hu, lt_div_iff₀ h1s]; linarith
+  have hsq : 0 ≤ u ^ 2 - 1 := by nlinarith
+  have hr := Real.sq_sqrt hsq
+  have hpos : 0 < u + √(u ^ 2 - 1) := by positivity
+  have hη : u - √(u ^ 2 - 1) = exp (-δ) := by
+    rw [hδ, Real.exp_neg, Real.exp_log hpos]
+    have hprod : (u - √(u ^ 2 - 1)) * (u + √(u ^ 2 - 1)) = 1 := by nlinarith [hr]
+    exact (inv_eq_of_mul_eq_one_right (by rw [mul_comm]; exact hprod)).symm
+  have hpow : (u - √(u ^ 2 - 1)) ^ a = exp (-(δ * a)) := by
+    rw [hη, ← Real.exp_nat_mul]; congr 1; ring
+  rw [hpow]
+  have ha : (0 : ℝ) ≤ a := Nat.cast_nonneg a
+  set t := √(2 * s) * a with ht
+  have ht0 : 0 ≤ t := by positivity
+  have h1 : t ≤ δ * a := mul_le_mul_of_nonneg_right hlo ha
+  have h2 : δ * a ≤ t * (1 + s) := by
+    have := mul_le_mul_of_nonneg_right hhi ha
+    rw [ht]; nlinarith
+  constructor
+  · have : exp (-(δ * a)) ≤ exp (-t) := Real.exp_le_exp.mpr (by linarith)
+    linarith
+  · -- e^{−δa} ≥ e^{−t(1+s)} = e^{−t} e^{−ts} ≥ e^{−t}(1 − ts)
+    have h3 : exp (-(t * (1 + s))) ≤ exp (-(δ * a)) := Real.exp_le_exp.mpr (by linarith)
+    have h4 : exp (-(t * (1 + s))) = exp (-t) * exp (-(t * s)) := by
+      rw [← Real.exp_add]; congr 1; ring
+    have h5 : 1 - t * s ≤ exp (-(t * s)) := by
+      have := Real.add_one_le_exp (-(t * s)); linarith
+    have h6 : 0 < exp (-t) := Real.exp_pos _
+    nlinarith [mul_le_mul_of_nonneg_left h5 h6.le]
+
+/-- 32:C7 — the term of the long route on the cycle of `L` steps: for `0 < η < 1` and `a ≤ L` the cycle weight
+`(η^a + η^(L−a))/(1 + η^L)` exceeds the line weight `η^a` by at most `η^(L−a)`. -/
+theorem cycle_route (η : ℝ) (h0 : 0 < η) (h1 : η < 1) (a L : ℕ) (h : a ≤ L) :
+    0 ≤ (η ^ a + η ^ (L - a)) / (1 + η ^ L) - η ^ a ∧
+    (η ^ a + η ^ (L - a)) / (1 + η ^ L) - η ^ a ≤ η ^ (L - a) := by
+  have hL : η ^ L = η ^ a * η ^ (L - a) := by rw [← pow_add]; congr 1; omega
+  have ha0 : 0 < η ^ a := pow_pos h0 a
+  have ha1 : η ^ a ≤ 1 := pow_le_one₀ h0.le h1.le
+  have hb0 : 0 < η ^ (L - a) := pow_pos h0 _
+  have hd : 0 < 1 + η ^ L := by positivity
+  have key : (η ^ a + η ^ (L - a)) / (1 + η ^ L) - η ^ a
+      = η ^ (L - a) * (1 - η ^ a * η ^ a) / (1 + η ^ L) := by
+    field_simp; rw [hL]; ring
+  rw [key]
+  constructor
+  · apply div_nonneg _ hd.le
+    apply mul_nonneg hb0.le; nlinarith
+  · rw [div_le_iff₀ hd]
+    have : 0 ≤ η ^ L := by positivity
+    nlinarith [mul_pos hb0 ha0, mul_nonneg hb0.le this]
+
+/-- 32:C7 — the finite law of the registration crossover on the cycle of `L` steps. For the killing rate `0 < s ≤ 1/2`,
+the root `η = u − √(u² − 1)` at `u = 1/(1 − s)`, a barrier of `a ≤ L` steps and `t = √(2s)·a` (so `t² = 2sa²`), the
+resolved fraction `f = 1 − (η^a + η^(L−a))/(1 + η^L)` lies within `η^(L−a)` below and `t·s·e^{−t} ≤ s/e` above
+`1 − e^{−t}`. -/
+theorem finite_law (s η : ℝ) (a L : ℕ) (hs : 0 < s) (hs2 : s ≤ 1 / 2) (h : a ≤ L)
+    (hη : η = 1 / (1 - s) - √((1 / (1 - s)) ^ 2 - 1)) :
+    -η ^ (L - a) ≤ (1 - (η ^ a + η ^ (L - a)) / (1 + η ^ L)) - (1 - exp (-(√(2 * s) * a))) ∧
+    (1 - (η ^ a + η ^ (L - a)) / (1 + η ^ L)) - (1 - exp (-(√(2 * s) * a))) ≤ √(2 * s) * a * s * exp (-(√(2 * s) * a)) ∧
+    √(2 * s) * a * s * exp (-(√(2 * s) * a)) ≤ s * exp (-1) := by
+  obtain ⟨hlo, -⟩ := passage_decrement s hs hs2
+  obtain ⟨hl1, hl2⟩ := passage_law s a hs hs2
+  have h1s : 0 < 1 - s := by linarith
+  have hu1 : 1 < 1 / (1 - s) := by rw [lt_div_iff₀ h1s]; linarith
+  have hsq : 0 ≤ (1 / (1 - s)) ^ 2 - 1 := by nlinarith
+  have hr := Real.sq_sqrt hsq
+  have hpos : 0 < 1 / (1 - s) + √((1 / (1 - s)) ^ 2 - 1) := by positivity
+  have hprod : (1 / (1 - s) - √((1 / (1 - s)) ^ 2 - 1)) * (1 / (1 - s) + √((1 / (1 - s)) ^ 2 - 1)) = 1 := by nlinarith [hr]
+  have hexp : η = exp (-Real.log (1 / (1 - s) + √((1 / (1 - s)) ^ 2 - 1))) := by
+    rw [hη, Real.exp_neg, Real.exp_log hpos]
+    exact (inv_eq_of_mul_eq_one_right (by rw [mul_comm]; exact hprod)).symm
+  have hδ : 0 < Real.log (1 / (1 - s) + √((1 / (1 - s)) ^ 2 - 1)) :=
+    lt_of_lt_of_le (Real.sqrt_pos.mpr (by linarith)) hlo
+  have h0 : 0 < η := by rw [hexp]; exact Real.exp_pos _
+  have h1 : η < 1 := by
+    rw [hexp]
+    have := Real.exp_lt_exp.mpr (show -Real.log (1 / (1 - s) + √((1 / (1 - s)) ^ 2 - 1)) < 0 by linarith)
+    rwa [Real.exp_zero] at this
+  obtain ⟨hc1, hc2⟩ := cycle_route η h0 h1 a L h
+  rw [← hη] at hl1 hl2
+  refine ⟨by linarith, by linarith, ?_⟩
+  -- t e^{−t} ≤ e^{−1}
+  have ht := Real.add_one_le_exp (√(2 * s) * a - 1)
+  have h5 : exp (√(2 * s) * a - 1) * exp (-(√(2 * s) * a)) = exp (-1) := by rw [← Real.exp_add]; congr 1; ring
+  have h6 : 0 < exp (-(√(2 * s) * a)) := Real.exp_pos _
+  have h7 : √(2 * s) * a * exp (-(√(2 * s) * a)) ≤ exp (-1) := by
+    rw [← h5]; exact mul_le_mul_of_nonneg_right (by linarith) h6.le
+  nlinarith [mul_le_mul_of_nonneg_left h7 hs.le]
 
 /-! ## The registration theorem (32:C6, X4, X11, P6) -/
 
@@ -3024,22 +3175,22 @@ theorem sqrt_step (a lo hi lo' hi' : ℝ) (h1 : lo < a) (h2 : a < hi) (h3 : lo' 
     (h5 : 0 ≤ lo') (h6 : 0 < hi') : lo' < √a ∧ √a < hi' :=
   ⟨(Real.lt_sqrt h5).mpr (by nlinarith), (Real.sqrt_lt' h6).mpr (by nlinarith)⟩
 
-/-- 32:P1 — the Tully–Fisher zero-point at redshift: `E(z)^{1/4}` with `E(z)² = Ω_m(1+z)³ + 1 − Ω_m` at `Ω_m = 0.315`
-(Planck 2018) is between `1.072` and `1.073` at `z = 0.5`, between `1.156` and `1.158` at `z = 1`, between `1.319` and
+/-- 32:P1 — the Tully–Fisher zero-point at redshift: `E(z)^{1/4}` with `E(z)² = Ω_m(1+z)³ + 1 − Ω_m` at `Ω_m = 0.316`
+(the paper's `1 − tanh²(3π/8)`) is between `1.072` and `1.073` at `z = 0.5`, between `1.156` and `1.158` at `z = 1`, between `1.319` and
 `1.320` at `z = 2` — the paper's `+7 %`, `+16 %`, `+32 %` (`v_flat ∝ a₀^{1/4} ∝ E(z)^{1/4}`, `running_floor`). -/
 theorem ez_quarter_brackets :
-    (1.072 : ℝ) < √(√(√(0.315 * 1.5 ^ 3 + 0.685))) ∧ √(√(√(0.315 * 1.5 ^ 3 + 0.685))) < 1.073 ∧
-    (1.156 : ℝ) < √(√(√(0.315 * 2 ^ 3 + 0.685))) ∧ √(√(√(0.315 * 2 ^ 3 + 0.685))) < 1.158 ∧
-    (1.319 : ℝ) < √(√(√(0.315 * 3 ^ 3 + 0.685))) ∧ √(√(√(0.315 * 3 ^ 3 + 0.685))) < 1.320 := by
-  have b1 : (1.3221 : ℝ) < √(0.315 * 1.5 ^ 3 + 0.685) ∧ √(0.315 * 1.5 ^ 3 + 0.685) < 1.3222 :=
+    (1.072 : ℝ) < √(√(√(0.316 * 1.5 ^ 3 + 0.684))) ∧ √(√(√(0.316 * 1.5 ^ 3 + 0.684))) < 1.073 ∧
+    (1.156 : ℝ) < √(√(√(0.316 * 2 ^ 3 + 0.684))) ∧ √(√(√(0.316 * 2 ^ 3 + 0.684))) < 1.158 ∧
+    (1.319 : ℝ) < √(√(√(0.316 * 3 ^ 3 + 0.684))) ∧ √(√(√(0.316 * 3 ^ 3 + 0.684))) < 1.320 := by
+  have b1 : (1.3230 : ℝ) < √(0.316 * 1.5 ^ 3 + 0.684) ∧ √(0.316 * 1.5 ^ 3 + 0.684) < 1.3231 :=
     ⟨(Real.lt_sqrt (by norm_num)).mpr (by norm_num), (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)⟩
-  have b2 : (1.7902 : ℝ) < √(0.315 * 2 ^ 3 + 0.685) ∧ √(0.315 * 2 ^ 3 + 0.685) < 1.7903 :=
+  have b2 : (1.7922 : ℝ) < √(0.316 * 2 ^ 3 + 0.684) ∧ √(0.316 * 2 ^ 3 + 0.684) < 1.7923 :=
     ⟨(Real.lt_sqrt (by norm_num)).mpr (by norm_num), (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)⟩
-  have b3 : (3.0315 : ℝ) < √(0.315 * 3 ^ 3 + 0.685) ∧ √(0.315 * 3 ^ 3 + 0.685) < 3.0316 :=
+  have b3 : (3.0357 : ℝ) < √(0.316 * 3 ^ 3 + 0.684) ∧ √(0.316 * 3 ^ 3 + 0.684) < 3.0358 :=
     ⟨(Real.lt_sqrt (by norm_num)).mpr (by norm_num), (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)⟩
-  have c1 := sqrt_step _ _ _ 1.1498 1.1499 b1.1 b1.2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  have c2 := sqrt_step _ _ _ 1.3379 1.3381 b2.1 b2.2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  have c3 := sqrt_step _ _ _ 1.7411 1.7412 b3.1 b3.2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have c1 := sqrt_step _ _ _ 1.1502 1.1503 b1.1 b1.2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have c2 := sqrt_step _ _ _ 1.3387 1.3388 b2.1 b2.2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have c3 := sqrt_step _ _ _ 1.7423 1.7424 b3.1 b3.2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have d1 := sqrt_step _ _ _ 1.072 1.073 c1.1 c1.2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have d2 := sqrt_step _ _ _ 1.156 1.158 c2.1 c2.2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
   have d3 := sqrt_step _ _ _ 1.319 1.320 c3.1 c3.2 (by norm_num) (by norm_num) (by norm_num) (by norm_num)

@@ -1,11 +1,11 @@
 {
  "header": {
-  "generated": "5 December 2026",
+  "generated": "6 December 2026",
   "schema": "frc-register/2",
   "rows": 1274,
-  "theorems": 1205,
+  "theorems": 1204,
   "counts": {
-   "keys": 1205,
+   "keys": 1204,
    "rows": 1274,
    "shared": 60,
    "by_tag": {
@@ -14,7 +14,7 @@
     "I": 155,
     "O": 16,
     "R": 4,
-    "T": 773,
+    "T": 772,
     "Ω": 27
    }
   },
@@ -1561,7 +1561,7 @@
    "theorems": "one entry per key (LM12): its canonical statement (the row of its ledger of origin, the key's prefix), the origin, the tag, the Lean tier, the deciding check and declarations, the aliases that resolve to it, the rows that write it, and for a theorem the realisations its statement names (Q21)",
    "superseded": "the keys that left the public ledgers (corrected, split, merged or returned home), each with its live successor keys and nothing else (decision Q19)"
   },
-  "superseded": 191
+  "superseded": 192
  },
  "theorems": [
   {
@@ -3182,6 +3182,21 @@
      "lib": "FrcCore",
      "module": "FrcCore/Master",
      "name": "FRC.Master.mass_is_winding_rate"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Domain",
+     "name": "FRC.Domain.Lift.mass_energy_frequency"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Drive",
+     "name": "FRC.Shell.Prime.pow_eq_one_of_dvd"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Drive",
+     "name": "FRC.Shell.Prime.dvd_of_pow_eq_one"
     }
    ],
    "aliases": [
@@ -3189,7 +3204,8 @@
    ],
    "rows": [
     "00:D2",
-    "21:B2"
+    "21:B2",
+    "32:B2"
    ],
    "realisations": []
   },
@@ -10706,7 +10722,7 @@
    "check": {
     "href": "py/gravity.html#p21018",
     "script": "p21_gravity.py",
-    "line": 365,
+    "line": 367,
     "verdict": "pass"
    },
    "declarations": [
@@ -10749,7 +10765,7 @@
    "check": {
     "href": "py/gravity.html#p21052",
     "script": "p21_gravity.py",
-    "line": 680,
+    "line": 729,
     "verdict": "pass"
    },
    "declarations": [
@@ -20739,7 +20755,7 @@
    "check": {
     "href": "py/gravity.html#p21001",
     "script": "p21_gravity.py",
-    "line": 124,
+    "line": 126,
     "verdict": "pass"
    },
    "declarations": [
@@ -20865,7 +20881,7 @@
    "check": {
     "href": "py/gravity.html#p21009",
     "script": "p21_gravity.py",
-    "line": 146,
+    "line": 148,
     "verdict": "pass"
    },
    "declarations": [
@@ -20979,7 +20995,7 @@
   {
    "key": "p32015",
    "origin": "32",
-   "statement": "The masking barrier is the coincidence amplitude of the signal, with coefficient one: registration fails when the noise walk first passes it. Falsifier: an approach to Newton that departs from $1-e^{-\\sqrt{x}}$ [chart] beyond the uncertainty of the binned relation, or a transition displaced from $c\\Hzero/2\\pi$; its prediction row is X4.",
+   "statement": "The masking barrier is the coincidence amplitude of the signal in decay lengths of the walk, $2sa^{2}=x$: registration fails when the noise walk first passes it. Falsifier: a deep slope other than $\\tfrac12$, or an approach to Newton that departs from $1-e^{-\\sqrt{x}}$ [chart] beyond the uncertainty of the binned relation; its prediction rows are X3 and X4. The position of the transition tests its unit together with B3.",
    "origin_row": "32:B8",
    "tag": "D",
    "name": null,
@@ -21048,7 +21064,7 @@
    "check": {
     "href": "py/gravity.html#p21016",
     "script": "p21_gravity.py",
-    "line": 233,
+    "line": 235,
     "verdict": "pass"
    },
    "declarations": [
@@ -21095,7 +21111,7 @@
    "check": {
     "href": "py/gravity.html#p21017",
     "script": "p21_gravity.py",
-    "line": 133,
+    "line": 135,
     "verdict": "pass"
    },
    "declarations": [
@@ -21158,7 +21174,7 @@
    "check": {
     "href": "py/gravity.html#p21019",
     "script": "p21_gravity.py",
-    "line": 226,
+    "line": 228,
     "verdict": "pass"
    },
    "declarations": [
@@ -21190,7 +21206,7 @@
    "check": {
     "href": "py/gravity.html#p21020",
     "script": "p21_gravity.py",
-    "line": 141,
+    "line": 143,
     "verdict": "pass"
    },
    "declarations": [
@@ -21227,7 +21243,7 @@
    "check": {
     "href": "py/gravity.html#p21021",
     "script": "p21_gravity.py",
-    "line": 332,
+    "line": 334,
     "verdict": "pass"
    },
    "declarations": [
@@ -21254,7 +21270,7 @@
    "check": {
     "href": "py/gravity.html#p21022",
     "script": "p21_gravity.py",
-    "line": 470,
+    "line": 472,
     "verdict": "pass"
    },
    "declarations": [
@@ -21301,7 +21317,7 @@
    "check": {
     "href": "py/gravity.html#p21023",
     "script": "p21_gravity.py",
-    "line": 470,
+    "line": 472,
     "verdict": "pass"
    },
    "declarations": [
@@ -21348,7 +21364,7 @@
    "check": {
     "href": "py/gravity.html#p21024",
     "script": "p21_gravity.py",
-    "line": 201,
+    "line": 203,
     "verdict": "pass"
    },
    "declarations": [
@@ -21410,7 +21426,7 @@
    "check": {
     "href": "py/gravity.html#p21025",
     "script": "p21_gravity.py",
-    "line": 641,
+    "line": 690,
     "verdict": "pass"
    },
    "declarations": [
@@ -21442,7 +21458,7 @@
    "check": {
     "href": "py/gravity.html#p21026",
     "script": "p21_gravity.py",
-    "line": 319,
+    "line": 321,
     "verdict": "pass"
    },
    "declarations": [
@@ -21504,7 +21520,7 @@
    "check": {
     "href": "py/gravity.html#p21027",
     "script": "p21_gravity.py",
-    "line": 496,
+    "line": 498,
     "verdict": "pass"
    },
    "declarations": [
@@ -21571,7 +21587,7 @@
    "check": {
     "href": "py/gravity.html#p21062",
     "script": "p21_gravity.py",
-    "line": 173,
+    "line": 175,
     "verdict": "pass"
    },
    "declarations": [
@@ -21628,7 +21644,7 @@
    "check": {
     "href": "py/gravity.html#p21063",
     "script": "p21_gravity.py",
-    "line": 183,
+    "line": 185,
     "verdict": "pass"
    },
    "declarations": [
@@ -21655,7 +21671,7 @@
    "check": {
     "href": "py/gravity.html#p21030",
     "script": "p21_gravity.py",
-    "line": 252,
+    "line": 254,
     "verdict": "pass"
    },
    "declarations": [
@@ -21707,7 +21723,7 @@
    "check": {
     "href": "py/gravity.html#p21031",
     "script": "p21_gravity.py",
-    "line": 124,
+    "line": 126,
     "verdict": "pass"
    },
    "declarations": [
@@ -21749,7 +21765,7 @@
    "check": {
     "href": "py/gravity.html#p21032",
     "script": "p21_gravity.py",
-    "line": 647,
+    "line": 696,
     "verdict": "pass"
    },
    "declarations": [
@@ -21796,7 +21812,7 @@
    "check": {
     "href": "py/gravity.html#p21033",
     "script": "p21_gravity.py",
-    "line": 515,
+    "line": 517,
     "verdict": "pass"
    },
    "declarations": [
@@ -21858,7 +21874,7 @@
    "check": {
     "href": "py/gravity.html#p21064",
     "script": "p21_gravity.py",
-    "line": 340,
+    "line": 342,
     "verdict": "pass"
    },
    "declarations": [
@@ -21921,7 +21937,7 @@
    "check": {
     "href": "py/gravity.html#p21035",
     "script": "p21_gravity.py",
-    "line": 223,
+    "line": 225,
     "verdict": "pass"
    },
    "declarations": [
@@ -21958,7 +21974,7 @@
    "check": {
     "href": "py/gravity.html#p21036",
     "script": "p21_gravity.py",
-    "line": 284,
+    "line": 286,
     "verdict": "pass"
    },
    "declarations": [
@@ -22010,7 +22026,7 @@
    "check": {
     "href": "py/gravity.html#p21037",
     "script": "p21_gravity.py",
-    "line": 288,
+    "line": 290,
     "verdict": "pass"
    },
    "declarations": [
@@ -22049,7 +22065,7 @@
   {
    "key": "p21038",
    "origin": "21",
-   "statement": "The 1PN equivalence lemma: through first post-Newtonian order the two-body metric coefficients coincide with general relativity's isotropic form on the superposed potential, cross term included, so the static part of the Einstein--Infeld--Hoffmann sector is shared exactly; the velocity-dependent 1PN potentials are not compared.",
+   "statement": "The 1PN equivalence lemma: through first post-Newtonian order the two-body metric coefficients coincide with general relativity's isotropic form on the superposed potential, cross term included, so the static part of the Einstein--Infeld--Hoffmann sector is shared exactly; the velocity-dependent 1PN potentials are compared in C30.",
    "origin_row": "21:C23",
    "tag": "T",
    "name": "one_pn_equivalence_lemma",
@@ -22057,7 +22073,7 @@
    "check": {
     "href": "py/gravity.html#p21038",
     "script": "p21_gravity.py",
-    "line": 474,
+    "line": 476,
     "verdict": "pass"
    },
    "declarations": [
@@ -22089,7 +22105,7 @@
    "check": {
     "href": "py/gravity.html#p21040",
     "script": "p21_gravity.py",
-    "line": 324,
+    "line": 326,
     "verdict": "pass"
    },
    "declarations": [
@@ -22126,7 +22142,7 @@
    "check": {
     "href": "py/gravity.html#p21006",
     "script": "p21_gravity.py",
-    "line": 375,
+    "line": 377,
     "verdict": "pass"
    },
    "declarations": [
@@ -22163,7 +22179,7 @@
    "check": {
     "href": "py/gravity.html#p21066",
     "script": "p21_gravity.py",
-    "line": 380,
+    "line": 382,
     "verdict": "pass"
    },
    "declarations": [
@@ -22190,7 +22206,7 @@
    "check": {
     "href": "py/gravity.html#p21067",
     "script": "p21_gravity.py",
-    "line": 429,
+    "line": 431,
     "verdict": "pass"
    },
    "declarations": [
@@ -22307,7 +22323,7 @@
    "check": {
     "href": "py/gravity.html#p21068",
     "script": "p21_gravity.py",
-    "line": 443,
+    "line": 445,
     "verdict": "pass"
    },
    "declarations": [
@@ -22341,10 +22357,10 @@
   {
    "key": "p21073",
    "origin": "21",
-   "statement": "The slip-free conserved stress: the Fierz--Pauli operator (C9) is identically divergence-free, so its source is conserved; a bound system's dust is not, and the Newtonian field stress $t_{ij}$ restores the momentum balance and enters free of slip, $S_{ij}=T_{ij}+t_{ij}-(\\partial_i\\partial_j-\\delta_{ij}\\nabla^{2})\\pi_S[T+t]$, the slip of the whole stress removed by channel unity (C7) and $S_{00}$ the demand (C11); for one static mass $S_{ij}$ vanishes outside it (C8 unchanged), and along the wave the removed term is a pure transverse trace, so the radiation is $(2G/rc^{4})\\ddot I^{\\mathrm{TT}}_{ij}$ (C15) [chart].",
+   "statement": "The conserved source with the field stress trace-free: the Fierz--Pauli operator (C9) is identically divergence-free, so its source is conserved; a bound system's dust is not, and the Newtonian field stress $t_{ij}$ restores the momentum balance and enters without its trace, $S_{ij}=T_{ij}+t_{ij}-(\\partial_i\\partial_j-\\delta_{ij}\\nabla^{2})\\pi_t$, $\\pi_t=-\\tfrac12\\nabla^{-2}t_{kk}$, with $S_{00}$ the demand (C11); for one static mass $S_{ij}$ vanishes outside it (C8 unchanged); along the wave the removed term is a pure transverse trace, so the radiation is $(2G/rc^{4})\\ddot I^{\\mathrm{TT}}_{ij}$ (C15); the two-body dynamics through 1PN is Einstein--Infeld--Hoffmann's [chart].",
    "origin_row": "21:C30",
    "tag": "T",
-   "name": "slip_free_stress",
+   "name": "trace_free_field_stress",
    "tier": null,
    "check": null,
    "declarations": [],
@@ -22365,7 +22381,7 @@
    "check": {
     "href": "py/gravity.html#p21049",
     "script": "p21_gravity.py",
-    "line": 609,
+    "line": 658,
     "verdict": "pass"
    },
    "declarations": [
@@ -22407,7 +22423,7 @@
    "check": {
     "href": "py/gravity.html#p21051",
     "script": "p21_gravity.py",
-    "line": 641,
+    "line": 690,
     "verdict": "pass"
    },
    "declarations": [
@@ -22434,7 +22450,7 @@
    "check": {
     "href": "py/gravity.html#p21053",
     "script": "p21_gravity.py",
-    "line": 694,
+    "line": 743,
     "verdict": "pass"
    },
    "declarations": [
@@ -22476,7 +22492,7 @@
    "check": {
     "href": "py/gravity.html#p21054",
     "script": "p21_gravity.py",
-    "line": 706,
+    "line": 755,
     "verdict": "pass"
    },
    "declarations": [
@@ -22503,7 +22519,7 @@
    "check": {
     "href": "py/gravity.html#p21055",
     "script": "p21_gravity.py",
-    "line": 478,
+    "line": 480,
     "verdict": "pass"
    },
    "declarations": [
@@ -22535,7 +22551,7 @@
    "check": {
     "href": "py/gravity.html#p21050",
     "script": "p21_gravity.py",
-    "line": 629,
+    "line": 678,
     "verdict": "pass"
    },
    "declarations": [
@@ -22562,7 +22578,7 @@
    "check": {
     "href": "py/gravity.html#p21046",
     "script": "p21_gravity.py",
-    "line": 726,
+    "line": 775,
     "verdict": "pass"
    },
    "declarations": [],
@@ -22583,7 +22599,7 @@
    "check": {
     "href": "py/gravity.html#p21041",
     "script": "p21_gravity.py",
-    "line": 183,
+    "line": 185,
     "verdict": "pass"
    },
    "declarations": [
@@ -22612,7 +22628,7 @@
    "check": {
     "href": "py/gravity.html#p21042",
     "script": "p21_gravity.py",
-    "line": 688,
+    "line": 737,
     "verdict": "pass"
    },
    "declarations": [
@@ -22639,7 +22655,7 @@
    "check": {
     "href": "py/gravity.html#p21043",
     "script": "p21_gravity.py",
-    "line": 370,
+    "line": 372,
     "verdict": "pass"
    },
    "declarations": [
@@ -22671,7 +22687,7 @@
    "check": {
     "href": "py/gravity.html#p21044",
     "script": "p21_gravity.py",
-    "line": 319,
+    "line": 321,
     "verdict": "pass"
    },
    "declarations": [
@@ -22708,7 +22724,7 @@
    "check": {
     "href": "py/gravity.html#p21045",
     "script": "p21_gravity.py",
-    "line": 252,
+    "line": 254,
     "verdict": "pass"
    },
    "declarations": [
@@ -22735,7 +22751,7 @@
    "check": {
     "href": "py/gravity.html#p21047",
     "script": "p21_gravity.py",
-    "line": 226,
+    "line": 228,
     "verdict": "pass"
    },
    "declarations": [
@@ -22762,7 +22778,7 @@
    "check": {
     "href": "py/gravity.html#p21048",
     "script": "p21_gravity.py",
-    "line": 177,
+    "line": 179,
     "verdict": "pass"
    },
    "declarations": [
@@ -31804,7 +31820,7 @@
   {
    "key": "p32055",
    "origin": "32",
-   "statement": "In the chart the capacity is the entropy of a de Sitter horizon, $\\dS=\\pi(r_H/\\ell_P)^{2}$ [chart], and the de Sitter space of that horizon has the cosmological constant $\\Lambda=3/r_H^{2}$ [chart].",
+   "statement": "The capacity is the entropy of a de Sitter horizon, $\\dS=\\pi(r_H/\\ell_P)^{2}$, and the de Sitter space of that horizon has the cosmological constant $\\Lambda=3/r_H^{2}$.",
    "origin_row": "32:A13",
    "tag": "I",
    "name": null,
@@ -31817,25 +31833,9 @@
    ]
   },
   {
-   "key": "p32009",
-   "origin": "32",
-   "statement": "Mass is winding rate, $E=hf$ an identity: an acceleration $g$ winds the local phase at the cyclic frequency $g/c$.",
-   "origin_row": "32:B2",
-   "tag": "T",
-   "name": null,
-   "tier": null,
-   "check": null,
-   "declarations": [],
-   "aliases": [],
-   "rows": [
-    "32:B2"
-   ],
-   "realisations": []
-  },
-  {
    "key": "p32010",
    "origin": "32",
-   "statement": "The acceleration floor is the threshold of one full cycle of winding per period of the drive. Falsifier: a measured floor at another fixed fraction of $cH$, or a floor that does not follow $H(z)$; its prediction rows are C2 and P1.",
+   "statement": "The acceleration floor is the threshold of one full cycle of winding per period of the drive, where an acceleration $g$ winds the local phase at the cyclic frequency $g/c$. Falsifier: a measured floor at another fixed fraction of $cH$, or a floor that does not follow $H(z)$; its prediction rows are C2 and P1.",
    "origin_row": "32:B3",
    "tag": "D",
    "name": null,
@@ -31918,7 +31918,7 @@
    "check": {
     "href": "py/dark.html#p32018",
     "script": "p32_dark.py",
-    "line": 209,
+    "line": 232,
     "verdict": "pass"
    },
    "declarations": [
@@ -31955,7 +31955,7 @@
    "check": {
     "href": "py/dark.html#p32019",
     "script": "p32_dark.py",
-    "line": 224,
+    "line": 256,
     "verdict": "pass"
    },
    "declarations": [
@@ -31982,11 +31982,6 @@
     {
      "lib": "FrcMathlib",
      "module": "FrcMathlib/Dark",
-     "name": "FRC.Dark.crossover_deep_limit"
-    },
-    {
-     "lib": "FrcMathlib",
-     "module": "FrcMathlib/Dark",
      "name": "FRC.Dark.odd_linear_response"
     }
    ],
@@ -32007,7 +32002,7 @@
    "check": {
     "href": "py/dark.html#p32020",
     "script": "p32_dark.py",
-    "line": 247,
+    "line": 294,
     "verdict": "pass"
    },
    "declarations": [
@@ -32031,7 +32026,7 @@
   {
    "key": "p32022",
    "origin": "32",
-   "statement": "The masking weight on a cycle of $L$ steps is $q$ of \\eqref{eq:exactfp}. For the root $\\eta$ below one it is $\\eta^{a}$ up to the term of the long route, and in the scaling regime $f=1-e^{-\\sqrt{x}}$ [chart].",
+   "statement": "The masking weight on a cycle of $L$ steps is $q$ of \\eqref{eq:exactfp}, the one solution of its recurrence where $U_{L-1}(1/w)$ is a unit. For $0<s\\le\\tfrac12$, $a\\le L$ and $2sa^{2}=x$ the resolved fraction obeys the finite law \\eqref{eq:finitelaw}: it lies within $\\eta^{L-a}$ below and $s/e$ above $1-e^{-\\sqrt{x}}$ [chart].",
    "origin_row": "32:C7",
    "tag": "T",
    "name": "finite_cycle_first_passage",
@@ -32039,7 +32034,7 @@
    "check": {
     "href": "py/dark.html#p32022",
     "script": "p32_dark.py",
-    "line": 313,
+    "line": 388,
     "verdict": "pass"
    },
    "declarations": [
@@ -32064,6 +32059,11 @@
      "name": "FRC.Dark.passage_vieta"
     },
     {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Dark",
+     "name": "FRC.Dark.passage_unique"
+    },
+    {
      "lib": "FrcMathlib",
      "module": "FrcMathlib/Dark",
      "name": "FRC.Dark.passage_factor"
@@ -32071,7 +32071,22 @@
     {
      "lib": "FrcMathlib",
      "module": "FrcMathlib/Dark",
-     "name": "FRC.Dark.passage_reduction"
+     "name": "FRC.Dark.passage_decrement"
+    },
+    {
+     "lib": "FrcMathlib",
+     "module": "FrcMathlib/Dark",
+     "name": "FRC.Dark.passage_law"
+    },
+    {
+     "lib": "FrcMathlib",
+     "module": "FrcMathlib/Dark",
+     "name": "FRC.Dark.cycle_route"
+    },
+    {
+     "lib": "FrcMathlib",
+     "module": "FrcMathlib/Dark",
+     "name": "FRC.Dark.finite_law"
     }
    ],
    "aliases": [],
@@ -32091,7 +32106,7 @@
    "check": {
     "href": "py/dark.html#p32023",
     "script": "p32_dark.py",
-    "line": 472,
+    "line": 582,
     "verdict": "pass"
    },
    "declarations": [
@@ -32128,7 +32143,7 @@
    "check": {
     "href": "py/dark.html#p32057",
     "script": "p32_dark.py",
-    "line": 418,
+    "line": 526,
     "verdict": "pass"
    },
    "declarations": [
@@ -32175,7 +32190,7 @@
    "check": {
     "href": "py/dark.html#p32050",
     "script": "p32_dark.py",
-    "line": 505,
+    "line": 614,
     "verdict": "pass"
    },
    "declarations": [
@@ -32214,7 +32229,7 @@
   {
    "key": "p32026",
    "origin": "32",
-   "statement": "The cosmological constant $\\Lambda\\ell_P^{2}=3\\pi/\\dS$ [chart]: positive, of order $1/\\Om$ in Planck units, and constant, with $w_\\Lambda=-1$. It is no sum over modes, and no cancellation of $120$ orders arises.",
+   "statement": "The cosmological constant $\\Lambda\\ell_P^{2}=3\\pi/\\dS$: positive, of order $1/\\Om$ in Planck units [chart], and constant, with $w_\\Lambda=-1$. It is no sum over modes, and no cancellation of $120$ orders arises.",
    "origin_row": "32:C11",
    "tag": "T",
    "name": "cosmological_constant_positive",
@@ -32222,7 +32237,7 @@
    "check": {
     "href": "py/dark.html#p32026",
     "script": "p32_dark.py",
-    "line": 585,
+    "line": 698,
     "verdict": "pass"
    },
    "declarations": [
@@ -32230,6 +32245,11 @@
      "lib": "FrcCore",
      "module": "FrcCore/Theme/Dark",
      "name": "FRC.Dark.laplacian_count"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Dark",
+     "name": "FRC.Dark.lambda_congruence"
     },
     {
      "lib": "FrcMathlib",
@@ -32259,7 +32279,7 @@
    "check": {
     "href": "py/dark.html#p32034",
     "script": "p32_dark.py",
-    "line": 519,
+    "line": 628,
     "verdict": "pass"
    },
    "declarations": [
@@ -32288,7 +32308,7 @@
   {
    "key": "p32038",
    "origin": "32",
-   "statement": "The redshift law $\\az(z)=cH(z)/2\\pi$ [chart]: the transition and the Tully--Fisher zero-point follow the expansion rate, $v_{\\mathrm{flat}}\\propto E(z)^{1/4}$. Falsifier: a transition at redshift away from $cH(z)/2\\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34\\%$ above the floor; a baryonic Tully--Fisher zero point does not evolve; decompositions at redshift $2$ imply the local scale: three tensions.",
+   "statement": "The redshift law $\\az(z)=cH(z)/2\\pi$: the transition and the Tully--Fisher zero-point follow the expansion rate, $v_{\\mathrm{flat}}\\propto E(z)^{1/4}$ [chart]. Falsifier: a transition at redshift away from $cH(z)/2\\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34\\%$ above the floor; a baryonic Tully--Fisher zero point does not evolve; decompositions at redshift $2$ imply the local scale: three tensions.",
    "origin_row": "32:P1",
    "tag": "T",
    "name": "redshift_law",
@@ -32296,7 +32316,7 @@
    "check": {
     "href": "py/dark.html#p32038",
     "script": "p32_dark.py",
-    "line": 652,
+    "line": 785,
     "verdict": "pass"
    },
    "declarations": [
@@ -32333,7 +32353,7 @@
    "check": {
     "href": "py/dark.html#p32039",
     "script": "p32_dark.py",
-    "line": 435,
+    "line": 543,
     "verdict": "pass"
    },
    "declarations": [
@@ -32365,7 +32385,7 @@
    "check": {
     "href": "py/dark.html#p32040",
     "script": "p32_dark.py",
-    "line": 684,
+    "line": 833,
     "verdict": "pass"
    },
    "declarations": [
@@ -32392,7 +32412,7 @@
    "check": {
     "href": "py/dark.html#p32042",
     "script": "p32_dark.py",
-    "line": 557,
+    "line": 670,
     "verdict": "pass"
    },
    "declarations": [
@@ -32424,7 +32444,7 @@
    "check": {
     "href": "py/dark.html#p32043",
     "script": "p32_dark.py",
-    "line": 706,
+    "line": 864,
     "verdict": "pass"
    },
    "declarations": [
@@ -32451,7 +32471,7 @@
    "check": {
     "href": "py/dark.html#p32027",
     "script": "p32_dark.py",
-    "line": 153,
+    "line": 157,
     "verdict": "pass"
    },
    "declarations": [
@@ -32493,7 +32513,7 @@
    "check": {
     "href": "py/dark.html#p32028",
     "script": "p32_dark.py",
-    "line": 174,
+    "line": 179,
     "verdict": "pass"
    },
    "declarations": [
@@ -32530,7 +32550,7 @@
    "check": {
     "href": "py/dark.html#p32029",
     "script": "p32_dark.py",
-    "line": 247,
+    "line": 294,
     "verdict": "pass"
    },
    "declarations": [
@@ -32554,7 +32574,7 @@
   {
    "key": "p32030",
    "origin": "32",
-   "statement": "\\textbf{The radial acceleration relation has no fitted function}: $\\gobs=\\gb/(1-e^{-\\sqrt{\\gb/\\az}})$ [chart] is the registration crossover, given the amplitude barrier B8 and the sampling clause A8. The fit of the relation adopted this function at a fitted scale.",
+   "statement": "\\textbf{The radial acceleration relation has no fitted function}: $\\gobs=\\gb/(1-e^{-\\sqrt{\\gb/\\az}})$ [chart] is the registration crossover at the floor of C2, given the amplitude barrier B8 and the sampling clause A8. The fit of the relation adopted this function at a fitted scale.",
    "origin_row": "32:X4",
    "tag": "T",
    "name": "radial_acceleration_no_fit",
@@ -32562,7 +32582,7 @@
    "check": {
     "href": "py/dark.html#p32030",
     "script": "p32_dark.py",
-    "line": 282,
+    "line": 340,
     "verdict": "pass"
    },
    "declarations": [
@@ -32575,6 +32595,11 @@
      "lib": "FrcCore",
      "module": "FrcCore/Theme/Dark",
      "name": "FRC.Dark.line_passage"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Dark",
+     "name": "FRC.Dark.inertia_count"
     },
     {
      "lib": "FrcMathlib",
@@ -32609,7 +32634,7 @@
    "check": {
     "href": "py/dark.html#p32031",
     "script": "p32_dark.py",
-    "line": 378,
+    "line": 473,
     "verdict": "pass"
    },
    "declarations": [
@@ -32636,7 +32661,7 @@
    "check": {
     "href": "py/dark.html#p32032",
     "script": "p32_dark.py",
-    "line": 398,
+    "line": 498,
     "verdict": "pass"
    },
    "declarations": [
@@ -32663,7 +32688,7 @@
    "check": {
     "href": "py/dark.html#p32035",
     "script": "p32_dark.py",
-    "line": 585,
+    "line": 698,
     "verdict": "pass"
    },
    "declarations": [
@@ -32690,7 +32715,7 @@
    "check": {
     "href": "py/dark.html#p32036",
     "script": "p32_dark.py",
-    "line": 585,
+    "line": 698,
     "verdict": "pass"
    },
    "declarations": [
@@ -32732,7 +32757,7 @@
    "check": {
     "href": "py/dark.html#p32037",
     "script": "p32_dark.py",
-    "line": 706,
+    "line": 864,
     "verdict": "pass"
    },
    "declarations": [
@@ -32759,7 +32784,7 @@
    "check": {
     "href": "py/dark.html#p32047",
     "script": "p32_dark.py",
-    "line": 731,
+    "line": 891,
     "verdict": "pass"
    },
    "declarations": [],
@@ -38526,6 +38551,12 @@
    "key": "p32008",
    "successors": [
     "p21010"
+   ]
+  },
+  {
+   "key": "p32009",
+   "successors": [
+    "p21011"
    ]
   },
   {
@@ -66923,7 +66954,7 @@
     "py": {
      "href": "py/gravity.html#p21001",
      "script": "p21_gravity.py",
-     "line": 124,
+     "line": 126,
      "verdict": "pass"
     },
     "lean": [
@@ -67098,7 +67129,7 @@
     "py": {
      "href": "py/gravity.html#p21009",
      "script": "p21_gravity.py",
-     "line": 146,
+     "line": 148,
      "verdict": "pass"
     },
     "lean": [
@@ -67455,7 +67486,7 @@
     "py": {
      "href": "py/gravity.html#p21016",
      "script": "p21_gravity.py",
-     "line": 233,
+     "line": 235,
      "verdict": "pass"
     },
     "lean": [
@@ -67521,7 +67552,7 @@
     "py": {
      "href": "py/gravity.html#p21017",
      "script": "p21_gravity.py",
-     "line": 133,
+     "line": 135,
      "verdict": "pass"
     },
     "lean": [
@@ -67584,7 +67615,7 @@
     "py": {
      "href": "py/gravity.html#p21018",
      "script": "p21_gravity.py",
-     "line": 365,
+     "line": 367,
      "verdict": "pass"
     },
     "lean": [
@@ -67628,7 +67659,7 @@
     "py": {
      "href": "py/gravity.html#p21019",
      "script": "p21_gravity.py",
-     "line": 226,
+     "line": 228,
      "verdict": "pass"
     },
     "lean": [
@@ -67673,7 +67704,7 @@
     "py": {
      "href": "py/gravity.html#p21020",
      "script": "p21_gravity.py",
-     "line": 141,
+     "line": 143,
      "verdict": "pass"
     },
     "lean": [
@@ -67723,7 +67754,7 @@
     "py": {
      "href": "py/gravity.html#p21021",
      "script": "p21_gravity.py",
-     "line": 332,
+     "line": 334,
      "verdict": "pass"
     },
     "lean": [
@@ -67757,7 +67788,7 @@
     "py": {
      "href": "py/gravity.html#p21022",
      "script": "p21_gravity.py",
-     "line": 470,
+     "line": 472,
      "verdict": "pass"
     },
     "lean": [
@@ -67826,7 +67857,7 @@
     "py": {
      "href": "py/gravity.html#p21023",
      "script": "p21_gravity.py",
-     "line": 470,
+     "line": 472,
      "verdict": "pass"
     },
     "lean": [
@@ -67894,7 +67925,7 @@
     "py": {
      "href": "py/gravity.html#p21024",
      "script": "p21_gravity.py",
-     "line": 201,
+     "line": 203,
      "verdict": "pass"
     },
     "lean": [
@@ -67987,7 +68018,7 @@
     "py": {
      "href": "py/gravity.html#p21025",
      "script": "p21_gravity.py",
-     "line": 641,
+     "line": 690,
      "verdict": "pass"
     },
     "lean": [
@@ -68032,7 +68063,7 @@
     "py": {
      "href": "py/gravity.html#p21026",
      "script": "p21_gravity.py",
-     "line": 319,
+     "line": 321,
      "verdict": "pass"
     },
     "lean": [
@@ -68129,7 +68160,7 @@
     "py": {
      "href": "py/gravity.html#p21027",
      "script": "p21_gravity.py",
-     "line": 496,
+     "line": 498,
      "verdict": "pass"
     },
     "lean": [
@@ -68233,7 +68264,7 @@
     "py": {
      "href": "py/gravity.html#p21062",
      "script": "p21_gravity.py",
-     "line": 173,
+     "line": 175,
      "verdict": "pass"
     },
     "lean": [
@@ -68323,7 +68354,7 @@
     "py": {
      "href": "py/gravity.html#p21063",
      "script": "p21_gravity.py",
-     "line": 183,
+     "line": 185,
      "verdict": "pass"
     },
     "lean": [
@@ -68363,7 +68394,7 @@
     "py": {
      "href": "py/gravity.html#p21030",
      "script": "p21_gravity.py",
-     "line": 252,
+     "line": 254,
      "verdict": "pass"
     },
     "lean": [
@@ -68443,7 +68474,7 @@
     "py": {
      "href": "py/gravity.html#p21031",
      "script": "p21_gravity.py",
-     "line": 124,
+     "line": 126,
      "verdict": "pass"
     },
     "lean": [
@@ -68506,7 +68537,7 @@
     "py": {
      "href": "py/gravity.html#p21032",
      "script": "p21_gravity.py",
-     "line": 647,
+     "line": 696,
      "verdict": "pass"
     },
     "lean": [
@@ -68579,7 +68610,7 @@
     "py": {
      "href": "py/gravity.html#p21033",
      "script": "p21_gravity.py",
-     "line": 515,
+     "line": 517,
      "verdict": "pass"
     },
     "lean": [
@@ -68672,7 +68703,7 @@
     "py": {
      "href": "py/gravity.html#p21064",
      "script": "p21_gravity.py",
-     "line": 340,
+     "line": 342,
      "verdict": "pass"
     },
     "lean": [
@@ -68736,7 +68767,7 @@
     "py": {
      "href": "py/gravity.html#p21035",
      "script": "p21_gravity.py",
-     "line": 223,
+     "line": 225,
      "verdict": "pass"
     },
     "lean": [
@@ -68786,7 +68817,7 @@
     "py": {
      "href": "py/gravity.html#p21036",
      "script": "p21_gravity.py",
-     "line": 284,
+     "line": 286,
      "verdict": "pass"
     },
     "lean": [
@@ -68860,7 +68891,7 @@
     "py": {
      "href": "py/gravity.html#p21037",
      "script": "p21_gravity.py",
-     "line": 288,
+     "line": 290,
      "verdict": "pass"
     },
     "lean": [
@@ -68925,14 +68956,14 @@
    "tag": "T",
    "name": null,
    "lean_name": "one_pn_equivalence_lemma",
-   "statement": "The 1PN equivalence lemma: through first post-Newtonian order the two-body metric coefficients coincide with general relativity's isotropic form on the superposed potential, cross term included, so the static part of the Einstein--Infeld--Hoffmann sector is shared exactly; the velocity-dependent 1PN potentials are not compared.",
+   "statement": "The 1PN equivalence lemma: through first post-Newtonian order the two-body metric coefficients coincide with general relativity's isotropic form on the superposed potential, cross term included, so the static part of the Einstein--Infeld--Hoffmann sector is shared exactly; the velocity-dependent 1PN potentials are compared in C30.",
    "source": "Lem.~\\ref{lem:1pn}\\newline \\pywit{gravity}{p21038}{C23}, \\leanwit{FrcCore}{p21038}{C23}; rests on C8 \\lean{FRC.Drift.two\\_body\\_1pn, FRC.Drift.pn\\_coefficients}",
    "page": "21-gravity/index.html#C23",
    "witness": {
     "py": {
      "href": "py/gravity.html#p21038",
      "script": "p21_gravity.py",
-     "line": 474,
+     "line": 476,
      "verdict": "pass"
     },
     "lean": [
@@ -68956,9 +68987,10 @@
    },
    "refs": [
     "p00055",
-    "p21023"
+    "p21023",
+    "p21073"
    ],
-   "text": "The 1PN equivalence lemma: through first post-Newtonian order the two-body metric coefficients coincide with general relativity's isotropic form on the superposed potential, cross term included, so the static part of the Einstein–Infeld–Hoffmann sector is shared exactly; the velocity-dependent 1PN potentials are not compared. Lem. lem:1pn p21038, FrcCore{C23}; rests on C8 FRC.Drift.two_body_1pn, FRC.Drift.pn_coefficients"
+   "text": "The 1PN equivalence lemma: through first post-Newtonian order the two-body metric coefficients coincide with general relativity's isotropic form on the superposed potential, cross term included, so the static part of the Einstein–Infeld–Hoffmann sector is shared exactly; the velocity-dependent 1PN potentials are compared in C30. Lem. lem:1pn p21038, FrcCore{C23}; rests on C8 FRC.Drift.two_body_1pn, FRC.Drift.pn_coefficients"
   },
   {
    "paper": "21-grav",
@@ -68977,7 +69009,7 @@
     "py": {
      "href": "py/gravity.html#p21040",
      "script": "p21_gravity.py",
-     "line": 324,
+     "line": 326,
      "verdict": "pass"
     },
     "lean": [
@@ -69030,7 +69062,7 @@
     "py": {
      "href": "py/gravity.html#p21006",
      "script": "p21_gravity.py",
-     "line": 375,
+     "line": 377,
      "verdict": "pass"
     },
     "lean": [
@@ -69084,7 +69116,7 @@
     "py": {
      "href": "py/gravity.html#p21066",
      "script": "p21_gravity.py",
-     "line": 380,
+     "line": 382,
      "verdict": "pass"
     },
     "lean": [
@@ -69120,7 +69152,7 @@
     "py": {
      "href": "py/gravity.html#p21067",
      "script": "p21_gravity.py",
-     "line": 429,
+     "line": 431,
      "verdict": "pass"
     },
     "lean": [
@@ -69303,7 +69335,7 @@
     "py": {
      "href": "py/gravity.html#p21068",
      "script": "p21_gravity.py",
-     "line": 443,
+     "line": 445,
      "verdict": "pass"
     },
     "lean": [
@@ -69356,9 +69388,9 @@
    "block": "C",
    "tag": "T",
    "name": null,
-   "lean_name": "slip_free_stress",
-   "statement": "The slip-free conserved stress: the Fierz--Pauli operator (C9) is identically divergence-free, so its source is conserved; a bound system's dust is not, and the Newtonian field stress $t_{ij}$ restores the momentum balance and enters free of slip, $S_{ij}=T_{ij}+t_{ij}-(\\partial_i\\partial_j-\\delta_{ij}\\nabla^{2})\\pi_S[T+t]$, the slip of the whole stress removed by channel unity (C7) and $S_{00}$ the demand (C11); for one static mass $S_{ij}$ vanishes outside it (C8 unchanged), and along the wave the removed term is a pure transverse trace, so the radiation is $(2G/rc^{4})\\ddot I^{\\mathrm{TT}}_{ij}$ (C15) [chart].",
-   "source": "Prop.~\\ref{prop:stress}\\newline \\pywit{gravity}{p21073}{C30}; rests on C6, C7, C8, C9, C11",
+   "lean_name": "trace_free_field_stress",
+   "statement": "The conserved source with the field stress trace-free: the Fierz--Pauli operator (C9) is identically divergence-free, so its source is conserved; a bound system's dust is not, and the Newtonian field stress $t_{ij}$ restores the momentum balance and enters without its trace, $S_{ij}=T_{ij}+t_{ij}-(\\partial_i\\partial_j-\\delta_{ij}\\nabla^{2})\\pi_t$, $\\pi_t=-\\tfrac12\\nabla^{-2}t_{kk}$, with $S_{00}$ the demand (C11); for one static mass $S_{ij}$ vanishes outside it (C8 unchanged); along the wave the removed term is a pure transverse trace, so the radiation is $(2G/rc^{4})\\ddot I^{\\mathrm{TT}}_{ij}$ (C15); the two-body dynamics through 1PN is Einstein--Infeld--Hoffmann's [chart].",
+   "source": "Prop.~\\ref{prop:stress}\\newline \\pywit{gravity}{p21073}{C30}; rests on C6, C8, C9, C11",
    "page": "21-gravity/index.html#C30",
    "witness": {
     "py": null,
@@ -69366,13 +69398,12 @@
    },
    "refs": [
     "p21021",
-    "p21022",
     "p21023",
     "p21024",
     "p21026",
     "p21030"
    ],
-   "text": "The slip-free conserved stress: the Fierz–Pauli operator (C9) is identically divergence-free, so its source is conserved; a bound system's dust is not, and the Newtonian field stress $t_{ij}$ restores the momentum balance and enters free of slip, $S_{ij}=T_{ij}+t_{ij}-(\\partial_i\\partial_j-\\delta_{ij}\\nabla^{2})\\pi_S[T+t]$, the slip of the whole stress removed by channel unity (C7) and $S_{00}$ the demand (C11); for one static mass $S_{ij}$ vanishes outside it (C8 unchanged), and along the wave the removed term is a pure transverse trace, so the radiation is $(2G/rc^{4})\\ddot I^{\\mathrm{TT}}_{ij}$ (C15) [chart]. Prop. prop:stress p21073; rests on C6, C7, C8, C9, C11"
+   "text": "The conserved source with the field stress trace-free: the Fierz–Pauli operator (C9) is identically divergence-free, so its source is conserved; a bound system's dust is not, and the Newtonian field stress $t_{ij}$ restores the momentum balance and enters without its trace, $S_{ij}=T_{ij}+t_{ij}-(\\partial_i\\partial_j-\\delta_{ij}\\nabla^{2})\\pi_t$, $\\pi_t=-\\tfrac12\\nabla^{-2}t_{kk}$, with $S_{00}$ the demand (C11); for one static mass $S_{ij}$ vanishes outside it (C8 unchanged); along the wave the removed term is a pure transverse trace, so the radiation is $(2G/rc^{4})\\ddot I^{\\mathrm{TT}}_{ij}$ (C15); the two-body dynamics through 1PN is Einstein–Infeld–Hoffmann's [chart]. Prop. prop:stress p21073; rests on C6, C8, C9, C11"
   },
   {
    "paper": "21-grav",
@@ -69391,7 +69422,7 @@
     "py": {
      "href": "py/gravity.html#p21049",
      "script": "p21_gravity.py",
-     "line": 609,
+     "line": 658,
      "verdict": "pass"
     },
     "lean": [
@@ -69455,7 +69486,7 @@
     "py": {
      "href": "py/gravity.html#p21051",
      "script": "p21_gravity.py",
-     "line": 641,
+     "line": 690,
      "verdict": "pass"
     },
     "lean": [
@@ -69493,7 +69524,7 @@
     "py": {
      "href": "py/gravity.html#p21052",
      "script": "p21_gravity.py",
-     "line": 680,
+     "line": 729,
      "verdict": "pass"
     },
     "lean": [
@@ -69540,7 +69571,7 @@
     "py": {
      "href": "py/gravity.html#p21053",
      "script": "p21_gravity.py",
-     "line": 694,
+     "line": 743,
      "verdict": "pass"
     },
     "lean": [
@@ -69603,7 +69634,7 @@
     "py": {
      "href": "py/gravity.html#p21054",
      "script": "p21_gravity.py",
-     "line": 706,
+     "line": 755,
      "verdict": "pass"
     },
     "lean": [
@@ -69642,7 +69673,7 @@
     "py": {
      "href": "py/gravity.html#p21055",
      "script": "p21_gravity.py",
-     "line": 478,
+     "line": 480,
      "verdict": "pass"
     },
     "lean": [
@@ -69688,7 +69719,7 @@
     "py": {
      "href": "py/gravity.html#p21050",
      "script": "p21_gravity.py",
-     "line": 629,
+     "line": 678,
      "verdict": "pass"
     },
     "lean": [
@@ -69726,7 +69757,7 @@
     "py": {
      "href": "py/gravity.html#p21046",
      "script": "p21_gravity.py",
-     "line": 726,
+     "line": 775,
      "verdict": "pass"
     },
     "lean": []
@@ -69756,7 +69787,7 @@
     "py": {
      "href": "py/gravity.html#p21041",
      "script": "p21_gravity.py",
-     "line": 183,
+     "line": 185,
      "verdict": "pass"
     },
     "lean": [
@@ -69794,7 +69825,7 @@
     "py": {
      "href": "py/gravity.html#p21042",
      "script": "p21_gravity.py",
-     "line": 688,
+     "line": 737,
      "verdict": "pass"
     },
     "lean": [
@@ -69833,7 +69864,7 @@
     "py": {
      "href": "py/gravity.html#p21043",
      "script": "p21_gravity.py",
-     "line": 370,
+     "line": 372,
      "verdict": "pass"
     },
     "lean": [
@@ -69879,7 +69910,7 @@
     "py": {
      "href": "py/gravity.html#p21044",
      "script": "p21_gravity.py",
-     "line": 319,
+     "line": 321,
      "verdict": "pass"
     },
     "lean": [
@@ -69932,7 +69963,7 @@
     "py": {
      "href": "py/gravity.html#p21045",
      "script": "p21_gravity.py",
-     "line": 252,
+     "line": 254,
      "verdict": "pass"
     },
     "lean": [
@@ -69969,7 +70000,7 @@
     "py": {
      "href": "py/gravity.html#p21047",
      "script": "p21_gravity.py",
-     "line": 226,
+     "line": 228,
      "verdict": "pass"
     },
     "lean": [
@@ -70006,7 +70037,7 @@
     "py": {
      "href": "py/gravity.html#p21048",
      "script": "p21_gravity.py",
-     "line": 177,
+     "line": 179,
      "verdict": "pass"
     },
     "lean": [
@@ -83397,7 +83428,7 @@
     "py": {
      "href": "py/dark.html#p22066",
      "script": "p32_dark.py",
-     "line": 350,
+     "line": 444,
      "verdict": "pass"
     },
     "lean": [
@@ -83526,7 +83557,7 @@
    "tag": "I",
    "name": null,
    "lean_name": null,
-   "statement": "In the chart the capacity is the entropy of a de Sitter horizon, $\\dS=\\pi(r_H/\\ell_P)^{2}$ [chart], and the de Sitter space of that horizon has the cosmological constant $\\Lambda=3/r_H^{2}$ [chart].",
+   "statement": "The capacity is the entropy of a de Sitter horizon, $\\dS=\\pi(r_H/\\ell_P)^{2}$, and the de Sitter space of that horizon has the cosmological constant $\\Lambda=3/r_H^{2}$.",
    "source": "\\S\\ref{sub:lambda}; \\citep{gibbonshawking1977}",
    "page": "32-dark/index.html#A13",
    "witness": {
@@ -83534,7 +83565,7 @@
     "lean": []
    },
    "refs": [],
-   "text": "In the chart the capacity is the entropy of a de Sitter horizon, $\\dS=\\pi(r_H/\\ell_P)^{2}$ [chart], and the de Sitter space of that horizon has the cosmological constant $\\Lambda=3/r_H^{2}$ [chart]. \\Ssub:lambda; [gibbonshawking1977]"
+   "text": "The capacity is the entropy of a de Sitter horizon, $\\dS=\\pi(r_H/\\ell_P)^{2}$, and the de Sitter space of that horizon has the cosmological constant $\\Lambda=3/r_H^{2}$. \\Ssub:lambda; [gibbonshawking1977]"
   },
   {
    "paper": "32-dark",
@@ -83553,7 +83584,7 @@
     "py": {
      "href": "py/dark.html#p14024",
      "script": "p32_dark.py",
-     "line": 634,
+     "line": 749,
      "verdict": "pass"
     },
     "lean": [
@@ -83605,21 +83636,51 @@
    "paper": "32-dark",
    "no": 32,
    "rid": "32:B2",
-   "key": "p32009",
+   "key": "p21011",
    "label": "B2",
    "block": "B",
    "tag": "T",
    "name": null,
-   "lean_name": null,
-   "statement": "Mass is winding rate, $E=hf$ an identity: an acceleration $g$ winds the local phase at the cyclic frequency $g/c$.",
-   "source": "Prop.~\\ref{prop:floor}; \\citep{akhtman2026gravity}",
+   "lean_name": "mass_is_winding_rate",
+   "statement": "Mass is winding rate, $E=hf$ an identity: a state has winding rate zero exactly when the drive leaves it invariant.",
+   "source": "Prop.~\\ref{prop:floor}; \\citep{akhtman2026gravity}\\newline \\pywit{dark}{p21011}{B2}, \\leanwit{FrcCore}{p21011}{B2} \\lean{FRC.Domain.Lift.mass\\_energy\\_frequency, FRC.Shell.Prime.pow\\_eq\\_one\\_of\\_dvd, FRC.Shell.Prime.dvd\\_of\\_pow\\_eq\\_one}",
    "page": "32-dark/index.html#B2",
    "witness": {
-    "py": null,
-    "lean": []
+    "py": {
+     "href": "py/dark.html#p21011",
+     "script": "p32_dark.py",
+     "line": 198,
+     "verdict": "pass"
+    },
+    "lean": [
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Domain",
+      "name": "FRC.Domain.Lift.mass_energy_frequency",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Domain.Lift.mass_energy_frequency"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Drive",
+      "name": "FRC.Shell.Prime.pow_eq_one_of_dvd",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Shell.Prime.pow_eq_one_of_dvd"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Drive",
+      "name": "FRC.Shell.Prime.dvd_of_pow_eq_one",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Shell.Prime.dvd_of_pow_eq_one"
+     }
+    ]
    },
    "refs": [],
-   "text": "Mass is winding rate, $E=hf$ an identity: an acceleration $g$ winds the local phase at the cyclic frequency $g/c$. Prop. prop:floor; [akhtman2026gravity]"
+   "text": "Mass is winding rate, $E=hf$ an identity: a state has winding rate zero exactly when the drive leaves it invariant. Prop. prop:floor; [akhtman2026gravity] p21011, FrcCore{B2} FRC.Domain.Lift.mass_energy_frequency, FRC.Shell.Prime.pow_eq_one_of_dvd, FRC.Shell.Prime.dvd_of_pow_eq_one"
   },
   {
    "paper": "32-dark",
@@ -83631,7 +83692,7 @@
    "tag": "D",
    "name": null,
    "lean_name": null,
-   "statement": "The acceleration floor is the threshold of one full cycle of winding per period of the drive. Falsifier: a measured floor at another fixed fraction of $cH$, or a floor that does not follow $H(z)$; its prediction rows are C2 and P1.",
+   "statement": "The acceleration floor is the threshold of one full cycle of winding per period of the drive, where an acceleration $g$ winds the local phase at the cyclic frequency $g/c$. Falsifier: a measured floor at another fixed fraction of $cH$, or a floor that does not follow $H(z)$; its prediction rows are C2 and P1.",
    "source": "Prop.~\\ref{prop:floor}(i)",
    "page": "32-dark/index.html#B3",
    "witness": {
@@ -83642,7 +83703,7 @@
     "p21052",
     "p32038"
    ],
-   "text": "The acceleration floor is the threshold of one full cycle of winding per period of the drive. Falsifier: a measured floor at another fixed fraction of $cH$, or a floor that does not follow $H(z)$; its prediction rows are C2 and P1. Prop. prop:floor(i)"
+   "text": "The acceleration floor is the threshold of one full cycle of winding per period of the drive, where an acceleration $g$ winds the local phase at the cyclic frequency $g/c$. Falsifier: a measured floor at another fixed fraction of $cH$, or a floor that does not follow $H(z)$; its prediction rows are C2 and P1. Prop. prop:floor(i)"
   },
   {
    "paper": "32-dark",
@@ -83721,7 +83782,7 @@
    "tag": "D",
    "name": null,
    "lean_name": null,
-   "statement": "The masking barrier is the coincidence amplitude of the signal, with coefficient one: registration fails when the noise walk first passes it. Falsifier: an approach to Newton that departs from $1-e^{-\\sqrt{x}}$ [chart] beyond the uncertainty of the binned relation, or a transition displaced from $c\\Hzero/2\\pi$; its prediction row is X4.",
+   "statement": "The masking barrier is the coincidence amplitude of the signal in decay lengths of the walk, $2sa^{2}=x$: registration fails when the noise walk first passes it. Falsifier: a deep slope other than $\\tfrac12$, or an approach to Newton that departs from $1-e^{-\\sqrt{x}}$ [chart] beyond the uncertainty of the binned relation; its prediction rows are X3 and X4. The position of the transition tests its unit together with B3.",
    "source": "Prop.~\\ref{thm:registration}(i); \\citep{akhtman2026gravity}",
    "page": "32-dark/index.html#B8",
    "witness": {
@@ -83729,9 +83790,11 @@
     "lean": []
    },
    "refs": [
+    "p32010",
+    "p32029",
     "p32030"
    ],
-   "text": "The masking barrier is the coincidence amplitude of the signal, with coefficient one: registration fails when the noise walk first passes it. Falsifier: an approach to Newton that departs from $1-e^{-\\sqrt{x}}$ [chart] beyond the uncertainty of the binned relation, or a transition displaced from $c\\Hzero/2\\pi$; its prediction row is X4. Prop. thm:registration(i); [akhtman2026gravity]"
+   "text": "The masking barrier is the coincidence amplitude of the signal in decay lengths of the walk, $2sa^{2}=x$: registration fails when the noise walk first passes it. Falsifier: a deep slope other than $\\tfrac12$, or an approach to Newton that departs from $1-e^{-\\sqrt{x}}$ [chart] beyond the uncertainty of the binned relation; its prediction rows are X3 and X4. The position of the transition tests its unit together with B3. Prop. thm:registration(i); [akhtman2026gravity]"
   },
   {
    "paper": "32-dark",
@@ -83815,7 +83878,7 @@
     "py": {
      "href": "py/dark.html#p21017",
      "script": "p32_dark.py",
-     "line": 153,
+     "line": 157,
      "verdict": "pass"
     },
     "lean": [
@@ -83876,7 +83939,7 @@
     "py": {
      "href": "py/dark.html#p21052",
      "script": "p32_dark.py",
-     "line": 174,
+     "line": 179,
      "verdict": "pass"
     },
     "lean": [
@@ -83901,9 +83964,9 @@
    "refs": [
     "p00092",
     "p00192",
+    "p21011",
     "p21069",
     "p32002",
-    "p32009",
     "p32010"
    ],
    "text": "The acceleration floor $\\az=c\\Hzero/2\\pi=1.04\\times10^{-10} \\mathrm{m s^{-2}}$ at the measured $\\Hzero$ [chart], with no free parameter: $13%$ below the fitted transition, at $0.7\\sigma$ of one fit and $1.5\\sigma$ of a second [approx]. Prop. prop:floor; [akhtman2026gravity] p21052, FrcCore{C2}, FrcMathlib{C2}; rests on A2, B2, B3, B10 FRC.Drift.floor_period, Dark.floor_value"
@@ -83925,7 +83988,7 @@
     "py": {
      "href": "py/dark.html#p32018",
      "script": "p32_dark.py",
-     "line": 209,
+     "line": 232,
      "verdict": "pass"
     },
     "lean": [
@@ -83971,13 +84034,13 @@
    "name": null,
    "lean_name": "deep_regime_geometric_mean",
    "statement": "The deep regime: for every count ratio $x$ the crossover gives $\\sqrt{\\gb\\az}<\\gobs<(1+\\sqrt{x})\\sqrt{\\gb\\az}$ [chart], the geometric mean \\eqref{eq:spectral} for small $x$. The registered force is an amplitude and the conserved flux a count, and the mean force of a link stays Newtonian at every noise level.",
-   "source": "Eq.~\\eqref{eq:spectral}, \\S\\ref{sub:geomean}\\newline \\pywit{dark}{p32019}{C4}, \\leanwit{FrcCore}{p32019}{C4}, \\leanwit{FrcMathlib}{p32019}{C4}; rests on A5, C3, C6 \\lean{FRC.Dark.tully\\_fisher, FRC.Dark.source\\_free\\_flux, FRC.Drift.gauss\\_law, Dark.deep\\_regime\\_bound, Dark.crossover\\_deep\\_limit, Dark.odd\\_linear\\_response}",
+   "source": "Eq.~\\eqref{eq:spectral}, \\S\\ref{sub:geomean}\\newline \\pywit{dark}{p32019}{C4}, \\leanwit{FrcCore}{p32019}{C4}, \\leanwit{FrcMathlib}{p32019}{C4}; rests on A5, C3, C6 \\lean{FRC.Dark.tully\\_fisher, FRC.Dark.source\\_free\\_flux, FRC.Drift.gauss\\_law, Dark.deep\\_regime\\_bound, Dark.odd\\_linear\\_response}",
    "page": "32-dark/index.html#C4",
    "witness": {
     "py": {
      "href": "py/dark.html#p32019",
      "script": "p32_dark.py",
-     "line": 224,
+     "line": 256,
      "verdict": "pass"
     },
     "lean": [
@@ -84016,14 +84079,6 @@
      {
       "lib": "FrcMathlib",
       "module": "FrcMathlib/Dark",
-      "name": "FRC.Dark.crossover_deep_limit",
-      "tier": 2,
-      "ok": true,
-      "page": "lean/ml/Dark.html#FRC.Dark.crossover_deep_limit"
-     },
-     {
-      "lib": "FrcMathlib",
-      "module": "FrcMathlib/Dark",
       "name": "FRC.Dark.odd_linear_response",
       "tier": 2,
       "ok": true,
@@ -84037,7 +84092,7 @@
     "p32005",
     "p32018"
    ],
-   "text": "The deep regime: for every count ratio $x$ the crossover gives $\\sqrt{\\gb\\az}<\\gobs<(1+\\sqrt{x})\\sqrt{\\gb\\az}$ [chart], the geometric mean eq:spectral for small $x$. The registered force is an amplitude and the conserved flux a count, and the mean force of a link stays Newtonian at every noise level. Eq. eq:spectral, \\Ssub:geomean p32019, FrcCore{C4}, FrcMathlib{C4}; rests on A5, C3, C6 FRC.Dark.tully_fisher, FRC.Dark.source_free_flux, FRC.Drift.gauss_law, Dark.deep_regime_bound, Dark.crossover_deep_limit, Dark.odd_linear_response"
+   "text": "The deep regime: for every count ratio $x$ the crossover gives $\\sqrt{\\gb\\az}<\\gobs<(1+\\sqrt{x})\\sqrt{\\gb\\az}$ [chart], the geometric mean eq:spectral for small $x$. The registered force is an amplitude and the conserved flux a count, and the mean force of a link stays Newtonian at every noise level. Eq. eq:spectral, \\Ssub:geomean p32019, FrcCore{C4}, FrcMathlib{C4}; rests on A5, C3, C6 FRC.Dark.tully_fisher, FRC.Dark.source_free_flux, FRC.Drift.gauss_law, Dark.deep_regime_bound, Dark.odd_linear_response"
   },
   {
    "paper": "32-dark",
@@ -84056,7 +84111,7 @@
     "py": {
      "href": "py/dark.html#p32020",
      "script": "p32_dark.py",
-     "line": 247,
+     "line": 294,
      "verdict": "pass"
     },
     "lean": [
@@ -84094,14 +84149,14 @@
    "tag": "T",
    "name": null,
    "lean_name": "registration_crossover_exact",
-   "statement": "The registration crossover: the masking event of the killed walk has the weight $q$ of \\eqref{eq:exactfp}, a framed rational read on a shell where $U_{L-1}(1/w)$ is a unit. The resolved fraction is $f=1-q$, and the window attributes the flux $\\gb/f$ to its registered chronons.",
-   "source": "Prop.~\\ref{thm:registration}; \\citep{akhtman2026gravity}\\newline \\pywit{dark}{p21064}{C6}, \\leanwit{FrcCore}{p21064}{C6}, \\leanwit{FrcMathlib}{p21064}{C6}; rests on A8, A9, B8 \\lean{Dark.registration\\_root, Dark.crossover\\_limits, Dark.crossover\\_deep\\_limit, FRC.Drift.registration\\_root}",
+   "statement": "The registration crossover: the masking event of the killed walk has the weight $q$ of \\eqref{eq:exactfp}, a framed rational read on a shell where $U_{L-1}(1/w)$ is a unit. The resolved fraction is $f=1-q$. The orbit is the registered sequence under the two-shift law of the gravity paper, so over a window the matter has the inertia $fm$ and the registered acceleration $\\gb/f$.",
+   "source": "Prop.~\\ref{thm:registration}; \\citep{akhtman2026gravity}\\newline \\pywit{dark}{p21064}{C6}, \\leanwit{FrcCore}{p21064}{C6}, \\leanwit{FrcMathlib}{p21064}{C6}; rests on A8, A9, B8, C1 \\lean{Dark.registration\\_root, Dark.crossover\\_limits, Dark.crossover\\_deep\\_limit, FRC.Drift.registration\\_root}",
    "page": "32-dark/index.html#C6",
    "witness": {
     "py": {
      "href": "py/dark.html#p21064",
      "script": "p32_dark.py",
-     "line": 282,
+     "line": 340,
      "verdict": "pass"
     },
     "lean": [
@@ -84142,10 +84197,11 @@
    "refs": [
     "p00051",
     "p00192",
+    "p21017",
     "p22066",
     "p32015"
    ],
-   "text": "The registration crossover: the masking event of the killed walk has the weight $q$ of eq:exactfp, a framed rational read on a shell where $U_{L-1}(1/w)$ is a unit. The resolved fraction is $f=1-q$, and the window attributes the flux $\\gb/f$ to its registered chronons. Prop. thm:registration; [akhtman2026gravity] p21064, FrcCore{C6}, FrcMathlib{C6}; rests on A8, A9, B8 Dark.registration_root, Dark.crossover_limits, Dark.crossover_deep_limit, FRC.Drift.registration_root"
+   "text": "The registration crossover: the masking event of the killed walk has the weight $q$ of eq:exactfp, a framed rational read on a shell where $U_{L-1}(1/w)$ is a unit. The resolved fraction is $f=1-q$. The orbit is the registered sequence under the two-shift law of the gravity paper, so over a window the matter has the inertia $fm$ and the registered acceleration $\\gb/f$. Prop. thm:registration; [akhtman2026gravity] p21064, FrcCore{C6}, FrcMathlib{C6}; rests on A8, A9, B8, C1 Dark.registration_root, Dark.crossover_limits, Dark.crossover_deep_limit, FRC.Drift.registration_root"
   },
   {
    "paper": "32-dark",
@@ -84157,14 +84213,14 @@
    "tag": "T",
    "name": null,
    "lean_name": "finite_cycle_first_passage",
-   "statement": "The masking weight on a cycle of $L$ steps is $q$ of \\eqref{eq:exactfp}. For the root $\\eta$ below one it is $\\eta^{a}$ up to the term of the long route, and in the scaling regime $f=1-e^{-\\sqrt{x}}$ [chart].",
-   "source": "Prop.~\\ref{thm:registration}(ii), \\S\\ref{sub:firstpassage}\\newline \\pywit{dark}{p32022}{C7}, \\leanwit{FrcCore}{p32022}{C7}, \\leanwit{FrcMathlib}{p32022}{C7}; rests on C6 \\lean{FRC.Dark.passage\\_step, FRC.Dark.line\\_passage, FRC.Dark.cycle\\_passage, FRC.Dark.passage\\_vieta, Dark.passage\\_factor, Dark.passage\\_reduction}",
+   "statement": "The masking weight on a cycle of $L$ steps is $q$ of \\eqref{eq:exactfp}, the one solution of its recurrence where $U_{L-1}(1/w)$ is a unit. For $0<s\\le\\tfrac12$, $a\\le L$ and $2sa^{2}=x$ the resolved fraction obeys the finite law \\eqref{eq:finitelaw}: it lies within $\\eta^{L-a}$ below and $s/e$ above $1-e^{-\\sqrt{x}}$ [chart].",
+   "source": "Prop.~\\ref{thm:registration}(ii), \\S\\ref{sub:firstpassage}\\newline \\pywit{dark}{p32022}{C7}, \\leanwit{FrcCore}{p32022}{C7}, \\leanwit{FrcMathlib}{p32022}{C7}; rests on C6 \\lean{FRC.Dark.passage\\_step, FRC.Dark.line\\_passage, FRC.Dark.cycle\\_passage, FRC.Dark.passage\\_vieta, FRC.Dark.passage\\_unique, Dark.passage\\_factor, Dark.passage\\_decrement, Dark.passage\\_law, Dark.cycle\\_route, Dark.finite\\_law}",
    "page": "32-dark/index.html#C7",
    "witness": {
     "py": {
      "href": "py/dark.html#p32022",
      "script": "p32_dark.py",
-     "line": 313,
+     "line": 388,
      "verdict": "pass"
     },
     "lean": [
@@ -84201,6 +84257,14 @@
       "page": "lean/core/Theme.html#FRC.Dark.passage_vieta"
      },
      {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Dark",
+      "name": "FRC.Dark.passage_unique",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Dark.passage_unique"
+     },
+     {
       "lib": "FrcMathlib",
       "module": "FrcMathlib/Dark",
       "name": "FRC.Dark.passage_factor",
@@ -84211,17 +84275,41 @@
      {
       "lib": "FrcMathlib",
       "module": "FrcMathlib/Dark",
-      "name": "FRC.Dark.passage_reduction",
+      "name": "FRC.Dark.passage_decrement",
       "tier": 2,
       "ok": true,
-      "page": "lean/ml/Dark.html#FRC.Dark.passage_reduction"
+      "page": "lean/ml/Dark.html#FRC.Dark.passage_decrement"
+     },
+     {
+      "lib": "FrcMathlib",
+      "module": "FrcMathlib/Dark",
+      "name": "FRC.Dark.passage_law",
+      "tier": 2,
+      "ok": true,
+      "page": "lean/ml/Dark.html#FRC.Dark.passage_law"
+     },
+     {
+      "lib": "FrcMathlib",
+      "module": "FrcMathlib/Dark",
+      "name": "FRC.Dark.cycle_route",
+      "tier": 2,
+      "ok": true,
+      "page": "lean/ml/Dark.html#FRC.Dark.cycle_route"
+     },
+     {
+      "lib": "FrcMathlib",
+      "module": "FrcMathlib/Dark",
+      "name": "FRC.Dark.finite_law",
+      "tier": 2,
+      "ok": true,
+      "page": "lean/ml/Dark.html#FRC.Dark.finite_law"
      }
     ]
    },
    "refs": [
     "p21064"
    ],
-   "text": "The masking weight on a cycle of $L$ steps is $q$ of eq:exactfp. For the root $\\eta$ below one it is $\\eta^{a}$ up to the term of the long route, and in the scaling regime $f=1-e^{-\\sqrt{x}}$ [chart]. Prop. thm:registration(ii), \\Ssub:firstpassage p32022, FrcCore{C7}, FrcMathlib{C7}; rests on C6 FRC.Dark.passage_step, FRC.Dark.line_passage, FRC.Dark.cycle_passage, FRC.Dark.passage_vieta, Dark.passage_factor, Dark.passage_reduction"
+   "text": "The masking weight on a cycle of $L$ steps is $q$ of eq:exactfp, the one solution of its recurrence where $U_{L-1}(1/w)$ is a unit. For $0<s\\le\\tfrac12$, $a\\le L$ and $2sa^{2}=x$ the resolved fraction obeys the finite law eq:finitelaw: it lies within $\\eta^{L-a}$ below and $s/e$ above $1-e^{-\\sqrt{x}}$ [chart]. Prop. thm:registration(ii), \\Ssub:firstpassage p32022, FrcCore{C7}, FrcMathlib{C7}; rests on C6 FRC.Dark.passage_step, FRC.Dark.line_passage, FRC.Dark.cycle_passage, FRC.Dark.passage_vieta, FRC.Dark.passage_unique, Dark.passage_factor, Dark.passage_decrement, Dark.passage_law, Dark.cycle_route, Dark.finite_law"
   },
   {
    "paper": "32-dark",
@@ -84240,7 +84328,7 @@
     "py": {
      "href": "py/dark.html#p32023",
      "script": "p32_dark.py",
-     "line": 472,
+     "line": 582,
      "verdict": "pass"
     },
     "lean": [
@@ -84293,7 +84381,7 @@
     "py": {
      "href": "py/dark.html#p32057",
      "script": "p32_dark.py",
-     "line": 418,
+     "line": 526,
      "verdict": "pass"
     },
     "lean": [
@@ -84362,7 +84450,7 @@
     "py": {
      "href": "py/dark.html#p32050",
      "script": "p32_dark.py",
-     "line": 505,
+     "line": 614,
      "verdict": "pass"
     },
     "lean": [
@@ -84424,14 +84512,14 @@
    "tag": "T",
    "name": null,
    "lean_name": "cosmological_constant_positive",
-   "statement": "The cosmological constant $\\Lambda\\ell_P^{2}=3\\pi/\\dS$ [chart]: positive, of order $1/\\Om$ in Planck units, and constant, with $w_\\Lambda=-1$. It is no sum over modes, and no cancellation of $120$ orders arises.",
-   "source": "Eq.~\\eqref{eq:lambda}\\newline \\pywit{dark}{p32026}{C11}, \\leanwit{FrcCore}{p32026}{C11}, \\leanwit{FrcMathlib}{p32026}{C11}; rests on A1, A13, B7 \\lean{FRC.Dark.laplacian\\_count, Dark.lambda\\_positive, Dark.laplacian\\_quadratic}",
+   "statement": "The cosmological constant $\\Lambda\\ell_P^{2}=3\\pi/\\dS$: positive, of order $1/\\Om$ in Planck units [chart], and constant, with $w_\\Lambda=-1$. It is no sum over modes, and no cancellation of $120$ orders arises.",
+   "source": "Eq.~\\eqref{eq:lambda}\\newline \\pywit{dark}{p32026}{C11}, \\leanwit{FrcCore}{p32026}{C11}, \\leanwit{FrcMathlib}{p32026}{C11}; rests on A1, A13, B7 \\lean{FRC.Dark.laplacian\\_count, FRC.Dark.lambda\\_congruence, Dark.lambda\\_positive, Dark.laplacian\\_quadratic}",
    "page": "32-dark/index.html#C11",
    "witness": {
     "py": {
      "href": "py/dark.html#p32026",
      "script": "p32_dark.py",
-     "line": 585,
+     "line": 698,
      "verdict": "pass"
     },
     "lean": [
@@ -84442,6 +84530,14 @@
       "tier": 0,
       "ok": true,
       "page": "lean/core/Theme.html#FRC.Dark.laplacian_count"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Dark",
+      "name": "FRC.Dark.lambda_congruence",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Dark.lambda_congruence"
      },
      {
       "lib": "FrcMathlib",
@@ -84466,7 +84562,7 @@
     "p32014",
     "p32055"
    ],
-   "text": "The cosmological constant $\\Lambda\\ell_P^{2}=3\\pi/\\dS$ [chart]: positive, of order $1/\\Om$ in Planck units, and constant, with $w_\\Lambda=-1$. It is no sum over modes, and no cancellation of $120$ orders arises. Eq. eq:lambda p32026, FrcCore{C11}, FrcMathlib{C11}; rests on A1, A13, B7 FRC.Dark.laplacian_count, Dark.lambda_positive, Dark.laplacian_quadratic"
+   "text": "The cosmological constant $\\Lambda\\ell_P^{2}=3\\pi/\\dS$: positive, of order $1/\\Om$ in Planck units [chart], and constant, with $w_\\Lambda=-1$. It is no sum over modes, and no cancellation of $120$ orders arises. Eq. eq:lambda p32026, FrcCore{C11}, FrcMathlib{C11}; rests on A1, A13, B7 FRC.Dark.laplacian_count, FRC.Dark.lambda_congruence, Dark.lambda_positive, Dark.laplacian_quadratic"
   },
   {
    "paper": "32-dark",
@@ -84485,7 +84581,7 @@
     "py": {
      "href": "py/dark.html#p32034",
      "script": "p32_dark.py",
-     "line": 519,
+     "line": 628,
      "verdict": "pass"
     },
     "lean": [
@@ -84531,14 +84627,14 @@
    "tag": "T",
    "name": null,
    "lean_name": "redshift_law",
-   "statement": "The redshift law $\\az(z)=cH(z)/2\\pi$ [chart]: the transition and the Tully--Fisher zero-point follow the expansion rate, $v_{\\mathrm{flat}}\\propto E(z)^{1/4}$. Falsifier: a transition at redshift away from $cH(z)/2\\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34\\%$ above the floor; a baryonic Tully--Fisher zero point does not evolve; decompositions at redshift $2$ imply the local scale: three tensions.",
+   "statement": "The redshift law $\\az(z)=cH(z)/2\\pi$: the transition and the Tully--Fisher zero-point follow the expansion rate, $v_{\\mathrm{flat}}\\propto E(z)^{1/4}$ [chart]. Falsifier: a transition at redshift away from $cH(z)/2\\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34\\%$ above the floor; a baryonic Tully--Fisher zero point does not evolve; decompositions at redshift $2$ imply the local scale: three tensions.",
    "source": "\\S\\ref{sub:running},\\,\\ref{sec:predictions}\\newline \\pywit{dark}{p32038}{P1}, \\leanwit{FrcCore}{p32038}{P1}, \\leanwit{FrcMathlib}{p32038}{P1}; rests on A12, B3, B10, C2 \\lean{FRC.Drift.floor\\_period, Dark.running\\_floor, Dark.ez\\_quarter\\_brackets}",
    "page": "32-dark/index.html#P1",
    "witness": {
     "py": {
      "href": "py/dark.html#p32038",
      "script": "p32_dark.py",
-     "line": 652,
+     "line": 785,
      "verdict": "pass"
     },
     "lean": [
@@ -84575,7 +84671,7 @@
     "p32010",
     "p32054"
    ],
-   "text": "The redshift law $\\az(z)=cH(z)/2\\pi$ [chart]: the transition and the Tully–Fisher zero-point follow the expansion rate, $v_{\\mathrm{flat}}\\propto E(z)^{1/4}$. Falsifier: a transition at redshift away from $cH(z)/2\\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34%$ above the floor; a baryonic Tully–Fisher zero point does not evolve; decompositions at redshift $2$ imply the local scale: three tensions. \\Ssub:running, sec:predictions p32038, FrcCore{P1}, FrcMathlib{P1}; rests on A12, B3, B10, C2 FRC.Drift.floor_period, Dark.running_floor, Dark.ez_quarter_brackets"
+   "text": "The redshift law $\\az(z)=cH(z)/2\\pi$: the transition and the Tully–Fisher zero-point follow the expansion rate, $v_{\\mathrm{flat}}\\propto E(z)^{1/4}$ [chart]. Falsifier: a transition at redshift away from $cH(z)/2\\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34%$ above the floor; a baryonic Tully–Fisher zero point does not evolve; decompositions at redshift $2$ imply the local scale: three tensions. \\Ssub:running, sec:predictions p32038, FrcCore{P1}, FrcMathlib{P1}; rests on A12, B3, B10, C2 FRC.Drift.floor_period, Dark.running_floor, Dark.ez_quarter_brackets"
   },
   {
    "paper": "32-dark",
@@ -84594,7 +84690,7 @@
     "py": {
      "href": "py/dark.html#p32039",
      "script": "p32_dark.py",
-     "line": 435,
+     "line": 543,
      "verdict": "pass"
     },
     "lean": [
@@ -84640,7 +84736,7 @@
     "py": {
      "href": "py/dark.html#p32040",
      "script": "p32_dark.py",
-     "line": 684,
+     "line": 833,
      "verdict": "pass"
     },
     "lean": [
@@ -84678,7 +84774,7 @@
     "py": {
      "href": "py/dark.html#p32042",
      "script": "p32_dark.py",
-     "line": 557,
+     "line": 670,
      "verdict": "pass"
     },
     "lean": [
@@ -84724,7 +84820,7 @@
     "py": {
      "href": "py/dark.html#p32043",
      "script": "p32_dark.py",
-     "line": 706,
+     "line": 864,
      "verdict": "pass"
     },
     "lean": [
@@ -84765,7 +84861,7 @@
     "py": {
      "href": "py/dark.html#p32027",
      "script": "p32_dark.py",
-     "line": 153,
+     "line": 157,
      "verdict": "pass"
     },
     "lean": [
@@ -84826,7 +84922,7 @@
     "py": {
      "href": "py/dark.html#p32028",
      "script": "p32_dark.py",
-     "line": 174,
+     "line": 179,
      "verdict": "pass"
     },
     "lean": [
@@ -84878,7 +84974,7 @@
     "py": {
      "href": "py/dark.html#p32029",
      "script": "p32_dark.py",
-     "line": 247,
+     "line": 294,
      "verdict": "pass"
     },
     "lean": [
@@ -84916,14 +85012,14 @@
    "tag": "T",
    "name": null,
    "lean_name": "radial_acceleration_no_fit",
-   "statement": "\\textbf{The radial acceleration relation has no fitted function}: $\\gobs=\\gb/(1-e^{-\\sqrt{\\gb/\\az}})$ [chart] is the registration crossover, given the amplitude barrier B8 and the sampling clause A8. The fit of the relation adopted this function at a fitted scale.",
-   "source": "Prop.~\\ref{thm:registration}, Eq.~\\eqref{eq:interp}\\newline \\pywit{dark}{p32030}{X4}, \\leanwit{FrcCore}{p32030}{X4}, \\leanwit{FrcMathlib}{p32030}{X4}; rests on A8, B8, C6 \\lean{FRC.Dark.passage\\_vieta, FRC.Dark.line\\_passage, Dark.registration\\_root, Dark.interpolant\\_discriminant, Dark.rar\\_from\\_count}",
+   "statement": "\\textbf{The radial acceleration relation has no fitted function}: $\\gobs=\\gb/(1-e^{-\\sqrt{\\gb/\\az}})$ [chart] is the registration crossover at the floor of C2, given the amplitude barrier B8 and the sampling clause A8. The fit of the relation adopted this function at a fitted scale.",
+   "source": "Prop.~\\ref{thm:registration}, Eq.~\\eqref{eq:interp}\\newline \\pywit{dark}{p32030}{X4}, \\leanwit{FrcCore}{p32030}{X4}, \\leanwit{FrcMathlib}{p32030}{X4}; rests on A8, B8, C2, C6 \\lean{FRC.Dark.passage\\_vieta, FRC.Dark.line\\_passage, FRC.Dark.inertia\\_count, Dark.registration\\_root, Dark.interpolant\\_discriminant, Dark.rar\\_from\\_count}",
    "page": "32-dark/index.html#X4",
    "witness": {
     "py": {
      "href": "py/dark.html#p32030",
      "script": "p32_dark.py",
-     "line": 282,
+     "line": 340,
      "verdict": "pass"
     },
     "lean": [
@@ -84942,6 +85038,14 @@
       "tier": 0,
       "ok": true,
       "page": "lean/core/Theme.html#FRC.Dark.line_passage"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Dark",
+      "name": "FRC.Dark.inertia_count",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Dark.inertia_count"
      },
      {
       "lib": "FrcMathlib",
@@ -84971,10 +85075,11 @@
    },
    "refs": [
     "p00051",
+    "p21052",
     "p21064",
     "p32015"
    ],
-   "text": "The radial acceleration relation has no fitted function: $\\gobs=\\gb/(1-e^{-\\sqrt{\\gb/\\az}})$ [chart] is the registration crossover, given the amplitude barrier B8 and the sampling clause A8. The fit of the relation adopted this function at a fitted scale. Prop. thm:registration, Eq. eq:interp p32030, FrcCore{X4}, FrcMathlib{X4}; rests on A8, B8, C6 FRC.Dark.passage_vieta, FRC.Dark.line_passage, Dark.registration_root, Dark.interpolant_discriminant, Dark.rar_from_count"
+   "text": "The radial acceleration relation has no fitted function: $\\gobs=\\gb/(1-e^{-\\sqrt{\\gb/\\az}})$ [chart] is the registration crossover at the floor of C2, given the amplitude barrier B8 and the sampling clause A8. The fit of the relation adopted this function at a fitted scale. Prop. thm:registration, Eq. eq:interp p32030, FrcCore{X4}, FrcMathlib{X4}; rests on A8, B8, C2, C6 FRC.Dark.passage_vieta, FRC.Dark.line_passage, FRC.Dark.inertia_count, Dark.registration_root, Dark.interpolant_discriminant, Dark.rar_from_count"
   },
   {
    "paper": "32-dark",
@@ -84993,7 +85098,7 @@
     "py": {
      "href": "py/dark.html#p32031",
      "script": "p32_dark.py",
-     "line": 378,
+     "line": 473,
      "verdict": "pass"
     },
     "lean": [
@@ -85030,7 +85135,7 @@
     "py": {
      "href": "py/dark.html#p32032",
      "script": "p32_dark.py",
-     "line": 398,
+     "line": 498,
      "verdict": "pass"
     },
     "lean": [
@@ -85067,7 +85172,7 @@
     "py": {
      "href": "py/dark.html#p32035",
      "script": "p32_dark.py",
-     "line": 585,
+     "line": 698,
      "verdict": "pass"
     },
     "lean": [
@@ -85104,7 +85209,7 @@
     "py": {
      "href": "py/dark.html#p32036",
      "script": "p32_dark.py",
-     "line": 585,
+     "line": 698,
      "verdict": "pass"
     },
     "lean": [
@@ -85166,7 +85271,7 @@
     "py": {
      "href": "py/dark.html#p32037",
      "script": "p32_dark.py",
-     "line": 706,
+     "line": 864,
      "verdict": "pass"
     },
     "lean": [
@@ -85204,7 +85309,7 @@
     "py": {
      "href": "py/dark.html#p32047",
      "script": "p32_dark.py",
-     "line": 731,
+     "line": 891,
      "verdict": "pass"
     },
     "lean": []

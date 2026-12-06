@@ -95,8 +95,8 @@ def _atan_bracket(x, n):
         s += (-1) ** k * term / (2 * k + 1)
         sums.append(s)
         term *= x * x
-    a, b = sums[-2], sums[-1]
-    return (min(a, b), max(a, b))
+    a, b = sums[-2], sums[-1]                              # the partial sums of the indices n and n + 1
+    return (b, a) if n % 2 == 0 else (a, b)                # a sum of even index lies above the value: no comparison is formed
 
 
 def pi_bracket(n=12):

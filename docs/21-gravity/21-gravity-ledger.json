@@ -3,7 +3,7 @@
  "tree": "21-gravity-20260623",
  "title": "Gravitation as the Relaxation of Frame Drift over Finite Substrate",
  "doi": "https://doi.org/10.20944/preprints202606.1018.v3",
- "generated": "4 December 2026",
+ "generated": "6 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -367,7 +367,7 @@
     },
     {
      "label": "C23",
-     "predicate": "The 1PN equivalence lemma: through first post-Newtonian order the two-body metric coefficients coincide with general relativity's isotropic form on the superposed potential, cross term included, so the static part of the Einstein--Infeld--Hoffmann sector is shared exactly; the velocity-dependent 1PN potentials are not compared.",
+     "predicate": "The 1PN equivalence lemma: through first post-Newtonian order the two-body metric coefficients coincide with general relativity's isotropic form on the superposed potential, cross term included, so the static part of the Einstein--Infeld--Hoffmann sector is shared exactly; the velocity-dependent 1PN potentials are compared in C30.",
      "tag": "T",
      "source": "Lem.~\\ref{lem:1pn}\\newline \\pywit{gravity}{p21038}{C23}, \\leanwit{FrcCore}{p21038}{C23}; rests on C8 \\lean{FRC.Drift.two\\_body\\_1pn, FRC.Drift.pn\\_coefficients}",
      "key": "p21038",
@@ -415,11 +415,11 @@
     },
     {
      "label": "C30",
-     "predicate": "The slip-free conserved stress: the Fierz--Pauli operator (C9) is identically divergence-free, so its source is conserved; a bound system's dust is not, and the Newtonian field stress $t_{ij}$ restores the momentum balance and enters free of slip, $S_{ij}=T_{ij}+t_{ij}-(\\partial_i\\partial_j-\\delta_{ij}\\nabla^{2})\\pi_S[T+t]$, the slip of the whole stress removed by channel unity (C7) and $S_{00}$ the demand (C11); for one static mass $S_{ij}$ vanishes outside it (C8 unchanged), and along the wave the removed term is a pure transverse trace, so the radiation is $(2G/rc^{4})\\ddot I^{\\mathrm{TT}}_{ij}$ (C15) [chart].",
+     "predicate": "The conserved source with the field stress trace-free: the Fierz--Pauli operator (C9) is identically divergence-free, so its source is conserved; a bound system's dust is not, and the Newtonian field stress $t_{ij}$ restores the momentum balance and enters without its trace, $S_{ij}=T_{ij}+t_{ij}-(\\partial_i\\partial_j-\\delta_{ij}\\nabla^{2})\\pi_t$, $\\pi_t=-\\tfrac12\\nabla^{-2}t_{kk}$, with $S_{00}$ the demand (C11); for one static mass $S_{ij}$ vanishes outside it (C8 unchanged); along the wave the removed term is a pure transverse trace, so the radiation is $(2G/rc^{4})\\ddot I^{\\mathrm{TT}}_{ij}$ (C15); the two-body dynamics through 1PN is Einstein--Infeld--Hoffmann's [chart].",
      "tag": "T",
-     "source": "Prop.~\\ref{prop:stress}\\newline \\pywit{gravity}{p21073}{C30}; rests on C6, C7, C8, C9, C11",
+     "source": "Prop.~\\ref{prop:stress}\\newline \\pywit{gravity}{p21073}{C30}; rests on C6, C8, C9, C11",
      "key": "p21073",
-     "name": "slip_free_stress"
+     "name": "trace_free_field_stress"
     }
    ]
   },
@@ -772,7 +772,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "21:C1, 21:C2, 32:C10, 32:X7, 32:P5 — `m` cells of one phase `z` sum to `m·z`, the coherent coefficient (a virialised clump's weight one)."
+    "doc": "21:C1, 21:C2, 32:C1, 32:C10, 32:P5 — `m` cells of one phase `z` sum to `m·z`, the coherent coefficient (a virialised clump's weight one)."
    },
    {
     "name": "FRC.Drift.pair_tally",
@@ -814,7 +814,7 @@
     ],
     "tier": 2,
     "ok": true,
-    "doc": "21:C2, 21:C5, 21:C16 — the register value of the Newton constant, `G = 2S`, on the Carrier chart `4S + 1 = 0`: `2G = −1` (the half-cycle); `(−2) G = 1`, the face convention `4π ↦ −2` with `G = (−2)⁻¹`; the Gauss count `(2 · 4S) G = 1`; `c² = 2⁻¹ = 2S + 1` and `G = −c²` (the chart ratio `4π/2π = 2` is read as `(−2)/(−1)`). The uniqueness of the linear solution is `Dimensions.G_unique`. (`FRC.GravML.newton_register`, `Theme/Gravity.lean`)."
+    "doc": "21:C2, 21:C5, 21:C16, 32:C1 — the register value of the Newton constant, `G = 2S`, on the Carrier chart `4S + 1 = 0`: `2G = −1` (the half-cycle); `(−2) G = 1`, the face convention `4π ↦ −2` with `G = (−2)⁻¹`; the Gauss count `(2 · 4S) G = 1`; `c² = 2⁻¹ = 2S + 1` and `G = −c²` (the chart ratio `4π/2π = 2` is read as `(−2)/(−1)`). The uniqueness of the linear solution is `Dimensions.G_unique`. (`FRC.GravML.newton_register`, `Theme/Gravity.lean`)."
    },
    {
     "name": "FRC.Grav.newton_residue",
@@ -823,7 +823,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "21:C2, 21:C5, 21:C16 — the register value of the Newton constant on every frame, `G = 2κ`, the half-cycle: `2G = −1`; `(−2) G = 1` (the face convention `4π ↦ −2`, `G = (−2)⁻¹`); the Gauss count `(2 · 4κ) G = 1`; `c² = 2⁻¹ = 2κ + 1` with `2c² = 1`; and `G = −c²`."
+    "doc": "21:C2, 21:C5, 21:C16, 32:C1 — the register value of the Newton constant on every frame, `G = 2κ`, the half-cycle: `2G = −1`; `(−2) G = 1` (the face convention `4π ↦ −2`, `G = (−2)⁻¹`); the Gauss count `(2 · 4κ) G = 1`; `c² = 2⁻¹ = 2κ + 1` with `2c² = 1`; and `G = −c²`."
    },
    {
     "name": "FRC.Drift.gauss_law",
@@ -841,7 +841,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "21:C1, 21:C2, 32:C10, 32:X7, 32:P5 — `m` cells of one phase `z` sum to `m·z`, the coherent coefficient (a virialised clump's weight one)."
+    "doc": "21:C1, 21:C2, 32:C1, 32:C10, 32:P5 — `m` cells of one phase `z` sum to `m·z`, the coherent coefficient (a virialised clump's weight one)."
    }
   ],
   "C3": [
@@ -1495,7 +1495,7 @@
     ],
     "tier": 2,
     "ok": true,
-    "doc": "21:C2, 21:C5, 21:C16 — the register value of the Newton constant, `G = 2S`, on the Carrier chart `4S + 1 = 0`: `2G = −1` (the half-cycle); `(−2) G = 1`, the face convention `4π ↦ −2` with `G = (−2)⁻¹`; the Gauss count `(2 · 4S) G = 1`; `c² = 2⁻¹ = 2S + 1` and `G = −c²` (the chart ratio `4π/2π = 2` is read as `(−2)/(−1)`). The uniqueness of the linear solution is `Dimensions.G_unique`. (`FRC.GravML.newton_register`, `Theme/Gravity.lean`)."
+    "doc": "21:C2, 21:C5, 21:C16, 32:C1 — the register value of the Newton constant, `G = 2S`, on the Carrier chart `4S + 1 = 0`: `2G = −1` (the half-cycle); `(−2) G = 1`, the face convention `4π ↦ −2` with `G = (−2)⁻¹`; the Gauss count `(2 · 4S) G = 1`; `c² = 2⁻¹ = 2S + 1` and `G = −c²` (the chart ratio `4π/2π = 2` is read as `(−2)/(−1)`). The uniqueness of the linear solution is `Dimensions.G_unique`. (`FRC.GravML.newton_register`, `Theme/Gravity.lean`)."
    },
    {
     "name": "FRC.Grav.calibration",
@@ -1673,7 +1673,7 @@
     ],
     "tier": 2,
     "ok": true,
-    "doc": "21:C19, 21:P4 — the registration root: for `0 < w < 1` the quadratic `wη² − 2η + w = 0` (rational in the paper's `w`, here over `ℝ`) has exactly the roots `(1 ∓ √(1 − w²))/w`; the smaller, `η = (1 − √(1 − w²))/w`, lies in `(0, 1)` and the larger exceeds `1`, so the in-`(0, 1)` root that fixes the resolved fraction `f = 1 − η^a` is unique. (`FRC.Strong.registration_root`, `Theme/Strong.lean`)."
+    "doc": "21:C19, 21:P4, 32:C6 — the registration root: for `0 < w < 1` the quadratic `wη² − 2η + w = 0` (rational in the paper's `w`, here over `ℝ`) has exactly the roots `(1 ∓ √(1 − w²))/w`; the smaller, `η = (1 − √(1 − w²))/w`, lies in `(0, 1)` and the larger exceeds `1`, so the in-`(0, 1)` root that fixes the resolved fraction `f = 1 − η^a` is unique. (`FRC.Strong.registration_root`, `Theme/Strong.lean`)."
    },
    {
     "name": "FRC.Gravity.crossover_limits",
@@ -1686,7 +1686,7 @@
     ],
     "tier": 2,
     "ok": true,
-    "doc": "21:C19, 21:P4 — the crossover `g_obs = g_N/(1 − e^{−√x})`, `x = g_N/a₀`, squeezed: with `t = √x > 0`, `1 ≤ t/(1 − e^{−t})`, and `t/(1 − e^{−t}) ≤ 1/(1 − 3t/4)` for `t ≤ 1`; and the Tully–Fisher algebra is exact: `v² = g_obs r` with `g_obs = √(g_N a₀)`, `g_N = GM/r²`, gives `v⁴ = GMa₀`. (`FRC.Strong.crossover_limits`, `Theme/Strong.lean`)."
+    "doc": "21:C19, 21:P4, 32:C6 — the crossover `g_obs = g_N/(1 − e^{−√x})`, `x = g_N/a₀`, squeezed: with `t = √x > 0`, `1 ≤ t/(1 − e^{−t})`, and `t/(1 − e^{−t}) ≤ 1/(1 − 3t/4)` for `t ≤ 1`; and the Tully–Fisher algebra is exact: `v² = g_obs r` with `g_obs = √(g_N a₀)`, `g_N = GM/r²`, gives `v⁴ = GMa₀`. (`FRC.Strong.crossover_limits`, `Theme/Strong.lean`)."
    },
    {
     "name": "FRC.Gravity.crossover_deep_limit",
@@ -1699,7 +1699,7 @@
     ],
     "tier": 2,
     "ok": true,
-    "doc": "21:C19, 21:P4, 21:X2 — the deep limit: `t/(1 − e^{−t}) → 1` as `t → 0⁺`, so `g_obs/√(g_N a₀) → 1` — the deep regime `g_obs = √(g_N a₀)`, the floor read as noise with no dark sector. (`FRC.Strong.crossover_deep_limit`, `Theme/Strong.lean`)."
+    "doc": "21:C19, 21:P4, 21:X2, 32:C6 — the deep limit: `t/(1 − e^{−t}) → 1` as `t → 0⁺`, so `g_obs/√(g_N a₀) → 1` — the deep regime `g_obs = √(g_N a₀)`, the floor read as noise with no dark sector. (`FRC.Strong.crossover_deep_limit`, `Theme/Strong.lean`)."
    },
    {
     "name": "FRC.Drift.registration_root",
@@ -1708,7 +1708,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "21:C19 — where `1 − w² = s²` is a square and `w ≠ 0`, the residue `η` with `wη = 1 − s` solves the registration quadratic `wη² − 2η + w = 0`, on every frame."
+    "doc": "21:C19, 32:C6 — where `1 − w² = s²` is a square and `w ≠ 0`, the residue `η` with `wη = 1 − s` solves the registration quadratic `wη² − 2η + w = 0`, on every frame."
    }
   ],
   "C20": [
@@ -2174,7 +2174,7 @@
     ],
     "tier": 2,
     "ok": true,
-    "doc": "21:C19, 21:P4, 21:X2 — the deep limit: `t/(1 − e^{−t}) → 1` as `t → 0⁺`, so `g_obs/√(g_N a₀) → 1` — the deep regime `g_obs = √(g_N a₀)`, the floor read as noise with no dark sector. (`FRC.Strong.crossover_deep_limit`, `Theme/Strong.lean`)."
+    "doc": "21:C19, 21:P4, 21:X2, 32:C6 — the deep limit: `t/(1 − e^{−t}) → 1` as `t → 0⁺`, so `g_obs/√(g_N a₀) → 1` — the deep regime `g_obs = √(g_N a₀)`, the floor read as noise with no dark sector. (`FRC.Strong.crossover_deep_limit`, `Theme/Strong.lean`)."
    }
   ],
   "X3": [
@@ -2355,7 +2355,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "21:P3, 7:A31 — **the floor as the speed over the drive period.** With `a₀ T_H = c` (the floor is the speed per period) and `T_H H = τ` (the period times the rate is the full cycle, `2π` in the chart), `a₀ τ = c H`: the identity `a₀ = c/T_H = cH₀/2π` in every value of the symbols. The number at `H₀ = 67.4` is the chart's, on Mathlib (`FRC.Chart.floor_value`)."
+    "doc": "21:P3, 7:A31, 32:C2, 32:X2, 32:P1 — **the floor as the speed over the drive period.** With `a₀ T_H = c` (the floor is the speed per period) and `T_H H = τ` (the period times the rate is the full cycle, `2π` in the chart), `a₀ τ = c H`: the identity `a₀ = c/T_H = cH₀/2π` in every value of the symbols. The number at `H₀ = 67.4` is the chart's, on Mathlib (`FRC.Chart.floor_value`)."
    },
    {
     "name": "FRC.Gravity.floor_value",
@@ -2368,7 +2368,7 @@
     ],
     "tier": 2,
     "ok": true,
-    "doc": "21:P3 — the floor `a₀ = cH₀/2π` at the entailed `H₀ = 67.4`: between `1.04` and `1.05 × 10⁻¹⁰ m s⁻²`, `13 %` low and `0.7σ` against the fitted `1.20 ± 0.24 × 10⁻¹⁰`."
+    "doc": "21:P3, 32:C2 — the floor `a₀ = cH₀/2π` at the entailed `H₀ = 67.4`: between `1.04` and `1.05 × 10⁻¹⁰ m s⁻²`, `13 %` low and `0.7σ` against the fitted `1.20 ± 0.24 × 10⁻¹⁰`."
    }
   ],
   "P4": [
@@ -2383,7 +2383,7 @@
     ],
     "tier": 2,
     "ok": true,
-    "doc": "21:C19, 21:P4 — the crossover `g_obs = g_N/(1 − e^{−√x})`, `x = g_N/a₀`, squeezed: with `t = √x > 0`, `1 ≤ t/(1 − e^{−t})`, and `t/(1 − e^{−t}) ≤ 1/(1 − 3t/4)` for `t ≤ 1`; and the Tully–Fisher algebra is exact: `v² = g_obs r` with `g_obs = √(g_N a₀)`, `g_N = GM/r²`, gives `v⁴ = GMa₀`. (`FRC.Strong.crossover_limits`, `Theme/Strong.lean`)."
+    "doc": "21:C19, 21:P4, 32:C6 — the crossover `g_obs = g_N/(1 − e^{−√x})`, `x = g_N/a₀`, squeezed: with `t = √x > 0`, `1 ≤ t/(1 − e^{−t})`, and `t/(1 − e^{−t}) ≤ 1/(1 − 3t/4)` for `t ≤ 1`; and the Tully–Fisher algebra is exact: `v² = g_obs r` with `g_obs = √(g_N a₀)`, `g_N = GM/r²`, gives `v⁴ = GMa₀`. (`FRC.Strong.crossover_limits`, `Theme/Strong.lean`)."
    },
    {
     "name": "FRC.Gravity.crossover_newton_limit",
@@ -2409,7 +2409,7 @@
     ],
     "tier": 2,
     "ok": true,
-    "doc": "21:C19, 21:P4 — the registration root: for `0 < w < 1` the quadratic `wη² − 2η + w = 0` (rational in the paper's `w`, here over `ℝ`) has exactly the roots `(1 ∓ √(1 − w²))/w`; the smaller, `η = (1 − √(1 − w²))/w`, lies in `(0, 1)` and the larger exceeds `1`, so the in-`(0, 1)` root that fixes the resolved fraction `f = 1 − η^a` is unique. (`FRC.Strong.registration_root`, `Theme/Strong.lean`)."
+    "doc": "21:C19, 21:P4, 32:C6 — the registration root: for `0 < w < 1` the quadratic `wη² − 2η + w = 0` (rational in the paper's `w`, here over `ℝ`) has exactly the roots `(1 ∓ √(1 − w²))/w`; the smaller, `η = (1 − √(1 − w²))/w`, lies in `(0, 1)` and the larger exceeds `1`, so the in-`(0, 1)` root that fixes the resolved fraction `f = 1 − η^a` is unique. (`FRC.Strong.registration_root`, `Theme/Strong.lean`)."
    },
    {
     "name": "FRC.Gravity.interpolant_discriminant",

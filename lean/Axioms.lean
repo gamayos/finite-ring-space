@@ -52,7 +52,10 @@ import FrcMathlib
 #print axioms FRC.Dark.crossover_deep_limit
 #print axioms FRC.Dark.interpolant_discriminant
 #print axioms FRC.Dark.passage_factor
-#print axioms FRC.Dark.passage_reduction
+#print axioms FRC.Dark.passage_decrement
+#print axioms FRC.Dark.passage_law
+#print axioms FRC.Dark.cycle_route
+#print axioms FRC.Dark.finite_law
 #print axioms FRC.Dark.rar_from_count
 #print axioms FRC.Dark.rar_monotone
 #print axioms FRC.Dark.nu_antitone
@@ -1535,6 +1538,10 @@ import FrcMathlib
 #print axioms FRC.AlgebraML.group_law_defect
 #print axioms FRC.DarkML.passage_factor
 #print axioms FRC.DarkML.passage_reduction
+#print axioms FRC.DarkML.passage_decrement
+#print axioms FRC.DarkML.passage_law
+#print axioms FRC.DarkML.cycle_route
+#print axioms FRC.DarkML.finite_law
 #print axioms FRC.DarkML.rar_from_count
 #print axioms FRC.DarkML.rar_monotone
 #print axioms FRC.DarkML.nu_antitone

@@ -3938,7 +3938,7 @@ theorem modular_shadow :
     reduce 1373 343 flag = (0, 343) ∧ reduce 1373 343 (flag * flag * flag * flag) = (0, 0) ∧ reduce 1373 343 (flag * flag) = (0, 686) ∧
     reduce 1373 343 (flag * flag * flag) = (0, 1029) ∧ reduce 1373 343 mass = (1371, 344) := by decide
 
-/-- 00:D2 — `E = hf` in the domain lattice: `[E] = [ħ][T]⁻¹`, the phase count `[E][T][ħ]⁻¹` is neutral, and
+/-- 00:D2, 32:B2 — `E = hf` in the domain lattice: `[E] = [ħ][T]⁻¹`, the phase count `[E][T][ħ]⁻¹` is neutral, and
 `[m] = [E][c]⁻² = [ħ][T]⁻¹[c]⁻²`, so a mass reads the count that a frequency reads. -/
 theorem mass_energy_frequency : energy = hbar * T⁻¹ ∧ energy * T * hbar⁻¹ = 1 ∧ mass = energy * speed⁻¹ * speed⁻¹ ∧
     mass = hbar * T⁻¹ * speed⁻¹ * speed⁻¹ := by decide
@@ -5853,9 +5853,13 @@ theorem exists_order (hp : FRC.Nat.isPrime p) {x : Shell p} (hx : x ≠ 0) : ∃
     ⟨p - 1, Nat.sub_lt Pos.pos (Nat.zero_lt_succ 0), hp1, fermat hp hx⟩
   exact ⟨n, hn, hn0, hxn, fun l hl hl0 hxl => hmin l hl ⟨hl0, hxl⟩⟩
 
+/-- 00:D2, 32:B2 — an element of order `n` has `x ^ k = 1` at every multiple `k` of `n`: a winding of rate zero is invariant
+under the drive. -/
 theorem pow_eq_one_of_dvd {x : Shell p} {n k : Nat} (h : HasOrder x n) : n ∣ k → x ^ k = 1
   | ⟨c, hc⟩ => by rw [hc, pow_mul, h.2.1, one_pow]
 
+/-- 00:D2, 32:B2 — if `x ^ k = 1` for an element of order `n`, then `n` divides `k`: invariance under `k` steps of the drive
+has the order as a divisor of `k`. -/
 theorem dvd_of_pow_eq_one {x : Shell p} {n k : Nat} (h : HasOrder x n) (hk : x ^ k = 1) : n ∣ k := by
   obtain ⟨c, hc⟩ := FRC.Nat.mod_spec n h.1 k
   rw [hc, pow_add, pow_mul, h.2.1, one_pow, one_mul] at hk
@@ -10726,7 +10730,7 @@ theorem p00188 : ∀ {q : Nat} [FRC.Pos q], (2 : Nat) ≤ q → (∀ (x : FRC.Sh
 /-- p00197 — 20:A4, 00:A4. \textbf{Incompleteness of observation}: every observation is a registration by an embedded part (C4, A13) of cardinality $\p<\sqrt\Om$ (A6, B8): every reading identifies two members (25:D1, 5:C2) --- an incomplete projection, complete only at the whole count. No frame sees more: one translation carries each member to each, one affine map each frame to each (A6, 1:C2). Horizon: Z1, Z9. -/
 theorem p00197 : (∀ {Ω o : Nat} [FRC.Pos Ω], o < Ω → ∀ (ρ : FRC.Shell Ω → Nat), (∀ (x : FRC.Shell Ω), ρ x < o) → ∃ x y, x ≠ y ∧ ρ x = ρ y) ∧ (∀ {Ω o : Nat} [FRC.Pos Ω] (ρ : FRC.Shell Ω → Nat), (∀ (x : FRC.Shell Ω), ρ x < o) → (∀ (x y : FRC.Shell Ω), ρ x = ρ y → x = y) → Ω ≤ o) ∧ ∀ {Ω : Nat} [FRC.Pos Ω] (x y : FRC.Shell Ω), ∃ t, x + t = y ∧ ∀ (t' : FRC.Shell Ω), x + t' = y → t' = t :=
   And.intro @FRC.Foundation.observer_part (And.intro @FRC.Foundation.complete_needs_whole (@FRC.Foundation.translation_torsor))
-/-- p21011 — 21:B2, 00:D2. \textbf{Mass is winding rate} ($E=hf$ an identity, by D7 and 10:D6); masslessness $\Leftrightarrow$ drive-invariance (27:C2). -/
+/-- p21011 — 21:B2, 32:B2, 00:D2. \textbf{Mass is winding rate} ($E=hf$ an identity, by D7 and 10:D6); masslessness $\Leftrightarrow$ drive-invariance (27:C2). -/
 theorem p21011 : (FRC.Domain.Lift.energy = FRC.Domain.Lift.hbar * FRC.Domain.Lift.T⁻¹ ∧ FRC.Domain.Lift.energy * FRC.Domain.Lift.T * FRC.Domain.Lift.hbar⁻¹ = (1 : FRC.Domain.Lift) ∧ FRC.Domain.Lift.mass = FRC.Domain.Lift.energy * FRC.Domain.Lift.speed⁻¹ * FRC.Domain.Lift.speed⁻¹ ∧ FRC.Domain.Lift.mass = FRC.Domain.Lift.hbar * FRC.Domain.Lift.T⁻¹ * FRC.Domain.Lift.speed⁻¹ * FRC.Domain.Lift.speed⁻¹) ∧ (∀ {p : Nat} [FRC.Pos p] {x : FRC.Shell p} {n k : Nat}, FRC.Shell.Prime.HasOrder x n → n ∣ k → x ^ k = (1 : FRC.Shell p)) ∧ ∀ {p : Nat} [FRC.Pos p] {x : FRC.Shell p} {n k : Nat}, FRC.Shell.Prime.HasOrder x n → x ^ k = (1 : FRC.Shell p) → n ∣ k :=
   And.intro @FRC.Domain.Lift.mass_energy_frequency (And.intro @FRC.Shell.Prime.pow_eq_one_of_dvd (@FRC.Shell.Prime.dvd_of_pow_eq_one))
 /-- p26038 — 26:F10. The descent is the inverse coordinate map: $a_P:j\mapsto g^{j}$ is the bijection of $C_{P-1}$ onto $\F_P^{\times}$ carrying the time index to its position, and $d_P=\mathrm{dlog}$ its inverse, a cyclic-group coordinate, not the inverse of the multiplicative Fourier transform (B3). -/

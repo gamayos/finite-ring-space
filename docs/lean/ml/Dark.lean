@@ -58,7 +58,7 @@ theorem crossover_limits (t : ℝ) (ht : 0 < t) :
       v ^ 2 = √(G * M / r ^ 2 * a₀) * r → v ^ 4 = G * M * a₀) :=
   FRC.Strong.crossover_limits t ht
 
-/-- 32:C4, 32:C6 — `Strong.crossover_deep_limit`. -/
+/-- 32:C6 — `Strong.crossover_deep_limit`. -/
 theorem crossover_deep_limit :
     Filter.Tendsto (fun t : ℝ => t / (1 - exp (-t))) (nhdsWithin 0 (Set.Ioi 0)) (nhds 1) :=
   FRC.Strong.crossover_deep_limit
@@ -78,11 +78,32 @@ theorem passage_factor (u : ℝ) (hu : 1 ≤ u) :
     exp (-Real.log (u + √(u ^ 2 - 1))) = u - √(u ^ 2 - 1) :=
   FRC.DarkML.passage_factor u hu
 
-/-- 32:C7 — `DarkML.passage_reduction`. -/
-theorem passage_reduction (s : ℝ) (hs : 0 < s) :
-    √(2 * s) ≤ Real.log (exp s + √(exp s ^ 2 - 1)) ∧
-    Real.log (exp s + √(exp s ^ 2 - 1)) ≤ √(2 * s) * exp (s / 2) :=
-  FRC.DarkML.passage_reduction s hs
+/-- 32:C7 — `DarkML.passage_decrement`. -/
+theorem passage_decrement (s : ℝ) (hs : 0 < s) (hs2 : s ≤ 1 / 2) :
+    √(2 * s) ≤ Real.log (1 / (1 - s) + √((1 / (1 - s)) ^ 2 - 1)) ∧
+    Real.log (1 / (1 - s) + √((1 / (1 - s)) ^ 2 - 1)) ≤ √(2 * s) * (1 + s) :=
+  FRC.DarkML.passage_decrement s hs hs2
+
+/-- 32:C7 — `DarkML.passage_law`. -/
+theorem passage_law (s : ℝ) (a : ℕ) (hs : 0 < s) (hs2 : s ≤ 1 / 2) :
+    0 ≤ exp (-(√(2 * s) * a)) - (1 / (1 - s) - √((1 / (1 - s)) ^ 2 - 1)) ^ a ∧
+    exp (-(√(2 * s) * a)) - (1 / (1 - s) - √((1 / (1 - s)) ^ 2 - 1)) ^ a
+      ≤ √(2 * s) * a * s * exp (-(√(2 * s) * a)) :=
+  FRC.DarkML.passage_law s a hs hs2
+
+/-- 32:C7 — `DarkML.cycle_route`. -/
+theorem cycle_route (η : ℝ) (h0 : 0 < η) (h1 : η < 1) (a L : ℕ) (h : a ≤ L) :
+    0 ≤ (η ^ a + η ^ (L - a)) / (1 + η ^ L) - η ^ a ∧
+    (η ^ a + η ^ (L - a)) / (1 + η ^ L) - η ^ a ≤ η ^ (L - a) :=
+  FRC.DarkML.cycle_route η h0 h1 a L h
+
+/-- 32:C7 — `DarkML.finite_law`. -/
+theorem finite_law (s η : ℝ) (a L : ℕ) (hs : 0 < s) (hs2 : s ≤ 1 / 2) (h : a ≤ L)
+    (hη : η = 1 / (1 - s) - √((1 / (1 - s)) ^ 2 - 1)) :
+    -η ^ (L - a) ≤ (1 - (η ^ a + η ^ (L - a)) / (1 + η ^ L)) - (1 - exp (-(√(2 * s) * a))) ∧
+    (1 - (η ^ a + η ^ (L - a)) / (1 + η ^ L)) - (1 - exp (-(√(2 * s) * a))) ≤ √(2 * s) * a * s * exp (-(√(2 * s) * a)) ∧
+    √(2 * s) * a * s * exp (-(√(2 * s) * a)) ≤ s * exp (-1) :=
+  FRC.DarkML.finite_law s η a L hs hs2 h hη
 
 /-- 32:C6, 32:X4 — `DarkML.rar_from_count`. -/
 theorem rar_from_count (x gb gobs : ℝ) (hx : 0 < x) :
@@ -133,9 +154,9 @@ theorem lambda_positive (r S : ℝ) (hr : r ≠ 0) (hS : r ^ 2 = S / π) : 0 < 3
 
 /-- 32:P1 — `DarkML.ez_quarter_brackets`. -/
 theorem ez_quarter_brackets :
-    (1.072 : ℝ) < √(√(√(0.315 * 1.5 ^ 3 + 0.685))) ∧ √(√(√(0.315 * 1.5 ^ 3 + 0.685))) < 1.073 ∧
-    (1.156 : ℝ) < √(√(√(0.315 * 2 ^ 3 + 0.685))) ∧ √(√(√(0.315 * 2 ^ 3 + 0.685))) < 1.158 ∧
-    (1.319 : ℝ) < √(√(√(0.315 * 3 ^ 3 + 0.685))) ∧ √(√(√(0.315 * 3 ^ 3 + 0.685))) < 1.320 :=
+    (1.072 : ℝ) < √(√(√(0.316 * 1.5 ^ 3 + 0.684))) ∧ √(√(√(0.316 * 1.5 ^ 3 + 0.684))) < 1.073 ∧
+    (1.156 : ℝ) < √(√(√(0.316 * 2 ^ 3 + 0.684))) ∧ √(√(√(0.316 * 2 ^ 3 + 0.684))) < 1.158 ∧
+    (1.319 : ℝ) < √(√(√(0.316 * 3 ^ 3 + 0.684))) ∧ √(√(√(0.316 * 3 ^ 3 + 0.684))) < 1.320 :=
   FRC.DarkML.ez_quarter_brackets
 
 /-- 32:P3 — `DarkML.wide_pair_factor`. -/
@@ -197,16 +218,16 @@ def newtons_law := @FRC.LedgerML.p21017
 theorem weak_acceleration_floor : ∀ (c H0 : ℝ), c = (299792458 : ℝ) → H0 = 674e2 / 30856775814913673e6 → 104e-12 < c * H0 / ((2 : ℝ) * Real.pi) ∧ c * H0 / ((2 : ℝ) * Real.pi) < 105e-12 ∧ 0.868 < c * H0 / ((2 : ℝ) * Real.pi) / 12e-11 ∧ c * H0 / ((2 : ℝ) * Real.pi) / 12e-11 < 0.870 ∧ 0.65 < (12e-11 - c * H0 / ((2 : ℝ) * Real.pi)) / 24e-12 ∧ (12e-11 - c * H0 / ((2 : ℝ) * Real.pi)) / 24e-12 < 0.67 :=
   @FRC.LedgerML.p21052
 /-- 32:C4 (p32019) — The deep regime: for every count ratio $x$ the crossover gives $\sqrt{\gb\az}<\gobs<(1+\sqrt{x})\sqrt{\gb\az}$ [chart], the geometric mean \eqref{eq:spectral} for small $x$. The registered force is an amplitude and the conserved flux a count, and the mean force of a link stays Newtonian at every noise level. -/
-theorem deep_regime_geometric_mean : (∀ (t : ℝ), (0 : ℝ) < t → (1 : ℝ) < t / ((1 : ℝ) - Real.exp (-t)) ∧ t / ((1 : ℝ) - Real.exp (-t)) < (1 : ℝ) + t) ∧ Filter.Tendsto (fun t => t / ((1 : ℝ) - Real.exp (-t))) (nhdsWithin (0 : ℝ) (Set.Ioi (0 : ℝ))) (nhds (1 : ℝ)) ∧ ∀ (f : ℝ → ℝ) (χ : ℝ), (∀ (T : ℝ), f (-T) = -f T) → HasDerivAt f χ (0 : ℝ) → χ ≠ (0 : ℝ) → Filter.Tendsto (fun T => f T / (χ * T)) (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds (1 : ℝ)) :=
+theorem deep_regime_geometric_mean : (∀ (t : ℝ), (0 : ℝ) < t → (1 : ℝ) < t / ((1 : ℝ) - Real.exp (-t)) ∧ t / ((1 : ℝ) - Real.exp (-t)) < (1 : ℝ) + t) ∧ ∀ (f : ℝ → ℝ) (χ : ℝ), (∀ (T : ℝ), f (-T) = -f T) → HasDerivAt f χ (0 : ℝ) → χ ≠ (0 : ℝ) → Filter.Tendsto (fun T => f T / (χ * T)) (nhdsWithin (0 : ℝ) {(0 : ℝ)}ᶜ) (nhds (1 : ℝ)) :=
   @FRC.LedgerML.p32019
 /-- 32:C5 (p32020) — Flat rotation curves and the baryonic Tully--Fisher relation $v^{4}=GM\az$ [chart]. -/
 theorem flat_rotation_curves_btfr : ∀ (t : ℝ), (0 : ℝ) < t → (0 : ℝ) < (1 : ℝ) - Real.exp (-t) ∧ (1 : ℝ) ≤ t / ((1 : ℝ) - Real.exp (-t)) ∧ (t ≤ (1 : ℝ) → t / ((1 : ℝ) - Real.exp (-t)) ≤ (1 : ℝ) / ((1 : ℝ) - (3 : ℝ) * t / (4 : ℝ))) ∧ ∀ (G M r a₀ v : ℝ), (0 : ℝ) < r → (0 : ℝ) ≤ G * M → (0 : ℝ) ≤ a₀ → v ^ (2 : ℕ) = √(G * M / r ^ (2 : ℕ) * a₀) * r → v ^ (4 : ℕ) = G * M * a₀ :=
   @FRC.LedgerML.p32020
-/-- 32:C6 (p21064) — The registration crossover: the masking event of the killed walk has the weight $q$ of \eqref{eq:exactfp}, a framed rational read on a shell where $U_{L-1}(1/w)$ is a unit. The resolved fraction is $f=1-q$, and the window attributes the flux $\gb/f$ to its registered chronons. -/
+/-- 32:C6 (p21064) — The registration crossover: the masking event of the killed walk has the weight $q$ of \eqref{eq:exactfp}, a framed rational read on a shell where $U_{L-1}(1/w)$ is a unit. The resolved fraction is $f=1-q$. The orbit is the registered sequence under the two-shift law of the gravity paper, so over a window the matter has the inertia $fm$ and the registered acceleration $\gb/f$. -/
 theorem registration_crossover_exact : (∀ (w : ℝ), (0 : ℝ) < w → w < (1 : ℝ) → w * (((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w) ^ (2 : ℕ) - (2 : ℝ) * (((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w) + w = (0 : ℝ) ∧ (0 : ℝ) < ((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w ∧ ((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w < (1 : ℝ) ∧ (1 : ℝ) < ((1 : ℝ) + √((1 : ℝ) - w ^ (2 : ℕ))) / w ∧ ∀ (x : ℝ), w * x ^ (2 : ℕ) - (2 : ℝ) * x + w = (0 : ℝ) → x = ((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w ∨ x = ((1 : ℝ) + √((1 : ℝ) - w ^ (2 : ℕ))) / w) ∧ (∀ (t : ℝ), (0 : ℝ) < t → (0 : ℝ) < (1 : ℝ) - Real.exp (-t) ∧ (1 : ℝ) ≤ t / ((1 : ℝ) - Real.exp (-t)) ∧ (t ≤ (1 : ℝ) → t / ((1 : ℝ) - Real.exp (-t)) ≤ (1 : ℝ) / ((1 : ℝ) - (3 : ℝ) * t / (4 : ℝ))) ∧ ∀ (G M r a₀ v : ℝ), (0 : ℝ) < r → (0 : ℝ) ≤ G * M → (0 : ℝ) ≤ a₀ → v ^ (2 : ℕ) = √(G * M / r ^ (2 : ℕ) * a₀) * r → v ^ (4 : ℕ) = G * M * a₀) ∧ Filter.Tendsto (fun t => t / ((1 : ℝ) - Real.exp (-t))) (nhdsWithin (0 : ℝ) (Set.Ioi (0 : ℝ))) (nhds (1 : ℝ)) :=
   @FRC.LedgerML.p21064
-/-- 32:C7 (p32022) — The masking weight on a cycle of $L$ steps is $q$ of \eqref{eq:exactfp}. For the root $\eta$ below one it is $\eta^{a}$ up to the term of the long route, and in the scaling regime $f=1-e^{-\sqrt{x}}$ [chart]. -/
-theorem finite_cycle_first_passage : (∀ (u : ℝ), (1 : ℝ) ≤ u → ((1 : ℝ) - √((1 : ℝ) - ((1 : ℝ) / u) ^ (2 : ℕ))) / ((1 : ℝ) / u) = u - √(u ^ (2 : ℕ) - (1 : ℝ)) ∧ (u - √(u ^ (2 : ℕ) - (1 : ℝ))) * (u + √(u ^ (2 : ℕ) - (1 : ℝ))) = (1 : ℝ) ∧ Real.exp (-Real.log (u + √(u ^ (2 : ℕ) - (1 : ℝ)))) = u - √(u ^ (2 : ℕ) - (1 : ℝ))) ∧ ∀ (s : ℝ), (0 : ℝ) < s → √((2 : ℝ) * s) ≤ Real.log (Real.exp s + √(Real.exp s ^ (2 : ℕ) - (1 : ℝ))) ∧ Real.log (Real.exp s + √(Real.exp s ^ (2 : ℕ) - (1 : ℝ))) ≤ √((2 : ℝ) * s) * Real.exp (s / (2 : ℝ)) :=
+/-- 32:C7 (p32022) — The masking weight on a cycle of $L$ steps is $q$ of \eqref{eq:exactfp}, the one solution of its recurrence where $U_{L-1}(1/w)$ is a unit. For $0<s\le\tfrac12$, $a\le L$ and $2sa^{2}=x$ the resolved fraction obeys the finite law \eqref{eq:finitelaw}: it lies within $\eta^{L-a}$ below and $s/e$ above $1-e^{-\sqrt{x}}$ [chart]. -/
+theorem finite_cycle_first_passage : (∀ (u : ℝ), (1 : ℝ) ≤ u → ((1 : ℝ) - √((1 : ℝ) - ((1 : ℝ) / u) ^ (2 : ℕ))) / ((1 : ℝ) / u) = u - √(u ^ (2 : ℕ) - (1 : ℝ)) ∧ (u - √(u ^ (2 : ℕ) - (1 : ℝ))) * (u + √(u ^ (2 : ℕ) - (1 : ℝ))) = (1 : ℝ) ∧ Real.exp (-Real.log (u + √(u ^ (2 : ℕ) - (1 : ℝ)))) = u - √(u ^ (2 : ℕ) - (1 : ℝ))) ∧ (∀ (s : ℝ), (0 : ℝ) < s → s ≤ (1 / 2 : ℝ) → √((2 : ℝ) * s) ≤ Real.log ((1 : ℝ) / ((1 : ℝ) - s) + √(((1 : ℝ) / ((1 : ℝ) - s)) ^ (2 : ℕ) - (1 : ℝ))) ∧ Real.log ((1 : ℝ) / ((1 : ℝ) - s) + √(((1 : ℝ) / ((1 : ℝ) - s)) ^ (2 : ℕ) - (1 : ℝ))) ≤ √((2 : ℝ) * s) * ((1 : ℝ) + s)) ∧ (∀ (s : ℝ) (a : ℕ), (0 : ℝ) < s → s ≤ (1 / 2 : ℝ) → (0 : ℝ) ≤ Real.exp (-(√((2 : ℝ) * s) * ↑a)) - ((1 : ℝ) / ((1 : ℝ) - s) - √(((1 : ℝ) / ((1 : ℝ) - s)) ^ (2 : ℕ) - (1 : ℝ))) ^ a ∧ Real.exp (-(√((2 : ℝ) * s) * ↑a)) - ((1 : ℝ) / ((1 : ℝ) - s) - √(((1 : ℝ) / ((1 : ℝ) - s)) ^ (2 : ℕ) - (1 : ℝ))) ^ a ≤ √((2 : ℝ) * s) * ↑a * s * Real.exp (-(√((2 : ℝ) * s) * ↑a))) ∧ (∀ (η : ℝ), (0 : ℝ) < η → η < (1 : ℝ) → ∀ (a L : ℕ), a ≤ L → (0 : ℝ) ≤ (η ^ a + η ^ (L - a)) / ((1 : ℝ) + η ^ L) - η ^ a ∧ (η ^ a + η ^ (L - a)) / ((1 : ℝ) + η ^ L) - η ^ a ≤ η ^ (L - a)) ∧ ∀ (s η : ℝ) (a L : ℕ), (0 : ℝ) < s → s ≤ (1 / 2 : ℝ) → a ≤ L → η = (1 : ℝ) / ((1 : ℝ) - s) - √(((1 : ℝ) / ((1 : ℝ) - s)) ^ (2 : ℕ) - (1 : ℝ)) → -η ^ (L - a) ≤ (1 : ℝ) - (η ^ a + η ^ (L - a)) / ((1 : ℝ) + η ^ L) - ((1 : ℝ) - Real.exp (-(√((2 : ℝ) * s) * ↑a))) ∧ (1 : ℝ) - (η ^ a + η ^ (L - a)) / ((1 : ℝ) + η ^ L) - ((1 : ℝ) - Real.exp (-(√((2 : ℝ) * s) * ↑a))) ≤ √((2 : ℝ) * s) * ↑a * s * Real.exp (-(√((2 : ℝ) * s) * ↑a)) ∧ √((2 : ℝ) * s) * ↑a * s * Real.exp (-(√((2 : ℝ) * s) * ↑a)) ≤ s * Real.exp (-1 : ℝ) :=
   @FRC.LedgerML.p32022
 /-- 32:C8 (p32023) — The intrinsic-scatter relation \eqref{eq:scatter} [chart] is first-order in the spread. For $\delta\alpha\le3.5^{\circ}$ and $u=\tan\alpha\tan\delta\alpha$ below $0.16$, two phases scatter by the spread times $2\tan\alpha/\ln10$ within $1\%$ [approx]. The coefficient rises as $x^{-1/4}$ in the deep regime. For phases on a shell where $\cos\alpha\cos\delta$, $1+u$ and $1-u$ are units, the accelerations at $\alpha\pm\delta$ have the exact ratio $((1+u)/(1-u))^{2}$. -/
 theorem intrinsic_scatter_relation : ∀ (x y : ℝ), (0 : ℝ) < x → x < y → (1 : ℝ) / (Real.exp √y - (1 : ℝ)) < (1 : ℝ) / (Real.exp √x - (1 : ℝ)) ∧ (x ≤ (1 : ℝ) → ((1 : ℝ) - √x) / √x ≤ (1 : ℝ) / (Real.exp √x - (1 : ℝ)) ∧ (1 : ℝ) / (Real.exp √x - (1 : ℝ)) < (1 : ℝ) / √x) :=
@@ -217,7 +238,7 @@ theorem law_of_the_pair : (∀ (m₁ m₂ ν₁ ν₂ : ℝ), (0 : ℝ) < m₁ �
 set_option linter.defProp false in
 /-- 32:C10 (p32050) — The enhancement of a cluster is sourced by the surface densities weighted by $w_c$ [chart], so the shocked gas of a merger leaves it. The registered surface density adds the Newtonian part of all baryons, and \eqref{eq:peak} is the condition that it is larger at the galaxies than at the gas peak [chart]. -/
 def cluster_lensing_offset := @FRC.LedgerML.p32050
-/-- 32:C11 (p32026) — The cosmological constant $\Lambda\ell_P^{2}=3\pi/\dS$ [chart]: positive, of order $1/\Om$ in Planck units, and constant, with $w_\Lambda=-1$. It is no sum over modes, and no cancellation of $120$ orders arises. -/
+/-- 32:C11 (p32026) — The cosmological constant $\Lambda\ell_P^{2}=3\pi/\dS$: positive, of order $1/\Om$ in Planck units [chart], and constant, with $w_\Lambda=-1$. It is no sum over modes, and no cancellation of $120$ orders arises. -/
 theorem cosmological_constant_positive : (∀ (r S : ℝ), r ≠ (0 : ℝ) → r ^ (2 : ℕ) = S / Real.pi → (0 : ℝ) < (3 : ℝ) / r ^ (2 : ℕ) ∧ (3 : ℝ) / r ^ (2 : ℕ) * S = (3 : ℝ) * Real.pi) ∧ ∀ (x y z : ℝ), ((x + (1 : ℝ)) ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) / (2 : ℝ) - (x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) / (2 : ℝ) + (((x - (1 : ℝ)) ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) / (2 : ℝ) - (x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) / (2 : ℝ)) + ((x ^ (2 : ℕ) + (y + (1 : ℝ)) ^ (2 : ℕ) + z ^ (2 : ℕ)) / (2 : ℝ) - (x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) / (2 : ℝ)) + ((x ^ (2 : ℕ) + (y - (1 : ℝ)) ^ (2 : ℕ) + z ^ (2 : ℕ)) / (2 : ℝ) - (x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) / (2 : ℝ)) + ((x ^ (2 : ℕ) + y ^ (2 : ℕ) + (z + (1 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ) - (x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) / (2 : ℝ)) + ((x ^ (2 : ℕ) + y ^ (2 : ℕ) + (z - (1 : ℝ)) ^ (2 : ℕ)) / (2 : ℝ) - (x ^ (2 : ℕ) + y ^ (2 : ℕ) + z ^ (2 : ℕ)) / (2 : ℝ)) = (3 : ℝ) :=
   @FRC.LedgerML.p32026
 /-- 32:C12 (p32034) — The coherent amplitude addition \eqref{eq:cohsum} of mutually coherent components boosts the registered amplitude by $\sqrt{N_{\mathrm{eff}}}$, with $N_{\mathrm{eff}}$ between $1$ and the number of components. On the $K$-band population of X-ray clusters $N_{\mathrm{eff}}$ rises outward where the residual falls: the addition does not supply the cluster-core residual [chart]. -/
@@ -229,7 +250,7 @@ theorem acceleration_scale_coherence_threshold : (∀ (c H0 : ℝ), c = (2997924
 /-- 32:X3 (p32029) — \textbf{Flat rotation curves and the baryonic Tully--Fisher relation} $v^{4}=GM\az$ are the geometric mean $\sqrt{\gb\az}$ of the deep regime [chart]. -/
 theorem rotation_curves_geometric_mean : ∀ (t : ℝ), (0 : ℝ) < t → (0 : ℝ) < (1 : ℝ) - Real.exp (-t) ∧ (1 : ℝ) ≤ t / ((1 : ℝ) - Real.exp (-t)) ∧ (t ≤ (1 : ℝ) → t / ((1 : ℝ) - Real.exp (-t)) ≤ (1 : ℝ) / ((1 : ℝ) - (3 : ℝ) * t / (4 : ℝ))) ∧ ∀ (G M r a₀ v : ℝ), (0 : ℝ) < r → (0 : ℝ) ≤ G * M → (0 : ℝ) ≤ a₀ → v ^ (2 : ℕ) = √(G * M / r ^ (2 : ℕ) * a₀) * r → v ^ (4 : ℕ) = G * M * a₀ :=
   @FRC.LedgerML.p32029
-/-- 32:X4 (p32030) — \textbf{The radial acceleration relation has no fitted function}: $\gobs=\gb/(1-e^{-\sqrt{\gb/\az}})$ [chart] is the registration crossover, given the amplitude barrier B8 and the sampling clause A8. The fit of the relation adopted this function at a fitted scale. -/
+/-- 32:X4 (p32030) — \textbf{The radial acceleration relation has no fitted function}: $\gobs=\gb/(1-e^{-\sqrt{\gb/\az}})$ [chart] is the registration crossover at the floor of C2, given the amplitude barrier B8 and the sampling clause A8. The fit of the relation adopted this function at a fitted scale. -/
 theorem radial_acceleration_no_fit : (∀ (w : ℝ), (0 : ℝ) < w → w < (1 : ℝ) → w * (((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w) ^ (2 : ℕ) - (2 : ℝ) * (((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w) + w = (0 : ℝ) ∧ (0 : ℝ) < ((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w ∧ ((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w < (1 : ℝ) ∧ (1 : ℝ) < ((1 : ℝ) + √((1 : ℝ) - w ^ (2 : ℕ))) / w ∧ ∀ (x : ℝ), w * x ^ (2 : ℕ) - (2 : ℝ) * x + w = (0 : ℝ) → x = ((1 : ℝ) - √((1 : ℝ) - w ^ (2 : ℕ))) / w ∨ x = ((1 : ℝ) + √((1 : ℝ) - w ^ (2 : ℕ))) / w) ∧ (1.11966 < (1 : ℝ) / ((1 : ℝ) - Real.exp (-√(5 : ℝ))) ∧ (1 : ℝ) / ((1 : ℝ) - Real.exp (-√(5 : ℝ))) < 1.11967 ∧ 1.17082 < (1 / 2 : ℝ) + √((1 / 4 : ℝ) + (1 / 5 : ℝ)) ∧ (1 / 2 : ℝ) + √((1 / 4 : ℝ) + (1 / 5 : ℝ)) < 1.17083 ∧ 511e-4 < (1 / 2 : ℝ) + √((1 / 4 : ℝ) + (1 / 5 : ℝ)) - (1 : ℝ) / ((1 : ℝ) - Real.exp (-√(5 : ℝ))) ∧ (1 / 2 : ℝ) + √((1 / 4 : ℝ) + (1 / 5 : ℝ)) - (1 : ℝ) / ((1 : ℝ) - Real.exp (-√(5 : ℝ))) < 512e-4) ∧ ∀ (x gb gobs : ℝ), (0 : ℝ) < x → (0 : ℝ) < (1 : ℝ) - Real.exp (-√x) ∧ (((1 : ℝ) - Real.exp (-√x)) * gobs = gb ↔ gobs = gb / ((1 : ℝ) - Real.exp (-√x))) ∧ Real.sin (Real.arcsin √(Real.exp (-√x))) ^ (2 : ℕ) = Real.exp (-√x) ∧ Real.cos (Real.arcsin √(Real.exp (-√x))) ^ (2 : ℕ) = (1 : ℝ) - Real.exp (-√x) :=
   @FRC.LedgerML.p32030
 /-- 32:X5 (p32031) — \textbf{The form of the intrinsic scatter}: to first order the scatter is the spread of the collective phase times the coefficient of C8, which rises as $x^{-1/4}$ in the deep regime [chart]. On the quoted errors $0.04$\,dex at $x=1$ corresponds to a spread of $3.5^{\circ}$ [approx], and the SPARC bins do not test the form. -/
@@ -247,8 +268,8 @@ theorem dark_scales_coincide : (∀ (c H0 : ℝ), c = (299792458 : ℝ) → H0 =
 /-- 32:X11 (p32037) — \textbf{The galactic discrepancy needs no second component}: the registered acceleration is a strictly increasing function of the baryonic acceleration at the one global $\az$ [chart], so one baryonic acceleration corresponds to each registered one. The absence of a dark particle is the commitment of B1, which P6 tests. -/
 theorem dark_sector_no_particle : StrictMonoOn (fun x => x / ((1 : ℝ) - Real.exp (-√x))) (Set.Ioi (0 : ℝ)) :=
   @FRC.LedgerML.p32037
-/-- 32:P1 (p32038) — The redshift law $\az(z)=cH(z)/2\pi$ [chart]: the transition and the Tully--Fisher zero-point follow the expansion rate, $v_{\mathrm{flat}}\propto E(z)^{1/4}$. Falsifier: a transition at redshift away from $cH(z)/2\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34\%$ above the floor; a baryonic Tully--Fisher zero point does not evolve; decompositions at redshift $2$ imply the local scale: three tensions. -/
-theorem redshift_law : (∀ (c G M : ℝ) (H a v : ℝ → ℝ) (z : ℝ), (0 : ℝ) < c → (0 : ℝ) < G → (0 : ℝ) < M → (0 : ℝ) < H (0 : ℝ) → (0 : ℝ) < H z → (∀ (z : ℝ), a z = c * H z / ((2 : ℝ) * Real.pi)) → (0 : ℝ) < v (0 : ℝ) → (0 : ℝ) < v z → (∀ (z : ℝ), v z ^ (4 : ℕ) = G * M * a z) → a z / a (0 : ℝ) = H z / H (0 : ℝ) ∧ v z / v (0 : ℝ) = (H z / H (0 : ℝ)) ^ (1 / 4 : ℝ)) ∧ 1.072 < √√√(0.315 * 1.5 ^ (3 : ℕ) + 0.685) ∧ √√√(0.315 * 1.5 ^ (3 : ℕ) + 0.685) < 1.073 ∧ 1.156 < √√√(0.315 * (2 : ℝ) ^ (3 : ℕ) + 0.685) ∧ √√√(0.315 * (2 : ℝ) ^ (3 : ℕ) + 0.685) < 1.158 ∧ 1.319 < √√√(0.315 * (3 : ℝ) ^ (3 : ℕ) + 0.685) ∧ √√√(0.315 * (3 : ℝ) ^ (3 : ℕ) + 0.685) < 1.320 :=
+/-- 32:P1 (p32038) — The redshift law $\az(z)=cH(z)/2\pi$: the transition and the Tully--Fisher zero-point follow the expansion rate, $v_{\mathrm{flat}}\propto E(z)^{1/4}$ [chart]. Falsifier: a transition at redshift away from $cH(z)/2\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34\%$ above the floor; a baryonic Tully--Fisher zero point does not evolve; decompositions at redshift $2$ imply the local scale: three tensions. -/
+theorem redshift_law : (∀ (c G M : ℝ) (H a v : ℝ → ℝ) (z : ℝ), (0 : ℝ) < c → (0 : ℝ) < G → (0 : ℝ) < M → (0 : ℝ) < H (0 : ℝ) → (0 : ℝ) < H z → (∀ (z : ℝ), a z = c * H z / ((2 : ℝ) * Real.pi)) → (0 : ℝ) < v (0 : ℝ) → (0 : ℝ) < v z → (∀ (z : ℝ), v z ^ (4 : ℕ) = G * M * a z) → a z / a (0 : ℝ) = H z / H (0 : ℝ) ∧ v z / v (0 : ℝ) = (H z / H (0 : ℝ)) ^ (1 / 4 : ℝ)) ∧ 1.072 < √√√(0.316 * 1.5 ^ (3 : ℕ) + 0.684) ∧ √√√(0.316 * 1.5 ^ (3 : ℕ) + 0.684) < 1.073 ∧ 1.156 < √√√(0.316 * (2 : ℝ) ^ (3 : ℕ) + 0.684) ∧ √√√(0.316 * (2 : ℝ) ^ (3 : ℕ) + 0.684) < 1.158 ∧ 1.319 < √√√(0.316 * (3 : ℝ) ^ (3 : ℕ) + 0.684) ∧ √√√(0.316 * (3 : ℝ) ^ (3 : ℕ) + 0.684) < 1.320 :=
   @FRC.LedgerML.p32038
 /-- 32:P2 (p32039) — The scatter has the two-variable form of C8: zero at zero spread, and rising with the coefficient at fixed spread [chart]. Falsifier: at spreads measured independently, a scatter that does not follow the coefficient of C8. Confrontation: not tested; the SPARC bins neither confirm nor reject one spread [approx]. -/
 theorem scatter_two_variable_form : ∀ (x y : ℝ), (0 : ℝ) < x → x < y → (1 : ℝ) / (Real.exp √y - (1 : ℝ)) < (1 : ℝ) / (Real.exp √x - (1 : ℝ)) ∧ (x ≤ (1 : ℝ) → ((1 : ℝ) - √x) / √x ≤ (1 : ℝ) / (Real.exp √x - (1 : ℝ)) ∧ (1 : ℝ) / (Real.exp √x - (1 : ℝ)) < (1 : ℝ) / √x) :=

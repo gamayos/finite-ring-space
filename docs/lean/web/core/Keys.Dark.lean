@@ -4349,7 +4349,10 @@ modulo a hypothesis) or a structural induction, and no axiom enters.
   every step (`passage_step`, `line_passage`), and so does the two-image sum `f^{·} + f^{N−·}` on the cycle `C_N`
   (`cycle_passage`): divided by `1 + f^N` it is the exact escape transform with the absorbing point at distance
   `a` one way and `N − a` the other, the second image the wrap correction. Two distinct roots of the quadratic have
-  `z(f + g) = 2` and `fg = 1` (`passage_vieta`): the second root is `1/f`, the long route round the cycle.
+  `z(f + g) = 2` and `fg = 1` (`passage_vieta`): the second root is `1/f`, the long route round the cycle. A solution
+  of the step relation that vanishes at the barrier vanishes at every step where `U_{L−1}(1/w)` is no zero divisor
+  (`passage_unique`): the masking weight is the one solution. The inertia `f m` under the force `m g` has the
+  acceleration `g/f` (`inertia_count`, 32:X4).
 * **The deep regime (32:C4, C5, X3).** `s² = GMa₀` and `v² = s` give `v⁴ = GMa₀` (`tully_fisher`): the baryonic
   Tully–Fisher relation as a ring identity of the amplitude reading.
 * **The amplitude identity (32:C3).** `N(a + b) + N(a − b) = 2N(a) + 2N(b)` (`parallelogram`); `n` copies of one
@@ -4440,6 +4443,50 @@ theorem passage_vieta {κ : Nat} {g0 : Shell p} (F : Frame p κ g0) (z f g : She
       have := eq_neg_of_add_eq_zero h
       rw [this, neg_neg]
     exact e1.symm
+
+/-- 32:C7 — the masking weight is the one solution. Let `W` be the sequence with `W 0 = 0`, `W 1 = 1` and
+`W (k+2) = t W (k+1) − W k` (with `t = 2/w` it is `W k = U_{k−1}(1/w)`). A sequence `h` that satisfies the step
+relation `h (k+2) = t h (k+1) − h k` up to the step `L` and vanishes at both ends, `h 0 = 0 = h L` (the one barrier
+point of the cycle of `L` steps), vanishes at every step where `W L` is no zero divisor. Two solutions of the step
+relation with one value at the barrier differ by such an `h`: the solution is unique where `U_{L−1}(1/w)` is a unit. -/
+theorem passage_unique (t : Shell p) (h W : Nat → Shell p) (L : Nat)
+    (hW0 : W 0 = 0) (hW1 : W 1 = 1) (hW : ∀ k, W (k + 2) = t * W (k + 1) + -(W k))
+    (hh : ∀ k, k + 2 ≤ L → h (k + 2) = t * h (k + 1) + -(h k))
+    (h0 : h 0 = 0) (hL : h L = 0) (hu : ∀ c : Shell p, c * W L = 0 → c = 0) :
+    ∀ k, k ≤ L → h k = 0 := by
+  have key : ∀ k, (k ≤ L → h k = h 1 * W k) ∧ (k + 1 ≤ L → h (k + 1) = h 1 * W (k + 1)) := by
+    intro k
+    induction k with
+    | zero =>
+      refine ⟨fun _ => ?_, fun _ => ?_⟩
+      · rw [h0, hW0, mul_zero]
+      · rw [hW1, Shell.mul_one]
+    | succ k ih =>
+      refine ⟨ih.2, fun hk => ?_⟩
+      have e1 := ih.1 (Nat.le_of_succ_le (Nat.le_of_succ_le hk))
+      have e2 := ih.2 (Nat.le_of_succ_le hk)
+      have e : t * (h 1 * W (k + 1)) + -(h 1 * W k) = h 1 * (t * W (k + 1) + -(W k)) :=
+        RE.sound (look [t, h 1, W (k + 1), W k])
+          (.add (.mul (.var 0) (.mul (.var 1) (.var 2))) (.neg (.mul (.var 1) (.var 3))))
+          (.mul (.var 1) (.add (.mul (.var 0) (.var 2)) (.neg (.var 3)))) (by decide +kernel)
+      rw [hh k hk, e2, e1, e, hW k]
+  have h1 : h 1 = 0 := by
+    cases L with
+    | zero => exact hu (h 1) (by rw [hW0, mul_zero])
+    | succ n => exact hu (h 1) (by rw [← (key (n + 1)).1 (Nat.le_refl _)]; exact hL)
+  intro k hk
+  rw [(key k).1 hk, h1, zero_mul]
+
+/-- 32:X4 — the count of the registered inertia: if the inertia `f m` with the acceleration `a` balances the
+force `m g` on the mass `m ≠ 0`, then `f a = g`: the registered acceleration is the flux over the resolved fraction. -/
+theorem inertia_count {κ : Nat} {g0 : Shell p} (F : Frame p κ g0) (f m a g : Shell p) (hm : m ≠ 0)
+    (h : f * m * a + -(m * g) = 0) : f * a + -g = 0 := by
+  have e : m * (f * a + -g) = f * m * a + -(m * g) :=
+    RE.sound (look [f, m, a, g]) (.mul (.var 1) (.add (.mul (.var 0) (.var 2)) (.neg (.var 3))))
+      (.add (.mul (.mul (.var 0) (.var 1)) (.var 2)) (.neg (.mul (.var 1) (.var 3)))) (by decide +kernel)
+  rcases F.mul_eq_zero (e.trans h) with h' | h'
+  · exact absurd h' hm
+  · exact h'
 
 /-! ## The deep regime and Tully–Fisher (32:C4, C5, X3) -/
 
@@ -4597,6 +4644,17 @@ theorem laplacian_count (x y z : Shell p) :
           (.add (.add (.add .one .one) (.add .one .one)) (.add .one .one)))
     (by decide +kernel)
 
+/-- 32:C11 — the cosmological constant as a congruence of the shell: with `S ℓ² = π r²` (the capacity is the entropy of the horizon of
+radius `r`, in units of the Planck length `ℓ`) and `Λ r² = 3` (the cosmological constant of that horizon), `Λ ℓ² S = 3π`.
+The constants `S`, `ℓ`, `r`, `Λ` are the Carrier's and `π` is the Subject's half-period. Division-free. -/
+theorem lambda_congruence (lam l r S pi : Shell p) (hS : S * (l * l) + -(pi * (r * r)) = 0) (hL : lam * (r * r) + -(1 + 1 + 1) = 0) :
+    lam * (l * l) * S = (1 + 1 + 1) * pi :=
+  red2 (RE.sound (look [lam, l, r, S, pi]) (.mul (.mul (.var 0) (.mul (.var 1) (.var 1))) (.var 3))
+    (.add (.add (.mul (.add (.add .one .one) .one) (.var 4))
+                (.mul (.add (.mul (.var 3) (.mul (.var 1) (.var 1))) (.neg (.mul (.var 4) (.mul (.var 2) (.var 2))))) (.var 0)))
+          (.mul (.add (.mul (.var 0) (.mul (.var 2) (.var 2))) (.neg (.add (.add .one .one) .one))) (.var 4)))
+    (by decide +kernel)) hS hL
+
 /-! ## The exact law of the scatter (32:C8, X5, P2) -/
 
 /-- 32:C8 — the composition of two phases on the shell: for `(c₁, s₁)` and `(c₂, s₂)` with `c² + s² = 1`, the composed
@@ -4664,24 +4722,24 @@ theorem p32019 : (∀ {p : Nat} [FRC.Pos p] (G M a r v s : FRC.Shell p), s * s +
 /-- p32020 — 32:C5. Flat rotation curves and the baryonic Tully--Fisher relation $v^{4}=GM\az$ [chart]. -/
 theorem p32020 : ∀ {p : Nat} [FRC.Pos p] (G M a r v s : FRC.Shell p), s * s + -(G * M * a) = (0 : FRC.Shell p) → v * v + -s = (0 : FRC.Shell p) → v * v * v * v = G * M * a :=
   @FRC.Dark.tully_fisher
-/-- p32022 — 32:C7. The masking weight on a cycle of $L$ steps is $q$ of \eqref{eq:exactfp}. For the root $\eta$ below one it is $\eta^{a}$ up to the term of the long route, and in the scaling regime $f=1-e^{-\sqrt{x}}$ [chart]. -/
-theorem p32022 : (∀ {p : Nat} [FRC.Pos p] (z f t : FRC.Shell p), z * (f * f + (1 : FRC.Shell p)) + -(f + f) = (0 : FRC.Shell p) → z * (t + t * f * f) = t * f + t * f) ∧ (∀ {p : Nat} [FRC.Pos p] (z f : FRC.Shell p), z * (f * f + (1 : FRC.Shell p)) + -(f + f) = (0 : FRC.Shell p) → ∀ (k : Nat), z * (f ^ k + f ^ (k + (2 : Nat))) = f ^ (k + (1 : Nat)) + f ^ (k + (1 : Nat))) ∧ (∀ {p : Nat} [FRC.Pos p] (z f : FRC.Shell p), z * (f * f + (1 : FRC.Shell p)) + -(f + f) = (0 : FRC.Shell p) → ∀ (k j : Nat), z * (f ^ k + f ^ (j + (2 : Nat)) + (f ^ (k + (2 : Nat)) + f ^ j)) = f ^ (k + (1 : Nat)) + f ^ (j + (1 : Nat)) + (f ^ (k + (1 : Nat)) + f ^ (j + (1 : Nat)))) ∧ ∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g0 : FRC.Shell p}, FRC.Shell.Frame p κ g0 → ∀ (z f g : FRC.Shell p), z ≠ (0 : FRC.Shell p) → f + -g ≠ (0 : FRC.Shell p) → z * (f * f + (1 : FRC.Shell p)) + -(f + f) = (0 : FRC.Shell p) → z * (g * g + (1 : FRC.Shell p)) + -(g + g) = (0 : FRC.Shell p) → z * (f + g) + -((1 : FRC.Shell p) + (1 : FRC.Shell p)) = (0 : FRC.Shell p) ∧ f * g = (1 : FRC.Shell p) :=
-  And.intro @FRC.Dark.passage_step (And.intro @FRC.Dark.line_passage (And.intro @FRC.Dark.cycle_passage (@FRC.Dark.passage_vieta)))
+/-- p32022 — 32:C7. The masking weight on a cycle of $L$ steps is $q$ of \eqref{eq:exactfp}, the one solution of its recurrence where $U_{L-1}(1/w)$ is a unit. For $0<s\le\tfrac12$, $a\le L$ and $2sa^{2}=x$ the resolved fraction obeys the finite law \eqref{eq:finitelaw}: it lies within $\eta^{L-a}$ below and $s/e$ above $1-e^{-\sqrt{x}}$ [chart]. -/
+theorem p32022 : (∀ {p : Nat} [FRC.Pos p] (z f t : FRC.Shell p), z * (f * f + (1 : FRC.Shell p)) + -(f + f) = (0 : FRC.Shell p) → z * (t + t * f * f) = t * f + t * f) ∧ (∀ {p : Nat} [FRC.Pos p] (z f : FRC.Shell p), z * (f * f + (1 : FRC.Shell p)) + -(f + f) = (0 : FRC.Shell p) → ∀ (k : Nat), z * (f ^ k + f ^ (k + (2 : Nat))) = f ^ (k + (1 : Nat)) + f ^ (k + (1 : Nat))) ∧ (∀ {p : Nat} [FRC.Pos p] (z f : FRC.Shell p), z * (f * f + (1 : FRC.Shell p)) + -(f + f) = (0 : FRC.Shell p) → ∀ (k j : Nat), z * (f ^ k + f ^ (j + (2 : Nat)) + (f ^ (k + (2 : Nat)) + f ^ j)) = f ^ (k + (1 : Nat)) + f ^ (j + (1 : Nat)) + (f ^ (k + (1 : Nat)) + f ^ (j + (1 : Nat)))) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g0 : FRC.Shell p}, FRC.Shell.Frame p κ g0 → ∀ (z f g : FRC.Shell p), z ≠ (0 : FRC.Shell p) → f + -g ≠ (0 : FRC.Shell p) → z * (f * f + (1 : FRC.Shell p)) + -(f + f) = (0 : FRC.Shell p) → z * (g * g + (1 : FRC.Shell p)) + -(g + g) = (0 : FRC.Shell p) → z * (f + g) + -((1 : FRC.Shell p) + (1 : FRC.Shell p)) = (0 : FRC.Shell p) ∧ f * g = (1 : FRC.Shell p)) ∧ ∀ {p : Nat} [FRC.Pos p] (t : FRC.Shell p) (h W : Nat → FRC.Shell p) (L : Nat), W (0 : Nat) = (0 : FRC.Shell p) → W (1 : Nat) = (1 : FRC.Shell p) → (∀ (k : Nat), W (k + (2 : Nat)) = t * W (k + (1 : Nat)) + -W k) → (∀ (k : Nat), k + (2 : Nat) ≤ L → h (k + (2 : Nat)) = t * h (k + (1 : Nat)) + -h k) → h (0 : Nat) = (0 : FRC.Shell p) → h L = (0 : FRC.Shell p) → (∀ (c : FRC.Shell p), c * W L = (0 : FRC.Shell p) → c = (0 : FRC.Shell p)) → ∀ (k : Nat), k ≤ L → h k = (0 : FRC.Shell p) :=
+  And.intro @FRC.Dark.passage_step (And.intro @FRC.Dark.line_passage (And.intro @FRC.Dark.cycle_passage (And.intro @FRC.Dark.passage_vieta (@FRC.Dark.passage_unique))))
 /-- p32023 — 32:C8. The intrinsic-scatter relation \eqref{eq:scatter} [chart] is first-order in the spread. For $\delta\alpha\le3.5^{\circ}$ and $u=\tan\alpha\tan\delta\alpha$ below $0.16$, two phases scatter by the spread times $2\tan\alpha/\ln10$ within $1\%$ [approx]. The coefficient rises as $x^{-1/4}$ in the deep regime. For phases on a shell where $\cos\alpha\cos\delta$, $1+u$ and $1-u$ are units, the accelerations at $\alpha\pm\delta$ have the exact ratio $((1+u)/(1-u))^{2}$. -/
 theorem p32023 : (∀ {p : Nat} [FRC.Pos p] (c₁ s₁ c₂ s₂ : FRC.Shell p), c₁ * c₁ + s₁ * s₁ = (1 : FRC.Shell p) → c₂ * c₂ + s₂ * s₂ = (1 : FRC.Shell p) → (c₁ * c₂ + -(s₁ * s₂)) * (c₁ * c₂ + -(s₁ * s₂)) + (s₁ * c₂ + c₁ * s₂) * (s₁ * c₂ + c₁ * s₂) = (1 : FRC.Shell p)) ∧ ∀ {p : Nat} [FRC.Pos p] (c₁ s₁ c₂ s₂ u : FRC.Shell p), u * (c₁ * c₂) = s₁ * s₂ → (c₁ * c₂ + s₁ * s₂) * (c₁ * c₂ + s₁ * s₂) * (((1 : FRC.Shell p) + -u) * ((1 : FRC.Shell p) + -u)) = (c₁ * c₂ + -(s₁ * s₂)) * (c₁ * c₂ + -(s₁ * s₂)) * (((1 : FRC.Shell p) + u) * ((1 : FRC.Shell p) + u)) :=
   And.intro @FRC.Dark.phase_compose (@FRC.Dark.scatter_two_point)
-/-- p32026 — 32:C11. The cosmological constant $\Lambda\ell_P^{2}=3\pi/\dS$ [chart]: positive, of order $1/\Om$ in Planck units, and constant, with $w_\Lambda=-1$. It is no sum over modes, and no cancellation of $120$ orders arises. -/
-theorem p32026 : ∀ {p : Nat} [FRC.Pos p] (x y z : FRC.Shell p), (x + (1 : FRC.Shell p)) * (x + (1 : FRC.Shell p)) + (x + (-1 : FRC.Shell p)) * (x + (-1 : FRC.Shell p)) + ((y + (1 : FRC.Shell p)) * (y + (1 : FRC.Shell p)) + (y + (-1 : FRC.Shell p)) * (y + (-1 : FRC.Shell p))) + ((z + (1 : FRC.Shell p)) * (z + (1 : FRC.Shell p)) + (z + (-1 : FRC.Shell p)) * (z + (-1 : FRC.Shell p))) = x * x + y * y + z * z + (x * x + y * y + z * z) + ((1 : FRC.Shell p) + (1 : FRC.Shell p) + ((1 : FRC.Shell p) + (1 : FRC.Shell p)) + ((1 : FRC.Shell p) + (1 : FRC.Shell p))) :=
-  @FRC.Dark.laplacian_count
+/-- p32026 — 32:C11. The cosmological constant $\Lambda\ell_P^{2}=3\pi/\dS$: positive, of order $1/\Om$ in Planck units [chart], and constant, with $w_\Lambda=-1$. It is no sum over modes, and no cancellation of $120$ orders arises. -/
+theorem p32026 : (∀ {p : Nat} [FRC.Pos p] (x y z : FRC.Shell p), (x + (1 : FRC.Shell p)) * (x + (1 : FRC.Shell p)) + (x + (-1 : FRC.Shell p)) * (x + (-1 : FRC.Shell p)) + ((y + (1 : FRC.Shell p)) * (y + (1 : FRC.Shell p)) + (y + (-1 : FRC.Shell p)) * (y + (-1 : FRC.Shell p))) + ((z + (1 : FRC.Shell p)) * (z + (1 : FRC.Shell p)) + (z + (-1 : FRC.Shell p)) * (z + (-1 : FRC.Shell p))) = x * x + y * y + z * z + (x * x + y * y + z * z) + ((1 : FRC.Shell p) + (1 : FRC.Shell p) + ((1 : FRC.Shell p) + (1 : FRC.Shell p)) + ((1 : FRC.Shell p) + (1 : FRC.Shell p)))) ∧ ∀ {p : Nat} [FRC.Pos p] (lam l r S pi : FRC.Shell p), S * (l * l) + -(pi * (r * r)) = (0 : FRC.Shell p) → lam * (r * r) + -((1 : FRC.Shell p) + (1 : FRC.Shell p) + (1 : FRC.Shell p)) = (0 : FRC.Shell p) → lam * (l * l) * S = ((1 : FRC.Shell p) + (1 : FRC.Shell p) + (1 : FRC.Shell p)) * pi :=
+  And.intro @FRC.Dark.laplacian_count (@FRC.Dark.lambda_congruence)
 /-- p32027 — 32:X1. \textbf{Newton's inverse-square law and the equivalence principle} follow from the Gauss law of the flux: the acceleration of a test cluster does not depend on its mass or composition. -/
 theorem p32027 : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (n : Nat) (J : Nat → Nat → FRC.Shell p), (∀ (x y : Nat), J x y = -J y x) → ∀ (R : Nat → Bool), FRC.Shell.sumRange (fun x => FRC.Drift.ind R x * FRC.Shell.sumRange (fun y => J x y) n) n = FRC.Shell.sumRange (fun x => FRC.Drift.ind R x * FRC.Shell.sumRange (fun y => ((1 : FRC.Shell p) + -FRC.Drift.ind R y) * J x y) n) n) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (n : Nat) (J : Nat → Nat → FRC.Shell p), (∀ (x y : Nat), J x y = -J y x) → ∀ (R : Nat → Bool) (src : Nat → FRC.Shell p), (∀ (x : Nat), FRC.Shell.sumRange (fun y => J x y) n = src x) → FRC.Shell.sumRange (fun x => FRC.Drift.ind R x * FRC.Shell.sumRange (fun y => ((1 : FRC.Shell p) + -FRC.Drift.ind R y) * J x y) n) n = FRC.Shell.sumRange (fun x => FRC.Drift.ind R x * src x) n) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (n : Nat) (J : Nat → Nat → FRC.Shell p), (∀ (x y : Nat), J x y = -J y x) → ∀ (R : Nat → Bool), (∀ (x : Nat), FRC.Shell.sumRange (fun y => J x y) n = (0 : FRC.Shell p)) → FRC.Shell.sumRange (fun x => FRC.Drift.ind R x * FRC.Shell.sumRange (fun y => ((1 : FRC.Shell p) + -FRC.Drift.ind R y) * J x y) n) n = (0 : FRC.Shell p)) ∧ ∀ {p : Nat} [FRC.Pos p] (n : Nat) (J K : Nat → Nat → FRC.Shell p) (R : Nat → Bool), FRC.Shell.sumRange (fun x => FRC.Drift.ind R x * FRC.Shell.sumRange (fun y => ((1 : FRC.Shell p) + -FRC.Drift.ind R y) * (J x y + K x y)) n) n = FRC.Shell.sumRange (fun x => FRC.Drift.ind R x * FRC.Shell.sumRange (fun y => ((1 : FRC.Shell p) + -FRC.Drift.ind R y) * J x y) n) n + FRC.Shell.sumRange (fun x => FRC.Drift.ind R x * FRC.Shell.sumRange (fun y => ((1 : FRC.Shell p) + -FRC.Drift.ind R y) * K x y) n) n :=
   And.intro @FRC.Drift.gauss_law (And.intro @FRC.Dark.enclosed_flux (And.intro @FRC.Dark.source_free_flux (@FRC.Dark.flux_superposition)))
 /-- p32029 — 32:X3. \textbf{Flat rotation curves and the baryonic Tully--Fisher relation} $v^{4}=GM\az$ are the geometric mean $\sqrt{\gb\az}$ of the deep regime [chart]. -/
 theorem p32029 : ∀ {p : Nat} [FRC.Pos p] (G M a r v s : FRC.Shell p), s * s + -(G * M * a) = (0 : FRC.Shell p) → v * v + -s = (0 : FRC.Shell p) → v * v * v * v = G * M * a :=
   @FRC.Dark.tully_fisher
-/-- p32030 — 32:X4. \textbf{The radial acceleration relation has no fitted function}: $\gobs=\gb/(1-e^{-\sqrt{\gb/\az}})$ [chart] is the registration crossover, given the amplitude barrier B8 and the sampling clause A8. The fit of the relation adopted this function at a fitted scale. -/
-theorem p32030 : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g0 : FRC.Shell p}, FRC.Shell.Frame p κ g0 → ∀ (z f g : FRC.Shell p), z ≠ (0 : FRC.Shell p) → f + -g ≠ (0 : FRC.Shell p) → z * (f * f + (1 : FRC.Shell p)) + -(f + f) = (0 : FRC.Shell p) → z * (g * g + (1 : FRC.Shell p)) + -(g + g) = (0 : FRC.Shell p) → z * (f + g) + -((1 : FRC.Shell p) + (1 : FRC.Shell p)) = (0 : FRC.Shell p) ∧ f * g = (1 : FRC.Shell p)) ∧ ∀ {p : Nat} [FRC.Pos p] (z f : FRC.Shell p), z * (f * f + (1 : FRC.Shell p)) + -(f + f) = (0 : FRC.Shell p) → ∀ (k : Nat), z * (f ^ k + f ^ (k + (2 : Nat))) = f ^ (k + (1 : Nat)) + f ^ (k + (1 : Nat)) :=
-  And.intro @FRC.Dark.passage_vieta (@FRC.Dark.line_passage)
+/-- p32030 — 32:X4. \textbf{The radial acceleration relation has no fitted function}: $\gobs=\gb/(1-e^{-\sqrt{\gb/\az}})$ [chart] is the registration crossover at the floor of C2, given the amplitude barrier B8 and the sampling clause A8. The fit of the relation adopted this function at a fitted scale. -/
+theorem p32030 : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g0 : FRC.Shell p}, FRC.Shell.Frame p κ g0 → ∀ (z f g : FRC.Shell p), z ≠ (0 : FRC.Shell p) → f + -g ≠ (0 : FRC.Shell p) → z * (f * f + (1 : FRC.Shell p)) + -(f + f) = (0 : FRC.Shell p) → z * (g * g + (1 : FRC.Shell p)) + -(g + g) = (0 : FRC.Shell p) → z * (f + g) + -((1 : FRC.Shell p) + (1 : FRC.Shell p)) = (0 : FRC.Shell p) ∧ f * g = (1 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] (z f : FRC.Shell p), z * (f * f + (1 : FRC.Shell p)) + -(f + f) = (0 : FRC.Shell p) → ∀ (k : Nat), z * (f ^ k + f ^ (k + (2 : Nat))) = f ^ (k + (1 : Nat)) + f ^ (k + (1 : Nat))) ∧ ∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g0 : FRC.Shell p}, FRC.Shell.Frame p κ g0 → ∀ (f m a g : FRC.Shell p), m ≠ (0 : FRC.Shell p) → f * m * a + -(m * g) = (0 : FRC.Shell p) → f * a + -g = (0 : FRC.Shell p) :=
+  And.intro @FRC.Dark.passage_vieta (And.intro @FRC.Dark.line_passage (@FRC.Dark.inertia_count))
 /-- p32034 — 32:C12. The coherent amplitude addition \eqref{eq:cohsum} of mutually coherent components boosts the registered amplitude by $\sqrt{N_{\mathrm{eff}}}$, with $N_{\mathrm{eff}}$ between $1$ and the number of components. On the $K$-band population of X-ray clusters $N_{\mathrm{eff}}$ rises outward where the residual falls: the addition does not supply the cluster-core residual [chart]. -/
 theorem p32034 : (∀ {p : Nat} [FRC.Pos p] (s1 s2 s3 : FRC.Shell p), (s1 + s2 + s3) * (s1 + s2 + s3) = s1 * s1 + s2 * s2 + s3 * s3 + (s1 * s2 + s1 * s2 + (s1 * s3 + s1 * s3) + (s2 * s3 + s2 * s3))) ∧ ∀ {p : Nat} [FRC.Pos p] (s : FRC.Shell p) (N : Nat), FRC.Shell.sumRange (fun x => s) N * FRC.Shell.sumRange (fun x => s) N = FRC.Shell.ofNat N * FRC.Shell.sumRange (fun x => s * s) N :=
   And.intro @FRC.Dark.cohsum_three (@FRC.Dark.neff_equal)

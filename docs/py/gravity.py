@@ -33,10 +33,12 @@ Blocks:  A  the register on a frame                     EXACT   (21:A1, A9, C2, 
 The notebook frc/ledgers/p21_gravity.ipynb runs one predicate per cell, the cell's id its key (gate G13).
 """
 import random
+from itertools import product
 import sys
 from fractions import Fraction
 from math import gcd, isqrt
 
+from frc import algebra as AL
 from frc import arith
 from frc import chart as C
 from frc import chart_gravity as CG
@@ -522,63 +524,110 @@ def block_D():
             "k ∈ {1, 2, 5}, the ratio 1 at every (λ, k) for n = −3 alone: n_s = 1, the scale-dilation fixed point", ok,
             f"full-cycle reading flat on {sum(flat)} of 3 Subjects; quarter cycle start-dependent on {sum(start)} of 3; half cycle flat on {sum(half)} of 3; fixed points {fixed}")
 
-    # 21:B13 (p21072): the lapse and the shift; exact over ℚ with a = e^{2u} a positive rational
-    def metric_3p1(a, w, r, s):
-        """The 3+1 form with lapse² = 1/a, spatial metric a·δ and the shift dφ − ω dt (equatorial factor s = sin θ)."""
-        return {"tt": -Fr(1) / a + a * w * w * r * r * s * s, "tphi": -a * w * r * r * s * s, "phiphi": a * r * r * s * s}
-    samples = [(Fr(a), Fr(w), Fr(r), Fr(s)) for a in (Fr(3, 2), 2, 7) for w in (Fr(1, 10), Fr(3, 7)) for r in (2, Fr(5, 2)) for s in (1, Fr(3, 5))]
-    ok = all(metric_3p1(*x)["tphi"] == -x[1] * x[2] ** 2 * x[3] ** 2 * x[0] for x in samples)             # C17's cross term −ω r² sin²θ e^{2u}
-    ok &= all(metric_3p1(*x)["tt"] - (-1 / x[0]) == x[0] * (x[1] * x[2] * x[3]) ** 2 for x in samples)     # the O(J²) term e^{2u} β·β
-    ergo = [(a, 1 / (a * r * s), r, s) for a in (Fr(3, 2), 2, 7) for r in (2, Fr(5, 2)) for s in (1, Fr(3, 5))]
-    ok &= all(metric_3p1(*x)["tt"] == 0 for x in ergo)                                                   # g_tt = 0 where e^{−4u} = ω²r²sin²θ
-    ok &= all(-1 / x[0] < 0 for x in samples)                                                            # the component-wise reading: g_tt < 0, no ergoregion
-    R.check("D6", "the lapse and the shift (21:B13): with a = e^{2u}, lapse² = 1/a, spatial metric a·δ and the shift dφ − ω dt, the 3+1 form "
-            "has g_tφ = −ω r² sin²θ e^{2u}, C17's slow-rotation cross term, and g_tt = −e^{−2u} + e^{2u}ω²r²sin²θ, whose zero e^{−4u} = ω²r²sin²θ is "
-            "C17's ergosurface (E8: e^{−4/r} = 4a²/r⁴ on the equator); the component-wise reading g_tt = −e^{−2u} < 0 has none; exact over ℚ on "
-            f"{len(samples)} samples and {len(ergo)} ergosurface points", ok, f"{len(samples)} metric samples, {len(ergo)} zeros of g_tt")
-    # 21:C30 (p21073): the slip-free conserved stress; exact over ℚ
-    def mat(rows): return [[Fr(v) for v in row] for row in rows]
-    def mul(A, B): return [[sum(A[i][k] * B[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
-    def add(A, B, c=1): return [[A[i][j] + c * B[i][j] for j in range(3)] for i in range(3)]
-    def tr(A): return A[0][0] + A[1][1] + A[2][2]
-    def scal(c, A): return [[c * A[i][j] for j in range(3)] for i in range(3)]
-    I3 = mat([[1, 0, 0], [0, 1, 0], [0, 0, 1]])
-    ks = [(1, 2, 2), (3, 0, 4), (2, -1, 5), (1, 1, 1)]
-    Ts = [mat([[2, 1, 0], [1, -1, 3], [0, 3, -1]]), mat([[1, -2, 5], [-2, 4, 1], [5, 1, -5]])]          # traceless stress integrals
+    # 21:B13 (p21072) and 21:C30 (p21073) are decided on the laboratory Subjects 𝔽₁₃, 𝔽₁₇₃, 𝔽₁₅₄₉: every quantity is a residue of
+    # the shell, a framed rational a·b⁻¹, and every identity is an identity of residues; on 𝔽₁₅₄₉ the window law reads the
+    # results back as the fractions of the window (2ND < p). No rational number off a shell enters.
+    SUBJ = (13, 173, 1549)
+    def inv(x, q): return pow(x % q, -1, q)
+    def window(q, H):                                                     # the signed window W_H of the shell, zero excluded
+        return [x for x in range(-H, H + 1) if x % q]
+
+    # 21:B13 (p21072): the lapse and the shift; a = e^{2u} a nonzero residue of the Subject
+    nB, nE = 0, 0
     ok = True
-    for kv in ks:
-        k = [Fr(x) for x in kv]; k2 = sum(x * x for x in k)
-        kk = [[k[i] * k[j] for j in range(3)] for i in range(3)]
-        P = add(I3, scal(1 / k2, kk), -1)                                                                 # transverse projector
-        for T in Ts:
-            kTk = sum(k[i] * T[i][j] * k[j] for i in range(3) for j in range(3))
-            piS = Fr(3, 2) * kTk / k2 ** 2                                                                # π_S = (3/2) kTk / k⁴
-            Dm = scal(piS, add(scal(k2, I3), kk, -1))                                                     # D = (δ k² − k k) π_S
-            ok &= all(sum(Dm[i][j] * k[j] for j in range(3)) == 0 for i in range(3))                      # divergence-free: conservation kept
-            aniso = add(kk, scal(k2 / 3, I3), -1)
-            ok &= Dm == add(scal(-piS, aniso), scal(Fr(2, 3) * k2 * piS, I3))                              # slip part out, trace in
-            ok &= Dm == scal(Fr(3, 2) * kTk / k2, P)                                                      # a pure transverse trace along k
-            lam = add(mul(mul(P, Dm), P), scal(tr(mul(P, Dm)) / 2, P), -1)                                # Λ·D, the radiated part
-            ok &= all(v == 0 for row in lam for v in row)
-    # one static mass: t_ij ∝ x_i x_j/r⁶ − ½ δ_ij/r⁴ has ∂_j t_ij = (x_i + 3x_i − 6x_i + 2x_i)/r⁶ = 0 off the source
-    pts = [(1, 2, 2), (Fr(1, 2), 3, -1), (2, -3, 6)]
-    def div_t(x):
-        r2 = sum(Fr(v) ** 2 for v in x); X = [Fr(v) for v in x]
-        # ∂_j(x_i x_j r⁻⁶) = (x_i + 3x_i) r⁻⁶ − 6 x_i r⁻⁶ ;  −½ ∂_i r⁻⁴ = 2 x_i r⁻⁶
-        return [(X[i] + 3 * X[i]) / r2 ** 3 - 6 * X[i] * r2 / r2 ** 4 + 2 * X[i] / r2 ** 3 for i in range(3)]
-    ok &= all(c == 0 for x in pts for c in div_t(x))
-    # the circular binary: matter μv_xv_x and field −μ(M/r³)x_x x_x carry equal oscillating parts (cos θ = (1−t²)/(1+t²))
-    for tv in (Fr(1, 3), Fr(2, 5), Fr(7, 4)):
-        cth, sth = (1 - tv ** 2) / (1 + tv ** 2), 2 * tv / (1 + tv ** 2)
-        c2 = cth ** 2 - sth ** 2                                                                          # cos 2θ
-        matter, field = sth ** 2, -cth ** 2                                                               # in units μM/r
-        ok &= matter - Fr(1, 2) == -c2 / 2 and field + Fr(1, 2) == -c2 / 2
-    R.check("D7", "the slip-free conserved stress (21:C30): over ℚ for four wave vectors and two traceless stress integrals T, the subtracted "
-            "term D = (δk² − kk)π_S with π_S = (3/2)k·T·k/k⁴ is divergence-free (conservation kept), equals the scalar anisotropic part removed "
-            "with (2/3)k²π_S moved to the trace, is the pure transverse trace (3/2)P·(k·T·k)/k², and its transverse-traceless projection Λ·D "
-            "vanishes (the quadrupole formula exact); the stress of one static mass is divergence-free off the source at three points; on a "
-            "circular orbit the matter stress and the field stress carry equal oscillating parts (the dust alone radiates a quarter of the flux)", ok,
-            f"{len(ks)} wave vectors × {len(Ts)} stresses; 3 points; 3 orbital phases")
+    for q in SUBJ:
+        W = window(q, (q - 1) // 2 if q == 13 else 6)
+        for a in W:
+            for w in W:
+                for r in W[:7]:
+                    for sn in W[:5]:
+                        tt = (-inv(a, q) + a * w * w * r * r * sn * sn) % q             # g_tt of lapse² = a⁻¹, spatial a·δ, shift dφ − ω dt
+                        tphi = (-a * w * r * r * sn * sn) % q                         # g_tφ
+                        ok &= tphi == (-w * r * r * sn * sn * a) % q                   # C17's cross term −ω r² sin²θ e^{2u}
+                        ok &= (tt + inv(a, q)) % q == a * (w * r * sn) ** 2 % q        # the O(J²) term e^{2u} β·β
+                        nB += 1
+                    for sn in W[:5]:
+                        we = inv(a * r * sn, q)                                         # ω = e^{−2u}/(r sin θ): the ergosurface
+                        ok &= (-inv(a, q) + a * we * we * r * r * sn * sn) % q == 0; nE += 1
+            ok &= (-inv(a, q)) % q != 0                                                 # the component-wise reading g_tt = −a⁻¹ has no zero
+    R.check("D6", "the lapse and the shift (21:B13): on the Subjects 𝔽₁₃, 𝔽₁₇₃, 𝔽₁₅₄₉, with a = e^{2u} a nonzero residue, lapse² = a⁻¹, spatial "
+            "metric a·δ and the shift dφ − ω dt, the 3+1 form has g_tφ = −ω r² sin²θ a, C17's slow-rotation cross term, and g_tt = −a⁻¹ + "
+            "aω²r²sin²θ, whose zero a⁻² = ω²r²sin²θ is C17's ergosurface (E8: e^{−4/r} = 4a²/r⁴ on the equator [chart]); the component-wise "
+            f"reading g_tt = −a⁻¹ has no zero; identities of residues on {nB} metric samples and {nE} ergosurface points", ok,
+            f"{nB} metric samples, {nE} zeros of g_tt, 3 Subjects")
+
+    # 21:C30 (p21073): the conserved source with the field stress trace-free, as residues of the Subjects
+    def mmul(A, B, q): return [[sum(A[i][k] * B[k][j] for k in range(3)) % q for j in range(3)] for i in range(3)]
+    def madd(A, B, q, c=1): return [[(A[i][j] + c * B[i][j]) % q for j in range(3)] for i in range(3)]
+    def mtr(A, q): return (A[0][0] + A[1][1] + A[2][2]) % q
+    def mscal(c, A, q): return [[c * A[i][j] % q for j in range(3)] for i in range(3)]
+    def eye(q): return [[1 if i == j else 0 for j in range(3)] for i in range(3)]
+    def sym(e): return [[e[0], e[1], e[2]], [e[1], e[3], e[4]], [e[2], e[4], e[5]]]
+    stresses = [sym(e) for e in ((2, 1, 0, -1, 3, 4), (1, -2, 5, 4, 1, -2), (0, 1, 1, 0, 1, 0))]       # field stresses, with trace
+    nk, nread = 0, 0
+    ok = True
+    for q in SUBJ:
+        H = (q - 1) // 2 if q == 13 else (2 if q == 173 else 1)
+        ks = [(a, b, c) for a in range(-H, H + 1) for b in range(-H, H + 1) for c in range(-H, H + 1) if (a * a + b * b + c * c) % q]
+        ts = stresses if q != 1549 else [sym(e) for e in product((-1, 0, 1), repeat=6)]
+        for k in ks:
+            k2 = (k[0] ** 2 + k[1] ** 2 + k[2] ** 2) % q; ik2 = inv(k2, q)
+            kk = [[k[i] * k[j] % q for j in range(3)] for i in range(3)]
+            P = madd(eye(q), mscal(ik2, kk, q), q, -1)                                                # transverse projector
+            for t in ts:
+                pit = mtr(t, q) * inv(2 * k2, q) % q                                                  # π_t = −½∇⁻²t_kk in Fourier
+                Dm = mscal(pit, madd(mscal(k2, eye(q), q), kk, q, -1), q)                             # D = (δ k² − k k) π_t
+                ok &= all(sum(Dm[i][j] * k[j] for j in range(3)) % q == 0 for i in range(3))          # divergence-free: conservation kept
+                ok &= mtr(madd(t, Dm, q, -1), q) == 0                                                 # the field stress enters trace-free
+                ok &= Dm == mscal(mtr(t, q) * inv(2, q), P, q)                                        # a pure transverse trace along k
+                lam = madd(mmul(mmul(P, Dm, q), P, q), mscal(mtr(mmul(P, Dm, q), q) * inv(2, q), P, q), q, -1)   # Λ·D
+                ok &= all(v == 0 for row in lam for v in row)
+                if q == 1549:                                                                         # the window law reads D back
+                    tk = t[0][0] + t[1][1] + t[2][2]; K2 = k[0] ** 2 + k[1] ** 2 + k[2] ** 2
+                    for i in range(3):
+                        for j in range(3):
+                            nn, dd = tk * ((K2 if i == j else 0) - k[i] * k[j]), 2 * K2
+                            ok &= Dm[i][j] == AL.frac(nn, dd, q); nread += 1
+                nk += 1
+    ok &= AL.window_law(1549, 9, 6)                                                                   # |numerator| ≤ 9, denominator ≤ 6: 2·9·6 < 1549
+    # one static mass, in units Gm²/4π: t_ij = x_i x_j r⁻⁶ − ½δ_ij r⁻⁴ and π_t = 8⁻¹r⁻²; (∂_i∂_j − δ_ij∇²)π_t = t_ij off the source
+    npts = 0
+    for q in SUBJ:
+        H = (q - 1) // 2 if q == 13 else 4
+        for x in product(range(-H, H + 1), repeat=3):
+            r2 = sum(v * v for v in x) % q
+            if r2 == 0: continue
+            ir2 = inv(r2, q); h = inv(2, q)
+            for i in range(3):
+                for j in range(3):
+                    d = 1 if i == j else 0
+                    tij = (x[i] * x[j] * ir2 ** 3 - d * h * ir2 ** 2) % q
+                    Dij = inv(8, q) * ((8 * x[i] * x[j] * ir2 - 2 * d) * ir2 ** 2 - 2 * d * ir2 ** 2) % q   # ∂_i∂_j r⁻² = (8x_ix_j r⁻² − 2δ)r⁻⁴, ∇²r⁻² = 2r⁻⁴
+                    ok &= tij == Dij
+            npts += 1
+    # the circular binary: matter μv_xv_x and field −μ(M/r³)x_x x_x carry equal oscillating parts, cos θ = (1 − t²)(1 + t²)⁻¹
+    nph = 0
+    for q in SUBJ:
+        for tv in range(q):
+            if (1 + tv * tv) % q == 0: continue
+            d = inv(1 + tv * tv, q); cth, sth = (1 - tv * tv) * d % q, 2 * tv * d % q
+            c2 = (cth * cth - sth * sth) % q; h = inv(2, q)                                           # cos 2θ
+            ok &= (sth * sth - h) % q == (-c2 * h) % q and (-cth * cth + h) % q == (-c2 * h) % q; nph += 1
+    # 1PN: the demand m(1 + v²/2 − U) plus the matter trace T_kk = m v² is the harmonic source m(1 + 3v²/2 − U) [import]
+    nsrc = 0
+    for m, v2, U in product(range(1, 13), repeat=3):
+        q = 13; h = inv(2, q)
+        ok &= (m * (1 + v2 * h - U) + m * v2) % q == m * (1 + 3 * v2 * h - U) % q; nsrc += 1
+    R.check("D7", "the conserved source with the field stress trace-free (21:C30): on the Subjects 𝔽₁₃ (every wave vector off the null cone), "
+            "𝔽₁₇₃ and 𝔽₁₅₄₉, for field stresses t with trace, the subtracted term D = (δk² − kk)π_t with π_t = t_kk(2k²)⁻¹ (−½∇⁻²t_kk) is "
+            "divergence-free (conservation kept), removes the whole trace of t, is the pure transverse trace ½P·t_kk, and its transverse-"
+            "traceless projection Λ·D vanishes (the quadrupole formula exact); on 𝔽₁₅₄₉ the window law (2ND < p) reads every entry of D back "
+            "as the window fraction t_kk(δk² − k_ik_j)/2k²; for one static mass t_ij − D_ij = 0 at every point off the source and the null cone "
+            "of 𝔽₁₃ and on windows of 𝔽₁₇₃ and 𝔽₁₅₄₉; on a circular orbit the matter stress and the field stress carry equal oscillating parts "
+            "at every rational phase of the three shells (the dust alone radiates a quarter of the flux); the demand plus the matter trace is "
+            "the harmonic 1PN source m(1 + 3v²/2 − U), so the two-body 1PN dynamics is Einstein–Infeld–Hoffmann's; identities of residues, "
+            "framed rationals of the Subjects", ok,
+            f"{nk} (wave vector, stress) pairs, {nread} entries read back on 𝔽₁₅₄₉; {npts} points; {nph} orbital phases; {nsrc} sources")
 
 # ---- block E: the strong field (21:C2, C4, C7, C10, C11, C12, C13, C15, C17, P1, P2, P6, P7, X3) [chart] ----------------------
 # The chart's floats are read as Fractions and judged against rational tolerances: this file carries no float (gate G09).

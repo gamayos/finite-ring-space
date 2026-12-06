@@ -1,5 +1,5 @@
 {
- "generated": "5 December 2026",
+ "generated": "6 December 2026",
  "rows": [
   {
    "id": "00:X1",
@@ -961,8 +961,8 @@
    "key": "p32030",
    "tag": "T",
    "lean_name": "radial_acceleration_no_fit",
-   "predicate": "\\textbf{The radial acceleration relation has no fitted function}: $\\gobs=\\gb/(1-e^{-\\sqrt{\\gb/\\az}})$ [chart] is the registration crossover, given the amplitude barrier B8 and the sampling clause A8. The fit of the relation adopted this function at a fitted scale.",
-   "source": "Prop.~\\ref{thm:registration}, Eq.~\\eqref{eq:interp}\\newline \\pywit{dark}{p32030}{X4}, \\leanwit{FrcCore}{p32030}{X4}, \\leanwit{FrcMathlib}{p32030}{X4}; rests on A8, B8, C6 \\lean{FRC.Dark.passage\\_vieta, FRC.Dark.line\\_passage, Dark.registration\\_root, Dark.interpolant\\_discriminant, Dark.rar\\_from\\_count}",
+   "predicate": "\\textbf{The radial acceleration relation has no fitted function}: $\\gobs=\\gb/(1-e^{-\\sqrt{\\gb/\\az}})$ [chart] is the registration crossover at the floor of C2, given the amplitude barrier B8 and the sampling clause A8. The fit of the relation adopted this function at a fitted scale.",
+   "source": "Prop.~\\ref{thm:registration}, Eq.~\\eqref{eq:interp}\\newline \\pywit{dark}{p32030}{X4}, \\leanwit{FrcCore}{p32030}{X4}, \\leanwit{FrcMathlib}{p32030}{X4}; rests on A8, B8, C2, C6 \\lean{FRC.Dark.passage\\_vieta, FRC.Dark.line\\_passage, FRC.Dark.inertia\\_count, Dark.registration\\_root, Dark.interpolant\\_discriminant, Dark.rar\\_from\\_count}",
    "master": [],
    "restated": [],
    "witnessed": false,

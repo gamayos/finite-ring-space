@@ -4088,6 +4088,8 @@ import FrcBridge.Subject
 #print axioms FRC.Dark.line_passage
 #print axioms FRC.Dark.cycle_passage
 #print axioms FRC.Dark.passage_vieta
+#print axioms FRC.Dark.passage_unique
+#print axioms FRC.Dark.inertia_count
 #print axioms FRC.Dark.tully_fisher
 #print axioms FRC.Dark.parallelogram
 #print axioms FRC.Dark.coherent_stack
@@ -4104,6 +4106,7 @@ import FrcBridge.Subject
 #print axioms FRC.Dark.pair_barycentre
 #print axioms FRC.Dark.pair_series
 #print axioms FRC.Dark.laplacian_count
+#print axioms FRC.Dark.lambda_congruence
 #print axioms FRC.Dark.phase_compose
 #print axioms FRC.Dark.scatter_two_point
 #print axioms FRC.Dark.floor_ratio
@@ -6027,6 +6030,7 @@ import FrcBridge.Subject
 #print axioms FRC.Flavour.effective_majorana_mass
 #print axioms FRC.Flavour.leptonic_cp_locked_octant
 #print axioms FRC.Dark.readout_law_on_sweep
+#print axioms FRC.Dark.mass_is_winding_rate
 #print axioms FRC.Dark.newtons_law
 #print axioms FRC.Dark.weak_acceleration_floor
 #print axioms FRC.Dark.amplitude_square_root_count

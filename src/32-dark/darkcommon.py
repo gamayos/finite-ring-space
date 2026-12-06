@@ -2,7 +2,7 @@
 darkcommon.py — shared registry for the 32-dark validation package
 ===================================================================
 "The Dark Sector over Finite Relational Substrate" (Akhtman, Geifman & Voether, 2026), validation package of the FRC
-corpus (finite-ring-space/src/32-dark). The paper's twelve validation scripts and the figure script are kept as
+corpus (finite-ring-space/src/32-dark). The paper's twelve validation scripts, the dispersion test of its revision and the figure script are kept as
 written — four print a verdict (flux_exact, born_exact, deep_regime_fp, rar_scatter), the rest print their values —
 and run here through one registry: a *family* is one script (identified as dark.<stem>, e.g. dark.interpolation), run
 in its own namespace inside out/ (its figures and deep.json land there, the paper's two figures in figures/; every saved figure gets a PNG sibling, shown inline in the notebook), its
@@ -43,6 +43,7 @@ LEDGER = {
     "dark.rar_shape":           "32:B8, 32:C2, 32:C6",
     "dark.deep_mond":           "32:C2, 32:C4, 32:C5, 32:X2, 32:X3",
     "dark.rar_scatter":         "32:C8, 32:P2, 32:X5, 32:Y1, 32:Y2",
+    "dark.dispersion_test":     "32:C8, 32:P2",
     "dark.cluster_coherent":    "32:C10, 32:X7, 32:X8, 32:Y1",
     "dark.predictions":         "32:P1, 32:P2, 32:P3, 32:P4",
     "dark.make_figures":        "32:V2",
@@ -51,7 +52,7 @@ LEDGER = {
 KIND = {f: "CHART" for f in LEDGER}
 for f in ("dark.flux_exact", "dark.born_exact", "dark.firstpassage_finite"):
     KIND[f] = "EXACT"
-for f in ("dark.deep_regime", "dark.meridian_walk"):
+for f in ("dark.deep_regime", "dark.meridian_walk", "dark.dispersion_test"):
     KIND[f] = "SIM"
 
 LABELS = {
@@ -64,10 +65,11 @@ LABELS = {
     "dark.interpolation": "the interpolation from the rotation angle: deep slope 1/2 and Newtonian slope 1; the discriminant against the simple rational form, maximum 0.051 in g_obs/g_b at x = 5.2; the two pinning checks of B8 (a barrier κx^β gives deep slope 1 − β; the knee at 1/κ²); the chart angle sin²α = e^(−√x); the figure",
     "dark.rar_shape": "the named test of B8 against the binned radial acceleration relation (data/RAR.mrt, 0.2-dex bins, the bin scatter as uncertainty): the exponential form's free a₀ within 10 % of the RAR fit 1.20 × 10⁻¹⁰ and below the simple form in χ²; in the band 2 < x < 10 the departure from the exponential form is within the bin scatter in every bin and the rational form has the larger χ²; the floor cH₀/2π 5–25 % below the free fit (the paper's 13 %) [approx]",
     "dark.deep_mond": "the two-chart Gauss law: a₀ = cH₀/2π = 1.042 × 10⁻¹⁰ at H₀ = 67.4; the RAR deep-regime slope 1/2 and the BTFR slope 1/4 (v⁴ = GMa₀, 5 × 10¹⁰ M⊙ → 162 km/s); the exponential-disk rotation curve flattening at the registered speed; the figure [approx]",
+    "dark.dispersion_test": "the dynamical-temperature identification δα = arctan(σ_v/v) against the measured H I dispersions of 18 galaxies, a seeded simulation of 20 000 samples at the caps of 89° and 80° of the phase: in 14 galaxies the identification gives at least 0.1 dex at 210 points, where the scatter within a galaxy is 0.13 of the predicted one (0.24 at 80°) and no sample has a scatter that small; as one offset for each galaxy it gives 2.7 times the observed total scatter (1.7), 2.5 % of the samples as small (2.8 %), and none of 24 000 with the dispersions drawn for the whole sample; as a spread averaged in each ring it raises the registered acceleration by 0.40 dex (0.11) against the observed −0.08 ± 0.04; in the five gas-dominated galaxies the ratio is 0.11",
     "dark.rar_scatter": "the SPARC residual test at fixed a₀ = cH₀/2π: intrinsic scatter 0.038 dex overall, 0.04 at the knee, rising to ≈ 0.13 at x ≈ 0.02; the two-variable law bounding δα ≲ 3.5° (σ_v/v = 0.1–0.2 excluded, Y2); no correlation of the within-galaxy scatter with 1/V_flat over 116 disks (ρ = −0.02); a gas–disk–bulge amplitude sum would boost the RAR by 0.14 dex (Y1's within-galaxy constraint); ν(0.1) = 3.69 [approx, data]",
     "dark.cluster_coherent": "the coherence-matrix amplitude law: N_eff = (Σ√g)²/Σg equals N for equal components and is suppressed by a dominant BCG (4:1:1 → 2.67); the core boost √N_eff with N_core = 6 (2.45) decaying to 1 by ~Mpc in the illustrative radial profile — the Bullet selection (C → 0) and the core addition (C → 1) in one law, the factor-two closure a conjecture (Y1) [illustrative]",
     "dark.predictions": "the falsifiable predictions computed: a₀(z) = cH(z)/2π with v_flat ∝ E(z)^(1/4) (+7 %, +15 %, +31 % at z = 0.5, 1, 2); the two-variable scatter law σ(x, σ_v/v) (0.27 dex at x = 0.01, σ_v/v = 0.1); the wide-binary velocity enhancement with the Galactic external field 1.8a₀ (√ν − 1 = 12–16 % at 10–40 kAU, the paper's 10–30 %); the pressure-supported coherence offset √w (−0.05 to −0.15 dex for σ_v/v = 0.5–1) [approx]",
-    "dark.make_figures": "the paper's two figures regenerated (fig_rar.pdf: the RAR with the rational alternative and the exponential-disk rotation curve; fig_mechanism.pdf: the first-passage collapse and the chart angle), written to figures/",
+    "dark.make_figures": "the paper's four figures regenerated (fig_rar.pdf: the RAR with the rational form, the binned SPARC residuals and the exponential-disk rotation curve; fig_mechanism.pdf: the first-passage collapse and the rotation angle; scatter_efe.pdf: the intrinsic scatter and the outside field; cluster_lensing.pdf: the schematic of the merging cluster), written to figures/",
 }
 
 def script_of(fam):
@@ -199,15 +201,26 @@ def _pred_predictions(ns, out):
     off = [math.log10(math.sqrt(1 / (1 + r * r))) for r in (0.5, 1.0)]
     chk(f"[approx] the coherence offset for σ_v/v = 0.5, 1: {[round(o, 3) for o in off]} dex (−0.05 to −0.15)", -0.16 < off[1] < off[0] < -0.04)
 
+def _pred_dispersion(ns, out):
+    r89, r80 = ns["RESULTS"][89.0], ns["RESULTS"][80.0]; a, b = r89["4"], r80["4"]
+    chk(f"the script's own tally: {ns['fails']} failed checks at the two caps", ns["fails"] == 0)
+    chk(f"the identification gives at least 0.1 dex in {a['galaxies']} galaxies at {a['points']} points (14, 210)", a["galaxies"] == 14 and a["points"] == 210)
+    chk(f"[approx] the scatter within a galaxy over the predicted one: {a['ratio_A']:.3f} at 89°, {b['ratio_A']:.3f} at 80° (0.13, 0.24); no sample at or below the observed", abs(a["ratio_A"] - 0.13) < 0.005 and abs(b["ratio_A"] - 0.24) < 0.005 and a["p_A"] == 0 and b["p_A"] == 0)
+    chk(f"[approx] one offset for each galaxy: {1 / a['ratio_B']:.2f} times the observed total scatter at 89°, {1 / b['ratio_B']:.2f} at 80° (2.7, 1.7); {100 * a['p_B']:.1f} % and {100 * b['p_B']:.1f} % of the samples as small (2.5, 2.8)", abs(1 / a["ratio_B"] - 2.7) < 0.05 and abs(1 / b["ratio_B"] - 1.7) < 0.05 and abs(a["p_B"] - 0.025) < 0.0005 and abs(b["p_B"] - 0.028) < 0.0005)
+    chk(f"[approx] a spread averaged in each ring: {a['shift']:+.3f} dex at 89°, {b['shift']:+.3f} at 80° (0.40, 0.11) against the observed {a['observed']:+.3f} ± {a['se']:.3f} (−0.08 ± 0.04)", abs(a["shift"] - 0.40) < 0.005 and abs(b["shift"] - 0.11) < 0.005 and abs(a["observed"] + 0.08) < 0.005 and abs(a["se"] - 0.04) < 0.005)
+    chk(f"[approx] the five gas-dominated galaxies: the ratio {r89['4c']['ratio_A']:.3f} (0.11)", abs(r89["4c"]["ratio_A"] - 0.11) < 0.005 and r89["4c"]["galaxies"] == 5)
+
 def _pred_figures(ns, out):
     chk("fig_rar.pdf (and .png) regenerated in figures/", all(os.path.exists(os.path.join(HERE, "figures", "fig_rar" + e)) for e in (".pdf", ".png")))
     chk("fig_mechanism.pdf (and .png) regenerated in figures/", all(os.path.exists(os.path.join(HERE, "figures", "fig_mechanism" + e)) for e in (".pdf", ".png")))
+    chk("scatter_efe.pdf (and .png) regenerated in figures/", all(os.path.exists(os.path.join(HERE, "figures", "scatter_efe" + e)) for e in (".pdf", ".png")))
+    chk("cluster_lensing.pdf (and .png) regenerated in figures/", all(os.path.exists(os.path.join(HERE, "figures", "cluster_lensing" + e)) for e in (".pdf", ".png")))
 
 PRED = {
     "dark.flux_exact": _pred_flux, "dark.born_exact": _pred_born, "dark.firstpassage_finite": _pred_fp,
     "dark.meridian_walk": _pred_walk, "dark.deep_regime": _pred_deep, "dark.deep_regime_fp": _pred_deep_fp,
     "dark.interpolation": _pred_interp, "dark.rar_shape": _pred_rar_shape, "dark.deep_mond": _pred_deep_mond,
-    "dark.cluster_coherent": _pred_cluster, "dark.rar_scatter": _pred_rar_scatter, "dark.predictions": _pred_predictions,
+    "dark.cluster_coherent": _pred_cluster, "dark.rar_scatter": _pred_rar_scatter, "dark.dispersion_test": _pred_dispersion, "dark.predictions": _pred_predictions,
     "dark.make_figures": _pred_figures,
 }
 

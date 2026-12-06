@@ -4075,6 +4075,8 @@
 'FRC.Dark.line_passage' does not depend on any axioms
 'FRC.Dark.cycle_passage' does not depend on any axioms
 'FRC.Dark.passage_vieta' does not depend on any axioms
+'FRC.Dark.passage_unique' does not depend on any axioms
+'FRC.Dark.inertia_count' does not depend on any axioms
 'FRC.Dark.tully_fisher' does not depend on any axioms
 'FRC.Dark.parallelogram' does not depend on any axioms
 'FRC.Dark.coherent_stack' does not depend on any axioms
@@ -4091,6 +4093,7 @@
 'FRC.Dark.pair_barycentre' does not depend on any axioms
 'FRC.Dark.pair_series' does not depend on any axioms
 'FRC.Dark.laplacian_count' does not depend on any axioms
+'FRC.Dark.lambda_congruence' does not depend on any axioms
 'FRC.Dark.phase_compose' does not depend on any axioms
 'FRC.Dark.scatter_two_point' does not depend on any axioms
 'FRC.Dark.floor_ratio' does not depend on any axioms
@@ -6014,6 +6017,7 @@
 'FRC.Flavour.effective_majorana_mass' does not depend on any axioms
 'FRC.Flavour.leptonic_cp_locked_octant' does not depend on any axioms
 'FRC.Dark.readout_law_on_sweep' does not depend on any axioms
+'FRC.Dark.mass_is_winding_rate' does not depend on any axioms
 'FRC.Dark.newtons_law' does not depend on any axioms
 'FRC.Dark.weak_acceleration_floor' does not depend on any axioms
 'FRC.Dark.amplitude_square_root_count' does not depend on any axioms

@@ -4508,9 +4508,13 @@ theorem exists_order (hp : FRC.Nat.isPrime p) {x : Shell p} (hx : x ≠ 0) : ∃
     ⟨p - 1, Nat.sub_lt Pos.pos (Nat.zero_lt_succ 0), hp1, fermat hp hx⟩
   exact ⟨n, hn, hn0, hxn, fun l hl hl0 hxl => hmin l hl ⟨hl0, hxl⟩⟩
 
+/-- 00:D2, 32:B2 — an element of order `n` has `x ^ k = 1` at every multiple `k` of `n`: a winding of rate zero is invariant
+under the drive. -/
 theorem pow_eq_one_of_dvd {x : Shell p} {n k : Nat} (h : HasOrder x n) : n ∣ k → x ^ k = 1
   | ⟨c, hc⟩ => by rw [hc, pow_mul, h.2.1, one_pow]
 
+/-- 00:D2, 32:B2 — if `x ^ k = 1` for an element of order `n`, then `n` divides `k`: invariance under `k` steps of the drive
+has the order as a divisor of `k`. -/
 theorem dvd_of_pow_eq_one {x : Shell p} {n k : Nat} (h : HasOrder x n) (hk : x ^ k = 1) : n ∣ k := by
   obtain ⟨c, hc⟩ := FRC.Nat.mod_spec n h.1 k
   rw [hc, pow_add, pow_mul, h.2.1, one_pow, one_mul] at hk

@@ -1,4 +1,5 @@
 import FrcCore.Keys.Dark
+import FrcCore.Keys.Foundation
 import FrcCore.Keys.Gravity
 import FrcCore.Keys.Strata
 
@@ -14,6 +15,11 @@ fails if a key's axioms change (no axioms). Nothing imports this file; `lake bui
 /-- info: 'FRC.Ledger.p22066' does not depend on any axioms -/
 #guard_msgs in
 #print axioms FRC.Ledger.p22066
+
+-- 32:B2 (p21011)
+/-- info: 'FRC.Ledger.p21011' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p21011
 
 -- 32:C1 (p21017)
 /-- info: 'FRC.Ledger.p21017' does not depend on any axioms -/

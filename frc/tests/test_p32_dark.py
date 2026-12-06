@@ -23,9 +23,9 @@ CHART_CHECKS = {"A2", "B2c", "B3c", "C1c", "C2c", "D1", "D2", "D4", "E2c", "E3",
 SUFFIXED = ("B2c", "B3c", "C1c", "C2c", "E2c")                       # the chart clauses beside an exact parent
 SPLIT = ("B3c", "C2c", "E2c")                                         # of them, those reproducing their parent's record (B2c and C1c reproduce deep_regime_fp and interpolation)
 # the rows the ledger file decides or corroborates beyond the package's records, and the package rows left unwitnessed
-ADDED_ROWS = {"32:A9", "32:A14", "32:C9", "32:C12", "32:X6", "32:C11", "32:X9", "32:X10", "32:X11", "32:P3", "32:P5", "32:P6", "32:Z1"}
+ADDED_ROWS = {"32:A9", "32:A14", "32:B2", "32:C9", "32:C12", "32:X6", "32:C11", "32:X9", "32:X10", "32:X11", "32:P3", "32:P5", "32:P6", "32:Z1"}
 DROPPED_ROWS = {"32:B8", "32:Y1", "32:Y2", "32:V2", "32:X8", "32:P4", "32:X7"}   # rows that the published package cites and the ledger file does not witness
-NOT_REPRODUCED = {"dark.deep_regime", "dark.make_figures"}                     # the seeded simulation and the figure script (D5)
+NOT_REPRODUCED = {"dark.deep_regime", "dark.make_figures", "dark.dispersion_test"}   # the seeded simulations and the figure script (D5; T76)
 # the theorem rows that are readings alone (no core declaration), and the rows with a Mathlib reading
 READINGS = {"X5", "X6", "X9", "X11", "P3", "P6"}
 ML_ROWS = {"A14", "C1", "C2", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "C12", "X2", "X3", "X4", "X5", "X6", "X9",
@@ -37,20 +37,20 @@ def _rows(s): return [t.strip() for t in s.split(",") if t.strip()]
 
 class DarkTest(unittest.TestCase):
     def test_gauss_box(self):
-        box = D.GaussBox(5)
-        zero = {p: Fraction(0) for p in box.boundary}
-        rng = random.Random(5)
-        src = {p: Fraction(rng.randint(-3, 3), 2) for p in box.interior if rng.random() < 0.3}
-        U = box.field(src, zero)
-        for p in box.interior:                                           # the solved field satisfies the equation at every site
-            self.assertEqual(6 * U[p] - sum(U[q] for q in box.nbrs(p)), src.get(p, Fraction(0)))
-        self.assertEqual(box.flux(U, 1), sum(src.values()))              # the flux through R = 1 is the enclosed charge
-        self.assertEqual(box.flux(U, 0), src.get(box.centre, Fraction(0)))
-        # linearity: the field of the sum is the sum of the fields
-        noise = {p: Fraction(rng.randint(-9, 9), 4) for p in box.boundary}
-        Un = box.field({}, noise); Usn = box.field(src, noise)
-        self.assertEqual(Usn, D.superposition(U, Un))
-        self.assertEqual(D.gauss_law(seed=7), (1, 1, 0, 1))
+        for q in D.SUBJECTS:
+            box = D.GaussBox(5, q)
+            rng = random.Random(5)
+            src = {s: D.frac(rng.randint(-3, 3), 2, q) for s in box.interior if rng.random() < 0.3}
+            U = box.field(src, {})
+            for s in box.interior:                                       # the solved field satisfies the equation at every site
+                self.assertEqual((6 * U[s] - sum(U[n] for n in box.nbrs(s))) % q, src.get(s, 0))
+            self.assertEqual(box.flux(U, 1), sum(src.values()) % q)      # the flux through R = 1 is the enclosed charge
+            self.assertEqual(box.flux(U, 0), src.get(box.centre, 0))
+            # linearity: the field of the sum is the sum of the fields
+            noise = {s: D.frac(rng.randint(-9, 9), 4, q) for s in box.boundary}
+            Un = box.field({}, noise); Usn = box.field(src, noise)
+            self.assertEqual(Usn, D.superposition(U, Un, q))
+            self.assertEqual(D.gauss_law(q, seed=7), (1, 1, 0, 1))
 
     def test_amplitude(self):
         GI = D.GI
@@ -68,32 +68,35 @@ class DarkTest(unittest.TestCase):
         self.assertEqual(lhs, rhs)
 
     def test_passage(self):
-        for z in (Fraction(3, 5), Fraction(5, 13), Fraction(8, 17), Fraction(7, 25), Fraction(20, 29)):
-            f, g = D.passage_roots(z)
-            self.assertEqual(f * g, 1)
-            self.assertEqual(D.passage_residual(z, f), 0)
-            self.assertEqual(D.passage_residual(z, g), 0)
-            u = 1 / z
-            self.assertEqual(D.passage_factor(u), (f, g))                # f = u − √(u² − 1) at u = 1/z
-            self.assertAlmostEqual(float(f), math.exp(-math.acosh(float(u))), places=14)
-        self.assertIsNone(D.passage_roots(Fraction(1, 2)))              # 1 − 1/4 is not a rational square
+        for q in D.SUBJECTS:
+            for a, b in ((3, 5), (5, 13), (8, 17), (7, 25), (20, 29)):
+                if b % q == 0: continue                                  # 5/13 has no reading on the Subject 13
+                z = D.frac(a, b, q)
+                f, g = D.passage_roots(z, q)
+                self.assertEqual(f * g % q, 1)
+                self.assertEqual(D.passage_residual(z, f, q), 0)
+                self.assertEqual(D.passage_residual(z, g, q), 0)
+                self.assertEqual(set(D.passage_factor(pow(z, -1, q), q)), {f, g})    # u − √(u² − 1) and its reciprocal at u = 1/z
+            self.assertEqual(D.root(D.frac(1, 9, q), q) in (D.frac(1, 3, q), D.frac(-1, 3, q)), True)
+        self.assertIsNone(D.passage_roots(3, 13))                       # 1 − 9 reads 5, no square of the Subject 13
         # the two-image form solves the killed walk's recurrence on the whole cycle
-        N, a, z = 12, 3, Fraction(3, 5); f = D.passage_roots(z)[0]
-        h = [(f ** ((i - a) % N) + f ** (N - (i - a) % N)) / (1 + f ** N) for i in range(N)]
-        h[a] = Fraction(1)
-        for i in range(N):
-            if i != a: self.assertEqual(h[i], z / 2 * (h[(i - 1) % N] + h[(i + 1) % N]))
-        self.assertEqual(h[0], D.cycle_escape(N, a, z))
-        self.assertEqual(h[0], D.cycle_closed(N, a, f))
+        q, L = 173, 12; z = D.frac(3, 5, q); f = D.passage_roots(z, q)[0]; half = D.frac(z, 2, q)
+        h = [D.cycle_closed(L, k, f, q) for k in range(L + 1)]
+        self.assertEqual((h[0], h[L]), (1, 1))
+        for k in range(1, L): self.assertEqual(h[k], half * (h[k - 1] + h[k + 1]) % q)
+        self.assertEqual(h[1:L], D.cycle_system_mod(L, z, q))
 
     def test_coherence(self):
-        self.assertEqual(D.n_eff([4, 1, 1]), Fraction(8, 3))
-        self.assertEqual(D.coherence_sum([4, 1, 1], 1), 16)
-        self.assertEqual(D.coherence_sum([4, 1, 1], 0), 6)
-        self.assertEqual(D.coherence_sum([4, 1, 1], Fraction(1, 2)), 11)
-        self.assertIsNone(D.n_eff([2, 1]))
-        self.assertEqual(D.tully_fisher(Fraction(2, 3), Fraction(3, 2), 16), (16, 16, 4, 4))
-        self.assertIsNone(D.tully_fisher(1, 1, 2))
+        for q in D.SUBJECTS:
+            self.assertEqual(D.n_eff((2, 1, 1), q), D.frac(8, 3, q))     # the amplitudes 2, 1, 1 of the components 4 : 1 : 1
+            self.assertEqual(D.coherence_sum((2, 1, 1), 1, q), 16 % q)
+            self.assertEqual(D.coherence_sum((2, 1, 1), 0, q), 6)
+            self.assertEqual(D.coherence_sum((2, 1, 1), D.frac(1, 2, q), q), 11)
+            v = 5; G, M = 2, 3; a0 = D.frac(pow(v, 4, q), G * M, q)
+            r = D.tully_fisher(G, M, a0, q)
+            self.assertEqual((r[0], r[2] * r[2] % q), (r[1], r[1]))
+        self.assertIsNone(D.n_eff((2, 3), 13))                           # 4 + 9 reads 0 on the Subject 13
+        self.assertIsNone(D.tully_fisher(1, 1, 2, 13))                   # 2 is no square of the Subject 13
         K = D.shell_ext(13)
         zeta = next(z for z in ((a, b) for a in range(13) for b in range(13)) if z not in ((0, 0), (1, 0)) and K.pow(z, 7) == (1, 0))
         self.assertEqual(D.phasor_cycle_sum(K, zeta, 7), (0, 0))
@@ -214,9 +217,9 @@ class LedgerTest(unittest.TestCase):
             for lab in READINGS: self.assertEqual(L.LEAN[lab], "ml", lab)
             self.assertEqual({lab for lab, v in L.LEAN.items() if "ml" in v}, ML_ROWS)
         self.assertEqual(sorted(L.FAMILY), sorted(L.LEDGER))
-        # the kinds: EXACT or CHART, one per check, 26 checks, the chart ones labelled [chart]
+        # the kinds: EXACT or CHART, one per check, 30 checks, the chart ones labelled [chart]
         kinds = {r["id"]: r["kind"] for r in L.R.results}
-        self.assertEqual(len(kinds), 29)
+        self.assertEqual(len(kinds), 30)
         self.assertEqual(sorted(kinds), sorted(L.LEDGER))
         self.assertEqual(set(kinds.values()), {"EXACT", "CHART"})
         self.assertEqual({pid for pid, k in kinds.items() if k == "CHART"}, CHART_CHECKS)
@@ -231,8 +234,8 @@ class LedgerTest(unittest.TestCase):
         rows = [r for b in led["blocks"] for r in b["rows"]]
         if not any(r["label"] == "V3" for r in rows):                       # the ledger JSON carries the migrated rows
             trows = {f"32:{r['label']}" for r in rows if r["tag"] == "T"}
-            self.assertEqual(trows - set(L.PREDICATES), {"32:B2"})                 # 32:B2, a T row with no python check (ticket T32, 2 December 2026)
-            self.assertEqual({k for k in L.PREDICATES if k[3] in "ACXP"}, trows - {"32:B2"})         # the carried theorems A9 and A14 among them
+            self.assertEqual(trows - set(L.PREDICATES), set())                     # every T row has its python check (32:B2 since the pass r21, 6 December 2026)
+            self.assertEqual({k for k in L.PREDICATES if k[3] in "ABCXP"}, trows)                    # the carried theorems A9, A14 and B2 among them
             self.assertEqual({r["label"]: r["key"] for r in rows}, L.KEYS)
         self.assertEqual({k for k in L.PREDICATES if k[3] == "Z"}, {"32:Z1"})
         # the markers: one marker line per decided predicate, on the line before its deciding check, with the row's key
@@ -258,7 +261,7 @@ class LedgerTest(unittest.TestCase):
         recs = {r["id"]: r for r in json.loads((ROOT / "src" / "32-dark" / "results.json").read_text(encoding="utf-8"))}
         families = {"dark." + f for f in L.FAMILY.values() if f}
         self.assertEqual(sorted(families | NOT_REPRODUCED), sorted(recs))
-        self.assertEqual({pid for pid, f in L.FAMILY.items() if f is None}, {"C3", "D2", "D3", "D4", "D5", "E3", "F1", "F2", "F3", "G3", "Z1"})
+        self.assertEqual({pid for pid, f in L.FAMILY.items() if f is None}, {"A3", "C3", "D2", "D3", "D4", "D5", "E3", "F1", "F2", "F3", "G3", "Z1"})
         kinds = {r["id"]: r["kind"] for r in L.R.results}
         witnessed = set()
         for pid, fam in L.FAMILY.items():
