@@ -97,10 +97,10 @@
     },
     {
      "label": "B3",
-     "predicate": "Distance is decoherence, counted in the relational steps of the observer's chart (00:D3).",
-     "tag": "R",
-     "source": "Def.~\\ref{pre:dist}; \\href{https://finitering.space/ledger.html#D3}{00:D3}",
-     "key": "p00044",
+     "predicate": "Distance is decoherence: the realisation of 7-spacetime, imported from its row of origin (7:A18).",
+     "tag": "I",
+     "source": "Def.~\\ref{pre:dist}; \\citep{spacetime}; \\href{https://finitering.space/7-spacetime/index.html#A18}{7:A18}",
+     "key": "p07060",
      "name": null
     },
     {

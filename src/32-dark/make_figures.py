@@ -17,6 +17,7 @@ import math, os, sys
 import numpy as np
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
+import matplotlib.patheffects as pe
 from scipy.special import i0, i1, k0, k1
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -175,8 +176,9 @@ def figure_4():
         a.imshow(gas, extent=(-1500, 1500, -1500, 1500), origin="lower", cmap="Blues", vmin=0, vmax=gas.max() * 1.15)
         a.contour(X, Y, enh, levels=np.linspace(0.3, 0.95, 6) * enh.max(), colors="k", linewidths=0.7)
         peaks = [(-d, 0), (d, 0)] if wgas == 0 else [(0, 0)]
-        a.plot([-d, d], [0, 0], "*", color="red", ms=11, ls="none", label="galaxies")
-        a.plot([p[0] for p in peaks], [p[1] for p in peaks], "X", color="green", ms=8, mew=0.5, ls="none", label="peak")
+        a.plot([-d, d], [0, 0], "*", color="red", ms=14, ls="none", label="galaxies")
+        a.plot([p[0] for p in peaks], [p[1] for p in peaks], "x", color="#00b400", ms=9, mew=1.6, ls="none", label="peak",   # a cross with a thin white edge: it reads on the gas,
+               path_effects=[pe.withStroke(linewidth=2.5, foreground="white")])                                              # and the star of the galaxies stays visible under it
         j = np.unravel_index(np.argmax(enh), enh.shape); assert min(abs(X[j] - p[0]) + abs(Y[j]) for p in peaks) < 25, (X[j], Y[j])
         a.set_title(title); a.set_xlabel("$x$ [kpc]"); a.set_xticks([-1000, 0, 1000]); a.set_yticks([-1000, 0, 1000])
         a.legend(loc="upper right", frameon=False, handletextpad=0.2)

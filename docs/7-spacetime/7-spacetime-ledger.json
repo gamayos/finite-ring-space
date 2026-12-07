@@ -3,7 +3,7 @@
  "tree": "7-spacetime-20261027",
  "title": "Emergent Lorentzian Spacetime over Finite Holographic Substrate",
  "doi": "https://doi.org/10.20944/preprints202611.0720.v1",
- "generated": "3 December 2026",
+ "generated": "7 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -149,8 +149,8 @@
      "label": "A18",
      "predicate": "Distance is decoherence: separation is the count of decoherence steps along a direction of the sky. Falsifier: a registered separation that is not such a count.",
      "tag": "R",
-     "source": "Real.~\\ref{real:carried}(i); \\citep{akhtman2026gravity}; \\href{https://finitering.space/ledger.html#D3}{00:D3}",
-     "key": "p00044",
+     "source": "Real.~\\ref{real:carried}(i)",
+     "key": "p07060",
      "name": null
     },
     {
@@ -299,10 +299,10 @@
     },
     {
      "label": "A37",
-     "predicate": "A physical quantity is a Subject count read in a Carrier unit. Falsifier: an embedded observer registering an absolute unit value.",
-     "tag": "R",
-     "source": "Real.~\\ref{real:carried}(iii); \\citep{akhtman2026dimensions}; \\href{https://finitering.space/ledger.html#D7}{00:D7}",
-     "key": "p00048",
+     "predicate": "A physical quantity is a Subject count read in a Carrier unit: the unit association, imported from its paper of origin (10:D5).",
+     "tag": "I",
+     "source": "Real.~\\ref{real:carried}(iii); \\citep{akhtman2026dimensions}; \\href{https://finitering.space/10-dimensions/index.html#D5}{10:D5}",
+     "key": "p10021",
      "name": null
     }
    ]
@@ -660,7 +660,14 @@
    "text": "States what a physical term denotes on the substrate: constitutive, not interpretive, and carrying its falsifier."
   }
  ],
- "master": {},
+ "master": {
+  "A18": [
+   "D3"
+  ],
+  "A37": [
+   "D7"
+  ]
+ },
  "lean": {
   "A4": [
    {
@@ -1273,7 +1280,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "21:P3, 7:A31 — **the floor as the speed over the drive period.** With `a₀ T_H = c` (the floor is the speed per period) and `T_H H = τ` (the period times the rate is the full cycle, `2π` in the chart), `a₀ τ = c H`: the identity `a₀ = c/T_H = cH₀/2π` in every value of the symbols. The number at `H₀ = 67.4` is the chart's, on Mathlib (`FRC.Chart.floor_value`)."
+    "doc": "21:P3, 7:A31, 32:C2, 32:X2, 32:P1 — **the floor as the speed over the drive period.** With `a₀ T_H = c` (the floor is the speed per period) and `T_H H = τ` (the period times the rate is the full cycle, `2π` in the chart), `a₀ τ = c H`: the identity `a₀ = c/T_H = cH₀/2π` in every value of the symbols. The number at `H₀ = 67.4` is the chart's, on Mathlib (`FRC.Chart.floor_value`)."
    },
    {
     "name": "FRC.Spacetime.floor_value",

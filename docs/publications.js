@@ -342,10 +342,11 @@ const PUBLICATIONS = [
     "n": 13,
     "title": "Finite Field Realisation of the Classical Constants π and e",
     "status": {
-      "kind": "preprint"
+      "kind": "published",
+      "venue": "Mathematics"
     },
-    "doi": "https://doi.org/10.20944/preprints202607.1141.v2",
-    "doiLabel": "pp202607.1141.v2",
+    "doi": "https://doi.org/10.3390/math14234524",
+    "doiLabel": "math14234524",
     "ledger": "13-epi/index.html",
     "schema": true,
     "links": [

@@ -2,14 +2,14 @@
  "header": {
   "generated": "7 December 2026",
   "schema": "frc-register/2",
-  "rows": 1274,
-  "theorems": 1204,
+  "rows": 1275,
+  "theorems": 1205,
   "counts": {
-   "keys": 1204,
-   "rows": 1274,
+   "keys": 1205,
+   "rows": 1275,
    "shared": 60,
    "by_tag": {
-    "D": 229,
+    "D": 230,
     "G": 1,
     "I": 155,
     "O": 16,
@@ -631,7 +631,8 @@
     "no": 13,
     "title": "Finite Field Realisation of the Classical Constants π and e",
     "status": {
-     "kind": "preprint"
+     "kind": "published",
+     "venue": "Mathematics"
     },
     "page": "13-epi/index.html",
     "blocks": [
@@ -1467,6 +1468,11 @@
       "text": "Derived and machine-verified in exact arithmetic by the named witness."
      },
      {
+      "tag": "I",
+      "name": "Import",
+      "text": "A standard result or a corpus result, used here without reproof."
+     },
+     {
       "tag": "D",
       "name": "Definition",
       "text": "A naming or declared chart convention, carrying no empirical content."
@@ -1477,7 +1483,7 @@
       "text": "The row states what a physical term denotes in the substrate: constitutive, not interpretive, defended by the totality of its registered consequences."
      }
     ],
-    "rows": 48
+    "rows": 49
    },
    {
     "key": "46-ym",
@@ -2057,7 +2063,7 @@
     "7:A33"
    ],
    "realisations": [
-    "p00048"
+    "p10021"
    ]
   },
   {
@@ -2447,7 +2453,7 @@
     "7:A6"
    ],
    "realisations": [
-    "p00048"
+    "p10021"
    ]
   },
   {
@@ -2572,7 +2578,7 @@
     "7:A16"
    ],
    "realisations": [
-    "p00048"
+    "p10021"
    ]
   },
   {
@@ -3160,7 +3166,7 @@
     "7:A17"
    ],
    "realisations": [
-    "p00048"
+    "p10021"
    ]
   },
   {
@@ -3210,16 +3216,17 @@
    "realisations": []
   },
   {
-   "key": "p00044",
-   "origin": "00",
-   "statement": "\\textbf{Distance is decoherence}: the separation of two systems is their decoherence count in the observer's chart, the metric the graph metric of shared-core comparison --- the spatial reading of the one relational channel, the twin of D1 (time) and D2 (mass). Falsifier: a metric separation not monotone in the decoherence count of the relational channel.",
-   "origin_row": "00:D3",
+   "key": "p07060",
+   "origin": "07",
+   "statement": "Distance is decoherence: separation is the count of decoherence steps along a direction of the sky. Falsifier: a registered separation that is not such a count.",
+   "origin_row": "7:A18",
    "tag": "R",
    "name": null,
    "tier": null,
    "check": null,
    "declarations": [],
    "aliases": [
+    "p00044",
     "p21012"
    ],
    "rows": [
@@ -3284,21 +3291,18 @@
    ]
   },
   {
-   "key": "p00048",
-   "origin": "00",
-   "statement": "A physical quantity is a Subject count read in a Carrier unit. The count is a residue with a domain label. The unit is a product of the horizons $\\ell_P$, $t_P$ and $\\hbar$ (B7), its absolute value $\\Om$-hard. Falsifier: an embedded observer registering an absolute unit value, or a closed expression adding a count to a unitful measure without $\\hbar$.",
-   "origin_row": "00:D7",
+   "key": "p10021",
+   "origin": "10",
+   "statement": "The unit association (00:D7): a unit of measure is a reciprocal relation between two count systems, counts of one frame per count of another, the unit flag its domain form; the Planck constants carry the flag, $[h]=\\unithbar=\\Iq$, the action quantum anchored to the order-four flag; the Planck relation the one interface introducing energy without a mass primitive. Falsifier: an empirically closed expression that adds an observer count to a unitful measure without the conversion quantum, or an absolute unit value registered by an embedded observer.",
+   "origin_row": "10:D5",
    "tag": "R",
    "name": null,
    "tier": null,
-   "check": {
-    "script": "10:dimensions.py"
-   },
+   "check": null,
    "declarations": [],
    "aliases": [
-    "p10021",
-    "p10023",
-    "p38005"
+    "p00048",
+    "p10023"
    ],
    "rows": [
     "00:D7",
@@ -3405,7 +3409,7 @@
     "00:D14"
    ],
    "realisations": [
-    "p00048"
+    "p10021"
    ]
   },
   {
@@ -3429,7 +3433,7 @@
     "7:A30"
    ],
    "realisations": [
-    "p00048"
+    "p10021"
    ]
   },
   {
@@ -10765,7 +10769,7 @@
    "check": {
     "href": "py/gravity.html#p21052",
     "script": "p21_gravity.py",
-    "line": 729,
+    "line": 731,
     "verdict": "pass"
    },
    "declarations": [
@@ -11766,7 +11770,7 @@
     "7:F5"
    ],
    "realisations": [
-    "p00048"
+    "p10021"
    ]
   },
   {
@@ -20973,7 +20977,7 @@
     "21:B7"
    ],
    "realisations": [
-    "p00048"
+    "p10021"
    ]
   },
   {
@@ -21046,7 +21050,12 @@
    "tag": "D",
    "name": "lapse_shift_reading",
    "tier": null,
-   "check": null,
+   "check": {
+    "href": "py/gravity.html#p21072",
+    "script": "p21_gravity.py",
+    "line": 535,
+    "verdict": "pass"
+   },
    "declarations": [],
    "aliases": [],
    "rows": [
@@ -21426,7 +21435,7 @@
    "check": {
     "href": "py/gravity.html#p21025",
     "script": "p21_gravity.py",
-    "line": 690,
+    "line": 692,
     "verdict": "pass"
    },
    "declarations": [
@@ -21765,7 +21774,7 @@
    "check": {
     "href": "py/gravity.html#p21032",
     "script": "p21_gravity.py",
-    "line": 696,
+    "line": 698,
     "verdict": "pass"
    },
    "declarations": [
@@ -22362,7 +22371,12 @@
    "tag": "T",
    "name": "trace_free_field_stress",
    "tier": null,
-   "check": null,
+   "check": {
+    "href": "py/gravity.html#p21073",
+    "script": "p21_gravity.py",
+    "line": 560,
+    "verdict": "pass"
+   },
    "declarations": [],
    "aliases": [],
    "rows": [
@@ -22381,7 +22395,7 @@
    "check": {
     "href": "py/gravity.html#p21049",
     "script": "p21_gravity.py",
-    "line": 658,
+    "line": 660,
     "verdict": "pass"
    },
    "declarations": [
@@ -22423,7 +22437,7 @@
    "check": {
     "href": "py/gravity.html#p21051",
     "script": "p21_gravity.py",
-    "line": 690,
+    "line": 692,
     "verdict": "pass"
    },
    "declarations": [
@@ -22450,7 +22464,7 @@
    "check": {
     "href": "py/gravity.html#p21053",
     "script": "p21_gravity.py",
-    "line": 743,
+    "line": 745,
     "verdict": "pass"
    },
    "declarations": [
@@ -22492,7 +22506,7 @@
    "check": {
     "href": "py/gravity.html#p21054",
     "script": "p21_gravity.py",
-    "line": 755,
+    "line": 757,
     "verdict": "pass"
    },
    "declarations": [
@@ -22551,7 +22565,7 @@
    "check": {
     "href": "py/gravity.html#p21050",
     "script": "p21_gravity.py",
-    "line": 678,
+    "line": 680,
     "verdict": "pass"
    },
    "declarations": [
@@ -22578,7 +22592,7 @@
    "check": {
     "href": "py/gravity.html#p21046",
     "script": "p21_gravity.py",
-    "line": 775,
+    "line": 777,
     "verdict": "pass"
    },
    "declarations": [],
@@ -22628,7 +22642,7 @@
    "check": {
     "href": "py/gravity.html#p21042",
     "script": "p21_gravity.py",
-    "line": 737,
+    "line": 739,
     "verdict": "pass"
    },
    "declarations": [
@@ -23036,7 +23050,7 @@
     "22:B6"
    ],
    "realisations": [
-    "p00044"
+    "p07060"
    ]
   },
   {
@@ -34992,6 +35006,21 @@
    ]
   },
   {
+   "key": "p38005",
+   "origin": "38",
+   "statement": "The naming $\\{\\hbar,h\\}$ and the constant loci of Fig.~\\ref{fig:rings}: the unit association (A5) at the instance, with the registration orientation $\\iota:\\im\\mapsto\\hbar$ (Proposition~\\ref{th:register}). Falsifier: A5's, an embedded observer registering an absolute unit value.",
+   "origin_row": "38:A11",
+   "tag": "D",
+   "name": null,
+   "tier": null,
+   "check": null,
+   "declarations": [],
+   "aliases": [],
+   "rows": [
+    "38:A11"
+   ]
+  },
+  {
    "key": "p38009",
    "origin": "38",
    "statement": "The node field: $72=3\\times2\\times12$; retarded labels, one chronon of lookback per row.",
@@ -35740,7 +35769,7 @@
     "38:D11"
    ],
    "realisations": [
-    "p00048"
+    "p10021"
    ]
   },
   {
@@ -37727,6 +37756,18 @@
    ]
   },
   {
+   "key": "p00044",
+   "successors": [
+    "p07060"
+   ]
+  },
+  {
+   "key": "p00048",
+   "successors": [
+    "p10021"
+   ]
+  },
+  {
    "key": "p00054",
    "successors": [
     "p00154"
@@ -38129,15 +38170,9 @@
    "successors": []
   },
   {
-   "key": "p10021",
-   "successors": [
-    "p00048"
-   ]
-  },
-  {
    "key": "p10023",
    "successors": [
-    "p00048"
+    "p10021"
    ]
   },
   {
@@ -38395,7 +38430,7 @@
   {
    "key": "p21012",
    "successors": [
-    "p00044"
+    "p07060"
    ]
   },
   {
@@ -38636,12 +38671,6 @@
   {
    "key": "p35064",
    "successors": []
-  },
-  {
-   "key": "p38005",
-   "successors": [
-    "p00048"
-   ]
   },
   {
    "key": "p38028",
@@ -39224,8 +39253,8 @@
    "refs": [
     "p00009",
     "p00021",
-    "p00048",
-    "p00165"
+    "p00165",
+    "p10021"
    ],
    "sources": [
     "27-fld"
@@ -39366,8 +39395,8 @@
     "p00013",
     "p00021",
     "p00028",
-    "p00048",
-    "p00168"
+    "p00168",
+    "p10021"
    ],
    "sources": [
     "21-grav"
@@ -39951,8 +39980,8 @@
    "refs": [
     "p00021",
     "p00028",
-    "p00048",
-    "p08009"
+    "p08009",
+    "p10021"
    ],
    "sources": [
     "3-caus",
@@ -40119,7 +40148,7 @@
     ]
    },
    "refs": [
-    "p00048"
+    "p10021"
    ],
    "sources": [
     "8-dirac",
@@ -40148,8 +40177,8 @@
     "lean": []
    },
    "refs": [
-    "p00048",
     "p00165",
+    "p10021",
     "p21011"
    ],
    "sources": [
@@ -40721,11 +40750,11 @@
     "p00008",
     "p00021",
     "p00042",
-    "p00048",
     "p00191",
     "p00197",
     "p07047",
-    "p07052"
+    "p07052",
+    "p10021"
    ],
    "sources": [
     "21-grav",
@@ -40768,7 +40797,7 @@
     ]
    },
    "refs": [
-    "p00048",
+    "p10021",
     "p10022",
     "p27014"
    ],
@@ -40783,14 +40812,14 @@
    "paper": "00",
    "no": 0,
    "rid": "00:D3",
-   "key": "p00044",
+   "key": "p07060",
    "label": "D3",
    "block": "D",
-   "tag": "R",
+   "tag": "I",
    "name": "Distance is decoherence",
    "lean_name": null,
-   "statement": "\\textbf{Distance is decoherence}: the separation of two systems is their decoherence count in the observer's chart, the metric the graph metric of shared-core comparison --- the spatial reading of the one relational channel, the twin of D1 (time) and D2 (mass). Falsifier: a metric separation not monotone in the decoherence count of the relational channel.",
-   "source": "21-grav, 22-qm, 32-dark",
+   "statement": "\\textbf{Distance is decoherence}: the realisation of 7-spacetime, imported from its row of origin (7:A18), which states it with its falsifier.",
+   "source": "7-st (A18), 21-grav, 22-qm, 32-dark",
    "page": "ledger.html#D3",
    "witness": {
     "script": null,
@@ -40798,15 +40827,15 @@
     "lean": []
    },
    "refs": [
-    "p00042",
-    "p21011"
+    "p07060"
    ],
    "sources": [
+    "7-st",
     "21-grav",
     "22-qm",
     "32-dark"
    ],
-   "text": "Distance is decoherence: Distance is decoherence: the separation of two systems is their decoherence count in the observer's chart, the metric the graph metric of shared-core comparison — the spatial reading of the one relational channel, the twin of D1 (time) and D2 (mass). Falsifier: a metric separation not monotone in the decoherence count of the relational channel. 21-grav, 22-qm, 32-dark"
+   "text": "Distance is decoherence: Distance is decoherence: the realisation of 7-spacetime, imported from its row of origin (7:A18), which states it with its falsifier. 7-st (A18), 21-grav, 22-qm, 32-dark"
   },
   {
    "paper": "00",
@@ -40897,29 +40926,29 @@
    "paper": "00",
    "no": 0,
    "rid": "00:D7",
-   "key": "p00048",
+   "key": "p10021",
    "label": "D7",
    "block": "D",
-   "tag": "R",
+   "tag": "I",
    "name": "A physical quantity is a count read in a unit",
    "lean_name": null,
-   "statement": "A physical quantity is a Subject count read in a Carrier unit. The count is a residue with a domain label. The unit is a product of the horizons $\\ell_P$, $t_P$ and $\\hbar$ (B7), its absolute value $\\Om$-hard. Falsifier: an embedded observer registering an absolute unit value, or a closed expression adding a count to a unitful measure without $\\hbar$.",
-   "source": "10-dim, 20-rh, 22-qm",
+   "statement": "\\textbf{A physical quantity is a count read in a unit}: the unit association, the realisation of 10-dimensions, imported from its row of origin (10:D5), which states it with its falsifier.",
+   "source": "10-dim (D5), 20-rh, 22-qm",
    "page": "ledger.html#D7",
    "witness": {
-    "script": "10:dimensions.py",
+    "script": null,
     "py": null,
     "lean": []
    },
    "refs": [
-    "p00165"
+    "p10021"
    ],
    "sources": [
     "10-dim",
     "20-rh",
     "22-qm"
    ],
-   "text": "A physical quantity is a count read in a unit: A physical quantity is a Subject count read in a Carrier unit. The count is a residue with a domain label. The unit is a product of the horizons $\\ell_P$, $t_P$ and $\\hbar$ (B7), its absolute value $\\Om$-hard. Falsifier: an embedded observer registering an absolute unit value, or a closed expression adding a count to a unitful measure without $\\hbar$. 10-dim, 20-rh, 22-qm 10:dimensions.py"
+   "text": "A physical quantity is a count read in a unit: A physical quantity is a count read in a unit: the unit association, the realisation of 10-dimensions, imported from its row of origin (10:D5), which states it with its falsifier. 10-dim (D5), 20-rh, 22-qm"
   },
   {
    "paper": "00",
@@ -40940,9 +40969,9 @@
     "lean": []
    },
    "refs": [
-    "p00048",
     "p00114",
-    "p00178"
+    "p00178",
+    "p10021"
    ],
    "sources": [
     "28-flav",
@@ -40969,7 +40998,7 @@
     "lean": []
    },
    "refs": [
-    "p00048",
+    "p10021",
     "p35054"
    ],
    "sources": [
@@ -41027,11 +41056,11 @@
    },
    "refs": [
     "p00042",
-    "p00044",
     "p00139",
     "p00152",
     "p00190",
     "p07008",
+    "p07060",
     "p38055"
    ],
    "sources": [
@@ -41074,8 +41103,8 @@
    },
    "refs": [
     "p00040",
-    "p00048",
     "p00190",
+    "p10021",
     "p21011"
    ],
    "sources": [
@@ -41104,9 +41133,9 @@
     "lean": []
    },
    "refs": [
-    "p00048",
     "p00058",
     "p07052",
+    "p10021",
     "p10024"
    ],
    "sources": [
@@ -51870,23 +51899,23 @@
    "paper": "7-st",
    "no": 7,
    "rid": "7:A18",
-   "key": "p00044",
+   "key": "p07060",
    "label": "A18",
    "block": "A",
    "tag": "R",
    "name": null,
    "lean_name": null,
    "statement": "Distance is decoherence: separation is the count of decoherence steps along a direction of the sky. Falsifier: a registered separation that is not such a count.",
-   "source": "Real.~\\ref{real:carried}(i); \\citep{akhtman2026gravity}; \\href{https://finitering.space/ledger.html#D3}{00:D3}",
+   "source": "Real.~\\ref{real:carried}(i)",
    "page": "7-spacetime/index.html#A18",
    "witness": {
     "py": null,
     "lean": []
    },
    "refs": [
-    "p00044"
+    "p07060"
    ],
-   "text": "Distance is decoherence: separation is the count of decoherence steps along a direction of the sky. Falsifier: a registered separation that is not such a count. Real. real:carried(i); [akhtman2026gravity]; 00:D3"
+   "text": "Distance is decoherence: separation is the count of decoherence steps along a direction of the sky. Falsifier: a registered separation that is not such a count. Real. real:carried(i)"
   },
   {
    "paper": "7-st",
@@ -52544,23 +52573,23 @@
    "paper": "7-st",
    "no": 7,
    "rid": "7:A37",
-   "key": "p00048",
+   "key": "p10021",
    "label": "A37",
    "block": "A",
-   "tag": "R",
+   "tag": "I",
    "name": null,
    "lean_name": null,
-   "statement": "A physical quantity is a Subject count read in a Carrier unit. Falsifier: an embedded observer registering an absolute unit value.",
-   "source": "Real.~\\ref{real:carried}(iii); \\citep{akhtman2026dimensions}; \\href{https://finitering.space/ledger.html#D7}{00:D7}",
+   "statement": "A physical quantity is a Subject count read in a Carrier unit: the unit association, imported from its paper of origin (10:D5).",
+   "source": "Real.~\\ref{real:carried}(iii); \\citep{akhtman2026dimensions}; \\href{https://finitering.space/10-dimensions/index.html#D5}{10:D5}",
    "page": "7-spacetime/index.html#A37",
    "witness": {
     "py": null,
     "lean": []
    },
    "refs": [
-    "p00048"
+    "p10021"
    ],
-   "text": "A physical quantity is a Subject count read in a Carrier unit. Falsifier: an embedded observer registering an absolute unit value. Real. real:carried(iii); [akhtman2026dimensions]; 00:D7"
+   "text": "A physical quantity is a Subject count read in a Carrier unit: the unit association, imported from its paper of origin (10:D5). Real. real:carried(iii); [akhtman2026dimensions]; 10:D5"
   },
   {
    "paper": "7-st",
@@ -52632,11 +52661,11 @@
     "lean": []
    },
    "refs": [
-    "p00044",
     "p07003",
     "p07026",
     "p07040",
-    "p07051"
+    "p07051",
+    "p07060"
    ],
    "text": "Space has the three degrees of freedom of phase decoherence of the Subject's frame, the cycles $\\p-1$, $\\p$, $\\p+1$. Falsifier: P1's. Def. real:freedoms; rests on A18, B1, C9, C10, P1"
   },
@@ -53857,10 +53886,10 @@
    "refs": [
     "p00021",
     "p00042",
-    "p00048",
     "p07047",
     "p07055",
-    "p07058"
+    "p07058",
+    "p10021"
    ],
    "text": "The second law of the record: along a registrable duration the record gains one count per chronon, its entries pairwise distinct, and no state recurs within the window; its entropy $S_{\\mathrm{th}}(n)=k_B n$ [chart] never decreases on a registrable duration; the register pair has $\\p^{2}=4\\kap(\\p+1)+1$ states, the $\\kap(\\p+1)$ orbits of the quarter-turn group on the nonzero pair states plus the origin. Cor. cor:second; rests on A4, A17, A37, B5, B7, F4 p07052, FrcCore{F5} FRC.Register.window_below_period, FRC.Register.record_quarter, FRC.Register.record_quarter_pairs"
   },
@@ -58976,7 +59005,7 @@
    "paper": "10-dim",
    "no": 10,
    "rid": "10:D5",
-   "key": "p00048",
+   "key": "p10021",
    "label": "D5",
    "block": "D",
    "tag": "R",
@@ -58990,7 +59019,7 @@
     "lean": []
    },
    "refs": [
-    "p00048"
+    "p10021"
    ],
    "text": "The unit association (00:D7): a unit of measure is a reciprocal relation between two count systems, counts of one frame per count of another, the unit flag its domain form; the Planck constants carry the flag, $[h]=\\unithbar=\\Iq$, the action quantum anchored to the order-four flag; the Planck relation the one interface introducing energy without a mass primitive. Falsifier: an empirically closed expression that adds an observer count to a unitful measure without the conversion quantum, or an absolute unit value registered by an embedded observer. Prop. prop:h-domain, Rems. rem:units-reciprocal, rem:classical-energy, \\Ssec:domains-flag; 00:D7"
   },
@@ -59070,7 +59099,7 @@
     "lean": []
    },
    "refs": [
-    "p00048",
+    "p10021",
     "p10025",
     "p10054"
    ],
@@ -67190,7 +67219,7 @@
     "lean": []
    },
    "refs": [
-    "p00044",
+    "p07060",
     "p21049",
     "p21053"
    ],
@@ -67224,23 +67253,23 @@
    "paper": "21-grav",
    "no": 21,
    "rid": "21:B3",
-   "key": "p00044",
+   "key": "p07060",
    "label": "B3",
    "block": "B",
-   "tag": "R",
+   "tag": "I",
    "name": null,
    "lean_name": null,
-   "statement": "Distance is decoherence, counted in the relational steps of the observer's chart (00:D3).",
-   "source": "Def.~\\ref{pre:dist}; \\href{https://finitering.space/ledger.html#D3}{00:D3}",
+   "statement": "Distance is decoherence: the realisation of 7-spacetime, imported from its row of origin (7:A18).",
+   "source": "Def.~\\ref{pre:dist}; \\citep{spacetime}; \\href{https://finitering.space/7-spacetime/index.html#A18}{7:A18}",
    "page": "21-gravity/index.html#B3",
    "witness": {
     "py": null,
     "lean": []
    },
    "refs": [
-    "p00044"
+    "p07060"
    ],
-   "text": "Distance is decoherence, counted in the relational steps of the observer's chart (00:D3). Def. pre:dist; 00:D3"
+   "text": "Distance is decoherence: the realisation of 7-spacetime, imported from its row of origin (7:A18). Def. pre:dist; [spacetime]; 7:A18"
   },
   {
    "paper": "21-grav",
@@ -67326,7 +67355,7 @@
     "lean": []
    },
    "refs": [
-    "p00048",
+    "p10021",
     "p21062"
    ],
    "text": "The count of the registration set at the operational cut is the coordinate area in Planck cells, $|R_\\partial|=4\\pi r_f^{2}/\\ell_P^{2}$ up to the solid-angle recalibration of the chart: the count of C13 read in the unit $\\ell_P^{2}$ (00:D7). Falsifier: a collapsed object whose externally resolvable capacity is measured at the Bekenstein–Hawking value. Rem. rem:entropy; rests on C13; 00:D7"
@@ -67458,7 +67487,12 @@
    "source": "Def.~\\ref{def:lapseshift}\\newline \\pywit{gravity}{p21072}{B13}",
    "page": "21-gravity/index.html#B13",
    "witness": {
-    "py": null,
+    "py": {
+     "href": "py/gravity.html#p21072",
+     "script": "p21_gravity.py",
+     "line": 535,
+     "verdict": "pass"
+    },
     "lean": []
    },
    "refs": [
@@ -68018,7 +68052,7 @@
     "py": {
      "href": "py/gravity.html#p21025",
      "script": "p21_gravity.py",
-     "line": 690,
+     "line": 692,
      "verdict": "pass"
     },
     "lean": [
@@ -68537,7 +68571,7 @@
     "py": {
      "href": "py/gravity.html#p21032",
      "script": "p21_gravity.py",
-     "line": 696,
+     "line": 698,
      "verdict": "pass"
     },
     "lean": [
@@ -69393,7 +69427,12 @@
    "source": "Prop.~\\ref{prop:stress}\\newline \\pywit{gravity}{p21073}{C30}; rests on C6, C8, C9, C11",
    "page": "21-gravity/index.html#C30",
    "witness": {
-    "py": null,
+    "py": {
+     "href": "py/gravity.html#p21073",
+     "script": "p21_gravity.py",
+     "line": 560,
+     "verdict": "pass"
+    },
     "lean": []
    },
    "refs": [
@@ -69422,7 +69461,7 @@
     "py": {
      "href": "py/gravity.html#p21049",
      "script": "p21_gravity.py",
-     "line": 658,
+     "line": 660,
      "verdict": "pass"
     },
     "lean": [
@@ -69486,7 +69525,7 @@
     "py": {
      "href": "py/gravity.html#p21051",
      "script": "p21_gravity.py",
-     "line": 690,
+     "line": 692,
      "verdict": "pass"
     },
     "lean": [
@@ -69524,7 +69563,7 @@
     "py": {
      "href": "py/gravity.html#p21052",
      "script": "p21_gravity.py",
-     "line": 729,
+     "line": 731,
      "verdict": "pass"
     },
     "lean": [
@@ -69571,7 +69610,7 @@
     "py": {
      "href": "py/gravity.html#p21053",
      "script": "p21_gravity.py",
-     "line": 743,
+     "line": 745,
      "verdict": "pass"
     },
     "lean": [
@@ -69634,7 +69673,7 @@
     "py": {
      "href": "py/gravity.html#p21054",
      "script": "p21_gravity.py",
-     "line": 755,
+     "line": 757,
      "verdict": "pass"
     },
     "lean": [
@@ -69719,7 +69758,7 @@
     "py": {
      "href": "py/gravity.html#p21050",
      "script": "p21_gravity.py",
-     "line": 678,
+     "line": 680,
      "verdict": "pass"
     },
     "lean": [
@@ -69757,7 +69796,7 @@
     "py": {
      "href": "py/gravity.html#p21046",
      "script": "p21_gravity.py",
-     "line": 775,
+     "line": 777,
      "verdict": "pass"
     },
     "lean": []
@@ -69825,7 +69864,7 @@
     "py": {
      "href": "py/gravity.html#p21042",
      "script": "p21_gravity.py",
-     "line": 737,
+     "line": 739,
      "verdict": "pass"
     },
     "lean": [
@@ -70426,8 +70465,8 @@
     "lean": []
    },
    "refs": [
-    "p00044",
     "p00062",
+    "p07060",
     "p22021",
     "p22036"
    ],
@@ -83627,7 +83666,7 @@
     "lean": []
    },
    "refs": [
-    "p00044",
+    "p07060",
     "p32043"
    ],
    "text": "Gravity is the relaxation of forced frame drift, the naming of the gravity paper. In the dark sector a gravitating species that supplies the galactic and the cosmological abundance falsifies it; its prediction row here is P6. \\Ssub:substrate; [akhtman2026gravity]"
@@ -88253,24 +88292,23 @@
    "paper": "38-s13",
    "no": 38,
    "rid": "38:A5",
-   "key": "p00048",
+   "key": "p10021",
    "label": "A5",
    "block": "A",
-   "tag": "R",
+   "tag": "I",
    "name": null,
    "lean_name": null,
-   "statement": "The naming $\\{\\hbar,h\\}$ and the constant loci of Fig.~\\ref{fig:rings}: the unit association of the master's D7 (00:D7), a Subject count read in a Carrier unit, at the instance; the registration orientation $\\iota:\\im\\mapsto\\hbar$ (Proposition~\\ref{th:register}). Falsifier: D7's, an embedded observer registering an absolute unit value.",
-   "source": "Fig.~\\ref{fig:rings}; \\href{https://finitering.space/ledger.html#D7}{00:D7}",
+   "statement": "The unit association: a physical quantity is a Subject count read in a Carrier unit, imported from its paper of origin (10:D5).",
+   "source": "\\citep{dimensions}; \\href{https://finitering.space/10-dimensions/index.html#D5}{10:D5}",
    "page": "38-s13/index.html#A5",
    "witness": {
     "py": null,
     "lean": []
    },
    "refs": [
-    "p00048",
-    "p38031"
+    "p10021"
    ],
-   "text": "The naming $\\{\\hbar,h\\}$ and the constant loci of Fig. fig:rings: the unit association of the master's D7 (00:D7), a Subject count read in a Carrier unit, at the instance; the registration orientation $\\iota:\\im\\mapsto\\hbar$ (Proposition th:register). Falsifier: D7's, an embedded observer registering an absolute unit value. Fig. fig:rings; 00:D7"
+   "text": "The unit association: a physical quantity is a Subject count read in a Carrier unit, imported from its paper of origin (10:D5). [dimensions]; 10:D5"
   },
   {
    "paper": "38-s13",
@@ -88536,6 +88574,28 @@
    },
    "refs": [],
    "text": "The drawing chart: the radial ladder $R\\sin(2a\\pi/13)$, the chart angle unit $\\pi/232$ on $C_{464}$, the Hopf leaves; incidence, ordering, winding, anchoring and flow exact, the connecting curves the declared chart, each constant [approx]. \\Ssec:lab"
+  },
+  {
+   "paper": "38-s13",
+   "no": 38,
+   "rid": "38:A11",
+   "key": "p38005",
+   "label": "A11",
+   "block": "A",
+   "tag": "D",
+   "name": null,
+   "lean_name": null,
+   "statement": "The naming $\\{\\hbar,h\\}$ and the constant loci of Fig.~\\ref{fig:rings}: the unit association (A5) at the instance, with the registration orientation $\\iota:\\im\\mapsto\\hbar$ (Proposition~\\ref{th:register}). Falsifier: A5's, an embedded observer registering an absolute unit value.",
+   "source": "Fig.~\\ref{fig:rings}; rests on A5",
+   "page": "38-s13/index.html#A11",
+   "witness": {
+    "py": null,
+    "lean": []
+   },
+   "refs": [
+    "p10021"
+   ],
+   "text": "The naming $\\{\\hbar,h\\}$ and the constant loci of Fig. fig:rings: the unit association (A5) at the instance, with the registration orientation $\\iota:\\im\\mapsto\\hbar$ (Proposition th:register). Falsifier: A5's, an embedded observer registering an absolute unit value. Fig. fig:rings; rests on A5"
   },
   {
    "paper": "38-s13",
@@ -89745,8 +89805,8 @@
    },
    "refs": [
     "p00042",
-    "p00048",
     "p08040",
+    "p10021",
     "p38001",
     "p38031"
    ],

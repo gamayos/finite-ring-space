@@ -21,7 +21,7 @@
   "T": "theorem — derived within the framework",
   "D": "definition — a name or a convention, no empirical content",
   "R": "realisation — a Subject count read in a Carrier unit (D7); the entry states the observation that would refute it; a naming of a Subject structure by a physical term keeps `R` until its prediction row stands",
-  "I": "import — a standard result or measured datum, used without reproof",
+  "I": "import — a standard result, a corpus paper's result or a measured datum, used without reproof; a corpus realisation is imported under the key of its paper of origin (Imports, above)",
   "Ω": "Ω-hard — a value that lies in no embedded reader's window; no bounded observer can close it; host-decided on any laboratory Carrier; the status never applies to a relation",
   "O": "open — unresolved"
  },
@@ -384,7 +384,7 @@
     },
     {
      "label": "D7",
-     "key": "p00048"
+     "key": "p10021"
     }
    ],
    "lean_name": null,
@@ -496,7 +496,7 @@
     },
     {
      "label": "D7",
-     "key": "p00048"
+     "key": "p10021"
     }
    ],
    "lean_name": "carrier_register",
@@ -869,7 +869,7 @@
     },
     {
      "label": "D7",
-     "key": "p00048"
+     "key": "p10021"
     }
    ],
    "lean_name": "euclidean_lorentzian_dichotomy",
@@ -982,7 +982,7 @@
    "refs": [
     {
      "label": "D7",
-     "key": "p00048"
+     "key": "p10021"
     }
    ],
    "lean_name": "square_class_parity",
@@ -1011,7 +1011,7 @@
     },
     {
      "label": "D7",
-     "key": "p00048"
+     "key": "p10021"
     }
    ],
    "lean_name": null,
@@ -1309,7 +1309,7 @@
     },
     {
      "label": "D7",
-     "key": "p00048"
+     "key": "p10021"
     },
     {
      "label": "F2",
@@ -1334,7 +1334,7 @@
    "refs": [
     {
      "label": "D7",
-     "key": "p00048"
+     "key": "p10021"
     }
    ],
    "lean_name": "mass_is_winding_rate",
@@ -1344,26 +1344,18 @@
    "label": "D3",
    "name": "Distance is decoherence",
    "block": "D",
-   "key": "p00044",
-   "tag": "R",
+   "key": "p07060",
+   "tag": "I",
    "sources": [
+    "7-st (A18)",
     "21-grav",
     "22-qm",
     "32-dark"
    ],
    "witness": null,
-   "refs": [
-    {
-     "label": "D1",
-     "key": "p00042"
-    },
-    {
-     "label": "D2",
-     "key": "p21011"
-    }
-   ],
+   "refs": [],
    "lean_name": null,
-   "statement": "\\textbf{Distance is decoherence}: the separation of two systems is their decoherence count in the observer's chart, the metric the graph metric of shared-core comparison --- the spatial reading of the one relational channel, the twin of D1 (time) and D2 (mass). Falsifier: a metric separation not monotone in the decoherence count of the relational channel."
+   "statement": "\\textbf{Distance is decoherence}: the realisation of 7-spacetime, imported from its row of origin (7:A18), which states it with its falsifier."
   },
   {
    "label": "D4",
@@ -1425,22 +1417,17 @@
    "label": "D7",
    "name": "A physical quantity is a count read in a unit",
    "block": "D",
-   "key": "p00048",
-   "tag": "R",
+   "key": "p10021",
+   "tag": "I",
    "sources": [
-    "10-dim",
+    "10-dim (D5)",
     "20-rh",
     "22-qm"
    ],
-   "witness": "10:dimensions.py",
-   "refs": [
-    {
-     "label": "B7",
-     "key": "p00165"
-    }
-   ],
+   "witness": null,
+   "refs": [],
    "lean_name": null,
-   "statement": "A physical quantity is a Subject count read in a Carrier unit. The count is a residue with a domain label. The unit is a product of the horizons $\\ell_P$, $t_P$ and $\\hbar$ (B7), its absolute value $\\Om$-hard. Falsifier: an embedded observer registering an absolute unit value, or a closed expression adding a count to a unitful measure without $\\hbar$."
+   "statement": "\\textbf{A physical quantity is a count read in a unit}: the unit association, the realisation of 10-dimensions, imported from its row of origin (10:D5), which states it with its falsifier."
   },
   {
    "label": "D8",
@@ -1456,7 +1443,7 @@
    "refs": [
     {
      "label": "D7",
-     "key": "p00048"
+     "key": "p10021"
     },
     {
      "label": "G1",
@@ -1484,7 +1471,7 @@
    "refs": [
     {
      "label": "D7",
-     "key": "p00048"
+     "key": "p10021"
     }
    ],
    "lean_name": null,
@@ -1540,7 +1527,7 @@
     },
     {
      "label": "D3",
-     "key": "p00044"
+     "key": "p07060"
     }
    ],
    "lean_name": null,
@@ -1573,7 +1560,7 @@
     },
     {
      "label": "D7",
-     "key": "p00048"
+     "key": "p10021"
     }
    ],
    "lean_name": "mass_is_dilation",
@@ -1593,7 +1580,7 @@
    "refs": [
     {
      "label": "D7",
-     "key": "p00048"
+     "key": "p10021"
     },
     {
      "label": "E7",

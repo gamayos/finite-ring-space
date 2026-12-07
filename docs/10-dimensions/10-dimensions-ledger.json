@@ -3,7 +3,7 @@
  "tree": "10-dimensions-20260720",
  "title": "Dimensional Analysis over Finite Holographic Substrate",
  "doi": "https://doi.org/10.3390/e28101122",
- "generated": "21 November 2026",
+ "generated": "7 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -192,7 +192,7 @@
      "predicate": "The unit association (00:D7): a unit of measure is a reciprocal relation between two count systems, counts of one frame per count of another, the unit flag its domain form; the Planck constants carry the flag, $[h]=\\unithbar=\\Iq$, the action quantum anchored to the order-four flag; the Planck relation the one interface introducing energy without a mass primitive. Falsifier: an empirically closed expression that adds an observer count to a unitful measure without the conversion quantum, or an absolute unit value registered by an embedded observer.",
      "tag": "R",
      "source": "Prop.~\\ref{prop:h-domain}, Rems.~\\ref{rem:units-reciprocal}, \\ref{rem:classical-energy}, \\S\\ref{sec:domains-flag}; \\href{https://finitering.space/ledger.html#D7}{00:D7}",
-     "key": "p00048",
+     "key": "p10021",
      "name": null
     },
     {

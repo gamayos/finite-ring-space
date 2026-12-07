@@ -3,7 +3,7 @@
  "tree": "38-s13-20260801",
  "title": "Exact Quantum Dynamics on (13,233)",
  "doi": "https://doi.org/10.20944/preprints202608.0390.v1",
- "generated": "1 December 2026",
+ "generated": "7 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -43,10 +43,10 @@
     },
     {
      "label": "A5",
-     "predicate": "The naming $\\{\\hbar,h\\}$ and the constant loci of Fig.~\\ref{fig:rings}: the unit association of the master's D7 (00:D7), a Subject count read in a Carrier unit, at the instance; the registration orientation $\\iota:\\im\\mapsto\\hbar$ (Proposition~\\ref{th:register}). Falsifier: D7's, an embedded observer registering an absolute unit value.",
-     "tag": "R",
-     "source": "Fig.~\\ref{fig:rings}; \\href{https://finitering.space/ledger.html#D7}{00:D7}",
-     "key": "p00048",
+     "predicate": "The unit association: a physical quantity is a Subject count read in a Carrier unit, imported from its paper of origin (10:D5).",
+     "tag": "I",
+     "source": "\\citep{dimensions}; \\href{https://finitering.space/10-dimensions/index.html#D5}{10:D5}",
+     "key": "p10021",
      "name": null
     },
     {
@@ -87,6 +87,14 @@
      "tag": "D",
      "source": "\\S\\ref{sec:lab}",
      "key": "p38039",
+     "name": null
+    },
+    {
+     "label": "A11",
+     "predicate": "The naming $\\{\\hbar,h\\}$ and the constant loci of Fig.~\\ref{fig:rings}: the unit association (A5) at the instance, with the registration orientation $\\iota:\\im\\mapsto\\hbar$ (Proposition~\\ref{th:register}). Falsifier: A5's, an embedded observer registering an absolute unit value.",
+     "tag": "D",
+     "source": "Fig.~\\ref{fig:rings}; rests on A5",
+     "key": "p38005",
      "name": null
     }
    ]
@@ -431,6 +439,11 @@
    "tag": "T",
    "name": "Theorem",
    "text": "Derived and machine-verified in exact arithmetic by the named witness."
+  },
+  {
+   "tag": "I",
+   "name": "Import",
+   "text": "A standard result or a corpus result, used here without reproof."
   },
   {
    "tag": "D",
