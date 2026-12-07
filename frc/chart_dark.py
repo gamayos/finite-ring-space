@@ -50,7 +50,9 @@ DATA = {
     "redshift": dict(refit=(Q("1.40e-10"), Q("0.03e-10")),                       # the amplitude A of a₀ = A·E(z) on the survey's four bins, m s⁻²
                      bins=((Q("0.50"), Q("1.99e-10")), (Q("1.28"), Q("2.71e-10"))),  # the survey's first and last bins: z and the fitted scale
                      slope=Q("1.59e-10"),                                        # the survey's linear rise a₁ of a₀(z) = a₀(0) + a₁z, m s⁻²
-                     btfr_zero=(Q(0), Q("0.06"))),                               # the evolution of the Tully–Fisher zero point of 95 lensed galaxies, dex
+                     btfr_zero=(Q(0), Q("0.06")),                                # the evolution of the Tully–Fisher zero point of 95 lensed galaxies, dex
+                     btfr_local=dict(slope=(Q("3.14"), Q("0.08")), intercept=(Q("3.54"), Q("0.16")),   # the local relation at twice the effective radius
+                                     scatter=Q("0.26"), galaxies=142)),          # (Lelli et al. 2019, Table 1): log M = s log v + I, v in km/s; observed scatter, dex
     "cluster": dict(gas_mass=Q("1.4e14"), gas_core_kpc=Q(150), gas_radius_kpc=Q(2000), central_mass=Q("1e12"),   # the paper's cluster
                     M200=Q("1e15"), c200=Q(5), r200_kpc=Q(2000),                 # (validation/cluster_coherent.py, part 2), M_⊙
                     N500=Q(56), N500_pivot=Q("2e14"), N500_slope=Q("0.84"), c_gal=Q("2.9"),      # Lin, Mohr & Stanford 2004:
@@ -566,12 +568,34 @@ def scale_response(x):
 
 
 def mass_shift(z, x=None):
-    """The shift (dex) of the baryonic mass at fixed speed under the running floor at the redshift z: −log₁₀E(z) in the
-    deep regime (x None), −((1 − n)/n) log₁₀E(z) at the count ratio x, n = residual_slope(x) (32:P1)."""
-    lE = math.log10(e_of_z(_f(z)))
-    if x is None: return -lE
-    n = residual_slope(_f(x))
-    return -(1 - n) / n * lE
+    """The shift (dex) of the baryonic mass at fixed speed and fixed radius under the running floor at the redshift z:
+    −log₁₀E(z) in the deep regime (x None); at the count ratio x of the disk at the floor cH₀/2π, log₁₀ξ with
+    ξ F(x) = F(ξx/E), F(x) = 1 − e^{−√x}: the registered acceleration x a₀/F(x) of the disk at the floor a₀ equals that of
+    the mass ξ at the floor E a₀. The left side less the right is convex in ξ, not positive at ξ = 1/E and positive at
+    ξ = 1, so the root between them is the only one (32:P1)."""
+    E = e_of_z(_f(z))
+    if x is None: return -math.log10(E)
+    x = _f(x); F = lambda t: -math.expm1(-math.sqrt(t))
+    return math.log10(_root(lambda m: m * F(x) - F(m * x / E), 1 / E, 1.0))
+
+
+def mass_shift_rate(z, x):
+    """mass_shift(z, x) over log₁₀E(z): the full shift per dex of the change of the floor. It tends to the first-order
+    value −(1 − ζ)/ζ, ζ = residual_slope(x), as z falls to 0 (32:P1)."""
+    return mass_shift(z, x) / math.log10(e_of_z(_f(z)))
+
+
+def speed_identity(x, dlnR=0.0, dlna=0.0, eps=1e-6):
+    """At fixed speed, for disks that differ in mass and radius alone (g_b ∝ M/R² and v² = R g at a radius R that is a
+    fixed multiple of the scale length): the change of
+    ln M over eps for the changes eps·dlnR of ln R and eps·dlna of ln a₀, by solving v² = R a₀ y ν(y) for y = g_b/a₀, and
+    its first-order value ((2ζ − 1) dlnR − (1 − ζ) dlna)/ζ with ζ = residual_slope(x), the log-slope of the relation.
+    Units R = a₀ = 1 (32:P1)."""
+    x = _f(x); v2 = x * nu(x)
+    R, a = math.exp(eps * dlnR), math.exp(eps * dlna)
+    y = _root(lambda t: R * a * t * nu(t) - v2, x / 4, 4 * x)
+    n = residual_slope(x)
+    return math.log(y * a * R * R / x) / eps, ((2 * n - 1) * dlnR - (1 - n) * dlna) / n
 
 
 def refit_excess():
@@ -583,17 +607,39 @@ def refit_excess():
 
 def offset_needed(k, x, law=True):
     """The offset (dex) of the baryonic acceleration that takes the fitted scale of the survey's bin k (0 the first, 1
-    the last) to the running floor (law) or to the constant local fit, at the count ratio x: the excess of the fitted
-    scale in dex over scale_response(x) (32:P1)."""
+    the last) to the running floor (law) or to the constant local fit: log₁₀ξ with ξ F(x_f) = F(ξλx_f),
+    F(x) = 1 − e^{−√x}, λ the fitted scale over the target and x_f (the argument x) the modelled baryonic acceleration
+    over the fitted scale; the count ratio at the target is ξλx_f. At one registered acceleration g the fit reads
+    g = g_b/F(x_f) and the target g = ξ g_b/F(ξλx_f). The left side less the right is convex in ξ, negative at ξ = 1 and
+    positive at ξ = 1/F(x_f) for λ > 1, so the root between them is the only one (32:P1)."""
     z, fitted = (_f(v) for v in DATA["redshift"]["bins"][k])
     target = floor() * e_of_z(z) if law else _f(DATA["cosmology"]["g_dagger"])
-    return math.log10(fitted / target) / scale_response(x)
+    lam, x = fitted / target, _f(x); F = lambda t: -math.expm1(-math.sqrt(t))
+    if not lam > 1: raise ValueError("the fitted scale does not exceed the target")
+    return math.log10(_root(lambda m: m * F(x) - F(m * lam * x), 1.0, 1 / F(x)))
 
 
-def zero_point_tension(x=None):
-    """The distance of the measured evolution of the Tully–Fisher zero point from mass_shift(1, x), in its standard
-    errors (32:P1)."""
+def offset_crossing(k, level, law=False):
+    """The x_f below which offset_needed(k, x_f, law) exceeds the level (dex), between 0.02 and 1 (32:P1)."""
+    return _root(lambda x: _f(level) - offset_needed(k, x, law), 0.02, 1.0)
+
+
+def local_zero_point():
+    """The local Tully–Fisher relation at twice the effective radius, at the fixed slope of the lensed sample's fit:
+    (the uncertainty of its normalisation at the speeds of its galaxies, the observed scatter over the root of the
+    number of galaxies, dex, for samples of one mean speed; the uncertainty of its slope carried over two decades of
+    speed, which equals the published uncertainty of the intercept at 1 km/s and is not an uncertainty of the comparison
+    at fixed slope) (32:P1)."""
+    d = DATA["redshift"]["btfr_local"]
+    return _f(d["scatter"]) / math.sqrt(d["galaxies"]), 2 * _f(d["slope"][1])
+
+
+def zero_point_tension(x=None, local=False):
+    """The distance of the measured evolution of the Tully–Fisher zero point from mass_shift(1, x): in the standard
+    errors of the lensed sample, or (local) with the normalisation of the local relation at fixed slope added in
+    quadrature, local_zero_point()[0] (32:P1)."""
     value, err = (_f(v) for v in DATA["redshift"]["btfr_zero"])
+    if local: err = math.hypot(err, local_zero_point()[0])
     return (value - mass_shift(1, x)) / err
 
 
@@ -700,6 +746,53 @@ def cluster_core(radii_kpc=(100, 250, 1000, 1500)):
             roots, total = math.sqrt(mbcg) + f * s_half, mbcg + f * s_one
             out["neff"][name][rk] = ((roots + math.sqrt(m_gas(r))) ** 2 if gas else roots ** 2 + m_gas(r)) / (total + m_gas(r))
     return out
+
+
+def baryons_needed(mass_sun, r_kpc):
+    """The baryonic mass M (M_⊙) inside the radius r with M ν(GM/r²a₀) equal to the given dynamical mass: the relation
+    read as ordinary matter (Section 6.2 of the paper; 32:C12)."""
+    G, Msun, kpc, AU = _si(); m = _f(mass_sun); s = G * Msun / (_f(r_kpc) * kpc) ** 2 / floor()
+    return _root(lambda M: M * nu(s * M) - m, 1e-6 * m, m)
+
+
+def cluster_unseen(radii_kpc=(100, 1000, 1500, 2000), hold_kpc=1000, step_kpc=25):
+    """The paper's representative cluster read as ordinary matter under the relation. Returns a dict, masses in M_⊙:
+      visible[r], needed[r], unseen[r]   the gas and the central galaxy inside r, baryons_needed of the NFW total, their difference
+      gas[r]       the gas inside r
+      held[r]      for r beyond hold_kpc: the dynamical mass that the relation gives for the visible mass and the unseen
+                   mass of hold_kpc, with no unseen mass added beyond it, over the NFW total
+      peak_kpc     the radius, on a grid of step_kpc to 2 Mpc, where the cumulative unseen mass is largest (32:C12)."""
+    d = DATA["cluster"]; G, Msun, kpc, AU = _si(); a0 = floor()
+    rc, rmax, r200 = (float(d[k]) for k in ("gas_core_kpc", "gas_radius_kpc", "r200_kpc"))
+    mgas, mbcg, m200, c200 = (float(d[k]) for k in ("gas_mass", "central_mass", "M200", "c200"))
+    beta = lambda r: r / rc - math.atan(r / rc)
+    nfw = lambda r: math.log(1 + c200 * r / r200) - (c200 * r / r200) / (1 + c200 * r / r200)
+    vis = lambda r: mgas * beta(r) / beta(rmax) + mbcg; tot = lambda r: m200 * nfw(r) / nfw(r200)
+    unseen = lambda r: baryons_needed(tot(r), r) - vis(r)
+    out = {"visible": {r: vis(r) for r in radii_kpc}, "needed": {r: baryons_needed(tot(r), r) for r in radii_kpc},
+           "unseen": {r: unseen(r) for r in radii_kpc}, "gas": {r: vis(r) - mbcg for r in radii_kpc}, "held": {}}
+    for r in radii_kpc:
+        if r > hold_kpc:
+            B = vis(r) + unseen(hold_kpc)
+            out["held"][r] = B * nu(G * B * Msun / (r * kpc) ** 2 / a0) / tot(r)
+    out["peak_kpc"] = max(range(step_kpc, int(rmax) + 1, step_kpc), key=unseen)
+    return out
+
+
+def merger_unseen():
+    """The unseen mass (10¹² M_⊙) inside 100 kpc of the two galaxy apertures of 1E 0657-558 under the relation read as
+    ordinary matter: baryons_needed of the measured lensing mass less the gas and the stars, for the two source
+    redshifts at the cosmology of the measurement. Returns (the least, the largest) (Section 6.2 of the paper; 32:C12)."""
+    d = DATA["merger"]; G, Msun, kpc, AU = _si(); Om, h, zl = _f(d["Om"]), _f(d["h"]), _f(d["z_lens"]); R = _f(d["radius_kpc"])
+    Dc = lambda z: _simpson(lambda t: 1 / math.sqrt(Om * (1 + t) ** 3 + 1 - Om), 0, z) * _f(DATA["constants"]["c"]) / (h * 1e5) * 1e3   # kpc
+    out = []
+    for zs in d["z_source"]:
+        zs = _f(zs); Dl = Dc(zl) / (1 + zl); Ds = Dc(zs) / (1 + zs); Dls = (Dc(zs) - Dc(zl)) / (1 + zs)
+        Sc = _f(DATA["constants"]["c"]) ** 2 / (4 * math.pi * G) * Ds / (Dl * Dls) / kpc / Msun * kpc ** 2        # M_⊙ per kpc²
+        for name, (gal, gas) in d["apertures"].items():
+            lensing = _f(gal[2]) * Sc * math.pi * R ** 2                                                              # M_⊙
+            out.append(baryons_needed(lensing, R) / 1e12 - _f(gal[0]) - _f(gal[1]))
+    return min(out), max(out)
 
 
 # ---- the first-passage reduction ---------------------------------------------------------------------------------------------------

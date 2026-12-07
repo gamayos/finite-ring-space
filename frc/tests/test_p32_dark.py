@@ -1,9 +1,8 @@
 """The ledger file of 32-dark (frc/ledgers/p32_dark.py; the 32-dark migration of 18 October 2026), the dark theme's exact
 arithmetic it uses (frc/dark.py) and the chart file of its readings (frc/chart_dark.py): each helper computed two ways,
 and the ledger green, every check EXACT or CHART, its markers on its deciding checks, its checks reproducing the
-package's records but the two simulations (decision D5; the rows the package cited on the realisation B8, the open rows
-Y1, Y2 and the retired V2 carry no witness after the migration; the rows the ledger file witnesses beyond the package
-are 32:C9, X6, C11, X9, X10, X11, P5, P6, Z1)."""
+package's records but the two simulations (decision D5; the declared row B8, which the package cites, carries no
+witness after the migration; the rows the ledger file witnesses beyond the package are ADDED_ROWS below)."""
 import json
 import math
 import random
@@ -23,8 +22,8 @@ CHART_CHECKS = {"A2", "B2c", "B3c", "C1c", "C2c", "D1", "D2", "D4", "E2c", "E3",
 SUFFIXED = ("B2c", "B3c", "C1c", "C2c", "E2c")                       # the chart clauses beside an exact parent
 SPLIT = ("B3c", "C2c", "E2c")                                         # of them, those reproducing their parent's record (B2c and C1c reproduce deep_regime_fp and interpolation)
 # the rows the ledger file decides or corroborates beyond the package's records, and the package rows left unwitnessed
-ADDED_ROWS = {"32:A9", "32:A14", "32:B2", "32:C9", "32:C12", "32:X6", "32:C11", "32:X9", "32:X10", "32:X11", "32:P3", "32:P5", "32:P6", "32:Z1"}
-DROPPED_ROWS = {"32:B8", "32:Y1", "32:Y2", "32:V2", "32:X8", "32:P4", "32:X7"}   # rows that the published package cites and the ledger file does not witness
+ADDED_ROWS = {"32:A9", "32:A14", "32:B2", "32:C9", "32:X6", "32:C11", "32:X9", "32:X10", "32:X11", "32:Z1"}
+DROPPED_ROWS = {"32:B8"}                                              # the declared row that the package cites and the ledger file does not witness (the package's registry names no withdrawn row since 6 December 2026, ticket T86)
 NOT_REPRODUCED = {"dark.deep_regime", "dark.make_figures", "dark.dispersion_test"}   # the seeded simulations and the figure script (D5; T76)
 # the theorem rows that are readings alone (no core declaration), and the rows with a Mathlib reading
 READINGS = {"X5", "X6", "X9", "X11", "P3", "P6"}
@@ -191,6 +190,36 @@ class ChartDarkTest(unittest.TestCase):
         self.assertAlmostEqual(mean, CD.nu(ge), places=3)                # the wide limit of the pair is the member's factor
         self.assertAlmostEqual(CD.pair_factor(10, 0.3, 1e-9, 0.75), CD.nu(math.sqrt(ge * ge + (0.75 * CD._si()[0] * CD._si()[1] / (1e4 * CD._si()[3]) ** 2 / CD.floor()) ** 2 + 2 * ge * 0.3 * 0.75 * CD._si()[0] * CD._si()[1] / (1e4 * CD._si()[3]) ** 2 / CD.floor())), places=6)
         self.assertAlmostEqual(CD.baryonic_of_registered(0), 0.0, places=15)
+        F = lambda t: 1 - math.exp(-math.sqrt(t))                       # the offset of the baryonic acceleration solves ξ F(x_f) = F(ξλx_f)
+        for k, law in ((0, False), (0, True), (1, False), (1, True)):
+            z, fitted = (float(v) for v in CD.DATA["redshift"]["bins"][k])
+            q = fitted / (CD.floor() * CD.e_of_z(z) if law else float(CD.DATA["cosmology"]["g_dagger"]))
+            for x in (0.02, 0.3, 1.0):
+                K = 10 ** CD.offset_needed(k, x, law)
+                self.assertAlmostEqual(K * F(x), F(K * q * x), places=12)
+                self.assertLess(CD.offset_needed(k, x, law), math.log10(q) / CD.scale_response(x))   # below its first-order value
+        self.assertAlmostEqual(CD.offset_needed(1, CD.offset_crossing(1, 0.2), False), 0.2, places=9)
+        self.assertAlmostEqual(CD.zero_point_tension(1, local=True), CD.zero_point_tension(1) * 0.06 / math.hypot(0.06, 0.26 / math.sqrt(142)), places=12)
+        self.assertAlmostEqual(CD.local_zero_point()[1], 0.16, places=12)
+        E1 = CD.e_of_z(1.0)                                             # the full shift of the mass at fixed speed and radius solves m F(x) = F(m x/E)
+        for x in (0.02, 0.3, 1.0):
+            m = 10 ** CD.mass_shift(1, x)
+            self.assertAlmostEqual(m * F(x), F(m * x / E1), places=12)
+            self.assertLess(-math.log10(E1), CD.mass_shift(1, x))       # smaller than the deep shift
+        self.assertAlmostEqual(CD.mass_shift(1), -math.log10(E1), places=15)
+        num, first = CD.speed_identity(0.3, dlnR=1.0, dlna=0.0)
+        self.assertAlmostEqual(num, first, places=5)
+        n = CD.residual_slope(0.3)
+        self.assertAlmostEqual(first, (2 * n - 1) / n, places=12)
+        self.assertAlmostEqual(CD.speed_identity(1e-6, dlnR=1.0)[1], 0.0, places=2)      # the radius cancels in the deep regime
+        cu = CD.cluster_unseen()
+        G, Msun, kpc, AU = CD._si()
+        for r in (100, 1000, 2000):                                     # the needed mass returns the NFW total through the relation
+            x = G * cu["needed"][r] * Msun / (r * kpc) ** 2 / CD.floor()
+            m200, c = float(CD.DATA["cluster"]["M200"]), float(CD.DATA["cluster"]["c200"]); t = c * r / 2000
+            nfw = lambda u: math.log(1 + u) - u / (1 + u)
+            self.assertAlmostEqual(cu["needed"][r] * CD.nu(x) / (m200 * nfw(t) / nfw(c)), 1.0, places=9)
+        self.assertGreater(cu["unseen"][1000], cu["unseen"][2000])
         self.assertAlmostEqual(CD.omega_lambda_octant(), math.tanh(3 * math.pi / 8) ** 2, places=15)
         self.assertAlmostEqual(CD.passage_reduction(1e-4), 1 / 6, places=5)
         self.assertAlmostEqual(CD.passage_reduction(1e-4, linear=True), 5 / 12, places=4)
@@ -252,8 +281,8 @@ class LedgerTest(unittest.TestCase):
     @unittest.skipUnless((ROOT / "src" / "32-dark" / "results.json").exists(), "the package src/32-dark is not in this tree")
     def test_package_records(self):
         """Every record of the package's results.json but the two simulations is reproduced by at least one check, every
-        row a record cites is witnessed by some check (the realisation B8, the open rows Y1, Y2 and the retired V2
-        excepted), a record the package classed EXACT has an EXACT deciding check (its chart clause, if any, split off
+        row a record cites is witnessed by some check (the declared row B8 excepted), a record the package classed
+        EXACT has an EXACT deciding check (its chart clause, if any, split off
         with the suffix c), and every row a check cites that the package also cites names the deciding check in its
         source cell once the ledger carries the tokens."""
         from frc.ledgers import p32_dark as L

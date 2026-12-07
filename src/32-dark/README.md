@@ -1,6 +1,6 @@
 # 32-dark validation package
 
-Validation package of *The Dark Sector over Finite Relational Substrate* (Akhtman, Geifman & Voether, 2026), `32-dark`
+Validation package of *The Dark Sector over Finite Holographic Substrate* (Akhtman, Geifman & Voether, 2026), `32-dark`
 of the FRC corpus. The paper's twelve validation scripts and its figure script as written, run through one registry
 (`darkcommon.py`): a family check is one script (`dark.<stem>`), its micro-checks the script's own verdict lines (four of
 the thirteen print one — `flux_exact`, `born_exact`, `deep_regime_fp`, `rar_scatter`; `rar_shape` prints one per check)
@@ -16,7 +16,7 @@ Python 3.10+, numpy, mpmath, matplotlib; scipy for the exponential-disk curve. T
 figure a PNG sibling and the notebook shows the PNGs inline below each family's output (six figures).
 
 Every family names the row(s) of the paper's predicate ledger it witnesses (the paper's Appendix "Predicate ledger",
-49 rows in blocks A, B, C, X, P, V, Z, O, cited as `32:XN`; public copy `docs/32-dark/32-dark-ledger.html`); the ledger's
+51 rows in blocks A, B, C, X, P, Z, cited as `32:XN`; public copy `docs/32-dark/32-dark-ledger.html`); the ledger's
 source column cites the family ids in return. Master-ledger rows of the corpus sourced from this paper: `00:L1` (the
 floor a₀ = cH₀/2π and the RAR's barrier identification), `00:L7` (the running floor), `00:Z7` (the running's
 normalisation), `00:D3` (distance is decoherence), `00:N1` (the exclusion predictions), `00:N2` (parameter-freeness).
@@ -41,11 +41,11 @@ the predictions, the cluster illustration), tagged [approx] in the paper, verdic
 | `dark.interpolation` | `interpolation.py` | CHART | the interpolation from the rotation angle: deep slope 1/2, Newtonian slope 1; the 0.051 discriminant against the simple rational form at x = 5.2; the two pinning checks of B8; the chart angle (32:B8, C6, X4) |
 | `dark.rar_shape` | `rar_shape.py` | CHART | the named test of B8 against the binned SPARC relation: the exponential form's free a₀ within 10 % of the RAR fit and below the rational form in χ²; the band 2 < x < 10 within the bin scatter; the floor 13 % below the fit [approx] (32:B8, C2, C6) |
 | `dark.deep_mond` | `deep_mond.py` | CHART | the two-chart Gauss law: a₀ = cH₀/2π = 1.042 × 10⁻¹⁰; RAR slope 0.514, BTFR slope 0.250, v_flat(5 × 10¹⁰ M⊙) = 162 km/s; the exponential-disk curve flattening [approx] (32:C2, C4, C5, X2, X3) |
-| `dark.rar_scatter` | `rar_scatter.py` | CHART | the SPARC residual test at fixed a₀: intrinsic 0.038 dex, 0.04 at the knee rising to 0.13 at x ≈ 0.02; δα ≲ 3.5°; ρ = −0.01 over 116 disks; the 0.14-dex amplitude-sum boost; ν(0.1) = 3.7 [approx, data] (32:C8, P2, X5, Y1, Y2) |
+| `dark.rar_scatter` | `rar_scatter.py` | CHART | the SPARC residual test at fixed a₀: intrinsic 0.038 dex, 0.04 at the knee rising to 0.13 at x ≈ 0.02; δα ≲ 3.5°; ρ = −0.01 over 116 disks; the 0.14-dex amplitude-sum boost; ν(0.1) = 3.7 [approx, data] (32:C8, P2, X5) |
 | `dark.dispersion_test` | `dispersion_test.py` | SIM | the dynamical-temperature identification against the measured H I dispersions of 18 galaxies, seeded, at the caps of 89° and 80°: the scatter within a galaxy is 0.13 of the predicted one (0.24), no sample of 20 000 as small; one offset for each galaxy 2.7 times the observed total scatter (1.7); the ring-averaged spread +0.40 dex (0.11) against −0.08 ± 0.04 (ticket T76) |
-| `dark.cluster_coherent` | `cluster_coherent.py` | CHART | the coherence-matrix amplitude law N_eff = (Σ√g)²/Σg: N for equal components, 2.67 for 4:1:1; the core boost √6 decaying to 1 by ~Mpc [illustrative] (32:C10, X7, X8, Y1) |
-| `dark.predictions` | `predictions.py` | CHART | the predictions computed: v_flat ∝ E(z)^(1/4) (+7, +15, +31 % at z = 0.5, 1, 2); the scatter law 0.27 dex at x = 0.01, σ_v/v = 0.1; the wide-binary velocity enhancement 12–16 % at 10–40 kAU with g_ext = 1.8a₀; the coherence offset −0.05 to −0.15 dex [approx] (32:P1–P4) |
-| `dark.make_figures` | `make_figures.py` | CHART | the paper's four figures regenerated into `figures/` (32:V2); it reads the SPARC table and the chart functions of the framework (`frc/`) |
+| `dark.cluster_coherent` | `cluster_coherent.py` | CHART | the coherent sum N_eff = (Σ√g)²/Σg on the paper's representative cluster, from the framework's chart functions: the residual 5.0 to 1.7 from 100 kpc to 1.5 Mpc; the computed N_eff rises outward in six selections and does not supply it; read as ordinary matter the residual is 2.9 times the gas inside 1 Mpc, peaks near 1 Mpc and falls beyond, so no unseen component fits there [approx] (32:C12) |
+| `dark.predictions` | `predictions.py` | CHART | the five predictions with their confrontations, from the framework's chart functions: the redshift law with the offsets by the full equation and the Tully–Fisher zero point at fixed slope; the first-order scatter; wide pairs in the field 1.39 a₀ (1.44 in acceleration, 20 % in velocity); the merger's apertures; the monotone registered acceleration [approx] (32:P1, P2, P3, P5, P6, C10) |
+| `dark.make_figures` | `make_figures.py` | CHART | the paper's four figures regenerated into `figures/` (no row); it reads the SPARC table and the chart functions of the framework (`frc/`) |
 | — | `darkcommon.py` | — | the registry: the script runner, `PRED` (the predicates per family), `LEDGER` (family → rows), `LABELS`, `KIND`, `results.json` |
 
 Run: `python3 run_all.py`. Any script also runs alone as before (`python3 flux_exact.py`), printing its own report.
@@ -59,13 +59,13 @@ new to both. The public copy had carried June versions of `cluster_coherent.py`,
 five old scripts are in `_to_delete/32-dark-superseded/` with the stale figure and json outputs. Registry-side findings
 recorded here, not repaired: `rar_scatter`'s check "knee bins (0.1 < x < 3) intrinsic within 0.03–0.05 dex" tests
 0.02–0.06 and the bin 0.1 < x < 0.3 gives 0.028 (the registry pins the paper's 0.04 to the bins 0.3 < x < 3, which give
-0.043 and 0.046); `cluster_coherent` rebinds its `Neff` function to a float in its second part (the registry recomputes
-the law); the wide-binary prediction is stated in the paper as a velocity enhancement of 10–30 % while the script
-prints the acceleration ratio ν = 1.24–1.35 (the registry checks √ν − 1 = 12–16 %).
+0.043 and 0.046). `predictions.py` and `cluster_coherent.py` were rewritten on 6 December 2026 (ticket T86) on the chart
+functions of the framework (`frc/chart_dark.py`): the scripts of September tested the offset of pressure-supported
+systems, wide pairs in a field of 1.8 a₀ and the coherent addition as a conjecture for the cluster residual, which the
+paper has withdrawn.
 
 ## Predicate ledger
 
-Rows A1–A7 imports; B1–B8 realisations; C1–C11 derived (C4, C6, C11 composite T|R; C10 composite D|T); X1–X11 the
-explanation register; P1–P6 the predictions (P1, P2, P3, P4, P6 formerly D1, D4, D7, D8, D3; P5, the coherence-state
-cluster gas, from the body's list); V1–V3 the verification; Z1 the Ω-hard residue, formerly D6; Y1–Y2 the conjectures (block Y, tag O),
-formerly Y1–Y2. Family → rows: `darkcommon.LEDGER`.
+The paper's ledger has 51 rows: eleven imports (A1–A7, A10–A13), ten declared rows (A8, B1, B3, B5–B11), 29 theorem
+rows (A9, A14, B2, C1–C12, X1–X6, X9–X11, P1–P3, P5, P6) and the Ω-hard row Z1. The checks that decide the theorem rows
+are in the framework's ledger file `frc/ledgers/p32_dark.py`. Family → rows: `darkcommon.LEDGER`.

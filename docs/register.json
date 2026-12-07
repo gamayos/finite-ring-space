@@ -1,6 +1,6 @@
 {
  "header": {
-  "generated": "6 December 2026",
+  "generated": "7 December 2026",
   "schema": "frc-register/2",
   "rows": 1274,
   "theorems": 1204,
@@ -32237,7 +32237,7 @@
    "check": {
     "href": "py/dark.html#p32026",
     "script": "p32_dark.py",
-    "line": 698,
+    "line": 713,
     "verdict": "pass"
    },
    "declarations": [
@@ -32316,7 +32316,7 @@
    "check": {
     "href": "py/dark.html#p32038",
     "script": "p32_dark.py",
-    "line": 785,
+    "line": 810,
     "verdict": "pass"
    },
    "declarations": [
@@ -32385,7 +32385,7 @@
    "check": {
     "href": "py/dark.html#p32040",
     "script": "p32_dark.py",
-    "line": 833,
+    "line": 869,
     "verdict": "pass"
    },
    "declarations": [
@@ -32412,7 +32412,7 @@
    "check": {
     "href": "py/dark.html#p32042",
     "script": "p32_dark.py",
-    "line": 670,
+    "line": 684,
     "verdict": "pass"
    },
    "declarations": [
@@ -32444,7 +32444,7 @@
    "check": {
     "href": "py/dark.html#p32043",
     "script": "p32_dark.py",
-    "line": 864,
+    "line": 900,
     "verdict": "pass"
    },
    "declarations": [
@@ -32688,7 +32688,7 @@
    "check": {
     "href": "py/dark.html#p32035",
     "script": "p32_dark.py",
-    "line": 698,
+    "line": 713,
     "verdict": "pass"
    },
    "declarations": [
@@ -32715,7 +32715,7 @@
    "check": {
     "href": "py/dark.html#p32036",
     "script": "p32_dark.py",
-    "line": 698,
+    "line": 713,
     "verdict": "pass"
    },
    "declarations": [
@@ -32757,7 +32757,7 @@
    "check": {
     "href": "py/dark.html#p32037",
     "script": "p32_dark.py",
-    "line": 864,
+    "line": 900,
     "verdict": "pass"
    },
    "declarations": [
@@ -32784,7 +32784,7 @@
    "check": {
     "href": "py/dark.html#p32047",
     "script": "p32_dark.py",
-    "line": 891,
+    "line": 927,
     "verdict": "pass"
    },
    "declarations": [],
@@ -83584,7 +83584,7 @@
     "py": {
      "href": "py/dark.html#p14024",
      "script": "p32_dark.py",
-     "line": 749,
+     "line": 764,
      "verdict": "pass"
     },
     "lean": [
@@ -84519,7 +84519,7 @@
     "py": {
      "href": "py/dark.html#p32026",
      "script": "p32_dark.py",
-     "line": 698,
+     "line": 713,
      "verdict": "pass"
     },
     "lean": [
@@ -84634,7 +84634,7 @@
     "py": {
      "href": "py/dark.html#p32038",
      "script": "p32_dark.py",
-     "line": 785,
+     "line": 810,
      "verdict": "pass"
     },
     "lean": [
@@ -84736,7 +84736,7 @@
     "py": {
      "href": "py/dark.html#p32040",
      "script": "p32_dark.py",
-     "line": 833,
+     "line": 869,
      "verdict": "pass"
     },
     "lean": [
@@ -84774,7 +84774,7 @@
     "py": {
      "href": "py/dark.html#p32042",
      "script": "p32_dark.py",
-     "line": 670,
+     "line": 684,
      "verdict": "pass"
     },
     "lean": [
@@ -84820,7 +84820,7 @@
     "py": {
      "href": "py/dark.html#p32043",
      "script": "p32_dark.py",
-     "line": 864,
+     "line": 900,
      "verdict": "pass"
     },
     "lean": [
@@ -85172,7 +85172,7 @@
     "py": {
      "href": "py/dark.html#p32035",
      "script": "p32_dark.py",
-     "line": 698,
+     "line": 713,
      "verdict": "pass"
     },
     "lean": [
@@ -85209,7 +85209,7 @@
     "py": {
      "href": "py/dark.html#p32036",
      "script": "p32_dark.py",
-     "line": 698,
+     "line": 713,
      "verdict": "pass"
     },
     "lean": [
@@ -85271,7 +85271,7 @@
     "py": {
      "href": "py/dark.html#p32037",
      "script": "p32_dark.py",
-     "line": 864,
+     "line": 900,
      "verdict": "pass"
     },
     "lean": [
@@ -85309,7 +85309,7 @@
     "py": {
      "href": "py/dark.html#p32047",
      "script": "p32_dark.py",
-     "line": 891,
+     "line": 927,
      "verdict": "pass"
     },
     "lean": []

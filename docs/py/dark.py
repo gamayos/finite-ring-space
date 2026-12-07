@@ -645,6 +645,12 @@ def block_E():
     for _ in range(30):                                                          # the order 1 ≤ N_eff ≤ N of the coherent sum
         amps = [Q(RNG.randint(1, 9), RNG.randint(1, 5)) for _ in range(RNG.randint(3, 4))]
         ok &= 1 <= sum(amps) ** 2 / sum(a * a for a in amps) <= len(amps)
+    cu = CD.cluster_unseen(step_kpc=5); vis, need, un, held = cu["visible"], cu["needed"], cu["unseen"], cu["held"]   # the residual read as ordinary matter
+    ok &= _between(need[100], "1.9e13", "1.95e13") and _between(need[1000], "2.4e14", "2.45e14")
+    ok &= _between(vis[100], "0.19e13", "0.20e13") and _between(vis[1000], "6.3e13", "6.4e13")
+    ok &= _between(un[100], "1.7e13", "1.8e13") and _between(un[1000], "1.8e14", "1.85e14") and _between(un[2000], "1.1e14", "1.15e14")
+    ok &= _between(un[1000] / cu["gas"][1000], "2.9", "2.95") and un[1000] > un[1500] > un[2000] and need[1500] > need[2000]
+    ok &= 1000 <= cu["peak_kpc"] <= 1020 and _between(held[1500], "1.045", "1.055") and _between(held[2000], "1.15", "1.16")
     R.check("E2c", "[chart] the cluster's numbers: the registration factor ν = 3.69 at g_b/a₀ = 0.1 and 2.54 at 0.25 (the paper's "
             "2.5–3.7); on the paper's representative cluster the residual of the registered acceleration is 5.0 at 100 kpc, 4.3 at "
             "250 kpc, 2.2 at 1 Mpc and 1.7 at 1.5 Mpc, and the N_eff it needs, its square, is 18 at 250 kpc and 5.0 at 1 Mpc "
@@ -652,9 +658,15 @@ def block_E():
             "of the K-band population of X-ray clusters gives N_eff 4.7 to 6.2 at 250 kpc and 12 to 19 at 1 Mpc with the gas "
             "coherent, does not fall outward in any of six selections of components, misses the datum at 1 Mpc by more than three "
             "standard deviations in each, and is at most 6.2 at 250 kpc in all six: the sum does not supply the cluster-core residual; "
-            "1 ≤ N_eff ≤ N on 30 random tuples of amplitudes", ok,
+            "1 ≤ N_eff ≤ N on 30 random tuples of amplitudes; read as ordinary matter under the relation the cluster needs "
+            "1.9 × 10¹³ M_⊙ inside 100 kpc and 2.4 × 10¹⁴ inside 1 Mpc against the visible 0.19 × 10¹³ and 6.3 × 10¹³, an unseen "
+            "mass of 1.7 × 10¹³ and 1.8 × 10¹⁴, 2.9 times the gas inside 1 Mpc; the cumulative unseen mass peaks near 1 Mpc and "
+            "falls to 1.1 × 10¹⁴ inside 2 Mpc: the shell between 1 and 2 Mpc would hold a negative unseen mass; with no unseen mass "
+            "added beyond 1 Mpc the relation gives 5 % more than the NFW total at 1.5 Mpc and 15 % more at 2 Mpc", ok,
             f"ν(0.1) = {n1:.3f}, ν(0.25) = {n2:.3f}; residual " + ", ".join(f"{r} kpc: {v:.2f}" for r, v in res.items())
-            + "; N_eff " + "; ".join(f"{k}: " + ", ".join(f"{v:.1f}" for v in ne[k].values()) for k in ne), kind="CHART")
+            + "; N_eff " + "; ".join(f"{k}: " + ", ".join(f"{v:.1f}" for v in ne[k].values()) for k in ne)
+            + f"; unseen {un[100]:.3g}, {un[1000]:.4g}, {un[1500]:.4g}, {un[2000]:.4g} M_⊙, peak at {cu['peak_kpc']} kpc; "
+            f"none added beyond 1 Mpc {held[1500]:.3f}, {held[2000]:.3f}", kind="CHART")
 
     # E3 [chart] the merging cluster 1E 0657-558 on its aperture masses (Clowe et al. 2006, Table 2), each aperture by its
     #    own enclosed mass, the shocked gas at weight zero and ν at the field of the stars: the registered lensing mass is
@@ -667,6 +679,8 @@ def block_E():
     ok = _between(sub[0], "5.0", "5.2") and _between(sub[1], "6.7", "6.9") and _between(main[0], "7.7", "7.9") and _between(main[1], "7.9", "8.1")
     ok &= sub[1] > sub[0] and _between(sub[2] / sub[1], "0.98", "1.00") and _between(main[2] / main[1], "1.26", "1.28")
     ok &= _between(rlo, "3.2", "3.4") and _between(rhi, "4.3", "4.5") and ok_t
+    ulo, uhi = CD.merger_unseen()                                                # the galaxy apertures read as ordinary matter, 10¹² M_⊙
+    ok &= _between(ulo, "8.5", "9.5") and _between(uhi, "23.5", "24.5")
     # 32:P5 (p32042)
     R.check("E3", "[chart] the merging cluster 1E 0657-558 on its aperture masses within 100 kpc, each aperture by its own "
             "enclosed mass, the shocked gas at weight zero and ν at the field of the stars alone: the registered lensing mass "
@@ -675,9 +689,10 @@ def block_E():
             "lensing mass of the galaxy apertures is 3.3 to 4.4 times the model for sources between z = 0.85 and 1.2 at the "
             "cosmology of the measurement; with ν at the total field the masses are 3.9 and 6.0, 6.4 and 7.0: the subcluster "
             "does not meet the condition of the peak, the main cluster does not decide it, and the measured excess is a "
-            "residual of the size of the core residual", ok,
+            "residual of the size of the core residual; read as ordinary matter under the relation the two galaxy apertures "
+            "need an unseen mass of 0.9 to 2.4 × 10¹³ M_⊙ inside 100 kpc", ok,
             f"sub {sub[0]:.2f}, {sub[1]:.2f} ({sub[2] / sub[1]:.2f}); main {main[0]:.2f}, {main[1]:.2f} ({main[2] / main[1]:.2f}); "
-            f"measured over model {rlo:.1f} to {rhi:.1f}", kind="CHART")
+            f"measured over model {rlo:.1f} to {rhi:.1f}; unseen {ulo:.1f} to {uhi:.1f} × 10¹² M_⊙", kind="CHART")
 
 
 # ------------------------------------------------------------------------------------------------------------
@@ -768,16 +783,26 @@ def block_G():
     ok &= _between(r02, "1.14", "1.15") and _between(r1, "2.35", "2.45")
     ok &= _between(excess / Q(r02), "0.105", "0.115") and _between(excess / Q(r1), "0.05", "0.055")
     shifts = (CD.mass_shift(1), CD.mass_shift(1, Q(3, 10)), CD.mass_shift(1, 1))
-    ok &= _between(shifts[0], "-0.255", "-0.245") and _between(shifts[1], "-0.155", "-0.145") and _between(shifts[2], "-0.105", "-0.095")
+    ok &= _between(shifts[0], "-0.255", "-0.25") and _between(shifts[1], "-0.175", "-0.165") and _between(shifts[2], "-0.125", "-0.115")   # the full solution, x the count ratio at cH₀/2π
     ex, ex_dex, ex_se = CD.refit_excess()                                         # the refit's amplitude against the floor
     ok &= _between(ex, "0.335", "0.345") and _between(ex_dex, "0.125", "0.135") and _between(ex_se, 11, 12)
-    xs3 = (Q(1, 10), Q(3, 10), 1)                                                 # the offsets of the baryonic acceleration, x = 0.1 to 1
-    off = {(k, law): [CD.offset_needed(k, x, law) for x in xs3] for k in (0, 1) for law in (True, False)}
+    xs3 = (Q(1, 50), Q(1, 10), Q(3, 10), 1)                                       # the offsets of the baryonic acceleration, x_f = 0.02 to 1
+    off = {(k, law): [CD.offset_needed(k, x, law) for x in xs3] for k in (0, 1) for law in (True, False)}   # by the full equation
     ok &= all(_between(min(off[key]), lo, hi_lo) and _between(max(off[key]), lo_hi, hi) for key, (lo, hi_lo, lo_hi, hi) in
-              {(0, False): ("0.085", "0.095", "0.155", "0.165"), (1, False): ("0.145", "0.155", "0.255", "0.265"),
-               (0, True): ("0.065", "0.075", "0.115", "0.125"), (1, True): ("0.035", "0.045", "0.065", "0.075")}.items())
+              {(0, False): ("0.075", "0.085", "0.175", "0.185"), (1, False): ("0.105", "0.115", "0.285", "0.295"),
+               (0, True): ("0.055", "0.065", "0.135", "0.145"), (1, True): ("0.035", "0.045", "0.075", "0.085")}.items())
+    stated = Q("0.2")                                                            # the survey's systematic on the disk mass, dex
+    ok &= all(v < stated for key in ((0, False), (0, True), (1, True)) for v in off[key]) and max(off[(1, False)]) > stated
+    ok &= _between(CD.offset_crossing(1, stated), "0.19", "0.2") and all(CD.offset_needed(1, x, False) < stated for x in (Q(1, 5), Q(3, 10), 1))
     tz = (CD.zero_point_tension(1), CD.zero_point_tension())                       # the zero point of the lensed sample against the law
-    ok &= _between(tz[0], "1.65", "1.75") and _between(tz[1], 4, "4.5")
+    norm, carried = CD.local_zero_point(); loc = CD.DATA["redshift"]["btfr_local"]   # the local relation at the fixed slope
+    tl = (CD.zero_point_tension(1, True), CD.zero_point_tension(None, True))
+    ok &= _between(tz[0], "1.95", "2.05") and _between(tz[1], "4.15", "4.25") and _between(tl[0], "1.85", "1.95") and _between(tl[1], "3.95", "4.05")
+    ok &= _between(norm, "0.021", "0.023") and _within(carried, loc["intercept"][1], "0.005")   # 2 × 0.08 = 0.16: the intercept's uncertainty is the slope's over two decades of speed
+    for x in (Q(1, 50), Q(3, 10), 1, 5):                                         # the radius of the measurement: ζ dlnM = (2ζ − 1) dlnR − (1 − ζ) dlna₀
+        ok &= all(_within(*CD.speed_identity(x, dR, da), "1e-5") for dR, da in ((1, 0), (0, 1), (Q(-1, 2), 1)))
+    ok &= all(_within(CD.mass_shift_rate(Q(1, 1000), x), CD.speed_identity(x, 0, 1)[1], "1e-3") for x in (Q(3, 10), 1))   # the full shift tends to its first-order value
+    ok &= _within(CD.speed_identity(Q(1, 10 ** 6), 1, 0)[1], 0, "2e-3")                                                    # the radius cancels at leading order in the deep regime
     a1_loc = Q(CD.DATA["cosmology"]["g_dagger"]) * Q(CD.e_of_z(1)); slope = Q(CD.DATA["redshift"]["slope"])
     ok &= _between(a1_loc, "2.145e-10", "2.155e-10") and _between(a1_loc - Q(CD.DATA["cosmology"]["g_dagger"]), "0.945e-10", "0.955e-10")
     ok &= _between(slope / (a1_loc - Q(CD.DATA["cosmology"]["g_dagger"])), "1.65", "1.75") and _between(slope / (Q(a1) - Q(CD.floor())), "1.85", "1.95")
@@ -787,17 +812,28 @@ def block_G():
             "Tully–Fisher zero-point rises by 7 %, 16 % and 32 % at z = 0.5, 1, 2 (matter fraction 0.316) and the transition "
             "moves to cH(1)/2π = 1.87 × 10⁻¹⁰ m s⁻² at z = 1, a rise of 0.83 × 10⁻¹⁰; no free parameter; the chart theme's "
             "running floor gives the same E(z)^{1/4}; at fixed registered acceleration the fitted scale shifts by 1.15 times the "
-            "shift of the baryonic acceleration at x = 0.02 and by 2.4 times at x = 1, so an offset of 0.05 to 0.11 dex of the "
-            "baryonic acceleration gives an excess of 0.13 dex of the fitted scale; at fixed speed the law lowers the baryonic mass "
-            "at z = 1 by 0.25 dex in the deep regime, by 0.15 dex at x = 0.3 and by 0.10 dex at x = 1; the refit's amplitude 1.40 ± "
-            "0.03 × 10⁻¹⁰ is 34 % above the floor, 0.13 dex, 11 to 12 of its standard errors; between x = 0.1 and x = 1 a constant "
-            "scale of 1.20 × 10⁻¹⁰ needs offsets of 0.09 to 0.16 dex in the survey's first bin and 0.15 to 0.26 dex in its last, "
-            "and the law 0.07 to 0.12 and 0.04 to 0.07 dex; the zero point of the lensed sample, 0.00 ± 0.06 dex, lies 1.7 to 4 "
-            "standard errors from the law; the local fit scaled by E(1) gives 2.15 × 10⁻¹⁰, a rise of 0.95 × 10⁻¹⁰, and the "
-            "survey's slope is 1.7 to 1.9 times the two rises; the first bin is 66 % above the local fit", ok,
+            "shift of the baryonic acceleration at x_f = 0.02 and by 2.4 times at x_f = 1, so an offset of 0.05 to 0.11 dex of the "
+            "baryonic acceleration gives an excess of 0.13 dex of the fitted scale; at fixed speed and fixed radius the law lowers "
+            "the baryonic mass at z = 1 by 0.25 dex in the deep regime, by 0.17 dex at x = 0.3 and by 0.12 dex at x = 1, x the count "
+            "ratio at cH₀/2π; the refit's amplitude 1.40 ± "
+            "0.03 × 10⁻¹⁰ is 34 % above the floor, 0.13 dex, 11 to 12 of its standard errors; between x_f = 0.02 and x_f = 1, "
+            "with x_f the modelled baryonic acceleration over the fitted scale, the offset ξ solving ξ F(x_f) = F(ξλx_f) and "
+            "ξλx_f the true count ratio, "
+            "F(x) = 1 − e^{−√x}, λ the fitted scale over the true one, a constant scale of 1.20 × 10⁻¹⁰ needs offsets of 0.08 to "
+            "0.18 dex in the survey's first bin and 0.11 to 0.29 dex in its last, and the law 0.06 to 0.14 and 0.04 to 0.08 dex; "
+            "all lie inside the survey's 0.2 dex but those of a constant scale in the last bin below x_f = 0.2; at fixed speed, "
+            "for disks that differ in mass and radius alone, ζ dlnM = (2ζ − 1) dlnR − (1 − ζ) dlna₀ to first order, with ζ the "
+            "log-slope of the relation, and the radius cancels at leading order in the deep regime only; the zero point of the "
+            "lensed sample, 0.00 ± 0.06 dex at the local slope, lies 2.0 to 4.2 of its standard errors from the law at fixed "
+            "radius, between x = 1 and the deep regime; the local intercept's ± 0.16 dex is the slope's ± 0.08 over two decades of "
+            "speed and does not add at fixed slope, where for samples of one mean speed the local relation adds its observed "
+            "scatter 0.26 dex over √142, 0.02 dex, and the count is 1.9 to 4.0; the "
+            "local fit scaled by E(1) gives 2.15 × 10⁻¹⁰, a rise of 0.95 × 10⁻¹⁰, and the survey's slope is 1.7 to 1.9 times the "
+            "two rises; the first bin is 66 % above the local fit", ok,
             f"+{pct[0]:.1f} %, +{pct[1]:.1f} %, +{pct[2]:.1f} %; cH(1)/2π = {a1:.3e}; response {r02:.2f} and {r1:.2f}; "
             f"mass shifts {shifts[0]:.3f}, {shifts[1]:.3f}, {shifts[2]:.3f} dex; the refit {ex_se:.1f} standard errors above the floor; "
-            f"the zero point {tz[0]:.2f} to {tz[1]:.2f} standard errors from the law", kind="CHART")
+            f"the zero point {tz[0]:.2f} to {tz[1]:.2f} standard errors of the sample from the law, {tl[0]:.2f} to {tl[1]:.2f} with the local relation at fixed slope; "
+            f"offsets in the last bin {min(off[(1, False)]):.3f} to {max(off[(1, False)]):.3f} dex for a constant scale", kind="CHART")
 
     # G2 [chart] the two-variable scatter σ = (2 tan α/ln 10) δα: 0.267 dex at x = 0.01 and tan δα = 0.1, under 0.01 dex
     #    at x = 100, zero at zero spread; tan α(x)·x^{1/4} → 1 into the deep regime (the x^{−1/4} rise)

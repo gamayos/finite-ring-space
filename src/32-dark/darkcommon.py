@@ -21,7 +21,7 @@ continuum reading or a comparison with data (the interpolation, the RAR/BTFR, th
 the cluster law's illustration), tagged [approx] in the paper, verdict by stated tolerance.
 
 Master-ledger rows of the corpus sourced from this paper: 00:L1 (the floor a0 = cH0/2pi and the RAR's barrier identification,
-32:B8, C2, C4-C6), 00:L7 (the running floor a0(z), 32:P1), 00:Z7 (the running's normalisation, 32:Y2 and the predictions),
+32:B8, C2, C4-C6), 00:L7 (the running floor a0(z), 32:P1), 00:Z7 (the running's normalisation, 32:Z1 and the predictions),
 00:D3 (distance is decoherence, 32:B1), 00:N1 (the exclusion predictions, 32:P6), 00:N2 (parameter-freeness, 32:C2).
 """
 import io, json, os, re, sys, time, traceback, math
@@ -42,11 +42,11 @@ LEDGER = {
     "dark.interpolation":       "32:B8, 32:C6, 32:X4",
     "dark.rar_shape":           "32:B8, 32:C2, 32:C6",
     "dark.deep_mond":           "32:C2, 32:C4, 32:C5, 32:X2, 32:X3",
-    "dark.rar_scatter":         "32:C8, 32:P2, 32:X5, 32:Y1, 32:Y2",
+    "dark.rar_scatter":         "32:C8, 32:P2, 32:X5",
     "dark.dispersion_test":     "32:C8, 32:P2",
-    "dark.cluster_coherent":    "32:C10, 32:X7, 32:X8, 32:Y1",
-    "dark.predictions":         "32:P1, 32:P2, 32:P3, 32:P4",
-    "dark.make_figures":        "32:V2",
+    "dark.cluster_coherent":    "32:C12",
+    "dark.predictions":         "32:P1, 32:P2, 32:P3, 32:P5, 32:P6, 32:C10",
+    "dark.make_figures":        "",                                   # the figures witness no row
 }
 
 KIND = {f: "CHART" for f in LEDGER}
@@ -66,9 +66,9 @@ LABELS = {
     "dark.rar_shape": "the named test of B8 against the binned radial acceleration relation (data/RAR.mrt, 0.2-dex bins, the bin scatter as uncertainty): the exponential form's free a₀ within 10 % of the RAR fit 1.20 × 10⁻¹⁰ and below the simple form in χ²; in the band 2 < x < 10 the departure from the exponential form is within the bin scatter in every bin and the rational form has the larger χ²; the floor cH₀/2π 5–25 % below the free fit (the paper's 13 %) [approx]",
     "dark.deep_mond": "the two-chart Gauss law: a₀ = cH₀/2π = 1.042 × 10⁻¹⁰ at H₀ = 67.4; the RAR deep-regime slope 1/2 and the BTFR slope 1/4 (v⁴ = GMa₀, 5 × 10¹⁰ M⊙ → 162 km/s); the exponential-disk rotation curve flattening at the registered speed; the figure [approx]",
     "dark.dispersion_test": "the dynamical-temperature identification δα = arctan(σ_v/v) against the measured H I dispersions of 18 galaxies, a seeded simulation of 20 000 samples at the caps of 89° and 80° of the phase: in 14 galaxies the identification gives at least 0.1 dex at 210 points, where the scatter within a galaxy is 0.13 of the predicted one (0.24 at 80°) and no sample has a scatter that small; as one offset for each galaxy it gives 2.7 times the observed total scatter (1.7), 2.5 % of the samples as small (2.8 %), and none of 24 000 with the dispersions drawn for the whole sample; as a spread averaged in each ring it raises the registered acceleration by 0.40 dex (0.11) against the observed −0.08 ± 0.04; in the five gas-dominated galaxies the ratio is 0.11",
-    "dark.rar_scatter": "the SPARC residual test at fixed a₀ = cH₀/2π: intrinsic scatter 0.038 dex overall, 0.04 at the knee, rising to ≈ 0.13 at x ≈ 0.02; the two-variable law bounding δα ≲ 3.5° (σ_v/v = 0.1–0.2 excluded, Y2); no correlation of the within-galaxy scatter with 1/V_flat over 116 disks (ρ = −0.02); a gas–disk–bulge amplitude sum would boost the RAR by 0.14 dex (Y1's within-galaxy constraint); ν(0.1) = 3.69 [approx, data]",
-    "dark.cluster_coherent": "the coherence-matrix amplitude law: N_eff = (Σ√g)²/Σg equals N for equal components and is suppressed by a dominant BCG (4:1:1 → 2.67); the core boost √N_eff with N_core = 6 (2.45) decaying to 1 by ~Mpc in the illustrative radial profile — the Bullet selection (C → 0) and the core addition (C → 1) in one law, the factor-two closure a conjecture (Y1) [illustrative]",
-    "dark.predictions": "the falsifiable predictions computed: a₀(z) = cH(z)/2π with v_flat ∝ E(z)^(1/4) (+7 %, +15 %, +31 % at z = 0.5, 1, 2); the two-variable scatter law σ(x, σ_v/v) (0.27 dex at x = 0.01, σ_v/v = 0.1); the wide-binary velocity enhancement with the Galactic external field 1.8a₀ (√ν − 1 = 12–16 % at 10–40 kAU, the paper's 10–30 %); the pressure-supported coherence offset √w (−0.05 to −0.15 dex for σ_v/v = 0.5–1) [approx]",
+    "dark.rar_scatter": "the SPARC residual test at fixed a₀ = cH₀/2π: intrinsic scatter 0.038 dex overall, 0.04 at the knee, rising to ≈ 0.13 at x ≈ 0.02; the two-variable law bounding δα ≲ 3.5° (σ_v/v = 0.1–0.2 excluded); no correlation of the within-galaxy scatter with 1/V_flat over 116 disks (ρ = −0.02); a gas–disk–bulge amplitude sum would boost the RAR by 0.14 dex, which the intrinsic scatter excludes; ν(0.1) = 3.69 [approx, data]",
+    "dark.cluster_coherent": "the coherent sum N_eff = (Σ√g)²/Σg on the paper's representative cluster (framework chart functions): N for equal components, 8/3 for 4:1:1; the residual of the registered acceleration 5.0, 4.3, 2.2, 1.7 at 100, 250, 1000, 1500 kpc and the N_eff it needs, 18 at 250 kpc and 5.0 at 1 Mpc; the sum over the gas, the central galaxy and the satellites of the K-band population rises outward in six selections and is at most 6.2 at 250 kpc, so it does not supply the residual; read as ordinary matter the residual is 1.7 × 10¹³ M⊙ inside 100 kpc and 1.8 × 10¹⁴ inside 1 Mpc (2.9 times the gas inside 1 Mpc), its cumulative value peaks near 1 Mpc and falls to 1.1 × 10¹⁴ inside 2 Mpc, and with no unseen mass added beyond 1 Mpc the relation gives 5 % and 15 % more than the NFW total at 1.5 and 2 Mpc; the merger's galaxy apertures need 0.9 to 2.4 × 10¹³ M⊙ [approx]",
+    "dark.predictions": "the five predictions with their confrontations (framework chart functions): P1 a₀(z) = cH(z)/2π with v_flat ∝ E(z)^(1/4) (+7.2 %, +15.7 %, +32.0 % at z = 0.5, 1, 2), the refit's amplitude 34 % above the floor, the offsets of the baryonic acceleration by the full equation (0.08 to 0.18 and 0.11 to 0.29 dex for a constant scale, 0.06 to 0.14 and 0.04 to 0.08 dex for the law), the Tully–Fisher zero point 2.0 to 4.2 standard errors of the sample from the law at fixed radius, 1.9 to 4.0 with the local relation at fixed slope; P2 the first-order scatter, 0.04 dex at x = 1 for a spread of 3.5°; P3 wide pairs in the field 1.39 a₀, the orientation mean 1.44 in acceleration and 20 % in velocity, 3.9 standard errors above the fitted factor of 27 pairs; P5 the merger's apertures, 5.1 against 6.8 in the subcluster; P6 the registered acceleration rising with the baryonic one [approx]",
     "dark.make_figures": "the paper's four figures regenerated (fig_rar.pdf: the RAR with the rational form, the binned SPARC residuals and the exponential-disk rotation curve; fig_mechanism.pdf: the first-passage collapse and the rotation angle; scatter_efe.pdf: the intrinsic scatter and the outside field; cluster_lensing.pdf: the schematic of the merging cluster), written to figures/",
 }
 
@@ -174,13 +174,16 @@ def _pred_deep_mond(ns, out):
     chk("the figure written (cons2_rar_btfr.pdf, .png)", _out("cons2_rar_btfr.pdf") and _out("cons2_rar_btfr.png"))
 
 def _pred_cluster(ns, out):
-    np = ns["np"]
-    Neff = lambda g: np.sum(np.sqrt(g)) ** 2 / np.sum(g)          # the script's law (its own Neff name is rebound to a float by part 2)
-    chk("N_eff = (Σ√g)²/Σg = N for equal components (4 → 4, 6 → 6)", abs(Neff([1, 1, 1, 1]) - 4) < 1e-12 and abs(Neff([1] * 6) - 6) < 1e-12)
-    chk(f"a dominant BCG suppresses N_eff (4:1:1 → {Neff([4, 1, 1]):.3f} < 3)", Neff([4, 1, 1]) < 3)
-    m = re.findall(r"BCG-dominated 4:1:1\s+([0-9.]+)", out)
-    chk(f"the script's printed value {m} equals the law's {Neff([4, 1, 1]):.3f}", len(m) == 1 and abs(float(m[0]) - Neff([4, 1, 1])) < 1e-3)
-    chk(f"the core boost √N_core = {math.sqrt(ns['Ncore']):.3f} for N_core = 6, decaying to 1 by ~Mpc in the illustration", abs(math.sqrt(ns["Ncore"]) - 2.449) < 0.01)
+    n_eff, res, ne, un = ns["n_eff"], ns["residual"], ns["neff"], ns["unseen"]
+    chk("N_eff = (Σ√g)²/Σg = N for equal components (4 → 4, 6 → 6)", abs(n_eff([1, 1, 1, 1]) - 4) < 1e-12 and abs(n_eff([1] * 6) - 6) < 1e-12)
+    chk(f"a dominant central galaxy lowers N_eff (4:1:1 → {n_eff([4, 1, 1]):.3f} = 8/3, 9:1:1 → {n_eff([9, 1, 1]):.3f} = 25/11)", abs(n_eff([4, 1, 1]) - 8 / 3) < 1e-12 and abs(n_eff([9, 1, 1]) - 25 / 11) < 1e-12)
+    chk(f"[approx] the residual {res[100]:.2f}, {res[250]:.2f}, {res[1000]:.2f}, {res[1500]:.2f} at 100, 250, 1000, 1500 kpc (5.0, 4.3, 2.2, 1.7)", abs(res[100] - 5.0) < 0.05 and abs(res[250] - 4.3) < 0.05 and abs(res[1000] - 2.25) < 0.05 and abs(res[1500] - 1.7) < 0.05)
+    chk(f"[approx] the N_eff needed: {res[250] ** 2:.1f} at 250 kpc and {res[1000] ** 2:.2f} at 1 Mpc (18, 5.0)", 18 < res[250] ** 2 < 19 and abs(res[1000] ** 2 - 5.0) < 0.1)
+    chk(f"[approx] the computed N_eff does not fall outward in any of {len(ne)} selections and is at most {ns['largest_250']:.1f} at 250 kpc (6.2)", ns["rises"] and len(ne) == 6 and ns["largest_250"] < 6.3)
+    chk(f"[approx] the unseen mass {un['unseen'][100]:.2e} inside 100 kpc and {un['unseen'][1000]:.2e} inside 1 Mpc, {ns['gas_ratio']:.2f} times the gas inside 1 Mpc (1.7 × 10¹³, 1.8 × 10¹⁴, 2.9)", 1.7e13 < un["unseen"][100] < 1.8e13 and 1.8e14 < un["unseen"][1000] < 1.85e14 and abs(ns["gas_ratio"] - 2.93) < 0.03 and 2.4e14 < un["needed"][1000] < 2.45e14)
+    chk(f"[approx] the cumulative unseen mass peaks at {un['peak_kpc']} kpc and falls to {un['unseen'][2000]:.2e} inside 2 Mpc (1.1 × 10¹⁴)", 1000 <= un["peak_kpc"] <= 1020 and 1.1e14 < un["unseen"][2000] < 1.15e14 and un["unseen"][1000] > un["unseen"][1500] > un["unseen"][2000])
+    chk(f"[approx] with no unseen mass added beyond 1 Mpc the relation gives {un['held'][1500]:.3f} and {un['held'][2000]:.3f} of the NFW total at 1.5 and 2 Mpc (1.05, 1.15)", abs(un["held"][1500] - 1.05) < 0.005 and abs(un["held"][2000] - 1.153) < 0.005)
+    chk(f"[approx] the merger's galaxy apertures need {ns['merger_lo']:.1f} to {ns['merger_hi']:.1f} × 10¹² M⊙ (9 to 24)", abs(ns["merger_lo"] - 9) < 0.5 and abs(ns["merger_hi"] - 24) < 0.5)
 
 def _pred_rar_scatter(ns, out):
     chk(f"the script's own tally: {ns['fails']} failed checks", ns["fails"] == 0)
@@ -192,14 +195,22 @@ def _pred_rar_scatter(ns, out):
     chk(f"[approx] the gas–disk–bulge amplitude sum would boost the RAR by {ns['np'].median(ns['boost']):.3f} dex (0.14)", abs(ns["np"].median(ns["boost"]) - 0.14) < 0.01)
 
 def _pred_predictions(ns, out):
-    Ez, sig, nu, a0, G, Msun, AU = ns["Ez"], ns["sig"], ns["nu"], ns["a0"], ns["G"], ns["Msun"], ns["AU"]
-    chk("[approx] v_flat(z)/v₀ = E(z)^(1/4): +7 %, +15 %, +31 % at z = 0.5, 1, 2", abs(Ez(0.5) ** 0.25 - 1.07) < 0.01 and abs(Ez(1.0) ** 0.25 - 1.15) < 0.01 and abs(Ez(2.0) ** 0.25 - 1.31) < 0.01)
-    chk(f"[approx] the scatter law at x = 0.01, σ_v/v = 0.1: {sig(0.01, 0.1):.3f} dex (0.27)", abs(sig(0.01, 0.1) - 0.27) < 0.02)
-    gext = 1.8 * a0
-    nus = [float(nu((G * 1.5 * Msun / (s * 1000 * AU) ** 2 + gext) / a0)) for s in (10, 20, 40)]
-    chk(f"[approx] wide binaries with the Galactic field 1.8a₀: ν = {[round(v, 3) for v in nus]} at 10, 20, 40 kAU, a velocity enhancement √ν − 1 of {[round(100 * (v ** 0.5 - 1)) for v in nus]} % (the paper's 10–30 %)", all(0.10 < v ** 0.5 - 1 < 0.30 for v in nus))
-    off = [math.log10(math.sqrt(1 / (1 + r * r))) for r in (0.5, 1.0)]
-    chk(f"[approx] the coherence offset for σ_v/v = 0.5, 1: {[round(o, 3) for o in off]} dex (−0.05 to −0.15)", -0.16 < off[1] < off[0] < -0.04)
+    pct, off, tz, tl = ns["pct"], ns["offsets"], ns["tension"], ns["tension_local"]
+    chk(f"[approx] P1: v_flat rises by {pct[0]:.1f} %, {pct[1]:.1f} %, {pct[2]:.1f} % at z = 0.5, 1, 2 (7.2, 15.7, 32.0); the transition at z = 1 at {ns['a1']:.3e} (1.87 × 10⁻¹⁰)", abs(pct[0] - 7.25) < 0.05 and abs(pct[1] - 15.7) < 0.05 and abs(pct[2] - 32.0) < 0.05 and 1.86e-10 < ns["a1"] < 1.87e-10)
+    chk(f"[approx] P1: the refit's amplitude {100 * ns['excess']:.0f} % above the floor, {ns['excess_dex']:.2f} dex (34 %, 0.13)", abs(ns["excess"] - 0.34) < 0.005 and abs(ns["excess_dex"] - 0.13) < 0.005)
+    rng = {key: (min(v), max(v)) for key, v in off.items()}
+    want = {(0, False): (0.08, 0.18), (1, False): (0.11, 0.29), (0, True): (0.06, 0.14), (1, True): (0.04, 0.08)}
+    chk("[approx] P1: the offsets by the full equation, x_f = 0.02 to 1: " + "; ".join(f"{lo:.2f} to {hi:.2f}" for lo, hi in rng.values()) + " dex (0.08 to 0.18, 0.06 to 0.14, 0.11 to 0.29, 0.04 to 0.08)", all(abs(rng[k][0] - want[k][0]) < 0.005 and abs(rng[k][1] - want[k][1]) < 0.005 for k in want))
+    chk(f"[approx] P1: a constant scale in the last bin passes the survey's 0.2 dex below x_f = {ns['crossing']:.2f} (0.2)", abs(ns["crossing"] - 0.2) < 0.01)
+    chk(f"[approx] P1: the mass at fixed speed and radius at z = 1: {ns['shifts'][0]:.2f}, {ns['shifts'][1]:.2f}, {ns['shifts'][2]:.2f} dex (−0.25, −0.17, −0.12)", abs(ns["shifts"][0] + 0.253) < 0.005 and abs(ns["shifts"][1] + 0.169) < 0.005 and abs(ns["shifts"][2] + 0.122) < 0.005)
+    chk("[approx] P1: ζ dlnM = (2ζ − 1) dlnR − (1 − ζ) dlna₀ at fixed speed, solved against first order at x = 0.3 and 1", all(abs(a - b) < 1e-5 for a, b in ns["identity"]))
+    chk(f"[approx] P1: the zero point {tz[0]:.1f} to {tz[1]:.1f} standard errors of the sample from the law, {tl[0]:.1f} to {tl[1]:.1f} with the local relation at fixed slope (2.0 to 4.2, 1.9 to 4.0); the intercept's 0.16 dex is twice the slope's 0.08", abs(tz[0] - 2.03) < 0.05 and abs(tz[1] - 4.22) < 0.05 and abs(tl[0] - 1.91) < 0.05 and abs(tl[1] - 3.97) < 0.05 and abs(ns["carried"] - 0.16) < 1e-9 and abs(ns["normalisation"] - 0.022) < 0.001)
+    chk(f"[approx] P2: 0.04 dex at x = 1 is a spread of {ns['spread']:.1f}° (3.5); tan α·x^(1/4) → 1 in the deep regime ({ns['rise_deep'][-1]:.3f})", abs(ns["spread"] - 3.5) < 0.1 and abs(ns["rise_deep"][-1] - 1) < 0.01 and ns["sigma"][2] > ns["sigma"][1] > ns["sigma"][0])
+    chk(f"[approx] P3: the field {ns['field']:.2f} a₀ (1.39); the orientation mean {ns['wide'][0]:.2f} in acceleration and {100 * (math.sqrt(ns['wide'][0]) - 1):.0f} % in velocity (1.44, 20 %)", abs(ns["field"] - 1.39) < 0.005 and 1.44 < ns["wide"][0] < 1.45 and abs(math.sqrt(ns["wide"][0]) - 1.20) < 0.005)
+    chk(f"[approx] P3: on the 27 pairs the law gives {ns['pairs_mean']:.3f} in velocity, {ns['pairs_sigma']:.1f} standard errors above the fitted factor (3.9)", abs(ns["pairs_mean"] - 1.175) < 0.005 and abs(ns["pairs_sigma"] - 3.9) < 0.05)
+    sub, main = ns["sub"], ns["main"]
+    chk(f"[approx] P5: the subcluster {sub[0]:.1f} at the galaxies against {sub[1]:.1f} at the gas peak; the main cluster {main[0]:.1f} against {main[1]:.1f} (5.1, 6.8; 7.8, 8.0)", abs(sub[0] - 5.1) < 0.05 and abs(sub[1] - 6.8) < 0.05 and abs(main[0] - 7.8) < 0.05 and abs(main[1] - 8.0) < 0.05 and sub[1] > sub[0])
+    chk("[approx] P6: the registered acceleration rises with the baryonic one on the grid", ns["monotone"] is True)
 
 def _pred_dispersion(ns, out):
     r89, r80 = ns["RESULTS"][89.0], ns["RESULTS"][80.0]; a, b = r89["4"], r80["4"]
