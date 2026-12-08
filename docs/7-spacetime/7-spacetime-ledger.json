@@ -3,7 +3,7 @@
  "tree": "7-spacetime-20261027",
  "title": "Emergent Lorentzian Spacetime over Finite Holographic Substrate",
  "doi": "https://doi.org/10.20944/preprints202611.0720.v1",
- "generated": "7 December 2026",
+ "generated": "8 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -146,14 +146,6 @@
      "name": "time_is_scale_dilation"
     },
     {
-     "label": "A18",
-     "predicate": "Distance is decoherence: separation is the count of decoherence steps along a direction of the sky. Falsifier: a registered separation that is not such a count.",
-     "tag": "R",
-     "source": "Real.~\\ref{real:carried}(i)",
-     "key": "p07060",
-     "name": null
-    },
-    {
      "label": "A19",
      "predicate": "$S^{3}$, declared: the continuum chart of the spin cover $\\mathrm{SL}_2(\\Fp)$ [chart].",
      "tag": "D",
@@ -221,7 +213,7 @@
      "label": "A27",
      "predicate": "Observation is the Hopf section: the Subject registers its past cone on the causal rays, one chronon of lookback per station. Falsifier: a registration off the past cone; its prediction row is 38-s13's P2.",
      "tag": "D",
-     "source": "Real.~\\ref{real:carried}(ii); \\citep{akhtman2026s13}; \\href{https://finitering.space/ledger.html#D13}{00:D13}",
+     "source": "Real.~\\ref{real:carried}(i); \\citep{akhtman2026s13}; \\href{https://finitering.space/ledger.html#D13}{00:D13}",
      "key": "p00140",
      "name": null
     },
@@ -301,7 +293,7 @@
      "label": "A37",
      "predicate": "A physical quantity is a Subject count read in a Carrier unit: the unit association, imported from its paper of origin (10:D5).",
      "tag": "I",
-     "source": "Real.~\\ref{real:carried}(iii); \\citep{akhtman2026dimensions}; \\href{https://finitering.space/10-dimensions/index.html#D5}{10:D5}",
+     "source": "Real.~\\ref{real:carried}(ii); \\citep{akhtman2026dimensions}; \\href{https://finitering.space/10-dimensions/index.html#D5}{10:D5}",
      "key": "p10021",
      "name": null
     }
@@ -323,13 +315,13 @@
      "label": "B2",
      "predicate": "Space has the three degrees of freedom of phase decoherence of the Subject's frame, the cycles $\\p-1$, $\\p$, $\\p+1$. Falsifier: P1's.",
      "tag": "D",
-     "source": "Def.~\\ref{real:freedoms}; rests on A18, B1, C9, C10, P1",
+     "source": "Def.~\\ref{real:freedoms}; rests on B1, B10, C9, C10, P1",
      "key": "p07004",
      "name": null
     },
     {
      "label": "B3",
-     "predicate": "Registration: the Subject registers the orbits of an action, of size moves over stabiliser, named at each use (the drive on the register, the trivial action on the register and the register pair, the quarter-turn group on the nonzero pairs); a move, a label or a coordinate is not registered, and a count of registrations is a count of orbits.",
+     "predicate": "Registration: the Subject registers the orbits of an action, of size moves over stabiliser, named at each use (the drive on the register and on the register pair, the quarter-turn group on the nonzero pairs); a move, a label or a coordinate is not registered, and a count of registrations is a count of orbits.",
      "tag": "D",
      "source": "Def.~\\ref{def:registration}(i); rests on A35",
      "key": "p07038",
@@ -366,6 +358,30 @@
      "source": "Def.~\\ref{def:registration}(ii); rests on A35",
      "key": "p07055",
      "name": null
+    },
+    {
+     "label": "B8",
+     "predicate": "Displacement: for nonzero cells $x$, $y$ the displacement of $y$ from $x$ is the drive phase $k$ of $C_{\\p-1}$ with $y=\\gen^{k}x$, for $k^{2}<\\p$ the decoherence count of $(x,y)$; the registered separation is what the Subject registers of the pair under the drive on the register pair. Falsifier: a registered separation that distinguishes two pairs of one displacement.",
+     "tag": "D",
+     "source": "Def.~\\ref{def:displacement}",
+     "key": "p07062",
+     "name": null
+    },
+    {
+     "label": "B9",
+     "predicate": "Registration returns a displacement: each ordered pair of nonzero cells has exactly one displacement; one drive step keeps it, and two pairs of one displacement lie in one orbit, so the drive's orbits on the register pair are the $\\p-1$ classes of the displacement, of $\\p-1$ pairs each. The Subject registers the displacement as a count only if $k^{2}<\\p$.",
+     "tag": "T",
+     "source": "Thm.~\\ref{thm:displacement}(i); rests on A4, A35, B3, B8; \\href{https://finitering.space/ledger.html#C28}{00:C28}\\newline \\pywit{spacetime}{p07061}{B9}, \\leanwit{FrcCore}{p07061}{B9} \\lean{FRC.Register.displacement\\_exists, FRC.Register.displacement\\_unique, FRC.Register.displacement\\_invariant, FRC.Register.displacement\\_orbit}",
+     "key": "p07061",
+     "name": "registration_displacement"
+    },
+    {
+     "label": "B10",
+     "predicate": "Distance is decoherence: let the Subject pass from $y$ to $x=\\gen^{n}y$ on a registrable duration, $n^{2}<\\p$. The decoherence count of $(y,x)$ is $n$, the chronons from $y$ to $x$, and no other count of the window carries $y$ to $x$. The registered separation of the pair is the class of that count.",
+     "tag": "T",
+     "source": "Thm.~\\ref{thm:displacement}(ii); rests on B5, B8, B9, F4; \\href{https://finitering.space/ledger.html#D3}{00:D3}\\newline \\pywit{spacetime}{p07060}{B10}, \\leanwit{FrcCore}{p07060}{B10} \\lean{FRC.Register.window\\_displacement, FRC.Register.window\\_below\\_period}",
+     "key": "p07060",
+     "name": "distance_is_decoherence"
     }
    ]
   },
@@ -547,7 +563,7 @@
      "label": "F5",
      "predicate": "The second law of the record: along a registrable duration the record gains one count per chronon, its entries pairwise distinct, and no state recurs within the window; its entropy $S_{\\mathrm{th}}(n)=k_B\\,n$ [chart] never decreases on a registrable duration; the register pair has $\\p^{2}=4\\kap(\\p+1)+1$ states, the $\\kap(\\p+1)$ orbits of the quarter-turn group on the nonzero pair states plus the origin.",
      "tag": "T",
-     "source": "Cor.~\\ref{cor:second}; rests on A4, A17, A37, B5, B7, F4\\newline \\pywit{spacetime}{p07052}{F5}, \\leanwit{FrcCore}{p07052}{F5} \\lean{FRC.Register.window\\_below\\_period, FRC.Register.record\\_quarter, FRC.Register.record\\_quarter\\_pairs}",
+     "source": "Cor.~\\ref{cor:second}; rests on A4, A17, A37, B5, B7, B10, F4\\newline \\pywit{spacetime}{p07052}{F5}, \\leanwit{FrcCore}{p07052}{F5} \\lean{FRC.Register.window\\_below\\_period, FRC.Register.record\\_quarter, FRC.Register.record\\_quarter\\_pairs}",
      "key": "p07052",
      "name": "second_law"
     },
@@ -647,25 +663,23 @@
   {
    "tag": "D",
    "name": "Definition",
-   "text": "A naming, a declared dictionary, or a set-up move, carrying no empirical content."
+   "text": "A naming, a declared dictionary, or a set-up move. A naming of a physical term states its falsifier."
   },
   {
    "tag": "T",
    "name": "Theorem",
    "text": "Proved at the statement the source column names, in this paper or in the origin paper of a carried row; machine-verified in exact arithmetic by the named witness where a witness is named."
-  },
-  {
-   "tag": "R",
-   "name": "Realisation",
-   "text": "States what a physical term denotes on the substrate: constitutive, not interpretive, and carrying its falsifier."
   }
  ],
  "master": {
-  "A18": [
+  "B10": [
    "D3"
   ],
   "A37": [
    "D7"
+  ],
+  "B9": [
+   "C28"
   ]
  },
  "lean": {
@@ -1109,16 +1123,16 @@
    {
     "name": "FRC.Register.window_below_period",
     "module": "FrcCore/Theme/Register",
-    "line": 97,
+    "line": 100,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:B5, 7:F4, 7:F5, 7:A17, 7:X6 — **the window lies below the order of the drive.** On a shell `p ≥ 5` a count `n` of the Subject's window, `n² < p`, has `n + 1 < p`, that is `n < p − 1`, the order of the drive: were `p ≤ n + 1`, then `n ≥ 4` and `p ≤ n + 1 ≤ 2n ≤ n²`. The states `g x, …, gⁿ x` that the Subject passes on a registrable duration are therefore distinct."
+    "doc": "7:B5, 7:B10, 7:F4, 7:F5, 7:A17, 7:X6 — **the window lies below the order of the drive.** On a shell `p ≥ 5` a count `n` of the Subject's window, `n² < p`, has `n + 1 < p`, that is `n < p − 1`, the order of the drive: were `p ≤ n + 1`, then `n ≥ 4` and `p ≤ n + 1 ≤ 2n ≤ n²`. The states `g x, …, gⁿ x` that the Subject passes on a registrable duration are therefore distinct."
    },
    {
     "name": "FRC.Register.lab_windows",
     "module": "FrcCore/Theme/Register",
-    "line": 108,
+    "line": 111,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1434,16 +1448,16 @@
    {
     "name": "FRC.Register.window_below_period",
     "module": "FrcCore/Theme/Register",
-    "line": 97,
+    "line": 100,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:B5, 7:F4, 7:F5, 7:A17, 7:X6 — **the window lies below the order of the drive.** On a shell `p ≥ 5` a count `n` of the Subject's window, `n² < p`, has `n + 1 < p`, that is `n < p − 1`, the order of the drive: were `p ≤ n + 1`, then `n ≥ 4` and `p ≤ n + 1 ≤ 2n ≤ n²`. The states `g x, …, gⁿ x` that the Subject passes on a registrable duration are therefore distinct."
+    "doc": "7:B5, 7:B10, 7:F4, 7:F5, 7:A17, 7:X6 — **the window lies below the order of the drive.** On a shell `p ≥ 5` a count `n` of the Subject's window, `n² < p`, has `n + 1 < p`, that is `n < p − 1`, the order of the drive: were `p ≤ n + 1`, then `n ≥ 4` and `p ≤ n + 1 ≤ 2n ≤ n²`. The states `g x, …, gⁿ x` that the Subject passes on a registrable duration are therefore distinct."
    },
    {
     "name": "FRC.Register.lab_windows",
     "module": "FrcCore/Theme/Register",
-    "line": 108,
+    "line": 111,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1454,11 +1468,69 @@
    {
     "name": "FRC.Register.translation_fixes_antipode",
     "module": "FrcCore/Theme/Register",
-    "line": 26,
+    "line": 29,
     "axioms": [],
     "tier": 0,
     "ok": true,
     "doc": "7:B6 — **a nontrivial translation fixes the antipode alone.** On the frame's line the translation `[x : y] ↦ [x + by : y]` with `b ≠ 0` fixes `[x : y]` exactly when `y = 0`: `x + by = x` forces `by = 0`, and the frame's shell has no zero divisors (`Frame.mul_eq_zero`, the frame theme; the hypothesis is the frame, which makes the shell prime)."
+   }
+  ],
+  "B9": [
+   {
+    "name": "FRC.Register.displacement_exists",
+    "module": "FrcCore/Theme/Register",
+    "line": 128,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "7:B9 — **the displacement exists.** For nonzero cells `x`, `y` of a framed shell some drive phase `k < p − 1` carries `x` to `y`: `y = g^k x`."
+   },
+   {
+    "name": "FRC.Register.displacement_unique",
+    "module": "FrcCore/Theme/Register",
+    "line": 138,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "7:B9 — **the displacement is unique.** Two drive phases below the order of the drive that carry a nonzero cell to one cell are equal."
+   },
+   {
+    "name": "FRC.Register.displacement_invariant",
+    "module": "FrcCore/Theme/Register",
+    "line": 146,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "7:B9 — **one drive step keeps the displacement.** If `y = g^k x` for an exponent `k`, then `g y = g^k (g x)`."
+   },
+   {
+    "name": "FRC.Register.displacement_orbit",
+    "module": "FrcCore/Theme/Register",
+    "line": 153,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "7:B9 — **pairs of one displacement are one orbit of the drive.** If `y = g^k x` and `y' = g^k x'` for one exponent `k`, with `x`, `x'` nonzero, then `j < p − 1` drive steps carry the pair `(x, y)` to `(x', y')`. With `displacement_invariant` the orbits of the drive on the ordered pairs of nonzero cells are the classes of the displacement, `p − 1` of them by `displacement_exists` and `displacement_unique`."
+   }
+  ],
+  "B10": [
+   {
+    "name": "FRC.Register.window_displacement",
+    "module": "FrcCore/Theme/Register",
+    "line": 160,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "7:B10 — **in the window one count carries a cell to another.** Two counts of the Subject's window, `i² < p` and `j² < p`, that carry a nonzero cell to one cell are equal."
+   },
+   {
+    "name": "FRC.Register.window_below_period",
+    "module": "FrcCore/Theme/Register",
+    "line": 100,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "7:B5, 7:B10, 7:F4, 7:F5, 7:A17, 7:X6 — **the window lies below the order of the drive.** On a shell `p ≥ 5` a count `n` of the Subject's window, `n² < p`, has `n + 1 < p`, that is `n < p − 1`, the order of the drive: were `p ≤ n + 1`, then `n ≥ 4` and `p ≤ n + 1 ≤ 2n ≤ n²`. The states `g x, …, gⁿ x` that the Subject passes on a registrable duration are therefore distinct."
    }
   ],
   "C1": [
@@ -1735,7 +1807,7 @@
    {
     "name": "FRC.Register.fixed_points_13",
     "module": "FrcCore/Theme/Register",
-    "line": 56,
+    "line": 59,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1744,7 +1816,7 @@
    {
     "name": "FRC.Register.fixed_points_of_class",
     "module": "FrcCore/Theme/Register",
-    "line": 70,
+    "line": 73,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1953,11 +2025,11 @@
    {
     "name": "FRC.Register.window_below_period",
     "module": "FrcCore/Theme/Register",
-    "line": 97,
+    "line": 100,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:B5, 7:F4, 7:F5, 7:A17, 7:X6 — **the window lies below the order of the drive.** On a shell `p ≥ 5` a count `n` of the Subject's window, `n² < p`, has `n + 1 < p`, that is `n < p − 1`, the order of the drive: were `p ≤ n + 1`, then `n ≥ 4` and `p ≤ n + 1 ≤ 2n ≤ n²`. The states `g x, …, gⁿ x` that the Subject passes on a registrable duration are therefore distinct."
+    "doc": "7:B5, 7:B10, 7:F4, 7:F5, 7:A17, 7:X6 — **the window lies below the order of the drive.** On a shell `p ≥ 5` a count `n` of the Subject's window, `n² < p`, has `n + 1 < p`, that is `n < p − 1`, the order of the drive: were `p ≤ n + 1`, then `n ≥ 4` and `p ≤ n + 1 ≤ 2n ≤ n²`. The states `g x, …, gⁿ x` that the Subject passes on a registrable duration are therefore distinct."
    },
    {
     "name": "FRC.Lorentz.drift_instance_pairs",
@@ -2018,16 +2090,16 @@
    {
     "name": "FRC.Register.window_below_period",
     "module": "FrcCore/Theme/Register",
-    "line": 97,
+    "line": 100,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:B5, 7:F4, 7:F5, 7:A17, 7:X6 — **the window lies below the order of the drive.** On a shell `p ≥ 5` a count `n` of the Subject's window, `n² < p`, has `n + 1 < p`, that is `n < p − 1`, the order of the drive: were `p ≤ n + 1`, then `n ≥ 4` and `p ≤ n + 1 ≤ 2n ≤ n²`. The states `g x, …, gⁿ x` that the Subject passes on a registrable duration are therefore distinct."
+    "doc": "7:B5, 7:B10, 7:F4, 7:F5, 7:A17, 7:X6 — **the window lies below the order of the drive.** On a shell `p ≥ 5` a count `n` of the Subject's window, `n² < p`, has `n + 1 < p`, that is `n < p − 1`, the order of the drive: were `p ≤ n + 1`, then `n ≥ 4` and `p ≤ n + 1 ≤ 2n ≤ n²`. The states `g x, …, gⁿ x` that the Subject passes on a registrable duration are therefore distinct."
    },
    {
     "name": "FRC.Register.record_quarter",
     "module": "FrcCore/Theme/Register",
-    "line": 80,
+    "line": 83,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -2036,7 +2108,7 @@
    {
     "name": "FRC.Register.record_quarter_pairs",
     "module": "FrcCore/Theme/Register",
-    "line": 89,
+    "line": 92,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -2172,11 +2244,11 @@
    {
     "name": "FRC.Register.window_below_period",
     "module": "FrcCore/Theme/Register",
-    "line": 97,
+    "line": 100,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:B5, 7:F4, 7:F5, 7:A17, 7:X6 — **the window lies below the order of the drive.** On a shell `p ≥ 5` a count `n` of the Subject's window, `n² < p`, has `n + 1 < p`, that is `n < p − 1`, the order of the drive: were `p ≤ n + 1`, then `n ≥ 4` and `p ≤ n + 1 ≤ 2n ≤ n²`. The states `g x, …, gⁿ x` that the Subject passes on a registrable duration are therefore distinct."
+    "doc": "7:B5, 7:B10, 7:F4, 7:F5, 7:A17, 7:X6 — **the window lies below the order of the drive.** On a shell `p ≥ 5` a count `n` of the Subject's window, `n² < p`, has `n + 1 < p`, that is `n < p − 1`, the order of the drive: were `p ≤ n + 1`, then `n ≥ 4` and `p ≤ n + 1 ≤ 2n ≤ n²`. The states `g x, …, gⁿ x` that the Subject passes on a registrable duration are therefore distinct."
    }
   ],
   "X7": [
@@ -2268,7 +2340,7 @@
    {
     "name": "FRC.Register.floor_is_temperature",
     "module": "FrcCore/Theme/Register",
-    "line": 112,
+    "line": 115,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -2277,7 +2349,7 @@
    {
     "name": "FRC.Register.kB_c_carriers",
     "module": "FrcCore/Theme/Register",
-    "line": 118,
+    "line": 121,
     "axioms": [],
     "tier": 0,
     "ok": true,

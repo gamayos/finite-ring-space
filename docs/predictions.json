@@ -1,5 +1,5 @@
 {
- "generated": "7 December 2026",
+ "generated": "8 December 2026",
  "rows": [
   {
    "id": "00:P1",
@@ -70,6 +70,20 @@
    "lean_name": "eikonal_pair_phase_mode",
    "predicate": "\\textbf{The eikonal pair}: on the exponential reading (E4) the photon sphere sits at $r_c=2M$, $b_c=2eM$, and orbital rate equals Lyapunov rate, $\\Omega_c=\\lambda=1/(2eM)$, $3\\sqrt3/(2e)$ of Schwarzschild's. The wave operator's $\\ell=2$ mode (E13) is $(0.4641-0.0923\\,i)/M$ [approx]. Falsifier: the remnant's $(2,2,0)$ oscillation at that mode, $+24\\%$ against Kerr. Confrontation: GW250114 [import], $\\delta\\hat f_{220}=0.02\\pm0.02$, excludes that reading; the $(2,2,0)$ reading is open (21:P1).",
    "source": "21-grav",
+   "master": [],
+   "restated": [],
+   "witnessed": false,
+   "page": "ledger.html"
+  },
+  {
+   "id": "00:P6",
+   "paper": "00",
+   "label": "P6",
+   "key": "p00215",
+   "tag": "T",
+   "lean_name": null,
+   "predicate": "\\textbf{Conjugates have one mass}: the joint flip of C7 replaces $\\gen$ by $\\gen^{-1}$, so a rate $\\gen^{k}$ reads $(\\gen^{-1})^{-k}$: the conjugate is the particle's residue with the winding $-k$, of one period with it, hence one mass (D2, D16). Falsifier: a mass difference between the two. Confrontation: the neutral-kaon difference is below $10^{-18}$ of the mass (Particle Data Group) [data].",
+   "source": "",
    "master": [],
    "restated": [],
    "witnessed": false,

@@ -255,14 +255,14 @@ const PUBLICATIONS = [
       {
         "href": "https://colab.research.google.com/github/gamayos/finite-ring-space/blob/main/frc/ledgers/p07_spacetime.ipynb",
         "label": "python",
-        "count": 53,
-        "title": "53 predicates checked, all passing: the notebook p07_spacetime.ipynb on Google Colab, one cell per predicate"
+        "count": 55,
+        "title": "55 predicates checked, all passing: the notebook p07_spacetime.ipynb on Google Colab, one cell per predicate"
       },
       {
         "href": "https://live.lean-lang.org/#project=lean-v4.34.0&url=https://finitering.space/lean/web/core/Spacetime.lean",
         "label": "lean",
-        "count": 51,
-        "title": "51 predicates proved in the core (no axioms), 1 of them also on Mathlib: the core module Spacetime as one executable file (plain Lean, no Mathlib) in Lean Live"
+        "count": 53,
+        "title": "53 predicates proved in the core (no axioms), 1 of them also on Mathlib: the core module Spacetime as one executable file (plain Lean, no Mathlib) in Lean Live"
       },
       {
         "href": "https://live.lean-lang.org/#project=mathlib-stable&url=https://finitering.space/lean/web/ml/Spacetime.lean",
@@ -655,12 +655,12 @@ const PUBLICATIONS = [
   {
     "key": "32-dark",
     "n": 32,
-    "title": "The Dark Sector over Finite Substrate",
+    "title": "The Dark Sector over Finite Holographic Substrate",
     "status": {
       "kind": "preprint"
     },
-    "doi": "https://doi.org/10.20944/preprints202606.1689.v1",
-    "doiLabel": "pp202606.1689.v1",
+    "doi": "https://www.alphaxiv.org/abs/2612.finite-holographic-substrate-gravitation",
+    "doiLabel": "2612.finite-holographic-substrate-gravitation",
     "ledger": "32-dark/index.html",
     "schema": true,
     "links": [
@@ -867,4 +867,4 @@ const PUBLICATIONS = [
   }
 ];
 
-const GENERATED = "7 December 2026";
+const GENERATED = "8 December 2026";

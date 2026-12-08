@@ -138,6 +138,16 @@ fails if a key's axioms change (no axioms). Nothing imports this file; `lake bui
 #guard_msgs in
 #print axioms FRC.Ledger.p07050
 
+-- 7:B9 (p07061)
+/-- info: 'FRC.Ledger.p07061' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p07061
+
+-- 7:B10 (p07060)
+/-- info: 'FRC.Ledger.p07060' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p07060
+
 -- 7:C1 (p07005)
 /-- info: 'FRC.Ledger.p07005' does not depend on any axioms -/
 #guard_msgs in

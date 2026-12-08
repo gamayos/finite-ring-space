@@ -4915,7 +4915,10 @@ are `11 · 91`, `12 · 14` and `13 · 78`, the square axes, the null directions 
 (`fixed_points_of_class`). 7:B5: a count of the Subject's window, `n² < p`, lies below the order `p − 1` of the drive
 (`window_below_period`; the windows `3, 13, 39` in `lab_windows`). 7:F5: the register pair has four channel counts of states
 plus the origin, `(4κ + 1)² = 4κ(4κ + 2) + 1` (`record_quarter`, the three pairs in `record_quarter_pairs`). 7:P2: the chart's unit `|k_B| c = ħ` gives `|k_B| (cH) = ħH`, the floor as the temperature (`floor_is_temperature`), and
-the three Carriers' residues satisfy `k_B c ≡ −ħ = h`, `ħ² ≡ −1`, `k_B² ≡ −2` (`kB_c_carriers`; `k_B := −ħ/c`, 00:B13). No axioms.
+the three Carriers' residues satisfy `k_B c ≡ −ħ = h`, `ħ² ≡ −1`, `k_B² ≡ −2` (`kB_c_carriers`; `k_B := −ħ/c`, 00:B13). 7:B9: for nonzero cells `x`, `y` of a framed shell one drive phase `k < p − 1` has
+`y = g^k x` (`displacement_exists`, `displacement_unique`), one drive step keeps it (`displacement_invariant`), and the pairs of one
+displacement are one orbit of the drive (`displacement_orbit`). 7:B10: in the window `k² < p` the cell `g^k x` determines the count
+(`window_displacement`). No axioms.
 -/
 
 namespace FRC.Register
@@ -4995,7 +4998,7 @@ theorem record_quarter_pairs : 13 * 13 = 4 * (3 * 14) + 1 ∧ 173 * 173 = 4 * (4
 
 /-! ## The Subject's window (7:B5; 3 December 2026) -/
 
-/-- 7:B5, 7:F4, 7:F5, 7:A17, 7:X6 — **the window lies below the order of the drive.** On a shell `p ≥ 5` a count `n` of the
+/-- 7:B5, 7:B10, 7:F4, 7:F5, 7:A17, 7:X6 — **the window lies below the order of the drive.** On a shell `p ≥ 5` a count `n` of the
 Subject's window, `n² < p`, has `n + 1 < p`, that is `n < p − 1`, the order of the drive: were `p ≤ n + 1`, then `n ≥ 4` and
 `p ≤ n + 1 ≤ 2n ≤ n²`. The states `g x, …, gⁿ x` that the Subject passes on a registrable duration are therefore distinct. -/
 theorem window_below_period (n q : Nat) (hq : 5 ≤ q) (h : n * n < q) : n + 1 < q :=
@@ -5023,6 +5026,47 @@ theorem kB_c_carriers : 109 * 159 % 233 = 89 ∧ 144 * 144 % 233 = 232 ∧ 109 *
     27522 * 27765 % 30089 = 8086 ∧ 22003 * 22003 % 30089 = 30088 ∧ 27522 * 27522 % 30089 = 30087 ∧ 22003 + 8086 = 30089 ∧
     528401 * 2237455 % 2408561 = 2389873 ∧ 18688 * 18688 % 2408561 = 2408560 ∧ 528401 * 528401 % 2408561 = 2408559 ∧
     18688 + 2389873 = 2408561 := by decide
+
+/-- 7:B9 — **the displacement exists.** For nonzero cells `x`, `y` of a framed shell some drive phase `k < p − 1`
+carries `x` to `y`: `y = g^k x`. -/
+theorem displacement_exists {κ : Nat} {g : Shell p} (F : Frame p κ g) {x y : Shell p} (hx : x ≠ 0) (hy : y ≠ 0) :
+    ∃ k, k < p - 1 ∧ y = g ^ k * x := by
+  match F.eq_pow_of_ne_zero hx, F.eq_pow_of_ne_zero hy with
+  | ⟨a, ha, ea⟩, ⟨b, _, eb⟩ =>
+    refine ⟨(b + (p - 1 - a)) % (p - 1), Nat.mod_lt _ F.n_pos, ?_⟩
+    rw [← F.pow_mod, ← ea, ← eb, ← pow_add, Nat.add_assoc, FRC.Nat.sub_add_cancel (Nat.le_of_lt ha), pow_add, F.pow_n,
+      mul_one]
+
+/-- 7:B9 — **the displacement is unique.** Two drive phases below the order of the drive that carry a nonzero cell to one cell are
+equal. -/
+theorem displacement_unique {κ : Nat} {g : Shell p} (F : Frame p κ g) {x : Shell p} (hx : x ≠ 0) {i j : Nat}
+    (hi : i < p - 1) (hj : j < p - 1) (h : g ^ i * x = g ^ j * x) : i = j := by
+  apply F.pow_inj hi hj
+  apply F.mul_left_cancel hx
+  rw [mul_comm x (g ^ i), mul_comm x (g ^ j)]
+  exact h
+
+/-- 7:B9 — **one drive step keeps the displacement.** If `y = g^k x` for an exponent `k`, then `g y = g^k (g x)`. -/
+theorem displacement_invariant {g x y : Shell p} (k : Nat) (h : y = g ^ k * x) : g * y = g ^ k * (g * x) := by
+  rw [h, mul_left_comm]
+
+/-- 7:B9 — **pairs of one displacement are one orbit of the drive.** If `y = g^k x` and `y' = g^k x'` for one exponent `k`, with `x`, `x'` nonzero,
+then `j < p − 1` drive steps carry the pair `(x, y)` to `(x', y')`. With `displacement_invariant` the orbits of the drive on the
+ordered pairs of nonzero cells are the classes of the displacement, `p − 1` of them by `displacement_exists` and
+`displacement_unique`. -/
+theorem displacement_orbit {κ : Nat} {g : Shell p} (F : Frame p κ g) {x y x' y' : Shell p} (hx : x ≠ 0) (hx' : x' ≠ 0)
+    (k : Nat) (h : y = g ^ k * x) (h' : y' = g ^ k * x') : ∃ j, j < p - 1 ∧ x' = g ^ j * x ∧ y' = g ^ j * y := by
+  match displacement_exists F hx hx' with
+  | ⟨j, hj, e⟩ => exact ⟨j, hj, e, by rw [h', e, h, mul_left_comm]⟩
+
+/-- 7:B10 — **in the window one count carries a cell to another.** Two counts of the Subject's window, `i² < p` and
+`j² < p`, that carry a nonzero cell to one cell are equal. -/
+theorem window_displacement {κ : Nat} {g : Shell p} (F : Frame p κ g) {x : Shell p} (hx : x ≠ 0) {i j : Nat}
+    (hi : i * i < p) (hj : j * j < p) (h : g ^ i * x = g ^ j * x) : i = j := by
+  have hp : 5 ≤ p := by rw [F.cap]; exact Nat.succ_le_succ (Nat.mul_le_mul_left 4 F.cap_pos)
+  exact displacement_unique F hx
+    (FRC.Nat.le_sub_of_add_le (Nat.succ_le_of_lt (window_below_period i p hp hi)))
+    (FRC.Nat.le_sub_of_add_le (Nat.succ_le_of_lt (window_below_period j p hp hj))) h
 
 end FRC.Register
 

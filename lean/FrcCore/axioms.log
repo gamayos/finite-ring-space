@@ -523,6 +523,11 @@
 'FRC.Register.lab_windows' does not depend on any axioms
 'FRC.Register.floor_is_temperature' does not depend on any axioms
 'FRC.Register.kB_c_carriers' does not depend on any axioms
+'FRC.Register.displacement_exists' does not depend on any axioms
+'FRC.Register.displacement_unique' does not depend on any axioms
+'FRC.Register.displacement_invariant' does not depend on any axioms
+'FRC.Register.displacement_orbit' does not depend on any axioms
+'FRC.Register.window_displacement' does not depend on any axioms
 'FRC.Shell.Frame.red1' does not depend on any axioms
 'FRC.Shell.Frame.red2' does not depend on any axioms
 'FRC.Shell.Frame.frft_aux' does not depend on any axioms
@@ -4495,6 +4500,8 @@
 'FRC.Ledger.p07054' does not depend on any axioms
 'FRC.Ledger.p07057' does not depend on any axioms
 'FRC.Ledger.p07058' does not depend on any axioms
+'FRC.Ledger.p07060' does not depend on any axioms
+'FRC.Ledger.p07061' does not depend on any axioms
 'FRC.Ledger.p38051' does not depend on any axioms
 'FRC.Ledger.p00022' does not depend on any axioms
 'FRC.Ledger.p00189' does not depend on any axioms
@@ -5782,6 +5789,8 @@
 'FRC.Spacetime.necessity_chain' does not depend on any axioms
 'FRC.Spacetime.window_below_drive' does not depend on any axioms
 'FRC.Spacetime.register_cycle' does not depend on any axioms
+'FRC.Spacetime.registration_displacement' does not depend on any axioms
+'FRC.Spacetime.distance_is_decoherence' does not depend on any axioms
 'FRC.Spacetime.register_square_isometry' does not depend on any axioms
 'FRC.Spacetime.congruence_preserves_square' does not depend on any axioms
 'FRC.Spacetime.null_cone' does not depend on any axioms

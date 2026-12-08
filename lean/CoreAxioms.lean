@@ -536,6 +536,11 @@ import FrcBridge.Subject
 #print axioms FRC.Register.lab_windows
 #print axioms FRC.Register.floor_is_temperature
 #print axioms FRC.Register.kB_c_carriers
+#print axioms FRC.Register.displacement_exists
+#print axioms FRC.Register.displacement_unique
+#print axioms FRC.Register.displacement_invariant
+#print axioms FRC.Register.displacement_orbit
+#print axioms FRC.Register.window_displacement
 #print axioms FRC.Shell.Frame.red1
 #print axioms FRC.Shell.Frame.red2
 #print axioms FRC.Shell.Frame.frft_aux
@@ -4508,6 +4513,8 @@ import FrcBridge.Subject
 #print axioms FRC.Ledger.p07054
 #print axioms FRC.Ledger.p07057
 #print axioms FRC.Ledger.p07058
+#print axioms FRC.Ledger.p07060
+#print axioms FRC.Ledger.p07061
 #print axioms FRC.Ledger.p38051
 #print axioms FRC.Ledger.p00022
 #print axioms FRC.Ledger.p00189
@@ -5795,6 +5802,8 @@ import FrcBridge.Subject
 #print axioms FRC.Spacetime.necessity_chain
 #print axioms FRC.Spacetime.window_below_drive
 #print axioms FRC.Spacetime.register_cycle
+#print axioms FRC.Spacetime.registration_displacement
+#print axioms FRC.Spacetime.distance_is_decoherence
 #print axioms FRC.Spacetime.register_square_isometry
 #print axioms FRC.Spacetime.congruence_preserves_square
 #print axioms FRC.Spacetime.null_cone

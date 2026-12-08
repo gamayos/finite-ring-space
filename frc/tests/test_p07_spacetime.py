@@ -70,7 +70,7 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(L.LEAN["D5"], "ml")                                              # Chevalley–Warning, on Mathlib alone
         self.assertEqual(L.LEAN["A31"], "core, ml")                                       # the floor: the identity in the core, the number on Mathlib
         self.assertEqual({v for k, v in L.LEAN.items() if k not in ("D5", "A31")}, {"core"})
-        self.assertEqual(len(L.LEAN), 52)                                                 # every T row but A30 (53 T rows; A31–A33 since 6 November 2026)
+        self.assertEqual(len(L.LEAN), 54)                                                 # every T row but A30 (55 T rows; A31–A33 since 6 November 2026, B9 and B10 since 8 December 2026)
 
 
 if __name__ == "__main__":

@@ -1,20 +1,19 @@
 {
  "header": {
-  "generated": "7 December 2026",
+  "generated": "8 December 2026",
   "schema": "frc-register/2",
-  "rows": 1275,
-  "theorems": 1205,
+  "rows": 1279,
+  "theorems": 1209,
   "counts": {
-   "keys": 1205,
-   "rows": 1275,
+   "keys": 1209,
+   "rows": 1279,
    "shared": 60,
    "by_tag": {
-    "D": 230,
+    "D": 234,
     "G": 1,
     "I": 155,
     "O": 16,
-    "R": 4,
-    "T": 772,
+    "T": 776,
     "Ω": 27
    }
   },
@@ -85,7 +84,7 @@
      }
     ],
     "legend": [],
-    "rows": 129
+    "rows": 131
    },
    {
     "key": "1-alg",
@@ -475,20 +474,15 @@
      {
       "tag": "D",
       "name": "Definition",
-      "text": "A naming, a declared dictionary, or a set-up move, carrying no empirical content."
+      "text": "A naming, a declared dictionary, or a set-up move. A naming of a physical term states its falsifier."
      },
      {
       "tag": "T",
       "name": "Theorem",
       "text": "Proved at the statement the source column names, in this paper or in the origin paper of a carried row; machine-verified in exact arithmetic by the named witness where a witness is named."
-     },
-     {
-      "tag": "R",
-      "name": "Realisation",
-      "text": "States what a physical term denotes on the substrate: constitutive, not interpretive, and carrying its falsifier."
      }
     ],
-    "rows": 73
+    "rows": 75
    },
    {
     "key": "8-dirac",
@@ -605,17 +599,12 @@
      {
       "tag": "D",
       "name": "Definition",
-      "text": "A naming, a declared dictionary, or a set-up move, carrying no empirical content."
+      "text": "A naming, a declared dictionary, or a set-up move. The definitions D5 and E1 name what a physical term denotes on the substrate and state their falsifiers."
      },
      {
       "tag": "T",
       "name": "Theorem",
       "text": "Derived within this paper from the rows above it, machine-verified in exact arithmetic by the named witness where a witness is named."
-     },
-     {
-      "tag": "R",
-      "name": "Realisation",
-      "text": "States what a physical term denotes on the substrate: constitutive, not interpretive, and carrying its falsifier."
      },
      {
       "tag": "Ω",
@@ -880,17 +869,12 @@
      {
       "tag": "D",
       "name": "Definition",
-      "text": "A naming, a declared dictionary, or a set-up move, carrying no empirical content."
+      "text": "A naming, a declared dictionary, or a set-up move. A naming states its falsifier and its prediction rows."
      },
      {
       "tag": "T",
       "name": "Theorem",
       "text": "Derived within this paper from the rows it names, machine-verified in exact arithmetic by the named witness where a witness is named."
-     },
-     {
-      "tag": "R",
-      "name": "Realisation",
-      "text": "States what a physical term denotes on the substrate: constitutive, not interpretive, and carrying its falsifier."
      },
      {
       "tag": "Ω",
@@ -1782,7 +1766,7 @@
   {
    "key": "p00010",
    "origin": "00",
-   "statement": "\\textbf{Realisation, not correspondence}: a sufficiently expressive, predictive, registration-complete structure \\emph{is} its subject, not an abstraction of it. By the incompleteness of observation (A4) no registration reaches an unregistered reality, so a distinction with no registered residue is no distinction. Identification rows (\\tR) are therefore constitutive: defended by the totality of registered consequences, killed by explicit falsifiers.",
+   "statement": "\\textbf{Realisation, not correspondence}: a sufficiently expressive, predictive, registration-complete structure \\emph{is} its subject, not an abstraction of it. By the incompleteness of observation (A4) no registration reaches an unregistered reality, so a distinction with no registered residue is no distinction. Namings are therefore constitutive: defended by the totality of registered consequences, killed by explicit falsifiers.",
    "origin_row": "00:A8",
    "tag": "D",
    "name": null,
@@ -2062,9 +2046,7 @@
     "00:B7",
     "7:A33"
    ],
-   "realisations": [
-    "p10021"
-   ]
+   "realisations": []
   },
   {
    "key": "p00166",
@@ -2452,9 +2434,7 @@
     "00:C3",
     "7:A6"
    ],
-   "realisations": [
-    "p10021"
-   ]
+   "realisations": []
   },
   {
    "key": "p00024",
@@ -2527,9 +2507,7 @@
    "rows": [
     "00:C7"
    ],
-   "realisations": [
-    "p00175"
-   ]
+   "realisations": []
   },
   {
    "key": "p00028",
@@ -2577,9 +2555,7 @@
     "00:C8",
     "7:A16"
    ],
-   "realisations": [
-    "p10021"
-   ]
+   "realisations": []
   },
   {
    "key": "p00029",
@@ -3125,6 +3101,24 @@
    "realisations": []
   },
   {
+   "key": "p00214",
+   "origin": "00",
+   "statement": "\\textbf{Registration returns a displacement}: on a shell each ordered pair of nonzero cells has exactly one displacement, the drive phase $n$ with $y=\\gen^{n}x$. One drive step keeps it, and the orbits of the drive on the pairs are the $\\p-1$ classes of the displacement. A Subject registers the displacement as a count only if $n^{2}<\\p$ (7:B9).",
+   "origin_row": "00:C28",
+   "tag": "T",
+   "name": "displacement_classes",
+   "tier": null,
+   "check": {
+    "script": "7:p07_spacetime.py"
+   },
+   "declarations": [],
+   "aliases": [],
+   "rows": [
+    "00:C28"
+   ],
+   "realisations": []
+  },
+  {
    "key": "p00042",
    "origin": "00",
    "statement": "\\textbf{Time is the drive}: a Subject's clock is its drive $x\\mapsto gx$, a chronon one step (C1); the timeless Carrier (A6, A4) has none. A registered duration is the chronon count in the Subject's window, $n^{2}<\\p$ (7:F4): the record gains one count per chronon, its entropy (D7) non-decreasing (7:F5). A composite's conserved offset is observer-derived, its group the arena's divisors (F2).",
@@ -3165,9 +3159,7 @@
     "00:D1",
     "7:A17"
    ],
-   "realisations": [
-    "p10021"
-   ]
+   "realisations": []
   },
   {
    "key": "p21011",
@@ -3218,22 +3210,39 @@
   {
    "key": "p07060",
    "origin": "07",
-   "statement": "Distance is decoherence: separation is the count of decoherence steps along a direction of the sky. Falsifier: a registered separation that is not such a count.",
-   "origin_row": "7:A18",
-   "tag": "R",
-   "name": null,
-   "tier": null,
-   "check": null,
-   "declarations": [],
+   "statement": "Distance is decoherence: let the Subject pass from $y$ to $x=\\gen^{n}y$ on a registrable duration, $n^{2}<\\p$. The decoherence count of $(y,x)$ is $n$, the chronons from $y$ to $x$, and no other count of the window carries $y$ to $x$. The registered separation of the pair is the class of that count.",
+   "origin_row": "7:B10",
+   "tag": "T",
+   "name": "distance_is_decoherence",
+   "tier": 0,
+   "check": {
+    "href": "py/spacetime.html#p07060",
+    "script": "p07_spacetime.py",
+    "line": 364,
+    "verdict": "pass"
+   },
+   "declarations": [
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Register",
+     "name": "FRC.Register.window_displacement"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Register",
+     "name": "FRC.Register.window_below_period"
+    }
+   ],
    "aliases": [
     "p00044",
     "p21012"
    ],
    "rows": [
     "00:D3",
-    "7:A18",
+    "7:B10",
     "21:B3"
-   ]
+   ],
+   "realisations": []
   },
   {
    "key": "p00045",
@@ -3295,7 +3304,7 @@
    "origin": "10",
    "statement": "The unit association (00:D7): a unit of measure is a reciprocal relation between two count systems, counts of one frame per count of another, the unit flag its domain form; the Planck constants carry the flag, $[h]=\\unithbar=\\Iq$, the action quantum anchored to the order-four flag; the Planck relation the one interface introducing energy without a mass primitive. Falsifier: an empirically closed expression that adds an observer count to a unitful measure without the conversion quantum, or an absolute unit value registered by an embedded observer.",
    "origin_row": "10:D5",
-   "tag": "R",
+   "tag": "D",
    "name": null,
    "tier": null,
    "check": null,
@@ -3314,9 +3323,9 @@
   {
    "key": "p00049",
    "origin": "00",
-   "statement": "\\textbf{Elementary is $\\Om$-hard}: an elementary particle's residue is an absolute Carrier value (D7), beyond the horizon, never observed at rest; the observable exception is the gauge sector's drive-invariant residue, the photon (G1, Z6); instantiated at $517\\times\\sqrt\\Om$ on a concrete shell (37-sim). Falsifier: an elementary particle with a resolved internal residue (substructure), or a massive drive-invariant gauge residue.",
+   "statement": "\\textbf{Elementary is $\\Om$-hard}: an elementary particle's residue is an absolute Carrier value (D7), beyond the horizon, never observed at rest; the observable exception is the gauge sector's drive-invariant residue, the photon (G1, Z6); instantiated at $517\\times\\sqrt\\Om$ on a concrete shell (37-sim). Falsifier: an elementary particle with a resolved internal residue (27:P2), or a massive drive-invariant gauge residue (G1).",
    "origin_row": "00:D8",
-   "tag": "R",
+   "tag": "D",
    "name": null,
    "tier": null,
    "check": null,
@@ -3408,9 +3417,7 @@
    "rows": [
     "00:D14"
    ],
-   "realisations": [
-    "p10021"
-   ]
+   "realisations": []
   },
   {
    "key": "p00153",
@@ -3432,16 +3439,14 @@
     "00:D15",
     "7:A30"
    ],
-   "realisations": [
-    "p10021"
-   ]
+   "realisations": []
   },
   {
    "key": "p00175",
    "origin": "00",
-   "statement": "\\textbf{Matter selects the orientation}: the joint flip of C7 is the matter--antimatter gauge, and the instance's matter content selects one orientation; the sector faces are G2 and G15--G17. Falsifier: a registered asymmetry between the two orientations not carried by the matter content.",
+   "statement": "\\textbf{Matter selects the orientation}: the joint flip of C7 is the matter--antimatter gauge, and the instance's matter content selects one orientation; the sector faces are G2 and G15--G17. Falsifier (P6): a registered asymmetry between the two orientations not carried by the matter content.",
    "origin_row": "00:D16",
-   "tag": "R",
+   "tag": "D",
    "name": null,
    "tier": null,
    "check": null,
@@ -3849,9 +3854,7 @@
    "rows": [
     "00:G1"
    ],
-   "realisations": [
-    "p00049"
-   ]
+   "realisations": []
   },
   {
    "key": "p00067",
@@ -4571,6 +4574,22 @@
    "aliases": [],
    "rows": [
     "00:P5"
+   ],
+   "realisations": []
+  },
+  {
+   "key": "p00215",
+   "origin": "00",
+   "statement": "\\textbf{Conjugates have one mass}: the joint flip of C7 replaces $\\gen$ by $\\gen^{-1}$, so a rate $\\gen^{k}$ reads $(\\gen^{-1})^{-k}$: the conjugate is the particle's residue with the winding $-k$, of one period with it, hence one mass (D2, D16). Falsifier: a mass difference between the two. Confrontation: the neutral-kaon difference is below $10^{-18}$ of the mass (Particle Data Group) [data].",
+   "origin_row": "00:P6",
+   "tag": "T",
+   "name": null,
+   "tier": null,
+   "check": null,
+   "declarations": [],
+   "aliases": [],
+   "rows": [
+    "00:P6"
    ],
    "realisations": []
   },
@@ -10915,7 +10934,7 @@
   {
    "key": "p07038",
    "origin": "07",
-   "statement": "Registration: the Subject registers the orbits of an action, of size moves over stabiliser, named at each use (the drive on the register, the trivial action on the register and the register pair, the quarter-turn group on the nonzero pairs); a move, a label or a coordinate is not registered, and a count of registrations is a count of orbits.",
+   "statement": "Registration: the Subject registers the orbits of an action, of size moves over stabiliser, named at each use (the drive on the register and on the register pair, the quarter-turn group on the nonzero pairs); a move, a label or a coordinate is not registered, and a count of registrations is a count of orbits.",
    "origin_row": "7:B3",
    "tag": "D",
    "name": null,
@@ -11039,6 +11058,63 @@
    ]
   },
   {
+   "key": "p07062",
+   "origin": "07",
+   "statement": "Displacement: for nonzero cells $x$, $y$ the displacement of $y$ from $x$ is the drive phase $k$ of $C_{\\p-1}$ with $y=\\gen^{k}x$, for $k^{2}<\\p$ the decoherence count of $(x,y)$; the registered separation is what the Subject registers of the pair under the drive on the register pair. Falsifier: a registered separation that distinguishes two pairs of one displacement.",
+   "origin_row": "7:B8",
+   "tag": "D",
+   "name": null,
+   "tier": null,
+   "check": null,
+   "declarations": [],
+   "aliases": [],
+   "rows": [
+    "7:B8"
+   ]
+  },
+  {
+   "key": "p07061",
+   "origin": "07",
+   "statement": "Registration returns a displacement: each ordered pair of nonzero cells has exactly one displacement; one drive step keeps it, and two pairs of one displacement lie in one orbit, so the drive's orbits on the register pair are the $\\p-1$ classes of the displacement, of $\\p-1$ pairs each. The Subject registers the displacement as a count only if $k^{2}<\\p$.",
+   "origin_row": "7:B9",
+   "tag": "T",
+   "name": "registration_displacement",
+   "tier": 0,
+   "check": {
+    "href": "py/spacetime.html#p07061",
+    "script": "p07_spacetime.py",
+    "line": 362,
+    "verdict": "pass"
+   },
+   "declarations": [
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Register",
+     "name": "FRC.Register.displacement_exists"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Register",
+     "name": "FRC.Register.displacement_unique"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Register",
+     "name": "FRC.Register.displacement_invariant"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Register",
+     "name": "FRC.Register.displacement_orbit"
+    }
+   ],
+   "aliases": [],
+   "rows": [
+    "7:B9"
+   ],
+   "realisations": []
+  },
+  {
    "key": "p07005",
    "origin": "07",
    "statement": "The register square $\\mathrm{Herm}_2(K)=\\mathrm{Sym}^{2}(V)\\oplus\\Fp\\,\\eta J$ with $\\det X=x_{0}^{2}-x_{1}^{2}-x_{3}^{2}+\\gen x_{2}^{2}$; the map $\\varphi$ is an isometry onto $Q_{\\gen}$.",
@@ -11049,7 +11125,7 @@
    "check": {
     "href": "py/spacetime.html#p07005",
     "script": "p07_spacetime.py",
-    "line": 350,
+    "line": 380,
     "verdict": "pass"
    },
    "declarations": [
@@ -11086,7 +11162,7 @@
    "check": {
     "href": "py/spacetime.html#p07006",
     "script": "p07_spacetime.py",
-    "line": 355,
+    "line": 385,
     "verdict": "pass"
    },
    "declarations": [
@@ -11128,7 +11204,7 @@
    "check": {
     "href": "py/spacetime.html#p07007",
     "script": "p07_spacetime.py",
-    "line": 366,
+    "line": 396,
     "verdict": "pass"
    },
    "declarations": [
@@ -11160,7 +11236,7 @@
    "check": {
     "href": "py/spacetime.html#p07008",
     "script": "p07_spacetime.py",
-    "line": 366,
+    "line": 396,
     "verdict": "pass"
    },
    "declarations": [
@@ -11207,7 +11283,7 @@
    "check": {
     "href": "py/spacetime.html#p07009",
     "script": "p07_spacetime.py",
-    "line": 377,
+    "line": 407,
     "verdict": "pass"
    },
    "declarations": [
@@ -11244,7 +11320,7 @@
    "check": {
     "href": "py/spacetime.html#p07010",
     "script": "p07_spacetime.py",
-    "line": 384,
+    "line": 414,
     "verdict": "pass"
    },
    "declarations": [
@@ -11276,7 +11352,7 @@
    "check": {
     "href": "py/spacetime.html#p07031",
     "script": "p07_spacetime.py",
-    "line": 394,
+    "line": 424,
     "verdict": "pass"
    },
    "declarations": [
@@ -11313,7 +11389,7 @@
    "check": {
     "href": "py/spacetime.html#p07032",
     "script": "p07_spacetime.py",
-    "line": 404,
+    "line": 434,
     "verdict": "pass"
    },
    "declarations": [
@@ -11340,7 +11416,7 @@
    "check": {
     "href": "py/spacetime.html#p07040",
     "script": "p07_spacetime.py",
-    "line": 414,
+    "line": 444,
     "verdict": "pass"
    },
    "declarations": [
@@ -11387,7 +11463,7 @@
    "check": {
     "href": "py/spacetime.html#p07051",
     "script": "p07_spacetime.py",
-    "line": 432,
+    "line": 462,
     "verdict": "pass"
    },
    "declarations": [
@@ -11424,7 +11500,7 @@
    "check": {
     "href": "py/spacetime.html#p07011",
     "script": "p07_spacetime.py",
-    "line": 464,
+    "line": 494,
     "verdict": "pass"
    },
    "declarations": [
@@ -11461,7 +11537,7 @@
    "check": {
     "href": "py/spacetime.html#p07013",
     "script": "p07_spacetime.py",
-    "line": 472,
+    "line": 502,
     "verdict": "pass"
    },
    "declarations": [
@@ -11503,7 +11579,7 @@
    "check": {
     "href": "py/spacetime.html#p07014",
     "script": "p07_spacetime.py",
-    "line": 479,
+    "line": 509,
     "verdict": "pass"
    },
    "declarations": [
@@ -11535,7 +11611,7 @@
    "check": {
     "href": "py/spacetime.html#p07015",
     "script": "p07_spacetime.py",
-    "line": 486,
+    "line": 516,
     "verdict": "pass"
    },
    "declarations": [
@@ -11562,7 +11638,7 @@
    "check": {
     "href": "py/spacetime.html#p07033",
     "script": "p07_spacetime.py",
-    "line": 497,
+    "line": 527,
     "verdict": "pass"
    },
    "declarations": [
@@ -11619,7 +11695,7 @@
    "check": {
     "href": "py/spacetime.html#p07044",
     "script": "p07_spacetime.py",
-    "line": 507,
+    "line": 537,
     "verdict": "pass"
    },
    "declarations": [
@@ -11646,7 +11722,7 @@
    "check": {
     "href": "py/spacetime.html#p07046",
     "script": "p07_spacetime.py",
-    "line": 515,
+    "line": 545,
     "verdict": "pass"
    },
    "declarations": [
@@ -11688,7 +11764,7 @@
    "check": {
     "href": "py/spacetime.html#p07047",
     "script": "p07_spacetime.py",
-    "line": 531,
+    "line": 561,
     "verdict": "pass"
    },
    "declarations": [
@@ -11745,7 +11821,7 @@
    "check": {
     "href": "py/spacetime.html#p07052",
     "script": "p07_spacetime.py",
-    "line": 552,
+    "line": 582,
     "verdict": "pass"
    },
    "declarations": [
@@ -11769,9 +11845,7 @@
    "rows": [
     "7:F5"
    ],
-   "realisations": [
-    "p10021"
-   ]
+   "realisations": []
   },
   {
    "key": "p21069",
@@ -11803,7 +11877,7 @@
    "check": {
     "href": "py/spacetime.html#p07026",
     "script": "p07_spacetime.py",
-    "line": 571,
+    "line": 601,
     "verdict": "pass"
    },
    "declarations": [
@@ -11835,7 +11909,7 @@
    "check": {
     "href": "py/spacetime.html#p07054",
     "script": "p07_spacetime.py",
-    "line": 587,
+    "line": 617,
     "verdict": "pass"
    },
    "declarations": [
@@ -11867,7 +11941,7 @@
    "check": {
     "href": "py/spacetime.html#p07020",
     "script": "p07_spacetime.py",
-    "line": 377,
+    "line": 407,
     "verdict": "pass"
    },
    "declarations": [
@@ -11899,7 +11973,7 @@
    "check": {
     "href": "py/spacetime.html#p07021",
     "script": "p07_spacetime.py",
-    "line": 414,
+    "line": 444,
     "verdict": "pass"
    },
    "declarations": [
@@ -11946,7 +12020,7 @@
    "check": {
     "href": "py/spacetime.html#p07023",
     "script": "p07_spacetime.py",
-    "line": 355,
+    "line": 385,
     "verdict": "pass"
    },
    "declarations": [
@@ -11978,7 +12052,7 @@
    "check": {
     "href": "py/spacetime.html#p07024",
     "script": "p07_spacetime.py",
-    "line": 384,
+    "line": 414,
     "verdict": "pass"
    },
    "declarations": [
@@ -12005,7 +12079,7 @@
    "check": {
     "href": "py/spacetime.html#p07048",
     "script": "p07_spacetime.py",
-    "line": 515,
+    "line": 545,
     "verdict": "pass"
    },
    "declarations": [
@@ -12047,7 +12121,7 @@
    "check": {
     "href": "py/spacetime.html#p07057",
     "script": "p07_spacetime.py",
-    "line": 454,
+    "line": 484,
     "verdict": "pass"
    },
    "declarations": [
@@ -20976,9 +21050,7 @@
    "rows": [
     "21:B7"
    ],
-   "realisations": [
-    "p10021"
-   ]
+   "realisations": []
   },
   {
    "key": "p32014",
@@ -23049,9 +23121,7 @@
    "rows": [
     "22:B6"
    ],
-   "realisations": [
-    "p07060"
-   ]
+   "realisations": []
   },
   {
    "key": "p22015",
@@ -35768,9 +35838,7 @@
    "rows": [
     "38:D11"
    ],
-   "realisations": [
-    "p10021"
-   ]
+   "realisations": []
   },
   {
    "key": "p38036",
@@ -38995,7 +39063,7 @@
    "tag": "D",
    "name": "Realisation, not correspondence",
    "lean_name": null,
-   "statement": "\\textbf{Realisation, not correspondence}: a sufficiently expressive, predictive, registration-complete structure \\emph{is} its subject, not an abstraction of it. By the incompleteness of observation (A4) no registration reaches an unregistered reality, so a distinction with no registered residue is no distinction. Identification rows (\\tR) are therefore constitutive: defended by the totality of registered consequences, killed by explicit falsifiers.",
+   "statement": "\\textbf{Realisation, not correspondence}: a sufficiently expressive, predictive, registration-complete structure \\emph{is} its subject, not an abstraction of it. By the incompleteness of observation (A4) no registration reaches an unregistered reality, so a distinction with no registered residue is no distinction. Namings are therefore constitutive: defended by the totality of registered consequences, killed by explicit falsifiers.",
    "source": "",
    "page": "ledger.html#A8",
    "witness": {
@@ -39007,7 +39075,7 @@
     "p00197"
    ],
    "sources": [],
-   "text": "Realisation, not correspondence: Realisation, not correspondence: a sufficiently expressive, predictive, registration-complete structure is its subject, not an abstraction of it. By the incompleteness of observation (A4) no registration reaches an unregistered reality, so a distinction with no registered residue is no distinction. Identification rows (R) are therefore constitutive: defended by the totality of registered consequences, killed by explicit falsifiers."
+   "text": "Realisation, not correspondence: Realisation, not correspondence: a sufficiently expressive, predictive, registration-complete structure is its subject, not an abstraction of it. By the incompleteness of observation (A4) no registration reaches an unregistered reality, so a distinction with no registered residue is no distinction. Namings are therefore constitutive: defended by the totality of registered consequences, killed by explicit falsifiers."
   },
   {
    "paper": "00",
@@ -40717,6 +40785,32 @@
   {
    "paper": "00",
    "no": 0,
+   "rid": "00:C28",
+   "key": "p00214",
+   "label": "C28",
+   "block": "C",
+   "tag": "T",
+   "name": "Registration returns a displacement",
+   "lean_name": "displacement_classes",
+   "statement": "\\textbf{Registration returns a displacement}: on a shell each ordered pair of nonzero cells has exactly one displacement, the drive phase $n$ with $y=\\gen^{n}x$. One drive step keeps it, and the orbits of the drive on the pairs are the $\\p-1$ classes of the displacement. A Subject registers the displacement as a count only if $n^{2}<\\p$ (7:B9).",
+   "source": "7-st (B9)",
+   "page": "ledger.html#C28",
+   "witness": {
+    "script": "7:p07_spacetime.py",
+    "py": null,
+    "lean": []
+   },
+   "refs": [
+    "p07061"
+   ],
+   "sources": [
+    "7-st"
+   ],
+   "text": "Registration returns a displacement: Registration returns a displacement: on a shell each ordered pair of nonzero cells has exactly one displacement, the drive phase $n$ with $y=\\gen^{n}x$. One drive step keeps it, and the orbits of the drive on the pairs are the $\\p-1$ classes of the displacement. A Subject registers the displacement as a count only if $n^{2}<\\p$ (7:B9). 7-st (B9) 7:p07_spacetime.py"
+  },
+  {
+   "paper": "00",
+   "no": 0,
    "rid": "00:D1",
    "key": "p00042",
    "label": "D1",
@@ -40815,18 +40909,19 @@
    "key": "p07060",
    "label": "D3",
    "block": "D",
-   "tag": "I",
+   "tag": "T",
    "name": "Distance is decoherence",
-   "lean_name": null,
-   "statement": "\\textbf{Distance is decoherence}: the realisation of 7-spacetime, imported from its row of origin (7:A18), which states it with its falsifier.",
-   "source": "7-st (A18), 21-grav, 22-qm, 32-dark",
+   "lean_name": "distance_is_decoherence",
+   "statement": "\\textbf{Distance is decoherence}: the registered separation of an ordered pair of nonzero cells is the class of its displacement (C28). Within the window the displacement is the decoherence count, the count of chronons between the two cells. The theorem of 7-spacetime (7:B10).",
+   "source": "7-st (B10), 21-grav, 22-qm, 32-dark",
    "page": "ledger.html#D3",
    "witness": {
-    "script": null,
+    "script": "7:p07_spacetime.py",
     "py": null,
     "lean": []
    },
    "refs": [
+    "p00214",
     "p07060"
    ],
    "sources": [
@@ -40835,7 +40930,7 @@
     "22-qm",
     "32-dark"
    ],
-   "text": "Distance is decoherence: Distance is decoherence: the realisation of 7-spacetime, imported from its row of origin (7:A18), which states it with its falsifier. 7-st (A18), 21-grav, 22-qm, 32-dark"
+   "text": "Distance is decoherence: Distance is decoherence: the registered separation of an ordered pair of nonzero cells is the class of its displacement (C28). Within the window the displacement is the decoherence count, the count of chronons between the two cells. The theorem of 7-spacetime (7:B10). 7-st (B10), 21-grav, 22-qm, 32-dark 7:p07_spacetime.py"
   },
   {
    "paper": "00",
@@ -40932,7 +41027,7 @@
    "tag": "I",
    "name": "A physical quantity is a count read in a unit",
    "lean_name": null,
-   "statement": "\\textbf{A physical quantity is a count read in a unit}: the unit association, the realisation of 10-dimensions, imported from its row of origin (10:D5), which states it with its falsifier.",
+   "statement": "\\textbf{A physical quantity is a count read in a unit}: the unit association, the naming of 10-dimensions, imported from its row of origin (10:D5), which states it with its falsifier.",
    "source": "10-dim (D5), 20-rh, 22-qm",
    "page": "ledger.html#D7",
    "witness": {
@@ -40948,7 +41043,7 @@
     "20-rh",
     "22-qm"
    ],
-   "text": "A physical quantity is a count read in a unit: A physical quantity is a count read in a unit: the unit association, the realisation of 10-dimensions, imported from its row of origin (10:D5), which states it with its falsifier. 10-dim (D5), 20-rh, 22-qm"
+   "text": "A physical quantity is a count read in a unit: A physical quantity is a count read in a unit: the unit association, the naming of 10-dimensions, imported from its row of origin (10:D5), which states it with its falsifier. 10-dim (D5), 20-rh, 22-qm"
   },
   {
    "paper": "00",
@@ -40957,10 +41052,10 @@
    "key": "p00049",
    "label": "D8",
    "block": "D",
-   "tag": "R",
+   "tag": "D",
    "name": "Elementary is Ω-hard",
    "lean_name": null,
-   "statement": "\\textbf{Elementary is $\\Om$-hard}: an elementary particle's residue is an absolute Carrier value (D7), beyond the horizon, never observed at rest; the observable exception is the gauge sector's drive-invariant residue, the photon (G1, Z6); instantiated at $517\\times\\sqrt\\Om$ on a concrete shell (37-sim). Falsifier: an elementary particle with a resolved internal residue (substructure), or a massive drive-invariant gauge residue.",
+   "statement": "\\textbf{Elementary is $\\Om$-hard}: an elementary particle's residue is an absolute Carrier value (D7), beyond the horizon, never observed at rest; the observable exception is the gauge sector's drive-invariant residue, the photon (G1, Z6); instantiated at $517\\times\\sqrt\\Om$ on a concrete shell (37-sim). Falsifier: an elementary particle with a resolved internal residue (27:P2), or a massive drive-invariant gauge residue (G1).",
    "source": "28-flav, 27-fld",
    "page": "ledger.html#D8",
    "witness": {
@@ -40971,13 +41066,14 @@
    "refs": [
     "p00114",
     "p00178",
-    "p10021"
+    "p10021",
+    "p27036"
    ],
    "sources": [
     "28-flav",
     "27-fld"
    ],
-   "text": "Elementary is Ω-hard: Elementary is $\\Om$-hard: an elementary particle's residue is an absolute Carrier value (D7), beyond the horizon, never observed at rest; the observable exception is the gauge sector's drive-invariant residue, the photon (G1, Z6); instantiated at $517\\times\\sqrt\\Om$ on a concrete shell (37-sim). Falsifier: an elementary particle with a resolved internal residue (substructure), or a massive drive-invariant gauge residue. 28-flav, 27-fld"
+   "text": "Elementary is Ω-hard: Elementary is $\\Om$-hard: an elementary particle's residue is an absolute Carrier value (D7), beyond the horizon, never observed at rest; the observable exception is the gauge sector's drive-invariant residue, the photon (G1, Z6); instantiated at $517\\times\\sqrt\\Om$ on a concrete shell (37-sim). Falsifier: an elementary particle with a resolved internal residue (27:P2), or a massive drive-invariant gauge residue (G1). 28-flav, 27-fld"
   },
   {
    "paper": "00",
@@ -41151,10 +41247,10 @@
    "key": "p00175",
    "label": "D16",
    "block": "D",
-   "tag": "R",
+   "tag": "D",
    "name": "Matter selects the orientation",
    "lean_name": null,
-   "statement": "\\textbf{Matter selects the orientation}: the joint flip of C7 is the matter--antimatter gauge, and the instance's matter content selects one orientation; the sector faces are G2 and G15--G17. Falsifier: a registered asymmetry between the two orientations not carried by the matter content.",
+   "statement": "\\textbf{Matter selects the orientation}: the joint flip of C7 is the matter--antimatter gauge, and the instance's matter content selects one orientation; the sector faces are G2 and G15--G17. Falsifier (P6): a registered asymmetry between the two orientations not carried by the matter content.",
    "source": "28-flav, 22-qm",
    "page": "ledger.html#D16",
    "witness": {
@@ -41167,13 +41263,14 @@
     "p00080",
     "p00081",
     "p00179",
-    "p00189"
+    "p00189",
+    "p00215"
    ],
    "sources": [
     "28-flav",
     "22-qm"
    ],
-   "text": "Matter selects the orientation: Matter selects the orientation: the joint flip of C7 is the matter–antimatter gauge, and the instance's matter content selects one orientation; the sector faces are G2 and G15–G17. Falsifier: a registered asymmetry between the two orientations not carried by the matter content. 28-flav, 22-qm"
+   "text": "Matter selects the orientation: Matter selects the orientation: the joint flip of C7 is the matter–antimatter gauge, and the instance's matter content selects one orientation; the sector faces are G2 and G15–G17. Falsifier (P6): a registered asymmetry between the two orientations not carried by the matter content. 28-flav, 22-qm"
   },
   {
    "paper": "00",
@@ -42871,6 +42968,32 @@
     "21-grav"
    ],
    "text": "The eikonal pair and the phase mode: The eikonal pair: on the exponential reading (E4) the photon sphere sits at $r_c=2M$, $b_c=2eM$, and orbital rate equals Lyapunov rate, $\\Omega_c=\\lambda=1/(2eM)$, $3\\sqrt3/(2e)$ of Schwarzschild's. The wave operator's $\\ell=2$ mode (E13) is $(0.4641-0.0923 i)/M$ [approx]. Falsifier: the remnant's $(2,2,0)$ oscillation at that mode, $+24%$ against Kerr. Confrontation: GW250114 [import], $\\delta\\hat f_{220}=0.02\\pm0.02$, excludes that reading; the $(2,2,0)$ reading is open (21:P1). 21-grav"
+  },
+  {
+   "paper": "00",
+   "no": 0,
+   "rid": "00:P6",
+   "key": "p00215",
+   "label": "P6",
+   "block": "P",
+   "tag": "T",
+   "name": "Conjugates have one mass",
+   "lean_name": null,
+   "statement": "\\textbf{Conjugates have one mass}: the joint flip of C7 replaces $\\gen$ by $\\gen^{-1}$, so a rate $\\gen^{k}$ reads $(\\gen^{-1})^{-k}$: the conjugate is the particle's residue with the winding $-k$, of one period with it, hence one mass (D2, D16). Falsifier: a mass difference between the two. Confrontation: the neutral-kaon difference is below $10^{-18}$ of the mass (Particle Data Group) [data].",
+   "source": "",
+   "page": "predictions.html#P6",
+   "witness": {
+    "script": null,
+    "py": null,
+    "lean": []
+   },
+   "refs": [
+    "p00175",
+    "p00189",
+    "p21011"
+   ],
+   "sources": [],
+   "text": "Conjugates have one mass: Conjugates have one mass: the joint flip of C7 replaces $\\gen$ by $\\gen^{-1}$, so a rate $\\gen^{k}$ reads $(\\gen^{-1})^{-k}$: the conjugate is the particle's residue with the winding $-k$, of one period with it, hence one mass (D2, D16). Falsifier: a mass difference between the two. Confrontation: the neutral-kaon difference is below $10^{-18}$ of the mass (Particle Data Group) [data]."
   },
   {
    "paper": "00",
@@ -51898,28 +52021,6 @@
   {
    "paper": "7-st",
    "no": 7,
-   "rid": "7:A18",
-   "key": "p07060",
-   "label": "A18",
-   "block": "A",
-   "tag": "R",
-   "name": null,
-   "lean_name": null,
-   "statement": "Distance is decoherence: separation is the count of decoherence steps along a direction of the sky. Falsifier: a registered separation that is not such a count.",
-   "source": "Real.~\\ref{real:carried}(i)",
-   "page": "7-spacetime/index.html#A18",
-   "witness": {
-    "py": null,
-    "lean": []
-   },
-   "refs": [
-    "p07060"
-   ],
-   "text": "Distance is decoherence: separation is the count of decoherence steps along a direction of the sky. Falsifier: a registered separation that is not such a count. Real. real:carried(i)"
-  },
-  {
-   "paper": "7-st",
-   "no": 7,
    "rid": "7:A19",
    "key": "p00182",
    "label": "A19",
@@ -52236,7 +52337,7 @@
    "name": null,
    "lean_name": null,
    "statement": "Observation is the Hopf section: the Subject registers its past cone on the causal rays, one chronon of lookback per station. Falsifier: a registration off the past cone; its prediction row is 38-s13's P2.",
-   "source": "Real.~\\ref{real:carried}(ii); \\citep{akhtman2026s13}; \\href{https://finitering.space/ledger.html#D13}{00:D13}",
+   "source": "Real.~\\ref{real:carried}(i); \\citep{akhtman2026s13}; \\href{https://finitering.space/ledger.html#D13}{00:D13}",
    "page": "7-spacetime/index.html#A27",
    "witness": {
     "py": null,
@@ -52246,7 +52347,7 @@
     "p00140",
     "p07054"
    ],
-   "text": "Observation is the Hopf section: the Subject registers its past cone on the causal rays, one chronon of lookback per station. Falsifier: a registration off the past cone; its prediction row is 38-s13's P2. Real. real:carried(ii); [akhtman2026s13]; 00:D13"
+   "text": "Observation is the Hopf section: the Subject registers its past cone on the causal rays, one chronon of lookback per station. Falsifier: a registration off the past cone; its prediction row is 38-s13's P2. Real. real:carried(i); [akhtman2026s13]; 00:D13"
   },
   {
    "paper": "7-st",
@@ -52580,7 +52681,7 @@
    "name": null,
    "lean_name": null,
    "statement": "A physical quantity is a Subject count read in a Carrier unit: the unit association, imported from its paper of origin (10:D5).",
-   "source": "Real.~\\ref{real:carried}(iii); \\citep{akhtman2026dimensions}; \\href{https://finitering.space/10-dimensions/index.html#D5}{10:D5}",
+   "source": "Real.~\\ref{real:carried}(ii); \\citep{akhtman2026dimensions}; \\href{https://finitering.space/10-dimensions/index.html#D5}{10:D5}",
    "page": "7-spacetime/index.html#A37",
    "witness": {
     "py": null,
@@ -52589,7 +52690,7 @@
    "refs": [
     "p10021"
    ],
-   "text": "A physical quantity is a Subject count read in a Carrier unit: the unit association, imported from its paper of origin (10:D5). Real. real:carried(iii); [akhtman2026dimensions]; 10:D5"
+   "text": "A physical quantity is a Subject count read in a Carrier unit: the unit association, imported from its paper of origin (10:D5). Real. real:carried(ii); [akhtman2026dimensions]; 10:D5"
   },
   {
    "paper": "7-st",
@@ -52654,7 +52755,7 @@
    "name": null,
    "lean_name": null,
    "statement": "Space has the three degrees of freedom of phase decoherence of the Subject's frame, the cycles $\\p-1$, $\\p$, $\\p+1$. Falsifier: P1's.",
-   "source": "Def.~\\ref{real:freedoms}; rests on A18, B1, C9, C10, P1",
+   "source": "Def.~\\ref{real:freedoms}; rests on B1, B10, C9, C10, P1",
    "page": "7-spacetime/index.html#B2",
    "witness": {
     "py": null,
@@ -52667,7 +52768,7 @@
     "p07051",
     "p07060"
    ],
-   "text": "Space has the three degrees of freedom of phase decoherence of the Subject's frame, the cycles $\\p-1$, $\\p$, $\\p+1$. Falsifier: P1's. Def. real:freedoms; rests on A18, B1, C9, C10, P1"
+   "text": "Space has the three degrees of freedom of phase decoherence of the Subject's frame, the cycles $\\p-1$, $\\p$, $\\p+1$. Falsifier: P1's. Def. real:freedoms; rests on B1, B10, C9, C10, P1"
   },
   {
    "paper": "7-st",
@@ -52679,7 +52780,7 @@
    "tag": "D",
    "name": null,
    "lean_name": null,
-   "statement": "Registration: the Subject registers the orbits of an action, of size moves over stabiliser, named at each use (the drive on the register, the trivial action on the register and the register pair, the quarter-turn group on the nonzero pairs); a move, a label or a coordinate is not registered, and a count of registrations is a count of orbits.",
+   "statement": "Registration: the Subject registers the orbits of an action, of size moves over stabiliser, named at each use (the drive on the register and on the register pair, the quarter-turn group on the nonzero pairs); a move, a label or a coordinate is not registered, and a count of registrations is a count of orbits.",
    "source": "Def.~\\ref{def:registration}(i); rests on A35",
    "page": "7-spacetime/index.html#B3",
    "witness": {
@@ -52689,7 +52790,7 @@
    "refs": [
     "p10005"
    ],
-   "text": "Registration: the Subject registers the orbits of an action, of size moves over stabiliser, named at each use (the drive on the register, the trivial action on the register and the register pair, the quarter-turn group on the nonzero pairs); a move, a label or a coordinate is not registered, and a count of registrations is a count of orbits. Def. def:registration(i); rests on A35"
+   "text": "Registration: the Subject registers the orbits of an action, of size moves over stabiliser, named at each use (the drive on the register and on the register pair, the quarter-turn group on the nonzero pairs); a move, a label or a coordinate is not registered, and a count of registrations is a count of orbits. Def. def:registration(i); rests on A35"
   },
   {
    "paper": "7-st",
@@ -52851,6 +52952,138 @@
   {
    "paper": "7-st",
    "no": 7,
+   "rid": "7:B8",
+   "key": "p07062",
+   "label": "B8",
+   "block": "B",
+   "tag": "D",
+   "name": null,
+   "lean_name": null,
+   "statement": "Displacement: for nonzero cells $x$, $y$ the displacement of $y$ from $x$ is the drive phase $k$ of $C_{\\p-1}$ with $y=\\gen^{k}x$, for $k^{2}<\\p$ the decoherence count of $(x,y)$; the registered separation is what the Subject registers of the pair under the drive on the register pair. Falsifier: a registered separation that distinguishes two pairs of one displacement.",
+   "source": "Def.~\\ref{def:displacement}",
+   "page": "7-spacetime/index.html#B8",
+   "witness": {
+    "py": null,
+    "lean": []
+   },
+   "refs": [],
+   "text": "Displacement: for nonzero cells $x$, $y$ the displacement of $y$ from $x$ is the drive phase $k$ of $C_{\\p-1}$ with $y=\\gen^{k}x$, for $k^{2}<\\p$ the decoherence count of $(x,y)$; the registered separation is what the Subject registers of the pair under the drive on the register pair. Falsifier: a registered separation that distinguishes two pairs of one displacement. Def. def:displacement"
+  },
+  {
+   "paper": "7-st",
+   "no": 7,
+   "rid": "7:B9",
+   "key": "p07061",
+   "label": "B9",
+   "block": "B",
+   "tag": "T",
+   "name": null,
+   "lean_name": "registration_displacement",
+   "statement": "Registration returns a displacement: each ordered pair of nonzero cells has exactly one displacement; one drive step keeps it, and two pairs of one displacement lie in one orbit, so the drive's orbits on the register pair are the $\\p-1$ classes of the displacement, of $\\p-1$ pairs each. The Subject registers the displacement as a count only if $k^{2}<\\p$.",
+   "source": "Thm.~\\ref{thm:displacement}(i); rests on A4, A35, B3, B8; \\href{https://finitering.space/ledger.html#C28}{00:C28}\\newline \\pywit{spacetime}{p07061}{B9}, \\leanwit{FrcCore}{p07061}{B9} \\lean{FRC.Register.displacement\\_exists, FRC.Register.displacement\\_unique, FRC.Register.displacement\\_invariant, FRC.Register.displacement\\_orbit}",
+   "page": "7-spacetime/index.html#B9",
+   "witness": {
+    "py": {
+     "href": "py/spacetime.html#p07061",
+     "script": "p07_spacetime.py",
+     "line": 362,
+     "verdict": "pass"
+    },
+    "lean": [
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Register",
+      "name": "FRC.Register.displacement_exists",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Register.displacement_exists"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Register",
+      "name": "FRC.Register.displacement_unique",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Register.displacement_unique"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Register",
+      "name": "FRC.Register.displacement_invariant",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Register.displacement_invariant"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Register",
+      "name": "FRC.Register.displacement_orbit",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Register.displacement_orbit"
+     }
+    ]
+   },
+   "refs": [
+    "p00021",
+    "p00214",
+    "p07038",
+    "p07062",
+    "p10005"
+   ],
+   "text": "Registration returns a displacement: each ordered pair of nonzero cells has exactly one displacement; one drive step keeps it, and two pairs of one displacement lie in one orbit, so the drive's orbits on the register pair are the $\\p-1$ classes of the displacement, of $\\p-1$ pairs each. The Subject registers the displacement as a count only if $k^{2}<\\p$. Thm. thm:displacement(i); rests on A4, A35, B3, B8; 00:C28 p07061, FrcCore{B9} FRC.Register.displacement_exists, FRC.Register.displacement_unique, FRC.Register.displacement_invariant, FRC.Register.displacement_orbit"
+  },
+  {
+   "paper": "7-st",
+   "no": 7,
+   "rid": "7:B10",
+   "key": "p07060",
+   "label": "B10",
+   "block": "B",
+   "tag": "T",
+   "name": null,
+   "lean_name": "distance_is_decoherence",
+   "statement": "Distance is decoherence: let the Subject pass from $y$ to $x=\\gen^{n}y$ on a registrable duration, $n^{2}<\\p$. The decoherence count of $(y,x)$ is $n$, the chronons from $y$ to $x$, and no other count of the window carries $y$ to $x$. The registered separation of the pair is the class of that count.",
+   "source": "Thm.~\\ref{thm:displacement}(ii); rests on B5, B8, B9, F4; \\href{https://finitering.space/ledger.html#D3}{00:D3}\\newline \\pywit{spacetime}{p07060}{B10}, \\leanwit{FrcCore}{p07060}{B10} \\lean{FRC.Register.window\\_displacement, FRC.Register.window\\_below\\_period}",
+   "page": "7-spacetime/index.html#B10",
+   "witness": {
+    "py": {
+     "href": "py/spacetime.html#p07060",
+     "script": "p07_spacetime.py",
+     "line": 364,
+     "verdict": "pass"
+    },
+    "lean": [
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Register",
+      "name": "FRC.Register.window_displacement",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Register.window_displacement"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Register",
+      "name": "FRC.Register.window_below_period",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Register.window_below_period"
+     }
+    ]
+   },
+   "refs": [
+    "p07047",
+    "p07058",
+    "p07060",
+    "p07061",
+    "p07062"
+   ],
+   "text": "Distance is decoherence: let the Subject pass from $y$ to $x=\\gen^{n}y$ on a registrable duration, $n^{2}<\\p$. The decoherence count of $(y,x)$ is $n$, the chronons from $y$ to $x$, and no other count of the window carries $y$ to $x$. The registered separation of the pair is the class of that count. Thm. thm:displacement(ii); rests on B5, B8, B9, F4; 00:D3 p07060, FrcCore{B10} FRC.Register.window_displacement, FRC.Register.window_below_period"
+  },
+  {
+   "paper": "7-st",
+   "no": 7,
    "rid": "7:C1",
    "key": "p07005",
    "label": "C1",
@@ -52865,7 +53098,7 @@
     "py": {
      "href": "py/spacetime.html#p07005",
      "script": "p07_spacetime.py",
-     "line": 350,
+     "line": 380,
      "verdict": "pass"
     },
     "lean": [
@@ -52919,7 +53152,7 @@
     "py": {
      "href": "py/spacetime.html#p07006",
      "script": "p07_spacetime.py",
-     "line": 355,
+     "line": 385,
      "verdict": "pass"
     },
     "lean": [
@@ -52979,7 +53212,7 @@
     "py": {
      "href": "py/spacetime.html#p07007",
      "script": "p07_spacetime.py",
-     "line": 366,
+     "line": 396,
      "verdict": "pass"
     },
     "lean": [
@@ -53021,7 +53254,7 @@
     "py": {
      "href": "py/spacetime.html#p07008",
      "script": "p07_spacetime.py",
-     "line": 366,
+     "line": 396,
      "verdict": "pass"
     },
     "lean": [
@@ -53087,7 +53320,7 @@
     "py": {
      "href": "py/spacetime.html#p07009",
      "script": "p07_spacetime.py",
-     "line": 377,
+     "line": 407,
      "verdict": "pass"
     },
     "lean": [
@@ -53141,7 +53374,7 @@
     "py": {
      "href": "py/spacetime.html#p07010",
      "script": "p07_spacetime.py",
-     "line": 384,
+     "line": 414,
      "verdict": "pass"
     },
     "lean": [
@@ -53187,7 +53420,7 @@
     "py": {
      "href": "py/spacetime.html#p07031",
      "script": "p07_spacetime.py",
-     "line": 394,
+     "line": 424,
      "verdict": "pass"
     },
     "lean": [
@@ -53239,7 +53472,7 @@
     "py": {
      "href": "py/spacetime.html#p07032",
      "script": "p07_spacetime.py",
-     "line": 404,
+     "line": 434,
      "verdict": "pass"
     },
     "lean": [
@@ -53275,7 +53508,7 @@
     "py": {
      "href": "py/spacetime.html#p07040",
      "script": "p07_spacetime.py",
-     "line": 414,
+     "line": 444,
      "verdict": "pass"
     },
     "lean": [
@@ -53341,7 +53574,7 @@
     "py": {
      "href": "py/spacetime.html#p07051",
      "script": "p07_spacetime.py",
-     "line": 432,
+     "line": 462,
      "verdict": "pass"
     },
     "lean": [
@@ -53391,7 +53624,7 @@
     "py": {
      "href": "py/spacetime.html#p07011",
      "script": "p07_spacetime.py",
-     "line": 464,
+     "line": 494,
      "verdict": "pass"
     },
     "lean": [
@@ -53443,7 +53676,7 @@
     "py": {
      "href": "py/spacetime.html#p07013",
      "script": "p07_spacetime.py",
-     "line": 472,
+     "line": 502,
      "verdict": "pass"
     },
     "lean": [
@@ -53503,7 +53736,7 @@
     "py": {
      "href": "py/spacetime.html#p07014",
      "script": "p07_spacetime.py",
-     "line": 479,
+     "line": 509,
      "verdict": "pass"
     },
     "lean": [
@@ -53547,7 +53780,7 @@
     "py": {
      "href": "py/spacetime.html#p07015",
      "script": "p07_spacetime.py",
-     "line": 486,
+     "line": 516,
      "verdict": "pass"
     },
     "lean": [
@@ -53583,7 +53816,7 @@
     "py": {
      "href": "py/spacetime.html#p07033",
      "script": "p07_spacetime.py",
-     "line": 497,
+     "line": 527,
      "verdict": "pass"
     },
     "lean": [
@@ -53663,7 +53896,7 @@
     "py": {
      "href": "py/spacetime.html#p07044",
      "script": "p07_spacetime.py",
-     "line": 507,
+     "line": 537,
      "verdict": "pass"
     },
     "lean": [
@@ -53704,7 +53937,7 @@
     "py": {
      "href": "py/spacetime.html#p07046",
      "script": "p07_spacetime.py",
-     "line": 515,
+     "line": 545,
      "verdict": "pass"
     },
     "lean": [
@@ -53765,7 +53998,7 @@
     "py": {
      "href": "py/spacetime.html#p07047",
      "script": "p07_spacetime.py",
-     "line": 531,
+     "line": 561,
      "verdict": "pass"
     },
     "lean": [
@@ -53847,13 +54080,13 @@
    "name": null,
    "lean_name": "second_law",
    "statement": "The second law of the record: along a registrable duration the record gains one count per chronon, its entries pairwise distinct, and no state recurs within the window; its entropy $S_{\\mathrm{th}}(n)=k_B\\,n$ [chart] never decreases on a registrable duration; the register pair has $\\p^{2}=4\\kap(\\p+1)+1$ states, the $\\kap(\\p+1)$ orbits of the quarter-turn group on the nonzero pair states plus the origin.",
-   "source": "Cor.~\\ref{cor:second}; rests on A4, A17, A37, B5, B7, F4\\newline \\pywit{spacetime}{p07052}{F5}, \\leanwit{FrcCore}{p07052}{F5} \\lean{FRC.Register.window\\_below\\_period, FRC.Register.record\\_quarter, FRC.Register.record\\_quarter\\_pairs}",
+   "source": "Cor.~\\ref{cor:second}; rests on A4, A17, A37, B5, B7, B10, F4\\newline \\pywit{spacetime}{p07052}{F5}, \\leanwit{FrcCore}{p07052}{F5} \\lean{FRC.Register.window\\_below\\_period, FRC.Register.record\\_quarter, FRC.Register.record\\_quarter\\_pairs}",
    "page": "7-spacetime/index.html#F5",
    "witness": {
     "py": {
      "href": "py/spacetime.html#p07052",
      "script": "p07_spacetime.py",
-     "line": 552,
+     "line": 582,
      "verdict": "pass"
     },
     "lean": [
@@ -53889,9 +54122,10 @@
     "p07047",
     "p07055",
     "p07058",
+    "p07060",
     "p10021"
    ],
-   "text": "The second law of the record: along a registrable duration the record gains one count per chronon, its entries pairwise distinct, and no state recurs within the window; its entropy $S_{\\mathrm{th}}(n)=k_B n$ [chart] never decreases on a registrable duration; the register pair has $\\p^{2}=4\\kap(\\p+1)+1$ states, the $\\kap(\\p+1)$ orbits of the quarter-turn group on the nonzero pair states plus the origin. Cor. cor:second; rests on A4, A17, A37, B5, B7, F4 p07052, FrcCore{F5} FRC.Register.window_below_period, FRC.Register.record_quarter, FRC.Register.record_quarter_pairs"
+   "text": "The second law of the record: along a registrable duration the record gains one count per chronon, its entries pairwise distinct, and no state recurs within the window; its entropy $S_{\\mathrm{th}}(n)=k_B n$ [chart] never decreases on a registrable duration; the register pair has $\\p^{2}=4\\kap(\\p+1)+1$ states, the $\\kap(\\p+1)$ orbits of the quarter-turn group on the nonzero pair states plus the origin. Cor. cor:second; rests on A4, A17, A37, B5, B7, B10, F4 p07052, FrcCore{F5} FRC.Register.window_below_period, FRC.Register.record_quarter, FRC.Register.record_quarter_pairs"
   },
   {
    "paper": "7-st",
@@ -53934,7 +54168,7 @@
     "py": {
      "href": "py/spacetime.html#p07026",
      "script": "p07_spacetime.py",
-     "line": 571,
+     "line": 601,
      "verdict": "pass"
     },
     "lean": [
@@ -53985,7 +54219,7 @@
     "py": {
      "href": "py/spacetime.html#p07054",
      "script": "p07_spacetime.py",
-     "line": 587,
+     "line": 617,
      "verdict": "pass"
     },
     "lean": [
@@ -54032,7 +54266,7 @@
     "py": {
      "href": "py/spacetime.html#p07020",
      "script": "p07_spacetime.py",
-     "line": 377,
+     "line": 407,
      "verdict": "pass"
     },
     "lean": [
@@ -54079,7 +54313,7 @@
     "py": {
      "href": "py/spacetime.html#p07021",
      "script": "p07_spacetime.py",
-     "line": 414,
+     "line": 444,
      "verdict": "pass"
     },
     "lean": [
@@ -54154,7 +54388,7 @@
     "py": {
      "href": "py/spacetime.html#p07023",
      "script": "p07_spacetime.py",
-     "line": 355,
+     "line": 385,
      "verdict": "pass"
     },
     "lean": [
@@ -54201,7 +54435,7 @@
     "py": {
      "href": "py/spacetime.html#p07024",
      "script": "p07_spacetime.py",
-     "line": 384,
+     "line": 414,
      "verdict": "pass"
     },
     "lean": [
@@ -54239,7 +54473,7 @@
     "py": {
      "href": "py/spacetime.html#p07048",
      "script": "p07_spacetime.py",
-     "line": 515,
+     "line": 545,
      "verdict": "pass"
     },
     "lean": [
@@ -54303,7 +54537,7 @@
     "py": {
      "href": "py/spacetime.html#p07057",
      "script": "p07_spacetime.py",
-     "line": 454,
+     "line": 484,
      "verdict": "pass"
     },
     "lean": [
@@ -59008,7 +59242,7 @@
    "key": "p10021",
    "label": "D5",
    "block": "D",
-   "tag": "R",
+   "tag": "D",
    "name": null,
    "lean_name": null,
    "statement": "The unit association (00:D7): a unit of measure is a reciprocal relation between two count systems, counts of one frame per count of another, the unit flag its domain form; the Planck constants carry the flag, $[h]=\\unithbar=\\Iq$, the action quantum anchored to the order-four flag; the Planck relation the one interface introducing energy without a mass primitive. Falsifier: an empirically closed expression that adds an observer count to a unitful measure without the conversion quantum, or an absolute unit value registered by an embedded observer.",
@@ -67259,8 +67493,8 @@
    "tag": "I",
    "name": null,
    "lean_name": null,
-   "statement": "Distance is decoherence: the realisation of 7-spacetime, imported from its row of origin (7:A18).",
-   "source": "Def.~\\ref{pre:dist}; \\citep{spacetime}; \\href{https://finitering.space/7-spacetime/index.html#A18}{7:A18}",
+   "statement": "Distance is decoherence: the theorem of 7-spacetime, imported from its row of origin (7:B10).",
+   "source": "Def.~\\ref{pre:dist}; \\citep{spacetime}; \\href{https://finitering.space/7-spacetime/index.html#B10}{7:B10}",
    "page": "21-gravity/index.html#B3",
    "witness": {
     "py": null,
@@ -67269,7 +67503,7 @@
    "refs": [
     "p07060"
    ],
-   "text": "Distance is decoherence: the realisation of 7-spacetime, imported from its row of origin (7:A18). Def. pre:dist; [spacetime]; 7:A18"
+   "text": "Distance is decoherence: the theorem of 7-spacetime, imported from its row of origin (7:B10). Def. pre:dist; [spacetime]; 7:B10"
   },
   {
    "paper": "21-grav",

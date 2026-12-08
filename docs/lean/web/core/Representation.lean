@@ -5858,7 +5858,10 @@ are `11 · 91`, `12 · 14` and `13 · 78`, the square axes, the null directions 
 (`fixed_points_of_class`). 7:B5: a count of the Subject's window, `n² < p`, lies below the order `p − 1` of the drive
 (`window_below_period`; the windows `3, 13, 39` in `lab_windows`). 7:F5: the register pair has four channel counts of states
 plus the origin, `(4κ + 1)² = 4κ(4κ + 2) + 1` (`record_quarter`, the three pairs in `record_quarter_pairs`). 7:P2: the chart's unit `|k_B| c = ħ` gives `|k_B| (cH) = ħH`, the floor as the temperature (`floor_is_temperature`), and
-the three Carriers' residues satisfy `k_B c ≡ −ħ = h`, `ħ² ≡ −1`, `k_B² ≡ −2` (`kB_c_carriers`; `k_B := −ħ/c`, 00:B13). No axioms.
+the three Carriers' residues satisfy `k_B c ≡ −ħ = h`, `ħ² ≡ −1`, `k_B² ≡ −2` (`kB_c_carriers`; `k_B := −ħ/c`, 00:B13). 7:B9: for nonzero cells `x`, `y` of a framed shell one drive phase `k < p − 1` has
+`y = g^k x` (`displacement_exists`, `displacement_unique`), one drive step keeps it (`displacement_invariant`), and the pairs of one
+displacement are one orbit of the drive (`displacement_orbit`). 7:B10: in the window `k² < p` the cell `g^k x` determines the count
+(`window_displacement`). No axioms.
 -/
 
 namespace FRC.Register
@@ -5938,7 +5941,7 @@ theorem record_quarter_pairs : 13 * 13 = 4 * (3 * 14) + 1 ∧ 173 * 173 = 4 * (4
 
 /-! ## The Subject's window (7:B5; 3 December 2026) -/
 
-/-- 7:B5, 7:F4, 7:F5, 7:A17, 7:X6 — **the window lies below the order of the drive.** On a shell `p ≥ 5` a count `n` of the
+/-- 7:B5, 7:B10, 7:F4, 7:F5, 7:A17, 7:X6 — **the window lies below the order of the drive.** On a shell `p ≥ 5` a count `n` of the
 Subject's window, `n² < p`, has `n + 1 < p`, that is `n < p − 1`, the order of the drive: were `p ≤ n + 1`, then `n ≥ 4` and
 `p ≤ n + 1 ≤ 2n ≤ n²`. The states `g x, …, gⁿ x` that the Subject passes on a registrable duration are therefore distinct. -/
 theorem window_below_period (n q : Nat) (hq : 5 ≤ q) (h : n * n < q) : n + 1 < q :=
@@ -5966,6 +5969,47 @@ theorem kB_c_carriers : 109 * 159 % 233 = 89 ∧ 144 * 144 % 233 = 232 ∧ 109 *
     27522 * 27765 % 30089 = 8086 ∧ 22003 * 22003 % 30089 = 30088 ∧ 27522 * 27522 % 30089 = 30087 ∧ 22003 + 8086 = 30089 ∧
     528401 * 2237455 % 2408561 = 2389873 ∧ 18688 * 18688 % 2408561 = 2408560 ∧ 528401 * 528401 % 2408561 = 2408559 ∧
     18688 + 2389873 = 2408561 := by decide
+
+/-- 7:B9 — **the displacement exists.** For nonzero cells `x`, `y` of a framed shell some drive phase `k < p − 1`
+carries `x` to `y`: `y = g^k x`. -/
+theorem displacement_exists {κ : Nat} {g : Shell p} (F : Frame p κ g) {x y : Shell p} (hx : x ≠ 0) (hy : y ≠ 0) :
+    ∃ k, k < p - 1 ∧ y = g ^ k * x := by
+  match F.eq_pow_of_ne_zero hx, F.eq_pow_of_ne_zero hy with
+  | ⟨a, ha, ea⟩, ⟨b, _, eb⟩ =>
+    refine ⟨(b + (p - 1 - a)) % (p - 1), Nat.mod_lt _ F.n_pos, ?_⟩
+    rw [← F.pow_mod, ← ea, ← eb, ← pow_add, Nat.add_assoc, FRC.Nat.sub_add_cancel (Nat.le_of_lt ha), pow_add, F.pow_n,
+      mul_one]
+
+/-- 7:B9 — **the displacement is unique.** Two drive phases below the order of the drive that carry a nonzero cell to one cell are
+equal. -/
+theorem displacement_unique {κ : Nat} {g : Shell p} (F : Frame p κ g) {x : Shell p} (hx : x ≠ 0) {i j : Nat}
+    (hi : i < p - 1) (hj : j < p - 1) (h : g ^ i * x = g ^ j * x) : i = j := by
+  apply F.pow_inj hi hj
+  apply F.mul_left_cancel hx
+  rw [mul_comm x (g ^ i), mul_comm x (g ^ j)]
+  exact h
+
+/-- 7:B9 — **one drive step keeps the displacement.** If `y = g^k x` for an exponent `k`, then `g y = g^k (g x)`. -/
+theorem displacement_invariant {g x y : Shell p} (k : Nat) (h : y = g ^ k * x) : g * y = g ^ k * (g * x) := by
+  rw [h, mul_left_comm]
+
+/-- 7:B9 — **pairs of one displacement are one orbit of the drive.** If `y = g^k x` and `y' = g^k x'` for one exponent `k`, with `x`, `x'` nonzero,
+then `j < p − 1` drive steps carry the pair `(x, y)` to `(x', y')`. With `displacement_invariant` the orbits of the drive on the
+ordered pairs of nonzero cells are the classes of the displacement, `p − 1` of them by `displacement_exists` and
+`displacement_unique`. -/
+theorem displacement_orbit {κ : Nat} {g : Shell p} (F : Frame p κ g) {x y x' y' : Shell p} (hx : x ≠ 0) (hx' : x' ≠ 0)
+    (k : Nat) (h : y = g ^ k * x) (h' : y' = g ^ k * x') : ∃ j, j < p - 1 ∧ x' = g ^ j * x ∧ y' = g ^ j * y := by
+  match displacement_exists F hx hx' with
+  | ⟨j, hj, e⟩ => exact ⟨j, hj, e, by rw [h', e, h, mul_left_comm]⟩
+
+/-- 7:B10 — **in the window one count carries a cell to another.** Two counts of the Subject's window, `i² < p` and
+`j² < p`, that carry a nonzero cell to one cell are equal. -/
+theorem window_displacement {κ : Nat} {g : Shell p} (F : Frame p κ g) {x : Shell p} (hx : x ≠ 0) {i j : Nat}
+    (hi : i * i < p) (hj : j * j < p) (h : g ^ i * x = g ^ j * x) : i = j := by
+  have hp : 5 ≤ p := by rw [F.cap]; exact Nat.succ_le_succ (Nat.mul_le_mul_left 4 F.cap_pos)
+  exact displacement_unique F hx
+    (FRC.Nat.le_sub_of_add_le (Nat.succ_le_of_lt (window_below_period i p hp hi)))
+    (FRC.Nat.le_sub_of_add_le (Nat.succ_le_of_lt (window_below_period j p hp hj))) h
 
 end FRC.Register
 
@@ -6084,6 +6128,12 @@ def p07057 := And.intro @FRC.Spin.su2_eq_sl2 (And.intro @FRC.Lorentz.frame_hyper
 /-- p07058 — 7:B5. The window lies below the order of the drive: a registrable duration of $n$ chronons has $n^{2}<\p$, so $n<\p-1$, and the nonzero states that the Subject passes on it are pairwise distinct. -/
 theorem p07058 : (∀ (n q : Nat), (5 : Nat) ≤ q → n * n < q → n + (1 : Nat) < q) ∧ (3 : Nat) * (3 : Nat) < (13 : Nat) ∧ ¬(4 : Nat) * (4 : Nat) < (13 : Nat) ∧ (13 : Nat) * (13 : Nat) < (173 : Nat) ∧ ¬(14 : Nat) * (14 : Nat) < (173 : Nat) ∧ (39 : Nat) * (39 : Nat) < (1549 : Nat) ∧ ¬(40 : Nat) * (40 : Nat) < (1549 : Nat) :=
   And.intro @FRC.Register.window_below_period (@FRC.Register.lab_windows)
+/-- p07060 — 7:B10, 21:B3, 00:D3. Distance is decoherence: let the Subject pass from $y$ to $x=\gen^{n}y$ on a registrable duration, $n^{2}<\p$. The decoherence count of $(y,x)$ is $n$, the chronons from $y$ to $x$, and no other count of the window carries $y$ to $x$. The registered separation of the pair is the class of that count. -/
+theorem p07060 : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {x : FRC.Shell p}, x ≠ (0 : FRC.Shell p) → ∀ {i j : Nat}, i * i < p → j * j < p → g ^ i * x = g ^ j * x → i = j) ∧ ∀ (n q : Nat), (5 : Nat) ≤ q → n * n < q → n + (1 : Nat) < q :=
+  And.intro @FRC.Register.window_displacement (@FRC.Register.window_below_period)
+/-- p07061 — 7:B9. Registration returns a displacement: each ordered pair of nonzero cells has exactly one displacement; one drive step keeps it, and two pairs of one displacement lie in one orbit, so the drive's orbits on the register pair are the $\p-1$ classes of the displacement, of $\p-1$ pairs each. The Subject registers the displacement as a count only if $k^{2}<\p$. -/
+theorem p07061 : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {x y : FRC.Shell p}, x ≠ (0 : FRC.Shell p) → y ≠ (0 : FRC.Shell p) → ∃ k, k < p - (1 : Nat) ∧ y = g ^ k * x) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {x : FRC.Shell p}, x ≠ (0 : FRC.Shell p) → ∀ {i j : Nat}, i < p - (1 : Nat) → j < p - (1 : Nat) → g ^ i * x = g ^ j * x → i = j) ∧ (∀ {p : Nat} [FRC.Pos p] {g x y : FRC.Shell p} (k : Nat), y = g ^ k * x → g * y = g ^ k * (g * x)) ∧ ∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {x y x' y' : FRC.Shell p}, x ≠ (0 : FRC.Shell p) → x' ≠ (0 : FRC.Shell p) → ∀ (k : Nat), y = g ^ k * x → y' = g ^ k * x' → ∃ j, j < p - (1 : Nat) ∧ x' = g ^ j * x ∧ y' = g ^ j * y :=
+  And.intro @FRC.Register.displacement_exists (And.intro @FRC.Register.displacement_unique (And.intro @FRC.Register.displacement_invariant (@FRC.Register.displacement_orbit)))
 /-- p38051 — 38:X4. \textbf{The shell is holographic}: a Subject's frame datum is one projective direction, one shell cell, one drive phase, and the bulk frame is that boundary datum with nothing left over (Theorem~\ref{th:holography}; the realisation reading and its falsifier, Reading~\ref{th:holography-reading}). -/
 theorem p38051 : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {ν : FRC.Shell p}, (¬∃ y, y * y = ν) → (∀ (M : FRC.Shell.Frame.M2 p), M.det ≠ (0 : FRC.Shell p) → (M.a ≠ (0 : FRC.Shell p) ∨ M.c ≠ (0 : FRC.Shell p)) ∧ M.act (1 : FRC.Shell p) (0 : FRC.Shell p) = (M.a, M.c) ∧ (FRC.Shell.Frame.boost ν M.a M.c).act (1 : FRC.Shell p) (0 : FRC.Shell p) = (M.a, M.c) ∧ M.a * M.a + -(ν * (M.c * M.c)) ≠ (0 : FRC.Shell p) ∧ FRC.Shell.Frame.M2.smul (M.a * M.a + -(ν * (M.c * M.c))) M = (FRC.Shell.Frame.boost ν M.a M.c).mul (FRC.Shell.Frame.borel (M.a * M.a + -(ν * (M.c * M.c))) (M.a * M.b + -(ν * (M.c * M.d))) M.det)) ∧ (∀ (a b e : FRC.Shell p), (FRC.Shell.Frame.borel a b e).act (1 : FRC.Shell p) (0 : FRC.Shell p) = (a, (0 : FRC.Shell p))) ∧ ∀ (l α1 β1 a1 b1 e1 α2 β2 a2 b2 e2 : FRC.Shell p), l ≠ (0 : FRC.Shell p) → a1 ≠ (0 : FRC.Shell p) → a2 ≠ (0 : FRC.Shell p) → α1 ≠ (0 : FRC.Shell p) ∨ β1 ≠ (0 : FRC.Shell p) → FRC.Shell.Frame.M2.smul l ((FRC.Shell.Frame.boost ν α1 β1).mul (FRC.Shell.Frame.borel a1 b1 e1)) = (FRC.Shell.Frame.boost ν α2 β2).mul (FRC.Shell.Frame.borel a2 b2 e2) → α1 * β2 = α2 * β1 ∧ e2 * a1 = e1 * a2 ∧ e2 * b1 = e1 * b2) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → (∀ (M : FRC.Shell.Frame.M2 p), M.mul (FRC.Shell.Frame.unit g κ) = (FRC.Shell.Frame.unit g κ).mul M → M.b = (0 : FRC.Shell p) ∧ M.c = (0 : FRC.Shell p)) ∧ (∀ (a d : FRC.Shell p), (FRC.Shell.Frame.diag a d).mul (FRC.Shell.Frame.unit g κ) = (FRC.Shell.Frame.unit g κ).mul (FRC.Shell.Frame.diag a d) ∧ FRC.Shell.Frame.diag a d = FRC.Shell.Frame.borel a (0 : FRC.Shell p) d) ∧ (∀ (l : FRC.Shell p), FRC.Shell.Frame.unit g κ ≠ FRC.Shell.Frame.diag l l) ∧ (∀ (x y : FRC.Shell p), x * x + y * y = (1 : FRC.Shell p) → (FRC.Shell.Frame.diag (x + g ^ κ * y) (x + -(g ^ κ * y))).det = (1 : FRC.Shell p)) ∧ (∀ (M : FRC.Shell.Frame.M2 p), ((M.mul (FRC.Shell.Frame.unit g κ)).mul M.adj).a + ((M.mul (FRC.Shell.Frame.unit g κ)).mul M.adj).d = (0 : FRC.Shell p) ∧ ((M.mul (FRC.Shell.Frame.unit g κ)).mul M.adj).a * ((M.mul (FRC.Shell.Frame.unit g κ)).mul M.adj).a + ((M.mul (FRC.Shell.Frame.unit g κ)).mul M.adj).b * ((M.mul (FRC.Shell.Frame.unit g κ)).mul M.adj).c = -(M.det * M.det)) ∧ (∀ (N : FRC.Shell.Frame.M2 p), N.a + N.d = (0 : FRC.Shell p) → N.a * N.a + N.b * N.c = (-1 : FRC.Shell p) → ∃ M, M.det ≠ (0 : FRC.Shell p) ∧ M.mul (FRC.Shell.Frame.unit g κ) = N.mul M) ∧ (∀ (x y z : FRC.Shell p), x * x + y * y + z * z = (1 : FRC.Shell p) → g ^ κ * x * (g ^ κ * x) + (y + g ^ κ * z) * -(y + -(g ^ κ * z)) = (-1 : FRC.Shell p)) ∧ (∀ (h : FRC.Shell p), ((1 : FRC.Shell p) + (1 : FRC.Shell p)) * h = (1 : FRC.Shell p) → ∀ (a b c : FRC.Shell p), a * a + b * c = (-1 : FRC.Shell p) → -(g ^ κ * a) * -(g ^ κ * a) + h * (b + -c) * (h * (b + -c)) + -(h * (g ^ κ * (b + c))) * -(h * (g ^ κ * (b + c))) = (1 : FRC.Shell p)) ∧ ∀ (N M M' : FRC.Shell.Frame.M2 p), M'.det ≠ (0 : FRC.Shell p) → M.mul (FRC.Shell.Frame.unit g κ) = N.mul M → M'.mul (FRC.Shell.Frame.unit g κ) = N.mul M' → (M'.adj.mul M).mul (FRC.Shell.Frame.unit g κ) = (FRC.Shell.Frame.unit g κ).mul (M'.adj.mul M)) ∧ ∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (ν : FRC.Shell p), (∀ (a b e : FRC.Shell p), a * e ≠ (0 : FRC.Shell p) → ∃ i j, i < p ∧ j < p ∧ i ≠ (0 : Nat) ∧ ∃ l, l ≠ (0 : FRC.Shell p) ∧ FRC.Shell.Frame.M2.smul l (FRC.Shell.Frame.borel a b e) = FRC.Shell.Frame.borel (FRC.Shell.ofNat i) (FRC.Shell.ofNat j) (1 : FRC.Shell p)) ∧ (∀ (i j i' j' : Nat), i < p → j < p → i' < p → j' < p → ∀ (l : FRC.Shell p), FRC.Shell.Frame.M2.smul l (FRC.Shell.Frame.borel (FRC.Shell.ofNat i) (FRC.Shell.ofNat j) (1 : FRC.Shell p)) = FRC.Shell.Frame.borel (FRC.Shell.ofNat i') (FRC.Shell.ofNat j') (1 : FRC.Shell p) → i = i' ∧ j = j') ∧ FRC.Shell.Frame.natCount (fun x => True) p * FRC.Shell.Frame.natCount (fun b => b ≠ (0 : Nat)) p = p * (p - (1 : Nat)) ∧ (∀ (α β : FRC.Shell p), α ≠ (0 : FRC.Shell p) ∨ β ≠ (0 : FRC.Shell p) → (∃ i, i < p ∧ ∃ μ, μ ≠ (0 : FRC.Shell p) ∧ FRC.Shell.Frame.M2.smul μ (FRC.Shell.Frame.boost ν α β) = FRC.Shell.Frame.boost ν (FRC.Shell.ofNat i) (1 : FRC.Shell p)) ∨ ∃ μ, μ ≠ (0 : FRC.Shell p) ∧ FRC.Shell.Frame.M2.smul μ (FRC.Shell.Frame.boost ν α β) = FRC.Shell.Frame.boost ν (1 : FRC.Shell p) (0 : FRC.Shell p)) ∧ (∀ (i i' : Nat), i < p → i' < p → ∀ (μ : FRC.Shell p), FRC.Shell.Frame.M2.smul μ (FRC.Shell.Frame.boost ν (FRC.Shell.ofNat i) (1 : FRC.Shell p)) = FRC.Shell.Frame.boost ν (FRC.Shell.ofNat i') (1 : FRC.Shell p) → i = i') ∧ (∀ (i : Nat) (μ : FRC.Shell p), μ ≠ (0 : FRC.Shell p) → FRC.Shell.Frame.M2.smul μ (FRC.Shell.Frame.boost ν (FRC.Shell.ofNat i) (1 : FRC.Shell p)) ≠ FRC.Shell.Frame.boost ν (1 : FRC.Shell p) (0 : FRC.Shell p)) ∧ (∀ (i : Nat) (μ : FRC.Shell p), FRC.Shell.Frame.M2.smul μ (FRC.Shell.Frame.boost ν (1 : FRC.Shell p) (0 : FRC.Shell p)) ≠ FRC.Shell.Frame.boost ν (FRC.Shell.ofNat i) (1 : FRC.Shell p)) ∧ FRC.Shell.Frame.natCount (fun x => True) p + (1 : Nat) = p + (1 : Nat) :=
   And.intro @FRC.Shell.Frame.frame_triple (And.intro @FRC.Shell.Frame.unit_split (@FRC.Shell.Frame.hopf_counts))

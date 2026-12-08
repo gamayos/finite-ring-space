@@ -1,5 +1,5 @@
 {
- "generated": "7 December 2026",
+ "generated": "8 December 2026",
  "blocks": {
   "A": "Foundation: from existence to the finite carrier",
   "B": "The Carrier: the substrate structure",
@@ -19,9 +19,8 @@
  "tags": {
   "G": "ground — the one statement that FRC takes as given",
   "T": "theorem — derived within the framework",
-  "D": "definition — a name or a convention, no empirical content",
-  "R": "realisation — a Subject count read in a Carrier unit (D7); the entry states the observation that would refute it; a naming of a Subject structure by a physical term keeps `R` until its prediction row stands",
-  "I": "import — a standard result, a corpus paper's result or a measured datum, used without reproof; a corpus realisation is imported under the key of its paper of origin (Imports, above)",
+  "D": "definition — a name or a convention; a naming of a Subject structure by a physical term states its falsifier and names its prediction row",
+  "I": "import — a standard result, a corpus paper's result or a measured datum, used without reproof; a paper's naming is imported under the key of its paper of origin (Imports, above)",
   "Ω": "Ω-hard — a value that lies in no embedded reader's window; no bounded observer can close it; host-decided on any laboratory Carrier; the status never applies to a relation",
   "O": "open — unresolved"
  },
@@ -228,7 +227,7 @@
     }
    ],
    "lean_name": null,
-   "statement": "\\textbf{Realisation, not correspondence}: a sufficiently expressive, predictive, registration-complete structure \\emph{is} its subject, not an abstraction of it. By the incompleteness of observation (A4) no registration reaches an unregistered reality, so a distinction with no registered residue is no distinction. Identification rows (\\tR) are therefore constitutive: defended by the totality of registered consequences, killed by explicit falsifiers."
+   "statement": "\\textbf{Realisation, not correspondence}: a sufficiently expressive, predictive, registration-complete structure \\emph{is} its subject, not an abstraction of it. By the incompleteness of observation (A4) no registration reaches an unregistered reality, so a distinction with no registered residue is no distinction. Namings are therefore constitutive: defended by the totality of registered consequences, killed by explicit falsifiers."
   },
   {
    "label": "A9",
@@ -1282,6 +1281,20 @@
    "statement": "\\textbf{The frame group has one form}: on every shell $\\mathrm{SU}_2(\\F_{\\p^2}/\\F_\\p)=\\mathrm{SL}_2(\\F_\\p)$ for the Hermitian form $wJ$, $w^{\\p}=-w$, every element of finite order; the sphere $x^2+y^2+z^2+w^2=1$ and $ad-bc=1$ correspond point by point through the quarter-turn."
   },
   {
+   "label": "C28",
+   "name": "Registration returns a displacement",
+   "block": "C",
+   "key": "p00214",
+   "tag": "T",
+   "sources": [
+    "7-st (B9)"
+   ],
+   "witness": "7:p07_spacetime.py",
+   "refs": [],
+   "lean_name": "displacement_classes",
+   "statement": "\\textbf{Registration returns a displacement}: on a shell each ordered pair of nonzero cells has exactly one displacement, the drive phase $n$ with $y=\\gen^{n}x$. One drive step keeps it, and the orbits of the drive on the pairs are the $\\p-1$ classes of the displacement. A Subject registers the displacement as a count only if $n^{2}<\\p$ (7:B9)."
+  },
+  {
    "label": "D1",
    "name": "Time is scale-dilation",
    "block": "D",
@@ -1345,17 +1358,22 @@
    "name": "Distance is decoherence",
    "block": "D",
    "key": "p07060",
-   "tag": "I",
+   "tag": "T",
    "sources": [
-    "7-st (A18)",
+    "7-st (B10)",
     "21-grav",
     "22-qm",
     "32-dark"
    ],
-   "witness": null,
-   "refs": [],
-   "lean_name": null,
-   "statement": "\\textbf{Distance is decoherence}: the realisation of 7-spacetime, imported from its row of origin (7:A18), which states it with its falsifier."
+   "witness": "7:p07_spacetime.py",
+   "refs": [
+    {
+     "label": "C28",
+     "key": "p00214"
+    }
+   ],
+   "lean_name": "distance_is_decoherence",
+   "statement": "\\textbf{Distance is decoherence}: the registered separation of an ordered pair of nonzero cells is the class of its displacement (C28). Within the window the displacement is the decoherence count, the count of chronons between the two cells. The theorem of 7-spacetime (7:B10)."
   },
   {
    "label": "D4",
@@ -1427,14 +1445,14 @@
    "witness": null,
    "refs": [],
    "lean_name": null,
-   "statement": "\\textbf{A physical quantity is a count read in a unit}: the unit association, the realisation of 10-dimensions, imported from its row of origin (10:D5), which states it with its falsifier."
+   "statement": "\\textbf{A physical quantity is a count read in a unit}: the unit association, the naming of 10-dimensions, imported from its row of origin (10:D5), which states it with its falsifier."
   },
   {
    "label": "D8",
    "name": "Elementary is Ω-hard",
    "block": "D",
    "key": "p00049",
-   "tag": "R",
+   "tag": "D",
    "sources": [
     "28-flav",
     "27-fld"
@@ -1455,7 +1473,7 @@
     }
    ],
    "lean_name": null,
-   "statement": "\\textbf{Elementary is $\\Om$-hard}: an elementary particle's residue is an absolute Carrier value (D7), beyond the horizon, never observed at rest; the observable exception is the gauge sector's drive-invariant residue, the photon (G1, Z6); instantiated at $517\\times\\sqrt\\Om$ on a concrete shell (37-sim). Falsifier: an elementary particle with a resolved internal residue (substructure), or a massive drive-invariant gauge residue."
+   "statement": "\\textbf{Elementary is $\\Om$-hard}: an elementary particle's residue is an absolute Carrier value (D7), beyond the horizon, never observed at rest; the observable exception is the gauge sector's drive-invariant residue, the photon (G1, Z6); instantiated at $517\\times\\sqrt\\Om$ on a concrete shell (37-sim). Falsifier: an elementary particle with a resolved internal residue (27:P2), or a massive drive-invariant gauge residue (G1)."
   },
   {
    "label": "D9",
@@ -1595,7 +1613,7 @@
    "name": "Matter selects the orientation",
    "block": "D",
    "key": "p00175",
-   "tag": "R",
+   "tag": "D",
    "sources": [
     "28-flav",
     "22-qm"
@@ -1621,10 +1639,14 @@
     {
      "label": "G17",
      "key": "p00179"
+    },
+    {
+     "label": "P6",
+     "key": "p00215"
     }
    ],
    "lean_name": null,
-   "statement": "\\textbf{Matter selects the orientation}: the joint flip of C7 is the matter--antimatter gauge, and the instance's matter content selects one orientation; the sector faces are G2 and G15--G17. Falsifier: a registered asymmetry between the two orientations not carried by the matter content."
+   "statement": "\\textbf{Matter selects the orientation}: the joint flip of C7 is the matter--antimatter gauge, and the instance's matter content selects one orientation; the sector faces are G2 and G15--G17. Falsifier (P6): a registered asymmetry between the two orientations not carried by the matter content."
   },
   {
    "label": "E1",
