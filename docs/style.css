@@ -175,7 +175,18 @@ footer code { font-family: var(--mono); font-size: .95em; }
 .home table.results th { text-align: left; font-weight: 600; border-bottom: 1px solid var(--rule); padding: .4rem .55rem; }
 .home table.results td { vertical-align: top; border-bottom: 1px solid var(--rule-soft); padding: .45rem .55rem; }
 .home table.results td:first-child { font-weight: 600; }
-@media (max-width: 720px) { .home table.results { display: block; overflow-x: auto; } }
+@media (max-width: 720px) {   /* a narrow screen (9 December 2026): each result a card of labelled lines; the generic .wrap table grid of the listings collapsed the first column to one character */
+  .home table.results, .home table.results tbody { display: block; width: 100%; }
+  .home table.results thead { display: none; }
+  .home table.results tr { display: block; padding: .7rem 0; border-bottom: 1px solid var(--rule-soft); }
+  .home table.results td { display: block; border-bottom: none; padding: .12rem 0; min-width: 0; overflow-wrap: break-word; }
+  .home table.results td:first-child { font-size: .95rem; padding-bottom: .3rem; }
+  .home table.results td:nth-child(n+2)::before { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); }
+  .home table.results td:nth-child(2)::before { content: "Status"; }
+  .home table.results td:nth-child(3)::before { content: "Depends on"; }
+  .home table.results td:nth-child(4)::before { content: "Present data"; }
+  .home table.results td:nth-child(5)::before { content: "Falsifier"; }
+}
 /* ---- ledger pages (added by tools/site_build.py) ---- */
 /* every link on every page takes the accent token (light and dark) except the tab bar and the title links of the
    publications list; the stylesheet above colours only nav, .sub and DOI links, and a page has no <main> wrapper
