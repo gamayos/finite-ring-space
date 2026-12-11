@@ -2341,6 +2341,36 @@ theorem norm_pow (z : Ext p ν) : ∀ n : Nat, norm (z ^ n) = norm z ^ n
 
 end Ext
 
+/-! ## Sums, products and powers (moved from `Theme/Extension.lean`, 11 December 2026; frame-free) -/
+
+variable {ν : Shell p}
+
+theorem ext_add_comm (z z' : Ext p ν) : z + z' = z' + z :=
+  Ext.ext (Shell.add_comm z.re z'.re) (Shell.add_comm z.im z'.im)
+
+theorem ext_mul_add (u a b : Ext p ν) : u * (a + b) = u * a + u * b :=
+  Ext.ext (Shell.Frame.RE.sound (Shell.Frame.look [ν, u.re, u.im, a.re, a.im, b.re, b.im])
+      (.add (.mul (.var 1) (.add (.var 3) (.var 5))) (.mul (.var 0) (.mul (.var 2) (.add (.var 4) (.var 6)))))
+      (.add (.add (.mul (.var 1) (.var 3)) (.mul (.var 0) (.mul (.var 2) (.var 4)))) (.add (.mul (.var 1) (.var 5)) (.mul (.var 0) (.mul (.var 2) (.var 6)))))
+      (by decide +kernel))
+    (Shell.Frame.RE.sound (Shell.Frame.look [ν, u.re, u.im, a.re, a.im, b.re, b.im])
+      (.add (.mul (.var 1) (.add (.var 4) (.var 6))) (.mul (.var 2) (.add (.var 3) (.var 5))))
+      (.add (.add (.mul (.var 1) (.var 4)) (.mul (.var 2) (.var 3))) (.add (.mul (.var 1) (.var 6)) (.mul (.var 2) (.var 5))))
+      (by decide +kernel))
+
+theorem ext_mul_pow (z z' : Ext p ν) : ∀ n : Nat, (z * z') ^ n = z ^ n * z' ^ n
+  | 0 => (Ext.mul_one 1).symm
+  | n + 1 => by
+    show (z * z') ^ n * (z * z') = z ^ n * z * (z' ^ n * z')
+    rw [ext_mul_pow z z' n, Ext.mul_assoc, ← Ext.mul_assoc (z' ^ n), Ext.mul_comm (z' ^ n) z, Ext.mul_assoc (z ^ n),
+      Ext.mul_assoc z]
+
+theorem ext_ofShell_pow (c : Shell p) : ∀ n : Nat, (Ext.ofShell c : Ext p ν) ^ n = Ext.ofShell (c ^ n)
+  | 0 => rfl
+  | n + 1 => by
+    show (Ext.ofShell c : Ext p ν) ^ n * Ext.ofShell c = Ext.ofShell (c ^ n * c)
+    rw [ext_ofShell_pow c n, Ext.ofShell_mul]
+
 end FRC.Extension
 
 /-! inlined: FrcCore/Theme/Extension.lean -/
@@ -2722,19 +2752,6 @@ theorem lit_add (a b : Nat) : (ofNat a : Shell p) + ofNat b = ofNat (a + b) :=
 
 theorem two_eq : (2 : Shell p) = 1 + 1 := (lit_add 1 1).symm
 
-theorem ext_add_comm (z z' : Ext p ν) : z + z' = z' + z :=
-  Ext.ext (Shell.add_comm z.re z'.re) (Shell.add_comm z.im z'.im)
-
-theorem ext_mul_add (u a b : Ext p ν) : u * (a + b) = u * a + u * b :=
-  Ext.ext (Shell.Frame.RE.sound (Shell.Frame.look [ν, u.re, u.im, a.re, a.im, b.re, b.im])
-      (.add (.mul (.var 1) (.add (.var 3) (.var 5))) (.mul (.var 0) (.mul (.var 2) (.add (.var 4) (.var 6)))))
-      (.add (.add (.mul (.var 1) (.var 3)) (.mul (.var 0) (.mul (.var 2) (.var 4)))) (.add (.mul (.var 1) (.var 5)) (.mul (.var 0) (.mul (.var 2) (.var 6)))))
-      (by decide +kernel))
-    (Shell.Frame.RE.sound (Shell.Frame.look [ν, u.re, u.im, a.re, a.im, b.re, b.im])
-      (.add (.mul (.var 1) (.add (.var 4) (.var 6))) (.mul (.var 2) (.add (.var 3) (.var 5))))
-      (.add (.add (.mul (.var 1) (.var 4)) (.mul (.var 2) (.var 3))) (.add (.mul (.var 1) (.var 6)) (.mul (.var 2) (.var 5))))
-      (by decide +kernel))
-
 theorem ext_conj_one : Ext.conj (1 : Ext p ν) = 1 := Ext.ext rfl Shell.neg_zero
 
 /-- The symmetrised weight is core-valued: `z + z̄ = tr(z)` on the tally line. -/
@@ -2743,19 +2760,6 @@ theorem ext_tally_line (u : Ext p ν) : u + Ext.conj u = Ext.ofShell (Ext.trace 
 theorem ext_conj_pow (z : Ext p ν) : ∀ n : Nat, Ext.conj (z ^ n) = Ext.conj z ^ n
   | 0 => ext_conj_one
   | n + 1 => by show Ext.conj (z ^ n * z) = Ext.conj z ^ n * Ext.conj z; rw [Ext.conj_mul, ext_conj_pow z n]
-
-theorem ext_mul_pow (z z' : Ext p ν) : ∀ n : Nat, (z * z') ^ n = z ^ n * z' ^ n
-  | 0 => (Ext.mul_one 1).symm
-  | n + 1 => by
-    show (z * z') ^ n * (z * z') = z ^ n * z * (z' ^ n * z')
-    rw [ext_mul_pow z z' n, Ext.mul_assoc, ← Ext.mul_assoc (z' ^ n), Ext.mul_comm (z' ^ n) z, Ext.mul_assoc (z ^ n),
-      Ext.mul_assoc z]
-
-theorem ext_ofShell_pow (c : Shell p) : ∀ n : Nat, (Ext.ofShell c : Ext p ν) ^ n = Ext.ofShell (c ^ n)
-  | 0 => rfl
-  | n + 1 => by
-    show (Ext.ofShell c : Ext p ν) ^ n * Ext.ofShell c = Ext.ofShell (c ^ n * c)
-    rw [ext_ofShell_pow c n, Ext.ofShell_mul]
 
 theorem ext_trace_add (u v : Ext p ν) : Ext.trace (u + v) = Ext.trace u + Ext.trace v :=
   Shell.add_add_add_comm u.re v.re u.re v.re
@@ -3584,7 +3588,7 @@ theorem iter_add (f : Nat → Nat) (x : Nat) (i : Nat) : ∀ k, iter f x (i + k)
   | 0 => rfl
   | k + 1 => by show f (iter f x (i + k)) = f (iter f (iter f x i) k); rw [iter_add f x i k]
 
-/-- 5:E5, 5:C5 (Lemma periodic König, the pigeonhole) — on `n` states the iteration from `x` revisits a state within
+/-- 5:E5, 5:C5, 29:B8 (Lemma periodic König, the pigeonhole) — on `n` states the iteration from `x` revisits a state within
 `n` steps: some `i < j ≤ n` have `f^i x = f^j x`. -/
 theorem repeat_below (f : Nat → Nat) (n : Nat) (hf : ∀ y, y < n → f y < n) (x : Nat) (hx : x < n) :
     ∃ i j, i < j ∧ j ≤ n ∧ iter f x i = iter f x j :=

@@ -1,5 +1,5 @@
 {
- "generated": "8 December 2026",
+ "generated": "11 December 2026",
  "blocks": {
   "A": "Foundation: from existence to the finite carrier",
   "B": "The Carrier: the substrate structure",
@@ -139,7 +139,7 @@
     }
    ],
    "lean_name": "incompleteness_of_observation",
-   "statement": "\\textbf{Incompleteness of observation}: every observation is a registration by an embedded part (C4, A13) of cardinality $\\p<\\sqrt\\Om$ (A6, B8): every reading identifies two members (25:D1, 5:C2) --- an incomplete projection, complete only at the whole count. No frame sees more: one translation carries each member to each, one affine map each frame to each (A6, 1:C2). Horizon: Z1, Z9."
+   "statement": "\\textbf{Incompleteness of observation}: every observation is a registration by an embedded part (C4, A13) of cardinality $\\p<\\sqrt\\Om$ (A6, B8): every reading identifies two states (25:D1, 5:C2) --- an incomplete projection, complete only at the whole count. No frame sees more: one translation carries each state to each, one affine map each frame to each (A6, 1:C2). Horizon: Z1, Z9."
   },
   {
    "label": "A5",
@@ -174,7 +174,11 @@
    "refs": [
     {
      "label": "B1",
-     "key": "p00011"
+     "key": "p00219"
+    },
+    {
+     "label": "B22",
+     "key": "p00220"
     },
     {
      "label": "C1",
@@ -182,7 +186,7 @@
     }
    ],
    "lean_name": null,
-   "statement": "\\textbf{The Carrier C}: A timeless torsor of $\\Om$ elements, its cardinality is its only absolute characteristic; reframings $x\\mapsto ax+b$ are automorphisms, so $0,1,-1$ are frame data; a Subject's frame coordinatises it as the prime field $\\F_\\Om$ --- the frame's field, never the Carrier (C1). Arena and numbers: B1."
+   "statement": "\\textbf{The Carrier C}: A timeless, frameless torsor of $\\Om$ relational states, with no numbers and no distinguished state or pair; its cardinality is its only absolute characteristic; reframings $x\\mapsto ax+b$ are automorphisms, so $0,1,-1$ are frame data; a Subject's frame coordinatises it as the prime field $\\F_\\Om$ --- the frame's field, never the Carrier (C1). Numbers: B1; arena: B22."
   },
   {
    "label": "A7",
@@ -320,29 +324,92 @@
    "statement": "\\textbf{Labels and support}: a reading's labels $\\mathcal L_i$ count distinctions only through their support $\\rho_i{:}\\mathcal L_i\\to\\Om$; labels with one support are one distinction, so the distinctions realised are the quotient $\\mathcal L_i/{\\sim_i}$, and labels may outnumber them without adding one (A4)."
   },
   {
+   "label": "A14",
+   "name": "Completeness on walks",
+   "block": "A",
+   "key": "p00216",
+   "tag": "T",
+   "sources": [],
+   "witness": "24:p24_kurepa.py",
+   "refs": [
+    {
+     "label": "A3",
+     "key": "p00003"
+    },
+    {
+     "label": "A10",
+     "key": "p00162"
+    }
+   ],
+   "lean_name": "completeness_on_walks",
+   "statement": "\\textbf{Completeness on walks}: a count $N\\ge2$ is prime iff the walk $x\\mapsto x+k!$ is a single cycle on $N$ states for every $k<N$; on a prime $N$ the walk with step $\\sum_{k<N}k!$ is a single cycle iff $N$ does not divide that sum --- the formal shadow of A3 for walks, beside A10 (24:C6)."
+  },
+  {
+   "label": "A15",
+   "name": "Prime cardinality",
+   "block": "A",
+   "key": "p00217",
+   "tag": "D",
+   "sources": [],
+   "witness": null,
+   "refs": [
+    {
+     "label": "A5",
+     "key": "p00188"
+    },
+    {
+     "label": "A10",
+     "key": "p00162"
+    },
+    {
+     "label": "A14",
+     "key": "p00216"
+    }
+   ],
+   "lean_name": null,
+   "statement": "\\textbf{Prime cardinality}: a system of $N\\ge2$ states has prime cardinality when the residues of its counting cycle (A5) form a field. It is a characteristic of the system and no number of its frame: among the system's residues it is $0$. A10 and A14 state the property by ideals and by walks. $\\Om$ is a prime cardinality and no number."
+  },
+  {
+   "label": "A16",
+   "name": "Prime residues are prime cardinalities",
+   "block": "A",
+   "key": "p24065",
+   "tag": "T",
+   "sources": [],
+   "witness": "24:p24_kurepa.py",
+   "refs": [
+    {
+     "label": "A15",
+     "key": "p00217"
+    },
+    {
+     "label": "B21",
+     "key": "p00218"
+    }
+   ],
+   "lean_name": "prime_residue_is_prime_cardinality",
+   "statement": "\\textbf{Prime residues are prime cardinalities}: for $n\\ge1$ and $N>n^2$ the bounded sentence ``$n$ is prime'' holds in the arithmetic frame of $N$ states (5:B6) iff a system of $n$ states has prime cardinality (A15). So a small of a Subject's window is a prime residue (B21) iff it is a prime cardinality (24:G7)."
+  },
+  {
    "label": "B1",
-   "name": "All numbers are unframed Carrier residues",
+   "name": "Numbers are framed",
    "block": "B",
-   "key": "p00011",
+   "key": "p00219",
    "tag": "D",
    "sources": [
     "1-alg",
-    "27-fld",
+    "8-dirac",
     "13-epi"
    ],
    "witness": null,
    "refs": [
-    {
-     "label": "B8",
-     "key": "p00166"
-    },
     {
      "label": "B9",
      "key": "p00019"
     }
    ],
    "lean_name": null,
-   "statement": "All numbers are unframed Carrier residues, framed rationals ($\\fQ$) in a Subject frame, in which every structure the sciences use is built exactly. The continuum is a labelled idealisation read against $\\mathbb R$ [chart], never an object. The accessible smalls are the counts below the observer's horizon, the wrap-free window of primality, parity and order (B8, B9)."
+   "statement": "\\textbf{Numbers are framed}: no number exists without a frame. A Subject's numbers are the residues of the quadratic extension $\\F_{\\p^2}=\\F_\\p(\\sqrt\\gen)$. A Subject's role is rational when its defining relation (B9) has least degree one, irrational when two, transcendental with none. A role of higher degree is a number only where the extension holds a root of its relation. Windows: 1:D8."
   },
   {
    "label": "B2",
@@ -468,7 +535,7 @@
   },
   {
    "label": "B7",
-   "name": "Physical constants are definite Carrier residues",
+   "name": "Physical constants are definite Carrier states",
    "block": "B",
    "key": "p00165",
    "tag": "T",
@@ -499,7 +566,7 @@
     }
    ],
    "lean_name": "carrier_register",
-   "statement": "\\textbf{Physical constants are definite Carrier residues}: the register $\\{\\dS,\\Om,c,\\hbar,G,k_B\\}$ is generator-free in $\\dS$ alone --- $G=2\\dS=-c^2$, $c^2=2^{-1}$ (C8, D7), $\\hbar^2=-1$, $k_B^2=-2$, $|k_B|=\\hbar/c$; the defining congruences are the observer's complete certificates, $G$ exact, the rest up to sign (B10); $h:=-\\hbar$ is the root-pair partner of $\\hbar$ (B3, D7). No Subject counterpart of $G$ or $\\hbar$; no fifth constant (C1)."
+   "statement": "\\textbf{Physical constants are definite Carrier states}: the register $\\{\\dS,\\Om,c,\\hbar,G,k_B\\}$ is generator-free in $\\dS$ alone --- $G=2\\dS=-c^2$, $c^2=2^{-1}$ (C8, D7), $\\hbar^2=-1$, $k_B^2=-2$, $|k_B|=\\hbar/c$; the defining congruences are the observer's complete certificates, $G$ exact, the rest up to sign (B10); $h:=-\\hbar$ is the root-pair partner of $\\hbar$ (B3, D7). No Subject counterpart of $G$ or $\\hbar$; no fifth constant (C1)."
   },
   {
    "label": "B8",
@@ -795,6 +862,77 @@
    ],
    "lean_name": "scale_tour",
    "statement": "\\textbf{The scale tour}: four entities, four moves. The Host, the unit $1$, composes the Object of $\\q$ units (B6). Squares are exact below the Carrier's count and return to the unit at it: $1<\\q^2<\\p$ (10:A5), $\\p<\\p^2<\\Om-1$ (B8), $(\\Om-1)^2=1$ (B15). By primality (A10) only $\\Om-1$ and $1$ square to the unit. $\\dS$ even: marks of orders $8$, $4$, $2$, $1$."
+  },
+  {
+   "label": "B21",
+   "name": "Prime residues",
+   "block": "B",
+   "key": "p00218",
+   "tag": "D",
+   "sources": [],
+   "witness": null,
+   "refs": [
+    {
+     "label": "A15",
+     "key": "p00217"
+    },
+    {
+     "label": "B8",
+     "key": "p00166"
+    },
+    {
+     "label": "B22",
+     "key": "p00220"
+    }
+   ],
+   "lean_name": null,
+   "statement": "\\textbf{Prime residues}: a prime residue of a Subject is a small of its window (B8, B22), $2\\le n$, $n^2<\\p$, that is no product of two smalls above $1$. The term does not mean the prime residue classes of the standard usage, which are the units. Outside the window every nonzero residue is a product. $\\p$ is no prime residue (A15)."
+  },
+  {
+   "label": "B22",
+   "name": "The continuum is a chart",
+   "block": "B",
+   "key": "p00220",
+   "tag": "D",
+   "sources": [
+    "1-alg",
+    "27-fld",
+    "13-epi"
+   ],
+   "witness": null,
+   "refs": [
+    {
+     "label": "B1",
+     "key": "p00219"
+    },
+    {
+     "label": "B8",
+     "key": "p00166"
+    },
+    {
+     "label": "B9",
+     "key": "p00019"
+    }
+   ],
+   "lean_name": null,
+   "statement": "\\textbf{The continuum is a chart}: every structure the sciences use is built exactly in a Subject's numbers (B1), the framed rationals $\\fQ$ (1:D3) among them. The continuum is a labelled idealisation read against $\\mathbb R$ [chart], never an object. The accessible smalls are the counts below the observer's horizon, the wrap-free window of primality, parity and order (B8, B9)."
+  },
+  {
+   "label": "B23",
+   "name": "The degree law",
+   "block": "B",
+   "key": "p00221",
+   "tag": "T",
+   "sources": [],
+   "witness": null,
+   "refs": [
+    {
+     "label": "B1",
+     "key": "p00219"
+    }
+   ],
+   "lean_name": "degree_law",
+   "statement": "\\textbf{The degree law}: integer relations $f$, $Q$ with $\\det S(f,Q)\\ne0$ (Sylvester) have a common root in an extension of $\\F_\\p$ only if $\\p\\mid\\det S(f,Q)$. So a role of least degree $d\\ge3$ and height $h$ has no relation of degree at most two and height $H$ on a shell with $\\p^{2}>(d+1)^{2}h^{4}3^{d}H^{2d}$: there it is neither rational nor irrational (B1)."
   },
   {
    "label": "C1",
@@ -1473,7 +1611,7 @@
     }
    ],
    "lean_name": null,
-   "statement": "\\textbf{Elementary is $\\Om$-hard}: an elementary particle's residue is an absolute Carrier value (D7), beyond the horizon, never observed at rest; the observable exception is the gauge sector's drive-invariant residue, the photon (G1, Z6); instantiated at $517\\times\\sqrt\\Om$ on a concrete shell (37-sim). Falsifier: an elementary particle with a resolved internal residue (27:P2), or a massive drive-invariant gauge residue (G1)."
+   "statement": "\\textbf{Elementary is $\\Om$-hard}: an elementary particle's residue is a Carrier state (D7), beyond the horizon, never observed at rest; the observable exception is the gauge sector's drive-invariant residue, the photon (G1, Z6); instantiated at $517\\times\\sqrt\\Om$ on a concrete shell (37-sim). Falsifier: an elementary particle with a resolved internal residue (27:P2), or a massive drive-invariant gauge residue (G1)."
   },
   {
    "label": "D9",
@@ -2634,7 +2772,7 @@
     }
    ],
    "lean_name": null,
-   "statement": "RH, Goldbach, P-vs-NP and Kurepa are the spectral, additive, computational and factorial faces of one horizon clause: each a uniform check over the totality whose per-instance statements are $\\Om$-blind relations (Z10, Z11; 13:F2) and whose uniform form is an $\\Om$-hard value (Z3, Z4), host-decided on a hosted Carrier. An $\\Om$-hard value says nothing about whether a short derivation exists."
+   "statement": "RH, Goldbach, P-vs-NP and Kurepa are the spectral, additive, computational and factorial faces of one horizon clause: each a uniform check over the totality whose per-instance statements are $\\Om$-blind relations (Z10, Z11; 13:F2) and whose uniform form is an $\\Om$-hard value (Z3, Z4), host-decided on a hosted Carrier. An $\\Om$-hard value says nothing about whether a derivation exists (Kurepa: 24:G2)."
   },
   {
    "label": "Z3",
@@ -2685,7 +2823,7 @@
     }
    ],
    "lean_name": null,
-   "statement": "RH $=$ every cell of the cycle clean (20:D5); Goldbach $=$ the uniform per-$n$ parity positivity; P-vs-NP $=$ the forward-invertibility of the scale descent; Kurepa $=$ the left factorial nonzero on every odd shell (13:Z1). Each a uniform check over the totality, in no embedded reader's window; per-instance statements frame-decided (Z10, Z11); the whole-state certificate $\\Om$-hard as a tally (20:Z1)."
+   "statement": "RH $=$ every cell of the cycle clean (20:D5); Goldbach $=$ the uniform per-$n$ parity positivity; P-vs-NP $=$ the forward-invertibility of the scale descent; Kurepa $=$ the left factorial nonzero on every shell (13:Z1, 24:G2). Each a uniform check over the totality, in no embedded reader's window; per-instance statements frame-decided (Z10, Z11); the whole-state certificate $\\Om$-hard as a tally (20:Z1)."
   },
   {
    "label": "Z6",

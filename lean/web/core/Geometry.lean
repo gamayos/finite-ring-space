@@ -3686,7 +3686,7 @@ theorem iter_add (f : Nat → Nat) (x : Nat) (i : Nat) : ∀ k, iter f x (i + k)
   | 0 => rfl
   | k + 1 => by show f (iter f x (i + k)) = f (iter f (iter f x i) k); rw [iter_add f x i k]
 
-/-- 5:E5, 5:C5 (Lemma periodic König, the pigeonhole) — on `n` states the iteration from `x` revisits a state within
+/-- 5:E5, 5:C5, 29:B8 (Lemma periodic König, the pigeonhole) — on `n` states the iteration from `x` revisits a state within
 `n` steps: some `i < j ≤ n` have `f^i x = f^j x`. -/
 theorem repeat_below (f : Nat → Nat) (n : Nat) (hf : ∀ y, y < n → f y < n) (x : Nat) (hx : x < n) :
     ∃ i j, i < j ∧ j ≤ n ∧ iter f x i = iter f x j :=

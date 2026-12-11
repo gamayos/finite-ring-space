@@ -1,0 +1,2365 @@
+{
+ "cells": {
+  "tree|0": {
+   "n": 52570,
+   "continents": {
+    "Asia": {
+     "n": 29252,
+     "excess": 0.259,
+     "ring": false,
+     "arc": false,
+     "var": 0.455
+    },
+    "Europe": {
+     "n": 9437,
+     "excess": 0.22,
+     "ring": false,
+     "arc": false,
+     "var": 0.523
+    },
+    "North America": {
+     "n": 13881,
+     "excess": 0.137,
+     "ring": false,
+     "arc": false,
+     "var": 0.373
+    }
+   },
+   "pairs": {
+    "Asia|Europe": {
+     "angle": 32.36472702026367,
+     "agree": 0.5713720917701721,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Asia|North America": {
+     "angle": 26.762451171875,
+     "agree": 0.5836213827133179,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Europe|North America": {
+     "angle": 23.792295455932617,
+     "agree": 0.5891135931015015,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 3,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.224,
+    "ring": false,
+    "arc": false,
+    "height_R2_sector": 0.46703362464904785,
+    "height_R2_kmeans": 0.4921099543571472,
+    "n_height": 52570
+   }
+  },
+  "tree|1": {
+   "n": 4536,
+   "continents": {
+    "Asia": {
+     "n": 1584,
+     "excess": 0.224,
+     "ring": false,
+     "arc": false,
+     "var": 0.437
+    },
+    "Europe": {
+     "n": 1037,
+     "excess": 0.212,
+     "ring": false,
+     "arc": false,
+     "var": 0.555
+    },
+    "North America": {
+     "n": 1915,
+     "excess": 0.246,
+     "ring": false,
+     "arc": false,
+     "var": 0.477
+    }
+   },
+   "pairs": {
+    "Asia|Europe": {
+     "angle": 41.6950798034668,
+     "agree": 0.7210608720779419,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Asia|North America": {
+     "angle": 35.07334518432617,
+     "agree": 0.5122820734977722,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Europe|North America": {
+     "angle": 24.95597267150879,
+     "agree": 0.6740846037864685,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": true
+    }
+   },
+   "coherent_pairs": 1,
+   "n_pairs": 3,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.387,
+    "ring": true,
+    "arc": false,
+    "height_R2_sector": 0.04292351007461548,
+    "height_R2_kmeans": 0.3210940957069397,
+    "n_height": 4536
+   }
+  },
+  "tree|3": {
+   "n": 1861,
+   "continents": {
+    "Asia": {
+     "n": 601,
+     "excess": 0.103,
+     "ring": false,
+     "arc": false,
+     "var": 0.409
+    },
+    "Europe": {
+     "n": 514,
+     "excess": 0.125,
+     "ring": false,
+     "arc": false,
+     "var": 0.508
+    },
+    "North America": {
+     "n": 746,
+     "excess": 0.171,
+     "ring": false,
+     "arc": false,
+     "var": 0.467
+    }
+   },
+   "pairs": {
+    "Asia|Europe": {
+     "angle": 54.97089385986328,
+     "agree": 0.4049338698387146,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Asia|North America": {
+     "angle": 49.00814437866211,
+     "agree": 0.5693190693855286,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Europe|North America": {
+     "angle": 29.219167709350586,
+     "agree": 0.7234817743301392,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": true
+    }
+   },
+   "coherent_pairs": 1,
+   "n_pairs": 3,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.436,
+    "ring": true,
+    "arc": false,
+    "height_R2_sector": 0.1779414415359497,
+    "height_R2_kmeans": 0.27568960189819336,
+    "n_height": 1861
+   }
+  },
+  "tree|4": {
+   "n": 14301,
+   "continents": {
+    "Africa": {
+     "n": 1213,
+     "excess": 0.16,
+     "ring": false,
+     "arc": false,
+     "var": 0.339
+    },
+    "Asia": {
+     "n": 7781,
+     "excess": 0.21,
+     "ring": false,
+     "arc": false,
+     "var": 0.317
+    },
+    "Europe": {
+     "n": 1862,
+     "excess": 0.217,
+     "ring": false,
+     "arc": false,
+     "var": 0.485
+    },
+    "North America": {
+     "n": 3399,
+     "excess": 0.281,
+     "ring": false,
+     "arc": true,
+     "var": 0.425
+    }
+   },
+   "pairs": {
+    "Africa|Asia": {
+     "angle": 62.70853805541992,
+     "agree": 0.2800152599811554,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Africa|Europe": {
+     "angle": 81.81158447265625,
+     "agree": 0.12453404814004898,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Africa|North America": {
+     "angle": 77.6954574584961,
+     "agree": 0.1938134878873825,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Asia|Europe": {
+     "angle": 65.798828125,
+     "agree": 0.19883789122104645,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Asia|North America": {
+     "angle": 47.958255767822266,
+     "agree": 0.3755248785018921,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Europe|North America": {
+     "angle": 29.0643310546875,
+     "agree": 0.558631956577301,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 6,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.209,
+    "ring": false,
+    "arc": true,
+    "height_R2_sector": 0.20020419359207153,
+    "height_R2_kmeans": 0.2521330714225769,
+    "n_height": 14255
+   }
+  },
+  "tree|5": {
+   "n": 17088,
+   "continents": {
+    "Africa": {
+     "n": 2368,
+     "excess": 0.397,
+     "ring": true,
+     "arc": false,
+     "var": 0.399
+    },
+    "Asia": {
+     "n": 3594,
+     "excess": 0.143,
+     "ring": false,
+     "arc": false,
+     "var": 0.344
+    },
+    "Europe": {
+     "n": 2965,
+     "excess": 0.189,
+     "ring": false,
+     "arc": false,
+     "var": 0.403
+    },
+    "North America": {
+     "n": 4052,
+     "excess": 0.253,
+     "ring": false,
+     "arc": false,
+     "var": 0.343
+    },
+    "Oceania": {
+     "n": 1954,
+     "excess": 0.383,
+     "ring": true,
+     "arc": false,
+     "var": 0.497
+    },
+    "South America": {
+     "n": 2155,
+     "excess": 0.254,
+     "ring": false,
+     "arc": false,
+     "var": 0.389
+    }
+   },
+   "pairs": {
+    "Africa|Asia": {
+     "angle": 54.83110427856445,
+     "agree": 0.37215128540992737,
+     "ring_a": true,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Africa|Europe": {
+     "angle": 71.76255798339844,
+     "agree": 0.21167773008346558,
+     "ring_a": true,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Africa|North America": {
+     "angle": 67.82816314697266,
+     "agree": 0.24879787862300873,
+     "ring_a": true,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Africa|Oceania": {
+     "angle": 80.96173858642578,
+     "agree": 0.22419793903827667,
+     "ring_a": true,
+     "ring_b": true,
+     "coherent": false
+    },
+    "Africa|South America": {
+     "angle": 49.66712951660156,
+     "agree": 0.34720170497894287,
+     "ring_a": true,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Asia|Europe": {
+     "angle": 70.37728881835938,
+     "agree": 0.2399485856294632,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Asia|North America": {
+     "angle": 38.86528396606445,
+     "agree": 0.5456337332725525,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Asia|Oceania": {
+     "angle": 75.80438232421875,
+     "agree": 0.21282704174518585,
+     "ring_a": false,
+     "ring_b": true,
+     "coherent": false
+    },
+    "Asia|South America": {
+     "angle": 61.80991744995117,
+     "agree": 0.34714654088020325,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Europe|North America": {
+     "angle": 48.5562858581543,
+     "agree": 0.5447729229927063,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Europe|Oceania": {
+     "angle": 86.46022033691406,
+     "agree": 0.17323710024356842,
+     "ring_a": false,
+     "ring_b": true,
+     "coherent": false
+    },
+    "Europe|South America": {
+     "angle": 85.35335540771484,
+     "agree": 0.18025733530521393,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "North America|Oceania": {
+     "angle": 80.16107177734375,
+     "agree": 0.19285111129283905,
+     "ring_a": false,
+     "ring_b": true,
+     "coherent": false
+    },
+    "North America|South America": {
+     "angle": 52.749786376953125,
+     "agree": 0.3523353934288025,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Oceania|South America": {
+     "angle": 34.55644226074219,
+     "agree": 0.6152945160865784,
+     "ring_a": true,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 15,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.266,
+    "ring": false,
+    "arc": false,
+    "height_R2_sector": 0.0683557391166687,
+    "height_R2_kmeans": 0.18625497817993164,
+    "n_height": 17075
+   }
+  },
+  "tree|6": {
+   "n": 12494,
+   "continents": {
+    "Africa": {
+     "n": 4408,
+     "excess": 0.308,
+     "ring": true,
+     "arc": false,
+     "var": 0.53
+    },
+    "Asia": {
+     "n": 1192,
+     "excess": 0.139,
+     "ring": false,
+     "arc": false,
+     "var": 0.4
+    },
+    "Oceania": {
+     "n": 2519,
+     "excess": 0.362,
+     "ring": true,
+     "arc": false,
+     "var": 0.501
+    },
+    "South America": {
+     "n": 4149,
+     "excess": 0.213,
+     "ring": false,
+     "arc": false,
+     "var": 0.356
+    }
+   },
+   "pairs": {
+    "Africa|Asia": {
+     "angle": 37.38234329223633,
+     "agree": 0.5486242771148682,
+     "ring_a": true,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Africa|Oceania": {
+     "angle": 49.696006774902344,
+     "agree": 0.6823515892028809,
+     "ring_a": true,
+     "ring_b": true,
+     "coherent": false
+    },
+    "Africa|South America": {
+     "angle": 37.632972717285156,
+     "agree": 0.6818320155143738,
+     "ring_a": true,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Asia|Oceania": {
+     "angle": 52.75364303588867,
+     "agree": 0.4469355642795563,
+     "ring_a": false,
+     "ring_b": true,
+     "coherent": false
+    },
+    "Asia|South America": {
+     "angle": 41.60613250732422,
+     "agree": 0.39071348309516907,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Oceania|South America": {
+     "angle": 32.40143966674805,
+     "agree": 0.860640823841095,
+     "ring_a": true,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 6,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.181,
+    "ring": false,
+    "arc": false,
+    "height_R2_sector": 0.4885372519493103,
+    "height_R2_kmeans": 0.5989915132522583,
+    "n_height": 12263
+   }
+  },
+  "tree|7": {
+   "n": 8950,
+   "continents": {
+    "Africa": {
+     "n": 3344,
+     "excess": 0.233,
+     "ring": false,
+     "arc": false,
+     "var": 0.574
+    },
+    "Asia": {
+     "n": 1349,
+     "excess": 0.189,
+     "ring": false,
+     "arc": false,
+     "var": 0.448
+    },
+    "Oceania": {
+     "n": 614,
+     "excess": 0.172,
+     "ring": false,
+     "arc": true,
+     "var": 0.455
+    },
+    "South America": {
+     "n": 3622,
+     "excess": 0.161,
+     "ring": false,
+     "arc": false,
+     "var": 0.494
+    }
+   },
+   "pairs": {
+    "Africa|Asia": {
+     "angle": 47.68115997314453,
+     "agree": 0.7700936794281006,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Africa|Oceania": {
+     "angle": 45.343257904052734,
+     "agree": 0.40321725606918335,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Africa|South America": {
+     "angle": 25.826032638549805,
+     "agree": 0.7419857382774353,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": true
+    },
+    "Asia|Oceania": {
+     "angle": 25.2796630859375,
+     "agree": 0.8071179389953613,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": true
+    },
+    "Asia|South America": {
+     "angle": 50.811561584472656,
+     "agree": 0.5445141792297363,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Oceania|South America": {
+     "angle": 49.81523132324219,
+     "agree": 0.28907743096351624,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 2,
+   "n_pairs": 6,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.285,
+    "ring": false,
+    "arc": false,
+    "height_R2_sector": 0.5740387439727783,
+    "height_R2_kmeans": 0.6748701333999634,
+    "n_height": 8928
+   }
+  },
+  "tree|8": {
+   "n": 10466,
+   "continents": {
+    "Africa": {
+     "n": 968,
+     "excess": 0.143,
+     "ring": false,
+     "arc": false,
+     "var": 0.354
+    },
+    "Oceania": {
+     "n": 444,
+     "excess": 0.209,
+     "ring": false,
+     "arc": false,
+     "var": 0.432
+    },
+    "South America": {
+     "n": 8659,
+     "excess": 0.105,
+     "ring": false,
+     "arc": false,
+     "var": 0.432
+    }
+   },
+   "pairs": {
+    "Africa|Oceania": {
+     "angle": 48.735023498535156,
+     "agree": 0.3425099551677704,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Africa|South America": {
+     "angle": 50.36434555053711,
+     "agree": 0.41685226559638977,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Oceania|South America": {
+     "angle": 56.22712707519531,
+     "agree": 0.24866634607315063,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 3,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.155,
+    "ring": false,
+    "arc": false,
+    "height_R2_sector": 0.043547749519348145,
+    "height_R2_kmeans": 0.20079094171524048,
+    "n_height": 10071
+   }
+  },
+  "crop|1": {
+   "n": 4906,
+   "continents": {
+    "Asia": {
+     "n": 1812,
+     "excess": 0.264,
+     "ring": false,
+     "arc": false,
+     "var": 0.407
+    },
+    "Europe": {
+     "n": 1775,
+     "excess": 0.145,
+     "ring": false,
+     "arc": false,
+     "var": 0.443
+    },
+    "North America": {
+     "n": 1319,
+     "excess": 0.359,
+     "ring": true,
+     "arc": false,
+     "var": 0.4
+    }
+   },
+   "pairs": {
+    "Asia|Europe": {
+     "angle": 29.510408401489258,
+     "agree": 0.7462859749794006,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": true
+    },
+    "Asia|North America": {
+     "angle": 76.27521514892578,
+     "agree": 0.1674834042787552,
+     "ring_a": false,
+     "ring_b": true,
+     "coherent": false
+    },
+    "Europe|North America": {
+     "angle": 53.82844924926758,
+     "agree": 0.13238932192325592,
+     "ring_a": false,
+     "ring_b": true,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 1,
+   "n_pairs": 3,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.265,
+    "ring": false,
+    "arc": false,
+    "cdl_AMI_sector": 0.21419250658065028,
+    "cdl_AMI_kmeans": 0.44499840452130396,
+    "n_cdl": 333
+   }
+  },
+  "crop|3": {
+   "n": 2832,
+   "continents": {
+    "Africa": {
+     "n": 1179,
+     "excess": 0.283,
+     "ring": false,
+     "arc": false,
+     "var": 0.366
+    },
+    "South America": {
+     "n": 1517,
+     "excess": 0.209,
+     "ring": false,
+     "arc": false,
+     "var": 0.316
+    }
+   },
+   "pairs": {
+    "Africa|South America": {
+     "angle": 63.55961227416992,
+     "agree": 0.3747881054878235,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 1,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.227,
+    "ring": false,
+    "arc": false
+   }
+  },
+  "crop|4": {
+   "n": 2695,
+   "continents": {
+    "Asia": {
+     "n": 1676,
+     "excess": 0.243,
+     "ring": false,
+     "arc": false,
+     "var": 0.314
+    },
+    "Europe": {
+     "n": 556,
+     "excess": 0.148,
+     "ring": false,
+     "arc": false,
+     "var": 0.269
+    }
+   },
+   "pairs": {
+    "Asia|Europe": {
+     "angle": 52.138206481933594,
+     "agree": 0.35373854637145996,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 1,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.209,
+    "ring": false,
+    "arc": false
+   }
+  },
+  "crop|5": {
+   "n": 2435,
+   "continents": {
+    "Asia": {
+     "n": 1165,
+     "excess": 0.203,
+     "ring": false,
+     "arc": false,
+     "var": 0.469
+    },
+    "North America": {
+     "n": 1122,
+     "excess": 0.083,
+     "ring": false,
+     "arc": false,
+     "var": 0.357
+    }
+   },
+   "pairs": {
+    "Asia|North America": {
+     "angle": 48.84697341918945,
+     "agree": 0.40138739347457886,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 1,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.164,
+    "ring": false,
+    "arc": false,
+    "cdl_AMI_sector": 0.0959994719896981,
+    "cdl_AMI_kmeans": 0.12730112200759894,
+    "n_cdl": 1016
+   }
+  },
+  "crop|6": {
+   "n": 2469,
+   "continents": {
+    "Oceania": {
+     "n": 887,
+     "excess": 0.221,
+     "ring": false,
+     "arc": false,
+     "var": 0.407
+    },
+    "South America": {
+     "n": 1515,
+     "excess": 0.212,
+     "ring": false,
+     "arc": false,
+     "var": 0.367
+    }
+   },
+   "pairs": {
+    "Oceania|South America": {
+     "angle": 54.030391693115234,
+     "agree": 0.2507355213165283,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 1,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.28,
+    "ring": false,
+    "arc": false
+   }
+  },
+  "grass|0": {
+   "n": 19392,
+   "continents": {
+    "Asia": {
+     "n": 9765,
+     "excess": 0.297,
+     "ring": false,
+     "arc": false,
+     "var": 0.393
+    },
+    "Europe": {
+     "n": 2119,
+     "excess": 0.208,
+     "ring": false,
+     "arc": false,
+     "var": 0.458
+    },
+    "North America": {
+     "n": 7508,
+     "excess": 0.225,
+     "ring": false,
+     "arc": false,
+     "var": 0.365
+    }
+   },
+   "pairs": {
+    "Asia|Europe": {
+     "angle": 31.426969528198242,
+     "agree": 0.6384168863296509,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Asia|North America": {
+     "angle": 30.932483673095703,
+     "agree": 0.7514682412147522,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Europe|North America": {
+     "angle": 38.8046760559082,
+     "agree": 0.7027122974395752,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 3,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.187,
+    "ring": false,
+    "arc": false
+   }
+  },
+  "grass|1": {
+   "n": 5322,
+   "continents": {
+    "Asia": {
+     "n": 1975,
+     "excess": 0.259,
+     "ring": false,
+     "arc": false,
+     "var": 0.49
+    },
+    "Europe": {
+     "n": 646,
+     "excess": 0.095,
+     "ring": false,
+     "arc": false,
+     "var": 0.438
+    },
+    "North America": {
+     "n": 2701,
+     "excess": 0.208,
+     "ring": false,
+     "arc": false,
+     "var": 0.405
+    }
+   },
+   "pairs": {
+    "Asia|Europe": {
+     "angle": 35.82350158691406,
+     "agree": 0.4251417815685272,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Asia|North America": {
+     "angle": 75.44035339355469,
+     "agree": 0.39961177110671997,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Europe|North America": {
+     "angle": 44.09342956542969,
+     "agree": 0.40939128398895264,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 3,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.152,
+    "ring": false,
+    "arc": false
+   }
+  },
+  "grass|2": {
+   "n": 4081,
+   "continents": {
+    "Asia": {
+     "n": 2564,
+     "excess": 0.239,
+     "ring": false,
+     "arc": false,
+     "var": 0.502
+    },
+    "Europe": {
+     "n": 673,
+     "excess": 0.181,
+     "ring": false,
+     "arc": false,
+     "var": 0.53
+    },
+    "North America": {
+     "n": 844,
+     "excess": 0.231,
+     "ring": false,
+     "arc": false,
+     "var": 0.376
+    }
+   },
+   "pairs": {
+    "Asia|Europe": {
+     "angle": 29.23272705078125,
+     "agree": 0.4944462478160858,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Asia|North America": {
+     "angle": 40.4636344909668,
+     "agree": 0.5568952560424805,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Europe|North America": {
+     "angle": 44.60456466674805,
+     "agree": 0.5940977334976196,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 3,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.314,
+    "ring": true,
+    "arc": false
+   }
+  },
+  "grass|3": {
+   "n": 7068,
+   "continents": {
+    "Asia": {
+     "n": 4533,
+     "excess": 0.128,
+     "ring": false,
+     "arc": false,
+     "var": 0.552
+    },
+    "Europe": {
+     "n": 1058,
+     "excess": 0.368,
+     "ring": true,
+     "arc": false,
+     "var": 0.558
+    },
+    "North America": {
+     "n": 1477,
+     "excess": 0.201,
+     "ring": false,
+     "arc": false,
+     "var": 0.378
+    }
+   },
+   "pairs": {
+    "Asia|Europe": {
+     "angle": 31.718717575073242,
+     "agree": 0.47183677554130554,
+     "ring_a": false,
+     "ring_b": true,
+     "coherent": false
+    },
+    "Asia|North America": {
+     "angle": 45.39849853515625,
+     "agree": 0.6086286306381226,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Europe|North America": {
+     "angle": 39.97999954223633,
+     "agree": 0.44689640402793884,
+     "ring_a": true,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 3,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.226,
+    "ring": false,
+    "arc": false
+   }
+  },
+  "grass|4": {
+   "n": 8148,
+   "continents": {
+    "Asia": {
+     "n": 4096,
+     "excess": 0.226,
+     "ring": false,
+     "arc": false,
+     "var": 0.481
+    },
+    "Europe": {
+     "n": 1618,
+     "excess": 0.358,
+     "ring": true,
+     "arc": false,
+     "var": 0.559
+    },
+    "North America": {
+     "n": 2434,
+     "excess": 0.21,
+     "ring": false,
+     "arc": false,
+     "var": 0.35
+    }
+   },
+   "pairs": {
+    "Asia|Europe": {
+     "angle": 38.77102279663086,
+     "agree": 0.6229838132858276,
+     "ring_a": false,
+     "ring_b": true,
+     "coherent": false
+    },
+    "Asia|North America": {
+     "angle": 53.039024353027344,
+     "agree": 0.5787346363067627,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Europe|North America": {
+     "angle": 63.69881057739258,
+     "agree": 0.3746366798877716,
+     "ring_a": true,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 3,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.164,
+    "ring": false,
+    "arc": false
+   }
+  },
+  "grass|5": {
+   "n": 11076,
+   "continents": {
+    "Africa": {
+     "n": 2044,
+     "excess": 0.196,
+     "ring": false,
+     "arc": false,
+     "var": 0.621
+    },
+    "Asia": {
+     "n": 4979,
+     "excess": 0.201,
+     "ring": false,
+     "arc": false,
+     "var": 0.406
+    },
+    "Europe": {
+     "n": 2208,
+     "excess": 0.304,
+     "ring": true,
+     "arc": false,
+     "var": 0.389
+    },
+    "North America": {
+     "n": 1845,
+     "excess": 0.335,
+     "ring": true,
+     "arc": false,
+     "var": 0.374
+    }
+   },
+   "pairs": {
+    "Africa|Asia": {
+     "angle": 50.214393615722656,
+     "agree": 0.29822102189064026,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Africa|Europe": {
+     "angle": 69.48246002197266,
+     "agree": 0.2776104509830475,
+     "ring_a": false,
+     "ring_b": true,
+     "coherent": false
+    },
+    "Africa|North America": {
+     "angle": 65.2610855102539,
+     "agree": 0.43037348985671997,
+     "ring_a": false,
+     "ring_b": true,
+     "coherent": false
+    },
+    "Asia|Europe": {
+     "angle": 68.68791961669922,
+     "agree": 0.2597803771495819,
+     "ring_a": false,
+     "ring_b": true,
+     "coherent": false
+    },
+    "Asia|North America": {
+     "angle": 65.27835083007812,
+     "agree": 0.32070961594581604,
+     "ring_a": false,
+     "ring_b": true,
+     "coherent": false
+    },
+    "Europe|North America": {
+     "angle": 47.387184143066406,
+     "agree": 0.4685666263103485,
+     "ring_a": true,
+     "ring_b": true,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 6,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.188,
+    "ring": false,
+    "arc": false
+   }
+  },
+  "grass|6": {
+   "n": 9823,
+   "continents": {
+    "Africa": {
+     "n": 4590,
+     "excess": 0.338,
+     "ring": true,
+     "arc": false,
+     "var": 0.459
+    },
+    "Asia": {
+     "n": 1697,
+     "excess": 0.328,
+     "ring": true,
+     "arc": false,
+     "var": 0.315
+    },
+    "Europe": {
+     "n": 977,
+     "excess": 0.148,
+     "ring": false,
+     "arc": false,
+     "var": 0.448
+    },
+    "North America": {
+     "n": 1578,
+     "excess": 0.224,
+     "ring": false,
+     "arc": false,
+     "var": 0.38
+    },
+    "South America": {
+     "n": 979,
+     "excess": 0.08,
+     "ring": false,
+     "arc": false,
+     "var": 0.365
+    }
+   },
+   "pairs": {
+    "Africa|Asia": {
+     "angle": 51.740352630615234,
+     "agree": 0.4734390079975128,
+     "ring_a": true,
+     "ring_b": true,
+     "coherent": false
+    },
+    "Africa|Europe": {
+     "angle": 81.2196044921875,
+     "agree": 0.23612786829471588,
+     "ring_a": true,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Africa|North America": {
+     "angle": 72.07743072509766,
+     "agree": 0.3652894198894501,
+     "ring_a": true,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Africa|South America": {
+     "angle": 49.413936614990234,
+     "agree": 0.380693256855011,
+     "ring_a": true,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Asia|Europe": {
+     "angle": 85.79558563232422,
+     "agree": 0.20559732615947723,
+     "ring_a": true,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Asia|North America": {
+     "angle": 66.2404556274414,
+     "agree": 0.48190391063690186,
+     "ring_a": true,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Asia|South America": {
+     "angle": 44.19872283935547,
+     "agree": 0.28449746966362,
+     "ring_a": true,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Europe|North America": {
+     "angle": 73.87843322753906,
+     "agree": 0.20085909962654114,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Europe|South America": {
+     "angle": 85.37036895751953,
+     "agree": 0.23604784905910492,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "North America|South America": {
+     "angle": 52.46365737915039,
+     "agree": 0.3315581679344177,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 10,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.473,
+    "ring": true,
+    "arc": false
+   }
+  },
+  "grass|7": {
+   "n": 3080,
+   "continents": {
+    "Africa": {
+     "n": 1131,
+     "excess": 0.209,
+     "ring": false,
+     "arc": false,
+     "var": 0.43
+    },
+    "South America": {
+     "n": 1530,
+     "excess": 0.189,
+     "ring": false,
+     "arc": true,
+     "var": 0.378
+    }
+   },
+   "pairs": {
+    "Africa|South America": {
+     "angle": 61.925018310546875,
+     "agree": 0.3440210223197937,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 1,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.201,
+    "ring": false,
+    "arc": false
+   }
+  },
+  "grass|8": {
+   "n": 21801,
+   "continents": {
+    "Africa": {
+     "n": 5525,
+     "excess": 0.375,
+     "ring": true,
+     "arc": false,
+     "var": 0.405
+    },
+    "Oceania": {
+     "n": 9147,
+     "excess": 0.391,
+     "ring": true,
+     "arc": false,
+     "var": 0.569
+    },
+    "South America": {
+     "n": 7036,
+     "excess": 0.198,
+     "ring": false,
+     "arc": false,
+     "var": 0.483
+    }
+   },
+   "pairs": {
+    "Africa|Oceania": {
+     "angle": 38.311065673828125,
+     "agree": 0.44719845056533813,
+     "ring_a": true,
+     "ring_b": true,
+     "coherent": false
+    },
+    "Africa|South America": {
+     "angle": 42.31344223022461,
+     "agree": 0.623504638671875,
+     "ring_a": true,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Oceania|South America": {
+     "angle": 39.543907165527344,
+     "agree": 0.6957418918609619,
+     "ring_a": true,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 3,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.185,
+    "ring": false,
+    "arc": false
+   }
+  },
+  "bare|0": {
+   "n": 3763,
+   "continents": {
+    "Asia": {
+     "n": 2787,
+     "excess": 0.144,
+     "ring": false,
+     "arc": false,
+     "var": 0.359
+    },
+    "North America": {
+     "n": 845,
+     "excess": 0.132,
+     "ring": false,
+     "arc": false,
+     "var": 0.344
+    }
+   },
+   "pairs": {
+    "Asia|North America": {
+     "angle": 36.848236083984375,
+     "agree": 0.5513496398925781,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 1,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.094,
+    "ring": false,
+    "arc": false
+   }
+  },
+  "bare|1": {
+   "n": 12383,
+   "continents": {
+    "Africa": {
+     "n": 10781,
+     "excess": 0.139,
+     "ring": false,
+     "arc": false,
+     "var": 0.405
+    },
+    "Asia": {
+     "n": 1578,
+     "excess": 0.446,
+     "ring": true,
+     "arc": false,
+     "var": 0.439
+    }
+   },
+   "pairs": {
+    "Africa|Asia": {
+     "angle": 29.949403762817383,
+     "agree": 0.39814355969429016,
+     "ring_a": false,
+     "ring_b": true,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 1,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.144,
+    "ring": false,
+    "arc": false
+   }
+  },
+  "bare|2": {
+   "n": 3774,
+   "continents": {
+    "Asia": {
+     "n": 413,
+     "excess": 0.441,
+     "ring": true,
+     "arc": false,
+     "var": 0.455
+    },
+    "North America": {
+     "n": 3159,
+     "excess": 0.169,
+     "ring": false,
+     "arc": false,
+     "var": 0.438
+    }
+   },
+   "pairs": {
+    "Asia|North America": {
+     "angle": 45.87162399291992,
+     "agree": 0.7578107714653015,
+     "ring_a": true,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 1,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.107,
+    "ring": false,
+    "arc": false
+   }
+  },
+  "bare|3": {
+   "n": 2519,
+   "continents": {
+    "Africa": {
+     "n": 658,
+     "excess": 0.206,
+     "ring": false,
+     "arc": false,
+     "var": 0.396
+    },
+    "Oceania": {
+     "n": 918,
+     "excess": 0.152,
+     "ring": false,
+     "arc": false,
+     "var": 0.53
+    },
+    "South America": {
+     "n": 899,
+     "excess": 0.333,
+     "ring": true,
+     "arc": false,
+     "var": 0.378
+    }
+   },
+   "pairs": {
+    "Africa|Oceania": {
+     "angle": 37.632049560546875,
+     "agree": 0.7410562038421631,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    },
+    "Africa|South America": {
+     "angle": 36.99351501464844,
+     "agree": 0.5979316830635071,
+     "ring_a": false,
+     "ring_b": true,
+     "coherent": false
+    },
+    "Oceania|South America": {
+     "angle": 61.35995864868164,
+     "agree": 0.22650203108787537,
+     "ring_a": false,
+     "ring_b": true,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 3,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.317,
+    "ring": true,
+    "arc": false
+   }
+  },
+  "bare|5": {
+   "n": 3738,
+   "continents": {
+    "Asia": {
+     "n": 2944,
+     "excess": 0.355,
+     "ring": true,
+     "arc": false,
+     "var": 0.342
+    },
+    "Europe": {
+     "n": 559,
+     "excess": 0.197,
+     "ring": false,
+     "arc": false,
+     "var": 0.394
+    }
+   },
+   "pairs": {
+    "Asia|Europe": {
+     "angle": 52.14036178588867,
+     "agree": 0.6629432439804077,
+     "ring_a": true,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 1,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.195,
+    "ring": false,
+    "arc": false
+   }
+  },
+  "bare|6": {
+   "n": 2102,
+   "continents": {
+    "Asia": {
+     "n": 756,
+     "excess": 0.114,
+     "ring": false,
+     "arc": false,
+     "var": 0.41
+    },
+    "North America": {
+     "n": 1135,
+     "excess": 0.174,
+     "ring": false,
+     "arc": false,
+     "var": 0.37
+    }
+   },
+   "pairs": {
+    "Asia|North America": {
+     "angle": 21.123655319213867,
+     "agree": 0.5176689624786377,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 1,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.147,
+    "ring": false,
+    "arc": false
+   }
+  },
+  "bare|7": {
+   "n": 3255,
+   "continents": {
+    "Africa": {
+     "n": 2459,
+     "excess": 0.176,
+     "ring": false,
+     "arc": false,
+     "var": 0.366
+    },
+    "Asia": {
+     "n": 756,
+     "excess": 0.264,
+     "ring": false,
+     "arc": false,
+     "var": 0.358
+    }
+   },
+   "pairs": {
+    "Africa|Asia": {
+     "angle": 32.26348876953125,
+     "agree": 0.5825207829475403,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 1,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.171,
+    "ring": false,
+    "arc": false
+   }
+  },
+  "bare|8": {
+   "n": 10481,
+   "continents": {
+    "Africa": {
+     "n": 6801,
+     "excess": 0.088,
+     "ring": false,
+     "arc": false,
+     "var": 0.442
+    },
+    "Asia": {
+     "n": 3545,
+     "excess": 0.163,
+     "ring": false,
+     "arc": false,
+     "var": 0.43
+    }
+   },
+   "pairs": {
+    "Africa|Asia": {
+     "angle": 15.285901069641113,
+     "agree": 0.800703763961792,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": true
+    }
+   },
+   "coherent_pairs": 1,
+   "n_pairs": 1,
+   "coherent": true,
+   "pooled": {
+    "excess": 0.068,
+    "ring": false,
+    "arc": false
+   }
+  },
+  "bare|9": {
+   "n": 2222,
+   "continents": {
+    "Asia": {
+     "n": 1185,
+     "excess": 0.059,
+     "ring": false,
+     "arc": false,
+     "var": 0.358
+    },
+    "South America": {
+     "n": 1016,
+     "excess": 0.139,
+     "ring": false,
+     "arc": false,
+     "var": 0.314
+    }
+   },
+   "pairs": {
+    "Asia|South America": {
+     "angle": 70.04391479492188,
+     "agree": 0.2719646394252777,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 1,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.145,
+    "ring": false,
+    "arc": false
+   }
+  },
+  "bare|10": {
+   "n": 3904,
+   "continents": {
+    "Africa": {
+     "n": 1189,
+     "excess": 0.191,
+     "ring": false,
+     "arc": false,
+     "var": 0.338
+    },
+    "Asia": {
+     "n": 2317,
+     "excess": 0.212,
+     "ring": false,
+     "arc": false,
+     "var": 0.283
+    }
+   },
+   "pairs": {
+    "Africa|Asia": {
+     "angle": 37.65642166137695,
+     "agree": 0.6003999710083008,
+     "ring_a": false,
+     "ring_b": false,
+     "coherent": false
+    }
+   },
+   "coherent_pairs": 0,
+   "n_pairs": 1,
+   "coherent": false,
+   "pooled": {
+    "excess": 0.153,
+    "ring": false,
+    "arc": false
+   }
+  }
+ },
+ "summary": {
+  "tree": {
+   "cells": 8,
+   "coherent_cells": 0,
+   "pairs": 45,
+   "coherent_pairs": 4,
+   "angle_median": 49.66712951660156,
+   "agree_median": 0.4049338698387146,
+   "angle_le_30": 7,
+   "agree_ge_06": 10,
+   "local_rings": 4,
+   "local_frames": 30
+  },
+  "crop": {
+   "cells": 5,
+   "coherent_cells": 0,
+   "pairs": 7,
+   "coherent_pairs": 1,
+   "angle_median": 53.82844924926758,
+   "agree_median": 0.35373854637145996,
+   "angle_le_30": 1,
+   "agree_ge_06": 1,
+   "local_rings": 1,
+   "local_frames": 11
+  },
+  "grass": {
+   "cells": 9,
+   "coherent_cells": 0,
+   "pairs": 35,
+   "coherent_pairs": 0,
+   "angle_median": 49.413936614990234,
+   "agree_median": 0.43037348985671997,
+   "angle_le_30": 1,
+   "agree_ge_06": 7,
+   "local_rings": 8,
+   "local_frames": 29
+  },
+  "bare": {
+   "cells": 10,
+   "coherent_cells": 1,
+   "pairs": 12,
+   "coherent_pairs": 1,
+   "angle_median": 37.312782287597656,
+   "agree_median": 0.5902262330055237,
+   "angle_le_30": 3,
+   "agree_ge_06": 5,
+   "local_rings": 4,
+   "local_frames": 21
+  }
+ },
+ "regional": {
+  "crop": {
+   "continents": {
+    "Africa": {
+     "n": 4034,
+     "excess": 0.567,
+     "ring": true,
+     "arc": false,
+     "gap_deg": 40.0,
+     "var": 0.546,
+     "sector_median_lat": [
+      10.1,
+      9.5,
+      8.7,
+      1.1,
+      -3.1,
+      -15.9,
+      -25.1,
+      33.9,
+      32.9,
+      null,
+      13.9,
+      12.3
+     ],
+     "sector_dominant_group": [
+      [
+       0,
+       763,
+       "A",
+       0.79
+      ],
+      [
+       1,
+       178,
+       "A",
+       0.54
+      ],
+      [
+       2,
+       204,
+       "C",
+       0.61
+      ],
+      [
+       3,
+       85,
+       "C",
+       0.48
+      ],
+      [
+       4,
+       203,
+       "A",
+       0.76
+      ],
+      [
+       5,
+       995,
+       "C",
+       0.57
+      ],
+      [
+       6,
+       55,
+       "B",
+       0.47
+      ],
+      [
+       7,
+       108,
+       "C",
+       0.72
+      ],
+      [
+       8,
+       295,
+       "B",
+       0.81
+      ],
+      [
+       10,
+       181,
+       "B",
+       0.99
+      ],
+      [
+       11,
+       942,
+       "B",
+       0.64
+      ]
+     ],
+     "koppen_AMI_sector": 0.2477776164318869,
+     "koppen_AMI_kmeans": 0.31077116414423045
+    },
+    "Asia": {
+     "n": 12212,
+     "excess": 0.256,
+     "ring": false,
+     "arc": true,
+     "gap_deg": 70.0,
+     "var": 0.411
+    },
+    "Europe": {
+     "n": 6900,
+     "excess": 0.086,
+     "ring": false,
+     "arc": false,
+     "gap_deg": 0.0,
+     "var": 0.424
+    },
+    "North America": {
+     "n": 4819,
+     "excess": 0.518,
+     "ring": true,
+     "arc": false,
+     "gap_deg": 0.0,
+     "var": 0.374,
+     "sector_median_lat": [
+      41.3,
+      41.5,
+      40.7,
+      44.1,
+      47.5,
+      51.3,
+      49.9,
+      46.7,
+      39.9,
+      34.2,
+      31.3,
+      37.3
+     ],
+     "sector_dominant_group": [
+      [
+       0,
+       716,
+       "D",
+       0.9
+      ],
+      [
+       1,
+       335,
+       "D",
+       0.77
+      ],
+      [
+       2,
+       472,
+       "D",
+       0.88
+      ],
+      [
+       3,
+       334,
+       "D",
+       0.98
+      ],
+      [
+       4,
+       119,
+       "D",
+       0.95
+      ],
+      [
+       5,
+       710,
+       "D",
+       0.95
+      ],
+      [
+       6,
+       517,
+       "D",
+       0.62
+      ],
+      [
+       7,
+       226,
+       "B",
+       0.72
+      ],
+      [
+       8,
+       308,
+       "B",
+       0.53
+      ],
+      [
+       9,
+       537,
+       "B",
+       0.56
+      ],
+      [
+       10,
+       302,
+       "B",
+       0.43
+      ],
+      [
+       11,
+       240,
+       "C",
+       0.54
+      ]
+     ],
+     "koppen_AMI_sector": 0.21101544753739418,
+     "koppen_AMI_kmeans": 0.19812842318966778,
+     "cdl_AMI_sector": 0.2504174493443635,
+     "cdl_AMI_kmeans": 0.42415566542879063,
+     "n_cdl": 3042
+    },
+    "Oceania": {
+     "n": 899,
+     "excess": 0.227,
+     "ring": false,
+     "arc": false,
+     "gap_deg": 0.0,
+     "var": 0.416
+    },
+    "South America": {
+     "n": 3076,
+     "excess": 0.183,
+     "ring": false,
+     "arc": false,
+     "gap_deg": 40.0,
+     "var": 0.464
+    }
+   },
+   "locking": [
+    "Africa",
+    "North America"
+   ],
+   "pairs": {
+    "Africa|North America": {
+     "angle": 70.56990814208984,
+     "agree": 0.1265697479248047
+    }
+   }
+  },
+  "bare": {
+   "continents": {
+    "Africa": {
+     "n": 22081,
+     "excess": 0.121,
+     "ring": false,
+     "arc": false,
+     "gap_deg": 0.0,
+     "var": 0.484
+    },
+    "Asia": {
+     "n": 23730,
+     "excess": 0.478,
+     "ring": true,
+     "arc": false,
+     "gap_deg": 0.0,
+     "var": 0.383,
+     "sector_median_lat": [
+      40.7,
+      31.3,
+      25.5,
+      27.3,
+      27.7,
+      26.3,
+      30.1,
+      38.9,
+      37.1,
+      37.7,
+      43.1,
+      40.5
+     ],
+     "sector_dominant_group": [
+      [
+       0,
+       1189,
+       "B",
+       1.0
+      ],
+      [
+       1,
+       1519,
+       "B",
+       1.0
+      ],
+      [
+       2,
+       4500,
+       "B",
+       1.0
+      ],
+      [
+       3,
+       1568,
+       "B",
+       0.99
+      ],
+      [
+       4,
+       952,
+       "B",
+       0.99
+      ],
+      [
+       5,
+       1813,
+       "B",
+       0.98
+      ],
+      [
+       6,
+       1593,
+       "B",
+       0.86
+      ],
+      [
+       7,
+       2075,
+       "E",
+       0.53
+      ],
+      [
+       8,
+       2251,
+       "B",
+       0.6
+      ],
+      [
+       9,
+       2215,
+       "B",
+       0.82
+      ],
+      [
+       10,
+       1849,
+       "B",
+       0.99
+      ],
+      [
+       11,
+       2168,
+       "B",
+       1.0
+      ]
+     ],
+     "koppen_AMI_sector": 0.13458502142223427,
+     "koppen_AMI_kmeans": 0.18202227534428533
+    },
+    "Europe": {
+     "n": 955,
+     "excess": 0.183,
+     "ring": false,
+     "arc": true,
+     "gap_deg": 90.0,
+     "var": 0.602
+    },
+    "North America": {
+     "n": 5627,
+     "excess": 0.332,
+     "ring": true,
+     "arc": true,
+     "gap_deg": 80.0,
+     "var": 0.456,
+     "sector_median_lat": [
+      34.1,
+      36.9,
+      44.9,
+      56.1,
+      64.5,
+      72.5,
+      71.5,
+      71.1,
+      73.5,
+      76.1,
+      null,
+      null
+     ],
+     "sector_dominant_group": [
+      [
+       0,
+       976,
+       "B",
+       0.99
+      ],
+      [
+       1,
+       382,
+       "B",
+       0.9
+      ],
+      [
+       2,
+       92,
+       "E",
+       0.41
+      ],
+      [
+       3,
+       285,
+       "E",
+       0.73
+      ],
+      [
+       4,
+       563,
+       "E",
+       0.94
+      ],
+      [
+       5,
+       474,
+       "E",
+       0.97
+      ],
+      [
+       6,
+       688,
+       "E",
+       1.0
+      ],
+      [
+       7,
+       942,
+       "E",
+       0.96
+      ],
+      [
+       8,
+       1052,
+       "E",
+       0.99
+      ],
+      [
+       9,
+       40,
+       "E",
+       0.95
+      ]
+     ],
+     "koppen_AMI_sector": 0.40239551330807655,
+     "koppen_AMI_kmeans": 0.3724270885845367
+    },
+    "Oceania": {
+     "n": 949,
+     "excess": 0.183,
+     "ring": false,
+     "arc": false,
+     "gap_deg": 0.0,
+     "var": 0.519
+    },
+    "South America": {
+     "n": 2255,
+     "excess": 0.211,
+     "ring": false,
+     "arc": false,
+     "gap_deg": 0.0,
+     "var": 0.361
+    }
+   },
+   "locking": [
+    "Asia",
+    "North America"
+   ],
+   "pairs": {
+    "Asia|North America": {
+     "angle": 58.03036880493164,
+     "agree": 0.2792094349861145
+    }
+   }
+  }
+ }
+}

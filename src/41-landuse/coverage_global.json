@@ -1,0 +1,346 @@
+{
+ "tree|North America": {
+  "n_tr": 98738,
+  "n_te": 25147,
+  "median_nearest_cos": 0.8909885883331299,
+  "frac_within_10nn": 0.1451,
+  "r10_cos": 0.9556797742843628,
+  "support": "in"
+ },
+ "tree|South America": {
+  "n_tr": 105254,
+  "n_te": 18631,
+  "median_nearest_cos": 0.8847050666809082,
+  "frac_within_10nn": 0.0209,
+  "r10_cos": 0.9483469724655151,
+  "support": "OUT"
+ },
+ "tree|Europe": {
+  "n_tr": 107755,
+  "n_te": 16130,
+  "median_nearest_cos": 0.91595858335495,
+  "frac_within_10nn": 0.3544,
+  "r10_cos": 0.9481044411659241,
+  "support": "in"
+ },
+ "tree|Africa": {
+  "n_tr": 111584,
+  "n_te": 12301,
+  "median_nearest_cos": 0.8519163131713867,
+  "frac_within_10nn": 0.0055,
+  "r10_cos": 0.9499906301498413,
+  "support": "OUT"
+ },
+ "tree|Asia": {
+  "n_tr": 77740,
+  "n_te": 46145,
+  "median_nearest_cos": 0.9371012449264526,
+  "frac_within_10nn": 0.4603,
+  "r10_cos": 0.9453102946281433,
+  "support": "in"
+ },
+ "tree|Oceania": {
+  "n_tr": 118354,
+  "n_te": 5531,
+  "median_nearest_cos": 0.8648586869239807,
+  "frac_within_10nn": 0.03489423250768396,
+  "r10_cos": 0.9498081207275391,
+  "support": "OUT"
+ },
+ "grass|North America": {
+  "n_tr": 71415,
+  "n_te": 18582,
+  "median_nearest_cos": 0.8892521858215332,
+  "frac_within_10nn": 0.3472,
+  "r10_cos": 0.9422481060028076,
+  "support": "in"
+ },
+ "grass|South America": {
+  "n_tr": 80445,
+  "n_te": 9552,
+  "median_nearest_cos": 0.8365215063095093,
+  "frac_within_10nn": 0.0036641541038525964,
+  "r10_cos": 0.9425074458122253,
+  "support": "OUT"
+ },
+ "grass|Europe": {
+  "n_tr": 80671,
+  "n_te": 9326,
+  "median_nearest_cos": 0.8869754672050476,
+  "frac_within_10nn": 0.31889341625562945,
+  "r10_cos": 0.9388285875320435,
+  "support": "in"
+ },
+ "grass|Africa": {
+  "n_tr": 76707,
+  "n_te": 13290,
+  "median_nearest_cos": 0.8257418274879456,
+  "frac_within_10nn": 0.009,
+  "r10_cos": 0.9389406442642212,
+  "support": "OUT"
+ },
+ "grass|Asia": {
+  "n_tr": 60123,
+  "n_te": 29874,
+  "median_nearest_cos": 0.893675684928894,
+  "frac_within_10nn": 0.4041,
+  "r10_cos": 0.9376815557479858,
+  "support": "in"
+ },
+ "grass|Oceania": {
+  "n_tr": 80624,
+  "n_te": 9373,
+  "median_nearest_cos": 0.8877172470092773,
+  "frac_within_10nn": 0.030299797290088554,
+  "r10_cos": 0.9319196939468384,
+  "support": "OUT"
+ },
+ "bare|North America": {
+  "n_tr": 49970,
+  "n_te": 5627,
+  "median_nearest_cos": 0.9208083152770996,
+  "frac_within_10nn": 0.10876132930513595,
+  "r10_cos": 0.9616596698760986,
+  "support": "in"
+ },
+ "bare|South America": {
+  "n_tr": 53342,
+  "n_te": 2255,
+  "median_nearest_cos": 0.7712811231613159,
+  "frac_within_10nn": 0.0,
+  "r10_cos": 0.9620283842086792,
+  "support": "OUT"
+ },
+ "bare|Europe": {
+  "n_tr": 54642,
+  "n_te": 955,
+  "median_nearest_cos": 0.9489631056785583,
+  "frac_within_10nn": 0.38952879581151834,
+  "r10_cos": 0.9596234560012817,
+  "support": "in"
+ },
+ "bare|Africa": {
+  "n_tr": 33516,
+  "n_te": 22081,
+  "median_nearest_cos": 0.9480971693992615,
+  "frac_within_10nn": 0.5403,
+  "r10_cos": 0.9457532167434692,
+  "support": "in"
+ },
+ "bare|Asia": {
+  "n_tr": 31867,
+  "n_te": 23730,
+  "median_nearest_cos": 0.870468020439148,
+  "frac_within_10nn": 0.0198,
+  "r10_cos": 0.9760335683822632,
+  "support": "OUT"
+ },
+ "bare|Oceania": {
+  "n_tr": 54648,
+  "n_te": 949,
+  "median_nearest_cos": 0.8714701533317566,
+  "frac_within_10nn": 0.001053740779768177,
+  "r10_cos": 0.959510862827301,
+  "support": "OUT"
+ },
+ "water|North America": {
+  "n_tr": 29966,
+  "n_te": 16879,
+  "median_nearest_cos": 0.9768892526626587,
+  "frac_within_10nn": 0.0334,
+  "r10_cos": 0.9941973686218262,
+  "support": "OUT"
+ },
+ "water|South America": {
+  "n_tr": 43891,
+  "n_te": 2954,
+  "median_nearest_cos": 0.98160719871521,
+  "frac_within_10nn": 0.31990521327014215,
+  "r10_cos": 0.989737868309021,
+  "support": "in"
+ },
+ "water|Europe": {
+  "n_tr": 40062,
+  "n_te": 6783,
+  "median_nearest_cos": 0.9864541292190552,
+  "frac_within_10nn": 0.40144478844169246,
+  "r10_cos": 0.9894617199897766,
+  "support": "in"
+ },
+ "water|Africa": {
+  "n_tr": 44327,
+  "n_te": 2518,
+  "median_nearest_cos": 0.9858707785606384,
+  "frac_within_10nn": 0.37132644956314537,
+  "r10_cos": 0.9897575974464417,
+  "support": "in"
+ },
+ "water|Asia": {
+  "n_tr": 32642,
+  "n_te": 14203,
+  "median_nearest_cos": 0.9869905114173889,
+  "frac_within_10nn": 0.3383,
+  "r10_cos": 0.9902513027191162,
+  "support": "in"
+ },
+ "water|Oceania": {
+  "n_tr": 43337,
+  "n_te": 3508,
+  "median_nearest_cos": 0.990275502204895,
+  "frac_within_10nn": 0.5547320410490307,
+  "r10_cos": 0.9895418286323547,
+  "support": "in"
+ },
+ "crop|North America": {
+  "n_tr": 27121,
+  "n_te": 4819,
+  "median_nearest_cos": 0.8082586526870728,
+  "frac_within_10nn": 0.004150238638721726,
+  "r10_cos": 0.9371272325515747,
+  "support": "OUT"
+ },
+ "crop|South America": {
+  "n_tr": 28864,
+  "n_te": 3076,
+  "median_nearest_cos": 0.8696233034133911,
+  "frac_within_10nn": 0.017230169050715213,
+  "r10_cos": 0.9275755882263184,
+  "support": "OUT"
+ },
+ "crop|Europe": {
+  "n_tr": 25040,
+  "n_te": 6900,
+  "median_nearest_cos": 0.8386090993881226,
+  "frac_within_10nn": 0.10782608695652174,
+  "r10_cos": 0.9340589046478271,
+  "support": "in"
+ },
+ "crop|Africa": {
+  "n_tr": 27906,
+  "n_te": 4034,
+  "median_nearest_cos": 0.8477678894996643,
+  "frac_within_10nn": 0.019583539910758552,
+  "r10_cos": 0.934008002281189,
+  "support": "OUT"
+ },
+ "crop|Asia": {
+  "n_tr": 19728,
+  "n_te": 12212,
+  "median_nearest_cos": 0.79167640209198,
+  "frac_within_10nn": 0.116,
+  "r10_cos": 0.934008002281189,
+  "support": "in"
+ },
+ "crop|Oceania": {
+  "n_tr": 31041,
+  "n_te": 899,
+  "median_nearest_cos": 0.909115195274353,
+  "frac_within_10nn": 0.16240266963292546,
+  "r10_cos": 0.9346578121185303,
+  "support": "in"
+ },
+ "shrub|North America": {
+  "n_tr": 19237,
+  "n_te": 4147,
+  "median_nearest_cos": 0.7865925431251526,
+  "frac_within_10nn": 0.0829515312273933,
+  "r10_cos": 0.9644947052001953,
+  "support": "OUT"
+ },
+ "shrub|South America": {
+  "n_tr": 19721,
+  "n_te": 3663,
+  "median_nearest_cos": 0.8686519265174866,
+  "frac_within_10nn": 0.15752115752115753,
+  "r10_cos": 0.9156893491744995,
+  "support": "in"
+ },
+ "shrub|Africa": {
+  "n_tr": 13047,
+  "n_te": 10337,
+  "median_nearest_cos": 0.8445792198181152,
+  "frac_within_10nn": 0.1033,
+  "r10_cos": 0.9219248294830322,
+  "support": "in"
+ },
+ "shrub|Asia": {
+  "n_tr": 21492,
+  "n_te": 1892,
+  "median_nearest_cos": 0.8673815727233887,
+  "frac_within_10nn": 0.321353065539112,
+  "r10_cos": 0.9214380979537964,
+  "support": "in"
+ },
+ "shrub|Oceania": {
+  "n_tr": 20304,
+  "n_te": 3080,
+  "median_nearest_cos": 0.9094882011413574,
+  "frac_within_10nn": 0.3155844155844156,
+  "r10_cos": 0.9218889474868774,
+  "support": "in"
+ },
+ "built|North America": {
+  "n_tr": 2115,
+  "n_te": 408,
+  "median_nearest_cos": 0.7611473202705383,
+  "frac_within_10nn": 0.14705882352941177,
+  "r10_cos": 0.8362801671028137,
+  "support": "in"
+ },
+ "built|Europe": {
+  "n_tr": 1992,
+  "n_te": 531,
+  "median_nearest_cos": 0.7820332646369934,
+  "frac_within_10nn": 0.2843691148775895,
+  "r10_cos": 0.8214954137802124,
+  "support": "in"
+ },
+ "built|Asia": {
+  "n_tr": 1341,
+  "n_te": 1182,
+  "median_nearest_cos": 0.7612661719322205,
+  "frac_within_10nn": 0.22673434856175972,
+  "r10_cos": 0.8083609342575073,
+  "support": "in"
+ },
+ "wetland|North America": {
+  "n_tr": 7292,
+  "n_te": 1772,
+  "median_nearest_cos": 0.9713684320449829,
+  "frac_within_10nn": 0.17099322799097066,
+  "r10_cos": 0.9840271472930908,
+  "support": "in"
+ },
+ "wetland|South America": {
+  "n_tr": 8547,
+  "n_te": 517,
+  "median_nearest_cos": 0.819425642490387,
+  "frac_within_10nn": 0.0,
+  "r10_cos": 0.9805699586868286,
+  "support": "OUT"
+ },
+ "wetland|Europe": {
+  "n_tr": 8103,
+  "n_te": 961,
+  "median_nearest_cos": 0.9633761048316956,
+  "frac_within_10nn": 0.2060353798126951,
+  "r10_cos": 0.9825147390365601,
+  "support": "in"
+ },
+ "wetland|Africa": {
+  "n_tr": 8583,
+  "n_te": 481,
+  "median_nearest_cos": 0.6994457244873047,
+  "frac_within_10nn": 0.0,
+  "r10_cos": 0.9813953638076782,
+  "support": "OUT"
+ },
+ "wetland|Asia": {
+  "n_tr": 3824,
+  "n_te": 5240,
+  "median_nearest_cos": 0.9799884557723999,
+  "frac_within_10nn": 0.8379770992366412,
+  "r10_cos": 0.963420033454895,
+  "support": "in"
+ }
+}

@@ -1,5 +1,5 @@
 {
- "generated": "8 December 2026",
+ "generated": "11 December 2026",
  "rows": [
   {
    "id": "00:X1",
@@ -885,9 +885,9 @@
    "label": "X1",
    "key": "p29026",
    "tag": "T",
-   "lean_name": "one_can_always_continue",
-   "predicate": "\\textbf{``One can always continue''} is derived, not posited: in a buffered finite frame every act on a reachable object succeeds and no enumeration below the horizon is exhausted (C8), while no check witnesses an end (C6, C7). Rests on C2, C6--C8.",
-   "source": "Prop.~\\ref{prop:illusion}\\newline \\pywit{formation}{p29026}{X1}, \\leanwit{FrcCore}{p29026}{X1} \\lean{FRC.Formation.illusion, FRC.Formation.no\\_unique\\_invariant, FRC.Formation.no\\_preimage\\_in\\_minimal}",
+   "lean_name": "no_presented_act_fails",
+   "predicate": "\\textbf{No act on a presented stage fails:} in a buffer frame of $D\\ge s^{K+1}$ rounds an agent whose records present one object each presents fewer than $s^{K+1}$ stages of the chain from a seed (C11), and the act on each presented stage yields a fresh object one level up (C8). Rests on C8, C11.",
+   "source": "Prop.~\\ref{prop:illusion}\\newline \\pywit{formation}{p29026}{X1}, \\leanwit{FrcCore}{p29026}{X1} \\lean{FRC.Formation.presented\\_acts\\_succeed, FRC.Formation.reach\\_lt}",
    "master": [],
    "restated": [],
    "witnessed": false,
@@ -900,7 +900,7 @@
    "key": "p29027",
    "tag": "T",
    "lean_name": "finite_ontology_loses_nothing",
-   "predicate": "\\textbf{The finite ontology loses no proof practice:} induction is a theorem of every finite frame (B6) and every executed verification is a bounded instance (E2). Rests on B6, E2.",
+   "predicate": "\\textbf{The finite ontology keeps the proof practice of bounded instances:} induction is a theorem of every finite initial segment (B6), and a bounded sentence keeps its standard value in every frame that contains the values of its evaluation (E2). Rests on B6, E2.",
    "source": "Lemma~\\ref{lem:innocence}; Prop.~\\ref{prop:conservativeness}\\newline \\pywit{formation}{p29027}{X2}, \\leanwit{FrcCore}{p29027}{X2} \\lean{FRC.Formation.finite\\_induction, FRC.Logic.stable}",
    "master": [],
    "restated": [],

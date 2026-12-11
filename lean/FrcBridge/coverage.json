@@ -803,6 +803,27 @@
    "note": "20 October 2026 (25-gödel's migration): A4's key states the observer as a part (observer_part, complete_needs_whole, translation_torsor); 25:D3's key the aliasing of a reading into fewer states (FRC.Reach.alias_fibre, alias_two, alias_outside), which refines the clause the bridge A5_25D1 carries through 25:D1; no clause is conjoined by both"
   },
   {
+   "master": "A10",
+   "paper": "24:C6",
+   "status": "no shared clause",
+   "lean": null,
+   "note": "9 December 2026 (24-kurepa's site sync): A10's key is the ideal criterion on the shell ring (FRC.Shell.Prime.isPrime_iff_complete: a count is prime exactly when every nonzero ideal of its residues is the whole ring); 24:C6's key is the walk criterion on the residues of naturals (prime_iff_single_cycles, prime_walk_single_cycle, subgroup_iff_split, prime_iff_parts, prime_walk), no clause in common. The two criteria state the primality of the same count, by ideals and by walks; a bridge needs a theorem that reads a walk's cycle as an ideal"
+  },
+  {
+   "master": "A14",
+   "paper": "24:C6",
+   "status": "shared theorem",
+   "lean": "FRC.Kurepa.prime_iff_single_cycles",
+   "note": "9 December 2026 (24-kurepa's site sync): both keys conjoin prime_iff_single_cycles and prime_walk_single_cycle; 24:C6's key adds subgroup_iff_split, prime_iff_parts and prime_walk"
+  },
+  {
+   "master": "A16",
+   "paper": "24:G7",
+   "status": "shared theorem",
+   "lean": "FRC.Kurepa.prime_frame",
+   "note": "9 December 2026 (24-kurepa, the rows on prime residues and prime cardinalities): one key (p24065): the master's A16 and the paper's G7 conjoin the same theorem, prime_frame; the paper's cell names it, not the key"
+  },
+  {
    "master": "Z1",
    "paper": "25:C2",
    "status": "shared theorem",

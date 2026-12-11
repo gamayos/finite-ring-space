@@ -1,0 +1,48 @@
+{
+ "N": 237133,
+ "primes": [
+  13,
+  17,
+  29,
+  37
+ ],
+ "branching": [
+  11,
+  12,
+  12,
+  32
+ ],
+ "admissible": 50688,
+ "nodes_with_register": 414531,
+ "nodes_without": 330,
+ "occupied_states": 9122,
+ "occupied_fraction": 0.1799636994949495,
+ "per_class_states": {
+  "tree": 1024,
+  "shrub": 833,
+  "grass": 996,
+  "crop": 736,
+  "built": 448,
+  "bare": 1263,
+  "snow": 1150,
+  "water": 1060,
+  "wetland": 429,
+  "moss": 1183
+ },
+ "r_max": 237023,
+ "bits": 18,
+ "crt_basis": [
+  127687,
+  27898,
+  228956,
+  89726
+ ],
+ "checks": {
+  "decode_exact": true,
+  "bijective": true,
+  "spare_never_emitted": true,
+  "generator_steps_all_digits": true,
+  "tail_step_order": 37,
+  "positional_decode_and_carry": true
+ }
+}

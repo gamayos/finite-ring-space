@@ -1,0 +1,577 @@
+{
+ "n_crop": 31940,
+ "frames": {
+  "record (top plane; level unordered)": {
+   "info": {
+    "excess": null,
+    "ring": false
+   },
+   "n": 31940,
+   "i": {
+    "maize": {
+     "north": {
+      "n": 26568,
+      "rho": 0.3738533611968171,
+      "abs_rho": 0.3738533611968171,
+      "null99": 0.08914834608769168,
+      "p": 0.0,
+      "blocks": 1476
+     },
+     "south": {
+      "n": 5329,
+      "rho": 0.029490117979158733,
+      "abs_rho": 0.029490117979158733,
+      "null99": 0.15263612943513802,
+      "p": 0.62,
+      "blocks": 436
+     },
+     "pooled": {
+      "n": 31897,
+      "rho": 0.22408088482899854,
+      "abs_rho": 0.22408088482899854,
+      "null99": 0.0900156467937039,
+      "p": 0.0,
+      "blocks": 1912
+     }
+    },
+    "wheat (spring)": {
+     "north": {
+      "n": 26541,
+      "rho": 0.4359234814835858,
+      "abs_rho": 0.4359234814835858,
+      "null99": 0.09543291078283589,
+      "p": 0.0,
+      "blocks": 1473
+     },
+     "south": {
+      "n": 5321,
+      "rho": -0.2769658670858636,
+      "abs_rho": 0.2769658670858636,
+      "null99": 0.1370826243851556,
+      "p": 0.0,
+      "blocks": 435
+     },
+     "pooled": {
+      "n": 31862,
+      "rho": 0.49382770356316386,
+      "abs_rho": 0.49382770356316386,
+      "null99": 0.0896033379140188,
+      "p": 0.0,
+      "blocks": 1908
+     }
+    },
+    "rice": {
+     "north": {
+      "n": 26580,
+      "rho": 0.5144838507264415,
+      "abs_rho": 0.5144838507264415,
+      "null99": 0.09860837939289556,
+      "p": 0.0,
+      "blocks": 1479
+     },
+     "south": {
+      "n": 5328,
+      "rho": 0.17191249524253005,
+      "abs_rho": 0.17191249524253005,
+      "null99": 0.1343887113108044,
+      "p": 0.0,
+      "blocks": 436
+     },
+     "pooled": {
+      "n": 31908,
+      "rho": 0.26558275414233956,
+      "abs_rho": 0.26558275414233956,
+      "null99": 0.08837841461204252,
+      "p": 0.0,
+      "blocks": 1915
+     }
+    },
+    "all 25 calendars (circular mean)": {
+     "north": {
+      "n": 26608,
+      "rho": 0.5316725974025689,
+      "abs_rho": 0.5316725974025689,
+      "null99": 0.09855960367436921,
+      "p": 0.0,
+      "blocks": 1480
+     },
+     "south": {
+      "n": 5330,
+      "rho": 0.34504391970575443,
+      "abs_rho": 0.34504391970575443,
+      "null99": 0.13835259320731738,
+      "p": 0.0,
+      "blocks": 436
+     },
+     "pooled": {
+      "n": 31938,
+      "rho": 0.13233983238200775,
+      "abs_rho": 0.13233983238200775,
+      "null99": 0.0762272922457113,
+      "p": 0.0,
+      "blocks": 1916
+     }
+    }
+   },
+   "ii": {
+    "bins": {
+     "0-5|k3": {
+      "n_north": 55,
+      "n_south": 172,
+      "delta_deg": 50.2,
+      "to_pi": 129.8,
+      "to_0": 50.2
+     },
+     "5-10|k3": {
+      "n_north": 571,
+      "n_south": 188,
+      "delta_deg": 101.4,
+      "to_pi": 78.6,
+      "to_0": 101.4
+     },
+     "10-15|k3": {
+      "n_north": 919,
+      "n_south": 390,
+      "delta_deg": 107.6,
+      "to_pi": 72.4,
+      "to_0": 107.6
+     },
+     "10-15|k12": {
+      "n_north": 70,
+      "n_south": 66,
+      "delta_deg": 90.2,
+      "to_pi": 89.8,
+      "to_0": 90.2
+     },
+     "15-20|k3": {
+      "n_north": 718,
+      "n_south": 468,
+      "delta_deg": 109.9,
+      "to_pi": 70.1,
+      "to_0": 109.9
+     },
+     "20-25|k3": {
+      "n_north": 803,
+      "n_south": 256,
+      "delta_deg": 111.3,
+      "to_pi": 68.7,
+      "to_0": 111.3
+     },
+     "20-25|k6": {
+      "n_north": 326,
+      "n_south": 111,
+      "delta_deg": 104.2,
+      "to_pi": 75.8,
+      "to_0": 104.2
+     },
+     "20-25|k11": {
+      "n_north": 432,
+      "n_south": 67,
+      "delta_deg": 109.8,
+      "to_pi": 70.2,
+      "to_0": 109.8
+     },
+     "20-25|k14": {
+      "n_north": 48,
+      "n_south": 171,
+      "delta_deg": 115.4,
+      "to_pi": 64.6,
+      "to_0": 115.4
+     },
+     "25-30|k6": {
+      "n_north": 354,
+      "n_south": 175,
+      "delta_deg": 88.8,
+      "to_pi": 91.2,
+      "to_0": 88.8
+     },
+     "25-30|k11": {
+      "n_north": 702,
+      "n_south": 58,
+      "delta_deg": 107.4,
+      "to_pi": 72.6,
+      "to_0": 107.4
+     },
+     "25-30|k12": {
+      "n_north": 57,
+      "n_south": 105,
+      "delta_deg": 105.5,
+      "to_pi": 74.5,
+      "to_0": 105.5
+     },
+     "25-30|k14": {
+      "n_north": 265,
+      "n_south": 323,
+      "delta_deg": 109.4,
+      "to_pi": 70.6,
+      "to_0": 109.4
+     },
+     "30-35|k6": {
+      "n_north": 241,
+      "n_south": 78,
+      "delta_deg": 46.9,
+      "to_pi": 133.1,
+      "to_0": 46.9
+     },
+     "30-35|k7": {
+      "n_north": 197,
+      "n_south": 321,
+      "delta_deg": -3.8,
+      "to_pi": 176.2,
+      "to_0": 3.8
+     },
+     "30-35|k8": {
+      "n_north": 134,
+      "n_south": 105,
+      "delta_deg": -30.1,
+      "to_pi": 149.9,
+      "to_0": 30.1
+     },
+     "30-35|k11": {
+      "n_north": 369,
+      "n_south": 62,
+      "delta_deg": 124.0,
+      "to_pi": 56.0,
+      "to_0": 124.0
+     },
+     "30-35|k14": {
+      "n_north": 521,
+      "n_south": 597,
+      "delta_deg": 115.1,
+      "to_pi": 64.9,
+      "to_0": 115.1
+     },
+     "35-40|k7": {
+      "n_north": 1043,
+      "n_south": 182,
+      "delta_deg": -106.4,
+      "to_pi": 73.6,
+      "to_0": 106.4
+     },
+     "35-40|k14": {
+      "n_north": 286,
+      "n_south": 285,
+      "delta_deg": -95.5,
+      "to_pi": 84.5,
+      "to_0": 95.5
+     }
+    },
+    "populated": 20,
+    "within_45_of_pi": 0,
+    "within_45_of_0": 2,
+    "pass_ii": false
+   }
+  },
+  "regional Africa": {
+   "info": {
+    "excess": 0.567,
+    "ring": true
+   },
+   "n": 4034,
+   "i": {
+    "maize": {
+     "north": {
+      "n": 2771,
+      "rho": -0.06582444735846442,
+      "abs_rho": 0.06582444735846442,
+      "null99": 0.23481215925688684,
+      "p": 0.492,
+      "blocks": 188
+     },
+     "south": {
+      "n": 1261,
+      "rho": -0.4248393119200926,
+      "abs_rho": 0.4248393119200926,
+      "null99": 0.258593394312488,
+      "p": 0.0,
+      "blocks": 141
+     },
+     "pooled": {
+      "n": 4032,
+      "rho": -0.47097783326731774,
+      "abs_rho": 0.47097783326731774,
+      "null99": 0.2015219362489822,
+      "p": 0.0,
+      "blocks": 329
+     }
+    },
+    "wheat (spring)": {
+     "north": {
+      "n": 2771,
+      "rho": 0.2025720428172084,
+      "abs_rho": 0.2025720428172084,
+      "null99": 0.24119881273310184,
+      "p": 0.03,
+      "blocks": 188
+     },
+     "south": {
+      "n": 1259,
+      "rho": -0.5429203100582184,
+      "abs_rho": 0.5429203100582184,
+      "null99": 0.2583169253728033,
+      "p": 0.0,
+      "blocks": 140
+     },
+     "pooled": {
+      "n": 4030,
+      "rho": -0.4031965676168301,
+      "abs_rho": 0.4031965676168301,
+      "null99": 0.20620226399508237,
+      "p": 0.0,
+      "blocks": 328
+     }
+    },
+    "rice": {
+     "north": {
+      "n": 2771,
+      "rho": 0.3206849935558426,
+      "abs_rho": 0.3206849935558426,
+      "null99": 0.24309457480967214,
+      "p": 0.002,
+      "blocks": 188
+     },
+     "south": {
+      "n": 1261,
+      "rho": -0.6855498405403991,
+      "abs_rho": 0.6855498405403991,
+      "null99": 0.28464922583686314,
+      "p": 0.0,
+      "blocks": 141
+     },
+     "pooled": {
+      "n": 4032,
+      "rho": 0.29254044724752515,
+      "abs_rho": 0.29254044724752515,
+      "null99": 0.18030332830455528,
+      "p": 0.0,
+      "blocks": 329
+     }
+    },
+    "all 25 calendars (circular mean)": {
+     "north": {
+      "n": 2773,
+      "rho": 0.14998016862476532,
+      "abs_rho": 0.14998016862476532,
+      "null99": 0.2176596501721764,
+      "p": 0.102,
+      "blocks": 188
+     },
+     "south": {
+      "n": 1261,
+      "rho": -0.6096021594355184,
+      "abs_rho": 0.6096021594355184,
+      "null99": 0.2711146771645883,
+      "p": 0.0,
+      "blocks": 141
+     },
+     "pooled": {
+      "n": 4034,
+      "rho": 0.12243407623999857,
+      "abs_rho": 0.12243407623999857,
+      "null99": 0.17631797598765908,
+      "p": 0.094,
+      "blocks": 329
+     }
+    }
+   },
+   "ii": {
+    "bins": {
+     "0-5|k3": {
+      "n_north": 52,
+      "n_south": 166,
+      "delta_deg": 59.4,
+      "to_pi": 120.6,
+      "to_0": 59.4
+     },
+     "5-10|k3": {
+      "n_north": 513,
+      "n_south": 86,
+      "delta_deg": 143.9,
+      "to_pi": 36.1,
+      "to_0": 143.9
+     },
+     "10-15|k3": {
+      "n_north": 559,
+      "n_south": 67,
+      "delta_deg": 163.7,
+      "to_pi": 16.3,
+      "to_0": 163.7
+     },
+     "10-15|k12": {
+      "n_north": 67,
+      "n_south": 62,
+      "delta_deg": 93.7,
+      "to_pi": 86.3,
+      "to_0": 93.7
+     }
+    },
+    "populated": 4,
+    "within_45_of_pi": 2,
+    "within_45_of_0": 0,
+    "pass_ii": false
+   }
+  },
+  "regional North America": {
+   "info": {
+    "excess": 0.518,
+    "ring": true
+   },
+   "n": 4819,
+   "i": {
+    "maize": {
+     "north": {
+      "n": 4818,
+      "rho": 0.17728770313522563,
+      "abs_rho": 0.17728770313522563,
+      "null99": 0.16845317119160189,
+      "p": 0.006,
+      "blocks": 315
+     },
+     "south": {
+      "n": 0
+     },
+     "pooled": {
+      "n": 4818,
+      "rho": 0.17728770313522563,
+      "abs_rho": 0.17728770313522563,
+      "null99": 0.1783204988596892,
+      "p": 0.014,
+      "blocks": 315
+     }
+    },
+    "wheat (spring)": {
+     "north": {
+      "n": 4810,
+      "rho": 0.37249793141036636,
+      "abs_rho": 0.37249793141036636,
+      "null99": 0.1714796692447083,
+      "p": 0.0,
+      "blocks": 314
+     },
+     "south": {
+      "n": 0
+     },
+     "pooled": {
+      "n": 4810,
+      "rho": 0.37249793141036636,
+      "abs_rho": 0.37249793141036636,
+      "null99": 0.1675886666121989,
+      "p": 0.0,
+      "blocks": 314
+     }
+    },
+    "rice": {
+     "north": {
+      "n": 4813,
+      "rho": 0.018112961964091803,
+      "abs_rho": 0.018112961964091803,
+      "null99": 0.1678390441533816,
+      "p": 0.792,
+      "blocks": 315
+     },
+     "south": {
+      "n": 0
+     },
+     "pooled": {
+      "n": 4813,
+      "rho": 0.018112961964091803,
+      "abs_rho": 0.018112961964091803,
+      "null99": 0.1937902103964678,
+      "p": 0.806,
+      "blocks": 315
+     }
+    },
+    "all 25 calendars (circular mean)": {
+     "north": {
+      "n": 4819,
+      "rho": 0.367823990029611,
+      "abs_rho": 0.367823990029611,
+      "null99": 0.17103998862475409,
+      "p": 0.0,
+      "blocks": 315
+     },
+     "south": {
+      "n": 0
+     },
+     "pooled": {
+      "n": 4819,
+      "rho": 0.367823990029611,
+      "abs_rho": 0.367823990029611,
+      "null99": 0.2034446011139765,
+      "p": 0.0,
+      "blocks": 315
+     }
+    }
+   },
+   "ii": {
+    "bins": {},
+    "populated": 0,
+    "within_45_of_pi": 0,
+    "within_45_of_0": 0,
+    "pass_ii": false
+   }
+  }
+ },
+ "verdict": {
+  "record (top plane; level unordered) | maize": {
+   "i_both_hemispheres": false,
+   "ii": false,
+   "positive": false
+  },
+  "record (top plane; level unordered) | wheat (spring)": {
+   "i_both_hemispheres": false,
+   "ii": false,
+   "positive": false
+  },
+  "record (top plane; level unordered) | rice": {
+   "i_both_hemispheres": false,
+   "ii": false,
+   "positive": false
+  },
+  "record (top plane; level unordered) | all 25 calendars (circular mean)": {
+   "i_both_hemispheres": false,
+   "ii": false,
+   "positive": false
+  },
+  "regional Africa | maize": {
+   "i_both_hemispheres": false,
+   "ii": false,
+   "positive": false
+  },
+  "regional Africa | wheat (spring)": {
+   "i_both_hemispheres": false,
+   "ii": false,
+   "positive": false
+  },
+  "regional Africa | rice": {
+   "i_both_hemispheres": false,
+   "ii": false,
+   "positive": false
+  },
+  "regional Africa | all 25 calendars (circular mean)": {
+   "i_both_hemispheres": false,
+   "ii": false,
+   "positive": false
+  },
+  "regional North America | maize": {
+   "i_both_hemispheres": false,
+   "ii": false,
+   "positive": false
+  },
+  "regional North America | wheat (spring)": {
+   "i_both_hemispheres": false,
+   "ii": false,
+   "positive": false
+  },
+  "regional North America | rice": {
+   "i_both_hemispheres": false,
+   "ii": false,
+   "positive": false
+  },
+  "regional North America | all 25 calendars (circular mean)": {
+   "i_both_hemispheres": false,
+   "ii": false,
+   "positive": false
+  }
+ }
+}

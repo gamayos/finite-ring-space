@@ -23,6 +23,11 @@ fails if a key's axioms change (no axioms). Nothing imports this file; `lake bui
 #guard_msgs in
 #print axioms FRC.Ledger.p29007
 
+-- 29:B8 (p29060)
+/-- info: 'FRC.Ledger.p29060' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p29060
+
 -- 29:C2 (p29010)
 /-- info: 'FRC.Ledger.p29010' does not depend on any axioms -/
 #guard_msgs in
@@ -57,6 +62,81 @@ fails if a key's axioms change (no axioms). Nothing imports this file; `lake bui
 /-- info: 'FRC.Ledger.p05013' does not depend on any axioms -/
 #guard_msgs in
 #print axioms FRC.Ledger.p05013
+
+-- 29:C11 (p29041)
+/-- info: 'FRC.Ledger.p29041' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p29041
+
+-- 29:C13 (p29043)
+/-- info: 'FRC.Ledger.p29043' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p29043
+
+-- 29:C14 (p29044)
+/-- info: 'FRC.Ledger.p29044' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p29044
+
+-- 29:C15 (p29045)
+/-- info: 'FRC.Ledger.p29045' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p29045
+
+-- 29:C16 (p29046)
+/-- info: 'FRC.Ledger.p29046' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p29046
+
+-- 29:C17 (p29058)
+/-- info: 'FRC.Ledger.p29058' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p29058
+
+-- 29:C18 (p29059)
+/-- info: 'FRC.Ledger.p29059' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p29059
+
+-- 29:C19 (p29063)
+/-- info: 'FRC.Ledger.p29063' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p29063
+
+-- 29:C20 (p29064)
+/-- info: 'FRC.Ledger.p29064' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p29064
+
+-- 29:C21 (p29065)
+/-- info: 'FRC.Ledger.p29065' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p29065
+
+-- 29:C22 (p29066)
+/-- info: 'FRC.Ledger.p29066' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p29066
+
+-- 29:C23 (p29067)
+/-- info: 'FRC.Ledger.p29067' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p29067
+
+-- 29:C24 (p29068)
+/-- info: 'FRC.Ledger.p29068' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p29068
+
+-- 29:C25 (p29069)
+/-- info: 'FRC.Ledger.p29069' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p29069
+
+-- 29:C26 (p29070)
+/-- info: 'FRC.Ledger.p29070' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p29070
 
 -- 29:E2 (p29022)
 /-- info: 'FRC.Ledger.p29022' does not depend on any axioms -/

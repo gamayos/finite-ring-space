@@ -76,14 +76,15 @@ theorem pad_form (U : Universe) (k x : Nat) (hx : x < U.size) : (pad U k).form x
   rw [ite_eq_left hx]
 
 /-- 29:C4 — Corollary symmetry, the bound: a passed check passes unchanged after padding by any number of formations,
-so for every `B` there is a realizing universe of more than `B` objects and the passing entails no bound. -/
+so for every `B` there is a realizing universe of more than `B` objects and the passing entails no upper bound. -/
 theorem passes_pad (T : Trace) (U : Universe) (e : Nat → Nat) (h : Passes T U e) (k : Nat) :
     Passes T (pad U k) e := by
   refine ⟨fun i hi => Nat.lt_of_lt_of_le (h.1 i hi) (Nat.le_add_right _ _), h.2.1, fun i j hi hj ha => ?_⟩
   rw [pad_form U k (e i) (h.1 i hi)]; exact h.2.2 i j hi hj ha
 
-/-- 29:C4 — the realization at every size: for every `k` the minimal realization padded by `k` fresh formations has
-exactly `t + k` objects, is closed, and the check passes in it read by the identity. No size is entailed. -/
+/-- 29:C4, 29:C19 — the realization at every size from `t` on: for every `k` the minimal realization padded by `k` fresh
+formations has exactly `t + k` objects, is closed, and the check passes in it read by the identity. No upper bound and
+no exact size is entailed. -/
 theorem realization_at_size (T : Trace) (U : Universe) (e : Nat → Nat) (h : Passes T U e) (k : Nat) :
     Passes T (pad (minimal T) k) (fun i => i) ∧ (pad (minimal T) k).size = T.t + k ∧ (pad (minimal T) k).Closed :=
   ⟨passes_pad T (minimal T) _ (realized T U e h) k, rfl, fun x y hx hxy => by
@@ -292,7 +293,7 @@ theorem finite_induction (n : Nat) (P : Nat → Bool) (h0 : P 0 = true)
         | false => rw [hPk] at this; exact Bool.noConfusion this
       have := sp.2.1; rw [hs k sp.1 hk] at this; exact Bool.noConfusion this
 
-/-! ### Proposition illusion — the buffer frame -/
+/-! ### Proposition horizon — the buffer frame -/
 
 /-- The buffer frame: `σ` seeds, each the root of a chain of `D` formations; object `s (D + 1) + k` is seed `s` at
 level `k ≤ D`; formation steps up the chain and fails at the top. -/
@@ -350,9 +351,9 @@ theorem chain_level (σ D s : Nat) (hs : s < σ) : ∀ k, k ≤ D → chain σ D
     rw [buffer_forms σ D _ hlt (by rw [hmod]; exact Nat.lt_of_succ_le hk)]
     rfl
 
-/-- 29:C8, 29:X1 — Proposition illusion (i), (ii) in the core: in the buffer frame of `σ` seeds and `D` rounds, every
+/-- 29:C8 — Proposition horizon (i), (ii) in the core: in the buffer frame of `σ` seeds and `D` rounds, every
 object reached by fewer than `D` acts from a seed has a formation image, and the image is one level further: no act on
-a reachable object fails and no enumeration below the horizon `D` is exhausted. -/
+an object below level `D` fails. -/
 theorem illusion (σ D s k : Nat) (hs : s < σ) (hk : k < D) :
     ∃ x y, chain σ D s k = some x ∧ (buffer σ D).form x = some y ∧ chain σ D s (k + 1) = some y ∧ x < y ∧
       y < (buffer σ D).size := by
@@ -369,10 +370,6 @@ theorem illusion (σ D s k : Nat) (hs : s < σ) (hk : k < D) :
   · calc s * (D + 1) + (k + 1) < s * (D + 1) + (D + 1) := Nat.add_lt_add_left (Nat.succ_lt_succ hk) _
       _ = (s + 1) * (D + 1) := by rw [Nat.succ_mul]
       _ ≤ σ * (D + 1) := Nat.mul_le_mul_right _ hs
-
-/-- 29:C8 — the frame's cardinality clause of Proposition illusion at an instance: two seeds, `D = 17 > 2^4`, so
-`M = 36 > 2 · 2^{3+1}` for an agent of capacity `3` over two letters — decided by the kernel. -/
-theorem illusion_instance : 2 * 2 ^ (3 + 1) < (buffer 2 17).size ∧ 2 ^ (3 + 1) < 17 := by decide
 
 /-! ### Corollary asymmetry — a check terminates, and a trace is itself a bounded record -/
 
@@ -411,8 +408,9 @@ def record (T : Trace) : Nat → List Bool
   | 0 => []
   | i + 1 => record T i ++ rowList (T.atom i) T.t
 
-/-- 29:C3 — Corollary asymmetry: a trace of `t` objects is a record of `t²` symbols, a bounded structural fact has a
-certifying record, retained by every agent whose capacity covers it. -/
+/-- 29:C3 — Corollary asymmetry: the table of a trace of `t` objects is a record of `t²` symbols, under a fixed
+assignment of the names. A certificate that stands alone also holds a reference to each named object
+(`certificate`, `Theme/History.lean`). -/
 theorem record_length (T : Trace) : ∀ i, (record T i).length = i * T.t
   | 0 => by rw [Nat.zero_mul]; rfl
   | i + 1 => by
@@ -421,5 +419,372 @@ theorem record_length (T : Trace) : ∀ i, (record T i).length = i * T.t
 
 /-- 29:C3 — the record of the whole trace has `t²` symbols. -/
 theorem record_square (T : Trace) : (record T T.t).length = T.t * T.t := record_length T T.t
+
+/-! ### Lemma reach — the objects that an agent presents are fewer than its records (9 December 2026) -/
+
+/-- 29:C11, 29:X1 — Lemma reach: if the records of an agent of capacity `K` over `s ≥ 2` letters present `n` objects, one
+object per record (`code` sends each presented object to a record that presents it, injectively), then
+`n < s ^ (K + 1)`, at any length of the history. -/
+theorem reach_lt (s : Nat) (hs : 2 ≤ s) (K n : Nat) (code : Nat → Nat)
+    (hc : ∀ i, i < n → code i < Logic.records s K)
+    (hinj : ∀ i j, i < n → j < n → code i = code j → i = j) : n < s ^ (K + 1) :=
+  (Nat.lt_or_ge n (s ^ (K + 1))).elim id
+    (fun h => (Logic.no_mirror (Nat.lt_of_lt_of_le (Logic.records_lt s hs K) h) code hc hinj).elim)
+
+/-- 29:C11 — The stages of a shortest sequence of acts are pairwise distinct: if `n` is the least number of acts of `f` that
+lead from `x₀` to the object reached by `n` acts, then no two of the stages `0, …, n` are one object. -/
+theorem shortest_distinct (f : Nat → Nat) (x₀ n : Nat)
+    (hmin : ∀ k, k < n → Logic.iter f x₀ k ≠ Logic.iter f x₀ n) :
+    ∀ i j, i < j → j ≤ n → Logic.iter f x₀ i ≠ Logic.iter f x₀ j := fun i j hij hjn h => by
+  have e1 : Logic.iter f x₀ (i + (n - j)) = Logic.iter f x₀ (j + (n - j)) := by
+    rw [Logic.iter_add f x₀ i (n - j), Logic.iter_add f x₀ j (n - j), h]
+  rw [FRC.Nat.add_sub_of_le hjn] at e1
+  have hlt : i + (n - j) < n := by
+    have h1 : i + (n - j) < j + (n - j) := Nat.add_lt_add_right hij _
+    rw [FRC.Nat.add_sub_of_le hjn] at h1; exact h1
+  exact hmin (i + (n - j)) hlt e1
+
+/-- 29:C11 — Lemma reach, the second clause: let `n` be the least number of acts that lead from a datum `x₀` to an
+object, and let a record present each stage, one object per record (`code` sends an object to its record, and two
+stages with one record are one object). Then `n + 1 < s ^ (K + 1)`: the object results from fewer than
+`s ^ (K + 1)` acts on the datum. -/
+theorem provenance_lt (s : Nat) (hs : 2 ≤ s) (K : Nat) (f : Nat → Nat) (x₀ n : Nat)
+    (hmin : ∀ k, k < n → Logic.iter f x₀ k ≠ Logic.iter f x₀ n) (code : Nat → Nat)
+    (hc : ∀ i, i < n + 1 → code (Logic.iter f x₀ i) < Logic.records s K)
+    (hinj : ∀ i j, i < n + 1 → j < n + 1 → code (Logic.iter f x₀ i) = code (Logic.iter f x₀ j) →
+      Logic.iter f x₀ i = Logic.iter f x₀ j) : n + 1 < s ^ (K + 1) :=
+  reach_lt s hs K (n + 1) (fun i => code (Logic.iter f x₀ i)) hc (fun i j hi hj h => by
+    have hobj := hinj i j hi hj h
+    match Nat.lt_trichotomy i j with
+    | .inl hlt => exact absurd hobj (shortest_distinct f x₀ n hmin i j hlt (Nat.le_of_lt_succ hj))
+    | .inr (.inl heq) => exact heq
+    | .inr (.inr hgt) => exact absurd hobj.symm (shortest_distinct f x₀ n hmin j i hgt (Nat.le_of_lt_succ hi)))
+
+/-! ### The cyclic frame — no act fails and no stage returns -/
+
+/-- The cycle of `M` formations as a universe: every object has its formation image. -/
+def cycle (M : Nat) : Universe := ⟨M, fun x => some (cyc M x)⟩
+
+/-- 29:C16 — on a cycle no formation act fails: every object has an image, and the image is an object of the cycle. -/
+theorem cycle_total (M : Nat) (hM : 0 < M) (x : Nat) : ∃ y, (cycle M).form x = some y ∧ y < (cycle M).size :=
+  ⟨cyc M x, rfl, cyc_lt M hM x⟩
+
+/-- 29:C16 — On a cycle of `M` formations the stages `0, …, n − 1` with `n ≤ M` are pairwise distinct objects. -/
+theorem no_return (M n : Nat) (hn : n ≤ M) (i j : Nat) (hi : i < n) (hj : j < n) (h : i % M = j % M) : i = j := by
+  rw [FRC.Nat.mod_eq_of_lt (Nat.lt_of_lt_of_le hi hn), FRC.Nat.mod_eq_of_lt (Nat.lt_of_lt_of_le hj hn)] at h
+  exact h
+
+/-- 29:C16 — no return: on a cycle of `M ≥ s ^ (K + 1)` formations let records present the stages `0, …, n − 1` that an
+agent of capacity `K` reaches from one datum, one object per record (`code` sends an object to its record, and two
+stages with one record are one object). Then `n < s ^ (K + 1)`, and the stages `0, …, n` are pairwise distinct
+objects: no stage returns, and the act on the last presented stage yields an object that the agent does not present. -/
+theorem cycle_no_return (s : Nat) (hs : 2 ≤ s) (K n M : Nat) (hM : s ^ (K + 1) ≤ M) (code : Nat → Nat)
+    (hc : ∀ i, i < n → code (Logic.iter (cyc M) 0 i) < Logic.records s K)
+    (hinj : ∀ i j, i < n → j < n → code (Logic.iter (cyc M) 0 i) = code (Logic.iter (cyc M) 0 j) →
+      Logic.iter (cyc M) 0 i = Logic.iter (cyc M) 0 j) :
+    n < s ^ (K + 1) ∧ ∀ i j, i < n + 1 → j < n + 1 → Logic.iter (cyc M) 0 i = Logic.iter (cyc M) 0 j → i = j := by
+  have hpos : 0 < M := Nat.lt_of_lt_of_le (FRC.Nat.pos_pow_of_pos (K + 1) (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hs)) hM
+  have stage : ∀ i, Logic.iter (cyc M) 0 i = i % M := fun i => by rw [cyc_iter M hpos 0 hpos i, Nat.zero_add]
+  have hnM : n ≤ M := (Nat.lt_or_ge M n).elim (fun hlt => by
+    exfalso
+    refine Logic.no_mirror (Nat.lt_of_lt_of_le (Logic.records_lt s hs K) hM) (fun i => code (Logic.iter (cyc M) 0 i))
+      (fun i hi => hc i (Nat.lt_trans hi hlt)) (fun i j hi hj h => ?_)
+    have h' := hinj i j (Nat.lt_trans hi hlt) (Nat.lt_trans hj hlt) h
+    rw [stage i, stage j] at h'
+    exact no_return M M (Nat.le_refl M) i j hi hj h') id
+  have hn : n < s ^ (K + 1) := reach_lt s hs K n (fun i => code (Logic.iter (cyc M) 0 i)) hc (fun i j hi hj h => by
+    have h' := hinj i j hi hj h
+    rw [stage i, stage j] at h'
+    exact no_return M n hnM i j hi hj h')
+  refine ⟨hn, fun i j hi hj h => ?_⟩
+  rw [stage i, stage j] at h
+  exact no_return M (n + 1) (Nat.le_trans (Nat.succ_le_of_lt hn) hM) i j hi hj h
+
+/-! ### Proposition horizon (iii) — corresponding regions give every check the same outcome -/
+
+/-- 29:C15 — Proposition horizon (iii): let `φ` send a region `A` of `U` into `V`, injectively, and preserve the
+formation arrows between objects of the region in both directions. A check whose objects are read into the region has
+the same outcome in `U` under `e` and in `V` under `φ ∘ e`. -/
+theorem passes_region (T : Trace) (U V : Universe) (A : Nat → Prop) (φ : Nat → Nat) (e : Nat → Nat)
+    (hA : ∀ i, i < T.t → A (e i))
+    (hU : ∀ x, A x → x < U.size) (hV : ∀ x, A x → φ x < V.size)
+    (hinj : ∀ x y, A x → A y → φ x = φ y → x = y)
+    (hform : ∀ x y, A x → A y → (U.form x = some y ↔ V.form (φ x) = some (φ y))) :
+    Passes T U e ↔ Passes T V (fun i => φ (e i)) :=
+  ⟨fun h => ⟨fun i hi => hV _ (hA i hi),
+      fun i j hi hj hij => h.2.1 i j hi hj (hinj _ _ (hA i hi) (hA j hj) hij),
+      fun i j hi hj ha => (hform _ _ (hA i hi) (hA j hj)).1 (h.2.2 i j hi hj ha)⟩,
+   fun h => ⟨fun i hi => hU _ (hA i hi),
+      fun i j hi hj hij => h.2.1 i j hi hj (congrArg φ hij),
+      fun i j hi hj ha => (hform _ _ (hA i hi) (hA j hj)).2 (h.2.2 i j hi hj ha)⟩⟩
+
+/-- 29:C15 — a frame and its extension by `k` fresh objects give every check read into the frame the same outcome. -/
+theorem passes_pad_iff (T : Trace) (U : Universe) (k : Nat) (e : Nat → Nat) (he : ∀ i, i < T.t → e i < U.size) :
+    Passes T U e ↔ Passes T (pad U k) e :=
+  passes_region T U (pad U k) (fun x => x < U.size) (fun x => x) e he (fun _ hx => hx)
+    (fun _ hx => Nat.lt_of_lt_of_le hx (Nat.le_add_right _ _)) (fun _ _ _ _ h => h)
+    (fun x y hx _ => by rw [pad_form U k x hx])
+
+/-- The universe holds the arc of `n` stages: among its objects `0, …, n − 1` the formation arrows are exactly
+`x ↦ x + 1`. -/
+def Arc (U : Universe) (n : Nat) : Prop :=
+  n ≤ U.size ∧ ∀ x y, x < n → y < n → (U.form x = some y ↔ x + 1 = y)
+
+/-- 29:C15 — two universes that hold the arc of `n` stages give every check read into the arc the same outcome. -/
+theorem arc_agree (T : Trace) (U V : Universe) (n : Nat) (hU : Arc U n) (hV : Arc V n) (e : Nat → Nat)
+    (he : ∀ i, i < T.t → e i < n) : Passes T U e ↔ Passes T V e :=
+  passes_region T U V (fun x => x < n) (fun x => x) e he
+    (fun _ hx => Nat.lt_of_lt_of_le hx hU.1) (fun _ hx => Nat.lt_of_lt_of_le hx hV.1)
+    (fun _ _ _ _ h => h)
+    (fun x y hx hy => (hU.2 x y hx hy).trans (hV.2 x y hx hy).symm)
+
+/-- 29:C15 — a cycle of more than `n` formations holds the arc of `n` stages. -/
+theorem cycle_arc (M n : Nat) (hn : n < M) : Arc (cycle M) n :=
+  ⟨Nat.le_of_lt hn, fun x y hx _ => by
+    have hx1 : x + 1 < M := Nat.lt_of_le_of_lt (Nat.succ_le_of_lt hx) hn
+    show some ((x + 1) % M) = some y ↔ x + 1 = y
+    rw [FRC.Nat.mod_eq_of_lt hx1]
+    exact ⟨fun h => Option.some.inj h, fun h => congrArg some h⟩⟩
+
+/-- 29:C15 — a chain of depth `D` holds the arc of `n` stages for `n ≤ D + 1`. -/
+theorem chain_arc (D n : Nat) (hn : n ≤ D + 1) : Arc (buffer 1 D) n :=
+  ⟨by show n ≤ 1 * (D + 1); rw [Nat.one_mul]; exact hn, fun x y hx hy => by
+    have hxD : x < D + 1 := Nat.lt_of_lt_of_le hx hn
+    have hmod : x % (D + 1) = x := FRC.Nat.mod_eq_of_lt hxD
+    have hx1 : x < 1 * (D + 1) := by rw [Nat.one_mul]; exact hxD
+    constructor
+    · intro h
+      have h' : (if x % (D + 1) < D ∧ x < 1 * (D + 1) then some (x + 1) else none) = some y := h
+      by_cases c : x % (D + 1) < D ∧ x < 1 * (D + 1)
+      · rw [ite_eq_left c] at h'; exact Option.some.inj h'
+      · rw [ite_eq_right c] at h'; cases h'
+    · intro h
+      have hy' : x + 1 < D + 1 := by rw [h]; exact Nat.lt_of_lt_of_le hy hn
+      have c : x % (D + 1) < D ∧ x < 1 * (D + 1) := ⟨by rw [hmod]; exact Nat.lt_of_succ_lt_succ hy', hx1⟩
+      show (if x % (D + 1) < D ∧ x < 1 * (D + 1) then some (x + 1) else none) = some y
+      rw [ite_eq_left c, h]⟩
+
+/-! ### Lemma boundary (ii)–(iv) — descriptions and the objects of the trace -/
+
+/-- The description `D` has exactly one satisfier in every realization of the check of `T`: in every universe in
+which the check passes, under every reading. A description is a condition on the objects of a universe, with the
+reading of the trace's objects as its parameters. -/
+def EntailsUnique (T : Trace) (D : Universe → (Nat → Nat) → Nat → Prop) : Prop :=
+  ∀ U e, Passes T U e → ∃ x, x < U.size ∧ D U e x ∧ ∀ y, y < U.size → D U e y → y = x
+
+/-- The record of `T` determines `D` at the trace object `i`: in every realization the reading of `i` is the only
+satisfier of `D`. -/
+def Determines (T : Trace) (D : Universe → (Nat → Nat) → Nat → Prop) (i : Nat) : Prop :=
+  i < T.t ∧ ∀ U e, Passes T U e → D U e (e i) ∧ ∀ y, y < U.size → D U e y → y = e i
+
+/-- 29:C13 — Lemma boundary (ii): if `D` has exactly one satisfier in every realization of a check, the satisfier
+in the minimal realization is an object of the trace. -/
+theorem unique_in_minimal (T : Trace) (D : Universe → (Nat → Nat) → Nat → Prop) (U₀ : Universe) (e₀ : Nat → Nat)
+    (h₀ : Passes T U₀ e₀) (hD : EntailsUnique T D) :
+    ∃ i, i < T.t ∧ D (minimal T) (fun i => i) i ∧ ∀ y, y < T.t → D (minimal T) (fun i => i) y → y = i :=
+  hD (minimal T) (fun i => i) (realized T U₀ e₀ h₀)
+
+/-- 29:C13 — Lemma boundary (iii), the criterion: for a description with exactly one satisfier in every realization,
+the record determines `D` at the trace object `i` exactly when `D` holds of the reading of `i` in every realization. -/
+theorem determines_iff (T : Trace) (D : Universe → (Nat → Nat) → Nat → Prop) (hD : EntailsUnique T D) (i : Nat)
+    (hi : i < T.t) : Determines T D i ↔ ∀ U e, Passes T U e → D U e (e i) :=
+  ⟨fun h U e hp => (h.2 U e hp).1, fun h => ⟨hi, fun U e hp => by
+    obtain ⟨x, _, _, hux⟩ := hD U e hp
+    have hx : e i = x := hux (e i) (hp.1 i hi) (h U e hp)
+    exact ⟨h U e hp, fun y hy hDy => (hux y hy hDy).trans hx.symm⟩⟩⟩
+
+/-- 29:C13 — a determined description: if the trace asserts that the formation image of `j` is `i`, the record
+determines the description "the formation image of `j`" at `i`. -/
+theorem image_determined (T : Trace) (j i : Nat) (hj : j < T.t) (hi : i < T.t) (ha : T.atom j i = true) :
+    Determines T (fun U e x => U.form (e j) = some x) i :=
+  ⟨hi, fun _ _ hp => ⟨hp.2.2 j i hj hi ha, fun _ _ hy =>
+    Option.some.inj (hy.symm.trans (hp.2.2 j i hj hi ha))⟩⟩
+
+/-- 29:C13 — a record determines a description at one trace object only. -/
+theorem determines_unique (T : Trace) (D : Universe → (Nat → Nat) → Nat → Prop) (U₀ : Universe) (e₀ : Nat → Nat)
+    (h₀ : Passes T U₀ e₀) (i j : Nat) (hi : Determines T D i) (hj : Determines T D j) : i = j :=
+  h₀.2.1 i j hi.1 hj.1 (((hj.2 U₀ e₀ h₀).2 (e₀ i) (h₀.1 i hi.1) (hi.2 U₀ e₀ h₀).1))
+
+/-- If no `i < n` has `f i`, the count is zero. -/
+theorem count_eq_zero {f : Nat → Bool} : ∀ {n : Nat}, (∀ i, i < n → f i = false) → Logic.count f n = 0
+  | 0, _ => rfl
+  | n + 1, h => by
+    show Logic.count f n + cond (f n) 1 0 = 0
+    rw [count_eq_zero (fun i hi => h i (Nat.lt_succ_of_lt hi)), h n (Nat.lt_succ_self n)]; rfl
+
+/-- If the count is zero, no `i < n` has `f i`. -/
+theorem count_zero {f : Nat → Bool} : ∀ {n : Nat}, Logic.count f n = 0 → ∀ i, i < n → f i = false
+  | 0, _, i, hi => absurd hi (Nat.not_lt_zero i)
+  | n + 1, h, i, hi => by
+    have h' : Logic.count f n + cond (f n) 1 0 = 0 := h
+    match hf : f n with
+    | true => rw [hf] at h'; exact absurd h' (Nat.succ_ne_zero _)
+    | false =>
+      rw [hf] at h'
+      match Nat.lt_or_ge i n with
+      | .inl hlt => exact count_zero h' i hlt
+      | .inr hge =>
+        have hin : i = n := Nat.le_antisymm (Nat.le_of_lt_succ hi) hge
+        rw [hin]; exact hf
+
+/-- If the count is one, exactly one `x < n` has `f x`. -/
+theorem count_one {f : Nat → Bool} : ∀ {n : Nat}, Logic.count f n = 1 →
+    ∃ x, x < n ∧ f x = true ∧ ∀ y, y < n → f y = true → y = x
+  | 0, h => Nat.noConfusion h
+  | n + 1, h => by
+    have h' : Logic.count f n + cond (f n) 1 0 = 1 := h
+    match hf : f n with
+    | true =>
+      rw [hf] at h'
+      have h0 : Logic.count f n = 0 := Nat.succ.inj h'
+      refine ⟨n, Nat.lt_succ_self n, hf, fun y hy hfy => ?_⟩
+      match Nat.lt_or_ge y n with
+      | .inl hlt => rw [count_zero h0 y hlt] at hfy; exact Bool.noConfusion hfy
+      | .inr hge => exact Nat.le_antisymm (Nat.le_of_lt_succ hy) hge
+    | false =>
+      rw [hf] at h'
+      obtain ⟨x, hx, hfx, hu⟩ := count_one (f := f) (n := n) h'
+      refine ⟨x, Nat.lt_succ_of_lt hx, hfx, fun y hy hfy => ?_⟩
+      match Nat.lt_or_ge y n with
+      | .inl hlt => exact hu y hlt hfy
+      | .inr hge =>
+        have hyn : y = n := Nat.le_antisymm (Nat.le_of_lt_succ hy) hge
+        rw [hyn, hf] at hfy; exact Bool.noConfusion hfy
+
+/-- If exactly one `x < n` has `f x`, the count is one. -/
+theorem count_unique {f : Nat → Bool} : ∀ {n : Nat} (x : Nat), x < n → f x = true →
+    (∀ y, y < n → f y = true → y = x) → Logic.count f n = 1
+  | 0, x, hx, _, _ => absurd hx (Nat.not_lt_zero x)
+  | n + 1, x, hx, hfx, hu => by
+    show Logic.count f n + cond (f n) 1 0 = 1
+    match Nat.lt_or_ge x n with
+    | .inl hlt =>
+      have hfn : f n = false := by
+        match hf : f n with
+        | false => rfl
+        | true => exact absurd (hu n (Nat.lt_succ_self n) hf) (Nat.ne_of_gt hlt)
+      rw [count_unique x hlt hfx (fun y hy hfy => hu y (Nat.lt_succ_of_lt hy) hfy), hfn]; rfl
+    | .inr hge =>
+      have hxn : x = n := Nat.le_antisymm (Nat.le_of_lt_succ hx) hge
+      have hz : Logic.count f n = 0 := count_eq_zero (fun i hi => by
+        match hf : f i with
+        | false => rfl
+        | true => exact absurd ((hu i (Nat.lt_succ_of_lt hi) hf).trans hxn) (Nat.ne_of_lt hi))
+      rw [hz, ← hxn, hfx]; rfl
+
+/-- `x` is isolated in `U`: it has no formation image and is the image of no object. -/
+def isoB (U : Universe) (x : Nat) : Bool :=
+  (U.form x).isNone && decide (Logic.count (fun y => decide (U.form y = some x)) U.size = 0)
+
+theorem isoB_intro (U : Universe) (x : Nat) (h1 : U.form x = none)
+    (h2 : Logic.count (fun y => decide (U.form y = some x)) U.size = 0) : isoB U x = true := by
+  unfold isoB; rw [h1, decide_eq_true h2]; rfl
+
+theorem isoB_elim (U : Universe) (x : Nat) (h : isoB U x = true) :
+    U.form x = none ∧ Logic.count (fun y => decide (U.form y = some x)) U.size = 0 := by
+  unfold isoB at h
+  match hf : U.form x with
+  | some z => rw [hf] at h; have h' : false = true := h; exact Bool.noConfusion h'
+  | none =>
+    rw [hf] at h
+    match hd : decide (Logic.count (fun y => decide (U.form y = some x)) U.size = 0) with
+    | true => exact ⟨rfl, of_decide_eq_true hd⟩
+    | false => rw [hd] at h; have h' : false = true := h; exact Bool.noConfusion h'
+
+/-- The number of isolated objects of `U`. -/
+def isoCount (U : Universe) : Nat := Logic.count (isoB U) U.size
+
+/-- The description "the isolated object, if there is exactly one, and otherwise the datum", the datum being the
+reading of the trace's object `0`. -/
+def isoOrDatum : Universe → (Nat → Nat) → Nat → Prop :=
+  fun U e x => (isoCount U = 1 ∧ isoB U x = true) ∨ (isoCount U ≠ 1 ∧ x = e 0)
+
+/-- 29:C14 — the description has exactly one satisfier in every universe that holds the datum, by cases. -/
+theorem isoOrDatum_unique (U : Universe) (e : Nat → Nat) (h0 : e 0 < U.size) :
+    ∃ x, x < U.size ∧ isoOrDatum U e x ∧ ∀ y, y < U.size → isoOrDatum U e y → y = x := by
+  match Nat.decEq (isoCount U) 1 with
+  | isTrue h1 =>
+    obtain ⟨x, hx, hfx, hu⟩ := count_one (f := isoB U) (n := U.size) h1
+    exact ⟨x, hx, Or.inl ⟨h1, hfx⟩, fun y hy hD => match hD with
+      | Or.inl ⟨_, hy'⟩ => hu y hy hy'
+      | Or.inr ⟨hne, _⟩ => absurd h1 hne⟩
+  | isFalse h1 =>
+    exact ⟨e 0, h0, Or.inr ⟨h1, rfl⟩, fun y _ hD => match hD with
+      | Or.inl ⟨heq, _⟩ => absurd heq h1
+      | Or.inr ⟨_, hy'⟩ => hy'⟩
+
+/-- The trace of one object, the datum, with no asserted formation. -/
+def datumTrace : Trace := ⟨1, fun _ _ => false⟩
+
+/-- 29:C14 — the description has exactly one satisfier in every realization of the check of the one-object trace. -/
+theorem isoOrDatum_entailed : EntailsUnique datumTrace isoOrDatum :=
+  fun U e h => isoOrDatum_unique U e (h.1 0 (Nat.lt_succ_self 0))
+
+/-- 29:C14 — in the minimal realization the satisfier is the datum. -/
+theorem isoOrDatum_minimal : isoOrDatum (minimal datumTrace) (fun i => i) 0 := Or.inl ⟨rfl, rfl⟩
+
+/-- The chain of depth `D` from the datum `0`, with one further object `D + 1` that no arrow touches. -/
+def spur (D : Nat) : Universe := ⟨D + 2, fun x => if x < D then some (x + 1) else none⟩
+
+theorem spur_form_lt (D x : Nat) (hx : x < D) : (spur D).form x = some (x + 1) := by
+  show (if x < D then some (x + 1) else none) = some (x + 1)
+  rw [ite_eq_left hx]
+
+theorem spur_form_ge (D x : Nat) (hx : ¬ x < D) : (spur D).form x = none := by
+  show (if x < D then some (x + 1) else none) = none
+  rw [ite_eq_right hx]
+
+/-- 29:C14 — the further object is the image of no object: no act yields it. -/
+theorem spur_no_image (D y : Nat) : (spur D).form y ≠ some (D + 1) := fun h => by
+  by_cases hy : y < D
+  · rw [spur_form_lt D y hy] at h
+    have hyD : y = D := Nat.succ.inj (Option.some.inj h)
+    rw [hyD] at hy; exact Nat.lt_irrefl D hy
+  · rw [spur_form_ge D y hy] at h; cases h
+
+/-- In the chain of depth `D ≥ 1` with one further object, the further object is the only isolated one. -/
+theorem spur_iso (D : Nat) (hD : 1 ≤ D) (x : Nat) (hx : x < D + 2) : isoB (spur D) x = true ↔ x = D + 1 := by
+  constructor
+  · intro h
+    have h1 := isoB_elim (spur D) x h
+    match Nat.lt_or_ge x D with
+    | .inl hlt => have h2 := h1.1; rw [spur_form_lt D x hlt] at h2; cases h2
+    | .inr hge =>
+      match Nat.lt_or_ge D x with
+      | .inl hgt => exact Nat.le_antisymm (Nat.le_of_lt_succ hx) hgt
+      | .inr hle =>
+        exfalso
+        have hxD : x = D := Nat.le_antisymm hle hge
+        have hpre : D - 1 < D := Nat.sub_lt hD (Nat.lt_succ_self 0)
+        have hz := count_zero h1.2 (D - 1) (Nat.lt_of_lt_of_le hpre (Nat.le_add_right D 2))
+        have hform : (spur D).form (D - 1) = some x := by
+          rw [spur_form_lt D (D - 1) hpre, hxD, FRC.Nat.sub_add_cancel hD]
+        rw [decide_eq_true hform] at hz
+        exact Bool.noConfusion hz
+  · intro h
+    rw [h]
+    exact isoB_intro (spur D) (D + 1) (spur_form_ge D (D + 1) (Nat.not_lt.2 (Nat.le_succ D)))
+      (count_eq_zero (fun y _ => decide_eq_false (spur_no_image D y)))
+
+/-- 29:C14 — in the chain of every depth `D ≥ 1` with one further object, the description denotes the further object,
+which is not the reading of the datum. -/
+theorem isoOrDatum_spur (D : Nat) (hD : 1 ≤ D) :
+    isoOrDatum (spur D) (fun _ => 0) (D + 1) ∧ D + 1 ≠ 0 ∧ Passes datumTrace (spur D) (fun _ => 0) := by
+  have hone : isoCount (spur D) = 1 :=
+    count_unique (D + 1) (Nat.lt_succ_self (D + 1)) ((spur_iso D hD (D + 1) (Nat.lt_succ_self _)).2 rfl)
+      (fun y hy hfy => (spur_iso D hD y hy).1 hfy)
+  exact ⟨Or.inl ⟨hone, (spur_iso D hD (D + 1) (Nat.lt_succ_self _)).2 rfl⟩, Nat.succ_ne_zero D,
+    fun i _ => Nat.zero_lt_succ (D + 1), fun i j hi hj _ => by
+      have hi0 : i = 0 := Nat.le_antisymm (Nat.le_of_lt_succ hi) (Nat.zero_le i)
+      have hj0 : j = 0 := Nat.le_antisymm (Nat.le_of_lt_succ hj) (Nat.zero_le j)
+      rw [hi0, hj0], fun i j _ _ ha => Bool.noConfusion ha⟩
+
+/-- 29:C14 — Lemma boundary (iv): no record of the one-object trace determines the description, although the passing
+of its check gives the description exactly one satisfier in every realization. -/
+theorem isoOrDatum_not_determined : ¬ ∃ i, Determines datumTrace isoOrDatum i := fun ⟨i, hi, hdet⟩ => by
+  have hi0 : i = 0 := Nat.le_antisymm (Nat.le_of_lt_succ hi) (Nat.zero_le i)
+  obtain ⟨hsp, hne, hpass⟩ := isoOrDatum_spur 1 (Nat.le_refl 1)
+  have := (hdet (spur 1) (fun _ => 0) hpass).2 (1 + 1) (Nat.lt_succ_self 2) hsp
+  exact hne this
 
 end FRC.Formation

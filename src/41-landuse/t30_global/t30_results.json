@@ -1,0 +1,3060 @@
+{
+ "crosswalk_corine": {
+  "111": [
+   50
+  ],
+  "112": [
+   50
+  ],
+  "121": [
+   50
+  ],
+  "122": [
+   50
+  ],
+  "123": [
+   50
+  ],
+  "124": [
+   50
+  ],
+  "131": [
+   50,
+   60
+  ],
+  "132": [
+   50,
+   60
+  ],
+  "133": [
+   50
+  ],
+  "141": [
+   50,
+   30
+  ],
+  "142": [
+   50,
+   30
+  ],
+  "211": [
+   40
+  ],
+  "212": [
+   40
+  ],
+  "213": [
+   40
+  ],
+  "221": [
+   40
+  ],
+  "222": [
+   40
+  ],
+  "223": [
+   40
+  ],
+  "231": [
+   30
+  ],
+  "241": [
+   40
+  ],
+  "242": [
+   40,
+   30
+  ],
+  "243": [
+   40,
+   10,
+   20,
+   30
+  ],
+  "244": [
+   40,
+   10
+  ],
+  "311": [
+   10
+  ],
+  "312": [
+   10
+  ],
+  "313": [
+   10
+  ],
+  "321": [
+   30
+  ],
+  "322": [
+   20
+  ],
+  "323": [
+   20
+  ],
+  "324": [
+   10,
+   20
+  ],
+  "331": [
+   60
+  ],
+  "332": [
+   60
+  ],
+  "333": [
+   60
+  ],
+  "334": [
+   60,
+   20
+  ],
+  "335": [
+   70
+  ],
+  "411": [
+   90
+  ],
+  "412": [
+   90
+  ],
+  "421": [
+   90
+  ],
+  "422": [
+   80,
+   60
+  ],
+  "423": [
+   60,
+   80
+  ],
+  "511": [
+   80
+  ],
+  "512": [
+   80
+  ],
+  "521": [
+   80
+  ],
+  "522": [
+   80
+  ],
+  "523": [
+   80
+  ]
+ },
+ "crosswalk_cdl": {
+  "1": "cereals",
+  "4": "cereals",
+  "13": "cereals",
+  "21": "cereals",
+  "22": "cereals",
+  "23": "cereals",
+  "24": "cereals",
+  "25": "cereals",
+  "27": "cereals",
+  "28": "cereals",
+  "29": "cereals",
+  "30": "cereals",
+  "205": "cereals",
+  "5": "oilseeds",
+  "6": "oilseeds",
+  "31": "oilseeds",
+  "32": "oilseeds",
+  "33": "oilseeds",
+  "34": "oilseeds",
+  "35": "oilseeds",
+  "38": "oilseeds",
+  "10": "oilseeds",
+  "42": "pulses",
+  "51": "pulses",
+  "52": "pulses",
+  "53": "pulses",
+  "12": "root and vegetable",
+  "41": "root and vegetable",
+  "43": "root and vegetable",
+  "46": "root and vegetable",
+  "47": "root and vegetable",
+  "48": "root and vegetable",
+  "49": "root and vegetable",
+  "50": "root and vegetable",
+  "54": "root and vegetable",
+  "57": "root and vegetable",
+  "206": "root and vegetable",
+  "207": "root and vegetable",
+  "208": "root and vegetable",
+  "209": "root and vegetable",
+  "213": "root and vegetable",
+  "214": "root and vegetable",
+  "216": "root and vegetable",
+  "219": "root and vegetable",
+  "221": "root and vegetable",
+  "222": "root and vegetable",
+  "227": "root and vegetable",
+  "229": "root and vegetable",
+  "243": "root and vegetable",
+  "244": "root and vegetable",
+  "245": "root and vegetable",
+  "246": "root and vegetable",
+  "247": "root and vegetable",
+  "55": "orchard and vine",
+  "66": "orchard and vine",
+  "67": "orchard and vine",
+  "68": "orchard and vine",
+  "69": "orchard and vine",
+  "71": "orchard and vine",
+  "72": "orchard and vine",
+  "74": "orchard and vine",
+  "75": "orchard and vine",
+  "76": "orchard and vine",
+  "77": "orchard and vine",
+  "204": "orchard and vine",
+  "210": "orchard and vine",
+  "211": "orchard and vine",
+  "212": "orchard and vine",
+  "215": "orchard and vine",
+  "217": "orchard and vine",
+  "218": "orchard and vine",
+  "220": "orchard and vine",
+  "223": "orchard and vine",
+  "242": "orchard and vine",
+  "250": "orchard and vine",
+  "3": "rice",
+  "36": "forage and pasture",
+  "37": "forage and pasture",
+  "58": "forage and pasture",
+  "59": "forage and pasture",
+  "60": "forage and pasture",
+  "176": "forage and pasture",
+  "224": "forage and pasture",
+  "61": "fallow"
+ },
+ "E10": {
+  "tree|S1 Europe": {
+   "n_class": 16130,
+   "n_corine": 7343,
+   "n_admitted": 4993,
+   "ring": false,
+   "level2": {
+    "note": "one level-2 class among the admitted codes"
+   },
+   "level3": {
+    "n": 4993,
+    "L2": 0.20178150300737946,
+    "L3": 0.21886275044775114,
+    "km2": 0.20178150300737946,
+    "km3": 0.16788420408055013,
+    "purity_L2": 0.7085920288403765,
+    "purity_L3": 0.7436410975365512,
+    "purity_km2": 0.7085920288403765,
+    "purity_km3": 0.7362307230122171,
+    "null99_L2": 0.001775074137122046,
+    "parity_L2": true,
+    "parity_L3": true
+   },
+   "adjacency_strict": {
+    "applicable": false
+   },
+   "adjacency_open": {
+    "applicable": false
+   },
+   "adjacency_open_phase_diagnostic": {
+    "applicable": true,
+    "classes": [
+     112,
+     211,
+     223,
+     231,
+     242,
+     243,
+     311,
+     312,
+     313,
+     321,
+     322,
+     323,
+     324,
+     412
+    ],
+    "positions": {
+     "112": 5.13,
+     "211": 5.18,
+     "223": 5.48,
+     "231": 5.25,
+     "242": 5.27,
+     "243": 4.84,
+     "311": 4.78,
+     "312": 1.65,
+     "313": 2.55,
+     "321": 5.07,
+     "322": 2.75,
+     "323": 5.26,
+     "324": 2.6,
+     "412": 0.49
+    },
+    "n_same": 10,
+    "n_diff": 81,
+    "mean_same": 1.7008154392242432,
+    "mean_diff": 1.7791115045547485,
+    "p": 0.5126541256904602
+   }
+  },
+  "tree|S2 Poland": {
+   "n_class": 616,
+   "n_corine": 565,
+   "n_admitted": 387,
+   "ring": true,
+   "level2": {
+    "note": "one level-2 class among the admitted codes"
+   },
+   "level3": {
+    "n": 387,
+    "L2": 0.017081761614649235,
+    "L3": 0.1632407786982178,
+    "km2": 0.2387641116684892,
+    "km3": 0.22835398624362704,
+    "purity_L2": 0.5813953488372093,
+    "purity_L3": 0.6847545219638242,
+    "purity_km2": 0.6744186046511628,
+    "purity_km3": 0.689922480620155,
+    "null99_L2": 0.02843696339820519,
+    "parity_L2": false,
+    "parity_L3": false
+   },
+   "adjacency_strict": {
+    "applicable": true,
+    "classes": [
+     311,
+     312,
+     313
+    ],
+    "positions": {
+     "311": 4.55,
+     "312": 4.4,
+     "313": 4.35
+    },
+    "n_same": 3,
+    "n_diff": 0,
+    "mean_same": 0.13245223462581635,
+    "mean_diff": null
+   },
+   "adjacency_open": {
+    "applicable": true,
+    "classes": [
+     211,
+     311,
+     312,
+     313
+    ],
+    "positions": {
+     "211": 5.12,
+     "311": 4.55,
+     "312": 4.4,
+     "313": 4.35
+    },
+    "n_same": 3,
+    "n_diff": 3,
+    "mean_same": 0.13245223462581635,
+    "mean_diff": 0.6840248703956604,
+    "p": 0.05000000074505806
+   }
+  },
+  "shrub|S1 Europe": {
+   "n_class": 265,
+   "n_corine": 201,
+   "n_admitted": 56,
+   "ring": true,
+   "level2": {
+    "note": "one level-2 class among the admitted codes"
+   },
+   "level3": {
+    "n": 56,
+    "L2": 0.015271077428797172,
+    "L3": 0.11470592814496705,
+    "km2": 0.08287147155351415,
+    "km3": 0.1270364447880378,
+    "purity_L2": 0.8392857142857143,
+    "purity_L3": 0.875,
+    "purity_km2": 0.8571428571428571,
+    "purity_km3": 0.875,
+    "null99_L2": 0.06171488302278495,
+    "parity_L2": false,
+    "parity_L3": true
+   }
+  },
+  "grass|S1 Europe": {
+   "n_class": 9326,
+   "n_corine": 4285,
+   "n_admitted": 1098,
+   "ring": true,
+   "level2": {
+    "n": 1098,
+    "L2": 0.09943290663272229,
+    "L3": 0.19805655867973018,
+    "km2": 0.08096155837845381,
+    "km3": 0.24753987766415525,
+    "purity_L2": 0.8032786885245902,
+    "purity_L3": 0.8888888888888888,
+    "purity_km2": 0.7950819672131147,
+    "purity_km3": 0.8970856102003643,
+    "null99_L2": 0.009178856635607264,
+    "parity_L2": true,
+    "parity_L3": false
+   },
+   "level3": {
+    "n": 1098,
+    "L2": 0.09943290663272229,
+    "L3": 0.19805655867973018,
+    "km2": 0.08096155837845381,
+    "km3": 0.24753987766415525,
+    "purity_L2": 0.8032786885245902,
+    "purity_L3": 0.8888888888888888,
+    "purity_km2": 0.7950819672131147,
+    "purity_km3": 0.8970856102003643,
+    "null99_L2": 0.00827225242843534,
+    "parity_L2": true,
+    "parity_L3": false
+   }
+  },
+  "grass|S2 Poland": {
+   "n_class": 249,
+   "n_corine": 225,
+   "n_admitted": 67,
+   "ring": true,
+   "level2": {
+    "n": 67,
+    "L2": 0.006991636113745491,
+    "L3": 0.006991636113745491,
+    "km2": 0.0,
+    "km3": 0.029985758241520163,
+    "purity_L2": 0.9850746268656716,
+    "purity_L3": 0.9850746268656716,
+    "purity_km2": 0.9850746268656716,
+    "purity_km3": 0.9850746268656716,
+    "null99_L2": 0.23954775244334214,
+    "parity_L2": true,
+    "parity_L3": false
+   },
+   "level3": {
+    "n": 67,
+    "L2": 0.006991636113745491,
+    "L3": 0.006991636113745491,
+    "km2": 0.0,
+    "km3": 0.029985758241520163,
+    "purity_L2": 0.9850746268656716,
+    "purity_L3": 0.9850746268656716,
+    "purity_km2": 0.9850746268656716,
+    "purity_km3": 0.9850746268656716,
+    "null99_L2": 0.23954775244334214,
+    "parity_L2": true,
+    "parity_L3": false
+   }
+  },
+  "crop|S1 Europe": {
+   "n_class": 6900,
+   "n_corine": 3069,
+   "n_admitted": 2590,
+   "ring": false,
+   "level2": {
+    "n": 2590,
+    "L2": 0.012358158306578817,
+    "L3": 0.021663024490445076,
+    "km2": 0.012358158306578817,
+    "km3": 0.029135119269808062,
+    "purity_L2": 0.9768339768339769,
+    "purity_L3": 0.9768339768339769,
+    "purity_km2": 0.9768339768339769,
+    "purity_km3": 0.9768339768339769,
+    "null99_L2": 0.005077472473881277,
+    "parity_L2": true,
+    "parity_L3": false
+   },
+   "level3": {
+    "n": 2590,
+    "L2": 0.028052402780010383,
+    "L3": 0.05708536150233143,
+    "km2": 0.028052402780010383,
+    "km3": 0.07482757254655058,
+    "purity_L2": 0.944015444015444,
+    "purity_L3": 0.944015444015444,
+    "purity_km2": 0.944015444015444,
+    "purity_km3": 0.9459459459459459,
+    "null99_L2": 0.011674089785407335,
+    "parity_L2": true,
+    "parity_L3": false
+   },
+   "adjacency_strict": {
+    "applicable": false
+   },
+   "adjacency_open": {
+    "applicable": false
+   },
+   "adjacency_open_phase_diagnostic": {
+    "applicable": true,
+    "classes": [
+     211,
+     212,
+     231,
+     242,
+     243
+    ],
+    "positions": {
+     "211": -2.18,
+     "212": -3.1,
+     "231": -2.47,
+     "242": -2.13,
+     "243": -1.5
+    },
+    "n_same": 2,
+    "n_diff": 8,
+    "mean_same": 0.7814710736274719,
+    "mean_diff": 0.6941232681274414,
+    "p": 0.644444465637207
+   }
+  },
+  "crop|S2 Poland": {
+   "n_class": 478,
+   "n_corine": 448,
+   "n_admitted": 396,
+   "ring": false,
+   "adjacency_strict": {
+    "applicable": false
+   },
+   "adjacency_open": {
+    "applicable": false
+   },
+   "adjacency_open_phase_diagnostic": {
+    "applicable": true,
+    "classes": [
+     211
+    ],
+    "positions": {
+     "211": -0.15
+    },
+    "n_same": 0,
+    "n_diff": 0,
+    "mean_same": null,
+    "mean_diff": null
+   }
+  },
+  "built|S1 Europe": {
+   "n_class": 531,
+   "n_corine": 385,
+   "n_admitted": 271,
+   "ring": false,
+   "level2": {
+    "n": 271,
+    "L2": 0.018994414933698283,
+    "L3": 0.07521134989848227,
+    "km2": 0.018994414933698283,
+    "km3": 0.09489929021493426,
+    "purity_L2": 0.7527675276752768,
+    "purity_L3": 0.7785977859778598,
+    "purity_km2": 0.7527675276752768,
+    "purity_km3": 0.8228782287822878,
+    "null99_L2": 0.037454011558866046,
+    "parity_L2": true,
+    "parity_L3": false
+   },
+   "level3": {
+    "n": 271,
+    "L2": 0.05766969320024083,
+    "L3": 0.1335908528461503,
+    "km2": 0.05766969320024083,
+    "km3": 0.1626974294435459,
+    "purity_L2": 0.6974169741697417,
+    "purity_L3": 0.7306273062730627,
+    "purity_km2": 0.6974169741697417,
+    "purity_km3": 0.7712177121771218,
+    "null99_L2": 0.05668307886642345,
+    "parity_L2": true,
+    "parity_L3": false
+   }
+  },
+  "built|S2 Poland": {
+   "n_class": 42,
+   "n_corine": 39,
+   "n_admitted": 26,
+   "ring": false
+  },
+  "bare|S1 Europe": {
+   "n_class": 955,
+   "n_corine": 101,
+   "n_admitted": 77,
+   "ring": false,
+   "level2": {
+    "note": "one level-2 class among the admitted codes"
+   },
+   "level3": {
+    "n": 77,
+    "L2": 0.013951064457533918,
+    "L3": 0.13592835770212455,
+    "km2": 0.013951064457533918,
+    "km3": 0.09749033769813524,
+    "purity_L2": 0.7532467532467533,
+    "purity_L3": 0.8051948051948052,
+    "purity_km2": 0.7532467532467533,
+    "purity_km3": 0.8181818181818182,
+    "null99_L2": 0.11290754159506676,
+    "parity_L2": true,
+    "parity_L3": true
+   }
+  },
+  "water|S1 Europe": {
+   "n_class": 6783,
+   "n_corine": 3950,
+   "n_admitted": 3801,
+   "ring": true,
+   "level2": {
+    "n": 3801,
+    "L2": 0.20620756637679585,
+    "L3": 0.19596063070609343,
+    "km2": 0.20540518497134355,
+    "km3": 0.18974735684382954,
+    "purity_L2": 0.9418574059458037,
+    "purity_L3": 0.9468560905024993,
+    "purity_km2": 0.939752696658774,
+    "purity_km3": 0.9605367008681925,
+    "null99_L2": 0.0038301857204855352,
+    "parity_L2": true,
+    "parity_L3": true
+   },
+   "level3": {
+    "n": 3801,
+    "L2": 0.20451210363747527,
+    "L3": 0.20873579949997514,
+    "km2": 0.21713190726093132,
+    "km3": 0.21201648655738026,
+    "purity_L2": 0.9289660615627466,
+    "purity_L3": 0.9337016574585635,
+    "purity_km2": 0.9273875295974744,
+    "purity_km3": 0.9489607997895291,
+    "null99_L2": 0.007398011090550461,
+    "parity_L2": true,
+    "parity_L3": true
+   }
+  },
+  "water|S2 Poland": {
+   "n_class": 67,
+   "n_corine": 58,
+   "n_admitted": 53,
+   "ring": true,
+   "level2": {
+    "n": 53,
+    "L2": 0.15610093520681037,
+    "L3": 0.22821093587297558,
+    "km2": 0.28141778543429097,
+    "km3": 0.5145692517228379,
+    "purity_L2": 0.6981132075471698,
+    "purity_L3": 0.7924528301886793,
+    "purity_km2": 0.8113207547169812,
+    "purity_km3": 0.9245283018867925,
+    "null99_L2": 0.13099291615953737,
+    "parity_L2": false,
+    "parity_L3": false
+   },
+   "level3": {
+    "n": 53,
+    "L2": 0.24132267285102832,
+    "L3": 0.35467326256918563,
+    "km2": 0.3841492208226019,
+    "km3": 0.6054596921013485,
+    "purity_L2": 0.6415094339622641,
+    "purity_L3": 0.7735849056603774,
+    "purity_km2": 0.7735849056603774,
+    "purity_km3": 0.9056603773584906,
+    "null99_L2": 0.22807285047586331,
+    "parity_L2": false,
+    "parity_L3": false
+   }
+  },
+  "wetland|S1 Europe": {
+   "n_class": 961,
+   "n_corine": 111,
+   "n_admitted": 82,
+   "ring": true,
+   "level2": {
+    "n": 82,
+    "L2": 0.10604306241173617,
+    "L3": 0.09545564067331676,
+    "km2": 0.07297036528821452,
+    "km3": 0.0835744358197163,
+    "purity_L2": 0.9634146341463414,
+    "purity_L3": 1.0,
+    "purity_km2": 0.9634146341463414,
+    "purity_km3": 0.9878048780487805,
+    "null99_L2": 0.07859143894743446,
+    "parity_L2": true,
+    "parity_L3": true
+   },
+   "level3": {
+    "n": 82,
+    "L2": 0.30771367949559175,
+    "L3": 0.2847040349558945,
+    "km2": 0.32873572356943187,
+    "km3": 0.29993417393420924,
+    "purity_L2": 0.8536585365853658,
+    "purity_L3": 0.9512195121951219,
+    "purity_km2": 0.8780487804878049,
+    "purity_km3": 0.9390243902439024,
+    "null99_L2": 0.11593867276517687,
+    "parity_L2": true,
+    "parity_L3": true
+   }
+  }
+ },
+ "E11": {
+  "S2 Central Valley box": {
+   "n_crop": 58,
+   "n_cdl": 58,
+   "n_grouped": 50,
+   "groups": {
+    "cereals": 8,
+    "orchard and vine": 20,
+    "rice": 9,
+    "forage and pasture": 9,
+    "fallow": 4
+   },
+   "ring": false,
+   "groups_metric": {
+    "n": 50,
+    "L2": 0.4726901764349222,
+    "L3": 0.39632468916192465,
+    "km2": 0.38169253825798055,
+    "km3": 0.22866113073997515,
+    "purity_L2": 0.72,
+    "purity_L3": 0.74,
+    "purity_km2": 0.62,
+    "purity_km3": 0.68,
+    "null99_L2": 0.11006287084779495,
+    "parity_L2": true,
+    "parity_L3": true
+   },
+   "adjacency": {
+    "applicable": false
+   },
+   "adjacency_phase_diagnostic": {
+    "applicable": true,
+    "classes": [],
+    "positions": {},
+    "n_same": 0,
+    "n_diff": 0,
+    "mean_same": null,
+    "mean_diff": null
+   }
+  },
+  "S2 18 counties": {
+   "n_crop": 47,
+   "n_cdl": 47,
+   "n_grouped": 42,
+   "groups": {
+    "cereals": 7,
+    "orchard and vine": 18,
+    "rice": 9,
+    "forage and pasture": 5,
+    "fallow": 3
+   },
+   "ring": false,
+   "groups_metric": {
+    "n": 42,
+    "L2": 0.49175948445110684,
+    "L3": 0.43394575119374396,
+    "km2": 0.4007151021322903,
+    "km3": 0.2166769371731519,
+    "purity_L2": 0.7380952380952381,
+    "purity_L3": 0.7619047619047619,
+    "purity_km2": 0.6428571428571429,
+    "purity_km3": 0.6904761904761905,
+    "null99_L2": 0.1343613857496802,
+    "parity_L2": true,
+    "parity_L3": true
+   },
+   "adjacency": {
+    "applicable": false
+   },
+   "adjacency_phase_diagnostic": {
+    "applicable": true,
+    "classes": [],
+    "positions": {},
+    "n_same": 0,
+    "n_diff": 0,
+    "mean_same": null,
+    "mean_diff": null
+   }
+  },
+  "US in sample": {
+   "n_crop": 3304,
+   "n_cdl": 3304,
+   "n_grouped": 2992,
+   "groups": {
+    "cereals": 1554,
+    "oilseeds": 927,
+    "pulses": 35,
+    "root and vegetable": 39,
+    "orchard and vine": 1,
+    "rice": 16,
+    "forage and pasture": 318,
+    "fallow": 102
+   },
+   "ring": false,
+   "groups_metric": {
+    "n": 2992,
+    "L2": 0.381278228497331,
+    "L3": 0.39842702153576226,
+    "km2": 0.18825332665518718,
+    "km3": 0.35714920214051454,
+    "purity_L2": 0.7904411764705882,
+    "purity_L3": 0.8362299465240641,
+    "purity_km2": 0.5604946524064172,
+    "purity_km3": 0.8880347593582888,
+    "null99_L2": 0.002652393679859546,
+    "parity_L2": true,
+    "parity_L3": true
+   },
+   "adjacency": {
+    "applicable": false
+   },
+   "adjacency_phase_diagnostic": {
+    "applicable": true,
+    "classes": [
+     1,
+     4,
+     5,
+     23,
+     24,
+     36,
+     37,
+     61,
+     176
+    ],
+    "positions": {
+     "1": -0.05,
+     "4": -5.84,
+     "5": 0.44,
+     "23": -0.34,
+     "24": -1.73,
+     "36": -0.53,
+     "37": -0.84,
+     "61": -1.01,
+     "176": -0.37
+    },
+    "n_same": 9,
+    "n_diff": 27,
+    "mean_same": 2.190356969833374,
+    "mean_diff": 1.618528962135315,
+    "p": 0.5867523550987244
+   }
+  },
+  "LUCAS": {
+   "n_matches": {
+    "lon": 427365,
+    "lat": 427365,
+    "lucas_dist": 427365,
+    "lucas_point_id": 427365,
+    "lucas_obs_type": 427365,
+    "lucas_lc1": 427365,
+    "lucas_lc1_spec": 427365,
+    "lucas_lu1": 427365,
+    "lucas_date": 427365
+   },
+   "note": "48 matches within 100 m; M5 on the Polish pixels is T17"
+  }
+ },
+ "E12": {
+  "Africa": {
+   "n": 12301,
+   "ring": true,
+   "arc": true,
+   "median_height": 11.0,
+   "R2_L2": 0.4782407283782959,
+   "R2_L3": 0.7261286973953247,
+   "R2_km2": 0.6412283182144165,
+   "R2_km3": 0.7638964653015137,
+   "spearman_sector_vs_median": 0.7999999999999999,
+   "sector_medians": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    9.0,
+    8.0,
+    10.0,
+    27.0,
+    null,
+    null,
+    null
+   ]
+  },
+  "Asia": {
+   "n": 46144,
+   "ring": false,
+   "arc": true,
+   "median_height": 15.0,
+   "R2_L2": 0.2700245976448059,
+   "R2_L3": 0.43085551261901855,
+   "R2_km2": 0.2700245976448059,
+   "R2_km3": 0.4693840742111206,
+   "spearman_sector_vs_median": null,
+   "sector_medians": [
+    11.0,
+    14.0,
+    11.0,
+    13.0,
+    8.0,
+    17.0,
+    11.0,
+    null,
+    24.0,
+    20.0,
+    18.0,
+    9.0
+   ]
+  },
+  "Europe": {
+   "n": 16130,
+   "ring": false,
+   "arc": true,
+   "median_height": 21.0,
+   "R2_L2": 0.2491682767868042,
+   "R2_L3": 0.3452237844467163,
+   "R2_km2": 0.2491682767868042,
+   "R2_km3": 0.4933633804321289,
+   "spearman_sector_vs_median": null,
+   "sector_medians": [
+    18.0,
+    22.0,
+    null,
+    9.0,
+    6.0,
+    null,
+    null,
+    null,
+    null,
+    null,
+    14.0,
+    null
+   ]
+  },
+  "North America": {
+   "n": 25146,
+   "ring": false,
+   "arc": true,
+   "median_height": 10.0,
+   "R2_L2": 0.2609187960624695,
+   "R2_L3": 0.36236345767974854,
+   "R2_km2": 0.2609187960624695,
+   "R2_km3": 0.43736106157302856,
+   "spearman_sector_vs_median": null,
+   "sector_medians": [
+    null,
+    0.0,
+    11.0,
+    null,
+    17.0,
+    9.0,
+    null,
+    18.0,
+    11.0,
+    null,
+    null,
+    15.0
+   ]
+  },
+  "Oceania": {
+   "n": 5530,
+   "ring": false,
+   "arc": true,
+   "median_height": 11.0,
+   "R2_L2": 0.41824495792388916,
+   "R2_L3": 0.6573612093925476,
+   "R2_km2": 0.41824495792388916,
+   "R2_km3": 0.6710501909255981,
+   "spearman_sector_vs_median": null,
+   "sector_medians": [
+    null,
+    24.0,
+    null,
+    null,
+    20.0,
+    6.0,
+    null,
+    null,
+    15.0,
+    31.0,
+    null,
+    null
+   ]
+  },
+  "South America": {
+   "n": 18615,
+   "ring": true,
+   "arc": true,
+   "median_height": 22.0,
+   "R2_L2": 0.15897423028945923,
+   "R2_L3": 0.674182116985321,
+   "R2_km2": 0.6431457996368408,
+   "R2_km3": 0.7433540225028992,
+   "spearman_sector_vs_median": null,
+   "sector_medians": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    13.0,
+    18.0,
+    28.0,
+    null,
+    null
+   ]
+  },
+  "S2 Mato Grosso": {
+   "n": 159,
+   "ring": true,
+   "R2_L2": 0.4654719829559326,
+   "R2_L3": 0.5553247928619385,
+   "R2_km2": 0.4469988942146301,
+   "R2_km3": 0.5674326419830322,
+   "median_height": 22.0
+  }
+ },
+ "E13": {
+  "Africa": {
+   "n": 2170,
+   "n_seasonal": 65,
+   "ring": true,
+   "auc_monotone_sector": 0.7478713685364518,
+   "auc_sector_rate": 0.8353188379316645,
+   "auc_kmeans_rate": 0.9224008770327059
+  },
+  "Asia": {
+   "n": 12199,
+   "n_seasonal": 566,
+   "ring": true,
+   "auc_monotone_sector": 0.5068024163013772,
+   "auc_sector_rate": 0.8215685911196338,
+   "auc_kmeans_rate": 0.907083662020346
+  },
+  "Europe": {
+   "n": 5508,
+   "n_seasonal": 155,
+   "ring": true,
+   "auc_monotone_sector": 0.8414678534195479,
+   "auc_sector_rate": 0.8359539118854065,
+   "auc_kmeans_rate": 0.8532743170847821
+  },
+  "North America": {
+   "n": 14702,
+   "n_seasonal": 482,
+   "ring": true,
+   "auc_monotone_sector": 0.6042801034134613,
+   "auc_sector_rate": 0.7150146482950204,
+   "auc_kmeans_rate": 0.7791631650821996
+  },
+  "Oceania": {
+   "n": 3059,
+   "n_seasonal": 29,
+   "ring": true,
+   "auc_monotone_sector": 0.7519858882439968,
+   "auc_sector_rate": 0.8724479344486172,
+   "auc_kmeans_rate": 0.9157846819164676
+  },
+  "South America": {
+   "n": 2689,
+   "n_seasonal": 100,
+   "ring": false,
+   "auc_monotone_sector": null,
+   "auc_sector_rate": 0.9119911162611046,
+   "auc_kmeans_rate": 0.9119911162611046
+  }
+ },
+ "E14": {
+  "pooled held-out": {
+   "n": 1021,
+   "n_nonres": 80,
+   "classes": {
+    "11": 348,
+    "12": 163,
+    "13": 373,
+    "14": 49,
+    "15": 8,
+    "21": 8,
+    "22": 6,
+    "23": 52,
+    "24": 14
+   },
+   "res_vs_nonres": {
+    "n": 1021,
+    "L2": 0.009898392713550707,
+    "L3": 0.013323012694357305,
+    "km2": 0.004873773812073131,
+    "km3": 0.005942032011121889,
+    "purity_L2": 0.921645445641528,
+    "purity_L3": 0.9265426052889324,
+    "purity_km2": 0.921645445641528,
+    "purity_km3": 0.9226248775710089,
+    "null99_L2": 0.004793183764972681,
+    "parity_L2": true,
+    "parity_L3": true
+   },
+   "height_class": {
+    "n": 1021,
+    "L2": 0.015781307486408606,
+    "L3": 0.029209326262265526,
+    "km2": 0.0076923001683102355,
+    "km3": 0.025435020718522168,
+    "purity_L2": 0.46131243878550443,
+    "purity_L3": 0.5533790401567091,
+    "purity_km2": 0.4485798237022527,
+    "purity_km3": 0.544564152791381,
+    "null99_L2": 0.005751678894280081,
+    "parity_L2": true,
+    "parity_L3": true
+   }
+  },
+  "record in sample": {
+   "n": 1038,
+   "res_vs_nonres": {
+    "n": 1038,
+    "L2": 0.01699836694711363,
+    "L3": 0.010883464494307169,
+    "km2": 0.012310079262008044,
+    "km3": 0.011643857497522479,
+    "purity_L2": 0.9219653179190751,
+    "purity_L3": 0.9248554913294798,
+    "purity_km2": 0.9219653179190751,
+    "purity_km3": 0.9219653179190751,
+    "null99_L2": 0.0043792274431753275,
+    "parity_L2": true,
+    "parity_L3": true
+   },
+   "height_class": {
+    "n": 1038,
+    "L2": 0.028601394481003736,
+    "L3": 0.03502449174820331,
+    "km2": 0.014023978084828147,
+    "km3": 0.056044300390720385,
+    "purity_L2": 0.4816955684007707,
+    "purity_L3": 0.5289017341040463,
+    "purity_km2": 0.45857418111753373,
+    "purity_km3": 0.6040462427745664,
+    "null99_L2": 0.007167137539088438,
+    "parity_L2": true,
+    "parity_L3": false
+   }
+  }
+ },
+ "E15": {
+  "tree": {
+   "n": 123885,
+   "ring": true,
+   "arc": true,
+   "dw_nmi_L2": 0.12550794380757305,
+   "dw_agreement": null,
+   "dw_composition": [
+    [
+     81,
+     33493,
+     135,
+     16,
+     40,
+     1033,
+     66,
+     20,
+     17686
+    ],
+    [
+     12,
+     4059,
+     6,
+     1,
+     26,
+     56,
+     34,
+     4,
+     338
+    ],
+    [
+     3,
+     1441,
+     7,
+     0,
+     7,
+     25,
+     24,
+     1,
+     76
+    ],
+    [
+     5,
+     1717,
+     4,
+     0,
+     10,
+     50,
+     36,
+     1,
+     35
+    ],
+    [
+     58,
+     12540,
+     46,
+     13,
+     328,
+     697,
+     557,
+     6,
+     26
+    ],
+    [
+     92,
+     14082,
+     178,
+     9,
+     450,
+     1207,
+     765,
+     33,
+     73
+    ],
+    [
+     28,
+     10448,
+     84,
+     4,
+     107,
+     1471,
+     90,
+     19,
+     4
+    ],
+    [
+     20,
+     8388,
+     30,
+     2,
+     20,
+     63,
+     9,
+     4,
+     7
+    ],
+    [
+     3,
+     10227,
+     0,
+     0,
+     7,
+     1,
+     1,
+     6,
+     5
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     7,
+     0,
+     0,
+     0,
+     12,
+     0,
+     0,
+     12
+    ]
+   ],
+   "dw_labels": {
+    "water": {
+     "n": 303,
+     "mean_sector": 4.58,
+     "resultant": 0.379
+    },
+    "trees": {
+     "n": 96403,
+     "mean_sector": 4.16,
+     "resultant": 0.109
+    },
+    "grass": {
+     "n": 490,
+     "mean_sector": 5.12,
+     "resultant": 0.391
+    },
+    "flooded": {
+     "n": 45,
+     "mean_sector": 3.89,
+     "resultant": 0.346
+    },
+    "crops": {
+     "n": 995,
+     "mean_sector": 5.16,
+     "resultant": 0.811
+    },
+    "shrub": {
+     "n": 4617,
+     "mean_sector": 5.34,
+     "resultant": 0.479
+    },
+    "built": {
+     "n": 1582,
+     "mean_sector": 5.0,
+     "resultant": 0.834
+    },
+    "bare": {
+     "n": 94,
+     "mean_sector": 5.53,
+     "resultant": 0.403
+    },
+    "snow": {
+     "n": 18262,
+     "mean_sector": 0.53,
+     "resultant": 0.982
+    }
+   },
+   "corine_l1_nmi_L2": 0.08886073751619464,
+   "corine_l1": {
+    "1": {
+     "n": 261,
+     "mean_sector": 5.15,
+     "resultant": 0.81
+    },
+    "2": {
+     "n": 1305,
+     "mean_sector": 5.22,
+     "resultant": 0.852
+    },
+    "3": {
+     "n": 6161,
+     "mean_sector": 3.34,
+     "resultant": 0.437
+    },
+    "4": {
+     "n": 99,
+     "mean_sector": 0.79,
+     "resultant": 0.715
+    },
+    "5": {
+     "n": 43,
+     "mean_sector": 1.48,
+     "resultant": 0.518
+    }
+   }
+  },
+  "shrub": {
+   "n": 23384,
+   "ring": true,
+   "arc": false,
+   "dw_nmi_L2": 0.10595670673463925,
+   "dw_agreement": null,
+   "dw_composition": [
+    [
+     3,
+     300,
+     73,
+     1,
+     102,
+     856,
+     18,
+     608,
+     117
+    ],
+    [
+     9,
+     927,
+     157,
+     16,
+     170,
+     2104,
+     54,
+     597,
+     999
+    ],
+    [
+     5,
+     1568,
+     14,
+     6,
+     222,
+     1938,
+     45,
+     125,
+     0
+    ],
+    [
+     0,
+     14,
+     1,
+     1,
+     9,
+     103,
+     1,
+     48,
+     1
+    ],
+    [
+     0,
+     16,
+     1,
+     0,
+     5,
+     28,
+     1,
+     10,
+     1
+    ],
+    [
+     1,
+     76,
+     1,
+     0,
+     62,
+     1416,
+     1,
+     430,
+     0
+    ],
+    [
+     1,
+     94,
+     5,
+     0,
+     35,
+     1652,
+     1,
+     397,
+     0
+    ],
+    [
+     2,
+     198,
+     1,
+     0,
+     37,
+     802,
+     2,
+     30,
+     0
+    ],
+    [
+     0,
+     463,
+     12,
+     2,
+     81,
+     1311,
+     3,
+     28,
+     0
+    ],
+    [
+     5,
+     1801,
+     44,
+     1,
+     33,
+     2001,
+     7,
+     71,
+     0
+    ],
+    [
+     0,
+     378,
+     11,
+     0,
+     8,
+     336,
+     2,
+     22,
+     0
+    ],
+    [
+     0,
+     79,
+     4,
+     0,
+     10,
+     113,
+     2,
+     26,
+     1
+    ]
+   ],
+   "dw_labels": {
+    "trees": {
+     "n": 5914,
+     "mean_sector": 11.62,
+     "resultant": 0.297
+    },
+    "grass": {
+     "n": 324,
+     "mean_sector": 0.74,
+     "resultant": 0.659
+    },
+    "crops": {
+     "n": 774,
+     "mean_sector": 1.9,
+     "resultant": 0.363
+    },
+    "shrub": {
+     "n": 12660,
+     "mean_sector": 7.97,
+     "resultant": 0.036
+    },
+    "built": {
+     "n": 137,
+     "mean_sector": 1.6,
+     "resultant": 0.735
+    },
+    "bare": {
+     "n": 2392,
+     "mean_sector": 2.26,
+     "resultant": 0.281
+    },
+    "snow": {
+     "n": 1119,
+     "mean_sector": 1.4,
+     "resultant": 0.986
+    }
+   },
+   "corine_l1_nmi_L2": 0.03683572120536488,
+   "corine_l1": {
+    "2": {
+     "n": 57,
+     "mean_sector": 1.01,
+     "resultant": 0.957
+    },
+    "3": {
+     "n": 165,
+     "mean_sector": 0.93,
+     "resultant": 0.965
+    }
+   }
+  },
+  "grass": {
+   "n": 89997,
+   "ring": true,
+   "arc": true,
+   "dw_nmi_L2": 0.1935447591845428,
+   "dw_agreement": null,
+   "dw_composition": [
+    [
+     41,
+     2797,
+     1678,
+     8,
+     8,
+     1165,
+     9,
+     18,
+     13668
+    ],
+    [
+     24,
+     826,
+     748,
+     15,
+     138,
+     1087,
+     35,
+     113,
+     2333
+    ],
+    [
+     16,
+     265,
+     1331,
+     5,
+     747,
+     596,
+     55,
+     179,
+     880
+    ],
+    [
+     14,
+     176,
+     1162,
+     7,
+     2458,
+     1560,
+     40,
+     1157,
+     485
+    ],
+    [
+     11,
+     318,
+     1027,
+     8,
+     1899,
+     1961,
+     108,
+     2732,
+     57
+    ],
+    [
+     52,
+     1119,
+     1510,
+     7,
+     1367,
+     2976,
+     383,
+     3338,
+     30
+    ],
+    [
+     75,
+     1998,
+     1363,
+     37,
+     1185,
+     3266,
+     350,
+     1448,
+     6
+    ],
+    [
+     30,
+     547,
+     464,
+     7,
+     302,
+     894,
+     40,
+     632,
+     57
+    ],
+    [
+     75,
+     2462,
+     3649,
+     32,
+     1750,
+     9462,
+     94,
+     4164,
+     84
+    ],
+    [
+     1,
+     11,
+     16,
+     0,
+     54,
+     19,
+     0,
+     4,
+     1
+    ],
+    [
+     0,
+     5,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     3
+    ],
+    [
+     0,
+     39,
+     2,
+     0,
+     1,
+     5,
+     0,
+     0,
+     43
+    ]
+   ],
+   "dw_labels": {
+    "water": {
+     "n": 339,
+     "mean_sector": 6.59,
+     "resultant": 0.352
+    },
+    "trees": {
+     "n": 10563,
+     "mean_sector": 7.65,
+     "resultant": 0.132
+    },
+    "grass": {
+     "n": 12951,
+     "mean_sector": 5.8,
+     "resultant": 0.2
+    },
+    "flooded": {
+     "n": 126,
+     "mean_sector": 6.58,
+     "resultant": 0.363
+    },
+    "crops": {
+     "n": 9909,
+     "mean_sector": 5.04,
+     "resultant": 0.552
+    },
+    "shrub": {
+     "n": 22992,
+     "mean_sector": 7.04,
+     "resultant": 0.449
+    },
+    "built": {
+     "n": 1114,
+     "mean_sector": 5.8,
+     "resultant": 0.722
+    },
+    "bare": {
+     "n": 13785,
+     "mean_sector": 6.16,
+     "resultant": 0.599
+    },
+    "snow": {
+     "n": 17647,
+     "mean_sector": 0.78,
+     "resultant": 0.917
+    }
+   },
+   "corine_l1_nmi_L2": 0.13176149359756922,
+   "corine_l1": {
+    "1": {
+     "n": 179,
+     "mean_sector": 5.81,
+     "resultant": 0.853
+    },
+    "2": {
+     "n": 2379,
+     "mean_sector": 5.64,
+     "resultant": 0.879
+    },
+    "3": {
+     "n": 2462,
+     "mean_sector": 3.57,
+     "resultant": 0.351
+    },
+    "4": {
+     "n": 331,
+     "mean_sector": 1.75,
+     "resultant": 0.315
+    }
+   }
+  },
+  "crop": {
+   "n": 31940,
+   "ring": false,
+   "arc": false,
+   "dw_nmi_L2": 0.13152747579319726,
+   "dw_agreement": null,
+   "dw_composition": [
+    [
+     41,
+     164,
+     13,
+     8,
+     1695,
+     76,
+     284,
+     33,
+     2
+    ],
+    [
+     2,
+     62,
+     294,
+     2,
+     3664,
+     46,
+     37,
+     14,
+     785
+    ],
+    [
+     19,
+     31,
+     1,
+     3,
+     1483,
+     22,
+     70,
+     155,
+     0
+    ],
+    [
+     8,
+     177,
+     360,
+     12,
+     1384,
+     780,
+     56,
+     49,
+     0
+    ],
+    [
+     5,
+     7,
+     16,
+     2,
+     1722,
+     84,
+     80,
+     779,
+     0
+    ],
+    [
+     4,
+     45,
+     24,
+     4,
+     2224,
+     8,
+     31,
+     6,
+     89
+    ],
+    [
+     1,
+     27,
+     239,
+     1,
+     2077,
+     44,
+     6,
+     74,
+     0
+    ],
+    [
+     62,
+     304,
+     116,
+     37,
+     2356,
+     389,
+     161,
+     33,
+     0
+    ],
+    [
+     4,
+     5,
+     53,
+     1,
+     862,
+     15,
+     3,
+     18,
+     0
+    ],
+    [
+     5,
+     74,
+     25,
+     7,
+     1128,
+     1020,
+     63,
+     230,
+     0
+    ],
+    [
+     2,
+     9,
+     36,
+     0,
+     949,
+     1,
+     9,
+     0,
+     17
+    ],
+    [
+     2,
+     71,
+     228,
+     0,
+     4132,
+     19,
+     52,
+     3,
+     2
+    ]
+   ],
+   "dw_labels": {
+    "water": {
+     "n": 155,
+     "mean_sector": 8.28,
+     "resultant": 0.084
+    },
+    "trees": {
+     "n": 976,
+     "mean_sector": 7.03,
+     "resultant": 0.038
+    },
+    "grass": {
+     "n": 1405,
+     "mean_sector": 2.87,
+     "resultant": 0.195
+    },
+    "flooded": {
+     "n": 77,
+     "mean_sector": 6.99,
+     "resultant": 0.36
+    },
+    "crops": {
+     "n": 23676,
+     "mean_sector": 1.39,
+     "resultant": 0.11
+    },
+    "shrub": {
+     "n": 2504,
+     "mean_sector": 8.14,
+     "resultant": 0.179
+    },
+    "built": {
+     "n": 852,
+     "mean_sector": 0.9,
+     "resultant": 0.224
+    },
+    "bare": {
+     "n": 1394,
+     "mean_sector": 4.57,
+     "resultant": 0.512
+    },
+    "snow": {
+     "n": 895,
+     "mean_sector": 1.65,
+     "resultant": 0.833
+    }
+   },
+   "corine_l1_nmi_L2": 0.025769155608274925,
+   "corine_l1": {
+    "1": {
+     "n": 44,
+     "mean_sector": 11.83,
+     "resultant": 0.691
+    },
+    "2": {
+     "n": 3475,
+     "mean_sector": 0.01,
+     "resultant": 0.533
+    },
+    "3": {
+     "n": 78,
+     "mean_sector": 3.45,
+     "resultant": 0.442
+    }
+   }
+  },
+  "built": {
+   "n": 2523,
+   "ring": false,
+   "arc": false,
+   "dw_nmi_L2": 0.06656351138654347,
+   "dw_agreement": null,
+   "dw_composition": [
+    [
+     1,
+     0,
+     1,
+     0,
+     0,
+     3,
+     115,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     121,
+     1,
+     0
+    ],
+    [
+     0,
+     2,
+     0,
+     0,
+     9,
+     2,
+     259,
+     9,
+     0
+    ],
+    [
+     1,
+     3,
+     0,
+     0,
+     7,
+     7,
+     253,
+     2,
+     0
+    ],
+    [
+     0,
+     4,
+     5,
+     0,
+     12,
+     20,
+     158,
+     5,
+     0
+    ],
+    [
+     3,
+     10,
+     9,
+     0,
+     22,
+     3,
+     154,
+     4,
+     0
+    ],
+    [
+     3,
+     0,
+     0,
+     0,
+     1,
+     0,
+     216,
+     2,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     0,
+     5,
+     2,
+     171,
+     61,
+     1
+    ],
+    [
+     0,
+     16,
+     2,
+     0,
+     12,
+     4,
+     142,
+     4,
+     15
+    ],
+    [
+     0,
+     5,
+     0,
+     1,
+     6,
+     3,
+     144,
+     4,
+     0
+    ],
+    [
+     3,
+     8,
+     0,
+     0,
+     4,
+     3,
+     205,
+     1,
+     0
+    ],
+    [
+     1,
+     7,
+     4,
+     0,
+     17,
+     2,
+     235,
+     2,
+     1
+    ]
+   ],
+   "dw_labels": {
+    "trees": {
+     "n": 56,
+     "mean_sector": 8.6,
+     "resultant": 0.333
+    },
+    "crops": {
+     "n": 97,
+     "mean_sector": 5.66,
+     "resultant": 0.153
+    },
+    "shrub": {
+     "n": 49,
+     "mean_sector": 4.46,
+     "resultant": 0.384
+    },
+    "built": {
+     "n": 2173,
+     "mean_sector": 3.36,
+     "resultant": 0.048
+    },
+    "bare": {
+     "n": 95,
+     "mean_sector": 7.26,
+     "resultant": 0.63
+    }
+   },
+   "corine_l1_nmi_L2": 0.038965322570306576,
+   "corine_l1": {
+    "1": {
+     "n": 296,
+     "mean_sector": 11.46,
+     "resultant": 0.717
+    },
+    "2": {
+     "n": 105,
+     "mean_sector": 11.01,
+     "resultant": 0.768
+    }
+   }
+  },
+  "bare": {
+   "n": 55597,
+   "ring": false,
+   "arc": false,
+   "dw_nmi_L2": 0.20143053638079397,
+   "dw_agreement": null,
+   "dw_composition": [
+    [
+     15,
+     0,
+     2,
+     0,
+     95,
+     45,
+     40,
+     3565,
+     1
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     8,
+     2,
+     0,
+     12372,
+     0
+    ],
+    [
+     21,
+     1,
+     7,
+     1,
+     10,
+     82,
+     4,
+     183,
+     3465
+    ],
+    [
+     80,
+     6,
+     1,
+     2,
+     98,
+     204,
+     13,
+     2067,
+     48
+    ],
+    [
+     6,
+     0,
+     5,
+     0,
+     18,
+     9,
+     3,
+     1787,
+     19
+    ],
+    [
+     23,
+     0,
+     0,
+     1,
+     31,
+     14,
+     10,
+     3638,
+     21
+    ],
+    [
+     39,
+     9,
+     2,
+     0,
+     4,
+     55,
+     33,
+     603,
+     1315
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     53,
+     17,
+     4,
+     3181,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     6,
+     0,
+     0,
+     10474,
+     1
+    ],
+    [
+     17,
+     6,
+     2,
+     0,
+     21,
+     43,
+     2,
+     1516,
+     74
+    ],
+    [
+     40,
+     5,
+     0,
+     2,
+     99,
+     72,
+     39,
+     3647,
+     0
+    ],
+    [
+     15,
+     0,
+     1,
+     0,
+     116,
+     22,
+     17,
+     5042,
+     8
+    ]
+   ],
+   "dw_labels": {
+    "water": {
+     "n": 257,
+     "mean_sector": 3.59,
+     "resultant": 0.219
+    },
+    "crops": {
+     "n": 559,
+     "mean_sector": 11.9,
+     "resultant": 0.316
+    },
+    "shrub": {
+     "n": 565,
+     "mean_sector": 2.87,
+     "resultant": 0.31
+    },
+    "built": {
+     "n": 165,
+     "mean_sector": 11.27,
+     "resultant": 0.224
+    },
+    "bare": {
+     "n": 48075,
+     "mean_sector": 11.25,
+     "resultant": 0.208
+    },
+    "snow": {
+     "n": 4952,
+     "mean_sector": 3.25,
+     "resultant": 0.61
+    }
+   },
+   "corine_l1_nmi_L2": 0.28028400389456537,
+   "corine_l1": {
+    "3": {
+     "n": 271,
+     "mean_sector": 6.53,
+     "resultant": 0.688
+    }
+   }
+  },
+  "snow": {
+   "n": 14934,
+   "ring": false,
+   "arc": false,
+   "dw_nmi_L2": 0.011837341923696095,
+   "dw_agreement": null,
+   "dw_composition": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2965
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2164
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     801
+    ],
+    [
+     4,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     9,
+     595
+    ],
+    [
+     5,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     23,
+     98
+    ],
+    [
+     3,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     17,
+     399
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2792
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1636
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     960
+    ],
+    [
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     3,
+     1045
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     119
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     2,
+     1013
+    ]
+   ],
+   "dw_labels": {
+    "bare": {
+     "n": 61,
+     "mean_sector": 4.59,
+     "resultant": 0.635
+    },
+    "snow": {
+     "n": 14587,
+     "mean_sector": 11.48,
+     "resultant": 0.087
+    }
+   },
+   "corine_l1_nmi_L2": 0.0064596166516826545,
+   "corine_l1": {
+    "3": {
+     "n": 135,
+     "mean_sector": 4.9,
+     "resultant": 0.782
+    }
+   }
+  },
+  "water": {
+   "n": 46845,
+   "ring": true,
+   "arc": true,
+   "dw_nmi_L2": 0.24031548596056931,
+   "dw_agreement": null,
+   "dw_composition": [
+    [
+     815,
+     5,
+     0,
+     11,
+     2,
+     1,
+     3,
+     21,
+     3
+    ],
+    [
+     12021,
+     0,
+     0,
+     4,
+     1,
+     1,
+     0,
+     3,
+     6
+    ],
+    [
+     5679,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0
+    ],
+    [
+     5219,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2
+    ],
+    [
+     2860,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     18
+    ],
+    [
+     1006,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     49
+    ],
+    [
+     962,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     4,
+     244
+    ],
+    [
+     1100,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     5,
+     2216
+    ],
+    [
+     4344,
+     6,
+     2,
+     9,
+     2,
+     5,
+     0,
+     37,
+     8385
+    ],
+    [
+     903,
+     50,
+     4,
+     19,
+     5,
+     3,
+     0,
+     23,
+     456
+    ],
+    [
+     55,
+     7,
+     1,
+     0,
+     2,
+     0,
+     0,
+     13,
+     6
+    ],
+    [
+     115,
+     12,
+     2,
+     11,
+     10,
+     2,
+     2,
+     44,
+     7
+    ]
+   ],
+   "dw_labels": {
+    "water": {
+     "n": 35079,
+     "mean_sector": 2.52,
+     "resultant": 0.452
+    },
+    "trees": {
+     "n": 83,
+     "mean_sector": 9.88,
+     "resultant": 0.822
+    },
+    "flooded": {
+     "n": 54,
+     "mean_sector": 10.59,
+     "resultant": 0.667
+    },
+    "bare": {
+     "n": 154,
+     "mean_sector": 10.35,
+     "resultant": 0.62
+    },
+    "snow": {
+     "n": 11392,
+     "mean_sector": 8.3,
+     "resultant": 0.954
+    }
+   },
+   "corine_l1_nmi_L2": 0.05525572109800255,
+   "corine_l1": {
+    "3": {
+     "n": 74,
+     "mean_sector": 8.89,
+     "resultant": 0.541
+    },
+    "4": {
+     "n": 57,
+     "mean_sector": 3.81,
+     "resultant": 0.613
+    },
+    "5": {
+     "n": 4477,
+     "mean_sector": 3.37,
+     "resultant": 0.782
+    }
+   }
+  },
+  "wetland": {
+   "n": 9064,
+   "ring": false,
+   "arc": true,
+   "dw_nmi_L2": 0.17845667801056397,
+   "dw_agreement": null,
+   "dw_composition": [
+    [
+     7,
+     127,
+     0,
+     3,
+     0,
+     22,
+     0,
+     0,
+     416
+    ],
+    [
+     29,
+     98,
+     311,
+     275,
+     0,
+     142,
+     0,
+     0,
+     956
+    ],
+    [
+     24,
+     130,
+     54,
+     45,
+     3,
+     33,
+     1,
+     2,
+     0
+    ],
+    [
+     5,
+     139,
+     36,
+     13,
+     1,
+     43,
+     0,
+     2,
+     0
+    ],
+    [
+     15,
+     37,
+     161,
+     13,
+     0,
+     130,
+     0,
+     1,
+     2186
+    ],
+    [
+     17,
+     49,
+     31,
+     31,
+     15,
+     23,
+     0,
+     8,
+     269
+    ],
+    [
+     11,
+     76,
+     36,
+     29,
+     24,
+     38,
+     0,
+     12,
+     5
+    ],
+    [
+     3,
+     44,
+     17,
+     21,
+     10,
+     64,
+     0,
+     6,
+     0
+    ],
+    [
+     4,
+     68,
+     50,
+     8,
+     14,
+     26,
+     0,
+     6,
+     0
+    ],
+    [
+     29,
+     287,
+     168,
+     65,
+     0,
+     275,
+     0,
+     0,
+     1346
+    ],
+    [
+     87,
+     4,
+     1,
+     29,
+     6,
+     2,
+     0,
+     22,
+     4
+    ],
+    [
+     4,
+     71,
+     88,
+     36,
+     20,
+     30,
+     0,
+     4,
+     0
+    ]
+   ],
+   "dw_labels": {
+    "water": {
+     "n": 235,
+     "mean_sector": 11.07,
+     "resultant": 0.309
+    },
+    "trees": {
+     "n": 1130,
+     "mean_sector": 11.81,
+     "resultant": 0.124
+    },
+    "grass": {
+     "n": 953,
+     "mean_sector": 1.64,
+     "resultant": 0.241
+    },
+    "flooded": {
+     "n": 568,
+     "mean_sector": 1.23,
+     "resultant": 0.427
+    },
+    "crops": {
+     "n": 93,
+     "mean_sector": 7.65,
+     "resultant": 0.402
+    },
+    "shrub": {
+     "n": 828,
+     "mean_sector": 9.43,
+     "resultant": 0.096
+    },
+    "bare": {
+     "n": 63,
+     "mean_sector": 8.48,
+     "resultant": 0.38
+    },
+    "snow": {
+     "n": 5182,
+     "mean_sector": 3.64,
+     "resultant": 0.224
+    }
+   },
+   "corine_l1_nmi_L2": 0.1094438397450686,
+   "corine_l1": {
+    "4": {
+     "n": 84,
+     "mean_sector": 0.57,
+     "resultant": 0.082
+    }
+   }
+  },
+  "moss": {
+   "n": 16362,
+   "ring": false,
+   "arc": false,
+   "dw_nmi_L2": 0.08230063751860564,
+   "dw_agreement": null,
+   "dw_composition": [
+    [
+     1,
+     1,
+     18,
+     0,
+     0,
+     43,
+     0,
+     117,
+     21
+    ],
+    [
+     20,
+     15,
+     65,
+     6,
+     10,
+     899,
+     0,
+     12,
+     1016
+    ],
+    [
+     0,
+     3,
+     35,
+     0,
+     1,
+     306,
+     0,
+     99,
+     938
+    ],
+    [
+     4,
+     4,
+     1,
+     0,
+     0,
+     37,
+     1,
+     22,
+     691
+    ],
+    [
+     2,
+     1,
+     40,
+     0,
+     5,
+     273,
+     0,
+     42,
+     1837
+    ],
+    [
+     9,
+     6,
+     338,
+     3,
+     9,
+     172,
+     0,
+     15,
+     2932
+    ],
+    [
+     2,
+     27,
+     10,
+     0,
+     3,
+     131,
+     0,
+     44,
+     499
+    ],
+    [
+     0,
+     6,
+     34,
+     0,
+     5,
+     84,
+     0,
+     88,
+     140
+    ],
+    [
+     3,
+     9,
+     9,
+     0,
+     1,
+     74,
+     0,
+     13,
+     479
+    ],
+    [
+     3,
+     42,
+     65,
+     0,
+     0,
+     294,
+     0,
+     4,
+     1170
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     2,
+     17,
+     0,
+     14,
+     1574
+    ],
+    [
+     2,
+     21,
+     12,
+     0,
+     0,
+     180,
+     0,
+     45,
+     1050
+    ]
+   ],
+   "dw_labels": {
+    "water": {
+     "n": 46,
+     "mean_sector": 2.51,
+     "resultant": 0.341
+    },
+    "trees": {
+     "n": 135,
+     "mean_sector": 9.14,
+     "resultant": 0.342
+    },
+    "grass": {
+     "n": 628,
+     "mean_sector": 5.37,
+     "resultant": 0.487
+    },
+    "shrub": {
+     "n": 2510,
+     "mean_sector": 1.93,
+     "resultant": 0.333
+    },
+    "bare": {
+     "n": 515,
+     "mean_sector": 2.02,
+     "resultant": 0.173
+    },
+    "snow": {
+     "n": 12347,
+     "mean_sector": 4.81,
+     "resultant": 0.16
+    }
+   },
+   "corine_l1_nmi_L2": 0.014462545549147623,
+   "corine_l1": {
+    "3": {
+     "n": 429,
+     "mean_sector": 8.51,
+     "resultant": 0.667
+    }
+   }
+  }
+ }
+}

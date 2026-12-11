@@ -3,7 +3,7 @@
  "tree": "29-finitism-20260708",
  "title": "The Undeclared Posit of Potential Infinity",
  "doi": "https://doi.org/10.20944/preprints202607.0670.v1",
- "generated": "21 November 2026",
+ "generated": "11 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -11,18 +11,26 @@
    "rows": [
     {
      "label": "A1",
-     "predicate": "The literature as stated: Robinson's $Q$ and its models; the rule form of the license; Dedekind's categoricity and the non-arithmetical second-order truth, cited as the classical position's own theorems; the potentialist semantics; truthmakers.",
+     "predicate": "The literature as stated: Robinson's $Q$ and its models; the rule form of the license; Dedekind's categoricity and the non-arithmetical second-order truth, cited as the classical position's own theorems; the potentialist semantics and its statement with primitive operators; truthmakers; the two answers on priority; the finitary reconstructions of analysis; the physical account of information.",
      "tag": "I",
-     "source": "\\cite{TarskiMostowskiRobinson1953,Hilbert1926,Tait1981,Shapiro1991,Linnebo2013,LinneboShapiro2019,Armstrong2004,Fine1994,Vetter2015}",
+     "source": "\\cite{TarskiMostowskiRobinson1953,Hilbert1926,Tait1981,Shapiro1991,Linnebo2013,LinneboShapiro2019,LinneboShapiro2023,Armstrong2004,Fine1994,Vetter2015,Godel1947,Tegmark2008,Mycielski1981,Lavine1995,Eberl2022,Trlifajova2022,Landauer1996,Landauer1999,Davies2007}",
      "key": "p29001",
      "name": null
     },
     {
      "label": "A2",
-     "predicate": "The corpus: the bounded agent and its record count (5:C1, 5:C2); bounded stability (5:B6); the finite frame's complete decidable theory (5:B5, 00:Z1); the finite direction of determinacy (5:D8); no finite model of $Q$ (25:C1); the reading of a part (25:D1, 00:A4); counting closes by return (00:A5).",
+     "predicate": "The corpus. Imported: the reductio analysis of the completed infinite, for horn (i); the identifications that E6 keeps separate from the two links: the finite count as the substrate, the timeless Carrier, the relation $\\Omega=4\\dS+1$. Not imported: rows of the ledgers of papers 5 and 25 state results that B4, B5, B8, C10, E2 and E4 prove here by their own declarations.",
      "tag": "I",
-     "source": "\\cite{akhtman2026paradoxes}",
+     "source": "\\cite{akhtman2026paradoxes,Akhtman2026Dimensions}",
      "key": "p29002",
+     "name": null
+    },
+    {
+     "label": "A3",
+     "predicate": "The bound of physics, in three steps. Measured within the standard cosmological model: a positive cosmological constant. Derived: the cosmological horizon has the entropy $\\dS$, one quarter of its area in Planck units, $\\dS\\sim10^{122}$ [chart]. Argued under the assumptions of Step 3 of \\S\\ref{sec:actualism}, conjectured beyond them, with counterexamples in more than four dimensions: an observer can observe at most the entropy $\\dS$.",
+     "tag": "I",
+     "source": "\\cite{Planck2018,GibbonsHawking1977,Bousso2000,Bousso2002,BoussoDeWolfeMyers2003}",
+     "key": "p29048",
      "name": null
     }
    ]
@@ -73,7 +81,7 @@
     },
     {
      "label": "B6",
-     "predicate": "Lemma innocence (ii): on $[0,n)$ every nonempty subset has a least element, and a property true at $0$ and closed under successor below $n$ holds below $n$: induction is a theorem of every finite frame, for all subsets.",
+     "predicate": "Lemma innocence (ii): on $[0,n)$ every nonempty subset has a least element, and a property true at $0$ and closed under successor below $n$ holds below $n$: induction is a theorem of every finite initial segment, for its own successor and for all subsets.",
      "tag": "T",
      "source": "Lemma~\\ref{lem:innocence}\\newline \\pywit{formation}{p29007}{B6}, \\leanwit{FrcCore}{p29007}{B6} \\lean{FRC.Logic.leastBelow\\_some, FRC.Logic.leastBelow\\_spec, FRC.Formation.finite\\_induction}",
      "key": "p29007",
@@ -86,6 +94,14 @@
      "source": "Prop.~\\ref{prop:ascent}",
      "key": "p29008",
      "name": null
+    },
+    {
+     "label": "B8",
+     "predicate": "Lemma count: on $n$ objects the iteration of a map returns to an earlier stage within $n$ steps. In a closed universe of $M$ objects, $M$ successive acts that succeed reach an earlier stage, and pairwise distinct stages number at most $M$: a sequence of acts that each reach a new formation has fewer than $M$ acts. Counterpart 5:E5.",
+     "tag": "T",
+     "source": "Lemma~\\ref{lem:count}\\newline \\pywit{formation}{p29060}{B8}, \\leanwit{FrcCore}{p29060}{B8} \\lean{FRC.Logic.repeat\\_below, FRC.Formation.stages\\_repeat, FRC.Formation.distinct\\_stages\\_lt}",
+     "key": "p29060",
+     "name": "count_of_stages"
     }
    ]
   },
@@ -95,7 +111,7 @@
    "rows": [
     {
      "label": "C1",
-     "predicate": "An agent of capacity $K$ over $s\\ge2$ letters holds records of at most $K$ symbols, fewer than $s^{K+1}$; certification is a retained record encoding a completed check with a bounded local trace; the locality and interface clauses. Extends 5:C1.",
+     "predicate": "An agent of capacity $K$ over $s\\ge2$ letters holds records of at most $K$ symbols, fewer than $s^{K+1}$; certification is a retained record encoding a completed check with a bounded local trace; the locality and interface clauses. A record presents one object at most, and it mentions only presented objects. Extends 5:C1.",
      "tag": "D",
      "source": "Def.~\\ref{def:agent}; \\S\\ref{sec:idleness}",
      "key": "p29009",
@@ -111,7 +127,7 @@
     },
     {
      "label": "C3",
-     "predicate": "The asymmetry: the check of a trace is decided by exhaustive evaluation of its $t^{2}$ atoms and terminates, and the trace is itself a record of $t^{2}$ symbols, retained when $t^{2}\\le K$; bounded structural facts are certifiable, the unbounded supply is not (C2).",
+     "predicate": "The asymmetry: the check of a trace is decided by exhaustive evaluation of its $t^{2}$ atoms and terminates, and the table of the trace is a record of $t^{2}$ symbols under a fixed assignment of names (C20 adds the references); bounded structural facts are certifiable, the unbounded supply is not (C2).",
      "tag": "T",
      "source": "Cor.~\\ref{cor:asymmetry}\\newline \\pywit{formation}{p29011}{C3}, \\leanwit{FrcCore}{p29011}{C3} \\lean{FRC.Formation.record\\_length, FRC.Formation.record\\_square, FRC.Formation.decPasses}",
      "key": "p29011",
@@ -119,7 +135,7 @@
     },
     {
      "label": "C4",
-     "predicate": "Corollary symmetry, uncertifiability of the bound: a passed check passes after padding by any number $k$ of fresh formations, in a closed realizing universe of exactly $t+k$ objects, so the passing entails no upper bound; with C10, no record fixes the cardinality.",
+     "predicate": "Corollary symmetry, uncertifiability of the bound: a passed check passes after padding by any number $k$ of fresh formations, in a closed realizing universe of exactly $t+k$ objects, so the passing entails no upper bound and fixes no cardinality.",
      "tag": "T",
      "source": "Cor.~\\ref{cor:symmetry}\\newline \\pywit{formation}{p29012}{C4}, \\leanwit{FrcCore}{p29012}{C4} \\lean{FRC.Formation.passes\\_pad, FRC.Formation.realization\\_at\\_size}",
      "key": "p29012",
@@ -127,7 +143,7 @@
     },
     {
      "label": "C5",
-     "predicate": "No symmetry of standing: every realization of C2 and C4 is a model of the finite position, which asserts nothing beyond what such models exhibit. Uncertifiability of the bound is a statement about records; the selection between the positions is made at the level of models and costs (\\S\\ref{subsec:primitive}).",
+     "predicate": "No symmetry of standing: each universe of the proofs of C2 and C4 is exhibited by an agent of some capacity, and an agent of capacity $K$ exhibits only universes of fewer than $s^{K+1}$ objects (C11). Uncertifiability of the bound is a statement about records. The cost comparison of \\S\\ref{subsec:primitive} uses the difference.",
      "tag": "D",
      "source": "Rem.~\\ref{rem:nosymmetry}",
      "key": "p29013",
@@ -135,7 +151,7 @@
     },
     {
      "label": "C6",
-     "predicate": "Lemma boundary, Case 1: the disjoint double of a closed universe carries the swap, an automorphism without fixed points, of order two; a condition invariant under the swap has an even number of satisfiers, never exactly one; the check passes in the double.",
+     "predicate": "Lemma boundary (i): the disjoint double of a closed universe carries the swap, an automorphism without fixed points, of order two; a condition invariant under the swap has an even number of satisfiers, never exactly one; the check passes in the double.",
      "tag": "T",
      "source": "Lemma~\\ref{lem:boundary}\\newline \\pywit{formation}{p29014}{C6}, \\leanwit{FrcCore}{p29014}{C6} \\lean{FRC.Formation.swap\\_form, FRC.Formation.swap\\_ne, FRC.Formation.swap\\_swap, FRC.Formation.passes\\_double, FRC.Formation.invariant\\_count\\_even, FRC.Formation.no\\_unique\\_invariant}",
      "key": "p29014",
@@ -143,7 +159,7 @@
     },
     {
      "label": "C7",
-     "predicate": "Lemma boundary, Case 2: the minimal realization holds the trace's objects and nothing else, and a datum the trace never forms has no preimage there: descriptive uniqueness is confined to trace-derived objects, so every presentable object is reachable.",
+     "predicate": "Lemma boundary (ii), the minimal realization: it holds the trace's objects and nothing else, and a datum the trace never forms has no preimage there.",
      "tag": "T",
      "source": "Lemma~\\ref{lem:boundary}\\newline \\pywit{formation}{p29015}{C7}, \\leanwit{FrcCore}{p29015}{C7} \\lean{FRC.Formation.minimal\\_size, FRC.Formation.no\\_preimage\\_in\\_minimal}",
      "key": "p29015",
@@ -151,15 +167,15 @@
     },
     {
      "label": "C8",
-     "predicate": "Proposition illusion (i), (ii): the buffer frame of $\\sigma$ seeds and $D$ rounds has $\\sigma(D+1)$ formations; every object below level $D$ has a fresh image one level up; $k$ acts from a seed reach level $k$ for $k\\le D$. Instance $\\sigma=2$, $D=17$: $M=36>2\\cdot2^{4}$, $D>2^{4}$.",
+     "predicate": "Proposition horizon, the frame of the first kind: the buffer frame of $\\sigma$ seeds and $D$ rounds has $\\sigma(D+1)$ formations; every object below level $D$ has a fresh image one level up; $k$ acts from a seed reach level $k$ for $k\\le D$.",
      "tag": "T",
-     "source": "Prop.~\\ref{prop:illusion}\\newline \\pywit{formation}{p29016}{C8}, \\leanwit{FrcCore}{p29016}{C8} \\lean{FRC.Formation.buffer\\_forms, FRC.Formation.buffer\\_fresh, FRC.Formation.chain\\_level, FRC.Formation.illusion, FRC.Formation.illusion\\_instance}",
+     "source": "Prop.~\\ref{prop:illusion}\\newline \\pywit{formation}{p29016}{C8}, \\leanwit{FrcCore}{p29016}{C8} \\lean{FRC.Formation.buffer\\_forms, FRC.Formation.buffer\\_fresh, FRC.Formation.chain\\_level, FRC.Formation.illusion}",
      "key": "p29016",
-     "name": "proposition_illusion"
+     "name": "proposition_horizon"
     },
     {
      "label": "C9",
-     "predicate": "Proposition illusion (iii): every completed check of the agent passes in buffered frames of every size above its trace (C4, C8) and in their doubles (C6), and no act on a presentable object fails (C7): no check separates the agent's frame from any larger one. The classical ``infinite universe'' is the chart reading. Potentiality is the inside view of finitude.",
+     "predicate": "The two readings of Proposition horizon. The classical ``infinite universe'' takes the pairs of frames that no check of the agent separates (C15), at all their sizes, as one universe. The potentialist report ``one can always continue'' is a reading of the agent's situation (X1): the proof specifies no belief of the agent. Potentiality is the inside view of finitude.",
      "tag": "D",
      "source": "Prop.~\\ref{prop:illusion}",
      "key": "p29017",
@@ -167,11 +183,139 @@
     },
     {
      "label": "C10",
-     "predicate": "The pigeonhole (O3): an agent with fewer than $s^{K+1}$ records in a frame of $M>s^{K+1}$ formations holds no injective representation of it, so the frame's cardinality is not certifiable from within. Counterparts 25:D1, 00:A4.",
+     "predicate": "The pigeonhole (O3): an agent with fewer than $s^{K+1}$ records in a frame of $M>s^{K+1}$ formations holds no injective representation of it: no part mirrors the whole. The cardinality is uncertifiable by C4. Counterparts 25:D1, 00:A4.",
      "tag": "T",
      "source": "\\S\\ref{sec:objections}, (O3)\\newline \\pywit{formation}{p05013}{C10}, \\leanwit{FrcCore}{p05013}{C10} \\lean{FRC.Logic.records\\_lt, FRC.Logic.no\\_mirror}",
      "key": "p05013",
      "name": "no_internal_mirror"
+    },
+    {
+     "label": "C11",
+     "predicate": "Lemma reach: a record presents one object at most, so an agent of capacity $K$ presents fewer than $s^{K+1}$ objects, whatever the number of steps of its history. The stages of a shortest sequence of acts are pairwise distinct, so every presented object results from fewer than $s^{K+1}$ acts on a datum. Rests on C1, C10.",
+     "tag": "T",
+     "source": "Lemma~\\ref{lem:reach}\\newline \\pywit{formation}{p29041}{C11}, \\leanwit{FrcCore}{p29041}{C11} \\lean{FRC.Formation.reach\\_lt, FRC.Formation.shortest\\_distinct, FRC.Formation.provenance\\_lt}",
+     "key": "p29041",
+     "name": "agent_reach"
+    },
+    {
+     "label": "C12",
+     "predicate": "Reach, presentation and determination: an object is reachable when it is a datum or results from fewer than $s^{K+1}$ acts on data. The agent presents an object that a retained record identifies by provenance. A record determines a description whose only satisfier, in every finite realization of its check, is the reading of one trace object. A description gives an object only then.",
+     "tag": "D",
+     "source": "\\S\\ref{sec:idleness}; Lemma~\\ref{lem:boundary}",
+     "key": "p29042",
+     "name": null
+    },
+    {
+     "label": "C13",
+     "predicate": "Lemma boundary (ii), (iii): a description with exactly one satisfier in every realization has a trace object as its satisfier in the minimal realization. The record determines it at that object exactly when it holds of the object's reading in every realization. ``The formation image of $v$'' is determined for an asserted formation of $v$. Rests on C2, C7, C12.",
+     "tag": "T",
+     "source": "Lemma~\\ref{lem:boundary}\\newline \\pywit{formation}{p29043}{C13}, \\leanwit{FrcCore}{p29043}{C13} \\lean{FRC.Formation.unique\\_in\\_minimal, FRC.Formation.determines\\_iff, FRC.Formation.determines\\_unique, FRC.Formation.image\\_determined}",
+     "key": "p29043",
+     "name": "description_determined"
+    },
+    {
+     "label": "C14",
+     "predicate": "Lemma boundary (iv): ``the isolated object if there is exactly one, and otherwise the datum'' has exactly one satisfier in every finite universe that holds the datum. It denotes the datum where the datum is alone and, in a chain of depth $d\\ge1$ with one further object, that object. The datum's record does not determine it. Rests on C12.",
+     "tag": "T",
+     "source": "Lemma~\\ref{lem:boundary}\\newline \\pywit{formation}{p29044}{C14}, \\leanwit{FrcCore}{p29044}{C14} \\lean{FRC.Formation.isoOrDatum\\_unique, FRC.Formation.isoOrDatum\\_entailed, FRC.Formation.isoOrDatum\\_minimal, FRC.Formation.isoOrDatum\\_spur, FRC.Formation.spur\\_no\\_image, FRC.Formation.isoOrDatum\\_not\\_determined}",
+     "key": "p29044",
+     "name": "description_undetermined"
+    },
+    {
+     "label": "C15",
+     "predicate": "Proposition horizon (iii): an injective map of a region of one frame into another that preserves the formation arrows of the region in both directions gives every check read into the region one outcome in both frames. A frame with its extension by fresh objects is such a pair, and so are two cyclic frames on one arc. Rests on C4, C11, C12.",
+     "tag": "T",
+     "source": "Prop.~\\ref{prop:illusion}\\newline \\pywit{formation}{p29045}{C15}, \\leanwit{FrcCore}{p29045}{C15} \\lean{FRC.Formation.passes\\_region, FRC.Formation.passes\\_pad\\_iff, FRC.Formation.arc\\_agree, FRC.Formation.cycle\\_arc, FRC.Formation.chain\\_arc}",
+     "key": "p29045",
+     "name": "regions_agree"
+    },
+    {
+     "label": "C16",
+     "predicate": "The cyclic frame: every formation act succeeds. On a cyclic frame of at least $s^{K+1}$ formations the stages that an agent of capacity $K$ with one datum presents are pairwise distinct objects, and the act on the last yields an object that the agent does not present. Rests on B4, C11.",
+     "tag": "T",
+     "source": "Prop.~\\ref{prop:illusion}\\newline \\pywit{formation}{p29046}{C16}, \\leanwit{FrcCore}{p29046}{C16} \\lean{FRC.Formation.cycle\\_total, FRC.Formation.no\\_return, FRC.Formation.cycle\\_no\\_return}",
+     "key": "p29046",
+     "name": "cycle_no_return"
+    },
+    {
+     "label": "C17",
+     "predicate": "Proposition history: let the records of an agent present objects of a finite frame, and choose one record for each presented object. The universe of the presented objects has one object per record, fewer than $s^{K+1}$, whatever the size of the frame. Every check read into the presented objects has there, through the chosen records, its outcome in the frame. Rests on C11, C15.",
+     "tag": "T",
+     "source": "Prop.~\\ref{prop:history}\\newline \\pywit{formation}{p29058}{C17}, \\leanwit{FrcCore}{p29058}{C17} \\lean{FRC.Formation.presented\\_size\\_lt, FRC.Formation.history\\_realized}",
+     "key": "p29058",
+     "name": "history_realized"
+    },
+    {
+     "label": "C18",
+     "predicate": "Proposition horizon (iv), fixed readings: for one list of distinct named objects in each of two universes, every formation table on the list has one outcome in both universes exactly when the formation arrows between the named objects agree. Rests on C1.",
+     "tag": "T",
+     "source": "Prop.~\\ref{prop:illusion}\\newline \\pywit{formation}{p29059}{C18}, \\leanwit{FrcCore}{p29059}{C18} \\lean{FRC.Formation.tables\\_agree\\_iff}",
+     "key": "p29059",
+     "name": "tables_agree_iff_arrows"
+    },
+    {
+     "label": "C19",
+     "predicate": "Corollary symmetry, the sizes: a check on $t$ distinct objects that passes in some universe passes in no universe of fewer than $t$ objects, because its reading is injective, and it is realized at every size $t+k$ (C4). The strongest lower bound that its passing entails is $t$, and it entails no upper bound. Rests on C4, C10.",
+     "tag": "T",
+     "source": "Cor.~\\ref{cor:symmetry}\\newline \\pywit{formation}{p29063}{C19}, \\leanwit{FrcCore}{p29063}{C19} \\lean{FRC.Formation.passes\\_size\\_ge, FRC.Formation.realization\\_at\\_size}",
+     "key": "p29063",
+     "name": "realization_sizes"
+    },
+    {
+     "label": "C20",
+     "predicate": "Corollary asymmetry, the certificate that stands alone: with one fixed width $\\ell$ of the references, the table of a check on $t$ objects with one reference for each object has $t^{2}+t\\ell$ symbols, and it determines the number of its names, the table and the references. Distinct sentences then have distinct records (C1), which the table alone does not give. At two widths two claims can have one string (python control). Rests on C3.",
+     "tag": "T",
+     "source": "Cor.~\\ref{cor:asymmetry}\\newline \\pywit{formation}{p29064}{C20}, \\leanwit{FrcCore}{p29064}{C20} \\lean{FRC.Formation.certificate\\_length, FRC.Formation.certificate\\_determines, FRC.Formation.certificate\\_names}",
+     "key": "p29064",
+     "name": "certificate_with_references"
+    },
+    {
+     "label": "C21",
+     "predicate": "Proposition derivations (i), operations of finite arity: a passed table on $t$ names passes in the universe of its own trace, at every size from $t$ on and at none below. Matched regions, and the universe of the presented objects read through the chosen records, give one outcome. The model of C1 is the case of one unary operation.",
+     "tag": "T",
+     "source": "Prop.~\\ref{prop:derivations}\\newline \\pywit{formation}{p29065}{C21}, \\leanwit{FrcCore}{p29065}{C21} \\lean{FRC.Derivation.realized, FRC.Derivation.size\\_ge, FRC.Derivation.realization\\_at\\_size, FRC.Derivation.passes\\_region, FRC.Derivation.history\\_realized, FRC.Derivation.unary\\_iff}",
+     "key": "p29065",
+     "name": "operations_of_finite_arity"
+    },
+    {
+     "label": "C22",
+     "predicate": "Proposition derivations (ii): where a table passes in a universe that forms the expressions, with the datum read as $v_0$, the first three of the five conditions on the table alone hold of the named expressions: an instance of a schema, a variable that is not free, the substitution of an expression that is free for the variable. C24 states the two sorts. A variable is identified by its count of arrows from the datum. Rests on C21.",
+     "tag": "T",
+     "source": "Prop.~\\ref{prop:derivations}\\newline \\pywit{formation}{p29066}{C22}, \\leanwit{FrcCore}{p29066}{C22} \\lean{FRC.Derivation.isVar\\_den, FRC.Derivation.instT\\_den, FRC.Derivation.noFree\\_den, FRC.Derivation.subT\\_den}",
+     "key": "p29066",
+     "name": "table_conditions"
+    },
+    {
+     "label": "C23",
+     "predicate": "The calculus of expressions, the middle step of the proofs of Proposition derivations (iii), (iv): a derivation from finitely many hypotheses has a valid certificate on the table of its subexpressions, which passes in the universe of its own trace. Where a valid certificate has its names within its table and the table passes as in C22, the calculus derives the expression of every line from the named hypotheses. Rests on C21, C22.",
+     "tag": "T",
+     "source": "Prop.~\\ref{prop:derivations}\\newline \\pywit{formation}{p29067}{C23}, \\leanwit{FrcCore}{p29067}{C23} \\lean{FRC.Derivation.sound, FRC.Derivation.certified, FRC.Derivation.der\\_prov}",
+     "key": "p29067",
+     "name": "derivations_as_tables"
+    },
+    {
+     "label": "C24",
+     "predicate": "Proposition derivations (ii), the two sorts: ``names an individual term'' and ``names a formula'' are conditions on the table alone, and they hold of the named expressions where the table passes as in C22. A formula that is an instance of a propositional schema has a formula for every metavariable. A substitution for a free variable of a formula gives a formula only when the substituted expression is an individual term. Rests on C22.",
+     "tag": "T",
+     "source": "Prop.~\\ref{prop:derivations}\\newline \\pywit{formation}{p29068}{C24}, \\leanwit{FrcCore}{p29068}{C24} \\lean{FRC.Derivation.tmT\\_den, FRC.Derivation.fmT\\_den, FRC.Derivation.inst\\_fm, FRC.Derivation.sub\\_fm\\_tm}",
+     "key": "p29068",
+     "name": "sorts_on_the_table"
+    },
+    {
+     "label": "C25",
+     "predicate": "Proposition derivations (iii), (iv), first-order logic: a derivation from finitely many formulas has a certificate that is valid for first-order logic: valid, with every cited name a name of the table and with every line and hypothesis naming a formula. Where the table of such a certificate passes as in C22, first-order logic derives the formula of every line from the named hypotheses, and it derives formulas only. Rests on C22, C23, C24.",
+     "tag": "T",
+     "source": "Prop.~\\ref{prop:derivations}\\newline \\pywit{formation}{p29069}{C25}, \\leanwit{FrcCore}{p29069}{C25} \\lean{FRC.Derivation.soundF, FRC.Derivation.certifiedF, FRC.Derivation.provF\\_fm, FRC.Derivation.derF\\_provF, FRC.Derivation.instT\\_congr}",
+     "key": "p29069",
+     "name": "first_order_certificates"
+    },
+    {
+     "label": "C26",
+     "predicate": "Proposition derivations (v), the record fixes the formulas: let a table pass in two universes, in each as in C22. A name that names an individual term or a formula names the same expression in both. The hypothesis names and the line names of a certificate on this table that is valid for first-order logic therefore name the same formulas in both. Rests on C22, C24, C25.",
+     "tag": "T",
+     "source": "Prop.~\\ref{prop:derivations}\\newline \\pywit{formation}{p29070}{C26}, \\leanwit{FrcCore}{p29070}{C26} \\lean{FRC.Derivation.tmT\\_fixed, FRC.Derivation.fmT\\_fixed, FRC.Derivation.validF\\_fixed}",
+     "key": "p29070",
+     "name": "record_fixes_formulas"
     }
    ]
   },
@@ -189,7 +333,7 @@
     },
     {
      "label": "D2",
-     "predicate": "Under the demand the assertion faces three outcomes: a completed range (actualism, the reductio of 5-reductio, C2 verbatim); a modal realm --- articulated, borrowing the actualist semantics one level up; essence, horn (ii) renamed; primitive, met by declaration, operational content and cost (the fallback stated once); the finite stock, the survivor.",
+     "predicate": "Under the demand the assertion faces three outcomes: a completed range (actualism, the reductio analysis of A2, C2 verbatim); a modal realm, in its articulated version on two readings, its essence version and its primitive version; the finite stock, the survivor. The premise (D4), the bound (A3), the two links (E6) and the count (B8) decide for the third.",
      "tag": "D",
      "source": "\\S\\ref{subsec:horn1}--\\ref{subsec:horn3}",
      "key": "p29019",
@@ -197,10 +341,18 @@
     },
     {
      "label": "D3",
-     "predicate": "The objections O1--O7 and their replies: declaration (O1); induction untouched (B5, B6, E2; O2); the pigeonhole (C10; O3); not ultrafinitism (O4); the bound undecided by observation, the posit idle (C2, C4, C5; O5); the semantics engaged where the mirroring theorems live (O6); the free parameter (C2; O7).",
+     "predicate": "The objections O1--O7 and their replies: declaration (O1); induction untouched (B5, B6, E2; O2); the padding and the pigeonhole (C4, C10; O3); not ultrafinitism (O4); no certificate of the size for either party, equal outcomes of the checks (C2, C4, C5, C15, C17; O5); the two readings of the semantics (O6); the free parameter, by exhibition (C2, C4, C5; O7).",
      "tag": "D",
      "source": "\\S\\ref{sec:objections}",
      "key": "p29020",
+     "name": null
+    },
+    {
+     "label": "D4",
+     "predicate": "The declared premise, the second answer on priority: no mathematics exists outside physical reality. A mathematical structure is a structure of the physical world, or a description held by an agent (C1). The paper argues for the premise by B3, C2, C17 and X1 and does not prove it.",
+     "tag": "D",
+     "source": "\\S\\ref{sec:intro}; \\S\\ref{subsec:horn3}",
+     "key": "p29047",
      "name": null
     }
    ]
@@ -211,7 +363,7 @@
    "rows": [
     {
      "label": "E1",
-     "predicate": "One finite frame; its cardinality determinate and not certifiable by its parts (C10); the license a rule exercised within it; the universal assertion false, its phenomenology derived (C8, C9); induction a theorem (B6); closures as schemas (E2). In the programme the frame is the Carrier, $\\Omega=4S+1$, $S\\sim10^{122}$ [chart] (00:A2, 00:A7).",
+     "predicate": "One finite frame, finite by the bound (A3) and the two links (E6); its cardinality determinate and not certifiable by its parts (C4); the license a rule exercised within it; the universal assertion false of the frame (B8), its report a reading of a derived situation (C8, C9, C15, C16); induction a theorem (B6); closures as schemas (E2).",
      "tag": "D",
      "source": "\\S\\ref{sec:actualism}",
      "key": "p29021",
@@ -219,7 +371,7 @@
     },
     {
      "label": "E2",
-     "predicate": "Certificate conservativity: a $\\Delta_0$ sentence takes its standard value in every frame beyond its bound (5:B6); every instance of a schema below the bound is decided by evaluation; induction transfers instance-wise (B6). Derivations through infinitary principles are kept as derivability facts: a reading.",
+     "predicate": "Certificate conservativity: a $\\Delta_0$ sentence takes its standard value in every frame that contains the values of its evaluation (counterpart 5:B6). The condition is on the evaluation and not on the parameters of the instance. Induction on a finite initial segment transfers instance-wise (B6).",
      "tag": "T",
      "source": "Prop.~\\ref{prop:conservativeness}\\newline \\pywit{formation}{p29022}{E2}, \\leanwit{FrcCore}{p29022}{E2} \\lean{FRC.Logic.stable, FRC.Logic.fin\\_theory\\_decidable, FRC.Formation.finite\\_induction, FRC.Logic.leastBelow\\_spec}",
      "key": "p29022",
@@ -243,10 +395,18 @@
     },
     {
      "label": "E5",
-     "predicate": "The costs: universal generalizations in schema form (E2); the frame bound unknowable from within (C10); the verdict conditional on declining unanalyzable modal primitives (D2's fallback).",
+     "predicate": "The costs: universal generalizations in schema form (E2); derivations through infinitary principles kept as derivability facts (C25), a reading; the exact size of the frame unknowable from within (C4); the verdict rests on the premise (D4), the bound of physics (A3) and the two links (E6).",
      "tag": "D",
      "source": "\\S\\ref{sec:actualism}",
      "key": "p29025",
+     "name": null
+    },
+    {
+     "label": "E6",
+     "predicate": "The two declared links from the bound (A3) to the stock. First: the bound on an observer is the bound on physical reality as a whole. Second: every formation is a member of one stock, a closed universe with no time of its own, finite by the finite entropy, read as a capacity. The Carrier and $\\Omega=4\\dS+1$ are separate identifications (A2). Without the bound the links give no finite stock.",
+     "tag": "D",
+     "source": "\\S\\ref{sec:intro}; \\S\\ref{sec:actualism}",
+     "key": "p29061",
      "name": null
     }
    ]
@@ -257,15 +417,15 @@
    "rows": [
     {
      "label": "X1",
-     "predicate": "\\textbf{``One can always continue''} is derived, not posited: in a buffered finite frame every act on a reachable object succeeds and no enumeration below the horizon is exhausted (C8), while no check witnesses an end (C6, C7). Rests on C2, C6--C8.",
+     "predicate": "\\textbf{No act on a presented stage fails:} in a buffer frame of $D\\ge s^{K+1}$ rounds an agent whose records present one object each presents fewer than $s^{K+1}$ stages of the chain from a seed (C11), and the act on each presented stage yields a fresh object one level up (C8). Rests on C8, C11.",
      "tag": "T",
-     "source": "Prop.~\\ref{prop:illusion}\\newline \\pywit{formation}{p29026}{X1}, \\leanwit{FrcCore}{p29026}{X1} \\lean{FRC.Formation.illusion, FRC.Formation.no\\_unique\\_invariant, FRC.Formation.no\\_preimage\\_in\\_minimal}",
+     "source": "Prop.~\\ref{prop:illusion}\\newline \\pywit{formation}{p29026}{X1}, \\leanwit{FrcCore}{p29026}{X1} \\lean{FRC.Formation.presented\\_acts\\_succeed, FRC.Formation.reach\\_lt}",
      "key": "p29026",
-     "name": "one_can_always_continue"
+     "name": "no_presented_act_fails"
     },
     {
      "label": "X2",
-     "predicate": "\\textbf{The finite ontology loses no proof practice:} induction is a theorem of every finite frame (B6) and every executed verification is a bounded instance (E2). Rests on B6, E2.",
+     "predicate": "\\textbf{The finite ontology keeps the proof practice of bounded instances:} induction is a theorem of every finite initial segment (B6), and a bounded sentence keeps its standard value in every frame that contains the values of its evaluation (E2). Rests on B6, E2.",
      "tag": "T",
      "source": "Lemma~\\ref{lem:innocence}; Prop.~\\ref{prop:conservativeness}\\newline \\pywit{formation}{p29027}{X2}, \\leanwit{FrcCore}{p29027}{X2} \\lean{FRC.Formation.finite\\_induction, FRC.Logic.stable}",
      "key": "p29027",
@@ -283,12 +443,12 @@
   {
    "tag": "D",
    "name": "Definition",
-   "text": "A naming, a declared convention or a reading, carrying no claim of its own."
+   "text": "A naming, a declared convention, a declared premise or a reading: declared and not proved."
   },
   {
    "tag": "T",
    "name": "Theorem",
-   "text": "Derived in the paper, and machine-verified in exact arithmetic by the named witness."
+   "text": "Derived in the paper, machine verified in exact arithmetic and proven in Lean."
   }
  ],
  "master": {
@@ -338,7 +498,7 @@
    {
     "name": "FRC.Formation.cyc_lt",
     "module": "FrcCore/Theme/Formation",
-    "line": 105,
+    "line": 106,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -347,7 +507,7 @@
    {
     "name": "FRC.Formation.cyc_return",
     "module": "FrcCore/Theme/Formation",
-    "line": 116,
+    "line": 117,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -356,7 +516,7 @@
    {
     "name": "FRC.Formation.cyc_onto",
     "module": "FrcCore/Theme/Formation",
-    "line": 140,
+    "line": 141,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -405,11 +565,40 @@
    {
     "name": "FRC.Formation.finite_induction",
     "module": "FrcCore/Theme/Formation",
-    "line": 277,
+    "line": 278,
     "axioms": [],
     "tier": 0,
     "ok": true,
     "doc": "29:B6, 29:E2, 29:X2 — Lemma innocence (ii): on the finite frame `[0, n)` the induction schema holds for every property, from the least-number principle (`leastBelow`): a property true at `0` and closed under successor below `n` holds below `n`."
+   }
+  ],
+  "B8": [
+   {
+    "name": "FRC.Logic.repeat_below",
+    "module": "FrcCore/Theme/Logic",
+    "line": 303,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "5:E5, 5:C5, 29:B8 (Lemma periodic König, the pigeonhole) — on `n` states the iteration from `x` revisits a state within `n` steps: some `i < j ≤ n` have `f^i x = f^j x`."
+   },
+   {
+    "name": "FRC.Formation.stages_repeat",
+    "module": "FrcCore/Theme/History",
+    "line": 117,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:B8 — the count of stages: in a closed universe of `M` objects let `M` successive formation acts succeed, from the stage `st 0` to the stage `st M`. Then one of these stages is an earlier stage: two of `st 0, …, st M` are one object."
+   },
+   {
+    "name": "FRC.Formation.distinct_stages_lt",
+    "module": "FrcCore/Theme/History",
+    "line": 140,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:B8 — pairwise distinct stages number at most `M`: in a closed universe of `M` objects, if `n` successive acts succeed and the stages `st 0, …, st n` are pairwise distinct, then `n < M`. A sequence of acts in which each act reaches a new formation has fewer acts than the universe has objects."
    }
   ],
   "C2": [
@@ -445,16 +634,16 @@
    {
     "name": "FRC.Formation.record_length",
     "module": "FrcCore/Theme/Formation",
-    "line": 416,
+    "line": 414,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:C3 — Corollary asymmetry: a trace of `t` objects is a record of `t²` symbols, a bounded structural fact has a certifying record, retained by every agent whose capacity covers it."
+    "doc": "29:C3 — Corollary asymmetry: the table of a trace of `t` objects is a record of `t²` symbols, under a fixed assignment of the names. A certificate that stands alone also holds a reference to each named object (`certificate`, `Theme/History.lean`)."
    },
    {
     "name": "FRC.Formation.record_square",
     "module": "FrcCore/Theme/Formation",
-    "line": 423,
+    "line": 421,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -463,7 +652,7 @@
    {
     "name": "FRC.Formation.decPasses",
     "module": "FrcCore/Theme/Formation",
-    "line": 381,
+    "line": 378,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -478,23 +667,23 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:C4 — Corollary symmetry, the bound: a passed check passes unchanged after padding by any number of formations, so for every `B` there is a realizing universe of more than `B` objects and the passing entails no bound."
+    "doc": "29:C4 — Corollary symmetry, the bound: a passed check passes unchanged after padding by any number of formations, so for every `B` there is a realizing universe of more than `B` objects and the passing entails no upper bound."
    },
    {
     "name": "FRC.Formation.realization_at_size",
     "module": "FrcCore/Theme/Formation",
-    "line": 87,
+    "line": 88,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:C4 — the realization at every size: for every `k` the minimal realization padded by `k` fresh formations has exactly `t + k` objects, is closed, and the check passes in it read by the identity. No size is entailed."
+    "doc": "29:C4, 29:C19 — the realization at every size from `t` on: for every `k` the minimal realization padded by `k` fresh formations has exactly `t + k` objects, is closed, and the check passes in it read by the identity. No upper bound and no exact size is entailed."
    }
   ],
   "C6": [
    {
     "name": "FRC.Formation.swap_form",
     "module": "FrcCore/Theme/Formation",
-    "line": 203,
+    "line": 204,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -503,7 +692,7 @@
    {
     "name": "FRC.Formation.swap_ne",
     "module": "FrcCore/Theme/Formation",
-    "line": 173,
+    "line": 174,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -512,7 +701,7 @@
    {
     "name": "FRC.Formation.swap_swap",
     "module": "FrcCore/Theme/Formation",
-    "line": 161,
+    "line": 162,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -521,7 +710,7 @@
    {
     "name": "FRC.Formation.passes_double",
     "module": "FrcCore/Theme/Formation",
-    "line": 225,
+    "line": 226,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -530,7 +719,7 @@
    {
     "name": "FRC.Formation.invariant_count_even",
     "module": "FrcCore/Theme/Formation",
-    "line": 244,
+    "line": 245,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -539,7 +728,7 @@
    {
     "name": "FRC.Formation.no_unique_invariant",
     "module": "FrcCore/Theme/Formation",
-    "line": 255,
+    "line": 256,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -559,7 +748,7 @@
    {
     "name": "FRC.Formation.no_preimage_in_minimal",
     "module": "FrcCore/Theme/Formation",
-    "line": 267,
+    "line": 268,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -570,7 +759,7 @@
    {
     "name": "FRC.Formation.buffer_forms",
     "module": "FrcCore/Theme/Formation",
-    "line": 305,
+    "line": 306,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -579,7 +768,7 @@
    {
     "name": "FRC.Formation.buffer_fresh",
     "module": "FrcCore/Theme/Formation",
-    "line": 311,
+    "line": 312,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -588,7 +777,7 @@
    {
     "name": "FRC.Formation.chain_level",
     "module": "FrcCore/Theme/Formation",
-    "line": 337,
+    "line": 338,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -597,20 +786,11 @@
    {
     "name": "FRC.Formation.illusion",
     "module": "FrcCore/Theme/Formation",
-    "line": 356,
+    "line": 357,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:C8, 29:X1 — Proposition illusion (i), (ii) in the core: in the buffer frame of `σ` seeds and `D` rounds, every object reached by fewer than `D` acts from a seed has a formation image, and the image is one level further: no act on a reachable object fails and no enumeration below the horizon `D` is exhausted."
-   },
-   {
-    "name": "FRC.Formation.illusion_instance",
-    "module": "FrcCore/Theme/Formation",
-    "line": 375,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "29:C8 — the frame's cardinality clause of Proposition illusion at an instance: two seeds, `D = 17 > 2^4`, so `M = 36 > 2 · 2^{3+1}` for an agent of capacity `3` over two letters — decided by the kernel."
+    "doc": "29:C8 — Proposition horizon (i), (ii) in the core: in the buffer frame of `σ` seeds and `D` rounds, every object reached by fewer than `D` acts from a seed has a formation image, and the image is one level further: no act on an object below level `D` fails."
    }
   ],
   "C10": [
@@ -631,6 +811,522 @@
     "tier": 0,
     "ok": true,
     "doc": "5:C2, 29:C10 (Proposition mirror) — a part with fewer records than the frame has elements holds no injective representation of the frame's domain: no `f : [0, N) → [0, R)` is injective when `R < N`. In the base since task LM23 (from `Theme/Logic.lean`, under its old name), so that the foundation's A4 (Observation; the bounded observer, A5 at task LM23) stands on it."
+   }
+  ],
+  "C11": [
+   {
+    "name": "FRC.Formation.reach_lt",
+    "module": "FrcCore/Theme/Formation",
+    "line": 428,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C11, 29:X1 — Lemma reach: if the records of an agent of capacity `K` over `s ≥ 2` letters present `n` objects, one object per record (`code` sends each presented object to a record that presents it, injectively), then `n < s ^ (K + 1)`, at any length of the history."
+   },
+   {
+    "name": "FRC.Formation.shortest_distinct",
+    "module": "FrcCore/Theme/Formation",
+    "line": 436,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C11 — The stages of a shortest sequence of acts are pairwise distinct: if `n` is the least number of acts of `f` that lead from `x₀` to the object reached by `n` acts, then no two of the stages `0, …, n` are one object."
+   },
+   {
+    "name": "FRC.Formation.provenance_lt",
+    "module": "FrcCore/Theme/Formation",
+    "line": 451,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C11 — Lemma reach, the second clause: let `n` be the least number of acts that lead from a datum `x₀` to an object, and let a record present each stage, one object per record (`code` sends an object to its record, and two stages with one record are one object). Then `n + 1 < s ^ (K + 1)`: the object results from fewer than `s ^ (K + 1)` acts on the datum."
+   }
+  ],
+  "C13": [
+   {
+    "name": "FRC.Formation.unique_in_minimal",
+    "module": "FrcCore/Theme/Formation",
+    "line": 582,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C13 — Lemma boundary (ii): if `D` has exactly one satisfier in every realization of a check, the satisfier in the minimal realization is an object of the trace."
+   },
+   {
+    "name": "FRC.Formation.determines_iff",
+    "module": "FrcCore/Theme/Formation",
+    "line": 589,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C13 — Lemma boundary (iii), the criterion: for a description with exactly one satisfier in every realization, the record determines `D` at the trace object `i` exactly when `D` holds of the reading of `i` in every realization."
+   },
+   {
+    "name": "FRC.Formation.determines_unique",
+    "module": "FrcCore/Theme/Formation",
+    "line": 604,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C13 — a record determines a description at one trace object only."
+   },
+   {
+    "name": "FRC.Formation.image_determined",
+    "module": "FrcCore/Theme/Formation",
+    "line": 598,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C13 — a determined description: if the trace asserts that the formation image of `j` is `i`, the record determines the description \"the formation image of `j`\" at `i`."
+   }
+  ],
+  "C14": [
+   {
+    "name": "FRC.Formation.isoOrDatum_unique",
+    "module": "FrcCore/Theme/Formation",
+    "line": 703,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C14 — the description has exactly one satisfier in every universe that holds the datum, by cases."
+   },
+   {
+    "name": "FRC.Formation.isoOrDatum_entailed",
+    "module": "FrcCore/Theme/Formation",
+    "line": 720,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C14 — the description has exactly one satisfier in every realization of the check of the one-object trace."
+   },
+   {
+    "name": "FRC.Formation.isoOrDatum_minimal",
+    "module": "FrcCore/Theme/Formation",
+    "line": 724,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C14 — in the minimal realization the satisfier is the datum."
+   },
+   {
+    "name": "FRC.Formation.isoOrDatum_spur",
+    "module": "FrcCore/Theme/Formation",
+    "line": 771,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C14 — in the chain of every depth `D ≥ 1` with one further object, the description denotes the further object, which is not the reading of the datum."
+   },
+   {
+    "name": "FRC.Formation.spur_no_image",
+    "module": "FrcCore/Theme/Formation",
+    "line": 738,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C14 — the further object is the image of no object: no act yields it."
+   },
+   {
+    "name": "FRC.Formation.isoOrDatum_not_determined",
+    "module": "FrcCore/Theme/Formation",
+    "line": 784,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C14 — Lemma boundary (iv): no record of the one-object trace determines the description, although the passing of its check gives the description exactly one satisfier in every realization."
+   }
+  ],
+  "C15": [
+   {
+    "name": "FRC.Formation.passes_region",
+    "module": "FrcCore/Theme/Formation",
+    "line": 508,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C15 — Proposition horizon (iii): let `φ` send a region `A` of `U` into `V`, injectively, and preserve the formation arrows between objects of the region in both directions. A check whose objects are read into the region has the same outcome in `U` under `e` and in `V` under `φ ∘ e`."
+   },
+   {
+    "name": "FRC.Formation.passes_pad_iff",
+    "module": "FrcCore/Theme/Formation",
+    "line": 522,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C15 — a frame and its extension by `k` fresh objects give every check read into the frame the same outcome."
+   },
+   {
+    "name": "FRC.Formation.arc_agree",
+    "module": "FrcCore/Theme/Formation",
+    "line": 534,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C15 — two universes that hold the arc of `n` stages give every check read into the arc the same outcome."
+   },
+   {
+    "name": "FRC.Formation.cycle_arc",
+    "module": "FrcCore/Theme/Formation",
+    "line": 542,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C15 — a cycle of more than `n` formations holds the arc of `n` stages."
+   },
+   {
+    "name": "FRC.Formation.chain_arc",
+    "module": "FrcCore/Theme/Formation",
+    "line": 550,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C15 — a chain of depth `D` holds the arc of `n` stages for `n ≤ D + 1`."
+   }
+  ],
+  "C16": [
+   {
+    "name": "FRC.Formation.cycle_total",
+    "module": "FrcCore/Theme/Formation",
+    "line": 469,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C16 — on a cycle no formation act fails: every object has an image, and the image is an object of the cycle."
+   },
+   {
+    "name": "FRC.Formation.no_return",
+    "module": "FrcCore/Theme/Formation",
+    "line": 473,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C16 — On a cycle of `M` formations the stages `0, …, n − 1` with `n ≤ M` are pairwise distinct objects."
+   },
+   {
+    "name": "FRC.Formation.cycle_no_return",
+    "module": "FrcCore/Theme/Formation",
+    "line": 481,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C16 — no return: on a cycle of `M ≥ s ^ (K + 1)` formations let records present the stages `0, …, n − 1` that an agent of capacity `K` reaches from one datum, one object per record (`code` sends an object to its record, and two stages with one record are one object). Then `n < s ^ (K + 1)`, and the stages `0, …, n` are pairwise distinct objects: no stage returns, and the act on the last presented stage yields an object that the agent does not present."
+   }
+  ],
+  "C17": [
+   {
+    "name": "FRC.Formation.presented_size_lt",
+    "module": "FrcCore/Theme/History",
+    "line": 36,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C17 — the universe of the presented objects has fewer than `s ^ (K + 1)` objects, whatever the frame."
+   },
+   {
+    "name": "FRC.Formation.history_realized",
+    "module": "FrcCore/Theme/History",
+    "line": 77,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C17 — one universe for a whole history: let the records of an agent present the objects `A` of a frame `U`, and let `code` choose one record for each presented object (`dec (code x) = some x` for every presented `x`). Then every check whose reading lies in the presented objects has in the universe of the presented objects, read through the chosen records, the outcome that it has in `U`. The universe does not depend on the check."
+   }
+  ],
+  "C18": [
+   {
+    "name": "FRC.Formation.tables_agree_iff",
+    "module": "FrcCore/Theme/History",
+    "line": 90,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C18 — for one list of `t` distinct named objects in each of two universes, every formation table on the list has one outcome in both universes exactly when the formation arrows between the named objects agree."
+   }
+  ],
+  "C19": [
+   {
+    "name": "FRC.Formation.passes_size_ge",
+    "module": "FrcCore/Theme/History",
+    "line": 167,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C19 — a check on `t` names passes in no universe of fewer than `t` objects, because its reading is injective. With `realization_at_size`, the sizes at which a passed check is realized are exactly the sizes from `t` on."
+   },
+   {
+    "name": "FRC.Formation.realization_at_size",
+    "module": "FrcCore/Theme/Formation",
+    "line": 88,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C4, 29:C19 — the realization at every size from `t` on: for every `k` the minimal realization padded by `k` fresh formations has exactly `t + k` objects, is closed, and the check passes in it read by the identity. No upper bound and no exact size is entailed."
+   }
+  ],
+  "C20": [
+   {
+    "name": "FRC.Formation.certificate_length",
+    "module": "FrcCore/Theme/History",
+    "line": 188,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C20 — the certificate of a check on `t` names with references of `ℓ` symbols has `t² + tℓ` symbols."
+   },
+   {
+    "name": "FRC.Formation.certificate_determines",
+    "module": "FrcCore/Theme/History",
+    "line": 211,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C20 — a certificate determines its table and its references: two checks on `t` names, with references of `ℓ` symbols, that have one certificate assert the same arrows and hold the same reference for each name."
+   },
+   {
+    "name": "FRC.Formation.certificate_names",
+    "module": "FrcCore/Theme/History",
+    "line": 248,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C20 — with one fixed width of the references, the certificate determines the number of its names: two certificates that are one string have the same number of names. With `certificate_determines` they have the same table and the same references."
+   }
+  ],
+  "C21": [
+   {
+    "name": "FRC.Derivation.realized",
+    "module": "FrcCore/Theme/Operations",
+    "line": 150,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C21 — idleness for operations of finite arity: a passed check passes in the universe of its own trace, with its names as the objects, a universe of `t` objects."
+   },
+   {
+    "name": "FRC.Derivation.size_ge",
+    "module": "FrcCore/Theme/Operations",
+    "line": 206,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C21 — a check on `t` names passes in no universe of fewer than `t` objects: its reading is injective."
+   },
+   {
+    "name": "FRC.Derivation.realization_at_size",
+    "module": "FrcCore/Theme/Operations",
+    "line": 210,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C21 — a passed check is realized at every size from `t` on: its own trace padded by `k` objects has `t + k`."
+   },
+   {
+    "name": "FRC.Derivation.passes_region",
+    "module": "FrcCore/Theme/Operations",
+    "line": 185,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C21 — matched regions for operations of finite arity: two universes whose arrows agree on a region, through a map `c` that is injective on the region, give every check whose reading lies in the region one outcome."
+   },
+   {
+    "name": "FRC.Derivation.history_realized",
+    "module": "FrcCore/Theme/Operations",
+    "line": 281,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C21 — one universe for a whole history, for operations of finite arity: let `code` choose one record for each presented object of a frame `U`, injectively, among the records of an agent of capacity `K`, and let `dec` read every list of chosen records back. Then every check whose reading lies in the presented objects has in the universe of the presented objects, read through the chosen records, the outcome that it has in `U`. That universe has one object per record, fewer than `s ^ (K + 1)` by `Logic.records_lt`."
+   },
+   {
+    "name": "FRC.Derivation.unary_iff",
+    "module": "FrcCore/Theme/Operations",
+    "line": 223,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C21 — the model of `Theme/Formation.lean` is the case of one operation of one argument: a check of that model passes exactly when its table, written as arrows of the operation 0 on one argument, passes here."
+   }
+  ],
+  "C22": [
+   {
+    "name": "FRC.Derivation.isVar_den",
+    "module": "FrcCore/Theme/Derivation",
+    "line": 60,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C22 — a position in the chain of variables is certified by positive arrows: the name names `var j`."
+   },
+   {
+    "name": "FRC.Derivation.instT_den",
+    "module": "FrcCore/Theme/Derivation",
+    "line": 149,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C22 — being an instance of a schema is certified by positive arrows."
+   },
+   {
+    "name": "FRC.Derivation.noFree_den",
+    "module": "FrcCore/Theme/Derivation",
+    "line": 69,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C22 — that a variable is not free is certified by positive arrows."
+   },
+   {
+    "name": "FRC.Derivation.subT_den",
+    "module": "FrcCore/Theme/Derivation",
+    "line": 113,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C22 — the substitution of a term that is free for the variable is certified by positive arrows."
+   }
+  ],
+  "C23": [
+   {
+    "name": "FRC.Derivation.sound",
+    "module": "FrcCore/Theme/Derivation",
+    "line": 203,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C23 — the encoding is sound: let the table of a valid certificate pass in a universe that reads the operations as the formation of terms, and let `Γ` hold of the formulas that the hypothesis names name. Then every line names a formula that is derivable from `Γ`."
+   },
+   {
+    "name": "FRC.Derivation.certified",
+    "module": "FrcCore/Theme/Derivation",
+    "line": 743,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C23 — a derivation has a certificate, and every part of it is explicit. Let `d` be a derivation of `φ` from the list `G` of hypotheses, let `F = d.list G` and let a term be named by its position in `F`. The table of `F` has `F.length` names. It passes in the universe of its own trace, which reads the operations as the formation of terms, and the name of the datum names `var 0`. The hypothesis names name members of `G`. The certificate of `d`, one line for each step, is valid on the table, and one of its lines names `φ`."
+   },
+   {
+    "name": "FRC.Derivation.der_prov",
+    "module": "FrcCore/Theme/Derivation",
+    "line": 342,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C23 — a derivation as data derives its formula."
+   }
+  ],
+  "C24": [
+   {
+    "name": "FRC.Derivation.tmT_den",
+    "module": "FrcCore/Theme/Syntax",
+    "line": 172,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C24 — \"the name names an individual term\" is certified by positive arrows."
+   },
+   {
+    "name": "FRC.Derivation.fmT_den",
+    "module": "FrcCore/Theme/Syntax",
+    "line": 181,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C24 — \"the name names a formula\" is certified by positive arrows."
+   },
+   {
+    "name": "FRC.Derivation.inst_fm",
+    "module": "FrcCore/Theme/Syntax",
+    "line": 48,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C24 — a formula that is an instance of a propositional schema has a formula for every metavariable."
+   },
+   {
+    "name": "FRC.Derivation.sub_fm_tm",
+    "module": "FrcCore/Theme/Syntax",
+    "line": 132,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C24 — where the variable is free in a formula and the result of the substitution is a formula, the substituted term is an individual term."
+   }
+  ],
+  "C25": [
+   {
+    "name": "FRC.Derivation.soundF",
+    "module": "FrcCore/Theme/Syntax",
+    "line": 352,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C25 — soundness for first-order logic: let a certificate be valid for first-order logic on a table that passes in a universe that forms the terms, with the datum read as `var 0`, and let the schemas be propositional. Then every line names a formula that first-order logic derives from the formulas that the hypothesis names name."
+   },
+   {
+    "name": "FRC.Derivation.certifiedF",
+    "module": "FrcCore/Theme/Syntax",
+    "line": 487,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C25 — a derivation of first-order logic from a list `G` of formulas has a certificate that is valid for first-order logic: the certificate of `certified`, on the table of the listed terms. Its names lie within the table, and its hypotheses and its lines name formulas."
+   },
+   {
+    "name": "FRC.Derivation.provF_fm",
+    "module": "FrcCore/Theme/Syntax",
+    "line": 233,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C25 — the calculus derives formulas only, when its schemas are propositional."
+   },
+   {
+    "name": "FRC.Derivation.derF_provF",
+    "module": "FrcCore/Theme/Syntax",
+    "line": 380,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C25 — a derivation of first-order logic as data derives its formula."
+   },
+   {
+    "name": "FRC.Derivation.instT_congr",
+    "module": "FrcCore/Theme/Syntax",
+    "line": 263,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C25 — being an instance of a schema reads the assignment on the metavariables of the schema alone."
+   }
+  ],
+  "C26": [
+   {
+    "name": "FRC.Derivation.tmT_fixed",
+    "module": "FrcCore/Theme/Syntax",
+    "line": 195,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C26 — the record fixes the named individual terms: two universes that form the expressions, each with the datum read as `var 0`, give a name that names an individual term one expression."
+   },
+   {
+    "name": "FRC.Derivation.fmT_fixed",
+    "module": "FrcCore/Theme/Syntax",
+    "line": 205,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C26 — the record fixes the named formulas, under the same hypotheses."
+   },
+   {
+    "name": "FRC.Derivation.validF_fixed",
+    "module": "FrcCore/Theme/Syntax",
+    "line": 279,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:C26 — the record fixes the content of a certificate that is valid for first-order logic: its hypothesis names and its line names name the same formulas in every universe that forms the expressions with the datum read as `var 0`."
    }
   ],
   "E2": [
@@ -655,7 +1351,7 @@
    {
     "name": "FRC.Formation.finite_induction",
     "module": "FrcCore/Theme/Formation",
-    "line": 277,
+    "line": 278,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -702,38 +1398,29 @@
   ],
   "X1": [
    {
-    "name": "FRC.Formation.illusion",
-    "module": "FrcCore/Theme/Formation",
-    "line": 356,
+    "name": "FRC.Formation.presented_acts_succeed",
+    "module": "FrcCore/Theme/History",
+    "line": 155,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:C8, 29:X1 — Proposition illusion (i), (ii) in the core: in the buffer frame of `σ` seeds and `D` rounds, every object reached by fewer than `D` acts from a seed has a formation image, and the image is one level further: no act on a reachable object fails and no enumeration below the horizon `D` is exhausted."
+    "doc": "29:X1 — in a buffer frame of `D ≥ s ^ (K + 1)` rounds let an agent of capacity `K` present `n` stages of the chain from a seed, one object per record (`code` sends the stage `i` to its record, injectively). Then the act on every presented stage succeeds and yields a fresh object one level up, whatever `n` the agent reaches: no act on a presented stage fails, and the agent's records bound `n` before the rounds do."
    },
    {
-    "name": "FRC.Formation.no_unique_invariant",
+    "name": "FRC.Formation.reach_lt",
     "module": "FrcCore/Theme/Formation",
-    "line": 255,
+    "line": 428,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:C6, 29:X1 — a swap-invariant condition has zero or at least two satisfiers, never exactly one."
-   },
-   {
-    "name": "FRC.Formation.no_preimage_in_minimal",
-    "module": "FrcCore/Theme/Formation",
-    "line": 267,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "29:C7, 29:X1 — Lemma boundary, Case 2: in the minimal realization a datum the trace never forms has no preimage, so the backward condition \"the object whose formation image is `x`\" has zero satisfiers."
+    "doc": "29:C11, 29:X1 — Lemma reach: if the records of an agent of capacity `K` over `s ≥ 2` letters present `n` objects, one object per record (`code` sends each presented object to a record that presents it, injectively), then `n < s ^ (K + 1)`, at any length of the history."
    }
   ],
   "X2": [
    {
     "name": "FRC.Formation.finite_induction",
     "module": "FrcCore/Theme/Formation",
-    "line": 277,
+    "line": 278,
     "axioms": [],
     "tier": 0,
     "ok": true,

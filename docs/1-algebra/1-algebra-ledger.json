@@ -3,7 +3,7 @@
  "tree": "1-algebra-20250815",
  "title": "Relativistic Algebra over Finite Ring Continuum",
  "doi": "https://doi.org/10.3390/axioms14080636",
- "generated": "2 December 2026",
+ "generated": "11 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -267,13 +267,13 @@
    "A6"
   ],
   "D1": [
-   "B1"
+   "B22"
   ],
   "D3": [
-   "B1"
+   "B22"
   ],
   "D6": [
-   "B1"
+   "B22"
   ],
   "B1": [
    "C1"
@@ -320,7 +320,7 @@
    {
     "name": "FRC.Shell.Prime.exists_drive",
     "module": "FrcCore/Theme/Drive",
-    "line": 280,
+    "line": 284,
     "axioms": [],
     "tier": 0,
     "ok": true,

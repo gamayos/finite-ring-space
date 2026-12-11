@@ -1,5 +1,5 @@
 /-! FrcCore — the FRC substrate from first principles, one file for the live instance (no Mathlib,
-no axioms). Generated from FrcCore/*.lean in dependency order (Nat, Pigeonhole, Shell, Series, Cycle, Ring, FrameCore, Frame, Parity, Transform, Orbit, Sum, Theme.Projective, Meridian, Theme.Fourier, Theme.Fractional, Theme.Lifts, Theme.Dichotomy, Theme.Rotations, Theme.Heisenberg, Theme.Spectra, Theme.Exclusivity, Theme.Shift, Theme.Quadratic, Theme.Extension, Theme.Domain, Theme.Spin, Theme.Lorentz, Theme.Register, Poly, Theme.Numbers, Theme.Logic, Theme.SecondOrder, Theme.Formation, Theme.Reach, Theme.Diagonal, Theme.Threshold, Theme.Sets, Theme.Equivariant, Theme.Transfer, Theme.Field, Theme.Foundation, Theme.Drive, Theme.Framed, Theme.Quaternion, Theme.Carrier, Theme.Subject, Theme.Pair, Theme.Hopf, Theme.Symbol, Theme.Gravity, Theme.Lattice, Theme.Drift, Theme.Relaxation, Theme.Window, Theme.Forced, Theme.Readout, Theme.Static, Theme.Quantum, Theme.Observation, Theme.Interference, Theme.Composite, Theme.Unitary, Theme.Interactions, Theme.Fields, Theme.Horizon, Theme.Zeros, Theme.Ladder, Theme.Count, Theme.Circle, Theme.Steps, Theme.Thue, Theme.WindowModes, Theme.Pairing, Theme.Primes, Theme.Flavour, Theme.Dark, Theme.Hadrons, Theme.Super, Theme.Brackets, Theme.YangMills, Theme.Plaquette, Theme.Strata, Theme.Calibration, Theme.Tally, Theme.Causal, Keys.Fourier, Instances, Keys.Frame, Fourier, Keys.Numbers, Keys.Projective, Theme.Orbital, Keys.Algebra, Keys.Foundation, Algebra, Epi, Dimensions, Quaternion, Keys.Extension, Keys.Gravity, Causality, Representation, Keys.Logic, Reductio, Godel, Finitism, Theme.Cells, Keys.Geometry, Geometry, Complex, Theme.Dirac, Theme.Packed, Theme.Plane, Theme.Hermitian, Theme.OpRing, Theme.Operator, Theme.Unipotent, Theme.Spinor, Theme.Kronecker, Theme.Loss, Theme.Det, Theme.Elim, Theme.Cayley, Theme.Product, Theme.Poly, Theme.CharPoly, Theme.Chirality, Theme.Torus, Theme.Charge, Theme.Rank, Keys.Horizon, Keys.Count, Rh, Entropy, Keys.Relaxation, Gravity, Keys.Dirac, Keys.Operator, Dirac, Keys.Subject, S13, Keys.Quantum, Keys.Strata, Quantum, Pnp, Keys.Interactions, Fields, Keys.Flavour, Flavour, Keys.Dark, Dark, Keys.Hadrons, Hadrons, Keys.Carrier, Keys.Domain, Spacetime, Keys.Yangmills, YangMills, Keys.Super, Master)
+no axioms). Generated from FrcCore/*.lean in dependency order (Nat, Pigeonhole, Shell, Series, Cycle, Ring, FrameCore, Frame, Parity, Transform, Orbit, Sum, Theme.Projective, Meridian, Theme.Fourier, Theme.Fractional, Theme.Lifts, Theme.Dichotomy, Theme.Rotations, Theme.Heisenberg, Theme.Spectra, Theme.Exclusivity, Theme.Shift, Theme.Quadratic, Theme.Extension, Theme.Domain, Theme.Spin, Theme.Lorentz, Theme.Register, Poly, Theme.Numbers, Theme.Logic, Theme.SecondOrder, Theme.Formation, Theme.History, Theme.Operations, Theme.Derivation, Theme.Syntax, Theme.Reach, Theme.Diagonal, Theme.Threshold, Theme.Sets, Theme.Equivariant, Theme.Transfer, Theme.Field, Theme.Euler, Theme.Foundation, Theme.Drive, Theme.Framed, Theme.Quaternion, Theme.Carrier, Theme.Subject, Theme.Pair, Theme.Hopf, Theme.Symbol, Theme.Gravity, Theme.Lattice, Theme.Drift, Theme.Relaxation, Theme.Window, Theme.Forced, Theme.Readout, Theme.Static, Theme.Quantum, Theme.Observation, Theme.Interference, Theme.Composite, Theme.Unitary, Theme.Interactions, Theme.Fields, Theme.Horizon, Theme.Zeros, Theme.Ladder, Theme.Count, Theme.Circle, Theme.Steps, Theme.Thue, Theme.WindowModes, Theme.Pairing, Theme.Primes, Theme.Flavour, Theme.Dark, Theme.Hadrons, Theme.Super, Theme.Brackets, Theme.YangMills, Theme.Plaquette, Theme.Strata, Theme.Calibration, Theme.Tally, Theme.Causal, Keys.Fourier, Instances, Keys.Frame, Fourier, Keys.Numbers, Keys.Projective, Theme.Orbital, Keys.Algebra, Keys.Foundation, Algebra, Epi, Dimensions, Quaternion, Keys.Extension, Keys.Gravity, Causality, Representation, Keys.Logic, Reductio, Godel, Finitism, Theme.Cells, Keys.Geometry, Geometry, Complex, Theme.Dirac, Theme.Packed, Theme.Plane, Theme.Hermitian, Theme.OpRing, Theme.Operator, Theme.Unipotent, Theme.Spinor, Theme.Kronecker, Theme.Loss, Theme.Det, Theme.Elim, Theme.Cayley, Theme.Product, Theme.Poly, Theme.CharPoly, Theme.Chirality, Theme.Torus, Theme.Charge, Theme.Rank, Keys.Horizon, Keys.Count, Rh, Entropy, Keys.Relaxation, Gravity, Keys.Dirac, Keys.Operator, Dirac, Keys.Subject, S13, Keys.Quantum, Keys.Strata, Quantum, Pnp, Keys.Interactions, Fields, Keys.Flavour, Flavour, Keys.Dark, Dark, Keys.Hadrons, Hadrons, Keys.Carrier, Keys.Domain, Spacetime, Keys.Yangmills, YangMills, Theme.Kurepa, Theme.KurepaCounts, Theme.KurepaWilson, Theme.KurepaVector, Theme.KurepaMoments, Theme.KurepaWalk, Theme.KurepaCycles, Theme.KurepaHalf, Theme.KurepaLaws, Theme.KurepaJoint, Theme.KurepaMirror, Theme.KurepaStep, Theme.KurepaFrame, Theme.KurepaExp, Theme.KurepaProduct, Theme.KurepaBell, Theme.KurepaDecomp, Theme.KurepaPerm, Theme.KurepaPermFix, Theme.KurepaPermDer, Theme.KurepaPermCycle, Theme.KurepaPermRows, Theme.KurepaPermSym, Theme.KurepaBellRec, Theme.KurepaCharacter, Theme.KurepaEuler, Keys.Kurepa, Kurepa, Theme.CountLaw, Theme.CountCensus, Theme.KurepaEvent, Theme.ShellMap, Theme.ChargeCycle, Theme.PairingOrders, Theme.PairingShell, Keys.Countlaw, Monster, Keys.Super, Master)
 by make_core_web.py; the modules' own headers follow. Check any declaration with `#print axioms`. -/
 
 /-! inlined: FrcCore/Nat.lean -/
@@ -7220,6 +7220,36 @@ theorem norm_pow (z : Ext p ν) : ∀ n : Nat, norm (z ^ n) = norm z ^ n
 
 end Ext
 
+/-! ## Sums, products and powers (moved from `Theme/Extension.lean`, 11 December 2026; frame-free) -/
+
+variable {ν : Shell p}
+
+theorem ext_add_comm (z z' : Ext p ν) : z + z' = z' + z :=
+  Ext.ext (Shell.add_comm z.re z'.re) (Shell.add_comm z.im z'.im)
+
+theorem ext_mul_add (u a b : Ext p ν) : u * (a + b) = u * a + u * b :=
+  Ext.ext (Shell.Frame.RE.sound (Shell.Frame.look [ν, u.re, u.im, a.re, a.im, b.re, b.im])
+      (.add (.mul (.var 1) (.add (.var 3) (.var 5))) (.mul (.var 0) (.mul (.var 2) (.add (.var 4) (.var 6)))))
+      (.add (.add (.mul (.var 1) (.var 3)) (.mul (.var 0) (.mul (.var 2) (.var 4)))) (.add (.mul (.var 1) (.var 5)) (.mul (.var 0) (.mul (.var 2) (.var 6)))))
+      (by decide +kernel))
+    (Shell.Frame.RE.sound (Shell.Frame.look [ν, u.re, u.im, a.re, a.im, b.re, b.im])
+      (.add (.mul (.var 1) (.add (.var 4) (.var 6))) (.mul (.var 2) (.add (.var 3) (.var 5))))
+      (.add (.add (.mul (.var 1) (.var 4)) (.mul (.var 2) (.var 3))) (.add (.mul (.var 1) (.var 6)) (.mul (.var 2) (.var 5))))
+      (by decide +kernel))
+
+theorem ext_mul_pow (z z' : Ext p ν) : ∀ n : Nat, (z * z') ^ n = z ^ n * z' ^ n
+  | 0 => (Ext.mul_one 1).symm
+  | n + 1 => by
+    show (z * z') ^ n * (z * z') = z ^ n * z * (z' ^ n * z')
+    rw [ext_mul_pow z z' n, Ext.mul_assoc, ← Ext.mul_assoc (z' ^ n), Ext.mul_comm (z' ^ n) z, Ext.mul_assoc (z ^ n),
+      Ext.mul_assoc z]
+
+theorem ext_ofShell_pow (c : Shell p) : ∀ n : Nat, (Ext.ofShell c : Ext p ν) ^ n = Ext.ofShell (c ^ n)
+  | 0 => rfl
+  | n + 1 => by
+    show (Ext.ofShell c : Ext p ν) ^ n * Ext.ofShell c = Ext.ofShell (c ^ n * c)
+    rw [ext_ofShell_pow c n, Ext.ofShell_mul]
+
 end FRC.Extension
 
 /-! inlined: FrcCore/Theme/Extension.lean -/
@@ -7601,19 +7631,6 @@ theorem lit_add (a b : Nat) : (ofNat a : Shell p) + ofNat b = ofNat (a + b) :=
 
 theorem two_eq : (2 : Shell p) = 1 + 1 := (lit_add 1 1).symm
 
-theorem ext_add_comm (z z' : Ext p ν) : z + z' = z' + z :=
-  Ext.ext (Shell.add_comm z.re z'.re) (Shell.add_comm z.im z'.im)
-
-theorem ext_mul_add (u a b : Ext p ν) : u * (a + b) = u * a + u * b :=
-  Ext.ext (Shell.Frame.RE.sound (Shell.Frame.look [ν, u.re, u.im, a.re, a.im, b.re, b.im])
-      (.add (.mul (.var 1) (.add (.var 3) (.var 5))) (.mul (.var 0) (.mul (.var 2) (.add (.var 4) (.var 6)))))
-      (.add (.add (.mul (.var 1) (.var 3)) (.mul (.var 0) (.mul (.var 2) (.var 4)))) (.add (.mul (.var 1) (.var 5)) (.mul (.var 0) (.mul (.var 2) (.var 6)))))
-      (by decide +kernel))
-    (Shell.Frame.RE.sound (Shell.Frame.look [ν, u.re, u.im, a.re, a.im, b.re, b.im])
-      (.add (.mul (.var 1) (.add (.var 4) (.var 6))) (.mul (.var 2) (.add (.var 3) (.var 5))))
-      (.add (.add (.mul (.var 1) (.var 4)) (.mul (.var 2) (.var 3))) (.add (.mul (.var 1) (.var 6)) (.mul (.var 2) (.var 5))))
-      (by decide +kernel))
-
 theorem ext_conj_one : Ext.conj (1 : Ext p ν) = 1 := Ext.ext rfl Shell.neg_zero
 
 /-- The symmetrised weight is core-valued: `z + z̄ = tr(z)` on the tally line. -/
@@ -7622,19 +7639,6 @@ theorem ext_tally_line (u : Ext p ν) : u + Ext.conj u = Ext.ofShell (Ext.trace 
 theorem ext_conj_pow (z : Ext p ν) : ∀ n : Nat, Ext.conj (z ^ n) = Ext.conj z ^ n
   | 0 => ext_conj_one
   | n + 1 => by show Ext.conj (z ^ n * z) = Ext.conj z ^ n * Ext.conj z; rw [Ext.conj_mul, ext_conj_pow z n]
-
-theorem ext_mul_pow (z z' : Ext p ν) : ∀ n : Nat, (z * z') ^ n = z ^ n * z' ^ n
-  | 0 => (Ext.mul_one 1).symm
-  | n + 1 => by
-    show (z * z') ^ n * (z * z') = z ^ n * z * (z' ^ n * z')
-    rw [ext_mul_pow z z' n, Ext.mul_assoc, ← Ext.mul_assoc (z' ^ n), Ext.mul_comm (z' ^ n) z, Ext.mul_assoc (z ^ n),
-      Ext.mul_assoc z]
-
-theorem ext_ofShell_pow (c : Shell p) : ∀ n : Nat, (Ext.ofShell c : Ext p ν) ^ n = Ext.ofShell (c ^ n)
-  | 0 => rfl
-  | n + 1 => by
-    show (Ext.ofShell c : Ext p ν) ^ n * Ext.ofShell c = Ext.ofShell (c ^ n * c)
-    rw [ext_ofShell_pow c n, Ext.ofShell_mul]
 
 theorem ext_trace_add (u v : Ext p ν) : Ext.trace (u + v) = Ext.trace u + Ext.trace v :=
   Shell.add_add_add_comm u.re v.re u.re v.re
@@ -10160,7 +10164,7 @@ theorem iter_add (f : Nat → Nat) (x : Nat) (i : Nat) : ∀ k, iter f x (i + k)
   | 0 => rfl
   | k + 1 => by show f (iter f x (i + k)) = f (iter f (iter f x i) k); rw [iter_add f x i k]
 
-/-- 5:E5, 5:C5 (Lemma periodic König, the pigeonhole) — on `n` states the iteration from `x` revisits a state within
+/-- 5:E5, 5:C5, 29:B8 (Lemma periodic König, the pigeonhole) — on `n` states the iteration from `x` revisits a state within
 `n` steps: some `i < j ≤ n` have `f^i x = f^j x`. -/
 theorem repeat_below (f : Nat → Nat) (n : Nat) (hf : ∀ y, y < n → f y < n) (x : Nat) (hx : x < n) :
     ∃ i j, i < j ∧ j ≤ n ∧ iter f x i = iter f x j :=
@@ -10852,14 +10856,15 @@ theorem pad_form (U : Universe) (k x : Nat) (hx : x < U.size) : (pad U k).form x
   rw [ite_eq_left hx]
 
 /-- 29:C4 — Corollary symmetry, the bound: a passed check passes unchanged after padding by any number of formations,
-so for every `B` there is a realizing universe of more than `B` objects and the passing entails no bound. -/
+so for every `B` there is a realizing universe of more than `B` objects and the passing entails no upper bound. -/
 theorem passes_pad (T : Trace) (U : Universe) (e : Nat → Nat) (h : Passes T U e) (k : Nat) :
     Passes T (pad U k) e := by
   refine ⟨fun i hi => Nat.lt_of_lt_of_le (h.1 i hi) (Nat.le_add_right _ _), h.2.1, fun i j hi hj ha => ?_⟩
   rw [pad_form U k (e i) (h.1 i hi)]; exact h.2.2 i j hi hj ha
 
-/-- 29:C4 — the realization at every size: for every `k` the minimal realization padded by `k` fresh formations has
-exactly `t + k` objects, is closed, and the check passes in it read by the identity. No size is entailed. -/
+/-- 29:C4, 29:C19 — the realization at every size from `t` on: for every `k` the minimal realization padded by `k` fresh
+formations has exactly `t + k` objects, is closed, and the check passes in it read by the identity. No upper bound and
+no exact size is entailed. -/
 theorem realization_at_size (T : Trace) (U : Universe) (e : Nat → Nat) (h : Passes T U e) (k : Nat) :
     Passes T (pad (minimal T) k) (fun i => i) ∧ (pad (minimal T) k).size = T.t + k ∧ (pad (minimal T) k).Closed :=
   ⟨passes_pad T (minimal T) _ (realized T U e h) k, rfl, fun x y hx hxy => by
@@ -11068,7 +11073,7 @@ theorem finite_induction (n : Nat) (P : Nat → Bool) (h0 : P 0 = true)
         | false => rw [hPk] at this; exact Bool.noConfusion this
       have := sp.2.1; rw [hs k sp.1 hk] at this; exact Bool.noConfusion this
 
-/-! ### Proposition illusion — the buffer frame -/
+/-! ### Proposition horizon — the buffer frame -/
 
 /-- The buffer frame: `σ` seeds, each the root of a chain of `D` formations; object `s (D + 1) + k` is seed `s` at
 level `k ≤ D`; formation steps up the chain and fails at the top. -/
@@ -11126,9 +11131,9 @@ theorem chain_level (σ D s : Nat) (hs : s < σ) : ∀ k, k ≤ D → chain σ D
     rw [buffer_forms σ D _ hlt (by rw [hmod]; exact Nat.lt_of_succ_le hk)]
     rfl
 
-/-- 29:C8, 29:X1 — Proposition illusion (i), (ii) in the core: in the buffer frame of `σ` seeds and `D` rounds, every
+/-- 29:C8 — Proposition horizon (i), (ii) in the core: in the buffer frame of `σ` seeds and `D` rounds, every
 object reached by fewer than `D` acts from a seed has a formation image, and the image is one level further: no act on
-a reachable object fails and no enumeration below the horizon `D` is exhausted. -/
+an object below level `D` fails. -/
 theorem illusion (σ D s k : Nat) (hs : s < σ) (hk : k < D) :
     ∃ x y, chain σ D s k = some x ∧ (buffer σ D).form x = some y ∧ chain σ D s (k + 1) = some y ∧ x < y ∧
       y < (buffer σ D).size := by
@@ -11145,10 +11150,6 @@ theorem illusion (σ D s k : Nat) (hs : s < σ) (hk : k < D) :
   · calc s * (D + 1) + (k + 1) < s * (D + 1) + (D + 1) := Nat.add_lt_add_left (Nat.succ_lt_succ hk) _
       _ = (s + 1) * (D + 1) := by rw [Nat.succ_mul]
       _ ≤ σ * (D + 1) := Nat.mul_le_mul_right _ hs
-
-/-- 29:C8 — the frame's cardinality clause of Proposition illusion at an instance: two seeds, `D = 17 > 2^4`, so
-`M = 36 > 2 · 2^{3+1}` for an agent of capacity `3` over two letters — decided by the kernel. -/
-theorem illusion_instance : 2 * 2 ^ (3 + 1) < (buffer 2 17).size ∧ 2 ^ (3 + 1) < 17 := by decide
 
 /-! ### Corollary asymmetry — a check terminates, and a trace is itself a bounded record -/
 
@@ -11187,8 +11188,9 @@ def record (T : Trace) : Nat → List Bool
   | 0 => []
   | i + 1 => record T i ++ rowList (T.atom i) T.t
 
-/-- 29:C3 — Corollary asymmetry: a trace of `t` objects is a record of `t²` symbols, a bounded structural fact has a
-certifying record, retained by every agent whose capacity covers it. -/
+/-- 29:C3 — Corollary asymmetry: the table of a trace of `t` objects is a record of `t²` symbols, under a fixed
+assignment of the names. A certificate that stands alone also holds a reference to each named object
+(`certificate`, `Theme/History.lean`). -/
 theorem record_length (T : Trace) : ∀ i, (record T i).length = i * T.t
   | 0 => by rw [Nat.zero_mul]; rfl
   | i + 1 => by
@@ -11198,7 +11200,2199 @@ theorem record_length (T : Trace) : ∀ i, (record T i).length = i * T.t
 /-- 29:C3 — the record of the whole trace has `t²` symbols. -/
 theorem record_square (T : Trace) : (record T T.t).length = T.t * T.t := record_length T T.t
 
+/-! ### Lemma reach — the objects that an agent presents are fewer than its records (9 December 2026) -/
+
+/-- 29:C11, 29:X1 — Lemma reach: if the records of an agent of capacity `K` over `s ≥ 2` letters present `n` objects, one
+object per record (`code` sends each presented object to a record that presents it, injectively), then
+`n < s ^ (K + 1)`, at any length of the history. -/
+theorem reach_lt (s : Nat) (hs : 2 ≤ s) (K n : Nat) (code : Nat → Nat)
+    (hc : ∀ i, i < n → code i < Logic.records s K)
+    (hinj : ∀ i j, i < n → j < n → code i = code j → i = j) : n < s ^ (K + 1) :=
+  (Nat.lt_or_ge n (s ^ (K + 1))).elim id
+    (fun h => (Logic.no_mirror (Nat.lt_of_lt_of_le (Logic.records_lt s hs K) h) code hc hinj).elim)
+
+/-- 29:C11 — The stages of a shortest sequence of acts are pairwise distinct: if `n` is the least number of acts of `f` that
+lead from `x₀` to the object reached by `n` acts, then no two of the stages `0, …, n` are one object. -/
+theorem shortest_distinct (f : Nat → Nat) (x₀ n : Nat)
+    (hmin : ∀ k, k < n → Logic.iter f x₀ k ≠ Logic.iter f x₀ n) :
+    ∀ i j, i < j → j ≤ n → Logic.iter f x₀ i ≠ Logic.iter f x₀ j := fun i j hij hjn h => by
+  have e1 : Logic.iter f x₀ (i + (n - j)) = Logic.iter f x₀ (j + (n - j)) := by
+    rw [Logic.iter_add f x₀ i (n - j), Logic.iter_add f x₀ j (n - j), h]
+  rw [FRC.Nat.add_sub_of_le hjn] at e1
+  have hlt : i + (n - j) < n := by
+    have h1 : i + (n - j) < j + (n - j) := Nat.add_lt_add_right hij _
+    rw [FRC.Nat.add_sub_of_le hjn] at h1; exact h1
+  exact hmin (i + (n - j)) hlt e1
+
+/-- 29:C11 — Lemma reach, the second clause: let `n` be the least number of acts that lead from a datum `x₀` to an
+object, and let a record present each stage, one object per record (`code` sends an object to its record, and two
+stages with one record are one object). Then `n + 1 < s ^ (K + 1)`: the object results from fewer than
+`s ^ (K + 1)` acts on the datum. -/
+theorem provenance_lt (s : Nat) (hs : 2 ≤ s) (K : Nat) (f : Nat → Nat) (x₀ n : Nat)
+    (hmin : ∀ k, k < n → Logic.iter f x₀ k ≠ Logic.iter f x₀ n) (code : Nat → Nat)
+    (hc : ∀ i, i < n + 1 → code (Logic.iter f x₀ i) < Logic.records s K)
+    (hinj : ∀ i j, i < n + 1 → j < n + 1 → code (Logic.iter f x₀ i) = code (Logic.iter f x₀ j) →
+      Logic.iter f x₀ i = Logic.iter f x₀ j) : n + 1 < s ^ (K + 1) :=
+  reach_lt s hs K (n + 1) (fun i => code (Logic.iter f x₀ i)) hc (fun i j hi hj h => by
+    have hobj := hinj i j hi hj h
+    match Nat.lt_trichotomy i j with
+    | .inl hlt => exact absurd hobj (shortest_distinct f x₀ n hmin i j hlt (Nat.le_of_lt_succ hj))
+    | .inr (.inl heq) => exact heq
+    | .inr (.inr hgt) => exact absurd hobj.symm (shortest_distinct f x₀ n hmin j i hgt (Nat.le_of_lt_succ hi)))
+
+/-! ### The cyclic frame — no act fails and no stage returns -/
+
+/-- The cycle of `M` formations as a universe: every object has its formation image. -/
+def cycle (M : Nat) : Universe := ⟨M, fun x => some (cyc M x)⟩
+
+/-- 29:C16 — on a cycle no formation act fails: every object has an image, and the image is an object of the cycle. -/
+theorem cycle_total (M : Nat) (hM : 0 < M) (x : Nat) : ∃ y, (cycle M).form x = some y ∧ y < (cycle M).size :=
+  ⟨cyc M x, rfl, cyc_lt M hM x⟩
+
+/-- 29:C16 — On a cycle of `M` formations the stages `0, …, n − 1` with `n ≤ M` are pairwise distinct objects. -/
+theorem no_return (M n : Nat) (hn : n ≤ M) (i j : Nat) (hi : i < n) (hj : j < n) (h : i % M = j % M) : i = j := by
+  rw [FRC.Nat.mod_eq_of_lt (Nat.lt_of_lt_of_le hi hn), FRC.Nat.mod_eq_of_lt (Nat.lt_of_lt_of_le hj hn)] at h
+  exact h
+
+/-- 29:C16 — no return: on a cycle of `M ≥ s ^ (K + 1)` formations let records present the stages `0, …, n − 1` that an
+agent of capacity `K` reaches from one datum, one object per record (`code` sends an object to its record, and two
+stages with one record are one object). Then `n < s ^ (K + 1)`, and the stages `0, …, n` are pairwise distinct
+objects: no stage returns, and the act on the last presented stage yields an object that the agent does not present. -/
+theorem cycle_no_return (s : Nat) (hs : 2 ≤ s) (K n M : Nat) (hM : s ^ (K + 1) ≤ M) (code : Nat → Nat)
+    (hc : ∀ i, i < n → code (Logic.iter (cyc M) 0 i) < Logic.records s K)
+    (hinj : ∀ i j, i < n → j < n → code (Logic.iter (cyc M) 0 i) = code (Logic.iter (cyc M) 0 j) →
+      Logic.iter (cyc M) 0 i = Logic.iter (cyc M) 0 j) :
+    n < s ^ (K + 1) ∧ ∀ i j, i < n + 1 → j < n + 1 → Logic.iter (cyc M) 0 i = Logic.iter (cyc M) 0 j → i = j := by
+  have hpos : 0 < M := Nat.lt_of_lt_of_le (FRC.Nat.pos_pow_of_pos (K + 1) (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hs)) hM
+  have stage : ∀ i, Logic.iter (cyc M) 0 i = i % M := fun i => by rw [cyc_iter M hpos 0 hpos i, Nat.zero_add]
+  have hnM : n ≤ M := (Nat.lt_or_ge M n).elim (fun hlt => by
+    exfalso
+    refine Logic.no_mirror (Nat.lt_of_lt_of_le (Logic.records_lt s hs K) hM) (fun i => code (Logic.iter (cyc M) 0 i))
+      (fun i hi => hc i (Nat.lt_trans hi hlt)) (fun i j hi hj h => ?_)
+    have h' := hinj i j (Nat.lt_trans hi hlt) (Nat.lt_trans hj hlt) h
+    rw [stage i, stage j] at h'
+    exact no_return M M (Nat.le_refl M) i j hi hj h') id
+  have hn : n < s ^ (K + 1) := reach_lt s hs K n (fun i => code (Logic.iter (cyc M) 0 i)) hc (fun i j hi hj h => by
+    have h' := hinj i j hi hj h
+    rw [stage i, stage j] at h'
+    exact no_return M n hnM i j hi hj h')
+  refine ⟨hn, fun i j hi hj h => ?_⟩
+  rw [stage i, stage j] at h
+  exact no_return M (n + 1) (Nat.le_trans (Nat.succ_le_of_lt hn) hM) i j hi hj h
+
+/-! ### Proposition horizon (iii) — corresponding regions give every check the same outcome -/
+
+/-- 29:C15 — Proposition horizon (iii): let `φ` send a region `A` of `U` into `V`, injectively, and preserve the
+formation arrows between objects of the region in both directions. A check whose objects are read into the region has
+the same outcome in `U` under `e` and in `V` under `φ ∘ e`. -/
+theorem passes_region (T : Trace) (U V : Universe) (A : Nat → Prop) (φ : Nat → Nat) (e : Nat → Nat)
+    (hA : ∀ i, i < T.t → A (e i))
+    (hU : ∀ x, A x → x < U.size) (hV : ∀ x, A x → φ x < V.size)
+    (hinj : ∀ x y, A x → A y → φ x = φ y → x = y)
+    (hform : ∀ x y, A x → A y → (U.form x = some y ↔ V.form (φ x) = some (φ y))) :
+    Passes T U e ↔ Passes T V (fun i => φ (e i)) :=
+  ⟨fun h => ⟨fun i hi => hV _ (hA i hi),
+      fun i j hi hj hij => h.2.1 i j hi hj (hinj _ _ (hA i hi) (hA j hj) hij),
+      fun i j hi hj ha => (hform _ _ (hA i hi) (hA j hj)).1 (h.2.2 i j hi hj ha)⟩,
+   fun h => ⟨fun i hi => hU _ (hA i hi),
+      fun i j hi hj hij => h.2.1 i j hi hj (congrArg φ hij),
+      fun i j hi hj ha => (hform _ _ (hA i hi) (hA j hj)).2 (h.2.2 i j hi hj ha)⟩⟩
+
+/-- 29:C15 — a frame and its extension by `k` fresh objects give every check read into the frame the same outcome. -/
+theorem passes_pad_iff (T : Trace) (U : Universe) (k : Nat) (e : Nat → Nat) (he : ∀ i, i < T.t → e i < U.size) :
+    Passes T U e ↔ Passes T (pad U k) e :=
+  passes_region T U (pad U k) (fun x => x < U.size) (fun x => x) e he (fun _ hx => hx)
+    (fun _ hx => Nat.lt_of_lt_of_le hx (Nat.le_add_right _ _)) (fun _ _ _ _ h => h)
+    (fun x y hx _ => by rw [pad_form U k x hx])
+
+/-- The universe holds the arc of `n` stages: among its objects `0, …, n − 1` the formation arrows are exactly
+`x ↦ x + 1`. -/
+def Arc (U : Universe) (n : Nat) : Prop :=
+  n ≤ U.size ∧ ∀ x y, x < n → y < n → (U.form x = some y ↔ x + 1 = y)
+
+/-- 29:C15 — two universes that hold the arc of `n` stages give every check read into the arc the same outcome. -/
+theorem arc_agree (T : Trace) (U V : Universe) (n : Nat) (hU : Arc U n) (hV : Arc V n) (e : Nat → Nat)
+    (he : ∀ i, i < T.t → e i < n) : Passes T U e ↔ Passes T V e :=
+  passes_region T U V (fun x => x < n) (fun x => x) e he
+    (fun _ hx => Nat.lt_of_lt_of_le hx hU.1) (fun _ hx => Nat.lt_of_lt_of_le hx hV.1)
+    (fun _ _ _ _ h => h)
+    (fun x y hx hy => (hU.2 x y hx hy).trans (hV.2 x y hx hy).symm)
+
+/-- 29:C15 — a cycle of more than `n` formations holds the arc of `n` stages. -/
+theorem cycle_arc (M n : Nat) (hn : n < M) : Arc (cycle M) n :=
+  ⟨Nat.le_of_lt hn, fun x y hx _ => by
+    have hx1 : x + 1 < M := Nat.lt_of_le_of_lt (Nat.succ_le_of_lt hx) hn
+    show some ((x + 1) % M) = some y ↔ x + 1 = y
+    rw [FRC.Nat.mod_eq_of_lt hx1]
+    exact ⟨fun h => Option.some.inj h, fun h => congrArg some h⟩⟩
+
+/-- 29:C15 — a chain of depth `D` holds the arc of `n` stages for `n ≤ D + 1`. -/
+theorem chain_arc (D n : Nat) (hn : n ≤ D + 1) : Arc (buffer 1 D) n :=
+  ⟨by show n ≤ 1 * (D + 1); rw [Nat.one_mul]; exact hn, fun x y hx hy => by
+    have hxD : x < D + 1 := Nat.lt_of_lt_of_le hx hn
+    have hmod : x % (D + 1) = x := FRC.Nat.mod_eq_of_lt hxD
+    have hx1 : x < 1 * (D + 1) := by rw [Nat.one_mul]; exact hxD
+    constructor
+    · intro h
+      have h' : (if x % (D + 1) < D ∧ x < 1 * (D + 1) then some (x + 1) else none) = some y := h
+      by_cases c : x % (D + 1) < D ∧ x < 1 * (D + 1)
+      · rw [ite_eq_left c] at h'; exact Option.some.inj h'
+      · rw [ite_eq_right c] at h'; cases h'
+    · intro h
+      have hy' : x + 1 < D + 1 := by rw [h]; exact Nat.lt_of_lt_of_le hy hn
+      have c : x % (D + 1) < D ∧ x < 1 * (D + 1) := ⟨by rw [hmod]; exact Nat.lt_of_succ_lt_succ hy', hx1⟩
+      show (if x % (D + 1) < D ∧ x < 1 * (D + 1) then some (x + 1) else none) = some y
+      rw [ite_eq_left c, h]⟩
+
+/-! ### Lemma boundary (ii)–(iv) — descriptions and the objects of the trace -/
+
+/-- The description `D` has exactly one satisfier in every realization of the check of `T`: in every universe in
+which the check passes, under every reading. A description is a condition on the objects of a universe, with the
+reading of the trace's objects as its parameters. -/
+def EntailsUnique (T : Trace) (D : Universe → (Nat → Nat) → Nat → Prop) : Prop :=
+  ∀ U e, Passes T U e → ∃ x, x < U.size ∧ D U e x ∧ ∀ y, y < U.size → D U e y → y = x
+
+/-- The record of `T` determines `D` at the trace object `i`: in every realization the reading of `i` is the only
+satisfier of `D`. -/
+def Determines (T : Trace) (D : Universe → (Nat → Nat) → Nat → Prop) (i : Nat) : Prop :=
+  i < T.t ∧ ∀ U e, Passes T U e → D U e (e i) ∧ ∀ y, y < U.size → D U e y → y = e i
+
+/-- 29:C13 — Lemma boundary (ii): if `D` has exactly one satisfier in every realization of a check, the satisfier
+in the minimal realization is an object of the trace. -/
+theorem unique_in_minimal (T : Trace) (D : Universe → (Nat → Nat) → Nat → Prop) (U₀ : Universe) (e₀ : Nat → Nat)
+    (h₀ : Passes T U₀ e₀) (hD : EntailsUnique T D) :
+    ∃ i, i < T.t ∧ D (minimal T) (fun i => i) i ∧ ∀ y, y < T.t → D (minimal T) (fun i => i) y → y = i :=
+  hD (minimal T) (fun i => i) (realized T U₀ e₀ h₀)
+
+/-- 29:C13 — Lemma boundary (iii), the criterion: for a description with exactly one satisfier in every realization,
+the record determines `D` at the trace object `i` exactly when `D` holds of the reading of `i` in every realization. -/
+theorem determines_iff (T : Trace) (D : Universe → (Nat → Nat) → Nat → Prop) (hD : EntailsUnique T D) (i : Nat)
+    (hi : i < T.t) : Determines T D i ↔ ∀ U e, Passes T U e → D U e (e i) :=
+  ⟨fun h U e hp => (h.2 U e hp).1, fun h => ⟨hi, fun U e hp => by
+    obtain ⟨x, _, _, hux⟩ := hD U e hp
+    have hx : e i = x := hux (e i) (hp.1 i hi) (h U e hp)
+    exact ⟨h U e hp, fun y hy hDy => (hux y hy hDy).trans hx.symm⟩⟩⟩
+
+/-- 29:C13 — a determined description: if the trace asserts that the formation image of `j` is `i`, the record
+determines the description "the formation image of `j`" at `i`. -/
+theorem image_determined (T : Trace) (j i : Nat) (hj : j < T.t) (hi : i < T.t) (ha : T.atom j i = true) :
+    Determines T (fun U e x => U.form (e j) = some x) i :=
+  ⟨hi, fun _ _ hp => ⟨hp.2.2 j i hj hi ha, fun _ _ hy =>
+    Option.some.inj (hy.symm.trans (hp.2.2 j i hj hi ha))⟩⟩
+
+/-- 29:C13 — a record determines a description at one trace object only. -/
+theorem determines_unique (T : Trace) (D : Universe → (Nat → Nat) → Nat → Prop) (U₀ : Universe) (e₀ : Nat → Nat)
+    (h₀ : Passes T U₀ e₀) (i j : Nat) (hi : Determines T D i) (hj : Determines T D j) : i = j :=
+  h₀.2.1 i j hi.1 hj.1 (((hj.2 U₀ e₀ h₀).2 (e₀ i) (h₀.1 i hi.1) (hi.2 U₀ e₀ h₀).1))
+
+/-- If no `i < n` has `f i`, the count is zero. -/
+theorem count_eq_zero {f : Nat → Bool} : ∀ {n : Nat}, (∀ i, i < n → f i = false) → Logic.count f n = 0
+  | 0, _ => rfl
+  | n + 1, h => by
+    show Logic.count f n + cond (f n) 1 0 = 0
+    rw [count_eq_zero (fun i hi => h i (Nat.lt_succ_of_lt hi)), h n (Nat.lt_succ_self n)]; rfl
+
+/-- If the count is zero, no `i < n` has `f i`. -/
+theorem count_zero {f : Nat → Bool} : ∀ {n : Nat}, Logic.count f n = 0 → ∀ i, i < n → f i = false
+  | 0, _, i, hi => absurd hi (Nat.not_lt_zero i)
+  | n + 1, h, i, hi => by
+    have h' : Logic.count f n + cond (f n) 1 0 = 0 := h
+    match hf : f n with
+    | true => rw [hf] at h'; exact absurd h' (Nat.succ_ne_zero _)
+    | false =>
+      rw [hf] at h'
+      match Nat.lt_or_ge i n with
+      | .inl hlt => exact count_zero h' i hlt
+      | .inr hge =>
+        have hin : i = n := Nat.le_antisymm (Nat.le_of_lt_succ hi) hge
+        rw [hin]; exact hf
+
+/-- If the count is one, exactly one `x < n` has `f x`. -/
+theorem count_one {f : Nat → Bool} : ∀ {n : Nat}, Logic.count f n = 1 →
+    ∃ x, x < n ∧ f x = true ∧ ∀ y, y < n → f y = true → y = x
+  | 0, h => Nat.noConfusion h
+  | n + 1, h => by
+    have h' : Logic.count f n + cond (f n) 1 0 = 1 := h
+    match hf : f n with
+    | true =>
+      rw [hf] at h'
+      have h0 : Logic.count f n = 0 := Nat.succ.inj h'
+      refine ⟨n, Nat.lt_succ_self n, hf, fun y hy hfy => ?_⟩
+      match Nat.lt_or_ge y n with
+      | .inl hlt => rw [count_zero h0 y hlt] at hfy; exact Bool.noConfusion hfy
+      | .inr hge => exact Nat.le_antisymm (Nat.le_of_lt_succ hy) hge
+    | false =>
+      rw [hf] at h'
+      obtain ⟨x, hx, hfx, hu⟩ := count_one (f := f) (n := n) h'
+      refine ⟨x, Nat.lt_succ_of_lt hx, hfx, fun y hy hfy => ?_⟩
+      match Nat.lt_or_ge y n with
+      | .inl hlt => exact hu y hlt hfy
+      | .inr hge =>
+        have hyn : y = n := Nat.le_antisymm (Nat.le_of_lt_succ hy) hge
+        rw [hyn, hf] at hfy; exact Bool.noConfusion hfy
+
+/-- If exactly one `x < n` has `f x`, the count is one. -/
+theorem count_unique {f : Nat → Bool} : ∀ {n : Nat} (x : Nat), x < n → f x = true →
+    (∀ y, y < n → f y = true → y = x) → Logic.count f n = 1
+  | 0, x, hx, _, _ => absurd hx (Nat.not_lt_zero x)
+  | n + 1, x, hx, hfx, hu => by
+    show Logic.count f n + cond (f n) 1 0 = 1
+    match Nat.lt_or_ge x n with
+    | .inl hlt =>
+      have hfn : f n = false := by
+        match hf : f n with
+        | false => rfl
+        | true => exact absurd (hu n (Nat.lt_succ_self n) hf) (Nat.ne_of_gt hlt)
+      rw [count_unique x hlt hfx (fun y hy hfy => hu y (Nat.lt_succ_of_lt hy) hfy), hfn]; rfl
+    | .inr hge =>
+      have hxn : x = n := Nat.le_antisymm (Nat.le_of_lt_succ hx) hge
+      have hz : Logic.count f n = 0 := count_eq_zero (fun i hi => by
+        match hf : f i with
+        | false => rfl
+        | true => exact absurd ((hu i (Nat.lt_succ_of_lt hi) hf).trans hxn) (Nat.ne_of_lt hi))
+      rw [hz, ← hxn, hfx]; rfl
+
+/-- `x` is isolated in `U`: it has no formation image and is the image of no object. -/
+def isoB (U : Universe) (x : Nat) : Bool :=
+  (U.form x).isNone && decide (Logic.count (fun y => decide (U.form y = some x)) U.size = 0)
+
+theorem isoB_intro (U : Universe) (x : Nat) (h1 : U.form x = none)
+    (h2 : Logic.count (fun y => decide (U.form y = some x)) U.size = 0) : isoB U x = true := by
+  unfold isoB; rw [h1, decide_eq_true h2]; rfl
+
+theorem isoB_elim (U : Universe) (x : Nat) (h : isoB U x = true) :
+    U.form x = none ∧ Logic.count (fun y => decide (U.form y = some x)) U.size = 0 := by
+  unfold isoB at h
+  match hf : U.form x with
+  | some z => rw [hf] at h; have h' : false = true := h; exact Bool.noConfusion h'
+  | none =>
+    rw [hf] at h
+    match hd : decide (Logic.count (fun y => decide (U.form y = some x)) U.size = 0) with
+    | true => exact ⟨rfl, of_decide_eq_true hd⟩
+    | false => rw [hd] at h; have h' : false = true := h; exact Bool.noConfusion h'
+
+/-- The number of isolated objects of `U`. -/
+def isoCount (U : Universe) : Nat := Logic.count (isoB U) U.size
+
+/-- The description "the isolated object, if there is exactly one, and otherwise the datum", the datum being the
+reading of the trace's object `0`. -/
+def isoOrDatum : Universe → (Nat → Nat) → Nat → Prop :=
+  fun U e x => (isoCount U = 1 ∧ isoB U x = true) ∨ (isoCount U ≠ 1 ∧ x = e 0)
+
+/-- 29:C14 — the description has exactly one satisfier in every universe that holds the datum, by cases. -/
+theorem isoOrDatum_unique (U : Universe) (e : Nat → Nat) (h0 : e 0 < U.size) :
+    ∃ x, x < U.size ∧ isoOrDatum U e x ∧ ∀ y, y < U.size → isoOrDatum U e y → y = x := by
+  match Nat.decEq (isoCount U) 1 with
+  | isTrue h1 =>
+    obtain ⟨x, hx, hfx, hu⟩ := count_one (f := isoB U) (n := U.size) h1
+    exact ⟨x, hx, Or.inl ⟨h1, hfx⟩, fun y hy hD => match hD with
+      | Or.inl ⟨_, hy'⟩ => hu y hy hy'
+      | Or.inr ⟨hne, _⟩ => absurd h1 hne⟩
+  | isFalse h1 =>
+    exact ⟨e 0, h0, Or.inr ⟨h1, rfl⟩, fun y _ hD => match hD with
+      | Or.inl ⟨heq, _⟩ => absurd heq h1
+      | Or.inr ⟨_, hy'⟩ => hy'⟩
+
+/-- The trace of one object, the datum, with no asserted formation. -/
+def datumTrace : Trace := ⟨1, fun _ _ => false⟩
+
+/-- 29:C14 — the description has exactly one satisfier in every realization of the check of the one-object trace. -/
+theorem isoOrDatum_entailed : EntailsUnique datumTrace isoOrDatum :=
+  fun U e h => isoOrDatum_unique U e (h.1 0 (Nat.lt_succ_self 0))
+
+/-- 29:C14 — in the minimal realization the satisfier is the datum. -/
+theorem isoOrDatum_minimal : isoOrDatum (minimal datumTrace) (fun i => i) 0 := Or.inl ⟨rfl, rfl⟩
+
+/-- The chain of depth `D` from the datum `0`, with one further object `D + 1` that no arrow touches. -/
+def spur (D : Nat) : Universe := ⟨D + 2, fun x => if x < D then some (x + 1) else none⟩
+
+theorem spur_form_lt (D x : Nat) (hx : x < D) : (spur D).form x = some (x + 1) := by
+  show (if x < D then some (x + 1) else none) = some (x + 1)
+  rw [ite_eq_left hx]
+
+theorem spur_form_ge (D x : Nat) (hx : ¬ x < D) : (spur D).form x = none := by
+  show (if x < D then some (x + 1) else none) = none
+  rw [ite_eq_right hx]
+
+/-- 29:C14 — the further object is the image of no object: no act yields it. -/
+theorem spur_no_image (D y : Nat) : (spur D).form y ≠ some (D + 1) := fun h => by
+  by_cases hy : y < D
+  · rw [spur_form_lt D y hy] at h
+    have hyD : y = D := Nat.succ.inj (Option.some.inj h)
+    rw [hyD] at hy; exact Nat.lt_irrefl D hy
+  · rw [spur_form_ge D y hy] at h; cases h
+
+/-- In the chain of depth `D ≥ 1` with one further object, the further object is the only isolated one. -/
+theorem spur_iso (D : Nat) (hD : 1 ≤ D) (x : Nat) (hx : x < D + 2) : isoB (spur D) x = true ↔ x = D + 1 := by
+  constructor
+  · intro h
+    have h1 := isoB_elim (spur D) x h
+    match Nat.lt_or_ge x D with
+    | .inl hlt => have h2 := h1.1; rw [spur_form_lt D x hlt] at h2; cases h2
+    | .inr hge =>
+      match Nat.lt_or_ge D x with
+      | .inl hgt => exact Nat.le_antisymm (Nat.le_of_lt_succ hx) hgt
+      | .inr hle =>
+        exfalso
+        have hxD : x = D := Nat.le_antisymm hle hge
+        have hpre : D - 1 < D := Nat.sub_lt hD (Nat.lt_succ_self 0)
+        have hz := count_zero h1.2 (D - 1) (Nat.lt_of_lt_of_le hpre (Nat.le_add_right D 2))
+        have hform : (spur D).form (D - 1) = some x := by
+          rw [spur_form_lt D (D - 1) hpre, hxD, FRC.Nat.sub_add_cancel hD]
+        rw [decide_eq_true hform] at hz
+        exact Bool.noConfusion hz
+  · intro h
+    rw [h]
+    exact isoB_intro (spur D) (D + 1) (spur_form_ge D (D + 1) (Nat.not_lt.2 (Nat.le_succ D)))
+      (count_eq_zero (fun y _ => decide_eq_false (spur_no_image D y)))
+
+/-- 29:C14 — in the chain of every depth `D ≥ 1` with one further object, the description denotes the further object,
+which is not the reading of the datum. -/
+theorem isoOrDatum_spur (D : Nat) (hD : 1 ≤ D) :
+    isoOrDatum (spur D) (fun _ => 0) (D + 1) ∧ D + 1 ≠ 0 ∧ Passes datumTrace (spur D) (fun _ => 0) := by
+  have hone : isoCount (spur D) = 1 :=
+    count_unique (D + 1) (Nat.lt_succ_self (D + 1)) ((spur_iso D hD (D + 1) (Nat.lt_succ_self _)).2 rfl)
+      (fun y hy hfy => (spur_iso D hD y hy).1 hfy)
+  exact ⟨Or.inl ⟨hone, (spur_iso D hD (D + 1) (Nat.lt_succ_self _)).2 rfl⟩, Nat.succ_ne_zero D,
+    fun i _ => Nat.zero_lt_succ (D + 1), fun i j hi hj _ => by
+      have hi0 : i = 0 := Nat.le_antisymm (Nat.le_of_lt_succ hi) (Nat.zero_le i)
+      have hj0 : j = 0 := Nat.le_antisymm (Nat.le_of_lt_succ hj) (Nat.zero_le j)
+      rw [hi0, hj0], fun i j _ _ ha => Bool.noConfusion ha⟩
+
+/-- 29:C14 — Lemma boundary (iv): no record of the one-object trace determines the description, although the passing
+of its check gives the description exactly one satisfier in every realization. -/
+theorem isoOrDatum_not_determined : ¬ ∃ i, Determines datumTrace isoOrDatum i := fun ⟨i, hi, hdet⟩ => by
+  have hi0 : i = 0 := Nat.le_antisymm (Nat.le_of_lt_succ hi) (Nat.zero_le i)
+  obtain ⟨hsp, hne, hpass⟩ := isoOrDatum_spur 1 (Nat.le_refl 1)
+  have := (hdet (spur 1) (fun _ => 0) hpass).2 (1 + 1) (Nat.lt_succ_self 2) hsp
+  exact hne this
+
 end FRC.Formation
+
+/-! inlined: FrcCore/Theme/History.lean -/
+
+/-!
+# One universe for a history, fixed readings, the count of stages, the least size, and the certificate that
+stands alone (29-finitism, 10 and 11 December 2026)
+
+Five statements on the formation universes of `Theme/Formation.lean`. The checks of a whole history of an agent have,
+in one universe with one object per record, the outcomes that they have in the frame. For fixed readings in two
+universes, every formation table has one outcome in both exactly when the arrows between the named objects agree. In a
+universe of `M` objects, `M` successive acts yield two stages that are one object. A check on `t` names passes in
+no universe of fewer than `t` objects. The table of a check together with one reference for each named object has
+`t² + tℓ` symbols and determines the table and the references. No imports beyond the formation theme; no axioms.
+-/
+
+namespace FRC.Formation
+
+/-! ### One universe for a whole history -/
+
+/-- The record of a formation image, kept exactly when the image is presented. -/
+def keep (A : Nat → Bool) (code : Nat → Nat) : Option Nat → Option Nat
+  | none => none
+  | some y => if A y = true then some (code y) else none
+
+/-- The universe of the presented objects of an agent of capacity `K` over `s` letters: one object per record.
+`dec r` is the object that the record `r` presents (`none`: the record is unused), `code x` is the chosen record of
+the presented object `x`, and `A x = true` reads "`x` is presented". Two records may present one object: `code`
+chooses one of them, and every reading goes through it. The chosen record of `x` is formed to the chosen record of
+the formation image of `x` exactly when that image is presented. -/
+def presented (U : Universe) (s K : Nat) (A : Nat → Bool) (code : Nat → Nat) (dec : Nat → Option Nat) : Universe :=
+  ⟨Logic.records s K, fun r =>
+    match dec r with
+    | none => none
+    | some x => keep A code (U.form x)⟩
+
+/-- 29:C17 — the universe of the presented objects has fewer than `s ^ (K + 1)` objects, whatever the frame. -/
+theorem presented_size_lt (U : Universe) (s : Nat) (hs : 2 ≤ s) (K : Nat) (A : Nat → Bool) (code : Nat → Nat)
+    (dec : Nat → Option Nat) : (presented U s K A code dec).size < s ^ (K + 1) :=
+  Logic.records_lt s hs K
+
+/-- The formation arrows between presented objects are the arrows between their records. -/
+theorem presented_form (U : Universe) (s K : Nat) (A : Nat → Bool) (code : Nat → Nat) (dec : Nat → Option Nat)
+    (hd : ∀ x, A x = true → dec (code x) = some x) (x y : Nat) (hx : A x = true) (hy : A y = true) :
+    U.form x = some y ↔ (presented U s K A code dec).form (code x) = some (code y) := by
+  have hinj : code x = code y → x = y := fun h =>
+    Option.some.inj ((hd x hx).symm.trans ((congrArg dec h).trans (hd y hy)))
+  have hred : (presented U s K A code dec).form (code x) = keep A code (U.form x) := by
+    show (match dec (code x) with
+      | none => none
+      | some x => keep A code (U.form x)) = keep A code (U.form x)
+    rw [hd x hx]
+  rw [hred]
+  cases U.form x with
+  | none => exact ⟨fun h => (nomatch h), fun h => (nomatch h)⟩
+  | some z =>
+    show some z = some y ↔ (if A z = true then some (code z) else none) = some (code y)
+    constructor
+    · intro h
+      have hz : z = y := Option.some.inj h
+      rw [hz]
+      show (if A y = true then some (code y) else none) = some (code y)
+      rw [hy]
+      rfl
+    · intro h
+      cases hA : A z with
+      | false => rw [hA] at h; exact nomatch h
+      | true =>
+        rw [hA] at h
+        have hc : code z = code y := Option.some.inj h
+        have hz : z = y :=
+          Option.some.inj ((hd z hA).symm.trans ((congrArg dec hc).trans (hd y hy)))
+        rw [hz]
+
+/-- 29:C17 — one universe for a whole history: let the records of an agent present the objects `A` of a frame `U`, and
+let `code` choose one record for each presented object (`dec (code x) = some x` for every presented `x`). Then every
+check whose reading lies in the presented objects has in the universe of the presented objects, read through the
+chosen records, the outcome that it has in `U`. The universe does not depend on the check. -/
+theorem history_realized (U : Universe) (s K : Nat) (A : Nat → Bool) (code : Nat → Nat) (dec : Nat → Option Nat)
+    (hU : ∀ x, A x = true → x < U.size) (hc : ∀ x, A x = true → code x < Logic.records s K)
+    (hd : ∀ x, A x = true → dec (code x) = some x) (T : Trace) (e : Nat → Nat)
+    (he : ∀ i, i < T.t → A (e i) = true) :
+    Passes T U e ↔ Passes T (presented U s K A code dec) (fun i => code (e i)) :=
+  passes_region T U (presented U s K A code dec) (fun x => A x = true) code e he hU hc
+    (fun x y hx hy h => Option.some.inj ((hd x hx).symm.trans ((congrArg dec h).trans (hd y hy))))
+    (fun x y hx hy => presented_form U s K A code dec hd x y hx hy)
+
+/-! ### Fixed readings — the tables agree exactly when the arrows agree -/
+
+/-- 29:C18 — for one list of `t` distinct named objects in each of two universes, every formation table on the list
+has one outcome in both universes exactly when the formation arrows between the named objects agree. -/
+theorem tables_agree_iff (U V : Universe) (t : Nat) (e e' : Nat → Nat)
+    (hU : ∀ i, i < t → e i < U.size) (hV : ∀ i, i < t → e' i < V.size)
+    (hi : ∀ i j, i < t → j < t → e i = e j → i = j) (hi' : ∀ i j, i < t → j < t → e' i = e' j → i = j) :
+    (∀ atom : Nat → Nat → Bool, Passes ⟨t, atom⟩ U e ↔ Passes ⟨t, atom⟩ V e') ↔
+      (∀ i j, i < t → j < t → (U.form (e i) = some (e j) ↔ V.form (e' i) = some (e' j))) := by
+  constructor
+  · intro h i j hit hjt
+    have key : ∀ a b : Nat, decide (a = i ∧ b = j) = true → a = i ∧ b = j := fun a b hab => of_decide_eq_true hab
+    have hii : decide (i = i ∧ j = j) = true := decide_eq_true ⟨rfl, rfl⟩
+    constructor
+    · intro hf
+      have hp : Passes ⟨t, fun a b => decide (a = i ∧ b = j)⟩ U e :=
+        ⟨hU, hi, fun a b _ _ hab => by rw [(key a b hab).1, (key a b hab).2]; exact hf⟩
+      exact ((h _).mp hp).2.2 i j hit hjt hii
+    · intro hf
+      have hp : Passes ⟨t, fun a b => decide (a = i ∧ b = j)⟩ V e' :=
+        ⟨hV, hi', fun a b _ _ hab => by rw [(key a b hab).1, (key a b hab).2]; exact hf⟩
+      exact ((h _).mpr hp).2.2 i j hit hjt hii
+  · intro h atom
+    exact ⟨fun hp => ⟨hV, hi', fun i j hit hjt ha => (h i j hit hjt).mp (hp.2.2 i j hit hjt ha)⟩,
+      fun hp => ⟨hU, hi, fun i j hit hjt ha => (h i j hit hjt).mpr (hp.2.2 i j hit hjt ha)⟩⟩
+
+/-! ### The count of stages -/
+
+/-- 29:B8 — the count of stages: in a closed universe of `M` objects let `M` successive formation acts succeed, from the
+stage `st 0` to the stage `st M`. Then one of these stages is an earlier stage: two of `st 0, …, st M` are one
+object. -/
+theorem stages_repeat (U : Universe) (hU : U.Closed) (st : Nat → Nat) (h0 : st 0 < U.size)
+    (hstep : ∀ i, i < U.size → U.form (st i) = some (st (i + 1))) :
+    ∃ i j, i < j ∧ j ≤ U.size ∧ st i = st j := by
+  have hf : ∀ y, y < U.size → (U.form y).getD y < U.size := fun y hy => by
+    cases h : U.form y with
+    | none => exact hy
+    | some z => exact hU y z hy h
+  have hst : ∀ i, i ≤ U.size → Logic.iter (fun y => (U.form y).getD y) (st 0) i = st i := by
+    intro i
+    induction i with
+    | zero => intro _; rfl
+    | succ k ih =>
+      intro hk
+      show (U.form (Logic.iter (fun y => (U.form y).getD y) (st 0) k)).getD _ = st (k + 1)
+      rw [ih (Nat.le_of_succ_le hk), hstep k hk]
+      rfl
+  exact match Logic.repeat_below (fun y => (U.form y).getD y) U.size hf (st 0) h0 with
+  | ⟨i, j, hij, hj, e⟩ =>
+    ⟨i, j, hij, hj, by rw [← hst i (Nat.le_trans (Nat.le_of_lt hij) hj), ← hst j hj]; exact e⟩
+
+/-- 29:B8 — pairwise distinct stages number at most `M`: in a closed universe of `M` objects, if `n` successive acts
+succeed and the stages `st 0, …, st n` are pairwise distinct, then `n < M`. A sequence of acts in which each act
+reaches a new formation has fewer acts than the universe has objects. -/
+theorem distinct_stages_lt (U : Universe) (hU : U.Closed) (st : Nat → Nat) (h0 : st 0 < U.size) (n : Nat)
+    (hstep : ∀ i, i < n → U.form (st i) = some (st (i + 1)))
+    (hd : ∀ i j, i < j → j ≤ n → st i ≠ st j) : n < U.size :=
+  match Nat.lt_or_ge n U.size with
+  | Or.inl h => h
+  | Or.inr h =>
+    match stages_repeat U hU st h0 (fun i hi => hstep i (Nat.lt_of_lt_of_le hi h)) with
+    | ⟨i, j, hij, hj, e⟩ => absurd e (hd i j hij (Nat.le_trans hj h))
+
+/-! ### No act on a presented stage fails -/
+
+/-- 29:X1 — in a buffer frame of `D ≥ s ^ (K + 1)` rounds let an agent of capacity `K` present `n` stages of the chain
+from a seed, one object per record (`code` sends the stage `i` to its record, injectively). Then the act on every
+presented stage succeeds and yields a fresh object one level up, whatever `n` the agent reaches: no act on a
+presented stage fails, and the agent's records bound `n` before the rounds do. -/
+theorem presented_acts_succeed (s : Nat) (hs : 2 ≤ s) (K σ D sd n : Nat) (hD : s ^ (K + 1) ≤ D) (hsd : sd < σ)
+    (code : Nat → Nat) (hc : ∀ i, i < n → code i < Logic.records s K)
+    (hinj : ∀ i j, i < n → j < n → code i = code j → i = j) :
+    n < D ∧ ∀ k, k < n → ∃ x y, chain σ D sd k = some x ∧ (buffer σ D).form x = some y ∧
+      chain σ D sd (k + 1) = some y ∧ x < y ∧ y < (buffer σ D).size :=
+  have hn : n < D := Nat.lt_of_lt_of_le (reach_lt s hs K n code hc hinj) hD
+  ⟨hn, fun k hk => illusion σ D sd k hsd (Nat.lt_trans hk hn)⟩
+
+/-! ### The least size of a realization -/
+
+/-- 29:C19 — a check on `t` names passes in no universe of fewer than `t` objects, because its reading is injective.
+With `realization_at_size`, the sizes at which a passed check is realized are exactly the sizes from `t` on. -/
+theorem passes_size_ge (T : Trace) (U : Universe) (e : Nat → Nat) (h : Passes T U e) : T.t ≤ U.size :=
+  (Nat.lt_or_ge U.size T.t).elim (fun hlt => (Logic.no_mirror hlt e h.1 h.2.1).elim) id
+
+/-! ### The certificate that stands alone: the table and one reference for each named object -/
+
+/-- The references `ref 0, …, ref (n − 1)` in a row. -/
+def refs (ref : Nat → List Bool) : Nat → List Bool
+  | 0 => []
+  | i + 1 => refs ref i ++ ref i
+
+/-- The certificate of a check that stands alone: the table of the trace, then a reference for each of its names. -/
+def certificate (T : Trace) (ref : Nat → List Bool) : List Bool := record T T.t ++ refs ref T.t
+
+theorem refs_length (ref : Nat → List Bool) (ℓ : Nat) :
+    ∀ n, (∀ i, i < n → (ref i).length = ℓ) → (refs ref n).length = n * ℓ
+  | 0, _ => by rw [Nat.zero_mul]; rfl
+  | n + 1, h => by
+    show (refs ref n ++ ref n).length = (n + 1) * ℓ
+    rw [length_append, refs_length ref ℓ n (fun i hi => h i (Nat.lt_succ_of_lt hi)), h n (Nat.lt_succ_self n), Nat.succ_mul]
+
+/-- 29:C20 — the certificate of a check on `t` names with references of `ℓ` symbols has `t² + tℓ` symbols. -/
+theorem certificate_length (T : Trace) (ref : Nat → List Bool) (ℓ : Nat) (h : ∀ i, i < T.t → (ref i).length = ℓ) :
+    (certificate T ref).length = T.t * T.t + T.t * ℓ := by
+  show (record T T.t ++ refs ref T.t).length = T.t * T.t + T.t * ℓ
+  rw [length_append, record_square, refs_length ref ℓ T.t h]
+
+theorem append_cancel : ∀ (l₁ l₂ m₁ m₂ : List Bool), l₁.length = l₂.length → l₁ ++ m₁ = l₂ ++ m₂ → l₁ = l₂ ∧ m₁ = m₂
+  | [], [], _, _, _, h => ⟨rfl, h⟩
+  | [], _ :: _, _, _, hl, _ => nomatch hl
+  | _ :: _, [], _, _, hl, _ => nomatch hl
+  | _ :: l₁, _ :: l₂, m₁, m₂, hl, h =>
+    have hh := List.cons.inj h
+    have r := append_cancel l₁ l₂ m₁ m₂ (Nat.succ.inj hl) hh.2
+    ⟨hh.1 ▸ r.1 ▸ rfl, r.2⟩
+
+theorem rowList_eq (f g : Nat → Bool) : ∀ n, rowList f n = rowList g n → ∀ j, j < n → f j = g j
+  | 0, _, _, hj => absurd hj (Nat.not_lt_zero _)
+  | n + 1, h, j, hj =>
+    have r := append_cancel (rowList f n) (rowList g n) [f n] [g n] ((rowList_length f n).trans (rowList_length g n).symm) h
+    (Nat.lt_or_ge j n).elim (rowList_eq f g n r.1 j)
+      (fun hge => Nat.le_antisymm (Nat.le_of_lt_succ hj) hge ▸ (List.cons.inj r.2).1)
+
+/-- 29:C20 — a certificate determines its table and its references: two checks on `t` names, with references of `ℓ`
+symbols, that have one certificate assert the same arrows and hold the same reference for each name. -/
+theorem certificate_determines (t : Nat) (a a' : Nat → Nat → Bool) (ref ref' : Nat → List Bool) (ℓ : Nat)
+    (h : ∀ i, i < t → (ref i).length = ℓ) (h' : ∀ i, i < t → (ref' i).length = ℓ)
+    (hc : certificate ⟨t, a⟩ ref = certificate ⟨t, a'⟩ ref') :
+    (∀ i j, i < t → j < t → a i j = a' i j) ∧ ∀ i, i < t → ref i = ref' i := by
+  have r := append_cancel _ _ _ _ ((record_square ⟨t, a⟩).trans (record_square ⟨t, a'⟩).symm) hc
+  have rows : ∀ n, n ≤ t → record ⟨t, a⟩ n = record ⟨t, a'⟩ n → ∀ i j, i < n → j < t → a i j = a' i j := by
+    intro n
+    induction n with
+    | zero => exact fun _ _ i _ hi _ => absurd hi (Nat.not_lt_zero _)
+    | succ n ih =>
+      intro hn hr i j hi hj
+      have c := append_cancel (record ⟨t, a⟩ n) (record ⟨t, a'⟩ n) _ _
+        ((record_length ⟨t, a⟩ n).trans (record_length ⟨t, a'⟩ n).symm) hr
+      exact (Nat.lt_or_ge i n).elim (fun hlt => ih (Nat.le_of_succ_le hn) c.1 i j hlt hj)
+        (fun hge => Nat.le_antisymm (Nat.le_of_lt_succ hi) hge ▸ rowList_eq (a n) (a' n) t c.2 j hj)
+  have rf : ∀ n, n ≤ t → refs ref n = refs ref' n → ∀ i, i < n → ref i = ref' i := by
+    intro n
+    induction n with
+    | zero => exact fun _ _ i hi => absurd hi (Nat.not_lt_zero _)
+    | succ n ih =>
+      intro hn hr i hi
+      have c := append_cancel (refs ref n) (refs ref' n) (ref n) (ref' n)
+        ((refs_length ref ℓ n (fun k hk => h k (Nat.lt_of_lt_of_le hk (Nat.le_of_succ_le hn)))).trans
+          (refs_length ref' ℓ n (fun k hk => h' k (Nat.lt_of_lt_of_le hk (Nat.le_of_succ_le hn)))).symm) hr
+      exact (Nat.lt_or_ge i n).elim (ih (Nat.le_of_succ_le hn) c.1 i)
+        (fun hge => Nat.le_antisymm (Nat.le_of_lt_succ hi) hge ▸ c.2)
+  exact ⟨fun i j hi hj => rows t (Nat.le_refl t) r.1 i j hi hj, rf t (Nat.le_refl t) r.2⟩
+
+/-- For a fixed width `ℓ` the length `t² + tℓ` of a certificate rises strictly with the number of names. -/
+theorem certificate_length_strict (ℓ : Nat) {t t' : Nat} (h : t < t') : t * t + t * ℓ < t' * t' + t' * ℓ := by
+  rw [← Nat.left_distrib, ← Nat.left_distrib]
+  exact Nat.lt_of_le_of_lt (Nat.mul_le_mul_left t (Nat.add_le_add_right (Nat.le_of_lt h) ℓ))
+    (Nat.mul_lt_mul_of_lt_of_pos h (Nat.lt_of_lt_of_le (Nat.pos_of_lt h) (Nat.le_add_right t' ℓ)))
+
+/-- 29:C20 — with one fixed width of the references, the certificate determines the number of its names: two
+certificates that are one string have the same number of names. With `certificate_determines` they have the same table
+and the same references. -/
+theorem certificate_names (t t' : Nat) (a a' : Nat → Nat → Bool) (ref ref' : Nat → List Bool) (ℓ : Nat)
+    (h : ∀ i, i < t → (ref i).length = ℓ) (h' : ∀ i, i < t' → (ref' i).length = ℓ)
+    (hc : certificate ⟨t, a⟩ ref = certificate ⟨t', a'⟩ ref') : t = t' := by
+  have hl : t * t + t * ℓ = t' * t' + t' * ℓ := by
+    rw [← certificate_length ⟨t, a⟩ ref ℓ h, ← certificate_length ⟨t', a'⟩ ref' ℓ h', hc]
+  exact (Nat.lt_or_ge t t').elim (fun hlt => (Nat.lt_irrefl _ (hl ▸ certificate_length_strict ℓ hlt)).elim)
+    (fun hge => (Nat.lt_or_ge t' t).elim
+      (fun hlt => (Nat.lt_irrefl _ (hl ▸ certificate_length_strict ℓ hlt)).elim) (fun hle => Nat.le_antisymm hle hge))
+
+end FRC.Formation
+
+/-! inlined: FrcCore/Theme/Operations.lean -/
+
+/-!
+# Operations of finite arity (29-finitism, 11 December 2026)
+
+The model of `Theme/Formation.lean` with finitely many formation operations of finite arity: an arrow asserts that an
+operation, applied to named objects, yields a named object. Idleness, the sizes of the realizations, matched regions
+and the universe of the presented objects hold as in the unary model, which is the case of one operation of one
+argument. `Theme/Derivation.lean` reads derivations as tables of such arrows. No imports beyond the logic theme; no
+axioms.
+-/
+
+namespace FRC.Derivation
+
+/-- A universe of formations: `form l args` is the formation image of the operation `l` on the argument list. -/
+structure Universe where
+  size : Nat
+  form : Nat → List Nat → Option Nat
+
+/-- An asserted arrow: the operation, the names of its arguments, the name of its image. -/
+structure Arrow where
+  op : Nat
+  args : List Nat
+  out : Nat
+deriving DecidableEq
+
+/-- A trace: `t` names and finitely many asserted arrows between them. -/
+structure Trace where
+  t : Nat
+  arrows : List Arrow
+
+/-- The check passes in `U` under the reading `e`: the names are read as distinct objects of `U`, and every asserted
+arrow holds there. The check reads nothing else. -/
+def Passes (T : Trace) (U : Universe) (e : Nat → Nat) : Prop :=
+  (∀ i, i < T.t → e i < U.size) ∧
+  (∀ i j, i < T.t → j < T.t → e i = e j → i = j) ∧
+  (∀ a, a ∈ T.arrows → (∀ x, x ∈ a.args → x < T.t) ∧ a.out < T.t ∧ U.form a.op (a.args.map e) = some (e a.out))
+
+/-! ### Helpers on lists: membership in a concatenation, the position of an element (explicit, no simp) -/
+
+theorem map_id' : ∀ (l : List Nat), l.map (fun i => i) = l
+  | [] => rfl
+  | x :: xs => congrArg (x :: ·) (map_id' xs)
+
+theorem map_comp (c e : Nat → Nat) : ∀ (l : List Nat), l.map (fun i => c (e i)) = (l.map e).map c
+  | [] => rfl
+  | x :: xs => by
+    show c (e x) :: xs.map (fun i => c (e i)) = c (e x) :: (xs.map e).map c
+    rw [map_comp c e xs]
+
+theorem mem_map_R (R : Nat → Prop) (e : Nat → Nat) (t : Nat) (he : ∀ i, i < t → R (e i)) :
+    ∀ (l : List Nat), (∀ x, x ∈ l → x < t) → ∀ y, y ∈ l.map e → R y
+  | [], _, _, h => nomatch h
+  | x :: xs, hl, y, h => by
+    cases h with
+    | head => exact he x (hl x (List.Mem.head _))
+    | tail _ h' => exact mem_map_R R e t he xs (fun z hz => hl z (List.Mem.tail _ hz)) y h'
+
+theorem gl {α : Type} {x : α} : ∀ (l1 l2 : List α), x ∈ l1 → x ∈ l1 ++ l2
+  | [], _, h => nomatch h
+  | _ :: l1, l2, h => by
+    cases h with
+    | head => exact List.Mem.head _
+    | tail _ h' => exact List.Mem.tail _ (gl l1 l2 h')
+
+theorem gr {α : Type} {x : α} : ∀ (l1 l2 : List α), x ∈ l2 → x ∈ l1 ++ l2
+  | [], _, h => h
+  | _ :: l1, l2, h => List.Mem.tail _ (gr l1 l2 h)
+
+theorem gor {α : Type} {x : α} : ∀ (l1 l2 : List α), x ∈ l1 ++ l2 → x ∈ l1 ∨ x ∈ l2
+  | [], _, h => Or.inr h
+  | _ :: l1, l2, h => by
+    cases h with
+    | head => exact Or.inl (List.Mem.head _)
+    | tail _ h' => exact (gor l1 l2 h').elim (fun h => Or.inl (List.Mem.tail _ h)) Or.inr
+
+def gidx {α : Type} [DecidableEq α] (φ : α) : List α → Nat
+  | [] => 0
+  | x :: r => if x = φ then 0 else gidx φ r + 1
+
+def gnth {α : Type} (dflt : α) : List α → Nat → α
+  | [], _ => dflt
+  | x :: _, 0 => x
+  | _ :: r, n + 1 => gnth dflt r n
+
+theorem gidx_lt {α : Type} [DecidableEq α] (φ : α) : ∀ (F : List α), φ ∈ F → gidx φ F < F.length
+  | [], h => nomatch h
+  | x :: r, h => by
+    by_cases hx : x = φ
+    · have e : gidx φ (x :: r) = 0 := (ite_eq_left hx : (if x = φ then 0 else gidx φ r + 1) = 0)
+      rw [e]; exact Nat.succ_pos _
+    · have e : gidx φ (x :: r) = gidx φ r + 1 := (ite_eq_right hx : (if x = φ then 0 else gidx φ r + 1) = gidx φ r + 1)
+      have h' : φ ∈ r := by
+        cases h with
+        | head => exact absurd rfl hx
+        | tail _ h' => exact h'
+      rw [e]; exact Nat.succ_lt_succ (gidx_lt φ r h')
+
+theorem gnth_idx {α : Type} [DecidableEq α] (dflt φ : α) : ∀ (F : List α), φ ∈ F → gnth dflt F (gidx φ F) = φ
+  | [], h => nomatch h
+  | x :: r, h => by
+    by_cases hx : x = φ
+    · have e : gidx φ (x :: r) = 0 := (ite_eq_left hx : (if x = φ then 0 else gidx φ r + 1) = 0)
+      rw [e]; exact hx
+    · have e : gidx φ (x :: r) = gidx φ r + 1 := (ite_eq_right hx : (if x = φ then 0 else gidx φ r + 1) = gidx φ r + 1)
+      have h' : φ ∈ r := by
+        cases h with
+        | head => exact absurd rfl hx
+        | tail _ h' => exact h'
+      rw [e]; exact gnth_idx dflt φ r h'
+
+/-- The first asserted image of the operation `l` on the names `args`. -/
+def look (l : Nat) (args : List Nat) : List Arrow → Option Nat
+  | [] => none
+  | a :: as => if a.op = l ∧ a.args = args then some a.out else look l args as
+
+theorem look_spec (l : Nat) (args : List Nat) : ∀ (as : List Arrow) (r : Nat), look l args as = some r →
+    ∃ a, a ∈ as ∧ a.op = l ∧ a.args = args ∧ a.out = r
+  | [], _, h => nomatch h
+  | a :: as, r, h => by
+    unfold look at h
+    by_cases hc : a.op = l ∧ a.args = args
+    · rw [ite_eq_left hc] at h
+      exact ⟨a, List.Mem.head _, hc.1, hc.2, Option.some.inj h⟩
+    · rw [ite_eq_right hc] at h
+      exact match look_spec l args as r h with
+        | ⟨b, hb, h1, h2, h3⟩ => ⟨b, List.Mem.tail _ hb, h1, h2, h3⟩
+
+theorem look_some (a : Arrow) : ∀ (as : List Arrow), a ∈ as → ∃ r, look a.op a.args as = some r
+  | [], h => nomatch h
+  | b :: bs, h => by
+    by_cases hc : b.op = a.op ∧ b.args = a.args
+    · exact ⟨b.out, (ite_eq_left hc : (if b.op = a.op ∧ b.args = a.args then some b.out else look a.op a.args bs) = some b.out)⟩
+    · have step : look a.op a.args (b :: bs) = look a.op a.args bs :=
+        (ite_eq_right hc : (if b.op = a.op ∧ b.args = a.args then some b.out else look a.op a.args bs) = look a.op a.args bs)
+      have h' : a ∈ bs := by
+        cases h with
+        | head => exact absurd ⟨rfl, rfl⟩ hc
+        | tail _ h' => exact h'
+      exact match look_some a bs h' with
+        | ⟨r, hr⟩ => ⟨r, step.trans hr⟩
+
+/-! ### The minimal realization (Theorem idleness for operations of finite arity) -/
+
+/-- The universe of the trace itself: its `t` names as objects, its asserted arrows as formations. -/
+def minimal (T : Trace) : Universe := ⟨T.t, fun l args => look l args T.arrows⟩
+
+/-- 29:C21 — idleness for operations of finite arity: a passed check passes in the universe of its own trace, with its
+names as the objects, a universe of `t` objects. -/
+theorem realized (T : Trace) (U : Universe) (e : Nat → Nat) (hp : Passes T U e) : Passes T (minimal T) (fun i => i) :=
+  ⟨fun _ hi => hi, fun _ _ _ _ h => h, fun a ha =>
+    have h3 := hp.2.2 a ha
+    ⟨h3.1, h3.2.1, by
+      show look a.op (a.args.map fun i => i) T.arrows = some a.out
+      rw [map_id']
+      exact match look_some a T.arrows ha with
+        | ⟨r, hr⟩ =>
+          match look_spec a.op a.args T.arrows r hr with
+          | ⟨b, hb, h1, h2, h3'⟩ =>
+            have hb3 := hp.2.2 b hb
+            have e1 : U.form a.op (a.args.map e) = some (e b.out) := h1 ▸ h2 ▸ hb3.2.2
+            have e2 : e b.out = e a.out := Option.some.inj (e1.symm.trans h3.2.2)
+            have e3 : b.out = a.out := hp.2.1 b.out a.out hb3.2.1 h3.2.1 e2
+            by rw [hr, ← h3', e3]⟩⟩
+
+/-! ### Padding -/
+
+/-- `k` fresh objects beside `U`: no formation involves them. -/
+def pad (U : Universe) (k : Nat) : Universe :=
+  ⟨U.size + k, fun l args => if (∀ x, x ∈ args → x < U.size) then U.form l args else none⟩
+
+/-- A passed check passes after padding by any number of fresh objects: its passing entails no upper bound. -/
+theorem passes_pad (T : Trace) (U : Universe) (e : Nat → Nat) (hp : Passes T U e) (k : Nat) : Passes T (pad U k) e :=
+  ⟨fun i hi => Nat.lt_of_lt_of_le (hp.1 i hi) (Nat.le_add_right _ _), hp.2.1, fun a ha =>
+    have h3 := hp.2.2 a ha
+    ⟨h3.1, h3.2.1, by
+      show (if (∀ x, x ∈ a.args.map e → x < U.size) then U.form a.op (a.args.map e) else none) = some (e a.out)
+      rw [ite_eq_left (mem_map_R (fun x => x < U.size) e T.t hp.1 a.args h3.1)]
+      exact h3.2.2⟩⟩
+
+/-! ### Matched regions, the sizes of the realizations, the unary case and the universe of the presented objects -/
+
+/-- 29:C21 — matched regions for operations of finite arity: two universes whose arrows agree on a region, through a
+map `c` that is injective on the region, give every check whose reading lies in the region one outcome. -/
+theorem passes_region (T : Trace) (U V : Universe) (R : Nat → Prop) (c : Nat → Nat) (e : Nat → Nat)
+    (he : ∀ i, i < T.t → R (e i)) (hU : ∀ x, R x → x < U.size) (hV : ∀ x, R x → c x < V.size)
+    (hinj : ∀ x y, R x → R y → c x = c y → x = y)
+    (harr : ∀ l args out, (∀ x, x ∈ args → R x) → R out →
+      (U.form l args = some out ↔ V.form l (args.map c) = some (c out))) :
+    Passes T U e ↔ Passes T V (fun i => c (e i)) :=
+  ⟨fun hp => ⟨fun i hi => hV _ (he i hi), fun i j hi hj h => hp.2.1 i j hi hj (hinj _ _ (he i hi) (he j hj) h),
+      fun a ha =>
+        have h3 := hp.2.2 a ha
+        ⟨h3.1, h3.2.1, by
+          rw [map_comp c e a.args]
+          exact (harr a.op (a.args.map e) (e a.out) (mem_map_R R e T.t he a.args h3.1) (he _ h3.2.1)).mp h3.2.2⟩⟩,
+   fun hp => ⟨fun i hi => hU _ (he i hi), fun i j hi hj h => hp.2.1 i j hi hj (congrArg c h),
+      fun a ha =>
+        have h3 := hp.2.2 a ha
+        ⟨h3.1, h3.2.1, by
+          have h4 := h3.2.2
+          rw [map_comp c e a.args] at h4
+          exact (harr a.op (a.args.map e) (e a.out) (mem_map_R R e T.t he a.args h3.1) (he _ h3.2.1)).mpr h4⟩⟩⟩
+
+/-- 29:C21 — a check on `t` names passes in no universe of fewer than `t` objects: its reading is injective. -/
+theorem size_ge (T : Trace) (U : Universe) (e : Nat → Nat) (hp : Passes T U e) : T.t ≤ U.size :=
+  (Nat.lt_or_ge U.size T.t).elim (fun hlt => (Logic.no_mirror hlt e hp.1 hp.2.1).elim) id
+
+/-- 29:C21 — a passed check is realized at every size from `t` on: its own trace padded by `k` objects has `t + k`. -/
+theorem realization_at_size (T : Trace) (U : Universe) (e : Nat → Nat) (hp : Passes T U e) (k : Nat) :
+    Passes T (pad (minimal T) k) (fun i => i) ∧ (pad (minimal T) k).size = T.t + k :=
+  ⟨passes_pad T (minimal T) _ (realized T U e hp) k, rfl⟩
+
+/-- A unary formation as the operation 0 of a universe of operations of finite arity. -/
+def un (form : Nat → Option Nat) : Nat → List Nat → Option Nat
+  | 0, [x] => form x
+  | 0, [] => none
+  | 0, _ :: _ :: _ => none
+  | _ + 1, _ => none
+
+/-- 29:C21 — the model of `Theme/Formation.lean` is the case of one operation of one argument: a check of that model
+passes exactly when its table, written as arrows of the operation 0 on one argument, passes here. -/
+theorem unary_iff (t : Nat) (A : List Arrow) (atom : Nat → Nat → Bool)
+    (hA : ∀ a, a ∈ A → ∃ i j, i < t ∧ j < t ∧ atom i j = true ∧ a = (⟨0, [i], j⟩ : Arrow))
+    (hatom : ∀ i j, i < t → j < t → atom i j = true → (⟨0, [i], j⟩ : Arrow) ∈ A)
+    (size : Nat) (form : Nat → Option Nat) (e : Nat → Nat) :
+    Passes ⟨t, A⟩ ⟨size, un form⟩ e ↔ Formation.Passes ⟨t, atom⟩ ⟨size, form⟩ e :=
+  ⟨fun hp => ⟨hp.1, hp.2.1, fun i j hi hj ha => (hp.2.2 _ (hatom i j hi hj ha)).2.2⟩,
+   fun hp => ⟨hp.1, hp.2.1, fun a ha =>
+     match hA a ha with
+     | ⟨i, j, hi, hj, hij, he⟩ => by
+       rw [he]
+       refine ⟨fun x hx => ?_, hj, hp.2.2 i j hi hj hij⟩
+       cases hx with
+       | head => exact hi
+       | tail _ h' => exact nomatch h'⟩⟩
+
+/-- The universe of the presented objects for operations of finite arity: `N` records, `code x` the chosen record of
+the presented object `x`, `A x = true` for "`x` is presented", and `dec rs` the objects that the list of records `rs`
+presents (`none` when one of them presents nothing). An operation on records yields the chosen record of its image
+on the presented objects, when that image is presented. -/
+def presented (U : Universe) (N : Nat) (A : Nat → Bool) (code : Nat → Nat) (dec : List Nat → Option (List Nat)) : Universe :=
+  ⟨N, fun l rs =>
+    match dec rs with
+    | none => none
+    | some xs => Formation.keep A code (U.form l xs)⟩
+
+theorem presented_form (U : Universe) (N : Nat) (A : Nat → Bool) (code : Nat → Nat) (dec : List Nat → Option (List Nat))
+    (hd : ∀ args, (∀ x, x ∈ args → A x = true) → dec (args.map code) = some args)
+    (hinj : ∀ x y, A x = true → A y = true → code x = code y → x = y) (l : Nat) (args : List Nat) (y : Nat)
+    (ha : ∀ x, x ∈ args → A x = true) (hy : A y = true) :
+    U.form l args = some y ↔ (presented U N A code dec).form l (args.map code) = some (code y) := by
+  have hred : (presented U N A code dec).form l (args.map code) = Formation.keep A code (U.form l args) := by
+    show (match dec (args.map code) with
+      | none => none
+      | some xs => Formation.keep A code (U.form l xs)) = Formation.keep A code (U.form l args)
+    rw [hd args ha]
+  rw [hred]
+  cases U.form l args with
+  | none => exact ⟨fun h => (nomatch h), fun h => (nomatch h)⟩
+  | some z =>
+    show some z = some y ↔ (if A z = true then some (code z) else none) = some (code y)
+    constructor
+    · intro h
+      rw [Option.some.inj h]
+      show (if A y = true then some (code y) else none) = some (code y)
+      rw [hy]
+      rfl
+    · intro h
+      cases hA : A z with
+      | false => rw [hA] at h; exact nomatch h
+      | true =>
+        rw [hA] at h
+        rw [hinj z y hA hy (Option.some.inj h)]
+
+/-- 29:C21 — one universe for a whole history, for operations of finite arity: let `code` choose one record for each
+presented object of a frame `U`, injectively, among the records of an agent of capacity `K`, and let `dec` read every
+list of chosen records back. Then every check whose reading lies in the presented objects has in the universe of the
+presented objects, read through the chosen records, the outcome that it has in `U`. That universe has one object per
+record, fewer than `s ^ (K + 1)` by `Logic.records_lt`. -/
+theorem history_realized (U : Universe) (s K : Nat) (A : Nat → Bool) (code : Nat → Nat) (dec : List Nat → Option (List Nat))
+    (hU : ∀ x, A x = true → x < U.size) (hc : ∀ x, A x = true → code x < Logic.records s K)
+    (hinj : ∀ x y, A x = true → A y = true → code x = code y → x = y)
+    (hd : ∀ args, (∀ x, x ∈ args → A x = true) → dec (args.map code) = some args) (T : Trace) (e : Nat → Nat)
+    (he : ∀ i, i < T.t → A (e i) = true) :
+    Passes T U e ↔ Passes T (presented U (Logic.records s K) A code dec) (fun i => code (e i)) :=
+  passes_region T U (presented U (Logic.records s K) A code dec) (fun x => A x = true) code e he hU hc hinj
+    (fun l args out ha ho => presented_form U (Logic.records s K) A code dec hd hinj l args out ha ho)
+
+end FRC.Derivation
+
+/-! inlined: FrcCore/Theme/Derivation.lean -/
+
+/-!
+# Derivations as formation tables (29-finitism, 11 December 2026)
+
+Terms over a signature of constants and binary symbols, with a universal quantifier, are objects of a universe of
+operations (`Theme/Operations.lean`). Three conditions of the Hilbert calculus of first-order logic are conditions on a
+table of formation arrows: an instance of a schema, a variable that is not free, a substitution of a term that is free
+for the variable. A derivation as data has an explicit certificate with a passing table, and a valid certificate with
+a passing table entails derivability. No imports beyond the logic theme; no axioms.
+-/
+
+namespace FRC.Derivation
+
+/-! ### Terms over a signature: variables, constants, binary symbols with labels, the universal quantifier
+
+The label 0 is the implication; every other label is a symbol of the signature (membership, equality, a function
+symbol). The next variable is formed by the operation 0 on one argument, the constant `c` by the operation `c` on no
+argument, the quantification `all m b` by the operation 0 on the variable `var m` and the body `b`, and `app l a b`
+by the operation `l + 1` on two arguments. The variable `var 0` is the datum. -/
+
+inductive Tm where
+  | var : Nat → Tm
+  | con : Nat → Tm
+  | app : Nat → Tm → Tm → Tm
+  | all : Nat → Tm → Tm
+deriving DecidableEq
+
+/-- The variable of index `i` is free in the term. -/
+inductive Free (i : Nat) : Tm → Prop where
+  | var : Free i (.var i)
+  | appL {l : Nat} {a b : Tm} : Free i a → Free i (.app l a b)
+  | appR {l : Nat} {a b : Tm} : Free i b → Free i (.app l a b)
+  | all {m : Nat} {b : Tm} : m ≠ i → Free i b → Free i (.all m b)
+
+/-- The name `v` is the variable of index `j`: `j` arrows of the next-variable operation lead to it from the name `d`
+of the datum. A condition on the table alone. -/
+inductive IsVar (A : List Arrow) (d : Nat) : Nat → Nat → Prop where
+  | zero : IsVar A d d 0
+  | succ {v w j : Nat} : IsVar A d v j → (⟨0, [v], w⟩ : Arrow) ∈ A → IsVar A d w (j + 1)
+
+/-- The formation tree of the name `n`, as the table asserts it, holds no free variable of index `i`: every variable
+that it reaches outside a quantification of `var i` stands at another position of the chain. A condition on the table
+alone. -/
+inductive NoFree (A : List Arrow) (d i : Nat) : Nat → Prop where
+  | var {n j : Nat} : IsVar A d n j → j ≠ i → NoFree A d i n
+  | con {c n : Nat} : (⟨c, [], n⟩ : Arrow) ∈ A → NoFree A d i n
+  | app {l a b n : Nat} : (⟨l + 1, [a, b], n⟩ : Arrow) ∈ A → NoFree A d i a → NoFree A d i b → NoFree A d i n
+  | bound {x b n : Nat} : IsVar A d x i → (⟨0, [x, b], n⟩ : Arrow) ∈ A → NoFree A d i n
+  | all {x j b n : Nat} : IsVar A d x j → j ≠ i → (⟨0, [x, b], n⟩ : Arrow) ∈ A → NoFree A d i b → NoFree A d i n
+
+/-- How `den` reads the operations: the next variable, the constants, the quantifier, the binary symbols. -/
+structure Reads (U : Universe) (den : Nat → Tm) : Prop where
+  next : ∀ x z, U.form 0 [x] = some z → ∀ j, den x = .var j → den z = .var (j + 1)
+  con : ∀ c z, U.form c [] = some z → den z = .con c
+  all : ∀ x y z, U.form 0 [x, y] = some z → ∀ m, den x = .var m → den z = .all m (den y)
+  app : ∀ l x y z, U.form (l + 1) [x, y] = some z → den z = .app l (den x) (den y)
+
+/-- 29:C22 — a position in the chain of variables is certified by positive arrows: the name names `var j`. -/
+theorem isVar_den (T : Trace) (U : Universe) (e : Nat → Nat) (hp : Passes T U e) (den : Nat → Tm)
+    (hr : Reads U den) (d : Nat) (hd : den (e d) = .var 0) :
+    ∀ (v j : Nat), IsVar T.arrows d v j → den (e v) = .var j := by
+  intro v j h
+  induction h with
+  | zero => exact hd
+  | succ _ ha ih => exact hr.next _ _ (hp.2.2 _ ha).2.2 _ ih
+
+/-- 29:C22 — that a variable is not free is certified by positive arrows. -/
+theorem noFree_den (T : Trace) (U : Universe) (e : Nat → Nat) (hp : Passes T U e) (den : Nat → Tm)
+    (hr : Reads U den) (d : Nat) (hd : den (e d) = .var 0) (i : Nat) :
+    ∀ (n : Nat), NoFree T.arrows d i n → ¬ Free i (den (e n)) := by
+  intro n h
+  induction h with
+  | var hv hne =>
+    rw [isVar_den T U e hp den hr d hd _ _ hv]
+    exact fun h => by cases h; exact hne rfl
+  | con ha => rw [hr.con _ _ (hp.2.2 _ ha).2.2]; exact fun h => nomatch h
+  | app ha _ _ iha ihb =>
+    rw [hr.app _ _ _ _ (hp.2.2 _ ha).2.2]
+    exact fun h => by
+      cases h with
+      | appL h' => exact iha h'
+      | appR h' => exact ihb h'
+  | bound hv ha =>
+    rw [hr.all _ _ _ (hp.2.2 _ ha).2.2 _ (isVar_den T U e hp den hr d hd _ _ hv)]
+    exact fun h => by
+      cases h with
+      | all hne _ => exact hne rfl
+  | all hv hne ha _ ih =>
+    rw [hr.all _ _ _ (hp.2.2 _ ha).2.2 _ (isVar_den T U e hp den hr d hd _ _ hv)]
+    exact fun h => by
+      cases h with
+      | all _ hb => exact ih hb
+
+/-- `Sub i t φ φ'`: the term `t` is free for the variable of index `i` in `φ`, and `φ'` is `φ` with `t` in the place
+of the free occurrences of that variable. -/
+inductive Sub (i : Nat) (t : Tm) : Tm → Tm → Prop where
+  | hit : Sub i t (.var i) t
+  | same {φ : Tm} : ¬ Free i φ → Sub i t φ φ
+  | app {l : Nat} {a b a' b' : Tm} : Sub i t a a' → Sub i t b b' → Sub i t (.app l a b) (.app l a' b')
+  | all {m : Nat} {b b' : Tm} : m ≠ i → ¬ Free m t → Sub i t b b' → Sub i t (.all m b) (.all m b')
+
+/-- The same relation as a condition on the table alone. -/
+inductive SubT (A : List Arrow) (d i tn : Nat) : Nat → Nat → Prop where
+  | hit {n : Nat} : IsVar A d n i → SubT A d i tn n tn
+  | same {n : Nat} : NoFree A d i n → SubT A d i tn n n
+  | app {l a b n a' b' n' : Nat} : (⟨l + 1, [a, b], n⟩ : Arrow) ∈ A → (⟨l + 1, [a', b'], n'⟩ : Arrow) ∈ A →
+      SubT A d i tn a a' → SubT A d i tn b b' → SubT A d i tn n n'
+  | all {x j b b' n n' : Nat} : IsVar A d x j → j ≠ i → NoFree A d j tn → (⟨0, [x, b], n⟩ : Arrow) ∈ A →
+      (⟨0, [x, b'], n'⟩ : Arrow) ∈ A → SubT A d i tn b b' → SubT A d i tn n n'
+
+/-- 29:C22 — the substitution of a term that is free for the variable is certified by positive arrows. -/
+theorem subT_den (T : Trace) (U : Universe) (e : Nat → Nat) (hp : Passes T U e) (den : Nat → Tm)
+    (hr : Reads U den) (d : Nat) (hd : den (e d) = .var 0) (i tn : Nat) :
+    ∀ (n n' : Nat), SubT T.arrows d i tn n n' → Sub i (den (e tn)) (den (e n)) (den (e n')) := by
+  intro n n' h
+  induction h with
+  | hit hv => rw [isVar_den T U e hp den hr d hd _ _ hv]; exact Sub.hit
+  | same hnf => exact Sub.same (noFree_den T U e hp den hr d hd i _ hnf)
+  | app h1 h2 _ _ ih1 ih2 =>
+    rw [hr.app _ _ _ _ (hp.2.2 _ h1).2.2, hr.app _ _ _ _ (hp.2.2 _ h2).2.2]; exact Sub.app ih1 ih2
+  | all hv hne hno h1 h2 _ ih =>
+    rw [hr.all _ _ _ (hp.2.2 _ h1).2.2 _ (isVar_den T U e hp den hr d hd _ _ hv),
+      hr.all _ _ _ (hp.2.2 _ h2).2.2 _ (isVar_den T U e hp den hr d hd _ _ hv)]
+    exact Sub.all hne (noFree_den T U e hp den hr d hd _ _ hno) ih
+
+/-! ### Axiom schemas as patterns -/
+
+/-- A schema: a term with metavariables in the places of arbitrary terms. -/
+inductive Pat where
+  | mv : Nat → Pat
+  | pc : Nat → Pat
+  | papp : Nat → Pat → Pat → Pat
+
+/-- The instance of a schema under an assignment of terms to its metavariables. -/
+def Pat.inst (σ : Nat → Tm) : Pat → Tm
+  | .mv k => σ k
+  | .pc c => .con c
+  | .papp l P Q => .app l (P.inst σ) (Q.inst σ)
+
+/-- The name `n` names an instance of the schema `P` under the assignment `σ` of names: a condition on the table alone. -/
+inductive InstT (A : List Arrow) (σ : Nat → Nat) : Pat → Nat → Prop where
+  | mv (k : Nat) : InstT A σ (.mv k) (σ k)
+  | pc {c n : Nat} : (⟨c, [], n⟩ : Arrow) ∈ A → InstT A σ (.pc c) n
+  | papp {l a b n : Nat} {P Q : Pat} : (⟨l + 1, [a, b], n⟩ : Arrow) ∈ A → InstT A σ P a → InstT A σ Q b →
+      InstT A σ (.papp l P Q) n
+
+/-- 29:C22 — being an instance of a schema is certified by positive arrows. -/
+theorem instT_den (T : Trace) (U : Universe) (e : Nat → Nat) (hp : Passes T U e) (den : Nat → Tm)
+    (hr : Reads U den) (σ : Nat → Nat) :
+    ∀ (P : Pat) (n : Nat), InstT T.arrows σ P n → den (e n) = P.inst (fun k => den (e (σ k))) := by
+  intro P n h
+  induction h with
+  | mv k => rfl
+  | pc h1 => exact hr.con _ _ (hp.2.2 _ h1).2.2
+  | papp h1 _ _ ih1 ih2 => rw [hr.app _ _ _ _ (hp.2.2 _ h1).2.2, ih1, ih2]; rfl
+
+/-! ### The Hilbert calculus of first-order logic over any signature and any finite list of axiom schemas -/
+
+abbrev timp (a b : Tm) : Tm := .app 0 a b
+abbrev tall (i : Nat) (b : Tm) : Tm := .all i b
+
+/-- Derivability from the hypotheses `Γ` with the axiom schemas `Ax`: instances of the schemas, modus ponens, the
+instantiation by a term that is free for the variable, the distribution of the quantifier over an implication in
+whose antecedent the variable is not free, and generalisation. -/
+inductive Prov (Ax : List Pat) (Γ : Tm → Prop) : Tm → Prop where
+  | hyp {φ : Tm} : Γ φ → Prov Ax Γ φ
+  | ax (P : Pat) (σ : Nat → Tm) : P ∈ Ax → Prov Ax Γ (P.inst σ)
+  | mp {φ ψ : Tm} : Prov Ax Γ (timp φ ψ) → Prov Ax Γ φ → Prov Ax Γ ψ
+  | inst (i : Nat) (t φ φ' : Tm) : Sub i t φ φ' → Prov Ax Γ (timp (tall i φ) φ')
+  | dist (i : Nat) (φ ψ : Tm) : ¬ Free i φ → Prov Ax Γ (timp (tall i (timp φ ψ)) (timp φ (tall i ψ)))
+  | gen (i : Nat) {φ : Tm} : Prov Ax Γ φ → Prov Ax Γ (tall i φ)
+
+inductive Just where
+  | hyp : Just
+  | ax (P : Pat) (σ : Nat → Nat) : Just
+  | mp (a c : Nat) : Just
+  | inst (x i tn phi phi' q : Nat) : Just
+  | dist (x i phi psi pq ap aq r : Nat) : Just
+  | gen (x i phi : Nat) : Just
+
+def impA (x y z : Nat) : Arrow := ⟨1, [x, y], z⟩
+def allA (x b n : Nat) : Arrow := ⟨0, [x, b], n⟩
+
+/-- The line named `n` is justified: a condition on the table, the hypothesis names and the earlier lines alone. -/
+def OK (Ax : List Pat) (H : List Nat) (A : List Arrow) (d : Nat) (done : List Nat) (n : Nat) : Just → Prop
+  | .hyp => n ∈ H
+  | .ax P σ => P ∈ Ax ∧ InstT A σ P n
+  | .mp a c => a ∈ done ∧ c ∈ done ∧ impA a n c ∈ A
+  | .inst x i tn phi phi' q => IsVar A d x i ∧ allA x phi q ∈ A ∧ SubT A d i tn phi phi' ∧ impA q phi' n ∈ A
+  | .dist x i phi psi pq ap aq r =>
+      IsVar A d x i ∧ NoFree A d i phi ∧ impA phi psi pq ∈ A ∧ allA x pq ap ∈ A ∧ allA x psi aq ∈ A ∧
+        impA phi aq r ∈ A ∧ impA ap r n ∈ A
+  | .gen x i phi => IsVar A d x i ∧ phi ∈ done ∧ allA x phi n ∈ A
+
+def Valid (Ax : List Pat) (H : List Nat) (A : List Arrow) (d : Nat) : List Nat → List (Nat × Just) → Prop
+  | _, [] => True
+  | done, (n, j) :: ls => OK Ax H A d done n j ∧ Valid Ax H A d (n :: done) ls
+
+/-- 29:C23 — the encoding is sound: let the table of a valid certificate pass in a universe that reads the operations as
+the formation of terms, and let `Γ` hold of the formulas that the hypothesis names name. Then every line names a
+formula that is derivable from `Γ`. -/
+theorem sound (Ax : List Pat) (T : Trace) (U : Universe) (e : Nat → Nat) (hp : Passes T U e) (den : Nat → Tm)
+    (hr : Reads U den) (d : Nat) (hd : den (e d) = .var 0) (H : List Nat) (Γ : Tm → Prop)
+    (hH : ∀ h, h ∈ H → Γ (den (e h))) :
+    ∀ (ls : List (Nat × Just)) (done : List Nat), (∀ m, m ∈ done → Prov Ax Γ (den (e m))) →
+      Valid Ax H T.arrows d done ls → ∀ m, m ∈ ls.map (fun p => p.1) → Prov Ax Γ (den (e m))
+  | [], _, _, _, _, hm => nomatch hm
+  | (n, j) :: ls, done, hdone, hv, m, hm => by
+    have arrow : ∀ x y z, impA x y z ∈ T.arrows → den (e z) = timp (den (e x)) (den (e y)) :=
+      fun x y z h => hr.app 0 (e x) (e y) (e z) (hp.2.2 (impA x y z) h).2.2
+    have var : ∀ x i, IsVar T.arrows d x i → den (e x) = .var i := isVar_den T U e hp den hr d hd
+    have qarrow : ∀ x y z i, IsVar T.arrows d x i → allA x y z ∈ T.arrows → den (e z) = tall i (den (e y)) :=
+      fun x y z i hx h => hr.all (e x) (e y) (e z) (hp.2.2 (allA x y z) h).2.2 i (var x i hx)
+    have hn : Prov Ax Γ (den (e n)) := by
+      cases j with
+      | hyp => exact Prov.hyp (hH n hv.1)
+      | ax P σ =>
+        rw [instT_den T U e hp den hr σ P n hv.1.2]
+        exact Prov.ax P _ hv.1.1
+      | mp a c =>
+        have h1 := arrow a n c hv.1.2.2
+        have pc := hdone c hv.1.2.1
+        rw [h1] at pc
+        exact Prov.mp pc (hdone a hv.1.1)
+      | inst x i tn phi phi' q =>
+        rw [arrow q phi' n hv.1.2.2.2, qarrow x phi q i hv.1.1 hv.1.2.1]
+        exact Prov.inst i _ _ _ (subT_den T U e hp den hr d hd i tn phi phi' hv.1.2.2.1)
+      | dist x i phi psi pq ap aq r =>
+        rw [arrow ap r n hv.1.2.2.2.2.2.2, arrow phi aq r hv.1.2.2.2.2.2.1, qarrow x psi aq i hv.1.1 hv.1.2.2.2.2.1,
+          qarrow x pq ap i hv.1.1 hv.1.2.2.2.1, arrow phi psi pq hv.1.2.2.1]
+        exact Prov.dist i _ _ (noFree_den T U e hp den hr d hd i phi hv.1.2.1)
+      | gen x i phi =>
+        rw [qarrow x phi n i hv.1.1 hv.1.2.2]
+        exact Prov.gen i (hdone phi hv.1.2.1)
+    have hdone' : ∀ m, m ∈ n :: done → Prov Ax Γ (den (e m)) := fun m hm' => by
+      cases hm' with
+      | head => exact hn
+      | tail _ h' => exact hdone m h'
+    cases hm with
+    | head => exact hn
+    | tail _ h' => exact sound Ax T U e hp den hr d hd H Γ hH ls (n :: done) hdone' hv.2 m h'
+
+/-! ### The converse -/
+
+/-- The operation that forms a term, and the terms that it is formed from. The datum `var 0` is formed from none. -/
+def opOf : Tm → Nat
+  | .var _ => 0
+  | .con c => c
+  | .app l _ _ => l + 1
+  | .all _ _ => 0
+
+def argsOf : Tm → List Tm
+  | .var 0 => []
+  | .var (j + 1) => [.var j]
+  | .con _ => []
+  | .app _ a b => [a, b]
+  | .all m b => [.var m, b]
+
+/-- The formation arrow of a term, in the names `nm`. -/
+def arrOf (nm : Tm → Nat) (τ : Tm) : Arrow := ⟨opOf τ, (argsOf τ).map nm, nm τ⟩
+
+theorem succ_ne (j : Nat) : Tm.var (j + 1) ≠ Tm.var 0 := fun e => nomatch e
+
+section Frame
+variable (S : Tm → Prop) (nm : Tm → Nat) (A : List Arrow)
+  (hS : ∀ τ, S τ → τ ≠ .var 0 → (∀ x, x ∈ argsOf τ → S x) ∧ arrOf nm τ ∈ A)
+include hS
+
+theorem fr_var (j : Nat) (h : S (.var (j + 1))) :
+    S (.var j) ∧ (⟨0, [nm (.var j)], nm (.var (j + 1))⟩ : Arrow) ∈ A :=
+  have f := hS _ h (succ_ne j)
+  ⟨f.1 _ (List.Mem.head _), f.2⟩
+
+theorem fr_con (c : Nat) (h : S (.con c)) : (⟨c, [], nm (.con c)⟩ : Arrow) ∈ A :=
+  (hS _ h (fun e => nomatch e)).2
+
+theorem fr_app (l : Nat) (a b : Tm) (h : S (.app l a b)) :
+    S a ∧ S b ∧ (⟨l + 1, [nm a, nm b], nm (.app l a b)⟩ : Arrow) ∈ A :=
+  have f := hS _ h (fun e => nomatch e)
+  ⟨f.1 _ (List.Mem.head _), f.1 _ (List.Mem.tail _ (List.Mem.head _)), f.2⟩
+
+theorem fr_all (m : Nat) (b : Tm) (h : S (.all m b)) :
+    S (.var m) ∧ S b ∧ allA (nm (.var m)) (nm b) (nm (.all m b)) ∈ A :=
+  have f := hS _ h (fun e => nomatch e)
+  ⟨f.1 _ (List.Mem.head _), f.1 _ (List.Mem.tail _ (List.Mem.head _)), f.2⟩
+
+theorem isVar_of : ∀ (j : Nat), S (.var j) → IsVar A (nm (.var 0)) (nm (.var j)) j
+  | 0, _ => IsVar.zero
+  | j + 1, h =>
+    have f := fr_var S nm A hS j h
+    IsVar.succ (isVar_of j f.1) f.2
+
+theorem noFree_of (i : Nat) : ∀ (φ : Tm), S φ → ¬ Free i φ → NoFree A (nm (.var 0)) i (nm φ)
+  | .var m, h, hn => NoFree.var (isVar_of S nm A hS m h) (fun e => hn (e ▸ Free.var))
+  | .con c, h, _ => NoFree.con (fr_con S nm A hS c h)
+  | .app l a b, h, hn =>
+    have f := fr_app S nm A hS l a b h
+    NoFree.app f.2.2 (noFree_of i a f.1 (fun o => hn (Free.appL o))) (noFree_of i b f.2.1 (fun o => hn (Free.appR o)))
+  | .all m b, h, hn =>
+    have f := fr_all S nm A hS m b h
+    match Nat.decEq m i with
+    | isTrue e => NoFree.bound (e ▸ isVar_of S nm A hS m f.1) f.2.2
+    | isFalse ne => NoFree.all (isVar_of S nm A hS m f.1) ne f.2.2 (noFree_of i b f.2.1 (fun o => hn (Free.all ne o)))
+
+theorem subT_of (i : Nat) (t : Tm) (ht : S t) :
+    ∀ (φ φ' : Tm), Sub i t φ φ' → S φ → S φ' → SubT A (nm (.var 0)) i (nm t) (nm φ) (nm φ') := by
+  intro φ φ' h
+  induction h with
+  | hit => intro h1 _; exact SubT.hit (isVar_of S nm A hS i h1)
+  | same hnf => intro h1 _; exact SubT.same (noFree_of S nm A hS i _ h1 hnf)
+  | app _ _ ih1 ih2 =>
+    intro h1 h2
+    have f1 := fr_app S nm A hS _ _ _ h1
+    have f2 := fr_app S nm A hS _ _ _ h2
+    exact SubT.app f1.2.2 f2.2.2 (ih1 f1.1 f2.1) (ih2 f1.2.1 f2.2.1)
+  | all hne hno _ ih =>
+    intro h1 h2
+    have f1 := fr_all S nm A hS _ _ h1
+    have f2 := fr_all S nm A hS _ _ h2
+    exact SubT.all (isVar_of S nm A hS _ f1.1) hne (noFree_of S nm A hS _ t ht hno) f1.2.2 f2.2.2 (ih f1.2.1 f2.2.1)
+
+theorem instT_of (σ : Nat → Tm) : ∀ (P : Pat), S (P.inst σ) → InstT A (fun k => nm (σ k)) P (nm (P.inst σ))
+  | .mv k, _ => InstT.mv k
+  | .pc c, h => InstT.pc (fr_con S nm A hS c h)
+  | .papp l P Q, h =>
+    have f := fr_app S nm A hS l _ _ h
+    InstT.papp f.2.2 (instT_of σ P f.1) (instT_of σ Q f.2.1)
+
+end Frame
+
+/-- A derivation as data: the tree of its steps. -/
+inductive Der (Ax : List Pat) (Γ : Tm → Prop) : Tm → Type where
+  | hyp {φ : Tm} : Γ φ → Der Ax Γ φ
+  | ax (P : Pat) (σ : Nat → Tm) : P ∈ Ax → Der Ax Γ (P.inst σ)
+  | mp {φ ψ : Tm} : Der Ax Γ (timp φ ψ) → Der Ax Γ φ → Der Ax Γ ψ
+  | inst (i : Nat) (t φ φ' : Tm) : Sub i t φ φ' → Der Ax Γ (timp (tall i φ) φ')
+  | dist (i : Nat) (φ ψ : Tm) : ¬ Free i φ → Der Ax Γ (timp (tall i (timp φ ψ)) (timp φ (tall i ψ)))
+  | gen (i : Nat) {φ : Tm} : Der Ax Γ φ → Der Ax Γ (tall i φ)
+
+/-- 29:C23 — a derivation as data derives its formula. -/
+theorem der_prov {Ax : List Pat} {Γ : Tm → Prop} : ∀ {φ : Tm}, Der Ax Γ φ → Prov Ax Γ φ
+  | _, .hyp h => Prov.hyp h
+  | _, .ax P σ h => Prov.ax P σ h
+  | _, .mp d1 d2 => Prov.mp (der_prov d1) (der_prov d2)
+  | _, .inst i t a a' h => Prov.inst i t a a' h
+  | _, .dist i a b h => Prov.dist i a b h
+  | _, .gen i d => Prov.gen i (der_prov d)
+
+/-- The terms that the steps of a derivation form: the formula of each line, and each substituted term. -/
+def Der.terms {Ax : List Pat} {Γ : Tm → Prop} : ∀ {φ : Tm}, Der Ax Γ φ → List Tm
+  | φ, .hyp _ => [φ]
+  | _, .ax P σ _ => [P.inst σ]
+  | ψ, .mp d1 d2 => ψ :: (d1.terms ++ d2.terms)
+  | _, .inst i t a a' _ => [timp (tall i a) a', t]
+  | _, .dist i a b _ => [timp (tall i (timp a b)) (timp a (tall i b))]
+  | _, @Der.gen _ _ i a d => tall i a :: d.terms
+
+theorem Der.concl_mem {Ax : List Pat} {Γ : Tm → Prop} : ∀ {φ : Tm} (d : Der Ax Γ φ), φ ∈ d.terms
+  | _, .hyp _ => List.Mem.head _
+  | _, .ax _ _ _ => List.Mem.head _
+  | _, .mp _ _ => List.Mem.head _
+  | _, .inst _ _ _ _ _ => List.Mem.head _
+  | _, .dist _ _ _ _ => List.Mem.head _
+  | _, .gen _ _ => List.Mem.head _
+
+/-- The certificate of a derivation in the names `nm`: one line for each step, in the order of the steps. -/
+def Der.cert {Ax : List Pat} {Γ : Tm → Prop} (nm : Tm → Nat) : ∀ {φ : Tm}, Der Ax Γ φ → List (Nat × Just)
+  | φ, .hyp _ => [(nm φ, Just.hyp)]
+  | _, .ax P σ _ => [(nm (P.inst σ), Just.ax P (fun k => nm (σ k)))]
+  | ψ, @Der.mp _ _ φ _ d1 d2 => d1.cert nm ++ (d2.cert nm ++ [(nm ψ, Just.mp (nm φ) (nm (timp φ ψ)))])
+  | _, .inst i t a a' _ => [(nm (timp (tall i a) a'), Just.inst (nm (.var i)) i (nm t) (nm a) (nm a') (nm (tall i a)))]
+  | _, .dist i a b _ => [(nm (timp (tall i (timp a b)) (timp a (tall i b))),
+      Just.dist (nm (.var i)) i (nm a) (nm b) (nm (timp a b)) (nm (tall i (timp a b))) (nm (tall i b)) (nm (timp a (tall i b))))]
+  | _, @Der.gen _ _ i a d => d.cert nm ++ [(nm (tall i a), Just.gen (nm (.var i)) i (nm a))]
+
+theorem valid_append (Ax : List Pat) (H : List Nat) (A : List Arrow) (d : Nat) :
+    ∀ (l1 l2 : List (Nat × Just)) (done : List Nat), Valid Ax H A d done l1 →
+      (∀ done', (∀ m, m ∈ done → m ∈ done') → (∀ m, m ∈ l1.map (fun p => p.1) → m ∈ done') → Valid Ax H A d done' l2) →
+      Valid Ax H A d done (l1 ++ l2)
+  | [], _, done, _, h => h done (fun _ hm => hm) (fun _ hm => nomatch hm)
+  | (n, j) :: l1, l2, done, hv, h =>
+    ⟨hv.1, valid_append Ax H A d l1 l2 (n :: done) hv.2 (fun done' h1 h2 =>
+      h done' (fun m hm => h1 m (List.Mem.tail _ hm)) (fun m hm => by
+        cases hm with
+        | head => exact h1 n (List.Mem.head _)
+        | tail _ h' => exact h2 m h'))⟩
+
+theorem gnr {β : Type} (m : Nat) : ∀ (l1 l2 : List (Nat × β)), m ∈ l2.map (fun p => p.1) → m ∈ (l1 ++ l2).map (fun p => p.1)
+  | [], _, h => h
+  | _ :: l1, l2, h => List.Mem.tail _ (gnr m l1 l2 h)
+
+/-- The encoding is complete, with every part explicit: let `nm` name the terms of `S`, let the table `A` hold the
+formation arrow of every named term, and let `H` hold the names of the named hypotheses. Then the certificate of a
+derivation whose terms are named is valid on `A` after any earlier lines, and it has a line for the derived formula. -/
+theorem complete (Ax : List Pat) (S Γ : Tm → Prop) (nm : Tm → Nat) (A : List Arrow) (H : List Nat)
+    (hS : ∀ τ, S τ → τ ≠ .var 0 → (∀ x, x ∈ argsOf τ → S x) ∧ arrOf nm τ ∈ A)
+    (hH : ∀ φ, Γ φ → S φ → nm φ ∈ H) :
+    ∀ {φ : Tm} (d : Der Ax Γ φ), (∀ τ, τ ∈ d.terms → S τ) → ∀ (done : List Nat),
+      Valid Ax H A (nm (.var 0)) done (d.cert nm) ∧ nm φ ∈ (d.cert nm).map (fun p => p.1)
+  | φ, .hyp hg, hs, _ => ⟨⟨hH φ hg (hs φ (List.Mem.head _)), trivial⟩, List.Mem.head _⟩
+  | _, .ax P σ hmem, hs, _ =>
+    ⟨⟨⟨hmem, instT_of S nm A hS σ P (hs _ (List.Mem.head _))⟩, trivial⟩, List.Mem.head _⟩
+  | ψ, @Der.mp _ _ φ _ d1 d2, hs, done =>
+    have h1 := complete Ax S Γ nm A H hS hH d1 (fun τ h => hs τ (List.Mem.tail _ (gl _ _ h)))
+    have h2 := complete Ax S Γ nm A H hS hH d2 (fun τ h => hs τ (List.Mem.tail _ (gr _ _ h)))
+    have sφψ : S (timp φ ψ) := hs _ (List.Mem.tail _ (gl _ _ d1.concl_mem))
+    ⟨valid_append Ax H A _ (d1.cert nm) _ done (h1 done).1 (fun done' _ g2 =>
+        valid_append Ax H A _ (d2.cert nm) _ done' (h2 done').1 (fun _ k1 k2 =>
+          ⟨⟨k2 _ (h2 done').2, k1 _ (g2 _ (h1 done).2), (fr_app S nm A hS 0 φ ψ sφψ).2.2⟩, trivial⟩)),
+      gnr _ (d1.cert nm) _ (gnr _ (d2.cert nm) _ (List.Mem.head _))⟩
+  | _, .inst i t a a' hsub, hs, _ =>
+    have h0 := fr_app S nm A hS 0 _ _ (hs _ (List.Mem.head _))
+    have hq := fr_all S nm A hS _ _ h0.1
+    ⟨⟨⟨isVar_of S nm A hS i hq.1, hq.2.2,
+        subT_of S nm A hS i t (hs t (List.Mem.tail _ (List.Mem.head _))) a a' hsub hq.2.1 h0.2.1, h0.2.2⟩, trivial⟩,
+      List.Mem.head _⟩
+  | _, .dist i a b hno, hs, _ =>
+    have h0 := fr_app S nm A hS 0 _ _ (hs _ (List.Mem.head _))
+    have hl := fr_all S nm A hS _ _ h0.1
+    have hpq := fr_app S nm A hS 0 _ _ hl.2.1
+    have hr := fr_app S nm A hS 0 _ _ h0.2.1
+    have haq := fr_all S nm A hS _ _ hr.2.1
+    ⟨⟨⟨isVar_of S nm A hS i hl.1, noFree_of S nm A hS i a hpq.1 hno, hpq.2.2, hl.2.2, haq.2.2, hr.2.2, h0.2.2⟩, trivial⟩,
+      List.Mem.head _⟩
+  | _, @Der.gen _ _ i a d, hs, done =>
+    have h1 := complete Ax S Γ nm A H hS hH d (fun τ h => hs τ (List.Mem.tail _ h))
+    have f := fr_all S nm A hS _ _ (hs _ (List.Mem.head _))
+    ⟨valid_append Ax H A _ (d.cert nm) _ done (h1 done).1 (fun _ _ g2 =>
+        ⟨⟨isVar_of S nm A hS i f.1, g2 _ (h1 done).2, f.2.2⟩, trivial⟩),
+      gnr _ (d.cert nm) _ (List.Mem.head _)⟩
+
+/-- The operation and the arguments determine a term other than the datum. -/
+theorem tm_inj : ∀ (τ τ' : Tm), opOf τ = opOf τ' → argsOf τ = argsOf τ' → τ ≠ .var 0 → τ' ≠ .var 0 → τ = τ'
+  | .var 0, _, _, _, h, _ => absurd rfl h
+  | .var (_ + 1), .var 0, _, _, _, h => absurd rfl h
+  | .con _, .var 0, _, _, _, h => absurd rfl h
+  | .app _ _ _, .var 0, _, _, _, h => absurd rfl h
+  | .all _ _, .var 0, _, _, _, h => absurd rfl h
+  | .var (j + 1), .var (k + 1), _, h, _, _ => by
+    have h' : [Tm.var j] = [Tm.var k] := h
+    have e := (List.cons.inj h').1
+    injection e with e'
+    rw [e']
+  | .var (j + 1), .con _, _, h, _, _ => have h' : [Tm.var j] = [] := h; nomatch h'
+  | .var (j + 1), .app _ a b, _, h, _, _ => have h' : [Tm.var j] = [a, b] := h; nomatch (List.cons.inj h').2
+  | .var (j + 1), .all m b, _, h, _, _ => have h' : [Tm.var j] = [Tm.var m, b] := h; nomatch (List.cons.inj h').2
+  | .con _, .var (k + 1), _, h, _, _ => have h' : [] = [Tm.var k] := h; nomatch h'
+  | .con c, .con c', h, _, _, _ => by
+    have h' : c = c' := h
+    rw [h']
+  | .con _, .app _ a b, _, h, _, _ => have h' : [] = [a, b] := h; nomatch h'
+  | .con _, .all m b, _, h, _, _ => have h' : [] = [Tm.var m, b] := h; nomatch h'
+  | .app _ a b, .var (k + 1), _, h, _, _ => have h' : [a, b] = [Tm.var k] := h; nomatch (List.cons.inj h').2
+  | .app _ a b, .con _, _, h, _, _ => have h' : [a, b] = [] := h; nomatch h'
+  | .app l a b, .app l' a' b', h1, h, _, _ => by
+    have h' : [a, b] = [a', b'] := h
+    have h1' : l + 1 = l' + 1 := h1
+    rw [(List.cons.inj h').1, (List.cons.inj (List.cons.inj h').2).1, Nat.succ.inj h1']
+  | .app l _ _, .all _ _, h1, _, _, _ => have h1' : l + 1 = 0 := h1; nomatch h1'
+  | .all m b, .var (k + 1), _, h, _, _ => have h' : [Tm.var m, b] = [Tm.var k] := h; nomatch (List.cons.inj h').2
+  | .all m b, .con _, _, h, _, _ => have h' : [Tm.var m, b] = [] := h; nomatch h'
+  | .all _ _, .app l _ _, h1, _, _, _ => have h1' : 0 = l + 1 := h1; nomatch h1'
+  | .all m b, .all m' b', _, h, _, _ => by
+    have h' : [Tm.var m, b] = [Tm.var m', b'] := h
+    have e := (List.cons.inj h').1
+    injection e with e'
+    rw [e', (List.cons.inj (List.cons.inj h').2).1]
+
+theorem nm_map_inj (S : Tm → Prop) (nm : Tm → Nat) (den : Nat → Tm) (hinv : ∀ φ, S φ → den (nm φ) = φ) :
+    ∀ (l l' : List Tm), (∀ x, x ∈ l → S x) → (∀ x, x ∈ l' → S x) → l.map nm = l'.map nm → l = l'
+  | [], [], _, _, _ => rfl
+  | [], _ :: _, _, _, h => nomatch h
+  | _ :: _, [], _, _, h => nomatch h
+  | x :: xs, y :: ys, hl, hm, h => by
+    have hh := List.cons.inj h
+    have e1 : x = y := by
+      rw [← hinv x (hl x (List.Mem.head _)), ← hinv y (hm y (List.Mem.head _)), hh.1]
+    have e2 : xs = ys := nm_map_inj S nm den hinv xs ys (fun z hz => hl z (List.Mem.tail _ hz))
+      (fun z hz => hm z (List.Mem.tail _ hz)) hh.2
+    rw [e1, e2]
+
+theorem mapS_lt (S : Tm → Prop) (nm : Tm → Nat) (t : Nat) (hlt : ∀ φ, S φ → nm φ < t) :
+    ∀ (l : List Tm), (∀ x, x ∈ l → S x) → ∀ n, n ∈ l.map nm → n < t
+  | [], _, _, h => nomatch h
+  | x :: xs, hl, n, h => by
+    cases h with
+    | head => exact hlt x (hl x (List.Mem.head _))
+    | tail _ h' => exact mapS_lt S nm t hlt xs (fun z hz => hl z (List.Mem.tail _ hz)) n h'
+
+/-- The table of a naming passes in the universe of its own trace, and that universe reads the operations as the
+formation of the next variable, of the constants, of the quantifications and of the binary symbols. -/
+theorem frame_passes (S : Tm → Prop) (nm : Tm → Nat) (den : Nat → Tm) (A : List Arrow) (t : Nat)
+    (hS : ∀ τ, S τ → τ ≠ .var 0 → ∀ x, x ∈ argsOf τ → S x)
+    (hlt : ∀ φ, S φ → nm φ < t) (hinv : ∀ φ, S φ → den (nm φ) = φ)
+    (hA : ∀ ar, ar ∈ A → ∃ τ, S τ ∧ τ ≠ .var 0 ∧ ar = arrOf nm τ) :
+    Passes ⟨t, A⟩ (minimal ⟨t, A⟩) (fun i => i) ∧ Reads (minimal ⟨t, A⟩) den := by
+  have key : ∀ τ τ', S τ → τ ≠ .var 0 → S τ' → τ' ≠ .var 0 → (arrOf nm τ).op = (arrOf nm τ').op →
+      (arrOf nm τ).args = (arrOf nm τ').args → τ = τ' := fun τ τ' hs hne hs' hne' h1 h2 =>
+    tm_inj τ τ' h1 (nm_map_inj S nm den hinv _ _ (hS τ hs hne) (hS τ' hs' hne') h2) hne hne'
+  have spec : ∀ l args z, look l args A = some z →
+      ∃ τ, S τ ∧ τ ≠ .var 0 ∧ opOf τ = l ∧ (argsOf τ).map nm = args ∧ nm τ = z := fun l args z h =>
+    match look_spec l args A z h with
+    | ⟨ar, har, h1, h2, h3⟩ =>
+      match hA ar har with
+      | ⟨τ, hs, hne, heq⟩ =>
+        ⟨τ, hs, hne, by rw [heq] at h1; exact h1, by rw [heq] at h2; exact h2, by rw [heq] at h3; exact h3⟩
+  refine ⟨⟨fun _ hi => hi, fun _ _ _ _ h => h, fun ar har => ?_⟩, ⟨?_, ?_, ?_, ?_⟩⟩
+  · exact match hA ar har with
+      | ⟨τ, hs, hne, heq⟩ => by
+        refine ⟨?_, ?_, ?_⟩
+        · rw [heq]; exact mapS_lt S nm t hlt (argsOf τ) (hS τ hs hne)
+        · rw [heq]; exact hlt τ hs
+        · show look ar.op (ar.args.map fun i => i) A = some ar.out
+          rw [map_id']
+          exact match look_some ar A har with
+            | ⟨r, hr⟩ =>
+              match look_spec ar.op ar.args A r hr with
+              | ⟨b2, hb2, h1, h2, h3⟩ =>
+                match hA b2 hb2 with
+                | ⟨τ2, hs2, hne2, heq2⟩ => by
+                  have e : τ2 = τ := key τ2 τ hs2 hne2 hs hne (by rw [← heq2, ← heq]; exact h1)
+                    (by rw [← heq2, ← heq]; exact h2)
+                  have e' : b2 = ar := by rw [heq2, heq, e]
+                  rw [hr, ← h3, e']
+  · intro x z h j hj
+    exact match spec 0 [x] z h with
+      | ⟨τ, hs, hne, h1, h2, h3⟩ => by
+        cases τ with
+        | var k =>
+          cases k with
+          | zero => exact absurd rfl hne
+          | succ k =>
+            have sk : S (.var k) := hS _ hs hne _ (List.Mem.head _)
+            have h2' : [nm (.var k)] = [x] := h2
+            rw [← (List.cons.inj h2').1, hinv _ sk] at hj
+            injection hj with hk
+            rw [← h3, hinv _ hs, hk]
+        | con c => have h2' : ([] : List Nat) = [x] := h2; exact nomatch h2'
+        | app l a b => have h2' : [nm a, nm b] = [x] := h2; exact nomatch (List.cons.inj h2').2
+        | all m b => have h2' : [nm (.var m), nm b] = [x] := h2; exact nomatch (List.cons.inj h2').2
+  · intro c z h
+    exact match spec c [] z h with
+      | ⟨τ, hs, hne, h1, h2, h3⟩ => by
+        cases τ with
+        | var k =>
+          cases k with
+          | zero => exact absurd rfl hne
+          | succ k => have h2' : [nm (.var k)] = [] := h2; exact nomatch h2'
+        | con c' =>
+          have h1' : c' = c := h1
+          rw [← h3, hinv _ hs, h1']
+        | app l a b => have h2' : [nm a, nm b] = [] := h2; exact nomatch h2'
+        | all m b => have h2' : [nm (.var m), nm b] = [] := h2; exact nomatch h2'
+  · intro x y z h m' hm
+    exact match spec 0 [x, y] z h with
+      | ⟨τ, hs, hne, h1, h2, h3⟩ => by
+        cases τ with
+        | var k =>
+          cases k with
+          | zero => exact absurd rfl hne
+          | succ k => have h2' : [nm (.var k)] = [x, y] := h2; exact nomatch (List.cons.inj h2').2
+        | con c' => have h2' : ([] : List Nat) = [x, y] := h2; exact nomatch h2'
+        | app l a b => have h1' : l + 1 = 0 := h1; exact nomatch h1'
+        | all m b =>
+          have sv : S (.var m) := hS _ hs hne _ (List.Mem.head _)
+          have sb : S b := hS _ hs hne _ (List.Mem.tail _ (List.Mem.head _))
+          have h2' : [nm (.var m), nm b] = [x, y] := h2
+          rw [← (List.cons.inj h2').1, hinv _ sv] at hm
+          injection hm with hk
+          rw [← (List.cons.inj (List.cons.inj h2').2).1, ← h3, hinv _ hs, hinv _ sb, hk]
+  · intro l x y z h
+    exact match spec (l + 1) [x, y] z h with
+      | ⟨τ, hs, hne, h1, h2, h3⟩ => by
+        cases τ with
+        | var k =>
+          cases k with
+          | zero => exact absurd rfl hne
+          | succ k => have h2' : [nm (.var k)] = [x, y] := h2; exact nomatch (List.cons.inj h2').2
+        | con c' => have h2' : ([] : List Nat) = [x, y] := h2; exact nomatch h2'
+        | app l' a b =>
+          have sa : S a := hS _ hs hne _ (List.Mem.head _)
+          have sb : S b := hS _ hs hne _ (List.Mem.tail _ (List.Mem.head _))
+          have h2' : [nm a, nm b] = [x, y] := h2
+          have h1' : l' + 1 = l + 1 := h1
+          rw [← (List.cons.inj h2').1, ← (List.cons.inj (List.cons.inj h2').2).1, ← h3, hinv _ hs, hinv _ sa,
+            hinv _ sb, Nat.succ.inj h1']
+        | all m b => have h1' : 0 = l + 1 := h1; exact nomatch h1'
+
+/-! ### The terms of a derivation as a closed list, its table, and the certificate -/
+
+/-- The variables down to the datum. -/
+def vars : Nat → List Tm
+  | 0 => [.var 0]
+  | j + 1 => .var (j + 1) :: vars j
+
+/-- The subterms of a term, with the chain of variables down to the datum. -/
+def subs : Tm → List Tm
+  | .var j => vars j
+  | .con c => [.con c]
+  | .app l a b => .app l a b :: (subs a ++ subs b)
+  | .all m b => .all m b :: (vars m ++ subs b)
+
+def Closed (F : List Tm) : Prop := ∀ τ, τ ∈ F → τ ≠ .var 0 → ∀ x, x ∈ argsOf τ → x ∈ F
+
+theorem self_vars : ∀ (j : Nat), Tm.var j ∈ vars j
+  | 0 => List.Mem.head _
+  | _ + 1 => List.Mem.head _
+
+theorem closed_vars : ∀ (j : Nat), Closed (vars j)
+  | 0 => fun τ h hne _ _ => by
+    cases h with
+    | head => exact absurd rfl hne
+    | tail _ h' => exact nomatch h'
+  | j + 1 => fun τ h hne x hx => by
+    cases h with
+    | head =>
+      have hx' : x ∈ [Tm.var j] := hx
+      cases hx' with
+      | head => exact List.Mem.tail _ (self_vars j)
+      | tail _ h' => exact nomatch h'
+    | tail _ h' => exact List.Mem.tail _ (closed_vars j τ h' hne x hx)
+
+theorem self_subs : ∀ (φ : Tm), φ ∈ subs φ
+  | .var j => self_vars j
+  | .con _ => List.Mem.head _
+  | .app _ _ _ => List.Mem.head _
+  | .all _ _ => List.Mem.head _
+
+theorem closed_app (F G : List Tm) (hF : Closed F) (hG : Closed G) : Closed (F ++ G) := fun τ h hne x hx =>
+  (gor F G h).elim (fun h1 => gl _ _ (hF τ h1 hne x hx)) (fun h1 => gr _ _ (hG τ h1 hne x hx))
+
+theorem closed_bin (n a b : Tm) (La Lb : List Tm) (hn : argsOf n = [a, b]) (ha : a ∈ La) (hb : b ∈ Lb)
+    (ca : Closed La) (cb : Closed Lb) : Closed (n :: (La ++ Lb)) := fun τ h hne x hx => by
+  cases h with
+  | head =>
+    rw [hn] at hx
+    cases hx with
+    | head => exact List.Mem.tail _ (gl _ _ ha)
+    | tail _ h' =>
+      cases h' with
+      | head => exact List.Mem.tail _ (gr _ _ hb)
+      | tail _ h'' => exact nomatch h''
+  | tail _ h' => exact List.Mem.tail _ (closed_app La Lb ca cb τ h' hne x hx)
+
+theorem closed_subs : ∀ (φ : Tm), Closed (subs φ)
+  | .var j => closed_vars j
+  | .con _ => fun τ h _ x hx => by
+    cases h with
+    | head => exact nomatch hx
+    | tail _ h' => exact nomatch h'
+  | .app _ a b => closed_bin _ a b _ _ rfl (self_subs a) (self_subs b) (closed_subs a) (closed_subs b)
+  | .all m b => closed_bin _ (.var m) b _ _ rfl (self_vars m) (self_subs b) (closed_vars m) (closed_subs b)
+
+def subsL : List Tm → List Tm
+  | [] => []
+  | g :: r => subs g ++ subsL r
+
+theorem closed_subsL : ∀ (G : List Tm), Closed (subsL G)
+  | [] => fun _ h _ _ _ => nomatch h
+  | g :: r => closed_app _ _ (closed_subs g) (closed_subsL r)
+
+theorem mem_subsL (x : Tm) : ∀ (G : List Tm), x ∈ G → x ∈ subsL G
+  | [], h => nomatch h
+  | g :: r, h => by
+    cases h with
+    | head => exact gl _ _ (self_subs x)
+    | tail _ h' => exact gr _ _ (mem_subsL x r h')
+
+/-- The table of a list of terms: the formation arrow of every term of `L` other than the datum, in the names of `F`. -/
+def arrs (F : List Tm) : List Tm → List Arrow
+  | [] => []
+  | τ :: r => if τ = .var 0 then arrs F r else arrOf (fun x => gidx x F) τ :: arrs F r
+
+theorem arrs_mem (F : List Tm) (τ : Tm) (hne : τ ≠ .var 0) : ∀ (L : List Tm), τ ∈ L →
+    arrOf (fun x => gidx x F) τ ∈ arrs F L
+  | [], h => nomatch h
+  | y :: r, h => by
+    by_cases hc : y = .var 0
+    · have e : arrs F (y :: r) = arrs F r :=
+        (ite_eq_left hc : (if y = .var 0 then arrs F r else arrOf (fun x => gidx x F) y :: arrs F r) = arrs F r)
+      have h' : τ ∈ r := by
+        cases h with
+        | head => exact absurd hc hne
+        | tail _ h' => exact h'
+      rw [e]; exact arrs_mem F τ hne r h'
+    · have e : arrs F (y :: r) = arrOf (fun x => gidx x F) y :: arrs F r :=
+        (ite_eq_right hc : (if y = .var 0 then arrs F r else arrOf (fun x => gidx x F) y :: arrs F r) = _)
+      rw [e]
+      cases h with
+      | head => exact List.Mem.head _
+      | tail _ h' => exact List.Mem.tail _ (arrs_mem F τ hne r h')
+
+theorem arrs_spec (F : List Tm) (ar : Arrow) : ∀ (L : List Tm), ar ∈ arrs F L →
+    ∃ τ, τ ∈ L ∧ τ ≠ .var 0 ∧ ar = arrOf (fun x => gidx x F) τ
+  | [], h => nomatch h
+  | y :: r, h => by
+    by_cases hc : y = .var 0
+    · have e : arrs F (y :: r) = arrs F r :=
+        (ite_eq_left hc : (if y = .var 0 then arrs F r else arrOf (fun x => gidx x F) y :: arrs F r) = arrs F r)
+      rw [e] at h
+      exact match arrs_spec F ar r h with
+        | ⟨τ, hm, hne, he⟩ => ⟨τ, List.Mem.tail _ hm, hne, he⟩
+    · have e : arrs F (y :: r) = arrOf (fun x => gidx x F) y :: arrs F r :=
+        (ite_eq_right hc : (if y = .var 0 then arrs F r else arrOf (fun x => gidx x F) y :: arrs F r) = _)
+      rw [e] at h
+      cases h with
+      | head => exact ⟨y, List.Mem.head _, hc, rfl⟩
+      | tail _ h' =>
+        exact match arrs_spec F ar r h' with
+          | ⟨τ, hm, hne, he⟩ => ⟨τ, List.Mem.tail _ hm, hne, he⟩
+
+def namesOf (F : List Tm) : List Tm → List Nat
+  | [] => []
+  | g :: r => gidx g F :: namesOf F r
+
+theorem namesOf_mem (F : List Tm) (x : Tm) : ∀ (G : List Tm), x ∈ G → gidx x F ∈ namesOf F G
+  | [], h => nomatch h
+  | _ :: r, h => by
+    cases h with
+    | head => exact List.Mem.head _
+    | tail _ h' => exact List.Mem.tail _ (namesOf_mem F x r h')
+
+theorem namesOf_spec (F : List Tm) (n : Nat) : ∀ (G : List Tm), n ∈ namesOf F G → ∃ g, g ∈ G ∧ n = gidx g F
+  | [], h => nomatch h
+  | g :: r, h => by
+    cases h with
+    | head => exact ⟨g, List.Mem.head _, rfl⟩
+    | tail _ h' =>
+      exact match namesOf_spec F n r h' with
+        | ⟨g', hm, he⟩ => ⟨g', List.Mem.tail _ hm, he⟩
+
+/-- The terms of a certificate: the subterms of the terms that the derivation forms and of the hypotheses, with the
+variables down to the datum. -/
+def Der.list {Ax : List Pat} {Γ : Tm → Prop} {φ : Tm} (G : List Tm) (d : Der Ax Γ φ) : List Tm :=
+  subsL (d.terms ++ G) ++ vars 0
+
+/-- 29:C23 — a derivation has a certificate, and every part of it is explicit. Let `d` be a derivation of `φ` from the
+list `G` of hypotheses, let `F = d.list G` and let a term be named by its position in `F`. The table of `F` has
+`F.length` names. It passes in the universe of its own trace, which reads the operations as the formation of terms,
+and the name of the datum names `var 0`. The hypothesis names name members of `G`. The certificate of `d`, one line
+for each step, is valid on the table, and one of its lines names `φ`. -/
+theorem certified (Ax : List Pat) (G : List Tm) (φ : Tm) (d : Der Ax (fun x => x ∈ G) φ) :
+    Passes ⟨(d.list G).length, arrs (d.list G) (d.list G)⟩ (minimal ⟨(d.list G).length, arrs (d.list G) (d.list G)⟩)
+        (fun i => i) ∧
+      Reads (minimal ⟨(d.list G).length, arrs (d.list G) (d.list G)⟩) (gnth (.var 0) (d.list G)) ∧
+      gnth (.var 0) (d.list G) (gidx (.var 0) (d.list G)) = .var 0 ∧
+      (∀ h, h ∈ namesOf (d.list G) G → gnth (.var 0) (d.list G) h ∈ G) ∧
+      Valid Ax (namesOf (d.list G) G) (arrs (d.list G) (d.list G)) (gidx (.var 0) (d.list G)) []
+        (d.cert (fun x => gidx x (d.list G))) ∧
+      gidx φ (d.list G) ∈ (d.cert (fun x => gidx x (d.list G))).map (fun p => p.1) ∧
+      gnth (.var 0) (d.list G) (gidx φ (d.list G)) = φ := by
+  have cF : Closed (d.list G) := closed_app _ _ (closed_subsL _) (closed_vars 0)
+  have inF : ∀ τ, τ ∈ d.terms ++ G → τ ∈ d.list G := fun τ h => gl _ _ (mem_subsL τ _ h)
+  have fr := frame_passes (fun x => x ∈ d.list G) (fun x => gidx x (d.list G)) (gnth (.var 0) (d.list G))
+    (arrs (d.list G) (d.list G)) (d.list G).length cF (fun x hx => gidx_lt x _ hx) (fun x hx => gnth_idx (.var 0) x _ hx)
+    (fun ar har => arrs_spec _ ar _ har)
+  have cp := complete Ax (fun x => x ∈ d.list G) (fun x => x ∈ G) (fun x => gidx x (d.list G)) (arrs (d.list G) (d.list G))
+    (namesOf (d.list G) G) (fun τ hτ hne => ⟨cF τ hτ hne, arrs_mem _ τ hne _ hτ⟩)
+    (fun x hx _ => namesOf_mem _ x G hx) d (fun τ h => inF τ (gl _ _ h)) []
+  exact ⟨fr.1, fr.2, gnth_idx (Tm.var 0) (Tm.var 0) _ (gr _ _ (self_vars 0)),
+    fun h hh => match namesOf_spec _ h G hh with
+      | ⟨g, hg, he⟩ => by rw [he, gnth_idx (Tm.var 0) g _ (inF g (gr _ _ hg))]; exact hg,
+    cp.1, cp.2, gnth_idx (Tm.var 0) φ _ (inF φ (gl _ _ d.concl_mem))⟩
+
+end FRC.Derivation
+
+/-! inlined: FrcCore/Theme/Syntax.lean -/
+
+/-!
+# The syntax of first-order logic as a condition on the table (29-finitism, 11 December 2026)
+
+`Theme/Derivation.lean` has one category, the expressions (its type `Tm`). This file states the two sorts of first-order logic. "The name names
+an individual term" and "the name names a formula" are conditions on the table alone. A certificate is valid for
+first-order logic when, in addition, its names lie within the table and its lines and hypotheses name formulas. Such a
+certificate derives its lines in the two-sorted calculus, and every derivation of that calculus has one. Two universes
+in which the table passes, each with the datum read as the variable 0, read a name of either sort as one expression
+(`tmT_fixed`, `fmT_fixed`, `validF_fixed`; row 29:C26). No axioms.
+-/
+
+namespace FRC.Derivation
+
+/-- The sorts of the symbols. The binary symbol 0 is the implication; a binary symbol `l ≠ 0` is a relation symbol when
+`rel l`, else a function symbol. A constant `c` is propositional when `prop c`, else an individual constant. -/
+structure Sig where
+  rel : Nat → Bool
+  prop : Nat → Bool
+
+/-- The individual terms: variables, individual constants, function symbols on individual terms. -/
+inductive IsTm (S : Sig) : Tm → Prop where
+  | var (j : Nat) : IsTm S (.var j)
+  | con {c : Nat} : S.prop c = false → IsTm S (.con c)
+  | app {l : Nat} {a b : Tm} : l ≠ 0 → S.rel l = false → IsTm S a → IsTm S b → IsTm S (.app l a b)
+
+/-- The formulas: propositional constants, relation symbols on individual terms, implications, quantifications. -/
+inductive IsFm (S : Sig) : Tm → Prop where
+  | con {c : Nat} : S.prop c = true → IsFm S (.con c)
+  | rel {l : Nat} {a b : Tm} : l ≠ 0 → S.rel l = true → IsTm S a → IsTm S b → IsFm S (.app l a b)
+  | imp {a b : Tm} : IsFm S a → IsFm S b → IsFm S (.app 0 a b)
+  | all {m : Nat} {b : Tm} : IsFm S b → IsFm S (.all m b)
+
+/-- The metavariables of a schema. -/
+def Pat.mvs : Pat → List Nat
+  | .mv k => [k]
+  | .pc _ => []
+  | .papp _ P Q => P.mvs ++ Q.mvs
+
+/-- A propositional schema: metavariables, propositional constants and the implication. -/
+inductive PProp (S : Sig) : Pat → Prop where
+  | mv (k : Nat) : PProp S (.mv k)
+  | pc {c : Nat} : S.prop c = true → PProp S (.pc c)
+  | imp {P Q : Pat} : PProp S P → PProp S Q → PProp S (.papp 0 P Q)
+
+/-- 29:C24 — a formula that is an instance of a propositional schema has a formula for every metavariable. -/
+theorem inst_fm (S : Sig) (σ : Nat → Tm) : ∀ (P : Pat), PProp S P → IsFm S (P.inst σ) → ∀ k, k ∈ P.mvs → IsFm S (σ k) := by
+  intro P hP
+  induction hP with
+  | mv k => intro h k' hk; cases hk with
+    | head => exact h
+    | tail _ h' => exact nomatch h'
+  | pc _ => intro _ k hk; exact nomatch hk
+  | imp _ _ ihP ihQ => intro h k hk; cases h with
+    | rel hne _ _ _ => exact (hne rfl).elim
+    | imp ha hb => exact (gor _ _ hk).elim (ihP ha k) (ihQ hb k)
+
+/-- An instance of a propositional schema with a formula for every metavariable is a formula. -/
+theorem fm_inst (S : Sig) (σ : Nat → Tm) : ∀ (P : Pat), PProp S P → (∀ k, k ∈ P.mvs → IsFm S (σ k)) → IsFm S (P.inst σ) := by
+  intro P hP
+  induction hP with
+  | mv k => intro h; exact h k (List.Mem.head _)
+  | pc hc => intro _; exact IsFm.con hc
+  | imp _ _ ihP ihQ => intro h; exact IsFm.imp (ihP (fun k hk => h k (gl _ _ hk))) (ihQ (fun k hk => h k (gr _ _ hk)))
+
+/-- Freedom of a variable is decided. -/
+theorem free_dec (i : Nat) : ∀ (φ : Tm), Free i φ ∨ ¬ Free i φ
+  | .var j => match Nat.decEq j i with
+    | isTrue h => Or.inl (h ▸ Free.var)
+    | isFalse h => Or.inr (fun hf => by cases hf; exact h rfl)
+  | .con _ => Or.inr (fun hf => nomatch hf)
+  | .app _ a b => match free_dec i a, free_dec i b with
+    | Or.inl ha, _ => Or.inl (Free.appL ha)
+    | _, Or.inl hb => Or.inl (Free.appR hb)
+    | Or.inr ha, Or.inr hb => Or.inr (fun hf => by
+        cases hf with
+        | appL h => exact ha h
+        | appR h => exact hb h)
+  | .all m b => match Nat.decEq m i, free_dec i b with
+    | isTrue h, _ => Or.inr (fun hf => by cases hf with | all hne _ => exact hne h)
+    | isFalse h, Or.inl hb => Or.inl (Free.all h hb)
+    | isFalse _, Or.inr hb => Or.inr (fun hf => by cases hf with | all _ h' => exact hb h')
+
+/-- Where the variable is not free, the substitution changes nothing. -/
+theorem sub_same (i : Nat) (t : Tm) : ∀ {φ φ' : Tm}, Sub i t φ φ' → ¬ Free i φ → φ' = φ := by
+  intro φ φ' h
+  induction h with
+  | hit => intro hn; exact (hn Free.var).elim
+  | same _ => intro _; rfl
+  | app _ _ iha ihb => intro hn; rw [iha (fun h => hn (Free.appL h)), ihb (fun h => hn (Free.appR h))]
+  | all hm _ _ ih => intro hn; rw [ih (fun h => hn (Free.all hm h))]
+
+/-- The substitution of an individual term in an individual term gives an individual term. -/
+theorem sub_tm (S : Sig) (i : Nat) (t : Tm) (ht : IsTm S t) : ∀ {a a' : Tm}, Sub i t a a' → IsTm S a → IsTm S a' := by
+  intro a a' h
+  induction h with
+  | hit => intro _; exact ht
+  | same _ => intro h; exact h
+  | app _ _ iha ihb => intro h; cases h with
+    | app hne hr h1 h2 => exact IsTm.app hne hr (iha h1) (ihb h2)
+  | all _ _ _ _ => intro h; exact nomatch h
+
+/-- The substitution of an individual term in a formula gives a formula. -/
+theorem sub_fm (S : Sig) (i : Nat) (t : Tm) (ht : IsTm S t) : ∀ {φ φ' : Tm}, Sub i t φ φ' → IsFm S φ → IsFm S φ' := by
+  intro φ φ' h
+  induction h with
+  | hit => intro h; exact nomatch h
+  | same _ => intro h; exact h
+  | app sa sb iha ihb => intro h; cases h with
+    | rel hne hr h1 h2 => exact IsFm.rel hne hr (sub_tm S i t ht sa h1) (sub_tm S i t ht sb h2)
+    | imp h1 h2 => exact IsFm.imp (iha h1) (ihb h2)
+  | all _ _ _ ih => intro h; cases h with
+    | all hb => exact IsFm.all (ih hb)
+
+/-- Where the variable is free in an individual term and the result is an individual term, the substituted term is
+an individual term. -/
+theorem sub_tm_tm (S : Sig) (i : Nat) (t : Tm) : ∀ {a a' : Tm}, Sub i t a a' → Free i a → IsTm S a → IsTm S a' → IsTm S t := by
+  intro a a' h
+  induction h with
+  | hit => intro _ _ h'; exact h'
+  | same hn => intro hf _ _; exact (hn hf).elim
+  | app _ _ iha ihb => intro hf h h'; cases h with
+    | app _ _ h1 h2 => cases h' with
+      | app _ _ h1' h2' => cases hf with
+        | appL hf => exact iha hf h1 h1'
+        | appR hf => exact ihb hf h2 h2'
+  | all _ _ _ _ => intro _ h _; exact nomatch h
+
+/-- 29:C24 — where the variable is free in a formula and the result of the substitution is a formula, the substituted
+term is an individual term. -/
+theorem sub_fm_tm (S : Sig) (i : Nat) (t : Tm) : ∀ {φ φ' : Tm}, Sub i t φ φ' → Free i φ → IsFm S φ → IsFm S φ' → IsTm S t := by
+  intro φ φ' h
+  induction h with
+  | hit => intro _ h _; exact nomatch h
+  | same hn => intro hf _ _; exact (hn hf).elim
+  | app sa sb iha ihb => intro hf h h'; cases h with
+    | rel hne _ h1 h2 => cases h' with
+      | rel _ _ h1' h2' => cases hf with
+        | appL hf => exact sub_tm_tm S i t sa hf h1 h1'
+        | appR hf => exact sub_tm_tm S i t sb hf h2 h2'
+      | imp _ _ => exact (hne rfl).elim
+    | imp h1 h2 => cases h' with
+      | rel hne' _ _ _ => exact (hne' rfl).elim
+      | imp h1' h2' => cases hf with
+        | appL hf => exact iha hf h1 h1'
+        | appR hf => exact ihb hf h2 h2'
+  | all _ _ _ ih => intro hf h h'; cases h with
+    | all hb => cases h' with
+      | all hb' => cases hf with
+        | all _ hf => exact ih hf hb hb'
+
+/-! ### The two sorts as conditions on the table -/
+
+/-- The name `n` names an individual term: a condition on the table alone. `IsVar A d n j`: `j` next-variable arrows
+lead from the datum `d` to `n`. -/
+inductive TmT (S : Sig) (A : List Arrow) (d : Nat) : Nat → Prop where
+  | var {n j : Nat} : IsVar A d n j → TmT S A d n
+  | con {c n : Nat} : S.prop c = false → (⟨c, [], n⟩ : Arrow) ∈ A → TmT S A d n
+  | app {l a b n : Nat} : l ≠ 0 → S.rel l = false → (⟨l + 1, [a, b], n⟩ : Arrow) ∈ A → TmT S A d a → TmT S A d b →
+      TmT S A d n
+
+/-- The name `n` names a formula: a condition on the table alone. -/
+inductive FmT (S : Sig) (A : List Arrow) (d : Nat) : Nat → Prop where
+  | con {c n : Nat} : S.prop c = true → (⟨c, [], n⟩ : Arrow) ∈ A → FmT S A d n
+  | rel {l a b n : Nat} : l ≠ 0 → S.rel l = true → (⟨l + 1, [a, b], n⟩ : Arrow) ∈ A → TmT S A d a → TmT S A d b →
+      FmT S A d n
+  | imp {a b n : Nat} : (⟨1, [a, b], n⟩ : Arrow) ∈ A → FmT S A d a → FmT S A d b → FmT S A d n
+  | all {x j b n : Nat} : IsVar A d x j → (⟨0, [x, b], n⟩ : Arrow) ∈ A → FmT S A d b → FmT S A d n
+
+/-- 29:C24 — "the name names an individual term" is certified by positive arrows. -/
+theorem tmT_den (S : Sig) (T : Trace) (U : Universe) (e : Nat → Nat) (hp : Passes T U e) (den : Nat → Tm)
+    (hr : Reads U den) (d : Nat) (hd : den (e d) = .var 0) : ∀ (n : Nat), TmT S T.arrows d n → IsTm S (den (e n)) := by
+  intro n h
+  induction h with
+  | var hv => rw [isVar_den T U e hp den hr d hd _ _ hv]; exact IsTm.var _
+  | con hc hm => rw [hr.con _ _ ((hp.2.2 _ hm).2.2)]; exact IsTm.con hc
+  | app hne hl hm _ _ iha ihb => rw [hr.app _ _ _ _ ((hp.2.2 _ hm).2.2)]; exact IsTm.app hne hl iha ihb
+
+/-- 29:C24 — "the name names a formula" is certified by positive arrows. -/
+theorem fmT_den (S : Sig) (T : Trace) (U : Universe) (e : Nat → Nat) (hp : Passes T U e) (den : Nat → Tm)
+    (hr : Reads U den) (d : Nat) (hd : den (e d) = .var 0) : ∀ (n : Nat), FmT S T.arrows d n → IsFm S (den (e n)) := by
+  intro n h
+  induction h with
+  | con hc hm => rw [hr.con _ _ ((hp.2.2 _ hm).2.2)]; exact IsFm.con hc
+  | rel hne hl hm ha hb =>
+    rw [hr.app _ _ _ _ ((hp.2.2 _ hm).2.2)]
+    exact IsFm.rel hne hl (tmT_den S T U e hp den hr d hd _ ha) (tmT_den S T U e hp den hr d hd _ hb)
+  | imp hm _ _ iha ihb => rw [hr.app 0 _ _ _ ((hp.2.2 _ hm).2.2)]; exact IsFm.imp iha ihb
+  | all hv hm _ ihb =>
+    rw [hr.all _ _ _ ((hp.2.2 _ hm).2.2) _ (isVar_den T U e hp den hr d hd _ _ hv)]; exact IsFm.all ihb
+
+/-- 29:C26 — the record fixes the named individual terms: two universes that form the expressions, each with the
+datum read as `var 0`, give a name that names an individual term one expression. -/
+theorem tmT_fixed (S : Sig) (T : Trace) (U V : Universe) (e f : Nat → Nat) (hu : Passes T U e) (hv : Passes T V f)
+    (u v : Nat → Tm) (ru : Reads U u) (rv : Reads V v) (d : Nat) (du : u (e d) = .var 0) (dv : v (f d) = .var 0) :
+    ∀ (n : Nat), TmT S T.arrows d n → u (e n) = v (f n) := by
+  intro n h
+  induction h with
+  | var a => exact (isVar_den T U e hu u ru d du _ _ a).trans (isVar_den T V f hv v rv d dv _ _ a).symm
+  | con _ a => exact (ru.con _ _ (hu.2.2 _ a).2.2).trans (rv.con _ _ (hv.2.2 _ a).2.2).symm
+  | app _ _ a _ _ l r => rw [ru.app _ _ _ _ (hu.2.2 _ a).2.2, rv.app _ _ _ _ (hv.2.2 _ a).2.2, l, r]
+
+/-- 29:C26 — the record fixes the named formulas, under the same hypotheses. -/
+theorem fmT_fixed (S : Sig) (T : Trace) (U V : Universe) (e f : Nat → Nat) (hu : Passes T U e) (hv : Passes T V f)
+    (u v : Nat → Tm) (ru : Reads U u) (rv : Reads V v) (d : Nat) (du : u (e d) = .var 0) (dv : v (f d) = .var 0) :
+    ∀ (n : Nat), FmT S T.arrows d n → u (e n) = v (f n) := by
+  intro n h
+  induction h with
+  | con _ a => exact (ru.con _ _ (hu.2.2 _ a).2.2).trans (rv.con _ _ (hv.2.2 _ a).2.2).symm
+  | rel _ _ a l r =>
+    rw [ru.app _ _ _ _ (hu.2.2 _ a).2.2, rv.app _ _ _ _ (hv.2.2 _ a).2.2,
+      tmT_fixed S T U V e f hu hv u v ru rv d du dv _ l, tmT_fixed S T U V e f hu hv u v ru rv d du dv _ r]
+  | imp a _ _ l r => rw [ru.app 0 _ _ _ (hu.2.2 _ a).2.2, rv.app 0 _ _ _ (hv.2.2 _ a).2.2, l, r]
+  | all x a _ b =>
+    rw [ru.all _ _ _ (hu.2.2 _ a).2.2 _ (isVar_den T U e hu u ru d du _ _ x),
+      rv.all _ _ _ (hv.2.2 _ a).2.2 _ (isVar_den T V f hv v rv d dv _ _ x), b]
+
+/-! ### The calculus of first-order logic -/
+
+/-- Derivability in the Hilbert calculus of first-order logic over the signature: the hypotheses are formulas, the
+metavariables of a schema take formulas, and the instantiation takes an individual term that is free for the variable. -/
+inductive ProvF (S : Sig) (Ax : List Pat) (Γ : Tm → Prop) : Tm → Prop where
+  | hyp {φ : Tm} : Γ φ → IsFm S φ → ProvF S Ax Γ φ
+  | ax (P : Pat) (σ : Nat → Tm) : P ∈ Ax → (∀ k, k ∈ P.mvs → IsFm S (σ k)) → ProvF S Ax Γ (P.inst σ)
+  | mp {φ ψ : Tm} : ProvF S Ax Γ (timp φ ψ) → ProvF S Ax Γ φ → ProvF S Ax Γ ψ
+  | inst (i : Nat) (t φ φ' : Tm) : IsFm S φ → IsTm S t → Sub i t φ φ' → ProvF S Ax Γ (timp (tall i φ) φ')
+  | dist (i : Nat) (φ ψ : Tm) : IsFm S φ → IsFm S ψ → ¬ Free i φ →
+      ProvF S Ax Γ (timp (tall i (timp φ ψ)) (timp φ (tall i ψ)))
+  | gen (i : Nat) {φ : Tm} : ProvF S Ax Γ φ → ProvF S Ax Γ (tall i φ)
+
+/-- 29:C25 — the calculus derives formulas only, when its schemas are propositional. -/
+theorem provF_fm (S : Sig) (Ax : List Pat) (hAx : ∀ P, P ∈ Ax → PProp S P) (Γ : Tm → Prop) :
+    ∀ {φ : Tm}, ProvF S Ax Γ φ → IsFm S φ := by
+  intro φ h
+  induction h with
+  | hyp _ hf => exact hf
+  | ax P σ hP hσ => exact fm_inst S σ P (hAx P hP) hσ
+  | mp _ _ ih _ => cases ih with
+    | rel hne _ _ _ => exact (hne rfl).elim
+    | imp _ hb => exact hb
+  | inst i t φ φ' hf ht hs => exact IsFm.imp (IsFm.all hf) (sub_fm S i t ht hs hf)
+  | dist i φ ψ hf hg _ => exact IsFm.imp (IsFm.all (IsFm.imp hf hg)) (IsFm.imp hf (IsFm.all hg))
+  | gen i _ ih => exact IsFm.all ih
+
+/-! ### Names within the table -/
+
+/-- The names that a justification cites. A schema assignment is cited on the metavariables of its schema. -/
+def Just.names : Just → List Nat
+  | .hyp => []
+  | .ax P σ => P.mvs.map σ
+  | .mp a c => [a, c]
+  | .inst x _ tn phi phi' q => [x, tn, phi, phi', q]
+  | .dist x _ phi psi pq ap aq r => [x, phi, psi, pq, ap, aq, r]
+  | .gen x _ phi => [x, phi]
+
+/-- The names of a certificate lie within a table of `t` names: the datum, the hypothesis names, the names of the lines
+and the names that the justifications cite. -/
+def Within (t d : Nat) (H : List Nat) (ls : List (Nat × Just)) : Prop :=
+  d < t ∧ (∀ h, h ∈ H → h < t) ∧ ∀ p, p ∈ ls → p.1 < t ∧ ∀ n, n ∈ p.2.names → n < t
+
+/-- 29:C25 — being an instance of a schema reads the assignment on the metavariables of the schema alone. -/
+theorem instT_congr (A : List Arrow) (σ σ' : Nat → Nat) : ∀ (P : Pat) (n : Nat), (∀ k, k ∈ P.mvs → σ k = σ' k) →
+    InstT A σ P n → InstT A σ' P n := by
+  intro P n hk h
+  induction h with
+  | mv k => rw [hk k (List.Mem.head _)]; exact InstT.mv k
+  | pc hm => exact InstT.pc hm
+  | papp hm _ _ ihP ihQ => exact InstT.papp hm (ihP (fun k h => hk k (gl _ _ h))) (ihQ (fun k h => hk k (gr _ _ h)))
+
+/-- A certificate is valid for first-order logic: it is valid, its names lie within the table, and its hypotheses and
+its lines name formulas. A condition on the record alone; an instance cites `P.mvs.map σ` and no other name
+(`instT_congr`). -/
+def ValidF (S : Sig) (Ax : List Pat) (H : List Nat) (A : List Arrow) (d t : Nat) (ls : List (Nat × Just)) : Prop :=
+  Valid Ax H A d [] ls ∧ Within t d H ls ∧ (∀ h, h ∈ H → FmT S A d h) ∧ ∀ p, p ∈ ls → FmT S A d p.1
+
+/-- 29:C26 — the record fixes the content of a certificate that is valid for first-order logic: its hypothesis names
+and its line names name the same formulas in every universe that forms the expressions with the datum read as `var 0`. -/
+theorem validF_fixed (S : Sig) (Ax : List Pat) (T : Trace) (U V : Universe) (e f : Nat → Nat) (hu : Passes T U e)
+    (hv : Passes T V f) (u v : Nat → Tm) (ru : Reads U u) (rv : Reads V v) (d : Nat) (du : u (e d) = .var 0)
+    (dv : v (f d) = .var 0) (H : List Nat) (ls : List (Nat × Just)) (h : ValidF S Ax H T.arrows d T.t ls) :
+    (∀ n, n ∈ H → u (e n) = v (f n)) ∧ ∀ p, p ∈ ls → u (e p.1) = v (f p.1) :=
+  ⟨fun n hn => fmT_fixed S T U V e f hu hv u v ru rv d du dv n (h.2.2.1 n hn),
+    fun p hp => fmT_fixed S T U V e f hu hv u v ru rv d du dv p.1 (h.2.2.2 p hp)⟩
+
+/-- The lines of a valid certificate whose lines name formulas are derivable in first-order logic. -/
+theorem soundF_lines (S : Sig) (Ax : List Pat) (hAx : ∀ P, P ∈ Ax → PProp S P) (T : Trace) (U : Universe)
+    (e : Nat → Nat) (hp : Passes T U e) (den : Nat → Tm) (hr : Reads U den) (d : Nat) (hd : den (e d) = .var 0)
+    (H : List Nat) (Γ : Tm → Prop) (hH : ∀ h, h ∈ H → Γ (den (e h))) :
+    ∀ (ls : List (Nat × Just)) (done : List Nat), (∀ m, m ∈ done → ProvF S Ax Γ (den (e m))) →
+      Valid Ax H T.arrows d done ls → (∀ p, p ∈ ls → FmT S T.arrows d p.1) →
+      ∀ m, m ∈ ls.map (fun p => p.1) → ProvF S Ax Γ (den (e m))
+  | [], _, _, _, _, _, hm => nomatch hm
+  | (n, j) :: ls, done, hdone, hv, hf, m, hm => by
+    have arrow : ∀ x y z, impA x y z ∈ T.arrows → den (e z) = timp (den (e x)) (den (e y)) :=
+      fun x y z h => hr.app 0 (e x) (e y) (e z) (hp.2.2 (impA x y z) h).2.2
+    have var : ∀ x i, IsVar T.arrows d x i → den (e x) = .var i := isVar_den T U e hp den hr d hd
+    have qarrow : ∀ x y z i, IsVar T.arrows d x i → allA x y z ∈ T.arrows → den (e z) = tall i (den (e y)) :=
+      fun x y z i hx h => hr.all (e x) (e y) (e z) (hp.2.2 (allA x y z) h).2.2 i (var x i hx)
+    have fm : IsFm S (den (e n)) := fmT_den S T U e hp den hr d hd n (hf (n, j) (List.Mem.head _))
+    have hn : ProvF S Ax Γ (den (e n)) := by
+      cases j with
+      | hyp => exact ProvF.hyp (hH n hv.1) fm
+      | ax P σ =>
+        rw [instT_den T U e hp den hr σ P n hv.1.2] at fm ⊢
+        exact ProvF.ax P _ hv.1.1 (inst_fm S _ P (hAx P hv.1.1) fm)
+      | mp a c =>
+        have h1 := arrow a n c hv.1.2.2
+        have pc := hdone c hv.1.2.1
+        rw [h1] at pc
+        exact ProvF.mp pc (hdone a hv.1.1)
+      | inst x i tn phi phi' q =>
+        have sub := subT_den T U e hp den hr d hd i tn phi phi' hv.1.2.2.1
+        rw [arrow q phi' n hv.1.2.2.2, qarrow x phi q i hv.1.1 hv.1.2.1] at fm ⊢
+        cases fm with
+        | rel hne _ _ _ => exact (hne rfl).elim
+        | imp h1 h2 => cases h1 with
+          | all hφ => cases free_dec i (den (e phi)) with
+            | inl hfr => exact ProvF.inst i _ _ _ hφ (sub_fm_tm S i _ sub hfr hφ h2) sub
+            | inr hnf =>
+              rw [sub_same i _ sub hnf]
+              exact ProvF.inst i (.var i) _ _ hφ (IsTm.var i) (Sub.same hnf)
+      | dist x i phi psi pq ap aq r =>
+        rw [arrow ap r n hv.1.2.2.2.2.2.2, arrow phi aq r hv.1.2.2.2.2.2.1, qarrow x psi aq i hv.1.1 hv.1.2.2.2.2.1,
+          qarrow x pq ap i hv.1.1 hv.1.2.2.2.1, arrow phi psi pq hv.1.2.2.1] at fm ⊢
+        cases fm with
+        | rel hne _ _ _ => exact (hne rfl).elim
+        | imp h1 _ => cases h1 with
+          | all h3 => cases h3 with
+            | rel hne _ _ _ => exact (hne rfl).elim
+            | imp hφ hψ => exact ProvF.dist i _ _ hφ hψ (noFree_den T U e hp den hr d hd i phi hv.1.2.1)
+      | gen x i phi =>
+        rw [qarrow x phi n i hv.1.1 hv.1.2.2]
+        exact ProvF.gen i (hdone phi hv.1.2.1)
+    have hdone' : ∀ m, m ∈ n :: done → ProvF S Ax Γ (den (e m)) := fun m hm' => by
+      cases hm' with
+      | head => exact hn
+      | tail _ h' => exact hdone m h'
+    cases hm with
+    | head => exact hn
+    | tail _ h' =>
+      exact soundF_lines S Ax hAx T U e hp den hr d hd H Γ hH ls (n :: done) hdone' hv.2
+        (fun p hp' => hf p (List.Mem.tail _ hp')) m h'
+
+theorem mem_map_of {α β : Type} (f : α → β) (x : α) : ∀ (l : List α), x ∈ l → f x ∈ l.map f
+  | _ :: _, .head _ => List.Mem.head _
+  | _ :: l, .tail _ h' => List.Mem.tail _ (mem_map_of f x l h')
+
+/-- 29:C25 — soundness for first-order logic: let a certificate be valid for first-order logic on a table that
+passes in a universe that forms the terms, with the datum read as `var 0`, and let the schemas be propositional. Then
+every line names a formula that first-order logic derives from the formulas that the hypothesis names name. -/
+theorem soundF (S : Sig) (Ax : List Pat) (hAx : ∀ P, P ∈ Ax → PProp S P) (T : Trace) (U : Universe)
+    (e : Nat → Nat) (hp : Passes T U e) (den : Nat → Tm) (hr : Reads U den) (d : Nat) (hd : den (e d) = .var 0)
+    (H : List Nat) (ls : List (Nat × Just)) (hv : ValidF S Ax H T.arrows d T.t ls) :
+    ∀ m, m ∈ ls.map (fun p => p.1) → ProvF S Ax (fun φ => φ ∈ H.map (fun h => den (e h))) (den (e m)) :=
+  soundF_lines S Ax hAx T U e hp den hr d hd H _ (fun h hh => mem_map_of (fun h => den (e h)) h H hh) ls []
+    (fun _ hm => nomatch hm) hv.1 hv.2.2.2
+
+/-! ### Every derivation of first-order logic has a certificate that is valid for first-order logic -/
+
+/-- A derivation of first-order logic as data: the tree of its steps. -/
+inductive DerF (S : Sig) (Ax : List Pat) (Γ : Tm → Prop) : Tm → Type where
+  | hyp {φ : Tm} : Γ φ → IsFm S φ → DerF S Ax Γ φ
+  | ax (P : Pat) (σ : Nat → Tm) : P ∈ Ax → (∀ k, k ∈ P.mvs → IsFm S (σ k)) → DerF S Ax Γ (P.inst σ)
+  | mp {φ ψ : Tm} : DerF S Ax Γ (timp φ ψ) → DerF S Ax Γ φ → DerF S Ax Γ ψ
+  | inst (i : Nat) (t φ φ' : Tm) : IsFm S φ → IsTm S t → Sub i t φ φ' → DerF S Ax Γ (timp (tall i φ) φ')
+  | dist (i : Nat) (φ ψ : Tm) : IsFm S φ → IsFm S ψ → ¬ Free i φ →
+      DerF S Ax Γ (timp (tall i (timp φ ψ)) (timp φ (tall i ψ)))
+  | gen (i : Nat) {φ : Tm} : DerF S Ax Γ φ → DerF S Ax Γ (tall i φ)
+
+/-- The same steps as a derivation of the calculus of `Theme/Derivation.lean`. -/
+def DerF.toDer {S : Sig} {Ax : List Pat} {Γ : Tm → Prop} : ∀ {φ : Tm}, DerF S Ax Γ φ → Der Ax Γ φ
+  | _, .hyp h _ => Der.hyp h
+  | _, .ax P σ h _ => Der.ax P σ h
+  | _, .mp d1 d2 => Der.mp d1.toDer d2.toDer
+  | _, .inst i t a a' _ _ h => Der.inst i t a a' h
+  | _, .dist i a b _ _ h => Der.dist i a b h
+  | _, .gen i d => Der.gen i d.toDer
+/-- 29:C25 — a derivation of first-order logic as data derives its formula. -/
+theorem derF_provF {S : Sig} {Ax : List Pat} {Γ : Tm → Prop} : ∀ {φ : Tm}, DerF S Ax Γ φ → ProvF S Ax Γ φ
+  | _, .hyp h hf => ProvF.hyp h hf
+  | _, .ax P σ h hσ => ProvF.ax P σ h hσ
+  | _, .mp d1 d2 => ProvF.mp (derF_provF d1) (derF_provF d2)
+  | _, .inst i t a a' hf ht h => ProvF.inst i t a a' hf ht h
+  | _, .dist i a b hf hg h => ProvF.dist i a b hf hg h
+  | _, .gen i d => ProvF.gen i (derF_provF d)
+theorem lt_nil (t : Nat) : ∀ n, n ∈ ([] : List Nat) → n < t := fun _ h => nomatch h
+theorem lt_cons {t a : Nat} {l : List Nat} (h : a < t) (hl : ∀ n, n ∈ l → n < t) : ∀ n, n ∈ a :: l → n < t
+  | _, .head _ => h
+  | n, .tail _ h' => hl n h'
+theorem one {α : Type} {x : α} (Q : α → Prop) (h : Q x) : ∀ p, p ∈ [x] → Q p
+  | _, .head _ => h
+  | _, .tail _ h' => nomatch h'
+theorem map_lt (f : Nat → Nat) (t : Nat) : ∀ (l : List Nat), (∀ k, k ∈ l → f k < t) → ∀ n, n ∈ l.map f → n < t
+  | k :: _, hk, _, .head _ => hk k (List.Mem.head _)
+  | _ :: l, hk, n, .tail _ h' => map_lt f t l (fun k' hk' => hk k' (List.Mem.tail _ hk')) n h'
+
+/-- A line of a certificate names a formula, and its names lie within a table of `t` names. -/
+abbrev Good (Sg : Sig) (A : List Arrow) (dn t : Nat) (p : Nat × Just) : Prop :=
+  FmT Sg A dn p.1 ∧ p.1 < t ∧ ∀ n, n ∈ p.2.names → n < t
+
+section FrameF
+variable (Sg : Sig) (S : Tm → Prop) (nm : Tm → Nat) (A : List Arrow)
+  (hS : ∀ τ, S τ → τ ≠ .var 0 → (∀ x, x ∈ argsOf τ → S x) ∧ arrOf nm τ ∈ A)
+include hS
+theorem tmT_of : ∀ (τ : Tm), IsTm Sg τ → S τ → TmT Sg A (nm (.var 0)) (nm τ) := by
+  intro τ h
+  induction h with
+  | var j => intro h; exact TmT.var (isVar_of S nm A hS j h)
+  | con hc => intro h; exact TmT.con hc (fr_con S nm A hS _ h)
+  | app hne hr _ _ iha ihb =>
+    intro h
+    have f := fr_app S nm A hS _ _ _ h
+    exact TmT.app hne hr f.2.2 (iha f.1) (ihb f.2.1)
+theorem fmT_of : ∀ (φ : Tm), IsFm Sg φ → S φ → FmT Sg A (nm (.var 0)) (nm φ) := by
+  intro φ h
+  induction h with
+  | con hc => intro h; exact FmT.con hc (fr_con S nm A hS _ h)
+  | rel hne hr ha hb =>
+    intro h
+    have f := fr_app S nm A hS _ _ _ h
+    exact FmT.rel hne hr f.2.2 (tmT_of Sg S nm A hS _ ha f.1) (tmT_of Sg S nm A hS _ hb f.2.1)
+  | imp _ _ iha ihb =>
+    intro h
+    have f := fr_app S nm A hS 0 _ _ h
+    exact FmT.imp f.2.2 (iha f.1) (ihb f.2.1)
+  | all _ ih =>
+    intro h
+    have f := fr_all S nm A hS _ _ h
+    exact FmT.all (isVar_of S nm A hS _ f.1) f.2.2 (ih f.2.1)
+theorem slot_mem (σ : Nat → Tm) : ∀ (P : Pat), S (P.inst σ) → ∀ k, k ∈ P.mvs → S (σ k)
+  | .mv _, h, _, hk => by
+    cases hk with
+    | head => exact h
+    | tail _ h' => exact nomatch h'
+  | .pc _, _, _, hk => nomatch hk
+  | .papp l P Q, h, k, hk => (gor _ _ hk).elim (slot_mem σ P (fr_app S nm A hS l _ _ h).1 k)
+      (slot_mem σ Q (fr_app S nm A hS l _ _ h).2.1 k)
+
+/-- The certificate of a derivation of first-order logic: every line names a formula, and every name lies within the
+table. -/
+theorem cert_ok (Ax : List Pat) (hAx : ∀ P, P ∈ Ax → PProp Sg P) (Γ : Tm → Prop) (t : Nat) (hlt : ∀ φ, S φ → nm φ < t) :
+    ∀ {φ : Tm} (d : DerF Sg Ax Γ φ), (∀ τ, τ ∈ d.toDer.terms → S τ) →
+      ∀ p, p ∈ d.toDer.cert nm → Good Sg A (nm (.var 0)) t p
+  | φ, .hyp _ hf, hT => one (Good Sg A (nm (.var 0)) t) ⟨fmT_of Sg S nm A hS φ hf (hT φ (List.Mem.head _)), hlt φ (hT φ (List.Mem.head _)), lt_nil t⟩
+  | _, .ax P σ hP hσ, hT => one (Good Sg A (nm (.var 0)) t) ⟨fmT_of Sg S nm A hS _ (fm_inst Sg σ P (hAx P hP) hσ) (hT _ (List.Mem.head _)),
+      hlt _ (hT _ (List.Mem.head _)),
+      map_lt (fun k => nm (σ k)) t P.mvs (fun k hk => hlt _ (slot_mem S nm A hS σ P (hT _ (List.Mem.head _)) k hk))⟩
+  | ψ, @DerF.mp _ _ _ φ _ d1 d2, hT => fun p hp =>
+      (gor _ _ hp).elim (cert_ok Ax hAx Γ t hlt d1 (fun τ h => hT τ (List.Mem.tail _ (gl _ _ h))) p)
+        (fun hp2 => (gor _ _ hp2).elim (cert_ok Ax hAx Γ t hlt d2 (fun τ h => hT τ (List.Mem.tail _ (gr _ _ h))) p)
+          (one (x := (nm ψ, Just.mp (nm φ) (nm (timp φ ψ)))) (Good Sg A (nm (.var 0)) t) ⟨fmT_of Sg S nm A hS ψ
+              (match provF_fm Sg Ax hAx Γ (derF_provF d1) with
+                | .imp _ hb => hb
+                | .rel hne _ _ _ => (hne rfl).elim) (hT ψ (List.Mem.head _)),
+            hlt ψ (hT ψ (List.Mem.head _)),
+            lt_cons (hlt φ (hT φ (List.Mem.tail _ (gr _ _ d2.toDer.concl_mem))))
+              (lt_cons (hlt _ (hT _ (List.Mem.tail _ (gl _ _ d1.toDer.concl_mem)))) (lt_nil t))⟩ p))
+  | _, .inst i tm a a' hf ht hs, hT =>
+      have sL := hT (timp (tall i a) a') (List.Mem.head _)
+      have fa := fr_app S nm A hS 0 _ _ sL
+      have fq := fr_all S nm A hS i a fa.1
+      one (Good Sg A (nm (.var 0)) t) ⟨fmT_of Sg S nm A hS _ (IsFm.imp (IsFm.all hf) (sub_fm Sg i tm ht hs hf)) sL, hlt _ sL,
+        lt_cons (hlt _ fq.1) (lt_cons (hlt _ (hT tm (List.Mem.tail _ (List.Mem.head _)))) (lt_cons (hlt _ fq.2.1)
+          (lt_cons (hlt _ fa.2.1) (lt_cons (hlt _ fa.1) (lt_nil t)))))⟩
+  | _, .dist i a b hf hg _, hT =>
+      have sL := hT (timp (tall i (timp a b)) (timp a (tall i b))) (List.Mem.head _)
+      have f0 := fr_app S nm A hS 0 _ _ sL
+      have fX := fr_all S nm A hS i _ f0.1
+      have fab := fr_app S nm A hS 0 _ _ fX.2.1
+      have fY := fr_app S nm A hS 0 _ _ f0.2.1
+      one (Good Sg A (nm (.var 0)) t) ⟨fmT_of Sg S nm A hS _ (IsFm.imp (IsFm.all (IsFm.imp hf hg)) (IsFm.imp hf (IsFm.all hg))) sL, hlt _ sL,
+        lt_cons (hlt _ fX.1) (lt_cons (hlt _ fab.1) (lt_cons (hlt _ fab.2.1) (lt_cons (hlt _ fX.2.1) (lt_cons (hlt _ f0.1)
+          (lt_cons (hlt _ fY.2.1) (lt_cons (hlt _ f0.2.1) (lt_nil t)))))))⟩
+  | _, @DerF.gen _ _ _ i a d, hT => fun p hp =>
+      have sL := hT (tall i a) (List.Mem.head _)
+      have fq := fr_all S nm A hS i a sL
+      (gor _ _ hp).elim (cert_ok Ax hAx Γ t hlt d (fun τ h => hT τ (List.Mem.tail _ h)) p)
+        (one (x := (nm (tall i a), Just.gen (nm (.var i)) i (nm a))) (Good Sg A (nm (.var 0)) t) ⟨fmT_of Sg S nm A hS _ (IsFm.all (provF_fm Sg Ax hAx Γ (derF_provF d))) sL, hlt _ sL,
+          lt_cons (hlt _ fq.1) (lt_cons (hlt _ fq.2.1) (lt_nil t))⟩ p)
+
+end FrameF
+
+/-- 29:C25 — a derivation of first-order logic from a list `G` of formulas has a certificate that is valid for
+first-order logic: the certificate of `certified`, on the table of the listed terms. Its names lie within the table,
+and its hypotheses and its lines name formulas. -/
+theorem certifiedF (Sg : Sig) (Ax : List Pat) (hAx : ∀ P, P ∈ Ax → PProp Sg P) (G : List Tm)
+    (hG : ∀ g, g ∈ G → IsFm Sg g) (φ : Tm) (d : DerF Sg Ax (fun x => x ∈ G) φ) :
+    ValidF Sg Ax (namesOf (d.toDer.list G) G) (arrs (d.toDer.list G) (d.toDer.list G)) (gidx (.var 0) (d.toDer.list G))
+      (d.toDer.list G).length (d.toDer.cert (fun x => gidx x (d.toDer.list G))) := by
+  have cF : Closed (d.toDer.list G) := closed_app _ _ (closed_subsL _) (closed_vars 0)
+  have inF : ∀ τ, τ ∈ d.toDer.terms ++ G → τ ∈ d.toDer.list G := fun τ h => gl _ _ (mem_subsL τ _ h)
+  have hS : ∀ τ, τ ∈ d.toDer.list G → τ ≠ .var 0 → (∀ x, x ∈ argsOf τ → x ∈ d.toDer.list G) ∧
+      arrOf (fun x => gidx x (d.toDer.list G)) τ ∈ arrs (d.toDer.list G) (d.toDer.list G) :=
+    fun τ hτ hne => ⟨cF τ hτ hne, arrs_mem _ τ hne _ hτ⟩
+  have ck := cert_ok Sg (fun x => x ∈ d.toDer.list G) (fun x => gidx x (d.toDer.list G)) _ hS Ax hAx _
+    (d.toDer.list G).length (fun x hx => gidx_lt x _ hx) d (fun τ h => inF τ (gl _ _ h))
+  exact ⟨(certified Ax G φ d.toDer).2.2.2.2.1,
+    ⟨gidx_lt _ _ (gr _ _ (self_vars 0)),
+      fun h hh => match namesOf_spec _ h G hh with
+        | ⟨g, hg, he⟩ => he ▸ gidx_lt g _ (inF g (gr _ _ hg)),
+      fun p hp => (ck p hp).2⟩,
+    fun h hh => match namesOf_spec _ h G hh with
+      | ⟨g, hg, he⟩ => he ▸ fmT_of Sg (fun x => x ∈ d.toDer.list G) (fun x => gidx x (d.toDer.list G)) _ hS g (hG g hg)
+          (inF g (gr _ _ hg)),
+    fun p hp => (ck p hp).1⟩
+
+end FRC.Derivation
 
 /-! inlined: FrcCore/Theme/Reach.lean -/
 
@@ -14003,6 +16197,123 @@ theorem parity_flips {S : Nat} (hS : p = 4 * S + 1) {x : Shell p} (hx : x ≠ 0)
   rw [hneg]
   exact FRC.Nat.parity_split (n := 2 * S)
     (by rw [FRC.Nat.add_sub_of_le (Nat.le_of_lt x.lt), hS, ← FRC.Nat.mul_assoc])
+
+end Prime
+end Shell
+end FRC
+
+/-! inlined: FrcCore/Theme/Euler.lean -/
+
+/-!
+# FrcCore.Theme.Euler — Euler's criterion on a prime shell, with no generator (the foundation theme)
+
+On the prime shell `p = 2h + 1` a nonzero residue `x` is a square exactly when `x^h = 1` (`euler_criterion`), and a
+nonsquare has `x^h = −1` (`nonsquare_pow_half`). A square has `x^h = 1` by Fermat's theorem. Conversely `X^h − 1` has
+the `h` distinct squares `1², …, h²` as roots, and a further root would be a root too many (`Poly.root_bound_of`).
+The file rests on `Theme/Field.lean` alone, so that a theme below the Kurepa theme can use the criterion
+(48-monster's `Theme/ChargeCycle.lean`; 11 December 2026). The Kurepa theme's `Theme/KurepaEuler.lean` holds the same
+criterion with its own proof. No axioms.
+-/
+
+namespace FRC
+namespace Shell
+namespace Prime
+
+variable {p : Nat} [Pos p]
+
+theorem ofNat_add_ofNat (a b : Nat) : (ofNat a + ofNat b : Shell p) = ofNat (a + b) :=
+  ext (by rw [val_add, val_ofNat, val_ofNat, val_ofNat, FRC.Nat.mod_add_mod _ _ _ Pos.pos,
+    FRC.Nat.add_mod_mod _ _ _ Pos.pos])
+
+/-- The squares `1², …, h²` are distinct on the prime shell `p = 2h + 1`. -/
+theorem half_square_inj (hp : FRC.Nat.isPrime p) {h : Nat} (hh : p = h + h + 1) {i j : Nat} (hi : i < h) (hj : j < h)
+    (e : (ofNat (i + 1) : Shell p) * ofNat (i + 1) = ofNat (j + 1) * ofNat (j + 1)) : i = j := by
+  have hip : i + 1 < p := by
+    rw [hh]; exact Nat.lt_succ_of_le (Nat.le_trans (Nat.succ_le_of_lt hi) (Nat.le_add_left h h))
+  have hjp : j + 1 < p := by
+    rw [hh]; exact Nat.lt_succ_of_le (Nat.le_trans (Nat.succ_le_of_lt hj) (Nat.le_add_left h h))
+  rcases sq_eq_sq hp e with e1 | e1
+  · exact Nat.succ.inj (Poly.Frame.ofNat_inj_lt hip hjp e1)
+  · exfalso
+    have h0 : (ofNat ((i + 1) + (j + 1)) : Shell p) = 0 := by rw [← ofNat_add_ofNat, e1, neg_add]
+    have hlt : (i + 1) + (j + 1) < p := by
+      rw [hh]; exact Nat.lt_succ_of_le (Nat.add_le_add (Nat.succ_le_of_lt hi) (Nat.succ_le_of_lt hj))
+    exact ofNat_ne_zero (Nat.zero_lt_succ _) hlt h0
+
+/-- A nonzero square has the power `h` equal to `1` on the prime shell `p = 2h + 1`. -/
+theorem square_pow_half (hp : FRC.Nat.isPrime p) {h : Nat} (hh : p = h + h + 1) {y : Shell p} (hy : y ≠ 0) :
+    (y * y) ^ h = 1 := by
+  have hf := fermat hp hy
+  have e : p - 1 = h + h := by rw [hh]; rfl
+  rw [e, pow_add] at hf
+  rw [mul_pow]
+  exact hf
+
+/-- The `h` squares, and one further residue. -/
+def halfSeq (h : Nat) (x : Shell p) (i : Nat) : Shell p := if i = h then x else ofNat (i + 1) * ofNat (i + 1)
+
+theorem halfSeq_top (h : Nat) (x : Shell p) : halfSeq h x h = x := ite_eq_left rfl
+
+theorem halfSeq_lt (h : Nat) (x : Shell p) {i : Nat} (hne : i ≠ h) : halfSeq h x i = ofNat (i + 1) * ofNat (i + 1) :=
+  ite_eq_right hne
+
+/-- A residue with `x^h = 1` is one of the squares `1², …, h²`: else `X^h − 1` had `h + 1` roots. -/
+theorem pow_half_square (hp : FRC.Nat.isPrime p) {h : Nat} (hh : p = h + h + 1) {x : Shell p} (hx : x ^ h = 1) :
+    ∃ j, j < h ∧ (ofNat (j + 1) : Shell p) * ofNat (j + 1) = x :=
+  match decExistsLT (fun j => (ofNat (j + 1) : Shell p) * ofNat (j + 1) = x) h with
+  | .isTrue e => e
+  | .isFalse hno => by
+    exfalso
+    have hh0 : 0 < h := by
+      rcases Nat.eq_zero_or_pos h with e | e
+      · exact absurd hp.1 (by rw [hh, e]; decide)
+      · exact e
+    have hdist : ∀ i j, i ≤ h → j ≤ h → halfSeq h x i = halfSeq h x j → i = j := fun i j hi hj e => by
+      by_cases ei : i = h
+      · by_cases ej : j = h
+        · exact ei.trans ej.symm
+        · rw [ei, halfSeq_top, halfSeq_lt h x ej] at e
+          exact absurd ⟨j, Nat.lt_of_le_of_ne hj ej, e.symm⟩ hno
+      · by_cases ej : j = h
+        · rw [ej, halfSeq_top, halfSeq_lt h x ei] at e
+          exact absurd ⟨i, Nat.lt_of_le_of_ne hi ei, e⟩ hno
+        · rw [halfSeq_lt h x ei, halfSeq_lt h x ej] at e
+          exact half_square_inj hp hh (Nat.lt_of_le_of_ne hi ei) (Nat.lt_of_le_of_ne hj ej) e
+    have hroot : ∀ i, i ≤ h → Poly.eval (Poly.xn1 h) h (halfSeq h x i) = 0 := fun i hi => by
+      rw [Poly.eval_xn1 hh0]
+      by_cases ei : i = h
+      · rw [ei, halfSeq_top, hx]; exact add_neg 1
+      · have hip : i + 1 < p := by
+          rw [hh]
+          exact Nat.lt_succ_of_le (Nat.le_trans (Nat.succ_le_of_lt (Nat.lt_of_le_of_ne hi ei)) (Nat.le_add_left h h))
+        rw [halfSeq_lt h x ei, square_pow_half hp hh (ofNat_ne_zero (Nat.zero_lt_succ i) hip)]
+        exact add_neg 1
+    have hz := Poly.root_bound_of (fun h' => mul_eq_zero hp h') h (Poly.xn1 h) (Poly.xn1_bound h) (halfSeq h x)
+      hdist hroot h
+    rw [Poly.xn1_top] at hz
+    exact one_ne_zero hp hz
+
+/-- Euler's criterion on the prime shell `p = 2h + 1`, with no generator: a nonzero residue is a square exactly
+when its power `h` is `1`. -/
+theorem euler_criterion (hp : FRC.Nat.isPrime p) {h : Nat} (hh : p = h + h + 1) {x : Shell p} (hx : x ≠ 0) :
+    x ^ h = 1 ↔ ∃ y : Shell p, y * y = x :=
+  ⟨fun e => match pow_half_square hp hh e with | ⟨j, _, ej⟩ => ⟨ofNat (j + 1), ej⟩,
+   fun ⟨y, e⟩ => by
+    have hy : y ≠ 0 := fun ey => hx (by rw [← e, ey, zero_mul])
+    rw [← e]
+    exact square_pow_half hp hh hy⟩
+
+/-- A nonsquare `ν` has `ν^h = −1` on the prime shell `p = 2h + 1`. -/
+theorem nonsquare_pow_half (hp : FRC.Nat.isPrime p) {h : Nat} (hh : p = h + h + 1) {ν : Shell p}
+    (hν : ¬ ∃ y : Shell p, y * y = ν) : ν ^ h = -1 := by
+  have hν0 : ν ≠ 0 := fun e => hν ⟨0, by rw [e, zero_mul]⟩
+  have hsq : ν ^ h * ν ^ h = 1 := by
+    have e : h + h = p - 1 := by rw [hh]; rfl
+    rw [← pow_add, e]
+    exact fermat hp hν0
+  rcases sq_eq_one hp hsq with e | e
+  · exact absurd ((euler_criterion hp hh hν0).1 e) hν
+  · exact e
 
 end Prime
 end Shell
@@ -35461,7 +37772,7 @@ theorem p00164 : ∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → ∃ g, (g ^ (p
 /-- p00188 — 00:A5. Counting closes by return: the successor $C_q:x\mapsto x{+}1\ (\mathrm{mod}\ q)$ on $q\ge2$ points is one $q$-cycle with no fixed point, so iteration is bounded and cyclic; its interpretation is A2's. -/
 theorem p00188 : ∀ {q : Nat} [FRC.Pos q], (2 : Nat) ≤ q → (∀ (x : FRC.Shell q), x + (1 : FRC.Shell q) ≠ x) ∧ (∀ (x : FRC.Shell q) (k : Nat), FRC.Foundation.succIter x k = x ↔ k % q = (0 : Nat)) ∧ ∀ (x y : FRC.Shell q), ∃ k, k < q ∧ FRC.Foundation.succIter x k = y :=
   @FRC.Foundation.successor_cycle
-/-- p00197 — 20:A4, 00:A4. \textbf{Incompleteness of observation}: every observation is a registration by an embedded part (C4, A13) of cardinality $\p<\sqrt\Om$ (A6, B8): every reading identifies two members (25:D1, 5:C2) --- an incomplete projection, complete only at the whole count. No frame sees more: one translation carries each member to each, one affine map each frame to each (A6, 1:C2). Horizon: Z1, Z9. -/
+/-- p00197 — 20:A4, 00:A4. \textbf{Incompleteness of observation}: every observation is a registration by an embedded part (C4, A13) of cardinality $\p<\sqrt\Om$ (A6, B8): every reading identifies two states (25:D1, 5:C2) --- an incomplete projection, complete only at the whole count. No frame sees more: one translation carries each state to each, one affine map each frame to each (A6, 1:C2). Horizon: Z1, Z9. -/
 theorem p00197 : (∀ {Ω o : Nat} [FRC.Pos Ω], o < Ω → ∀ (ρ : FRC.Shell Ω → Nat), (∀ (x : FRC.Shell Ω), ρ x < o) → ∃ x y, x ≠ y ∧ ρ x = ρ y) ∧ (∀ {Ω o : Nat} [FRC.Pos Ω] (ρ : FRC.Shell Ω → Nat), (∀ (x : FRC.Shell Ω), ρ x < o) → (∀ (x y : FRC.Shell Ω), ρ x = ρ y → x = y) → Ω ≤ o) ∧ ∀ {Ω : Nat} [FRC.Pos Ω] (x y : FRC.Shell Ω), ∃ t, x + t = y ∧ ∀ (t' : FRC.Shell Ω), x + t' = y → t' = t :=
   And.intro @FRC.Foundation.observer_part (And.intro @FRC.Foundation.complete_needs_whole (@FRC.Foundation.translation_torsor))
 /-- p21011 — 21:B2, 32:B2, 00:D2. \textbf{Mass is winding rate} ($E=hf$ an identity, by D7 and 10:D6); masslessness $\Leftrightarrow$ drive-invariance (27:C2). -/
@@ -36256,10 +38567,10 @@ theorem orientation_transport_rule : (∀ {p κ : Nat} [FRC.Pos p] {g : FRC.Shel
 /-- 13:B3 (p13010) — The coincidence that forces the typing: at $\p=13$ the field element $6$ is at once $\eP$, $\piA$ and the reading of $-1/2$, while $\eR\ne\piR$; no map from a bare residue to a real number exists, and the external comparison takes the structural role as part of its input --- roles, not residues, carry external meaning. Witnessed by the two towers reading the same element $6$ as $\eP$ and as $\piA$. -/
 theorem coincidence_forces_typing : FRC.Shell.Frame.quarterTurn (2 : FRC.Shell (13 : Nat)) (3 : Nat) = (5 : FRC.Shell (13 : Nat)) ∧ (2 : FRC.Shell (13 : Nat)) ^ (FRC.Shell.Frame.quarterTurn (2 : FRC.Shell (13 : Nat)) (3 : Nat)).val = (6 : FRC.Shell (13 : Nat)) ∧ FRC.Shell.ofNat (FRC.Shell.Frame.halfPeriod (3 : Nat)) = (6 : FRC.Shell (13 : Nat)) ∧ (2 : FRC.Shell (13 : Nat)) * (6 : FRC.Shell (13 : Nat)) = (-1 : FRC.Shell (13 : Nat)) :=
   @FRC.Epi.coincidence13
-/-- 13:D4 (p13020) — Horizon determination of the readout: for $n\ge n_0(k)=\Theta(k/\log k)$ the readout $\ro(\varepsilon_n)$ lies within one ulp of $\ro(\eR)$, and equals it from the plateau threshold $n_1(k)$, the least $n$ from which the readouts agree, decided through the rounding cell of $\eR$ ($n_1\le n_0+1$ for $k<200$, equality at eight precisions); the binary64 constant is the readout of $\varepsilon_{18}=18!/\dr{18}$, $n=18$ minimal; $\varepsilon_{70}$ fixes $100$ digits. -/
+/-- 13:D4 (p13020) — Plateau thresholds of the readout: for $n\ge n_0(k)=\Theta(k/\log k)$ the readout $\ro(\varepsilon_n)$ lies within one ulp of $\ro(\eR)$, and equals it from the plateau threshold $n_1(k)$, the least $n$ from which the readouts agree, decided through the rounding cell of $\eR$ ($n_1\le n_0+1$ for $k<200$, equality at eight precisions); the binary64 constant is the readout of $\varepsilon_{18}=18!/\dr{18}$, $n=18$ minimal; $\varepsilon_{70}$ fixes $100$ digits. -/
 theorem horizon_determination_readout : FRC.Epi.readoutWithin (18 : Nat) = true ∧ ((List.range (16 : Nat)).all fun k => !FRC.Epi.readoutWithin (k + (2 : Nat))) = true ∧ FRC.Epi.dr (18 : Nat) = (2355301661033953 : Nat) ∧ FRC.Epi.fact (18 : Nat) = (6402373705728000 : Nat) :=
   @FRC.Epi.readout_e_core
-/-- 13:D5 (p13021) — Feasibility selection: the compound chain $(1+1/n)^{n}$ costs $n\asymp2^{k}$ steps for $k$ bits against $n_0(k)=\Theta(k/\log k)$ for the derangement chain ($n=11,18,70$ at $k=24,53,333$); within a horizon $H$ the compound chain realises $O(\log H)$ bits and the factorial chain $\Theta(H\log H)$; under the feasibility principle the derangement representation is the canonical finite definition of $e$. -/
+/-- 13:D5 (p13021) — Feasibility selection: the compound chain $(1+1/n)^{n}$ costs $n\asymp2^{k}$ steps for $k$ bits against $n_0(k)=\Theta(k/\log k)$ for the derangement chain ($n=11,18,70$ at $k=24,53,333$); within a horizon $H$ the compound chain realises $O(\log H)$ bits and the factorial chain $\Theta(H\log H)$; under the feasibility principle the derangement chain is the canonical finite constructor of $e$. -/
 theorem feasibility_selection : ((8 : Nat) * (2 : Nat) ^ (24 : Nat) < FRC.Epi.fact (12 : Nat) ∧ ¬(8 : Nat) * (2 : Nat) ^ (24 : Nat) < FRC.Epi.fact (11 : Nat)) ∧ ((8 : Nat) * (2 : Nat) ^ (53 : Nat) < FRC.Epi.fact (19 : Nat) ∧ ¬(8 : Nat) * (2 : Nat) ^ (53 : Nat) < FRC.Epi.fact (18 : Nat)) ∧ (8 : Nat) * (2 : Nat) ^ (333 : Nat) < FRC.Epi.fact (71 : Nat) ∧ ¬(8 : Nat) * (2 : Nat) ^ (333 : Nat) < FRC.Epi.fact (70 : Nat) :=
   @FRC.Epi.derangement_cost_core
 /-- 13:E3 (p13024) — The arcsin chain $s_n=3\sum_{k\le n}\Cb{k}/((2k+1)16^{k})\in\fQ$ with external completion $\piR=6\arcsin\frac12$ and tail bound $|\piR-s_n|<4^{-n}/(2n+3)$ for $n\ge1$: geometric rate from the same combinatorial atoms as the Wallis pair. -/
@@ -36269,10 +38580,10 @@ theorem arcsin_chain : ((List.range (40 : Nat)).all fun k => FRC.Epi.tailWithin 
 theorem feasibility_hierarchy : ((8 : Nat) * (2 : Nat) ^ (24 : Nat) < FRC.Epi.fact (12 : Nat) ∧ ¬(8 : Nat) * (2 : Nat) ^ (24 : Nat) < FRC.Epi.fact (11 : Nat)) ∧ ((8 : Nat) * (2 : Nat) ^ (53 : Nat) < FRC.Epi.fact (19 : Nat) ∧ ¬(8 : Nat) * (2 : Nat) ^ (53 : Nat) < FRC.Epi.fact (18 : Nat)) ∧ (8 : Nat) * (2 : Nat) ^ (333 : Nat) < FRC.Epi.fact (71 : Nat) ∧ ¬(8 : Nat) * (2 : Nat) ^ (333 : Nat) < FRC.Epi.fact (70 : Nat) :=
   @FRC.Epi.derangement_cost_core
 set_option linter.defProp false in
-/-- 13:F2 (p13028) — The wall identity and the terminal residue of $e$: $\dr{(\p-1)}\equiv\Ku{\p}\pmod\p$ (the odd-prime case of the Mijajlovi\'c--\v Sami congruence, A4), hence $\rep{\varepsilon_{\p-1}}=-(\Ku{\p})^{-1}$ whenever $\p\nmid\Ku{\p}$; existence of the terminal link on a shell is equivalent to $\p\nmid\Ku{\p}$, universal existence over the shells of the totality to the vanishing of Kurepa's certificate (Z1); re-verified in the derangement form for all $121{,}126$ odd primes $\p<1.6\times10^{6}$ with zero failures of either condition. Beyond the wall $n!\equiv0$: $n=\p-1$ is the factorial horizon. -/
+/-- 13:F2 (p13028) — The wall identity and the terminal residue of $e$: $\dr{(\p-1)}\equiv\Ku{\p}\pmod\p$ (the odd-prime case of the Mijajlovi\'c--\v Sami congruence, A4), hence $\rep{\varepsilon_{\p-1}}=-(\Ku{\p})^{-1}$ whenever $\p\nmid\Ku{\p}$; existence of the terminal link on a shell is equivalent to $\p\nmid\Ku{\p}$, universal existence over the shells of the totality to the vanishing of Kurepa's certificate (Z1); re-verified in the derangement form by the package for all $22{,}043$ odd primes $\p<2.5\times10^{5}$ and by the same program run to $1.6\times10^{6}$ ($121{,}126$ odd primes), with zero failures of either condition. Beyond $n=\p-1$, the wall, $n!\equiv0$. -/
 def wall_identity_terminal_residue := @FRC.Epi.terminal13
 set_option linter.defProp false in
-/-- 13:F3 (p13029) — Antiperiodicity: $\dr{(n+\p)}\equiv-\dr{n}\pmod\p$ for every odd prime $\p$ and every $n\ge0$ of the totality, so $\dr{n}\bmod\p$ depends on $n\bmod2\p$; the blind set $Z_0(\p)=\{n<\p:\dr{n}\equiv0\}$ always contains $1$, and Kurepa's hypothesis is $\p-1\notin Z_0(\p)$ for every odd prime $\p$ of the totality. -/
+/-- 13:F3 (p13029) — Antiperiodicity (Miska, 2016, the period $2\p$ of $\dr{n}\bmod\p$; reproved here): $\dr{(n+\p)}\equiv-\dr{n}\pmod\p$ for every odd prime $\p$ and every $n\ge0$ of the totality, so $\dr{n}\bmod\p$ depends on $n\bmod2\p$; the blind set $Z_0(\p)=\{n<\p:\dr{n}\equiv0\}$ always contains $1$, and Kurepa's hypothesis is $\p-1\notin Z_0(\p)$ for every odd prime $\p$ of the totality. -/
 def antiperiodicity := And.intro @FRC.Epi.dr_antiperiodic (@FRC.Epi.dr_succ)
 /-- 13:F4 (p13030) — Series duals at the wall: $\sum_{k<\p}(-1)^{k}/k!\equiv-\Ku{\p}$ and $\sum_{k<\p}1/k!\equiv-A(\p)$, $A(\p)$ the alternating factorial sum; the group law $\exp(1)\exp(-1)=1$ does not survive, $\Ku{\p}A(\p)\equiv3,0,21,28,132,258$ at $\p=7,13,29,101,257,1009$; on $\p=13$ the direct series residue vanishes ($A(13)\equiv0$) while the derangement side survives ($\Ku{13}\equiv10$) --- a second ground for the canonicity of D5. -/
 theorem series_duals_wall : FRC.Epi.kurS (7 : Nat) * FRC.Epi.altS (7 : Nat) = (3 : FRC.Shell (7 : Nat)) ∧ FRC.Epi.kurS (13 : Nat) * FRC.Epi.altS (13 : Nat) = (0 : FRC.Shell (13 : Nat)) ∧ FRC.Epi.altS (13 : Nat) = (0 : FRC.Shell (13 : Nat)) ∧ FRC.Epi.kurS (29 : Nat) * FRC.Epi.altS (29 : Nat) = (21 : FRC.Shell (29 : Nat)) ∧ FRC.Epi.kurS (101 : Nat) * FRC.Epi.altS (101 : Nat) = (28 : FRC.Shell (101 : Nat)) ∧ FRC.Epi.kurS (257 : Nat) * FRC.Epi.altS (257 : Nat) = (132 : FRC.Shell (257 : Nat)) ∧ FRC.Epi.kurS (1009 : Nat) * FRC.Epi.altS (1009 : Nat) = (258 : FRC.Shell (1009 : Nat)) :=
@@ -36292,7 +38603,7 @@ theorem legibility_window_kummer : List.map (fun k => FRC.Epi.readW (k + (1 : Na
 /-- 13:G5 (p13038) — Lucas revivals and self-similarity: beyond the wall $n\ge\p$ is legible for $w$ precisely when every base-$\p$ digit of $n$ is at most $m$ and $\p\nmid n$ (on $\p=13$ the two-digit revivals number $(2\kap)^{2}=36$); on revival scales $\Cb{n}$ factorises digitwise (Lucas, A3); at the first revival $\rep{v_\p}\equiv8$ universally and $v_\p\equiv8+16\p(2q_\p(2)-1)\pmod{\p^{2}}$ by Wolstenholme. -/
 theorem lucas_revivals_self_similarity : FRC.Epi.readV (13 : Nat) = (8 : FRC.Shell (13 : Nat)) ∧ (List.filter (fun n => decide ((13 : Nat) ≤ n) && decide (FRC.Epi.cb n % (13 : Nat) ≠ (0 : Nat)) && decide (n % (13 : Nat) ≠ (0 : Nat))) (List.range (169 : Nat))).length = (36 : Nat) :=
   @FRC.Epi.revivals13
-/-- 13:G6 (p13039) — First-order wall vanishing of the arcsin chain: $\sigma_\p=\sum_{k<m}\Cb{k}/((2k+1)16^{k})\equiv0\pmod\p$ for every prime $\p\ge5$ of the totality, $\sigma_3=1$ the sole exception; proved entirely in finite arithmetic through the key identity $A+B=2L$ (coefficient bookkeeping of the formal antiderivative of $(1-s^{2})^{m}$), Wilson reflection, Lerch's congruence and the binomial transfer $\Cb{k}\equiv(-4)^{k}\binom mk$. Verified for all $428$ odd primes $5\le\p<3000$; the ingredients for $m\le60$, $\p<500$. -/
+/-- 13:G6 (p13039) — First-order wall vanishing of the arcsin chain: $\sigma_\p=\sum_{k<m}\Cb{k}/((2k+1)16^{k})\equiv0\pmod\p$ for every prime $\p\ge5$ of the totality, $\sigma_3=1$ the sole exception; proved entirely in finite arithmetic through the key identity $A+B=2L$ (coefficient bookkeeping of the formal antiderivative of $(1-s^{2})^{m}$), Wilson reflection, Lerch's congruence and the binomial transfer $\Cb{k}\equiv(-4)^{k}\binom mk$; proved in Lean for every prime $\p\ge5$ on Mathlib, the same route. Verified for all $428$ odd primes $5\le\p<3000$; the ingredients for $m\le60$, $\p<500$. -/
 theorem first_order_wall_vanishing : List.filter (fun q => decide ((5 : Nat) ≤ q) && FRC.Epi.isPrimeB q) (List.range (3000 : Nat)) = FRC.Epi.oddPrimesBelow3000 ∧ FRC.Epi.oddPrimesBelow3000.length = (428 : Nat) ∧ (FRC.Epi.oddPrimesBelow3000.all fun p => FRC.Epi.sigmaZero p p) = true ∧ FRC.Epi.sigmaZero (3 : Nat) (3 : Nat) = false :=
   @FRC.Epi.sigma_vanishes_all
 /-- 13:G7 (p13040) — Second and third order at the arcsin wall: $\sigma_\p\equiv0\pmod{\p^{2}}$ is Sun's theorem (A5), re-verified for $5\le\p<300$; the blind-range sum $\sum_{m<k<\p}\Cb{k}/((2k+1)16^{k})\equiv\p E_{\p-3}/3\pmod{\p^{2}}$ (A5), re-verified for $5\le\p<80$; at third order $\sigma_\p/\p^{2}\equiv(-1)^{(\p+1)/2}B_{\p-3}/36\pmod\p$ for all $1227$ primes $5\le\p<10^{4}$, the mod-$\p^{3}$ reading of Sun's Conjecture 5.1 with the Wolstenholme refinement, a theorem for every prime $\p\ge5$ of the totality (A8): Wolstenholme-trivial at orders $\p,\p^{2}$, Bernoulli at $\p^{3}$, the Euler content beyond the wall. -/
@@ -36301,23 +38612,23 @@ theorem second_third_order_arcsin_wall : FRC.Epi.primes5to300.length = (60 : Nat
 /-- 13:G8 (p13041) — The $\p=13$ picture for $\pi$: $\kap=3$, wall at $n=6$; the residue line $\rep{w_n}$, $n=1,\dots,6$, is $4,5,10,9,6,11$ with $\rep{w_6}=11\equiv-2$ the calibration face and $\rep{w_3}=10\equiv-(3^{2})^{-1}$ encoding $13=3^{2}+2^{2}$; empty blind set below the wall, total blindness for $n=7,\dots,12$, first revival $\rep{v_{13}}=8$. -/
 theorem shell_13_picture_pi : List.map (fun k => FRC.Epi.readW (k + (1 : Nat))) (List.range (6 : Nat)) = [(4 : FRC.Shell (13 : Nat)), (5 : FRC.Shell (13 : Nat)), (10 : FRC.Shell (13 : Nat)), (9 : FRC.Shell (13 : Nat)), (6 : FRC.Shell (13 : Nat)), (11 : FRC.Shell (13 : Nat))] ∧ (11 : FRC.Shell (13 : Nat)) = (-2 : FRC.Shell (13 : Nat)) ∧ (10 : FRC.Shell (13 : Nat)) * ((3 : FRC.Shell (13 : Nat)) * (3 : FRC.Shell (13 : Nat))) = (-1 : FRC.Shell (13 : Nat)) ∧ List.map (fun n => decide (FRC.Epi.cb n % (13 : Nat) = (0 : Nat))) (List.range (13 : Nat)) = [false, false, false, false, false, false, false, true, true, true, true, true, true] :=
   @FRC.Epi.residue_line_pi13
-/-- 13:H2 (p13044) — The exact angular carrier of $\pi$: $\chi(-1)=e^{\imR\piR}$ exactly in every shell, for every generator and either chirality, since $-1=\gen^{(\p-1)/2}$ sits at arc fraction one half --- Euler's identity as the half-turn tautology $\gen^{2\kap}=-1$ under the dictionary, with no calibration and no error term. -/
+/-- 13:H2 (p13044) — The exact angular counterpart of $\pi$: $\chi(-1)=e^{\imR\piR}$ exactly in every shell, for every generator and either chirality, since $-1=\gen^{(\p-1)/2}$ sits at arc fraction one half --- Euler's identity as the half-turn tautology $\gen^{2\kap}=-1$ under the dictionary, with no calibration and no error term. -/
 theorem exact_angular_carrier_pi : ∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → g ^ ((2 : Nat) * κ) = (-1 : FRC.Shell p) :=
   @FRC.Ledger.p13044
-/-- 13:H3 (p13045) — Exact calibration of $e$ is impossible: with $\theta=2\piR\lambda(\im)/(\p-1)$ the frame angle of $\eP$, $\theta\ne1$ in every shell ($\theta=1$ would make $\piR$ rational, A2); $\chi(\eP)$ is a root of unity while $e^{\imR}$ is not, so the identification is intrinsically horizon-limited. -/
+/-- 13:H3 (p13045) — Exact calibration of $e$ is impossible: with $\theta=2\piR\lambda(\im)/(\p-1)$ the frame angle of $\eP$, $\theta\ne1$ in every shell ($\theta=1$ would make $\piR$ rational, A2); $\chi(\eP)$ is a root of unity while $e^{\imR}$ is not, so the identification is intrinsically precision-limited. -/
 theorem exact_calibration_impossible : FRC.Epi.shells8009.length = (500 : Nat) ∧ FRC.Epi.shells8009.all FRC.Epi.noCalibration = true :=
   @FRC.Epi.no_exact_calibration
 /-- 13:H4 (p13069) — Calibrated shells at every fixed precision $\varepsilon\le1$: the $\varepsilon$-calibrated shells have asymptotic density $2\varepsilon/\piR$ among the shells $\p\equiv1\pmod4$ (A7), so large enough ranges hold them, $\chi(\eP)$ within $\varepsilon$ of $e^{\imR}$ there; the uniform model reads $N$ shells down to the nearest-hit scale $\piR/(2N)$ \apx. Below $10^{6}$: $260$ shells within $0.01$ against $249$ predicted; the best, $\p=778933$, within $4\times10^{-5}$, decided exactly. -/
 theorem calibrated_shells_fixed_precision : FRC.Epi.isPrimeB (778933 : Nat) = true ∧ (778933 : Nat) % (4 : Nat) = (1 : Nat) ∧ (123966 : Nat) * (123966 : Nat) % (778933 : Nat) = (778932 : Nat) :=
   @FRC.Epi.calibrated_shell_core
 set_option linter.defProp false in
-/-- 13:I1 (p13048) — Emergence of the classical $e$: (i) in every shell with $\p>n_1+|Z_0(\p)|+1$ a non-blind scale in $[n_1,n_1+|Z_0(\p)|]$ reads out $\ro(\eR)$, at binary64 exactly $18!/\dr{18}$; (ii) the frame-internal continuation is the residue line, antiperiodic in its derangement denominators, blind on $Z_0(\p)$, terminating on $-(\Ku{\p})^{-1}$, read out beyond $n_1$ as one dyadic rational; (iii) $\chi(\eP)$ approaches $e^{\imR}$ along the calibrated shells, exact calibration impossible, no pointwise link between the carriers. Composed from D4, F2, F3, F5, H3--H5. -/
+/-- 13:I1 (p13048) — Emergence of the classical $e$: (i) in every shell with $\p>n_1+|Z_0(\p)|+1$ a non-blind scale in $[n_1,n_1+|Z_0(\p)|]$ reads out $\ro(\eR)$, at binary64 exactly $18!/\dr{18}$; (ii) the frame-internal continuation is the residue line, antiperiodic in its derangement denominators, blind on $Z_0(\p)$, terminating on $-(\Ku{\p})^{-1}$, read out beyond $n_1$ as one dyadic rational; (iii) $\chi(\eP)$ approaches $e^{\imR}$ along the calibrated shells, exact calibration impossible, no pointwise link between the counterparts. Composed from D4, F2, F3, F5, H3--H5. -/
 def emergence_classical_e := And.intro @FRC.Epi.readout_e_core (And.intro @FRC.Epi.terminal13 (And.intro @FRC.Epi.dr_antiperiodic (And.intro @FRC.Epi.blind_census (@FRC.Epi.no_exact_calibration))))
 /-- 13:I2 (p13049) — Emergence of the classical $\pi$: (i) the plateau readout of $\fQ$-native chains, at binary64 exactly $M_{10}$, the Wallis pair certifying two-sided enclosures at every scale; (ii) the residue line on $[1,2\kap]$ with the quarter-wall invariant $-(a^{2})^{-1}$, the half-wall terminus $-2$, the second-order Fermat quotient with $\pi$-Wieferich set $\{5,45827\}$, Morley exactness at $\p^{3}$, total blindness beyond the address of $-1$, Lucas revivals, the arcsin wall vanishing to $\p^{2}$ with the Bernoulli third order and the Euler content displaced beyond the wall; (iii) $\chi(-1)=e^{\imR\piR}$ exactly. Composed from E2, E4, G1--G7, H2. -/
 theorem emergence_classical_pi : (List.map (fun k => FRC.Epi.readW (k + (1 : Nat))) (List.range (6 : Nat)) = [(4 : FRC.Shell (13 : Nat)), (5 : FRC.Shell (13 : Nat)), (10 : FRC.Shell (13 : Nat)), (9 : FRC.Shell (13 : Nat)), (6 : FRC.Shell (13 : Nat)), (11 : FRC.Shell (13 : Nat))] ∧ (11 : FRC.Shell (13 : Nat)) = (-2 : FRC.Shell (13 : Nat)) ∧ (10 : FRC.Shell (13 : Nat)) * ((3 : FRC.Shell (13 : Nat)) * (3 : FRC.Shell (13 : Nat))) = (-1 : FRC.Shell (13 : Nat)) ∧ List.map (fun n => decide (FRC.Epi.cb n % (13 : Nat) = (0 : Nat))) (List.range (13 : Nat)) = [false, false, false, false, false, false, false, true, true, true, true, true, true]) ∧ (FRC.Epi.readV (13 : Nat) = (8 : FRC.Shell (13 : Nat)) ∧ (List.filter (fun n => decide ((13 : Nat) ≤ n) && decide (FRC.Epi.cb n % (13 : Nat) ≠ (0 : Nat)) && decide (n % (13 : Nat) ≠ (0 : Nat))) (List.range (169 : Nat))).length = (36 : Nat)) ∧ (List.filter (fun q => decide ((5 : Nat) ≤ q) && FRC.Epi.isPrimeB q) (List.range (3000 : Nat)) = FRC.Epi.oddPrimesBelow3000 ∧ FRC.Epi.oddPrimesBelow3000.length = (428 : Nat) ∧ (FRC.Epi.oddPrimesBelow3000.all fun p => FRC.Epi.sigmaZero p p) = true ∧ FRC.Epi.sigmaZero (3 : Nat) (3 : Nat) = false) ∧ FRC.Epi.primes5to300.length = (60 : Nat) ∧ (FRC.Epi.primes5to300.all fun p => FRC.Epi.sigmaZero p (p * p)) = true :=
   And.intro @FRC.Epi.residue_line_pi13 (And.intro @FRC.Epi.revivals13 (And.intro @FRC.Epi.sigma_vanishes_all (@FRC.Epi.sigma_vanishes_mod_sq)))
 set_option linter.defProp false in
-/-- 13:I3 (p13050) — The duality: $\pi$ is angular-exact and wall-trivial (tautological carrier, terminus the calibration face $-2$, Fermat quotient one order down, two-squares quarter invariant, empty blind set below the wall, geometric $\fQ$-rate, the series law split Bernoulli/Euler across the wall) and $e$ angular-approximate and wall-wild (calibration impossible, terminus the open Kurepa quantity, no quarter invariant, Poisson blind set, factorial $\fQ$-rate, the group law broken at the wall); each constant exact on the axis where the other is approximate: $\pi$ a structural, $e$ a statistical constant of the finite frame. -/
+/-- 13:I3 (p13050) — The duality: $\pi$ is angular-exact and wall-trivial (tautological counterpart, terminus the calibration face $-2$, Fermat quotient one order down, two-squares quarter invariant, empty blind set below the wall, geometric $\fQ$-rate, the series law split Bernoulli/Euler across the wall) and $e$ angular-approximate and wall-wild (calibration impossible, terminus the open Kurepa quantity, no quarter invariant, Poisson blind set, factorial $\fQ$-rate, the group law broken at the wall); each constant exact on the axis where the other is approximate: $\pi$ a structural, $e$ a statistical constant of the finite frame. -/
 def e_pi_duality := And.intro @FRC.Epi.residue_line_pi13 (And.intro @FRC.Epi.terminal13 (And.intro @FRC.Epi.kurepa_alt_values (And.intro @FRC.Epi.blind_census (@FRC.Epi.no_exact_calibration))))
 /-- 13:I4 (p13051) — CRT stability: under the composite lift to $q=\prod\p_i$ the half-wall invariant of $\pi$ glues to $-2$ modulo every $q$, since $2\piA\equiv-1$ holds in every fibre, while the terminal content of $e$, $(-(\Ku{\p_i})^{-1})_i$, varies fibrewise. The two selectors resolve the $\p=13$ coincidence: the same residue $6$ reaches $\piR$ through C4 and $\eR$ through C1. -/
 theorem crt_stability : ∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → FRC.Shell.ofNat ((2 : Nat) * FRC.Shell.Frame.halfPeriod κ) = (-1 : FRC.Shell p) :=
@@ -36338,7 +38649,7 @@ theorem height_run_minimised : List.filter (fun q => decide ((5 : Nat) ≤ q) &&
 theorem universality_duality_corollary : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → FRC.Shell.ofNat ((2 : Nat) * FRC.Shell.Frame.halfPeriod κ) = (-1 : FRC.Shell p)) ∧ List.filter (fun p => FRC.Epi.heightE p == (2 : Nat)) FRC.Epi.shells8009 = [(13 : Nat), (1933 : Nat), (4177 : Nat), (5857 : Nat)] ∧ (FRC.Epi.shells8009.all fun p => decide (FRC.Epi.heightE p * FRC.Epi.heightE p ≤ (4 : Nat) * p)) = true :=
   @FRC.Epi.pin_contrast
 set_option linter.defProp false in
-/-- 13:J6 (p13057) — Two constants, two walls: both attach their full-resolution shell content to sparse-prime problems (Kurepa non-vanishing for $e$, a prescribed Fermat quotient of Wieferich type for $\pi$); for each shell the bounded observer holds an exact finite certificate and holds no uniform certificate across all shells --- per-instance decidability without a uniform bound, the characteristic shape of statements at the arithmetic horizon; Kurepa's hypothesis is not thereby decided; the frequency of the persistence shells is a range reading (G4), their totality not a predicate of the paper. -/
+/-- 13:J6 (p13057) — Two constants, two walls: both attach their full-resolution shell content to sparse-prime problems (Kurepa non-vanishing for $e$, a prescribed Fermat quotient of Wieferich type for $\pi$); for each shell the bounded observer holds an exact finite certificate and holds no uniform certificate across all shells --- per-instance decidability without a uniform bound, the characteristic shape of statements at the wall; Kurepa's hypothesis is not thereby decided; the frequency of the persistence shells is a range reading (G4), their totality not a predicate of the paper. -/
 def two_constants_two_walls := And.intro @FRC.Epi.terminal13 (@FRC.Epi.invariants_13_1093)
 -- end ledger predicates
 
@@ -37475,7 +39786,7 @@ theorem p05009 : (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.FForm) (env : Nat �
 /-- p05010 — 5:B6. Bounded stability, schema form: a $\Delta_0$ sentence $\varphi$ with bound $t(\varphi)$ has $W_N\models\varphi^{*}\iff\N\models\varphi$ for every $N>t(\varphi)$, each instance $\mathrm{St}(\varphi,M)$ a finite conjunction of finite checks; proved for an explicit $\Delta_0$ language with $t(\varphi)$ computed; Goldbach below $20$ has $t=400$ and value true (below $10$, $t=100$, decided by the kernel). -/
 theorem p05010 : (∀ (N : Nat) (φ : FRC.Logic.Form) (env : Nat → Nat), FRC.Logic.boundF env φ < N → FRC.Logic.evalF? N env φ = FRC.Logic.evalF env φ) ∧ (∀ (N : Nat) (env : Nat → Nat) (t : FRC.Logic.Term), FRC.Logic.boundT env t < N → FRC.Logic.evalT? N env t = some (FRC.Logic.evalT env t)) ∧ ∀ (N : Nat), (100 : Nat) < N → FRC.Logic.evalF? N (fun x => (0 : Nat)) (FRC.Logic.goldbach (10 : Nat)) = true :=
   And.intro @FRC.Logic.stable (And.intro @FRC.Logic.evalT_frame (@FRC.Logic.goldbach_ten_stable))
-/-- p05013 — 5:C2, 29:C10. The pigeonhole (O3): an agent with fewer than $s^{K+1}$ records in a frame of $M>s^{K+1}$ formations holds no injective representation of it, so the frame's cardinality is not certifiable from within. Counterparts 25:D1, 00:A4. -/
+/-- p05013 — 5:C2, 29:C10. The pigeonhole (O3): an agent with fewer than $s^{K+1}$ records in a frame of $M>s^{K+1}$ formations holds no injective representation of it: no part mirrors the whole. The cardinality is uncertifiable by C4. Counterparts 25:D1, 00:A4. -/
 theorem p05013 : (∀ (s : Nat), (2 : Nat) ≤ s → ∀ (K : Nat), FRC.Logic.records s K < s ^ (K + (1 : Nat))) ∧ ∀ {N R : Nat}, R < N → ∀ (f : Nat → Nat), (∀ (i : Nat), i < N → f i < R) → (∀ (i j : Nat), i < N → j < N → f i = f j → i = j) → False :=
   And.intro @FRC.Logic.records_lt (@FRC.Logic.no_mirror)
 /-- p05014 — 5:C3. Vanishing certified fraction: at least $c^{L}$ normal-form sentences of length $\le L$, half of each cohort frame truths by completeness, fewer than $s^{K+1}$ certified, so the certified fraction is at most $s^{K+1}/\lfloor c^{L}/2\rfloor$, below $1/N$ as soon as $2s^{K+1}N\le c^{L}$. -/
@@ -37598,39 +39909,87 @@ theorem p25049 : (∀ (p : Nat), (2 : Nat) ≤ p → ∀ (J : Nat), (2 : Nat) ^ 
 /-- p29006 — 29:B4. Declining the license is coherent: the finite initial segment with truncated successor, sum and product has a complete, decidable theory and no injective successor missing $0$; on the cycle of $n$ points the successor act is total, returns to its start after $n$ steps, and makes nothing new: every point is already an image. -/
 theorem p29006 : (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.FForm) (env : Nat → Nat), FRC.Logic.Sat M env φ ∨ FRC.Logic.Sat M env φ.neg) ∧ (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.FForm) (env : Nat → Nat), FRC.Logic.fval M env φ = true ↔ FRC.Logic.Sat M env φ) ∧ (∀ (n : Nat) (S : Nat → Nat), (∀ (x : Nat), x < n → S x < n) → (∀ (x y : Nat), x < n → y < n → S x = S y → x = y) → ∀ (z : Nat), z < n → ¬∀ (x : Nat), x < n → S x ≠ z) ∧ (∀ (n : Nat), (0 : Nat) < n → ∀ (x : Nat), FRC.Formation.cyc n x < n) ∧ (∀ (n : Nat), (0 : Nat) < n → ∀ (x : Nat), x < n → FRC.Logic.iter (FRC.Formation.cyc n) x n = x) ∧ ∀ (n : Nat), (0 : Nat) < n → ∀ (z : Nat), z < n → ∃ x, x < n ∧ FRC.Formation.cyc n x = z :=
   And.intro @FRC.Logic.fin_theory_complete (And.intro @FRC.Logic.fin_theory_decidable (And.intro @FRC.Logic.no_finite_successor (And.intro @FRC.Formation.cyc_lt (And.intro @FRC.Formation.cyc_return (@FRC.Formation.cyc_onto)))))
-/-- p29007 — 29:B6. Lemma innocence (ii): on $[0,n)$ every nonempty subset has a least element, and a property true at $0$ and closed under successor below $n$ holds below $n$: induction is a theorem of every finite frame, for all subsets. -/
+/-- p29007 — 29:B6. Lemma innocence (ii): on $[0,n)$ every nonempty subset has a least element, and a property true at $0$ and closed under successor below $n$ holds below $n$: induction is a theorem of every finite initial segment, for its own successor and for all subsets. -/
 theorem p29007 : (∀ (P : Nat → Bool) (n x : Nat), x < n → P x = true → ∃ y, FRC.Logic.leastBelow P n = some y) ∧ (∀ (P : Nat → Bool) (n x : Nat), FRC.Logic.leastBelow P n = some x → x < n ∧ P x = true ∧ ∀ (y : Nat), y < x → P y = false) ∧ ∀ (n : Nat) (P : Nat → Bool), P (0 : Nat) = true → (∀ (x : Nat), x + (1 : Nat) < n → P x = true → P (x + (1 : Nat)) = true) → ∀ (x : Nat), x < n → P x = true :=
   And.intro @FRC.Logic.leastBelow_some (And.intro @FRC.Logic.leastBelow_spec (@FRC.Formation.finite_induction))
 /-- p29010 — 29:C2. Theorem idleness: a check that passes in any universe passes, read by the identity, in the closed finite universe of its own trace, $t(r)$ objects. A record entails nothing that fails there: no count above $t(r)$, no unbounded supply. The sentence ``the universe of formations is infinite'' is certified by no agent at any capacity. -/
 theorem p29010 : (∀ (T : FRC.Formation.Trace) (U : FRC.Formation.Universe) (e : Nat → Nat), FRC.Formation.Passes T U e → FRC.Formation.Passes T (FRC.Formation.minimal T) fun i => i) ∧ (∀ (T : FRC.Formation.Trace), (FRC.Formation.minimal T).size = T.t) ∧ ∀ (T : FRC.Formation.Trace), (FRC.Formation.minimal T).Closed :=
   And.intro @FRC.Formation.realized (And.intro @FRC.Formation.minimal_size (@FRC.Formation.minimal_closed))
-/-- p29011 — 29:C3. The asymmetry: the check of a trace is decided by exhaustive evaluation of its $t^{2}$ atoms and terminates, and the trace is itself a record of $t^{2}$ symbols, retained when $t^{2}\le K$; bounded structural facts are certifiable, the unbounded supply is not (C2). Cited definitions (not proofs): FRC.Formation.decPasses. -/
+/-- p29011 — 29:C3. The asymmetry: the check of a trace is decided by exhaustive evaluation of its $t^{2}$ atoms and terminates, and the table of the trace is a record of $t^{2}$ symbols under a fixed assignment of names (C20 adds the references); bounded structural facts are certifiable, the unbounded supply is not (C2). Cited definitions (not proofs): FRC.Formation.decPasses. -/
 theorem p29011 : (∀ (T : FRC.Formation.Trace) (i : Nat), (FRC.Formation.record T i).length = i * T.t) ∧ ∀ (T : FRC.Formation.Trace), (FRC.Formation.record T T.t).length = T.t * T.t :=
   And.intro @FRC.Formation.record_length (@FRC.Formation.record_square)
-/-- p29012 — 29:C4. Corollary symmetry, uncertifiability of the bound: a passed check passes after padding by any number $k$ of fresh formations, in a closed realizing universe of exactly $t+k$ objects, so the passing entails no upper bound; with C10, no record fixes the cardinality. -/
+/-- p29012 — 29:C4. Corollary symmetry, uncertifiability of the bound: a passed check passes after padding by any number $k$ of fresh formations, in a closed realizing universe of exactly $t+k$ objects, so the passing entails no upper bound and fixes no cardinality. -/
 theorem p29012 : (∀ (T : FRC.Formation.Trace) (U : FRC.Formation.Universe) (e : Nat → Nat), FRC.Formation.Passes T U e → ∀ (k : Nat), FRC.Formation.Passes T (FRC.Formation.pad U k) e) ∧ ∀ (T : FRC.Formation.Trace) (U : FRC.Formation.Universe) (e : Nat → Nat), FRC.Formation.Passes T U e → ∀ (k : Nat), (FRC.Formation.Passes T (FRC.Formation.pad (FRC.Formation.minimal T) k) fun i => i) ∧ (FRC.Formation.pad (FRC.Formation.minimal T) k).size = T.t + k ∧ (FRC.Formation.pad (FRC.Formation.minimal T) k).Closed :=
   And.intro @FRC.Formation.passes_pad (@FRC.Formation.realization_at_size)
-/-- p29014 — 29:C6. Lemma boundary, Case 1: the disjoint double of a closed universe carries the swap, an automorphism without fixed points, of order two; a condition invariant under the swap has an even number of satisfiers, never exactly one; the check passes in the double. -/
+/-- p29014 — 29:C6. Lemma boundary (i): the disjoint double of a closed universe carries the swap, an automorphism without fixed points, of order two; a condition invariant under the swap has an even number of satisfiers, never exactly one; the check passes in the double. -/
 theorem p29014 : (∀ (U : FRC.Formation.Universe), U.Closed → ∀ (x : Nat), x < (FRC.Formation.double U).size → (FRC.Formation.double U).form (FRC.Formation.swap U x) = match (FRC.Formation.double U).form x with | some y => some (FRC.Formation.swap U y) | none => none) ∧ (∀ (U : FRC.Formation.Universe) (x : Nat), x < (FRC.Formation.double U).size → FRC.Formation.swap U x ≠ x) ∧ (∀ (U : FRC.Formation.Universe) (x : Nat), x < (FRC.Formation.double U).size → FRC.Formation.swap U (FRC.Formation.swap U x) = x) ∧ (∀ (T : FRC.Formation.Trace) (U : FRC.Formation.Universe) (e : Nat → Nat), FRC.Formation.Passes T U e → FRC.Formation.Passes T (FRC.Formation.double U) e) ∧ (∀ (U : FRC.Formation.Universe) (D : Nat → Bool), (∀ (x : Nat), x < (FRC.Formation.double U).size → D (FRC.Formation.swap U x) = D x) → FRC.Logic.count D (FRC.Formation.double U).size = (2 : Nat) * FRC.Logic.count D U.size) ∧ ∀ (U : FRC.Formation.Universe) (D : Nat → Bool), (∀ (x : Nat), x < (FRC.Formation.double U).size → D (FRC.Formation.swap U x) = D x) → FRC.Logic.count D (FRC.Formation.double U).size ≠ (1 : Nat) :=
   And.intro @FRC.Formation.swap_form (And.intro @FRC.Formation.swap_ne (And.intro @FRC.Formation.swap_swap (And.intro @FRC.Formation.passes_double (And.intro @FRC.Formation.invariant_count_even (@FRC.Formation.no_unique_invariant)))))
-/-- p29015 — 29:C7. Lemma boundary, Case 2: the minimal realization holds the trace's objects and nothing else, and a datum the trace never forms has no preimage there: descriptive uniqueness is confined to trace-derived objects, so every presentable object is reachable. -/
+/-- p29015 — 29:C7. Lemma boundary (ii), the minimal realization: it holds the trace's objects and nothing else, and a datum the trace never forms has no preimage there. -/
 theorem p29015 : (∀ (T : FRC.Formation.Trace), (FRC.Formation.minimal T).size = T.t) ∧ ∀ (T : FRC.Formation.Trace) (x : Nat), (∀ (i : Nat), i < T.t → T.atom i x = false) → ∀ (y : Nat), y < T.t → (FRC.Formation.minimal T).form y ≠ some x :=
   And.intro @FRC.Formation.minimal_size (@FRC.Formation.no_preimage_in_minimal)
-/-- p29016 — 29:C8. Proposition illusion (i), (ii): the buffer frame of $\sigma$ seeds and $D$ rounds has $\sigma(D+1)$ formations; every object below level $D$ has a fresh image one level up; $k$ acts from a seed reach level $k$ for $k\le D$. Instance $\sigma=2$, $D=17$: $M=36>2\cdot2^{4}$, $D>2^{4}$. -/
-theorem p29016 : (∀ (σ D x : Nat), x < σ * (D + (1 : Nat)) → x % (D + (1 : Nat)) < D → (FRC.Formation.buffer σ D).form x = some (x + (1 : Nat))) ∧ (∀ (σ D x : Nat), x < σ * (D + (1 : Nat)) → x % (D + (1 : Nat)) < D → x + (1 : Nat) < σ * (D + (1 : Nat)) ∧ (x + (1 : Nat)) % (D + (1 : Nat)) = x % (D + (1 : Nat)) + (1 : Nat)) ∧ (∀ (σ D s : Nat), s < σ → ∀ (k : Nat), k ≤ D → FRC.Formation.chain σ D s k = some (s * (D + (1 : Nat)) + k)) ∧ (∀ (σ D s k : Nat), s < σ → k < D → ∃ x y, FRC.Formation.chain σ D s k = some x ∧ (FRC.Formation.buffer σ D).form x = some y ∧ FRC.Formation.chain σ D s (k + (1 : Nat)) = some y ∧ x < y ∧ y < (FRC.Formation.buffer σ D).size) ∧ (2 : Nat) * (2 : Nat) ^ ((3 : Nat) + (1 : Nat)) < (FRC.Formation.buffer (2 : Nat) (17 : Nat)).size ∧ (2 : Nat) ^ ((3 : Nat) + (1 : Nat)) < (17 : Nat) :=
-  And.intro @FRC.Formation.buffer_forms (And.intro @FRC.Formation.buffer_fresh (And.intro @FRC.Formation.chain_level (And.intro @FRC.Formation.illusion (@FRC.Formation.illusion_instance))))
-/-- p29022 — 29:E2. Certificate conservativity: a $\Delta_0$ sentence takes its standard value in every frame beyond its bound (5:B6); every instance of a schema below the bound is decided by evaluation; induction transfers instance-wise (B6). Derivations through infinitary principles are kept as derivability facts: a reading. -/
+/-- p29016 — 29:C8. Proposition horizon, the frame of the first kind: the buffer frame of $\sigma$ seeds and $D$ rounds has $\sigma(D+1)$ formations; every object below level $D$ has a fresh image one level up; $k$ acts from a seed reach level $k$ for $k\le D$. -/
+theorem p29016 : (∀ (σ D x : Nat), x < σ * (D + (1 : Nat)) → x % (D + (1 : Nat)) < D → (FRC.Formation.buffer σ D).form x = some (x + (1 : Nat))) ∧ (∀ (σ D x : Nat), x < σ * (D + (1 : Nat)) → x % (D + (1 : Nat)) < D → x + (1 : Nat) < σ * (D + (1 : Nat)) ∧ (x + (1 : Nat)) % (D + (1 : Nat)) = x % (D + (1 : Nat)) + (1 : Nat)) ∧ (∀ (σ D s : Nat), s < σ → ∀ (k : Nat), k ≤ D → FRC.Formation.chain σ D s k = some (s * (D + (1 : Nat)) + k)) ∧ ∀ (σ D s k : Nat), s < σ → k < D → ∃ x y, FRC.Formation.chain σ D s k = some x ∧ (FRC.Formation.buffer σ D).form x = some y ∧ FRC.Formation.chain σ D s (k + (1 : Nat)) = some y ∧ x < y ∧ y < (FRC.Formation.buffer σ D).size :=
+  And.intro @FRC.Formation.buffer_forms (And.intro @FRC.Formation.buffer_fresh (And.intro @FRC.Formation.chain_level (@FRC.Formation.illusion)))
+/-- p29022 — 29:E2. Certificate conservativity: a $\Delta_0$ sentence takes its standard value in every frame that contains the values of its evaluation (counterpart 5:B6). The condition is on the evaluation and not on the parameters of the instance. Induction on a finite initial segment transfers instance-wise (B6). -/
 theorem p29022 : (∀ (N : Nat) (φ : FRC.Logic.Form) (env : Nat → Nat), FRC.Logic.boundF env φ < N → FRC.Logic.evalF? N env φ = FRC.Logic.evalF env φ) ∧ (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.FForm) (env : Nat → Nat), FRC.Logic.fval M env φ = true ↔ FRC.Logic.Sat M env φ) ∧ (∀ (n : Nat) (P : Nat → Bool), P (0 : Nat) = true → (∀ (x : Nat), x + (1 : Nat) < n → P x = true → P (x + (1 : Nat)) = true) → ∀ (x : Nat), x < n → P x = true) ∧ ∀ (P : Nat → Bool) (n x : Nat), FRC.Logic.leastBelow P n = some x → x < n ∧ P x = true ∧ ∀ (y : Nat), y < x → P y = false :=
   And.intro @FRC.Logic.stable (And.intro @FRC.Logic.fin_theory_decidable (And.intro @FRC.Formation.finite_induction (@FRC.Logic.leastBelow_spec)))
 /-- p29024 — 29:E4. Effective determinacy on a finite frame: subsets and relations are finitely many, and the full second-order theory is decided by exhaustive evaluation over them. The finite direction of 5:D8. -/
 theorem p29024 : (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), FRC.Logic.sval2 M env senv renv φ = true ↔ FRC.Logic.Sat2 M env senv renv φ) ∧ (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), FRC.Logic.Sat2 M env senv renv φ ∨ FRC.Logic.Sat2 M env senv renv φ.neg) ∧ ∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), ¬(FRC.Logic.Sat2 M env senv renv φ ∧ FRC.Logic.Sat2 M env senv renv φ.neg) :=
   And.intro @FRC.Logic.so_theory_decidable (And.intro @FRC.Logic.so_theory_complete (@FRC.Logic.so_theory_consistent))
-/-- p29026 — 29:X1. \textbf{``One can always continue''} is derived, not posited: in a buffered finite frame every act on a reachable object succeeds and no enumeration below the horizon is exhausted (C8), while no check witnesses an end (C6, C7). Rests on C2, C6--C8. -/
-theorem p29026 : (∀ (σ D s k : Nat), s < σ → k < D → ∃ x y, FRC.Formation.chain σ D s k = some x ∧ (FRC.Formation.buffer σ D).form x = some y ∧ FRC.Formation.chain σ D s (k + (1 : Nat)) = some y ∧ x < y ∧ y < (FRC.Formation.buffer σ D).size) ∧ (∀ (U : FRC.Formation.Universe) (D : Nat → Bool), (∀ (x : Nat), x < (FRC.Formation.double U).size → D (FRC.Formation.swap U x) = D x) → FRC.Logic.count D (FRC.Formation.double U).size ≠ (1 : Nat)) ∧ ∀ (T : FRC.Formation.Trace) (x : Nat), (∀ (i : Nat), i < T.t → T.atom i x = false) → ∀ (y : Nat), y < T.t → (FRC.Formation.minimal T).form y ≠ some x :=
-  And.intro @FRC.Formation.illusion (And.intro @FRC.Formation.no_unique_invariant (@FRC.Formation.no_preimage_in_minimal))
-/-- p29027 — 29:X2. \textbf{The finite ontology loses no proof practice:} induction is a theorem of every finite frame (B6) and every executed verification is a bounded instance (E2). Rests on B6, E2. -/
+/-- p29026 — 29:X1. \textbf{No act on a presented stage fails:} in a buffer frame of $D\ge s^{K+1}$ rounds an agent whose records present one object each presents fewer than $s^{K+1}$ stages of the chain from a seed (C11), and the act on each presented stage yields a fresh object one level up (C8). Rests on C8, C11. -/
+theorem p29026 : (∀ (s : Nat), (2 : Nat) ≤ s → ∀ (K σ D sd n : Nat), s ^ (K + (1 : Nat)) ≤ D → sd < σ → ∀ (code : Nat → Nat), (∀ (i : Nat), i < n → code i < FRC.Logic.records s K) → (∀ (i j : Nat), i < n → j < n → code i = code j → i = j) → n < D ∧ ∀ (k : Nat), k < n → ∃ x y, FRC.Formation.chain σ D sd k = some x ∧ (FRC.Formation.buffer σ D).form x = some y ∧ FRC.Formation.chain σ D sd (k + (1 : Nat)) = some y ∧ x < y ∧ y < (FRC.Formation.buffer σ D).size) ∧ ∀ (s : Nat), (2 : Nat) ≤ s → ∀ (K n : Nat) (code : Nat → Nat), (∀ (i : Nat), i < n → code i < FRC.Logic.records s K) → (∀ (i j : Nat), i < n → j < n → code i = code j → i = j) → n < s ^ (K + (1 : Nat)) :=
+  And.intro @FRC.Formation.presented_acts_succeed (@FRC.Formation.reach_lt)
+/-- p29027 — 29:X2. \textbf{The finite ontology keeps the proof practice of bounded instances:} induction is a theorem of every finite initial segment (B6), and a bounded sentence keeps its standard value in every frame that contains the values of its evaluation (E2). Rests on B6, E2. -/
 theorem p29027 : (∀ (n : Nat) (P : Nat → Bool), P (0 : Nat) = true → (∀ (x : Nat), x + (1 : Nat) < n → P x = true → P (x + (1 : Nat)) = true) → ∀ (x : Nat), x < n → P x = true) ∧ ∀ (N : Nat) (φ : FRC.Logic.Form) (env : Nat → Nat), FRC.Logic.boundF env φ < N → FRC.Logic.evalF? N env φ = FRC.Logic.evalF env φ :=
   And.intro @FRC.Formation.finite_induction (@FRC.Logic.stable)
+/-- p29041 — 29:C11. Lemma reach: a record presents one object at most, so an agent of capacity $K$ presents fewer than $s^{K+1}$ objects, whatever the number of steps of its history. The stages of a shortest sequence of acts are pairwise distinct, so every presented object results from fewer than $s^{K+1}$ acts on a datum. Rests on C1, C10. -/
+theorem p29041 : (∀ (s : Nat), (2 : Nat) ≤ s → ∀ (K n : Nat) (code : Nat → Nat), (∀ (i : Nat), i < n → code i < FRC.Logic.records s K) → (∀ (i j : Nat), i < n → j < n → code i = code j → i = j) → n < s ^ (K + (1 : Nat))) ∧ (∀ (f : Nat → Nat) (x₀ n : Nat), (∀ (k : Nat), k < n → FRC.Logic.iter f x₀ k ≠ FRC.Logic.iter f x₀ n) → ∀ (i j : Nat), i < j → j ≤ n → FRC.Logic.iter f x₀ i ≠ FRC.Logic.iter f x₀ j) ∧ ∀ (s : Nat), (2 : Nat) ≤ s → ∀ (K : Nat) (f : Nat → Nat) (x₀ n : Nat), (∀ (k : Nat), k < n → FRC.Logic.iter f x₀ k ≠ FRC.Logic.iter f x₀ n) → ∀ (code : Nat → Nat), (∀ (i : Nat), i < n + (1 : Nat) → code (FRC.Logic.iter f x₀ i) < FRC.Logic.records s K) → (∀ (i j : Nat), i < n + (1 : Nat) → j < n + (1 : Nat) → code (FRC.Logic.iter f x₀ i) = code (FRC.Logic.iter f x₀ j) → FRC.Logic.iter f x₀ i = FRC.Logic.iter f x₀ j) → n + (1 : Nat) < s ^ (K + (1 : Nat)) :=
+  And.intro @FRC.Formation.reach_lt (And.intro @FRC.Formation.shortest_distinct (@FRC.Formation.provenance_lt))
+/-- p29043 — 29:C13. Lemma boundary (ii), (iii): a description with exactly one satisfier in every realization has a trace object as its satisfier in the minimal realization. The record determines it at that object exactly when it holds of the object's reading in every realization. ``The formation image of $v$'' is determined for an asserted formation of $v$. Rests on C2, C7, C12. -/
+theorem p29043 : (∀ (T : FRC.Formation.Trace) (D : FRC.Formation.Universe → (Nat → Nat) → Nat → Prop) (U₀ : FRC.Formation.Universe) (e₀ : Nat → Nat), FRC.Formation.Passes T U₀ e₀ → FRC.Formation.EntailsUnique T D → ∃ i, i < T.t ∧ D (FRC.Formation.minimal T) (fun i => i) i ∧ ∀ (y : Nat), y < T.t → D (FRC.Formation.minimal T) (fun i => i) y → y = i) ∧ (∀ (T : FRC.Formation.Trace) (D : FRC.Formation.Universe → (Nat → Nat) → Nat → Prop), FRC.Formation.EntailsUnique T D → ∀ (i : Nat), i < T.t → (FRC.Formation.Determines T D i ↔ ∀ (U : FRC.Formation.Universe) (e : Nat → Nat), FRC.Formation.Passes T U e → D U e (e i))) ∧ (∀ (T : FRC.Formation.Trace) (D : FRC.Formation.Universe → (Nat → Nat) → Nat → Prop) (U₀ : FRC.Formation.Universe) (e₀ : Nat → Nat), FRC.Formation.Passes T U₀ e₀ → ∀ (i j : Nat), FRC.Formation.Determines T D i → FRC.Formation.Determines T D j → i = j) ∧ ∀ (T : FRC.Formation.Trace) (j i : Nat), j < T.t → i < T.t → T.atom j i = true → FRC.Formation.Determines T (fun U e x => U.form (e j) = some x) i :=
+  And.intro @FRC.Formation.unique_in_minimal (And.intro @FRC.Formation.determines_iff (And.intro @FRC.Formation.determines_unique (@FRC.Formation.image_determined)))
+/-- p29044 — 29:C14. Lemma boundary (iv): ``the isolated object if there is exactly one, and otherwise the datum'' has exactly one satisfier in every finite universe that holds the datum. It denotes the datum where the datum is alone and, in a chain of depth $d\ge1$ with one further object, that object. The datum's record does not determine it. Rests on C12. -/
+theorem p29044 : (∀ (U : FRC.Formation.Universe) (e : Nat → Nat), e (0 : Nat) < U.size → ∃ x, x < U.size ∧ FRC.Formation.isoOrDatum U e x ∧ ∀ (y : Nat), y < U.size → FRC.Formation.isoOrDatum U e y → y = x) ∧ FRC.Formation.EntailsUnique FRC.Formation.datumTrace FRC.Formation.isoOrDatum ∧ FRC.Formation.isoOrDatum (FRC.Formation.minimal FRC.Formation.datumTrace) (fun i => i) (0 : Nat) ∧ (∀ (D : Nat), (1 : Nat) ≤ D → FRC.Formation.isoOrDatum (FRC.Formation.spur D) (fun x => (0 : Nat)) (D + (1 : Nat)) ∧ D + (1 : Nat) ≠ (0 : Nat) ∧ FRC.Formation.Passes FRC.Formation.datumTrace (FRC.Formation.spur D) fun x => (0 : Nat)) ∧ (∀ (D y : Nat), (FRC.Formation.spur D).form y ≠ some (D + (1 : Nat))) ∧ ¬∃ i, FRC.Formation.Determines FRC.Formation.datumTrace FRC.Formation.isoOrDatum i :=
+  And.intro @FRC.Formation.isoOrDatum_unique (And.intro @FRC.Formation.isoOrDatum_entailed (And.intro @FRC.Formation.isoOrDatum_minimal (And.intro @FRC.Formation.isoOrDatum_spur (And.intro @FRC.Formation.spur_no_image (@FRC.Formation.isoOrDatum_not_determined)))))
+/-- p29045 — 29:C15. Proposition horizon (iii): an injective map of a region of one frame into another that preserves the formation arrows of the region in both directions gives every check read into the region one outcome in both frames. A frame with its extension by fresh objects is such a pair, and so are two cyclic frames on one arc. Rests on C4, C11, C12. -/
+theorem p29045 : (∀ (T : FRC.Formation.Trace) (U V : FRC.Formation.Universe) (A : Nat → Prop) (φ e : Nat → Nat), (∀ (i : Nat), i < T.t → A (e i)) → (∀ (x : Nat), A x → x < U.size) → (∀ (x : Nat), A x → φ x < V.size) → (∀ (x y : Nat), A x → A y → φ x = φ y → x = y) → (∀ (x y : Nat), A x → A y → (U.form x = some y ↔ V.form (φ x) = some (φ y))) → (FRC.Formation.Passes T U e ↔ FRC.Formation.Passes T V fun i => φ (e i))) ∧ (∀ (T : FRC.Formation.Trace) (U : FRC.Formation.Universe) (k : Nat) (e : Nat → Nat), (∀ (i : Nat), i < T.t → e i < U.size) → (FRC.Formation.Passes T U e ↔ FRC.Formation.Passes T (FRC.Formation.pad U k) e)) ∧ (∀ (T : FRC.Formation.Trace) (U V : FRC.Formation.Universe) (n : Nat), FRC.Formation.Arc U n → FRC.Formation.Arc V n → ∀ (e : Nat → Nat), (∀ (i : Nat), i < T.t → e i < n) → (FRC.Formation.Passes T U e ↔ FRC.Formation.Passes T V e)) ∧ (∀ (M n : Nat), n < M → FRC.Formation.Arc (FRC.Formation.cycle M) n) ∧ ∀ (D n : Nat), n ≤ D + (1 : Nat) → FRC.Formation.Arc (FRC.Formation.buffer (1 : Nat) D) n :=
+  And.intro @FRC.Formation.passes_region (And.intro @FRC.Formation.passes_pad_iff (And.intro @FRC.Formation.arc_agree (And.intro @FRC.Formation.cycle_arc (@FRC.Formation.chain_arc))))
+/-- p29046 — 29:C16. The cyclic frame: every formation act succeeds. On a cyclic frame of at least $s^{K+1}$ formations the stages that an agent of capacity $K$ with one datum presents are pairwise distinct objects, and the act on the last yields an object that the agent does not present. Rests on B4, C11. -/
+theorem p29046 : (∀ (M : Nat), (0 : Nat) < M → ∀ (x : Nat), ∃ y, (FRC.Formation.cycle M).form x = some y ∧ y < (FRC.Formation.cycle M).size) ∧ (∀ (M n : Nat), n ≤ M → ∀ (i j : Nat), i < n → j < n → i % M = j % M → i = j) ∧ ∀ (s : Nat), (2 : Nat) ≤ s → ∀ (K n M : Nat), s ^ (K + (1 : Nat)) ≤ M → ∀ (code : Nat → Nat), (∀ (i : Nat), i < n → code (FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) i) < FRC.Logic.records s K) → (∀ (i j : Nat), i < n → j < n → code (FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) i) = code (FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) j) → FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) i = FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) j) → n < s ^ (K + (1 : Nat)) ∧ ∀ (i j : Nat), i < n + (1 : Nat) → j < n + (1 : Nat) → FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) i = FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) j → i = j :=
+  And.intro @FRC.Formation.cycle_total (And.intro @FRC.Formation.no_return (@FRC.Formation.cycle_no_return))
+/-- p29058 — 29:C17. Proposition history: let the records of an agent present objects of a finite frame, and choose one record for each presented object. The universe of the presented objects has one object per record, fewer than $s^{K+1}$, whatever the size of the frame. Every check read into the presented objects has there, through the chosen records, its outcome in the frame. Rests on C11, C15. -/
+theorem p29058 : (∀ (U : FRC.Formation.Universe) (s : Nat), (2 : Nat) ≤ s → ∀ (K : Nat) (A : Nat → Bool) (code : Nat → Nat) (dec : Nat → Option Nat), (FRC.Formation.presented U s K A code dec).size < s ^ (K + (1 : Nat))) ∧ ∀ (U : FRC.Formation.Universe) (s K : Nat) (A : Nat → Bool) (code : Nat → Nat) (dec : Nat → Option Nat), (∀ (x : Nat), A x = true → x < U.size) → (∀ (x : Nat), A x = true → code x < FRC.Logic.records s K) → (∀ (x : Nat), A x = true → dec (code x) = some x) → ∀ (T : FRC.Formation.Trace) (e : Nat → Nat), (∀ (i : Nat), i < T.t → A (e i) = true) → (FRC.Formation.Passes T U e ↔ FRC.Formation.Passes T (FRC.Formation.presented U s K A code dec) fun i => code (e i)) :=
+  And.intro @FRC.Formation.presented_size_lt (@FRC.Formation.history_realized)
+/-- p29059 — 29:C18. Proposition horizon (iv), fixed readings: for one list of distinct named objects in each of two universes, every formation table on the list has one outcome in both universes exactly when the formation arrows between the named objects agree. Rests on C1. -/
+theorem p29059 : ∀ (U V : FRC.Formation.Universe) (t : Nat) (e e' : Nat → Nat), (∀ (i : Nat), i < t → e i < U.size) → (∀ (i : Nat), i < t → e' i < V.size) → (∀ (i j : Nat), i < t → j < t → e i = e j → i = j) → (∀ (i j : Nat), i < t → j < t → e' i = e' j → i = j) → ((∀ (atom : Nat → Nat → Bool), FRC.Formation.Passes { t := t, atom := atom } U e ↔ FRC.Formation.Passes { t := t, atom := atom } V e') ↔ ∀ (i j : Nat), i < t → j < t → (U.form (e i) = some (e j) ↔ V.form (e' i) = some (e' j))) :=
+  @FRC.Formation.tables_agree_iff
+/-- p29060 — 29:B8. Lemma count: on $n$ objects the iteration of a map returns to an earlier stage within $n$ steps. In a closed universe of $M$ objects, $M$ successive acts that succeed reach an earlier stage, and pairwise distinct stages number at most $M$: a sequence of acts that each reach a new formation has fewer than $M$ acts. Counterpart 5:E5. -/
+theorem p29060 : (∀ (f : Nat → Nat) (n : Nat), (∀ (y : Nat), y < n → f y < n) → ∀ (x : Nat), x < n → ∃ i j, i < j ∧ j ≤ n ∧ FRC.Logic.iter f x i = FRC.Logic.iter f x j) ∧ (∀ (U : FRC.Formation.Universe), U.Closed → ∀ (st : Nat → Nat), st (0 : Nat) < U.size → (∀ (i : Nat), i < U.size → U.form (st i) = some (st (i + (1 : Nat)))) → ∃ i j, i < j ∧ j ≤ U.size ∧ st i = st j) ∧ ∀ (U : FRC.Formation.Universe), U.Closed → ∀ (st : Nat → Nat), st (0 : Nat) < U.size → ∀ (n : Nat), (∀ (i : Nat), i < n → U.form (st i) = some (st (i + (1 : Nat)))) → (∀ (i j : Nat), i < j → j ≤ n → st i ≠ st j) → n < U.size :=
+  And.intro @FRC.Logic.repeat_below (And.intro @FRC.Formation.stages_repeat (@FRC.Formation.distinct_stages_lt))
+/-- p29063 — 29:C19. Corollary symmetry, the sizes: a check on $t$ distinct objects that passes in some universe passes in no universe of fewer than $t$ objects, because its reading is injective, and it is realized at every size $t+k$ (C4). The strongest lower bound that its passing entails is $t$, and it entails no upper bound. Rests on C4, C10. -/
+theorem p29063 : (∀ (T : FRC.Formation.Trace) (U : FRC.Formation.Universe) (e : Nat → Nat), FRC.Formation.Passes T U e → T.t ≤ U.size) ∧ ∀ (T : FRC.Formation.Trace) (U : FRC.Formation.Universe) (e : Nat → Nat), FRC.Formation.Passes T U e → ∀ (k : Nat), (FRC.Formation.Passes T (FRC.Formation.pad (FRC.Formation.minimal T) k) fun i => i) ∧ (FRC.Formation.pad (FRC.Formation.minimal T) k).size = T.t + k ∧ (FRC.Formation.pad (FRC.Formation.minimal T) k).Closed :=
+  And.intro @FRC.Formation.passes_size_ge (@FRC.Formation.realization_at_size)
+/-- p29064 — 29:C20. Corollary asymmetry, the certificate that stands alone: with one fixed width $\ell$ of the references, the table of a check on $t$ objects with one reference for each object has $t^{2}+t\ell$ symbols, and it determines the number of its names, the table and the references. Distinct sentences then have distinct records (C1), which the table alone does not give. At two widths two claims can have one string (python control). Rests on C3. -/
+theorem p29064 : (∀ (T : FRC.Formation.Trace) (ref : Nat → List Bool) (ℓ : Nat), (∀ (i : Nat), i < T.t → (ref i).length = ℓ) → (FRC.Formation.certificate T ref).length = T.t * T.t + T.t * ℓ) ∧ (∀ (t : Nat) (a a' : Nat → Nat → Bool) (ref ref' : Nat → List Bool) (ℓ : Nat), (∀ (i : Nat), i < t → (ref i).length = ℓ) → (∀ (i : Nat), i < t → (ref' i).length = ℓ) → FRC.Formation.certificate { t := t, atom := a } ref = FRC.Formation.certificate { t := t, atom := a' } ref' → (∀ (i j : Nat), i < t → j < t → a i j = a' i j) ∧ ∀ (i : Nat), i < t → ref i = ref' i) ∧ ∀ (t t' : Nat) (a a' : Nat → Nat → Bool) (ref ref' : Nat → List Bool) (ℓ : Nat), (∀ (i : Nat), i < t → (ref i).length = ℓ) → (∀ (i : Nat), i < t' → (ref' i).length = ℓ) → FRC.Formation.certificate { t := t, atom := a } ref = FRC.Formation.certificate { t := t', atom := a' } ref' → t = t' :=
+  And.intro @FRC.Formation.certificate_length (And.intro @FRC.Formation.certificate_determines (@FRC.Formation.certificate_names))
+/-- p29065 — 29:C21. Proposition derivations (i), operations of finite arity: a passed table on $t$ names passes in the universe of its own trace, at every size from $t$ on and at none below. Matched regions, and the universe of the presented objects read through the chosen records, give one outcome. The model of C1 is the case of one unary operation. -/
+theorem p29065 : (∀ (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → FRC.Derivation.Passes T (FRC.Derivation.minimal T) fun i => i) ∧ (∀ (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → T.t ≤ U.size) ∧ (∀ (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → ∀ (k : Nat), (FRC.Derivation.Passes T (FRC.Derivation.pad (FRC.Derivation.minimal T) k) fun i => i) ∧ (FRC.Derivation.pad (FRC.Derivation.minimal T) k).size = T.t + k) ∧ (∀ (T : FRC.Derivation.Trace) (U V : FRC.Derivation.Universe) (R : Nat → Prop) (c e : Nat → Nat), (∀ (i : Nat), i < T.t → R (e i)) → (∀ (x : Nat), R x → x < U.size) → (∀ (x : Nat), R x → c x < V.size) → (∀ (x y : Nat), R x → R y → c x = c y → x = y) → (∀ (l : Nat) (args : List Nat) (out : Nat), (∀ (x : Nat), x ∈ args → R x) → R out → (U.form l args = some out ↔ V.form l (List.map c args) = some (c out))) → (FRC.Derivation.Passes T U e ↔ FRC.Derivation.Passes T V fun i => c (e i))) ∧ (∀ (U : FRC.Derivation.Universe) (s K : Nat) (A : Nat → Bool) (code : Nat → Nat) (dec : List Nat → Option (List Nat)), (∀ (x : Nat), A x = true → x < U.size) → (∀ (x : Nat), A x = true → code x < FRC.Logic.records s K) → (∀ (x y : Nat), A x = true → A y = true → code x = code y → x = y) → (∀ (args : List Nat), (∀ (x : Nat), x ∈ args → A x = true) → dec (List.map code args) = some args) → ∀ (T : FRC.Derivation.Trace) (e : Nat → Nat), (∀ (i : Nat), i < T.t → A (e i) = true) → (FRC.Derivation.Passes T U e ↔ FRC.Derivation.Passes T (FRC.Derivation.presented U (FRC.Logic.records s K) A code dec) fun i => code (e i))) ∧ ∀ (t : Nat) (A : List FRC.Derivation.Arrow) (atom : Nat → Nat → Bool), (∀ (a : FRC.Derivation.Arrow), a ∈ A → ∃ i j, i < t ∧ j < t ∧ atom i j = true ∧ a = { op := (0 : Nat), args := [i], out := j }) → (∀ (i j : Nat), i < t → j < t → atom i j = true → { op := (0 : Nat), args := [i], out := j } ∈ A) → ∀ (size : Nat) (form : Nat → Option Nat) (e : Nat → Nat), FRC.Derivation.Passes { t := t, arrows := A } { size := size, form := FRC.Derivation.un form } e ↔ FRC.Formation.Passes { t := t, atom := atom } { size := size, form := form } e :=
+  And.intro @FRC.Derivation.realized (And.intro @FRC.Derivation.size_ge (And.intro @FRC.Derivation.realization_at_size (And.intro @FRC.Derivation.passes_region (And.intro @FRC.Derivation.history_realized (@FRC.Derivation.unary_iff)))))
+/-- p29066 — 29:C22. Proposition derivations (ii): where a table passes in a universe that forms the expressions, with the datum read as $v_0$, the first three of the five conditions on the table alone hold of the named expressions: an instance of a schema, a variable that is not free, the substitution of an expression that is free for the variable. C24 states the two sorts. A variable is identified by its count of arrows from the datum. Rests on C21. -/
+theorem p29066 : (∀ (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → ∀ (den : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U den → ∀ (d : Nat), den (e d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (v j : Nat), FRC.Derivation.IsVar T.arrows d v j → den (e v) = FRC.Derivation.Tm.var j) ∧ (∀ (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → ∀ (den : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U den → ∀ (σ : Nat → Nat) (P : FRC.Derivation.Pat) (n : Nat), FRC.Derivation.InstT T.arrows σ P n → den (e n) = FRC.Derivation.Pat.inst (fun k => den (e (σ k))) P) ∧ (∀ (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → ∀ (den : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U den → ∀ (d : Nat), den (e d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (i n : Nat), FRC.Derivation.NoFree T.arrows d i n → ¬FRC.Derivation.Free i (den (e n))) ∧ ∀ (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → ∀ (den : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U den → ∀ (d : Nat), den (e d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (i tn n n' : Nat), FRC.Derivation.SubT T.arrows d i tn n n' → FRC.Derivation.Sub i (den (e tn)) (den (e n)) (den (e n')) :=
+  And.intro @FRC.Derivation.isVar_den (And.intro @FRC.Derivation.instT_den (And.intro @FRC.Derivation.noFree_den (@FRC.Derivation.subT_den)))
+/-- p29067 — 29:C23. The calculus of expressions, the middle step of the proofs of Proposition derivations (iii), (iv): a derivation from finitely many hypotheses has a valid certificate on the table of its subexpressions, which passes in the universe of its own trace. Where a valid certificate has its names within its table and the table passes as in C22, the calculus derives the expression of every line from the named hypotheses. Rests on C21, C22. -/
+theorem p29067 : (∀ (Ax : List FRC.Derivation.Pat) (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → ∀ (den : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U den → ∀ (d : Nat), den (e d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (H : List Nat) (Γ : FRC.Derivation.Tm → Prop), (∀ (h : Nat), h ∈ H → Γ (den (e h))) → ∀ (ls : List (Nat × FRC.Derivation.Just)) (done : List Nat), (∀ (m : Nat), m ∈ done → FRC.Derivation.Prov Ax Γ (den (e m))) → FRC.Derivation.Valid Ax H T.arrows d done ls → ∀ (m : Nat), m ∈ List.map (fun p => p.fst) ls → FRC.Derivation.Prov Ax Γ (den (e m))) ∧ (∀ (Ax : List FRC.Derivation.Pat) (G : List FRC.Derivation.Tm) (φ : FRC.Derivation.Tm) (d : FRC.Derivation.Der Ax (fun x => x ∈ G) φ), (FRC.Derivation.Passes { t := (FRC.Derivation.Der.list G d).length, arrows := FRC.Derivation.arrs (FRC.Derivation.Der.list G d) (FRC.Derivation.Der.list G d) } (FRC.Derivation.minimal { t := (FRC.Derivation.Der.list G d).length, arrows := FRC.Derivation.arrs (FRC.Derivation.Der.list G d) (FRC.Derivation.Der.list G d) }) fun i => i) ∧ FRC.Derivation.Reads (FRC.Derivation.minimal { t := (FRC.Derivation.Der.list G d).length, arrows := FRC.Derivation.arrs (FRC.Derivation.Der.list G d) (FRC.Derivation.Der.list G d) }) (FRC.Derivation.gnth (FRC.Derivation.Tm.var (0 : Nat)) (FRC.Derivation.Der.list G d)) ∧ FRC.Derivation.gnth (FRC.Derivation.Tm.var (0 : Nat)) (FRC.Derivation.Der.list G d) (FRC.Derivation.gidx (FRC.Derivation.Tm.var (0 : Nat)) (FRC.Derivation.Der.list G d)) = FRC.Derivation.Tm.var (0 : Nat) ∧ (∀ (h : Nat), h ∈ FRC.Derivation.namesOf (FRC.Derivation.Der.list G d) G → FRC.Derivation.gnth (FRC.Derivation.Tm.var (0 : Nat)) (FRC.Derivation.Der.list G d) h ∈ G) ∧ FRC.Derivation.Valid Ax (FRC.Derivation.namesOf (FRC.Derivation.Der.list G d) G) (FRC.Derivation.arrs (FRC.Derivation.Der.list G d) (FRC.Derivation.Der.list G d)) (FRC.Derivation.gidx (FRC.Derivation.Tm.var (0 : Nat)) (FRC.Derivation.Der.list G d)) [] (FRC.Derivation.Der.cert (fun x => FRC.Derivation.gidx x (FRC.Derivation.Der.list G d)) d) ∧ FRC.Derivation.gidx φ (FRC.Derivation.Der.list G d) ∈ List.map (fun p => p.fst) (FRC.Derivation.Der.cert (fun x => FRC.Derivation.gidx x (FRC.Derivation.Der.list G d)) d) ∧ FRC.Derivation.gnth (FRC.Derivation.Tm.var (0 : Nat)) (FRC.Derivation.Der.list G d) (FRC.Derivation.gidx φ (FRC.Derivation.Der.list G d)) = φ) ∧ ∀ {Ax : List FRC.Derivation.Pat} {Γ : FRC.Derivation.Tm → Prop} {φ : FRC.Derivation.Tm} (a : FRC.Derivation.Der Ax Γ φ), FRC.Derivation.Prov Ax Γ φ :=
+  And.intro @FRC.Derivation.sound (And.intro @FRC.Derivation.certified (@FRC.Derivation.der_prov))
+/-- p29068 — 29:C24. Proposition derivations (ii), the two sorts: ``names an individual term'' and ``names a formula'' are conditions on the table alone, and they hold of the named expressions where the table passes as in C22. A formula that is an instance of a propositional schema has a formula for every metavariable. A substitution for a free variable of a formula gives a formula only when the substituted expression is an individual term. Rests on C22. -/
+theorem p29068 : (∀ (S : FRC.Derivation.Sig) (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → ∀ (den : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U den → ∀ (d : Nat), den (e d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (n : Nat), FRC.Derivation.TmT S T.arrows d n → FRC.Derivation.IsTm S (den (e n))) ∧ (∀ (S : FRC.Derivation.Sig) (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → ∀ (den : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U den → ∀ (d : Nat), den (e d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (n : Nat), FRC.Derivation.FmT S T.arrows d n → FRC.Derivation.IsFm S (den (e n))) ∧ (∀ (S : FRC.Derivation.Sig) (σ : Nat → FRC.Derivation.Tm) (P : FRC.Derivation.Pat), FRC.Derivation.PProp S P → FRC.Derivation.IsFm S (FRC.Derivation.Pat.inst σ P) → ∀ (k : Nat), k ∈ P.mvs → FRC.Derivation.IsFm S (σ k)) ∧ ∀ (S : FRC.Derivation.Sig) (i : Nat) (t : FRC.Derivation.Tm) {φ φ' : FRC.Derivation.Tm}, FRC.Derivation.Sub i t φ φ' → FRC.Derivation.Free i φ → FRC.Derivation.IsFm S φ → FRC.Derivation.IsFm S φ' → FRC.Derivation.IsTm S t :=
+  And.intro @FRC.Derivation.tmT_den (And.intro @FRC.Derivation.fmT_den (And.intro @FRC.Derivation.inst_fm (@FRC.Derivation.sub_fm_tm)))
+/-- p29069 — 29:C25. Proposition derivations (iii), (iv), first-order logic: a derivation from finitely many formulas has a certificate that is valid for first-order logic: valid, with every cited name a name of the table and with every line and hypothesis naming a formula. Where the table of such a certificate passes as in C22, first-order logic derives the formula of every line from the named hypotheses, and it derives formulas only. Rests on C22, C23, C24. -/
+theorem p29069 : (∀ (S : FRC.Derivation.Sig) (Ax : List FRC.Derivation.Pat), (∀ (P : FRC.Derivation.Pat), P ∈ Ax → FRC.Derivation.PProp S P) → ∀ (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → ∀ (den : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U den → ∀ (d : Nat), den (e d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (H : List Nat) (ls : List (Nat × FRC.Derivation.Just)), FRC.Derivation.ValidF S Ax H T.arrows d T.t ls → ∀ (m : Nat), m ∈ List.map (fun p => p.fst) ls → FRC.Derivation.ProvF S Ax (fun φ => φ ∈ List.map (fun h => den (e h)) H) (den (e m))) ∧ (∀ (Sg : FRC.Derivation.Sig) (Ax : List FRC.Derivation.Pat), (∀ (P : FRC.Derivation.Pat), P ∈ Ax → FRC.Derivation.PProp Sg P) → ∀ (G : List FRC.Derivation.Tm), (∀ (g : FRC.Derivation.Tm), g ∈ G → FRC.Derivation.IsFm Sg g) → ∀ (φ : FRC.Derivation.Tm) (d : FRC.Derivation.DerF Sg Ax (fun x => x ∈ G) φ), FRC.Derivation.ValidF Sg Ax (FRC.Derivation.namesOf (FRC.Derivation.Der.list G d.toDer) G) (FRC.Derivation.arrs (FRC.Derivation.Der.list G d.toDer) (FRC.Derivation.Der.list G d.toDer)) (FRC.Derivation.gidx (FRC.Derivation.Tm.var (0 : Nat)) (FRC.Derivation.Der.list G d.toDer)) (FRC.Derivation.Der.list G d.toDer).length (FRC.Derivation.Der.cert (fun x => FRC.Derivation.gidx x (FRC.Derivation.Der.list G d.toDer)) d.toDer)) ∧ (∀ (S : FRC.Derivation.Sig) (Ax : List FRC.Derivation.Pat), (∀ (P : FRC.Derivation.Pat), P ∈ Ax → FRC.Derivation.PProp S P) → ∀ (Γ : FRC.Derivation.Tm → Prop) {φ : FRC.Derivation.Tm}, FRC.Derivation.ProvF S Ax Γ φ → FRC.Derivation.IsFm S φ) ∧ (∀ {S : FRC.Derivation.Sig} {Ax : List FRC.Derivation.Pat} {Γ : FRC.Derivation.Tm → Prop} {φ : FRC.Derivation.Tm} (a : FRC.Derivation.DerF S Ax Γ φ), FRC.Derivation.ProvF S Ax Γ φ) ∧ ∀ (A : List FRC.Derivation.Arrow) (σ σ' : Nat → Nat) (P : FRC.Derivation.Pat) (n : Nat), (∀ (k : Nat), k ∈ P.mvs → σ k = σ' k) → FRC.Derivation.InstT A σ P n → FRC.Derivation.InstT A σ' P n :=
+  And.intro @FRC.Derivation.soundF (And.intro @FRC.Derivation.certifiedF (And.intro @FRC.Derivation.provF_fm (And.intro @FRC.Derivation.derF_provF (@FRC.Derivation.instT_congr))))
+/-- p29070 — 29:C26. Proposition derivations (v), the record fixes the formulas: let a table pass in two universes, in each as in C22. A name that names an individual term or a formula names the same expression in both. The hypothesis names and the line names of a certificate on this table that is valid for first-order logic therefore name the same formulas in both. Rests on C22, C24, C25. -/
+theorem p29070 : (∀ (S : FRC.Derivation.Sig) (T : FRC.Derivation.Trace) (U V : FRC.Derivation.Universe) (e f : Nat → Nat), FRC.Derivation.Passes T U e → FRC.Derivation.Passes T V f → ∀ (u v : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U u → FRC.Derivation.Reads V v → ∀ (d : Nat), u (e d) = FRC.Derivation.Tm.var (0 : Nat) → v (f d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (n : Nat), FRC.Derivation.TmT S T.arrows d n → u (e n) = v (f n)) ∧ (∀ (S : FRC.Derivation.Sig) (T : FRC.Derivation.Trace) (U V : FRC.Derivation.Universe) (e f : Nat → Nat), FRC.Derivation.Passes T U e → FRC.Derivation.Passes T V f → ∀ (u v : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U u → FRC.Derivation.Reads V v → ∀ (d : Nat), u (e d) = FRC.Derivation.Tm.var (0 : Nat) → v (f d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (n : Nat), FRC.Derivation.FmT S T.arrows d n → u (e n) = v (f n)) ∧ ∀ (S : FRC.Derivation.Sig) (Ax : List FRC.Derivation.Pat) (T : FRC.Derivation.Trace) (U V : FRC.Derivation.Universe) (e f : Nat → Nat), FRC.Derivation.Passes T U e → FRC.Derivation.Passes T V f → ∀ (u v : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U u → FRC.Derivation.Reads V v → ∀ (d : Nat), u (e d) = FRC.Derivation.Tm.var (0 : Nat) → v (f d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (H : List Nat) (ls : List (Nat × FRC.Derivation.Just)), FRC.Derivation.ValidF S Ax H T.arrows d T.t ls → (∀ (n : Nat), n ∈ H → u (e n) = v (f n)) ∧ ∀ (p : Nat × FRC.Derivation.Just), p ∈ ls → u (e p.fst) = v (f p.fst) :=
+  And.intro @FRC.Derivation.tmT_fixed (And.intro @FRC.Derivation.fmT_fixed (@FRC.Derivation.validF_fixed))
 -- end keys
 
 end FRC.Ledger
@@ -38162,40 +40521,88 @@ theorem declining_license_coherent : (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic
 /-- 29:B5 (p25010) — Lemma innocence (i): no finite structure interprets $Q$ --- a model of $Q$ has an injective successor with $0$ outside its range, and on a finite set an injective map is onto. $Q$'s successor axioms alone, with no induction, exclude every finite model. -/
 theorem no_finite_structure_interprets : (∀ (n : Nat) (S : Nat → Nat), (∀ (x : Nat), x < n → S x < n) → (∀ (x y : Nat), x < n → y < n → S x = S y → x = y) → ∀ (z : Nat), z < n → ∃ x, x < n ∧ S x = z) ∧ ∀ (n : Nat) (S : Nat → Nat), (∀ (x : Nat), x < n → S x < n) → (∀ (x y : Nat), x < n → y < n → S x = S y → x = y) → ∀ (z : Nat), z < n → ¬∀ (x : Nat), x < n → S x ≠ z :=
   @FRC.Ledger.p25010
-/-- 29:B6 (p29007) — Lemma innocence (ii): on $[0,n)$ every nonempty subset has a least element, and a property true at $0$ and closed under successor below $n$ holds below $n$: induction is a theorem of every finite frame, for all subsets. -/
+/-- 29:B6 (p29007) — Lemma innocence (ii): on $[0,n)$ every nonempty subset has a least element, and a property true at $0$ and closed under successor below $n$ holds below $n$: induction is a theorem of every finite initial segment, for its own successor and for all subsets. -/
 theorem lemma_innocence : (∀ (P : Nat → Bool) (n x : Nat), x < n → P x = true → ∃ y, FRC.Logic.leastBelow P n = some y) ∧ (∀ (P : Nat → Bool) (n x : Nat), FRC.Logic.leastBelow P n = some x → x < n ∧ P x = true ∧ ∀ (y : Nat), y < x → P y = false) ∧ ∀ (n : Nat) (P : Nat → Bool), P (0 : Nat) = true → (∀ (x : Nat), x + (1 : Nat) < n → P x = true → P (x + (1 : Nat)) = true) → ∀ (x : Nat), x < n → P x = true :=
   @FRC.Ledger.p29007
+/-- 29:B8 (p29060) — Lemma count: on $n$ objects the iteration of a map returns to an earlier stage within $n$ steps. In a closed universe of $M$ objects, $M$ successive acts that succeed reach an earlier stage, and pairwise distinct stages number at most $M$: a sequence of acts that each reach a new formation has fewer than $M$ acts. Counterpart 5:E5. -/
+theorem count_of_stages : (∀ (f : Nat → Nat) (n : Nat), (∀ (y : Nat), y < n → f y < n) → ∀ (x : Nat), x < n → ∃ i j, i < j ∧ j ≤ n ∧ FRC.Logic.iter f x i = FRC.Logic.iter f x j) ∧ (∀ (U : FRC.Formation.Universe), U.Closed → ∀ (st : Nat → Nat), st (0 : Nat) < U.size → (∀ (i : Nat), i < U.size → U.form (st i) = some (st (i + (1 : Nat)))) → ∃ i j, i < j ∧ j ≤ U.size ∧ st i = st j) ∧ ∀ (U : FRC.Formation.Universe), U.Closed → ∀ (st : Nat → Nat), st (0 : Nat) < U.size → ∀ (n : Nat), (∀ (i : Nat), i < n → U.form (st i) = some (st (i + (1 : Nat)))) → (∀ (i j : Nat), i < j → j ≤ n → st i ≠ st j) → n < U.size :=
+  @FRC.Ledger.p29060
 /-- 29:C2 (p29010) — Theorem idleness: a check that passes in any universe passes, read by the identity, in the closed finite universe of its own trace, $t(r)$ objects. A record entails nothing that fails there: no count above $t(r)$, no unbounded supply. The sentence ``the universe of formations is infinite'' is certified by no agent at any capacity. -/
 theorem theorem_idleness : (∀ (T : FRC.Formation.Trace) (U : FRC.Formation.Universe) (e : Nat → Nat), FRC.Formation.Passes T U e → FRC.Formation.Passes T (FRC.Formation.minimal T) fun i => i) ∧ (∀ (T : FRC.Formation.Trace), (FRC.Formation.minimal T).size = T.t) ∧ ∀ (T : FRC.Formation.Trace), (FRC.Formation.minimal T).Closed :=
   @FRC.Ledger.p29010
-/-- 29:C3 (p29011) — The asymmetry: the check of a trace is decided by exhaustive evaluation of its $t^{2}$ atoms and terminates, and the trace is itself a record of $t^{2}$ symbols, retained when $t^{2}\le K$; bounded structural facts are certifiable, the unbounded supply is not (C2). Cited definitions (not proofs): FRC.Formation.decPasses. -/
+/-- 29:C3 (p29011) — The asymmetry: the check of a trace is decided by exhaustive evaluation of its $t^{2}$ atoms and terminates, and the table of the trace is a record of $t^{2}$ symbols under a fixed assignment of names (C20 adds the references); bounded structural facts are certifiable, the unbounded supply is not (C2). Cited definitions (not proofs): FRC.Formation.decPasses. -/
 theorem asymmetry : (∀ (T : FRC.Formation.Trace) (i : Nat), (FRC.Formation.record T i).length = i * T.t) ∧ ∀ (T : FRC.Formation.Trace), (FRC.Formation.record T T.t).length = T.t * T.t :=
   @FRC.Ledger.p29011
-/-- 29:C4 (p29012) — Corollary symmetry, uncertifiability of the bound: a passed check passes after padding by any number $k$ of fresh formations, in a closed realizing universe of exactly $t+k$ objects, so the passing entails no upper bound; with C10, no record fixes the cardinality. -/
+/-- 29:C4 (p29012) — Corollary symmetry, uncertifiability of the bound: a passed check passes after padding by any number $k$ of fresh formations, in a closed realizing universe of exactly $t+k$ objects, so the passing entails no upper bound and fixes no cardinality. -/
 theorem corollary_symmetry_uncertifiability : (∀ (T : FRC.Formation.Trace) (U : FRC.Formation.Universe) (e : Nat → Nat), FRC.Formation.Passes T U e → ∀ (k : Nat), FRC.Formation.Passes T (FRC.Formation.pad U k) e) ∧ ∀ (T : FRC.Formation.Trace) (U : FRC.Formation.Universe) (e : Nat → Nat), FRC.Formation.Passes T U e → ∀ (k : Nat), (FRC.Formation.Passes T (FRC.Formation.pad (FRC.Formation.minimal T) k) fun i => i) ∧ (FRC.Formation.pad (FRC.Formation.minimal T) k).size = T.t + k ∧ (FRC.Formation.pad (FRC.Formation.minimal T) k).Closed :=
   @FRC.Ledger.p29012
-/-- 29:C6 (p29014) — Lemma boundary, Case 1: the disjoint double of a closed universe carries the swap, an automorphism without fixed points, of order two; a condition invariant under the swap has an even number of satisfiers, never exactly one; the check passes in the double. -/
+/-- 29:C6 (p29014) — Lemma boundary (i): the disjoint double of a closed universe carries the swap, an automorphism without fixed points, of order two; a condition invariant under the swap has an even number of satisfiers, never exactly one; the check passes in the double. -/
 theorem lemma_boundary_case_one : (∀ (U : FRC.Formation.Universe), U.Closed → ∀ (x : Nat), x < (FRC.Formation.double U).size → (FRC.Formation.double U).form (FRC.Formation.swap U x) = match (FRC.Formation.double U).form x with | some y => some (FRC.Formation.swap U y) | none => none) ∧ (∀ (U : FRC.Formation.Universe) (x : Nat), x < (FRC.Formation.double U).size → FRC.Formation.swap U x ≠ x) ∧ (∀ (U : FRC.Formation.Universe) (x : Nat), x < (FRC.Formation.double U).size → FRC.Formation.swap U (FRC.Formation.swap U x) = x) ∧ (∀ (T : FRC.Formation.Trace) (U : FRC.Formation.Universe) (e : Nat → Nat), FRC.Formation.Passes T U e → FRC.Formation.Passes T (FRC.Formation.double U) e) ∧ (∀ (U : FRC.Formation.Universe) (D : Nat → Bool), (∀ (x : Nat), x < (FRC.Formation.double U).size → D (FRC.Formation.swap U x) = D x) → FRC.Logic.count D (FRC.Formation.double U).size = (2 : Nat) * FRC.Logic.count D U.size) ∧ ∀ (U : FRC.Formation.Universe) (D : Nat → Bool), (∀ (x : Nat), x < (FRC.Formation.double U).size → D (FRC.Formation.swap U x) = D x) → FRC.Logic.count D (FRC.Formation.double U).size ≠ (1 : Nat) :=
   @FRC.Ledger.p29014
-/-- 29:C7 (p29015) — Lemma boundary, Case 2: the minimal realization holds the trace's objects and nothing else, and a datum the trace never forms has no preimage there: descriptive uniqueness is confined to trace-derived objects, so every presentable object is reachable. -/
+/-- 29:C7 (p29015) — Lemma boundary (ii), the minimal realization: it holds the trace's objects and nothing else, and a datum the trace never forms has no preimage there. -/
 theorem lemma_boundary_case_two : (∀ (T : FRC.Formation.Trace), (FRC.Formation.minimal T).size = T.t) ∧ ∀ (T : FRC.Formation.Trace) (x : Nat), (∀ (i : Nat), i < T.t → T.atom i x = false) → ∀ (y : Nat), y < T.t → (FRC.Formation.minimal T).form y ≠ some x :=
   @FRC.Ledger.p29015
-/-- 29:C8 (p29016) — Proposition illusion (i), (ii): the buffer frame of $\sigma$ seeds and $D$ rounds has $\sigma(D+1)$ formations; every object below level $D$ has a fresh image one level up; $k$ acts from a seed reach level $k$ for $k\le D$. Instance $\sigma=2$, $D=17$: $M=36>2\cdot2^{4}$, $D>2^{4}$. -/
-theorem proposition_illusion : (∀ (σ D x : Nat), x < σ * (D + (1 : Nat)) → x % (D + (1 : Nat)) < D → (FRC.Formation.buffer σ D).form x = some (x + (1 : Nat))) ∧ (∀ (σ D x : Nat), x < σ * (D + (1 : Nat)) → x % (D + (1 : Nat)) < D → x + (1 : Nat) < σ * (D + (1 : Nat)) ∧ (x + (1 : Nat)) % (D + (1 : Nat)) = x % (D + (1 : Nat)) + (1 : Nat)) ∧ (∀ (σ D s : Nat), s < σ → ∀ (k : Nat), k ≤ D → FRC.Formation.chain σ D s k = some (s * (D + (1 : Nat)) + k)) ∧ (∀ (σ D s k : Nat), s < σ → k < D → ∃ x y, FRC.Formation.chain σ D s k = some x ∧ (FRC.Formation.buffer σ D).form x = some y ∧ FRC.Formation.chain σ D s (k + (1 : Nat)) = some y ∧ x < y ∧ y < (FRC.Formation.buffer σ D).size) ∧ (2 : Nat) * (2 : Nat) ^ ((3 : Nat) + (1 : Nat)) < (FRC.Formation.buffer (2 : Nat) (17 : Nat)).size ∧ (2 : Nat) ^ ((3 : Nat) + (1 : Nat)) < (17 : Nat) :=
+/-- 29:C8 (p29016) — Proposition horizon, the frame of the first kind: the buffer frame of $\sigma$ seeds and $D$ rounds has $\sigma(D+1)$ formations; every object below level $D$ has a fresh image one level up; $k$ acts from a seed reach level $k$ for $k\le D$. -/
+theorem proposition_horizon : (∀ (σ D x : Nat), x < σ * (D + (1 : Nat)) → x % (D + (1 : Nat)) < D → (FRC.Formation.buffer σ D).form x = some (x + (1 : Nat))) ∧ (∀ (σ D x : Nat), x < σ * (D + (1 : Nat)) → x % (D + (1 : Nat)) < D → x + (1 : Nat) < σ * (D + (1 : Nat)) ∧ (x + (1 : Nat)) % (D + (1 : Nat)) = x % (D + (1 : Nat)) + (1 : Nat)) ∧ (∀ (σ D s : Nat), s < σ → ∀ (k : Nat), k ≤ D → FRC.Formation.chain σ D s k = some (s * (D + (1 : Nat)) + k)) ∧ ∀ (σ D s k : Nat), s < σ → k < D → ∃ x y, FRC.Formation.chain σ D s k = some x ∧ (FRC.Formation.buffer σ D).form x = some y ∧ FRC.Formation.chain σ D s (k + (1 : Nat)) = some y ∧ x < y ∧ y < (FRC.Formation.buffer σ D).size :=
   @FRC.Ledger.p29016
-/-- 29:C10 (p05013) — The pigeonhole (O3): an agent with fewer than $s^{K+1}$ records in a frame of $M>s^{K+1}$ formations holds no injective representation of it, so the frame's cardinality is not certifiable from within. Counterparts 25:D1, 00:A4. -/
+/-- 29:C10 (p05013) — The pigeonhole (O3): an agent with fewer than $s^{K+1}$ records in a frame of $M>s^{K+1}$ formations holds no injective representation of it: no part mirrors the whole. The cardinality is uncertifiable by C4. Counterparts 25:D1, 00:A4. -/
 theorem no_internal_mirror : (∀ (s : Nat), (2 : Nat) ≤ s → ∀ (K : Nat), FRC.Logic.records s K < s ^ (K + (1 : Nat))) ∧ ∀ {N R : Nat}, R < N → ∀ (f : Nat → Nat), (∀ (i : Nat), i < N → f i < R) → (∀ (i j : Nat), i < N → j < N → f i = f j → i = j) → False :=
   @FRC.Ledger.p05013
-/-- 29:E2 (p29022) — Certificate conservativity: a $\Delta_0$ sentence takes its standard value in every frame beyond its bound (5:B6); every instance of a schema below the bound is decided by evaluation; induction transfers instance-wise (B6). Derivations through infinitary principles are kept as derivability facts: a reading. -/
+/-- 29:C11 (p29041) — Lemma reach: a record presents one object at most, so an agent of capacity $K$ presents fewer than $s^{K+1}$ objects, whatever the number of steps of its history. The stages of a shortest sequence of acts are pairwise distinct, so every presented object results from fewer than $s^{K+1}$ acts on a datum. Rests on C1, C10. -/
+theorem agent_reach : (∀ (s : Nat), (2 : Nat) ≤ s → ∀ (K n : Nat) (code : Nat → Nat), (∀ (i : Nat), i < n → code i < FRC.Logic.records s K) → (∀ (i j : Nat), i < n → j < n → code i = code j → i = j) → n < s ^ (K + (1 : Nat))) ∧ (∀ (f : Nat → Nat) (x₀ n : Nat), (∀ (k : Nat), k < n → FRC.Logic.iter f x₀ k ≠ FRC.Logic.iter f x₀ n) → ∀ (i j : Nat), i < j → j ≤ n → FRC.Logic.iter f x₀ i ≠ FRC.Logic.iter f x₀ j) ∧ ∀ (s : Nat), (2 : Nat) ≤ s → ∀ (K : Nat) (f : Nat → Nat) (x₀ n : Nat), (∀ (k : Nat), k < n → FRC.Logic.iter f x₀ k ≠ FRC.Logic.iter f x₀ n) → ∀ (code : Nat → Nat), (∀ (i : Nat), i < n + (1 : Nat) → code (FRC.Logic.iter f x₀ i) < FRC.Logic.records s K) → (∀ (i j : Nat), i < n + (1 : Nat) → j < n + (1 : Nat) → code (FRC.Logic.iter f x₀ i) = code (FRC.Logic.iter f x₀ j) → FRC.Logic.iter f x₀ i = FRC.Logic.iter f x₀ j) → n + (1 : Nat) < s ^ (K + (1 : Nat)) :=
+  @FRC.Ledger.p29041
+/-- 29:C13 (p29043) — Lemma boundary (ii), (iii): a description with exactly one satisfier in every realization has a trace object as its satisfier in the minimal realization. The record determines it at that object exactly when it holds of the object's reading in every realization. ``The formation image of $v$'' is determined for an asserted formation of $v$. Rests on C2, C7, C12. -/
+theorem description_determined : (∀ (T : FRC.Formation.Trace) (D : FRC.Formation.Universe → (Nat → Nat) → Nat → Prop) (U₀ : FRC.Formation.Universe) (e₀ : Nat → Nat), FRC.Formation.Passes T U₀ e₀ → FRC.Formation.EntailsUnique T D → ∃ i, i < T.t ∧ D (FRC.Formation.minimal T) (fun i => i) i ∧ ∀ (y : Nat), y < T.t → D (FRC.Formation.minimal T) (fun i => i) y → y = i) ∧ (∀ (T : FRC.Formation.Trace) (D : FRC.Formation.Universe → (Nat → Nat) → Nat → Prop), FRC.Formation.EntailsUnique T D → ∀ (i : Nat), i < T.t → (FRC.Formation.Determines T D i ↔ ∀ (U : FRC.Formation.Universe) (e : Nat → Nat), FRC.Formation.Passes T U e → D U e (e i))) ∧ (∀ (T : FRC.Formation.Trace) (D : FRC.Formation.Universe → (Nat → Nat) → Nat → Prop) (U₀ : FRC.Formation.Universe) (e₀ : Nat → Nat), FRC.Formation.Passes T U₀ e₀ → ∀ (i j : Nat), FRC.Formation.Determines T D i → FRC.Formation.Determines T D j → i = j) ∧ ∀ (T : FRC.Formation.Trace) (j i : Nat), j < T.t → i < T.t → T.atom j i = true → FRC.Formation.Determines T (fun U e x => U.form (e j) = some x) i :=
+  @FRC.Ledger.p29043
+/-- 29:C14 (p29044) — Lemma boundary (iv): ``the isolated object if there is exactly one, and otherwise the datum'' has exactly one satisfier in every finite universe that holds the datum. It denotes the datum where the datum is alone and, in a chain of depth $d\ge1$ with one further object, that object. The datum's record does not determine it. Rests on C12. -/
+theorem description_undetermined : (∀ (U : FRC.Formation.Universe) (e : Nat → Nat), e (0 : Nat) < U.size → ∃ x, x < U.size ∧ FRC.Formation.isoOrDatum U e x ∧ ∀ (y : Nat), y < U.size → FRC.Formation.isoOrDatum U e y → y = x) ∧ FRC.Formation.EntailsUnique FRC.Formation.datumTrace FRC.Formation.isoOrDatum ∧ FRC.Formation.isoOrDatum (FRC.Formation.minimal FRC.Formation.datumTrace) (fun i => i) (0 : Nat) ∧ (∀ (D : Nat), (1 : Nat) ≤ D → FRC.Formation.isoOrDatum (FRC.Formation.spur D) (fun x => (0 : Nat)) (D + (1 : Nat)) ∧ D + (1 : Nat) ≠ (0 : Nat) ∧ FRC.Formation.Passes FRC.Formation.datumTrace (FRC.Formation.spur D) fun x => (0 : Nat)) ∧ (∀ (D y : Nat), (FRC.Formation.spur D).form y ≠ some (D + (1 : Nat))) ∧ ¬∃ i, FRC.Formation.Determines FRC.Formation.datumTrace FRC.Formation.isoOrDatum i :=
+  @FRC.Ledger.p29044
+/-- 29:C15 (p29045) — Proposition horizon (iii): an injective map of a region of one frame into another that preserves the formation arrows of the region in both directions gives every check read into the region one outcome in both frames. A frame with its extension by fresh objects is such a pair, and so are two cyclic frames on one arc. Rests on C4, C11, C12. -/
+theorem regions_agree : (∀ (T : FRC.Formation.Trace) (U V : FRC.Formation.Universe) (A : Nat → Prop) (φ e : Nat → Nat), (∀ (i : Nat), i < T.t → A (e i)) → (∀ (x : Nat), A x → x < U.size) → (∀ (x : Nat), A x → φ x < V.size) → (∀ (x y : Nat), A x → A y → φ x = φ y → x = y) → (∀ (x y : Nat), A x → A y → (U.form x = some y ↔ V.form (φ x) = some (φ y))) → (FRC.Formation.Passes T U e ↔ FRC.Formation.Passes T V fun i => φ (e i))) ∧ (∀ (T : FRC.Formation.Trace) (U : FRC.Formation.Universe) (k : Nat) (e : Nat → Nat), (∀ (i : Nat), i < T.t → e i < U.size) → (FRC.Formation.Passes T U e ↔ FRC.Formation.Passes T (FRC.Formation.pad U k) e)) ∧ (∀ (T : FRC.Formation.Trace) (U V : FRC.Formation.Universe) (n : Nat), FRC.Formation.Arc U n → FRC.Formation.Arc V n → ∀ (e : Nat → Nat), (∀ (i : Nat), i < T.t → e i < n) → (FRC.Formation.Passes T U e ↔ FRC.Formation.Passes T V e)) ∧ (∀ (M n : Nat), n < M → FRC.Formation.Arc (FRC.Formation.cycle M) n) ∧ ∀ (D n : Nat), n ≤ D + (1 : Nat) → FRC.Formation.Arc (FRC.Formation.buffer (1 : Nat) D) n :=
+  @FRC.Ledger.p29045
+/-- 29:C16 (p29046) — The cyclic frame: every formation act succeeds. On a cyclic frame of at least $s^{K+1}$ formations the stages that an agent of capacity $K$ with one datum presents are pairwise distinct objects, and the act on the last yields an object that the agent does not present. Rests on B4, C11. -/
+theorem cycle_no_return : (∀ (M : Nat), (0 : Nat) < M → ∀ (x : Nat), ∃ y, (FRC.Formation.cycle M).form x = some y ∧ y < (FRC.Formation.cycle M).size) ∧ (∀ (M n : Nat), n ≤ M → ∀ (i j : Nat), i < n → j < n → i % M = j % M → i = j) ∧ ∀ (s : Nat), (2 : Nat) ≤ s → ∀ (K n M : Nat), s ^ (K + (1 : Nat)) ≤ M → ∀ (code : Nat → Nat), (∀ (i : Nat), i < n → code (FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) i) < FRC.Logic.records s K) → (∀ (i j : Nat), i < n → j < n → code (FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) i) = code (FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) j) → FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) i = FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) j) → n < s ^ (K + (1 : Nat)) ∧ ∀ (i j : Nat), i < n + (1 : Nat) → j < n + (1 : Nat) → FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) i = FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) j → i = j :=
+  @FRC.Ledger.p29046
+/-- 29:C17 (p29058) — Proposition history: let the records of an agent present objects of a finite frame, and choose one record for each presented object. The universe of the presented objects has one object per record, fewer than $s^{K+1}$, whatever the size of the frame. Every check read into the presented objects has there, through the chosen records, its outcome in the frame. Rests on C11, C15. -/
+theorem history_realized : (∀ (U : FRC.Formation.Universe) (s : Nat), (2 : Nat) ≤ s → ∀ (K : Nat) (A : Nat → Bool) (code : Nat → Nat) (dec : Nat → Option Nat), (FRC.Formation.presented U s K A code dec).size < s ^ (K + (1 : Nat))) ∧ ∀ (U : FRC.Formation.Universe) (s K : Nat) (A : Nat → Bool) (code : Nat → Nat) (dec : Nat → Option Nat), (∀ (x : Nat), A x = true → x < U.size) → (∀ (x : Nat), A x = true → code x < FRC.Logic.records s K) → (∀ (x : Nat), A x = true → dec (code x) = some x) → ∀ (T : FRC.Formation.Trace) (e : Nat → Nat), (∀ (i : Nat), i < T.t → A (e i) = true) → (FRC.Formation.Passes T U e ↔ FRC.Formation.Passes T (FRC.Formation.presented U s K A code dec) fun i => code (e i)) :=
+  @FRC.Ledger.p29058
+/-- 29:C18 (p29059) — Proposition horizon (iv), fixed readings: for one list of distinct named objects in each of two universes, every formation table on the list has one outcome in both universes exactly when the formation arrows between the named objects agree. Rests on C1. -/
+theorem tables_agree_iff_arrows : ∀ (U V : FRC.Formation.Universe) (t : Nat) (e e' : Nat → Nat), (∀ (i : Nat), i < t → e i < U.size) → (∀ (i : Nat), i < t → e' i < V.size) → (∀ (i j : Nat), i < t → j < t → e i = e j → i = j) → (∀ (i j : Nat), i < t → j < t → e' i = e' j → i = j) → ((∀ (atom : Nat → Nat → Bool), FRC.Formation.Passes { t := t, atom := atom } U e ↔ FRC.Formation.Passes { t := t, atom := atom } V e') ↔ ∀ (i j : Nat), i < t → j < t → (U.form (e i) = some (e j) ↔ V.form (e' i) = some (e' j))) :=
+  @FRC.Ledger.p29059
+/-- 29:C19 (p29063) — Corollary symmetry, the sizes: a check on $t$ distinct objects that passes in some universe passes in no universe of fewer than $t$ objects, because its reading is injective, and it is realized at every size $t+k$ (C4). The strongest lower bound that its passing entails is $t$, and it entails no upper bound. Rests on C4, C10. -/
+theorem realization_sizes : (∀ (T : FRC.Formation.Trace) (U : FRC.Formation.Universe) (e : Nat → Nat), FRC.Formation.Passes T U e → T.t ≤ U.size) ∧ ∀ (T : FRC.Formation.Trace) (U : FRC.Formation.Universe) (e : Nat → Nat), FRC.Formation.Passes T U e → ∀ (k : Nat), (FRC.Formation.Passes T (FRC.Formation.pad (FRC.Formation.minimal T) k) fun i => i) ∧ (FRC.Formation.pad (FRC.Formation.minimal T) k).size = T.t + k ∧ (FRC.Formation.pad (FRC.Formation.minimal T) k).Closed :=
+  @FRC.Ledger.p29063
+/-- 29:C20 (p29064) — Corollary asymmetry, the certificate that stands alone: with one fixed width $\ell$ of the references, the table of a check on $t$ objects with one reference for each object has $t^{2}+t\ell$ symbols, and it determines the number of its names, the table and the references. Distinct sentences then have distinct records (C1), which the table alone does not give. At two widths two claims can have one string (python control). Rests on C3. -/
+theorem certificate_with_references : (∀ (T : FRC.Formation.Trace) (ref : Nat → List Bool) (ℓ : Nat), (∀ (i : Nat), i < T.t → (ref i).length = ℓ) → (FRC.Formation.certificate T ref).length = T.t * T.t + T.t * ℓ) ∧ (∀ (t : Nat) (a a' : Nat → Nat → Bool) (ref ref' : Nat → List Bool) (ℓ : Nat), (∀ (i : Nat), i < t → (ref i).length = ℓ) → (∀ (i : Nat), i < t → (ref' i).length = ℓ) → FRC.Formation.certificate { t := t, atom := a } ref = FRC.Formation.certificate { t := t, atom := a' } ref' → (∀ (i j : Nat), i < t → j < t → a i j = a' i j) ∧ ∀ (i : Nat), i < t → ref i = ref' i) ∧ ∀ (t t' : Nat) (a a' : Nat → Nat → Bool) (ref ref' : Nat → List Bool) (ℓ : Nat), (∀ (i : Nat), i < t → (ref i).length = ℓ) → (∀ (i : Nat), i < t' → (ref' i).length = ℓ) → FRC.Formation.certificate { t := t, atom := a } ref = FRC.Formation.certificate { t := t', atom := a' } ref' → t = t' :=
+  @FRC.Ledger.p29064
+/-- 29:C21 (p29065) — Proposition derivations (i), operations of finite arity: a passed table on $t$ names passes in the universe of its own trace, at every size from $t$ on and at none below. Matched regions, and the universe of the presented objects read through the chosen records, give one outcome. The model of C1 is the case of one unary operation. -/
+theorem operations_of_finite_arity : (∀ (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → FRC.Derivation.Passes T (FRC.Derivation.minimal T) fun i => i) ∧ (∀ (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → T.t ≤ U.size) ∧ (∀ (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → ∀ (k : Nat), (FRC.Derivation.Passes T (FRC.Derivation.pad (FRC.Derivation.minimal T) k) fun i => i) ∧ (FRC.Derivation.pad (FRC.Derivation.minimal T) k).size = T.t + k) ∧ (∀ (T : FRC.Derivation.Trace) (U V : FRC.Derivation.Universe) (R : Nat → Prop) (c e : Nat → Nat), (∀ (i : Nat), i < T.t → R (e i)) → (∀ (x : Nat), R x → x < U.size) → (∀ (x : Nat), R x → c x < V.size) → (∀ (x y : Nat), R x → R y → c x = c y → x = y) → (∀ (l : Nat) (args : List Nat) (out : Nat), (∀ (x : Nat), x ∈ args → R x) → R out → (U.form l args = some out ↔ V.form l (List.map c args) = some (c out))) → (FRC.Derivation.Passes T U e ↔ FRC.Derivation.Passes T V fun i => c (e i))) ∧ (∀ (U : FRC.Derivation.Universe) (s K : Nat) (A : Nat → Bool) (code : Nat → Nat) (dec : List Nat → Option (List Nat)), (∀ (x : Nat), A x = true → x < U.size) → (∀ (x : Nat), A x = true → code x < FRC.Logic.records s K) → (∀ (x y : Nat), A x = true → A y = true → code x = code y → x = y) → (∀ (args : List Nat), (∀ (x : Nat), x ∈ args → A x = true) → dec (List.map code args) = some args) → ∀ (T : FRC.Derivation.Trace) (e : Nat → Nat), (∀ (i : Nat), i < T.t → A (e i) = true) → (FRC.Derivation.Passes T U e ↔ FRC.Derivation.Passes T (FRC.Derivation.presented U (FRC.Logic.records s K) A code dec) fun i => code (e i))) ∧ ∀ (t : Nat) (A : List FRC.Derivation.Arrow) (atom : Nat → Nat → Bool), (∀ (a : FRC.Derivation.Arrow), a ∈ A → ∃ i j, i < t ∧ j < t ∧ atom i j = true ∧ a = { op := (0 : Nat), args := [i], out := j }) → (∀ (i j : Nat), i < t → j < t → atom i j = true → { op := (0 : Nat), args := [i], out := j } ∈ A) → ∀ (size : Nat) (form : Nat → Option Nat) (e : Nat → Nat), FRC.Derivation.Passes { t := t, arrows := A } { size := size, form := FRC.Derivation.un form } e ↔ FRC.Formation.Passes { t := t, atom := atom } { size := size, form := form } e :=
+  @FRC.Ledger.p29065
+/-- 29:C22 (p29066) — Proposition derivations (ii): where a table passes in a universe that forms the expressions, with the datum read as $v_0$, the first three of the five conditions on the table alone hold of the named expressions: an instance of a schema, a variable that is not free, the substitution of an expression that is free for the variable. C24 states the two sorts. A variable is identified by its count of arrows from the datum. Rests on C21. -/
+theorem table_conditions : (∀ (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → ∀ (den : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U den → ∀ (d : Nat), den (e d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (v j : Nat), FRC.Derivation.IsVar T.arrows d v j → den (e v) = FRC.Derivation.Tm.var j) ∧ (∀ (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → ∀ (den : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U den → ∀ (σ : Nat → Nat) (P : FRC.Derivation.Pat) (n : Nat), FRC.Derivation.InstT T.arrows σ P n → den (e n) = FRC.Derivation.Pat.inst (fun k => den (e (σ k))) P) ∧ (∀ (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → ∀ (den : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U den → ∀ (d : Nat), den (e d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (i n : Nat), FRC.Derivation.NoFree T.arrows d i n → ¬FRC.Derivation.Free i (den (e n))) ∧ ∀ (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → ∀ (den : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U den → ∀ (d : Nat), den (e d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (i tn n n' : Nat), FRC.Derivation.SubT T.arrows d i tn n n' → FRC.Derivation.Sub i (den (e tn)) (den (e n)) (den (e n')) :=
+  @FRC.Ledger.p29066
+/-- 29:C23 (p29067) — The calculus of expressions, the middle step of the proofs of Proposition derivations (iii), (iv): a derivation from finitely many hypotheses has a valid certificate on the table of its subexpressions, which passes in the universe of its own trace. Where a valid certificate has its names within its table and the table passes as in C22, the calculus derives the expression of every line from the named hypotheses. Rests on C21, C22. -/
+theorem derivations_as_tables : (∀ (Ax : List FRC.Derivation.Pat) (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → ∀ (den : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U den → ∀ (d : Nat), den (e d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (H : List Nat) (Γ : FRC.Derivation.Tm → Prop), (∀ (h : Nat), h ∈ H → Γ (den (e h))) → ∀ (ls : List (Nat × FRC.Derivation.Just)) (done : List Nat), (∀ (m : Nat), m ∈ done → FRC.Derivation.Prov Ax Γ (den (e m))) → FRC.Derivation.Valid Ax H T.arrows d done ls → ∀ (m : Nat), m ∈ List.map (fun p => p.fst) ls → FRC.Derivation.Prov Ax Γ (den (e m))) ∧ (∀ (Ax : List FRC.Derivation.Pat) (G : List FRC.Derivation.Tm) (φ : FRC.Derivation.Tm) (d : FRC.Derivation.Der Ax (fun x => x ∈ G) φ), (FRC.Derivation.Passes { t := (FRC.Derivation.Der.list G d).length, arrows := FRC.Derivation.arrs (FRC.Derivation.Der.list G d) (FRC.Derivation.Der.list G d) } (FRC.Derivation.minimal { t := (FRC.Derivation.Der.list G d).length, arrows := FRC.Derivation.arrs (FRC.Derivation.Der.list G d) (FRC.Derivation.Der.list G d) }) fun i => i) ∧ FRC.Derivation.Reads (FRC.Derivation.minimal { t := (FRC.Derivation.Der.list G d).length, arrows := FRC.Derivation.arrs (FRC.Derivation.Der.list G d) (FRC.Derivation.Der.list G d) }) (FRC.Derivation.gnth (FRC.Derivation.Tm.var (0 : Nat)) (FRC.Derivation.Der.list G d)) ∧ FRC.Derivation.gnth (FRC.Derivation.Tm.var (0 : Nat)) (FRC.Derivation.Der.list G d) (FRC.Derivation.gidx (FRC.Derivation.Tm.var (0 : Nat)) (FRC.Derivation.Der.list G d)) = FRC.Derivation.Tm.var (0 : Nat) ∧ (∀ (h : Nat), h ∈ FRC.Derivation.namesOf (FRC.Derivation.Der.list G d) G → FRC.Derivation.gnth (FRC.Derivation.Tm.var (0 : Nat)) (FRC.Derivation.Der.list G d) h ∈ G) ∧ FRC.Derivation.Valid Ax (FRC.Derivation.namesOf (FRC.Derivation.Der.list G d) G) (FRC.Derivation.arrs (FRC.Derivation.Der.list G d) (FRC.Derivation.Der.list G d)) (FRC.Derivation.gidx (FRC.Derivation.Tm.var (0 : Nat)) (FRC.Derivation.Der.list G d)) [] (FRC.Derivation.Der.cert (fun x => FRC.Derivation.gidx x (FRC.Derivation.Der.list G d)) d) ∧ FRC.Derivation.gidx φ (FRC.Derivation.Der.list G d) ∈ List.map (fun p => p.fst) (FRC.Derivation.Der.cert (fun x => FRC.Derivation.gidx x (FRC.Derivation.Der.list G d)) d) ∧ FRC.Derivation.gnth (FRC.Derivation.Tm.var (0 : Nat)) (FRC.Derivation.Der.list G d) (FRC.Derivation.gidx φ (FRC.Derivation.Der.list G d)) = φ) ∧ ∀ {Ax : List FRC.Derivation.Pat} {Γ : FRC.Derivation.Tm → Prop} {φ : FRC.Derivation.Tm} (a : FRC.Derivation.Der Ax Γ φ), FRC.Derivation.Prov Ax Γ φ :=
+  @FRC.Ledger.p29067
+/-- 29:C24 (p29068) — Proposition derivations (ii), the two sorts: ``names an individual term'' and ``names a formula'' are conditions on the table alone, and they hold of the named expressions where the table passes as in C22. A formula that is an instance of a propositional schema has a formula for every metavariable. A substitution for a free variable of a formula gives a formula only when the substituted expression is an individual term. Rests on C22. -/
+theorem sorts_on_the_table : (∀ (S : FRC.Derivation.Sig) (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → ∀ (den : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U den → ∀ (d : Nat), den (e d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (n : Nat), FRC.Derivation.TmT S T.arrows d n → FRC.Derivation.IsTm S (den (e n))) ∧ (∀ (S : FRC.Derivation.Sig) (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → ∀ (den : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U den → ∀ (d : Nat), den (e d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (n : Nat), FRC.Derivation.FmT S T.arrows d n → FRC.Derivation.IsFm S (den (e n))) ∧ (∀ (S : FRC.Derivation.Sig) (σ : Nat → FRC.Derivation.Tm) (P : FRC.Derivation.Pat), FRC.Derivation.PProp S P → FRC.Derivation.IsFm S (FRC.Derivation.Pat.inst σ P) → ∀ (k : Nat), k ∈ P.mvs → FRC.Derivation.IsFm S (σ k)) ∧ ∀ (S : FRC.Derivation.Sig) (i : Nat) (t : FRC.Derivation.Tm) {φ φ' : FRC.Derivation.Tm}, FRC.Derivation.Sub i t φ φ' → FRC.Derivation.Free i φ → FRC.Derivation.IsFm S φ → FRC.Derivation.IsFm S φ' → FRC.Derivation.IsTm S t :=
+  @FRC.Ledger.p29068
+/-- 29:C25 (p29069) — Proposition derivations (iii), (iv), first-order logic: a derivation from finitely many formulas has a certificate that is valid for first-order logic: valid, with every cited name a name of the table and with every line and hypothesis naming a formula. Where the table of such a certificate passes as in C22, first-order logic derives the formula of every line from the named hypotheses, and it derives formulas only. Rests on C22, C23, C24. -/
+theorem first_order_certificates : (∀ (S : FRC.Derivation.Sig) (Ax : List FRC.Derivation.Pat), (∀ (P : FRC.Derivation.Pat), P ∈ Ax → FRC.Derivation.PProp S P) → ∀ (T : FRC.Derivation.Trace) (U : FRC.Derivation.Universe) (e : Nat → Nat), FRC.Derivation.Passes T U e → ∀ (den : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U den → ∀ (d : Nat), den (e d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (H : List Nat) (ls : List (Nat × FRC.Derivation.Just)), FRC.Derivation.ValidF S Ax H T.arrows d T.t ls → ∀ (m : Nat), m ∈ List.map (fun p => p.fst) ls → FRC.Derivation.ProvF S Ax (fun φ => φ ∈ List.map (fun h => den (e h)) H) (den (e m))) ∧ (∀ (Sg : FRC.Derivation.Sig) (Ax : List FRC.Derivation.Pat), (∀ (P : FRC.Derivation.Pat), P ∈ Ax → FRC.Derivation.PProp Sg P) → ∀ (G : List FRC.Derivation.Tm), (∀ (g : FRC.Derivation.Tm), g ∈ G → FRC.Derivation.IsFm Sg g) → ∀ (φ : FRC.Derivation.Tm) (d : FRC.Derivation.DerF Sg Ax (fun x => x ∈ G) φ), FRC.Derivation.ValidF Sg Ax (FRC.Derivation.namesOf (FRC.Derivation.Der.list G d.toDer) G) (FRC.Derivation.arrs (FRC.Derivation.Der.list G d.toDer) (FRC.Derivation.Der.list G d.toDer)) (FRC.Derivation.gidx (FRC.Derivation.Tm.var (0 : Nat)) (FRC.Derivation.Der.list G d.toDer)) (FRC.Derivation.Der.list G d.toDer).length (FRC.Derivation.Der.cert (fun x => FRC.Derivation.gidx x (FRC.Derivation.Der.list G d.toDer)) d.toDer)) ∧ (∀ (S : FRC.Derivation.Sig) (Ax : List FRC.Derivation.Pat), (∀ (P : FRC.Derivation.Pat), P ∈ Ax → FRC.Derivation.PProp S P) → ∀ (Γ : FRC.Derivation.Tm → Prop) {φ : FRC.Derivation.Tm}, FRC.Derivation.ProvF S Ax Γ φ → FRC.Derivation.IsFm S φ) ∧ (∀ {S : FRC.Derivation.Sig} {Ax : List FRC.Derivation.Pat} {Γ : FRC.Derivation.Tm → Prop} {φ : FRC.Derivation.Tm} (a : FRC.Derivation.DerF S Ax Γ φ), FRC.Derivation.ProvF S Ax Γ φ) ∧ ∀ (A : List FRC.Derivation.Arrow) (σ σ' : Nat → Nat) (P : FRC.Derivation.Pat) (n : Nat), (∀ (k : Nat), k ∈ P.mvs → σ k = σ' k) → FRC.Derivation.InstT A σ P n → FRC.Derivation.InstT A σ' P n :=
+  @FRC.Ledger.p29069
+/-- 29:C26 (p29070) — Proposition derivations (v), the record fixes the formulas: let a table pass in two universes, in each as in C22. A name that names an individual term or a formula names the same expression in both. The hypothesis names and the line names of a certificate on this table that is valid for first-order logic therefore name the same formulas in both. Rests on C22, C24, C25. -/
+theorem record_fixes_formulas : (∀ (S : FRC.Derivation.Sig) (T : FRC.Derivation.Trace) (U V : FRC.Derivation.Universe) (e f : Nat → Nat), FRC.Derivation.Passes T U e → FRC.Derivation.Passes T V f → ∀ (u v : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U u → FRC.Derivation.Reads V v → ∀ (d : Nat), u (e d) = FRC.Derivation.Tm.var (0 : Nat) → v (f d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (n : Nat), FRC.Derivation.TmT S T.arrows d n → u (e n) = v (f n)) ∧ (∀ (S : FRC.Derivation.Sig) (T : FRC.Derivation.Trace) (U V : FRC.Derivation.Universe) (e f : Nat → Nat), FRC.Derivation.Passes T U e → FRC.Derivation.Passes T V f → ∀ (u v : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U u → FRC.Derivation.Reads V v → ∀ (d : Nat), u (e d) = FRC.Derivation.Tm.var (0 : Nat) → v (f d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (n : Nat), FRC.Derivation.FmT S T.arrows d n → u (e n) = v (f n)) ∧ ∀ (S : FRC.Derivation.Sig) (Ax : List FRC.Derivation.Pat) (T : FRC.Derivation.Trace) (U V : FRC.Derivation.Universe) (e f : Nat → Nat), FRC.Derivation.Passes T U e → FRC.Derivation.Passes T V f → ∀ (u v : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U u → FRC.Derivation.Reads V v → ∀ (d : Nat), u (e d) = FRC.Derivation.Tm.var (0 : Nat) → v (f d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (H : List Nat) (ls : List (Nat × FRC.Derivation.Just)), FRC.Derivation.ValidF S Ax H T.arrows d T.t ls → (∀ (n : Nat), n ∈ H → u (e n) = v (f n)) ∧ ∀ (p : Nat × FRC.Derivation.Just), p ∈ ls → u (e p.fst) = v (f p.fst) :=
+  @FRC.Ledger.p29070
+/-- 29:E2 (p29022) — Certificate conservativity: a $\Delta_0$ sentence takes its standard value in every frame that contains the values of its evaluation (counterpart 5:B6). The condition is on the evaluation and not on the parameters of the instance. Induction on a finite initial segment transfers instance-wise (B6). -/
 theorem certificate_conservativity : (∀ (N : Nat) (φ : FRC.Logic.Form) (env : Nat → Nat), FRC.Logic.boundF env φ < N → FRC.Logic.evalF? N env φ = FRC.Logic.evalF env φ) ∧ (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.FForm) (env : Nat → Nat), FRC.Logic.fval M env φ = true ↔ FRC.Logic.Sat M env φ) ∧ (∀ (n : Nat) (P : Nat → Bool), P (0 : Nat) = true → (∀ (x : Nat), x + (1 : Nat) < n → P x = true → P (x + (1 : Nat)) = true) → ∀ (x : Nat), x < n → P x = true) ∧ ∀ (P : Nat → Bool) (n x : Nat), FRC.Logic.leastBelow P n = some x → x < n ∧ P x = true ∧ ∀ (y : Nat), y < x → P y = false :=
   @FRC.Ledger.p29022
 /-- 29:E4 (p29024) — Effective determinacy on a finite frame: subsets and relations are finitely many, and the full second-order theory is decided by exhaustive evaluation over them. The finite direction of 5:D8. -/
 theorem effective_determinacy_finite_frame : (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), FRC.Logic.sval2 M env senv renv φ = true ↔ FRC.Logic.Sat2 M env senv renv φ) ∧ (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), FRC.Logic.Sat2 M env senv renv φ ∨ FRC.Logic.Sat2 M env senv renv φ.neg) ∧ ∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), ¬(FRC.Logic.Sat2 M env senv renv φ ∧ FRC.Logic.Sat2 M env senv renv φ.neg) :=
   @FRC.Ledger.p29024
-/-- 29:X1 (p29026) — \textbf{``One can always continue''} is derived, not posited: in a buffered finite frame every act on a reachable object succeeds and no enumeration below the horizon is exhausted (C8), while no check witnesses an end (C6, C7). Rests on C2, C6--C8. -/
-theorem one_can_always_continue : (∀ (σ D s k : Nat), s < σ → k < D → ∃ x y, FRC.Formation.chain σ D s k = some x ∧ (FRC.Formation.buffer σ D).form x = some y ∧ FRC.Formation.chain σ D s (k + (1 : Nat)) = some y ∧ x < y ∧ y < (FRC.Formation.buffer σ D).size) ∧ (∀ (U : FRC.Formation.Universe) (D : Nat → Bool), (∀ (x : Nat), x < (FRC.Formation.double U).size → D (FRC.Formation.swap U x) = D x) → FRC.Logic.count D (FRC.Formation.double U).size ≠ (1 : Nat)) ∧ ∀ (T : FRC.Formation.Trace) (x : Nat), (∀ (i : Nat), i < T.t → T.atom i x = false) → ∀ (y : Nat), y < T.t → (FRC.Formation.minimal T).form y ≠ some x :=
+/-- 29:X1 (p29026) — \textbf{No act on a presented stage fails:} in a buffer frame of $D\ge s^{K+1}$ rounds an agent whose records present one object each presents fewer than $s^{K+1}$ stages of the chain from a seed (C11), and the act on each presented stage yields a fresh object one level up (C8). Rests on C8, C11. -/
+theorem no_presented_act_fails : (∀ (s : Nat), (2 : Nat) ≤ s → ∀ (K σ D sd n : Nat), s ^ (K + (1 : Nat)) ≤ D → sd < σ → ∀ (code : Nat → Nat), (∀ (i : Nat), i < n → code i < FRC.Logic.records s K) → (∀ (i j : Nat), i < n → j < n → code i = code j → i = j) → n < D ∧ ∀ (k : Nat), k < n → ∃ x y, FRC.Formation.chain σ D sd k = some x ∧ (FRC.Formation.buffer σ D).form x = some y ∧ FRC.Formation.chain σ D sd (k + (1 : Nat)) = some y ∧ x < y ∧ y < (FRC.Formation.buffer σ D).size) ∧ ∀ (s : Nat), (2 : Nat) ≤ s → ∀ (K n : Nat) (code : Nat → Nat), (∀ (i : Nat), i < n → code i < FRC.Logic.records s K) → (∀ (i j : Nat), i < n → j < n → code i = code j → i = j) → n < s ^ (K + (1 : Nat)) :=
   @FRC.Ledger.p29026
-/-- 29:X2 (p29027) — \textbf{The finite ontology loses no proof practice:} induction is a theorem of every finite frame (B6) and every executed verification is a bounded instance (E2). Rests on B6, E2. -/
+/-- 29:X2 (p29027) — \textbf{The finite ontology keeps the proof practice of bounded instances:} induction is a theorem of every finite initial segment (B6), and a bounded sentence keeps its standard value in every frame that contains the values of its evaluation (E2). Rests on B6, E2. -/
 theorem finite_ontology_loses_nothing : (∀ (n : Nat) (P : Nat → Bool), P (0 : Nat) = true → (∀ (x : Nat), x + (1 : Nat) < n → P x = true → P (x + (1 : Nat)) = true) → ∀ (x : Nat), x < n → P x = true) ∧ ∀ (N : Nat) (φ : FRC.Logic.Form) (env : Nat → Nat), FRC.Logic.boundF env φ < N → FRC.Logic.evalF? N env φ = FRC.Logic.evalF env φ :=
   @FRC.Ledger.p29027
 -- end ledger predicates
@@ -52306,7 +54713,7 @@ namespace FRC.Ledger
 /-- p00015 — 00:B5. \textbf{The substrate residue}: the quarter-turn ($4\mid\Om-1$, B3) and the triality centre ($3\mid\Om+1$, B4) jointly hold iff $\Om\equiv5\pmod{12}$. Both are relations certified through the namings, never properties of an integer: $Q_4$ by the quantum naming (D4), the triality centre by the strong naming (D6). The inference runs structure $\to$ congruence (A3); a laboratory pattern instantiates the residue or does not (10:E9). -/
 theorem p00015 : (∀ (Ω : Nat), (4 : Nat) ∣ Ω - (1 : Nat) ∧ (3 : Nat) ∣ Ω + (1 : Nat) ↔ Ω % (12 : Nat) = (5 : Nat)) ∧ ∀ {Ω : Nat} [FRC.Pos Ω], FRC.Nat.isPrime Ω → (3 : Nat) < Ω → (((∃ ħ, ħ * ħ = (-1 : FRC.Shell Ω)) ∧ ¬∃ ω, ω * ω + ω + (1 : FRC.Shell Ω) = (0 : FRC.Shell Ω)) ↔ Ω % (12 : Nat) = (5 : Nat)) :=
   @FRC.Carrier.substrate_residue
-/-- p00165 — 7:A33, 00:B7. \textbf{Physical constants are definite Carrier residues}: the register $\{\dS,\Om,c,\hbar,G,k_B\}$ is generator-free in $\dS$ alone --- $G=2\dS=-c^2$, $c^2=2^{-1}$ (C8, D7), $\hbar^2=-1$, $k_B^2=-2$, $|k_B|=\hbar/c$; the defining congruences are the observer's complete certificates, $G$ exact, the rest up to sign (B10); $h:=-\hbar$ is the root-pair partner of $\hbar$ (B3, D7). No Subject counterpart of $G$ or $\hbar$; no fifth constant (C1). -/
+/-- p00165 — 7:A33, 00:B7. \textbf{Physical constants are definite Carrier states}: the register $\{\dS,\Om,c,\hbar,G,k_B\}$ is generator-free in $\dS$ alone --- $G=2\dS=-c^2$, $c^2=2^{-1}$ (C8, D7), $\hbar^2=-1$, $k_B^2=-2$, $|k_B|=\hbar/c$; the defining congruences are the observer's complete certificates, $G$ exact, the rest up to sign (B10); $h:=-\hbar$ is the root-pair partner of $\hbar$ (B3, D7). No Subject counterpart of $G$ or $\hbar$; no fifth constant (C1). -/
 theorem p00165 : ∀ {Ω : Nat} [FRC.Pos Ω] (S : Nat), FRC.Nat.isPrime Ω → Ω = (4 : Nat) * S + (1 : Nat) → (2 : FRC.Shell Ω) * FRC.Carrier.csq Ω S = (1 : FRC.Shell Ω) ∧ FRC.Carrier.grav Ω S = -FRC.Carrier.csq Ω S ∧ (2 : FRC.Shell Ω) * FRC.Carrier.grav Ω S = (-1 : FRC.Shell Ω) ∧ (∀ (x : FRC.Shell Ω), (2 : FRC.Shell Ω) * x = (-1 : FRC.Shell Ω) → x = FRC.Carrier.grav Ω S) ∧ (∃ ħ, ħ * ħ = (-1 : FRC.Shell Ω)) ∧ ((∃ c, c * c = FRC.Carrier.csq Ω S) ↔ S % (2 : Nat) = (0 : Nat)) ∧ (∀ (c ħ k : FRC.Shell Ω), c * c = FRC.Carrier.csq Ω S → ħ * ħ = (-1 : FRC.Shell Ω) → k * c = -ħ → k * k = (-2 : FRC.Shell Ω)) ∧ (∀ (x y : FRC.Shell Ω), x * x = y * y → x = y ∨ x = -y) ∧ ∀ (ħ : FRC.Shell Ω), ħ * ħ = (-1 : FRC.Shell Ω) → -ħ * -ħ = (-1 : FRC.Shell Ω) ∧ -ħ ≠ ħ :=
   @FRC.Carrier.register
 /-- p00166 — 00:B8. \textbf{The window ladder}: a nested Subject, $\p^2<\Om$, has its own horizon below the Carrier's quarter-root, $\sqrt\p<\Om^{1/4}$, and its shell below the coherence horizon, $\p<\Om^{1/2}$; the saturating Subject ($\p^2\to\Om$) locks the ladder $\mathrm{small}<\Om^{1/4}<\p\text{-hard}<\Om^{1/2}<\Om\text{-hard}<\Om$, one square-root horizon per embedding (the bands: B12). Lab-verified ($\Om=2{,}408{,}561$). -/
@@ -52798,6 +55205,9284 @@ theorem two_windings_radial_prediction : (2 : Nat) + (4 : Nat) * (1 : Nat) = (3 
 
 end FRC.YangMills
 
+/-! inlined: FrcCore/Theme/Kurepa.lean -/
+
+/-!
+# FrcCore.Theme.Kurepa — Kurepa's statement on every cardinality (24-kurepa)
+
+The left factorial `K N = Σ_{k<N} k!` counts the laws on the systems of fewer than `N` states. Divisibility is
+written in the mod form of `FRC.Nat`. The range (24:C4): a prime divides both `K N` and `N!` exactly when it is at most `N`
+and divides its own left factorial, so Kurepa's statement holds on an initial interval. The cycles (24:C5): Kurepa's
+statement at `N` is the statement that no odd prime splits the walk of any system of at most `N` states. The walks (24:C6):
+a count is prime exactly when it shares no factor with the laws of any one of its parts. The largest coherent structure (24:G2): a coherent count
+with no coherent count above it is the largest prime below the first failure. No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+open FRC.Nat (isPrime)
+
+/-- `n!`, the number of laws on a system of `n` states. -/
+def fact : Nat → Nat
+  | 0 => 1
+  | n + 1 => (n + 1) * fact n
+
+/-- Kurepa's left factorial `K N = Σ_{k<N} k!`, the number of laws on the parts of a system of `N` states. -/
+def K : Nat → Nat
+  | 0 => 0
+  | n + 1 => K n + fact n
+
+theorem le_of_mod_zero {m q : Nat} (hm : 0 < m) (h : m % q = 0) : q ≤ m :=
+  match Nat.lt_or_ge m q with
+  | .inl hlt => absurd ((FRC.Nat.mod_eq_of_lt hlt).symm.trans h) (Nat.ne_of_gt hm)
+  | .inr hge => hge
+
+/-- 24:C2: A system of at least `q` states admits a cycle of `q` states: `q` divides `k!` for `k ≥ q`. -/
+theorem fact_mod {q : Nat} (hq : 0 < q) : ∀ k, q ≤ k → fact k % q = 0
+  | 0, h => absurd hq (Nat.not_lt.mpr h)
+  | k + 1, h =>
+    match Nat.decEq q (k + 1) with
+    | .isTrue he => by
+      show ((k + 1) * fact k) % q = 0
+      rw [← he]
+      exact FRC.Nat.mul_mod_eq_zero_left hq (FRC.Nat.mod_self q hq)
+    | .isFalse hne => by
+      have hk : q ≤ k := Nat.le_of_lt_succ (Nat.lt_of_le_of_ne h hne)
+      show ((k + 1) * fact k) % q = 0
+      rw [Nat.mul_comm]
+      exact FRC.Nat.mul_mod_eq_zero_left hq (fact_mod hq k hk)
+
+theorem K_mod_add {q : Nat} (hq : 0 < q) : ∀ n, K (q + n) % q = K q % q
+  | 0 => rfl
+  | n + 1 => by
+    show (K (q + n) + fact (q + n)) % q = K q % q
+    rw [FRC.Nat.add_mod _ _ _ hq, fact_mod hq (q + n) (Nat.le_add_right q n), Nat.add_zero,
+      FRC.Nat.mod_mod _ _ hq]
+    exact K_mod_add hq n
+
+/-- 24:C2: The left factorial of a larger system has the residue of `K q` modulo `q`. -/
+theorem K_mod {q N : Nat} (hq : 0 < q) (h : q ≤ N) : K N % q = K q % q := by
+  have e : q + (N - q) = N := FRC.Nat.add_sub_of_le h
+  rw [← e]
+  exact K_mod_add hq (N - q)
+
+theorem prime_pos {q : Nat} (hq : isPrime q) : 0 < q := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hq.1
+
+/-- A prime that divides `k!` is at most `k`. -/
+theorem prime_fact {q : Nat} (hq : isPrime q) : ∀ k, fact k % q = 0 → q ≤ k
+  | 0, h => by
+    have h1 : (1 : Nat) % q = 1 := FRC.Nat.mod_eq_of_lt hq.1
+    exact absurd (h1.symm.trans h) (Nat.succ_ne_zero 0)
+  | k + 1, h =>
+    match FRC.Nat.prime_mul_mod hq (show ((k + 1) * fact k) % q = 0 from h) with
+    | .inl h1 => le_of_mod_zero (Nat.zero_lt_succ k) h1
+    | .inr h2 => Nat.le_succ_of_le (prime_fact hq k h2)
+
+/-- **The range (24:C4).** A prime divides both `K N` and `N!` exactly when it is at most `N` and divides its own left
+factorial. -/
+theorem common_cycle {q N : Nat} (hq : isPrime q) :
+    (K N % q = 0 ∧ fact N % q = 0) ↔ (q ≤ N ∧ K q % q = 0) :=
+  ⟨fun ⟨hK, hF⟩ =>
+      have hle : q ≤ N := prime_fact hq N hF
+      ⟨hle, (K_mod (prime_pos hq) hle).symm.trans hK⟩,
+   fun ⟨hle, hK⟩ => ⟨(K_mod (prime_pos hq) hle).trans hK, fact_mod (prime_pos hq) N hle⟩⟩
+
+/-- Kurepa's statement at `N`, odd part: no odd prime up to `N` divides its own left factorial. -/
+def KurepaAt (N : Nat) : Prop := ∀ q, isPrime q → 3 ≤ q → q ≤ N → K q % q ≠ 0
+
+/-- 24:C5: Kurepa's statement at `N` says that `K N` and `N!` share no odd prime. -/
+theorem kurepa_iff_common (N : Nat) :
+    KurepaAt N ↔ ∀ q, isPrime q → 3 ≤ q → ¬ (K N % q = 0 ∧ fact N % q = 0) :=
+  ⟨fun h q hq h3 hc => h q hq h3 ((common_cycle hq).mp hc).1 ((common_cycle hq).mp hc).2,
+   fun h q hq h3 hle hK => h q hq h3 ((common_cycle hq).mpr ⟨hle, hK⟩)⟩
+
+/-- **The range (24:C4), the interval.** Kurepa's statement passes to every smaller cardinality. -/
+theorem kurepa_mono {M N : Nat} (h : M ≤ N) (hN : KurepaAt N) : KurepaAt M :=
+  fun q hq h3 hle => hN q hq h3 (Nat.le_trans hle h)
+
+/-- **The range (24:C4), the inheritance.** A failure at `q` is a failure at every `N ≥ q`. -/
+theorem failure_inherited {q N : Nat} (hq : isPrime q) (h3 : 3 ≤ q) (hK : K q % q = 0) (hle : q ≤ N) :
+    ¬ KurepaAt N ∧ K N % q = 0 ∧ fact N % q = 0 :=
+  ⟨fun h => h q hq h3 hle hK, (common_cycle hq).mpr ⟨hle, hK⟩⟩
+
+/-- **The cycles (24:C5), the odd part.** Kurepa's statement at `N` holds exactly when on every system of `m ≤ N` states no odd
+prime divides both `m` and `K m`: no odd cycle splits the walk with the step `K m`. -/
+theorem kurepa_iff_systems (N : Nat) :
+    KurepaAt N ↔ ∀ m, 0 < m → m ≤ N → ∀ q, isPrime q → 3 ≤ q → m % q = 0 → K m % q ≠ 0 :=
+  ⟨fun h m hm hmN q hq h3 hd hK =>
+      have hqm : q ≤ m := le_of_mod_zero hm hd
+      h q hq h3 (Nat.le_trans hqm hmN) ((K_mod (prime_pos hq) hqm).symm.trans hK),
+   fun h q hq h3 hle => h q (prime_pos hq) hle q hq h3 (FRC.Nat.mod_self q (prime_pos hq))⟩
+
+/-- 24:C3, 24:C5, the parity: `K N ≡ 2 (mod 4)` from `N = 4` on, so `K N / 2` is odd. -/
+theorem K_mod_four : ∀ n, K (n + 4) % 4 = 2
+  | 0 => rfl
+  | n + 1 => by
+    show (K (n + 4) + fact (n + 4)) % 4 = 2
+    rw [FRC.Nat.add_mod _ _ _ (Nat.zero_lt_succ 3), fact_mod (Nat.zero_lt_succ 3) (n + 4) (Nat.le_add_left 4 n),
+      Nat.add_zero, FRC.Nat.mod_mod _ _ (Nat.zero_lt_succ 3)]
+    exact K_mod_four n
+
+/-- **The walks (24:C6), one part at a time.** A count is prime exactly when it shares no factor with the laws of any one
+of its parts: every walk with a step `k!`, `k < N`, is one cycle. -/
+theorem prime_iff_parts {N : Nat} (hN : 2 ≤ N) :
+    isPrime N ↔ ∀ k, k < N → ∀ d, 2 ≤ d → N % d = 0 → fact k % d ≠ 0 :=
+  have hN0 : 0 < N := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hN
+  ⟨fun hp k hk d hd hNd hF =>
+      match Nat.lt_or_ge d N with
+      | .inl hlt => hp.2 d hlt hd hNd
+      | .inr hge =>
+        have hdN : d = N := Nat.le_antisymm (le_of_mod_zero hN0 hNd) hge
+        absurd (prime_fact hp k (hdN ▸ hF)) (Nat.not_le.mpr hk),
+   fun h => ⟨hN, fun d hdN hd hNd =>
+      h (N - 1) (Nat.sub_lt hN0 (Nat.zero_lt_succ 0)) d hd hNd
+        (fact_mod (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hd) (N - 1) (Nat.le_sub_one_of_lt hdN))⟩⟩
+
+/-- **The walks (24:C6), all parts together.** On a prime count the walk with the step `K N` shares a factor with the count
+exactly when the count divides `K N`. -/
+theorem prime_walk {N : Nat} (hp : isPrime N) :
+    (∀ d, 2 ≤ d → N % d = 0 → K N % d ≠ 0) ↔ K N % N ≠ 0 :=
+  ⟨fun h => h N hp.1 (FRC.Nat.mod_self N (prime_pos hp)),
+   fun h d hd hNd hK =>
+      match Nat.lt_or_ge d N with
+      | .inl hlt => hp.2 d hlt hd hNd
+      | .inr hge => h ((Nat.le_antisymm (le_of_mod_zero (prime_pos hp) hNd) hge) ▸ hK)⟩
+
+/-- 24:B4: a count of at least three states is coherent when it contains no smaller cycle: it is prime, and Kurepa's
+statement holds at it. -/
+def Coherent (N : Nat) : Prop := 3 ≤ N ∧ isPrime N ∧ KurepaAt N
+
+/-- A bounded search returns a least witness or none. -/
+theorem least_or_none (F : Nat → Prop) (dec : ∀ d, Decidable (F d)) :
+    ∀ n, (∀ d, d < n → ¬ F d) ∨ (∃ d, d < n ∧ F d ∧ ∀ e, e < d → ¬ F e)
+  | 0 => .inl (fun d hd => absurd hd (Nat.not_lt_zero d))
+  | n + 1 =>
+    match least_or_none F dec n with
+    | .inr ⟨d, hd, hF, hmin⟩ => .inr ⟨d, Nat.lt_succ_of_lt hd, hF, hmin⟩
+    | .inl hnone =>
+      match dec n with
+      | .isTrue hF => .inr ⟨n, Nat.lt_succ_self n, hF, hnone⟩
+      | .isFalse hF => .inl (fun d hd =>
+          match Nat.decEq d n with
+          | .isTrue he => he ▸ hF
+          | .isFalse hne => hnone d (Nat.lt_of_le_of_ne (Nat.le_of_lt_succ hd) hne))
+
+theorem mod_trans {n d q : Nat} (hq : 0 < q) (hd : 0 < d) (h1 : n % d = 0) (h2 : d % q = 0) : n % q = 0 :=
+  match (FRC.Nat.dvd_iff_mod hd).mpr h1 with
+  | ⟨c, hc⟩ => by rw [hc]; exact FRC.Nat.mul_mod_eq_zero_left hq h2
+
+/-- Every count from 2 on has a prime factor, and the factor is at most the count. -/
+theorem prime_factor : ∀ m n, n ≤ m → 2 ≤ n → ∃ q, q ≤ n ∧ isPrime q ∧ n % q = 0
+  | 0, _, hm, h2 => absurd (Nat.le_trans h2 hm) (Nat.not_succ_le_zero 1)
+  | m + 1, n, hm, h2 =>
+    have hn0 : 0 < n := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) h2
+    match least_or_none (fun d => 2 ≤ d ∧ n % d = 0) (fun _ => inferInstance) n with
+    | .inl hnone => ⟨n, Nat.le_refl n, ⟨h2, fun d hd h2d hmod => hnone d hd ⟨h2d, hmod⟩⟩, FRC.Nat.mod_self n hn0⟩
+    | .inr ⟨d, hd, ⟨h2d, hmod⟩, _⟩ =>
+      have hd0 : 0 < d := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) h2d
+      match prime_factor m d (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le hd hm)) h2d with
+      | ⟨q, hqd, hq, hdq⟩ => ⟨q, Nat.le_trans hqd (Nat.le_of_lt hd), hq, mod_trans (prime_pos hq) hd0 hmod hdq⟩
+
+theorem fact_pos : ∀ n, 0 < fact n
+  | 0 => Nat.zero_lt_succ 0
+  | n + 1 => Nat.mul_pos (Nat.zero_lt_succ n) (fact_pos n)
+
+/-- 24:G2: Euclid's theorem in its bounded form: there is a prime above the count `N` and at most `N! + 1`. -/
+theorem prime_above (N : Nat) : ∃ p, isPrime p ∧ N < p ∧ p ≤ fact N + 1 :=
+  match prime_factor (fact N + 1) (fact N + 1) (Nat.le_refl _) (Nat.succ_le_succ (fact_pos N)) with
+  | ⟨q, hqle, hq, hmod⟩ =>
+    ⟨q, hq, (match Nat.lt_or_ge N q with
+      | .inl h => h
+      | .inr hge =>
+        have h1 : (1 : Nat) % q = 0 :=
+          FRC.Nat.mod_eq_zero_of_add (prime_pos hq) hmod (fact_mod (prime_pos hq) N hge)
+        absurd ((FRC.Nat.mod_eq_of_lt hq.1).symm.trans h1) (Nat.succ_ne_zero 0)), hqle⟩
+
+/-- **The largest coherent structure (24:G2), the arithmetic step.** A coherent count with no coherent count above it lies below a first failure
+of Kurepa's statement, and it is the largest prime below that failure. The two hypotheses are statements (1) and (2) of
+The largest coherent structure (24:G2), read in the classical extrapolation (the reading 24:B8): the totality is
+coherent (00:A3 and 00:A10, with the naming 24:B7), and no coherent count lies above it (the entropy bound 24:A8,
+24:A10, row 24:G9). The conclusion is its statement (4). -/
+theorem largest_coherent {Ω : Nat} (h1 : Coherent Ω) (h2 : ∀ N, Coherent N → N ≤ Ω) :
+    ∃ ℓ, isPrime ℓ ∧ 3 ≤ ℓ ∧ K ℓ % ℓ = 0 ∧ Ω < ℓ ∧
+      (∀ q, isPrime q → 3 ≤ q → K q % q = 0 → ℓ ≤ q) ∧ (∀ r, isPrime r → r < ℓ → r ≤ Ω) :=
+  match prime_above Ω with
+  | ⟨p, hp, hΩp, _⟩ =>
+    match least_or_none (fun q => isPrime q ∧ 3 ≤ q ∧ K q % q = 0) (fun _ => inferInstance) (p + 1) with
+    | .inl hnone =>
+      absurd (h2 p ⟨Nat.le_trans h1.1 (Nat.le_of_lt hΩp), hp, fun q hq h3 hle hK => hnone q (Nat.lt_succ_of_le hle) ⟨hq, h3, hK⟩⟩)
+        (Nat.not_le.mpr hΩp)
+    | .inr ⟨ℓ, _, ⟨hℓp, hℓ3, hℓK⟩, hmin⟩ =>
+      have hΩℓ : Ω < ℓ :=
+        match Nat.lt_or_ge Ω ℓ with
+        | .inl h => h
+        | .inr hge => absurd hℓK (h1.2.2 ℓ hℓp hℓ3 hge)
+      ⟨ℓ, hℓp, hℓ3, hℓK, hΩℓ,
+        fun q hq h3 hK =>
+          match Nat.lt_or_ge q ℓ with
+          | .inl hlt => absurd ⟨hq, h3, hK⟩ (hmin q hlt)
+          | .inr hge => hge,
+        fun r hr hrℓ =>
+          match Nat.lt_or_ge r 3 with
+          | .inl hlt => Nat.le_trans (Nat.le_of_lt hlt) h1.1
+          | .inr hge => h2 r ⟨hge, hr, fun q hq h3 hle hK => hmin q (Nat.lt_of_le_of_lt hle hrℓ) ⟨hq, h3, hK⟩⟩⟩
+
+/-- 24:G3, the consequence of 24:G2: Under the same two hypotheses Kurepa's statement does not hold on every
+cardinality. -/
+theorem kurepa_fails {Ω : Nat} (h1 : Coherent Ω) (h2 : ∀ N, Coherent N → N ≤ Ω) : ¬ ∀ N, KurepaAt N :=
+  fun hall =>
+    match largest_coherent h1 h2 with
+    | ⟨ℓ, hℓp, hℓ3, hℓK, _⟩ => hall ℓ ℓ hℓp hℓ3 (Nat.le_refl ℓ) hℓK
+
+/-- 24:G6, the statement that needs no hypothesis: let a class of counts have a member between each count `N` and a
+bound `B N`, and let Kurepa's statement hold at every member of the class. Then Kurepa's statement holds at every count.
+A statement that holds at every member and implies Kurepa's statement there therefore implies Kurepa's hypothesis. -/
+theorem every_member_gives_hypothesis (C : Nat → Prop) (B : Nat → Nat)
+    (hC : ∀ N, ∃ p, C p ∧ N < p ∧ p ≤ B N) (hall : ∀ p, C p → KurepaAt p) : ∀ N, KurepaAt N :=
+  fun N =>
+    match hC N with
+    | ⟨p, hp, hNp, _⟩ => kurepa_mono (Nat.le_of_lt hNp) (hall p hp)
+
+/-- 24:G6: under the two hypotheses of `largest_coherent`, let a class of counts have a member between each count `N`
+and a bound `B N`. Then Kurepa's statement does not hold at every member of the class. A statement that holds at every
+member therefore does not imply Kurepa's statement at that member. -/
+theorem not_every_member {Ω : Nat} (h1 : Coherent Ω) (h2 : ∀ N, Coherent N → N ≤ Ω) (C : Nat → Prop) (B : Nat → Nat)
+    (hC : ∀ N, ∃ p, C p ∧ N < p ∧ p ≤ B N) : ¬ ∀ p, C p → KurepaAt p :=
+  fun hall => kurepa_fails h1 h2 (fun N =>
+    match hC N with
+    | ⟨p, hp, hNp, _⟩ => kurepa_mono (Nat.le_of_lt hNp) (hall p hp))
+
+/-- 24:G6, the class of the primes: under the same hypotheses Kurepa's statement does not hold at every prime. -/
+theorem not_every_prime {Ω : Nat} (h1 : Coherent Ω) (h2 : ∀ N, Coherent N → N ≤ Ω) :
+    ¬ ∀ p, isPrime p → KurepaAt p :=
+  not_every_member h1 h2 isPrime (fun N => fact N + 1) prime_above
+
+/-- 24:G9, the arithmetic of the registered structures: a count `n` of the window of a Subject of `p` states,
+`n² < p`, with `p² < Ω`, has `n⁴ < Ω`. A Subject registers structures of fewer than `Ω^(1/4)` states. -/
+theorem registered_below_fourth_root {n p Ω : Nat} (h1 : n * n < p) (h2 : p * p < Ω) : (n * n) * (n * n) < Ω :=
+  have e1 : (n * n) * (n * n) ≤ (n * n) * (n * n + 1) := Nat.mul_le_mul_left (n * n) (Nat.le_succ (n * n))
+  have e2 : (n * n) * (n * n + 1) < (n * n + 1) * (n * n + 1) := by
+    rw [Nat.succ_mul (n * n) (n * n + 1)]
+    exact Nat.lt_add_of_pos_right (Nat.succ_pos (n * n))
+  have e3 : (n * n + 1) * (n * n + 1) ≤ p * p := Nat.mul_le_mul h1 h1
+  Nat.lt_trans (Nat.lt_of_le_of_lt e1 (Nat.lt_of_lt_of_le e2 e3)) h2
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaCounts.lean -/
+
+/-!
+# FrcCore.Theme.KurepaCounts — the counts behind the left factorial on a shell (24-kurepa)
+
+On a shell of odd cardinality `p = q + 1` the left factorial `K p`, the factorials and the numbers `D n` of laws
+with no fixed state are residues of the shell. The cut law `K p = K n + (-1)^n n! D m` holds at every cut
+`n + m = q`. At `n = 0` it is `K p = D q` (24:D1), and with `P (-n-1) = (-1)^n D n` it is the vector of 24:E1.
+`D p = -1` (24:D2) and `D (n + p) = -D n` (24:D6). The shell has exactly one vector with `P (z - 1) = 1 + z P z`,
+and `n! P n = K p - K n` (24:E1). No primality is used: every statement holds on every odd cardinality. No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+variable {p : Nat} [Pos p]
+
+theorem ofNat_add' (x y : Nat) : (Shell.ofNat x : Shell p) + Shell.ofNat y = Shell.ofNat (x + y) :=
+  Shell.ext (by
+    show ((x % p) + (y % p)) % p = (x + y) % p
+    exact (FRC.Nat.add_mod x y p Shell.hp).symm)
+
+theorem ofNat_mul' (x y : Nat) : (Shell.ofNat x : Shell p) * Shell.ofNat y = Shell.ofNat (x * y) :=
+  Shell.ext (by
+    show ((x % p) * (y % p)) % p = (x * y) % p
+    exact (FRC.Nat.mul_mod x y p Shell.hp).symm)
+
+theorem ofNat_self : (Shell.ofNat p : Shell p) = 0 :=
+  Shell.ext (by
+    show p % p = 0
+    exact FRC.Nat.mod_self p Shell.hp)
+
+/-- `n!` read on the shell. -/
+def factS : Nat → Shell p
+  | 0 => 1
+  | n + 1 => Shell.ofNat (n + 1) * factS n
+
+/-- The left factorial `K n` read on the shell. -/
+def KS : Nat → Shell p
+  | 0 => 0
+  | n + 1 => KS n + factS n
+
+/-- The number `D n` of laws on `n` states with no fixed state, read on the shell:
+`D 0 = 1`, `D (n + 1) = (n + 1) D n + (-1)^(n + 1)`. -/
+def DS : Nat → Shell p
+  | 0 => 1
+  | n + 1 => Shell.ofNat (n + 1) * DS n + (-1 : Shell p) ^ (n + 1)
+
+theorem factS_eq : ∀ n, (factS n : Shell p) = Shell.ofNat (fact n)
+  | 0 => rfl
+  | n + 1 => by
+    show Shell.ofNat (n + 1) * factS n = Shell.ofNat ((n + 1) * fact n)
+    rw [factS_eq n, ofNat_mul']
+
+theorem KS_eq : ∀ n, (KS n : Shell p) = Shell.ofNat (K n)
+  | 0 => rfl
+  | n + 1 => by
+    show KS n + factS n = Shell.ofNat (K n + fact n)
+    rw [KS_eq n, factS_eq n, ofNat_add']
+
+/-! ### Signs on an odd shell -/
+
+theorem neg_one_pow_odd (hodd : p % 2 = 1) : (-1 : Shell p) ^ p = -1 := by
+  rw [Shell.neg_one_pow]
+  exact ite_eq_right (by rw [hodd]; exact fun e => Nat.noConfusion e)
+
+theorem neg_one_sq : (-1 : Shell p) * -1 = 1 := by
+  rw [Shell.neg_mul_neg, Shell.one_mul]
+
+/-- If `a` times `-1` is `-1`, then `a = 1`. -/
+theorem eq_one_of_mul_neg_one {a : Shell p} (h : a * -1 = -1) : a = 1 := by
+  have e : a * -1 * -1 = -1 * -1 := congrArg (fun x => x * -1) h
+  rw [Shell.mul_assoc, neg_one_sq, Shell.mul_one] at e
+  exact e
+
+/-- The signs of the two sides of a cut multiply to one: `(-1)^n (-1)^(m+1) = 1` when `n + (m + 1) + 1 = p`. -/
+theorem sign_cut (hodd : p % 2 = 1) {n m : Nat} (h : n + (m + 1) + 1 = p) :
+    (-1 : Shell p) ^ n * (-1) ^ (m + 1) = 1 := by
+  apply eq_one_of_mul_neg_one
+  have e : (-1 : Shell p) ^ (n + (m + 1) + 1) = (-1) ^ n * (-1) ^ (m + 1) * -1 := by
+    rw [Shell.pow_succ, Shell.pow_add]
+  rw [← e, h]
+  exact neg_one_pow_odd hodd
+
+/-! ### Two identities of the ring -/
+
+theorem ring_one (a c f d : Shell p) : a * -1 * (c * f) * d = a * f * (-c * d) := by
+  have l : a * -1 * (c * f) * d = -(a * (c * (f * d))) := by
+    rw [← Shell.mul_neg a 1, Shell.mul_one, ← Shell.neg_mul a (c * f), ← Shell.neg_mul (a * (c * f)) d,
+      Shell.mul_assoc a (c * f) d, Shell.mul_assoc c f d]
+  have r : a * f * (-c * d) = -(a * (c * (f * d))) := by
+    rw [← Shell.neg_mul c d, ← Shell.mul_neg (a * f) (c * d), Shell.mul_assoc a f (c * d),
+      Shell.mul_left_comm f c d]
+  rw [l, r]
+
+theorem ring_two (a f b : Shell p) (hab : a * b = 1) : a * f * b = f := by
+  rw [Shell.mul_assoc, Shell.mul_comm f b, ← Shell.mul_assoc, hab, Shell.one_mul]
+
+/-! ### The cut law -/
+
+/-- The cut, on a shell: `K n + (-1)^n n! D m`. -/
+def cut (n m : Nat) : Shell p := KS n + (-1 : Shell p) ^ n * factS n * DS m
+
+/-- Moving the cut by one state does not change it: `cut (n + 1) m = cut n (m + 1)` when `n + m + 2 = p`. -/
+theorem cut_step (hodd : p % 2 = 1) {n m : Nat} (h : n + (m + 1) + 1 = p) :
+    (cut (n + 1) m : Shell p) = cut n (m + 1) := by
+  have hc : (Shell.ofNat (m + 1) : Shell p) = -Shell.ofNat (n + 1) := by
+    apply Shell.eq_neg_of_add_eq_zero
+    rw [ofNat_add']
+    have e : m + 1 + (n + 1) = p := by
+      rw [Nat.add_comm (m + 1) (n + 1), Nat.add_assoc n 1 (m + 1), Nat.add_comm 1 (m + 1)]; exact h
+    rw [e]
+    exact ofNat_self
+  show KS n + factS n + (-1 : Shell p) ^ (n + 1) * (Shell.ofNat (n + 1) * factS n) * DS m
+    = KS n + (-1 : Shell p) ^ n * factS n * (Shell.ofNat (m + 1) * DS m + (-1 : Shell p) ^ (m + 1))
+  rw [Shell.pow_succ, ring_one, Shell.left_distrib, ring_two _ _ _ (sign_cut hodd h), hc, Shell.add_assoc,
+    Shell.add_comm (factS n)]
+
+/-- The cut is the same at every place: `cut n m = D (n + m)` when `n + m + 1 = p`. -/
+theorem cut_eq (hodd : p % 2 = 1) : ∀ n m : Nat, n + m + 1 = p → (cut n m : Shell p) = DS (n + m)
+  | 0, m, _ => by
+    show (0 : Shell p) + (1 : Shell p) * 1 * DS m = DS (0 + m)
+    rw [Shell.zero_add, Shell.mul_one, Shell.one_mul, Nat.zero_add]
+  | n + 1, m, h => by
+    have h' : n + (m + 1) + 1 = p := by
+      rw [← h, Nat.add_assoc n 1 m, Nat.add_comm 1 m]
+    rw [cut_step hodd h', cut_eq hodd n (m + 1) (by exact h')]
+    have e : n + (m + 1) = n + 1 + m := by rw [Nat.add_assoc n 1 m, Nat.add_comm 1 m]
+    rw [e]
+
+/-- At the last place the cut is the left factorial of the shell's cardinality: `cut q 0 = K (q + 1)`. -/
+theorem cut_last {q : Nat} (hq : q + 1 = p) (hodd : p % 2 = 1) : (cut q 0 : Shell p) = KS (q + 1) := by
+  have hs : (-1 : Shell p) ^ q = 1 := by
+    apply eq_one_of_mul_neg_one
+    rw [← Shell.pow_succ, hq]
+    exact neg_one_pow_odd hodd
+  show KS q + (-1 : Shell p) ^ q * factS q * (1 : Shell p) = KS q + factS q
+  rw [hs, Shell.one_mul, Shell.mul_one]
+
+/-- 24:E1 (iii), the cut law on every odd shell: `K p = K n + (-1)^n n! D m` at every cut `n + m + 1 = p`. -/
+theorem cut_law {q : Nat} (hq : q + 1 = p) (hodd : p % 2 = 1) {n m : Nat} (h : n + m + 1 = p) :
+    (Shell.ofNat (K p) : Shell p) = KS n + (-1 : Shell p) ^ n * factS n * DS m := by
+  have e1 : (cut n m : Shell p) = DS (n + m) := cut_eq hodd n m h
+  have e2 : (cut q 0 : Shell p) = DS (q + 0) := cut_eq hodd q 0 (by rw [Nat.add_zero]; exact hq)
+  have e3 : n + m = q + 0 := by
+    have : n + m + 1 = q + 1 := h.trans hq.symm
+    exact Nat.succ.inj this
+  have ek : (KS p : Shell p) = KS (q + 1) := congrArg (fun k => (KS k : Shell p)) hq.symm
+  rw [← KS_eq, ek, ← cut_last hq hodd, e2, ← e3, ← e1]
+  rfl
+
+/-- 24:D1 on every odd shell: `K p = D (p - 1)`. -/
+theorem left_factorial_is_derangement {q : Nat} (hq : q + 1 = p) (hodd : p % 2 = 1) :
+    (Shell.ofNat (K p) : Shell p) = DS q := by
+  have e2 : (cut q 0 : Shell p) = DS (q + 0) := cut_eq hodd q 0 (by rw [Nat.add_zero]; exact hq)
+  have ek : (KS p : Shell p) = KS (q + 1) := congrArg (fun k => (KS k : Shell p)) hq.symm
+  rw [← KS_eq, ek, ← cut_last hq hodd, e2]
+  rfl
+
+/-- 24:D2 on every odd shell: `D p = -1`. -/
+theorem derangement_self {q : Nat} (hq : q + 1 = p) (hodd : p % 2 = 1) : (DS (q + 1) : Shell p) = -1 := by
+  show Shell.ofNat (q + 1) * DS q + (-1 : Shell p) ^ (q + 1) = -1
+  rw [hq, ofNat_self, Shell.zero_mul, Shell.zero_add]
+  exact neg_one_pow_odd hodd
+
+theorem ofNat_add_self' (n : Nat) : (Shell.ofNat (n + p) : Shell p) = Shell.ofNat n := by
+  rw [← ofNat_add', ofNat_self, Shell.add_zero]
+
+/-- 24:D6 on every odd shell: `D (n + p) = -D n`. -/
+theorem derangement_antiperiodic {q : Nat} (hq : q + 1 = p) (hodd : p % 2 = 1) :
+    ∀ n, (DS (n + p) : Shell p) = -DS n
+  | 0 => by
+    have ek : (DS p : Shell p) = DS (q + 1) := congrArg (fun k => (DS k : Shell p)) hq.symm
+    rw [Nat.zero_add, ek]
+    exact derangement_self hq hodd
+  | n + 1 => by
+    have e : n + 1 + p = n + p + 1 := by rw [Nat.add_assoc n 1 p, Nat.add_comm 1 p]; rfl
+    rw [e]
+    show Shell.ofNat (n + p + 1) * DS (n + p) + (-1 : Shell p) ^ (n + p + 1)
+      = -(Shell.ofNat (n + 1) * DS n + (-1 : Shell p) ^ (n + 1))
+    have e2 : n + p + 1 = n + 1 + p := e.symm
+    rw [derangement_antiperiodic hq hodd n, e2, ofNat_add_self', Shell.pow_add, neg_one_pow_odd hodd,
+      ← Shell.mul_neg, ← Shell.mul_neg, Shell.mul_one, Shell.neg_add_rev]
+
+/-- 24:E1 (ii), the vector read downward: with `P (-n-1) = (-1)^n D n`, the equation `P (z - 1) = 1 + z P z`
+holds at `z = -(n + 1)`. -/
+theorem vector_down (n : Nat) :
+    ((-1 : Shell p) ^ (n + 1) * DS (n + 1) : Shell p)
+      = 1 + -Shell.ofNat (n + 1) * ((-1 : Shell p) ^ n * DS n) := by
+  show (-1 : Shell p) ^ (n + 1) * (Shell.ofNat (n + 1) * DS n + (-1 : Shell p) ^ (n + 1))
+      = 1 + -Shell.ofNat (n + 1) * ((-1 : Shell p) ^ n * DS n)
+  have sq : (-1 : Shell p) ^ (n + 1) * (-1 : Shell p) ^ (n + 1) = 1 := by
+    rw [← Shell.mul_pow, neg_one_sq, Shell.one_pow]
+  have t : (-1 : Shell p) ^ (n + 1) * (Shell.ofNat (n + 1) * DS n)
+      = -Shell.ofNat (n + 1) * ((-1 : Shell p) ^ n * DS n) := by
+    rw [Shell.pow_succ, ← Shell.mul_neg ((-1 : Shell p) ^ n) 1, Shell.mul_one,
+      ← Shell.neg_mul ((-1 : Shell p) ^ n) (Shell.ofNat (n + 1) * DS n),
+      ← Shell.neg_mul (Shell.ofNat (n + 1)) ((-1 : Shell p) ^ n * DS n),
+      Shell.mul_left_comm ((-1 : Shell p) ^ n) (Shell.ofNat (n + 1)) (DS n)]
+  rw [Shell.left_distrib, sq, t, Shell.add_comm]
+
+/-- 24:F1, the witness: the alternating sum of the factorials vanishes on the shell of 13 states. -/
+def AS : Nat → Shell p
+  | 0 => 0
+  | n + 1 => AS n + (-1 : Shell p) ^ n * factS n
+
+/-- 24:F1: on the shell of 13 states the alternating sum of the factorials is zero. -/
+theorem alternating_sum_13 : (AS 13 : Shell 13) = 0 := by decide
+
+/-! ### One vector (24:E1)
+
+A vector on a shell is a function `P` on its residues with `P (z - 1) = 1 + z P z` at every residue `z`. At `z = 0`
+the equation gives `P (-1) = 1`, and it then gives `P (-(n + 2))` from `P (-(n + 1))`. Every residue is `-(n + 1)` for
+some count `n`, so two vectors are equal. The values on the way down are `P (-(n + 1)) = (-1)^n D n`, and these values
+form a vector, so the shell has exactly one. `P 0 = K p` on a shell of odd cardinality, and on the way up
+`n! P n = P 0 - K n` at every count `n`: the formula `P n = (K p - K n) / n!` without the division. -/
+
+/-- The equation of the vector of 24:E1: `P (z - 1) = 1 + z P z` at every residue `z` of the shell. -/
+def IsVector (P : Shell p → Shell p) : Prop := ∀ z : Shell p, P (z + -1) = 1 + z * P z
+
+theorem neg_ofNat_succ (n : Nat) : (-(Shell.ofNat (n + 1)) : Shell p) = -Shell.ofNat n + -1 := by
+  rw [← Shell.neg_add_rev]
+  exact congrArg (fun x => -x) (ofNat_add' n 1).symm
+
+/-- Every residue of the shell is `-(n + 1)` for some count `n`. -/
+theorem exists_neg_succ (z : Shell p) : ∃ n, z = -(Shell.ofNat (n + 1) : Shell p) := by
+  have hz : z = -(Shell.ofNat (-z).val : Shell p) := by rw [Shell.ofNat_val, Shell.neg_neg]
+  cases h : (-z).val with
+  | zero =>
+    refine ⟨p - 1, ?_⟩
+    rw [h] at hz
+    rw [FRC.Nat.sub_add_cancel Shell.hp, ofNat_self, Shell.neg_zero]
+    exact hz.trans Shell.neg_zero
+  | succ k =>
+    rw [h] at hz
+    exact ⟨k, hz⟩
+
+theorem vector_chain {P Q : Shell p → Shell p} (hP : IsVector P) (hQ : IsVector Q) :
+    ∀ n, P (-(Shell.ofNat (n + 1))) = Q (-(Shell.ofNat (n + 1)))
+  | 0 => by
+    have e : (-(Shell.ofNat (0 + 1)) : Shell p) = 0 + -1 := (Shell.zero_add (-1)).symm
+    rw [e, hP 0, hQ 0, Shell.zero_mul, Shell.zero_mul]
+  | n + 1 => by
+    rw [neg_ofNat_succ (n + 1), hP (-(Shell.ofNat (n + 1))), hQ (-(Shell.ofNat (n + 1))), vector_chain hP hQ n]
+
+/-- **24:E1, the uniqueness.** Two vectors of a shell are equal: the equation `P (z - 1) = 1 + z P z` has at most one
+solution. -/
+theorem vector_unique {P Q : Shell p → Shell p} (hP : IsVector P) (hQ : IsVector Q) (z : Shell p) : P z = Q z := by
+  obtain ⟨n, hn⟩ := exists_neg_succ z
+  rw [hn]
+  exact vector_chain hP hQ n
+
+/-- 24:E1: the values of a vector on the way down are `P (-(n + 1)) = (-1)^n D n`. -/
+theorem vector_values {P : Shell p → Shell p} (hP : IsVector P) :
+    ∀ n, P (-(Shell.ofNat (n + 1))) = (-1 : Shell p) ^ n * DS n
+  | 0 => by
+    have e : (-(Shell.ofNat (0 + 1)) : Shell p) = 0 + -1 := (Shell.zero_add (-1)).symm
+    rw [e, hP 0, Shell.zero_mul, Shell.add_zero]
+    exact (Shell.one_mul 1).symm
+  | n + 1 => by
+    rw [neg_ofNat_succ (n + 1), hP (-(Shell.ofNat (n + 1))), vector_values hP n]
+    exact (vector_down n).symm
+
+/-- The vector of the shell: at `z = -(n + 1)`, with `n` the residue of `-z - 1`, its value is `(-1)^n D n`. -/
+def vectorP (z : Shell p) : Shell p := (-1 : Shell p) ^ (-z + -1).val * DS (-z + -1).val
+
+theorem ofNat_succ_sub_one (n : Nat) : (Shell.ofNat (n + 1) : Shell p) + -1 = Shell.ofNat n := by
+  have h1 : (Shell.ofNat 1 : Shell p) + -1 = 0 := Shell.add_neg 1
+  rw [← ofNat_add' n 1, Shell.add_assoc, h1, Shell.add_zero]
+
+/-- **24:E1, the existence.** The values `(-1)^n D n` at `-(n + 1)` form a vector of the shell. -/
+theorem vectorP_isVector : IsVector (vectorP : Shell p → Shell p) := fun z => by
+  have ha : -(z + -1) + -1 = -z := by
+    rw [Shell.neg_add_rev, Shell.neg_neg, Shell.add_assoc, Shell.add_neg, Shell.add_zero]
+  show (-1 : Shell p) ^ (-(z + -1) + -1).val * DS (-(z + -1) + -1).val = 1 + z * vectorP z
+  rw [ha]
+  have hz : z = -(Shell.ofNat (-z).val : Shell p) := by rw [Shell.ofNat_val, Shell.neg_neg]
+  cases h : (-z).val with
+  | zero =>
+    rw [h] at hz
+    have hz0 : z = 0 := hz.trans Shell.neg_zero
+    rw [hz0, Shell.zero_mul, Shell.add_zero]
+    exact Shell.one_mul 1
+  | succ j =>
+    have hlt : (-z).val < p := (-z).lt
+    rw [h] at hlt
+    have hj : j < p := Nat.lt_of_succ_lt hlt
+    have hidx : (-z + -1).val = j := by
+      have e : -z = (Shell.ofNat (j + 1) : Shell p) := by rw [← h, Shell.ofNat_val]
+      rw [e, ofNat_succ_sub_one]
+      exact FRC.Nat.mod_eq_of_lt hj
+    rw [h] at hz
+    show (-1 : Shell p) ^ (j + 1) * DS (j + 1) = 1 + z * ((-1 : Shell p) ^ (-z + -1).val * DS (-z + -1).val)
+    rw [hidx, hz]
+    exact vector_down j
+
+/-- **24:E1, one vector.** A function on the shell is a vector exactly when it is the vector `vectorP`. -/
+theorem vector_iff {P : Shell p → Shell p} : IsVector P ↔ ∀ z, P z = vectorP z :=
+  ⟨fun hP z => vector_unique hP vectorP_isVector z,
+   fun h z => by rw [h (z + -1), h z]; exact vectorP_isVector z⟩
+
+/-- 24:E1: on a shell of odd cardinality a vector has `P 0 = K p`. -/
+theorem vector_zero {q : Nat} (hq : q + 1 = p) (hodd : p % 2 = 1) {P : Shell p → Shell p} (hP : IsVector P) :
+    P 0 = Shell.ofNat (K p) := by
+  have h0 : (0 : Shell p) = -(Shell.ofNat (q + 1)) := by
+    rw [hq, ofNat_self, Shell.neg_zero]
+  have hs : (-1 : Shell p) ^ q = 1 := by
+    apply eq_one_of_mul_neg_one
+    rw [← Shell.pow_succ, hq]
+    exact neg_one_pow_odd hodd
+  have hv := vector_values hP q
+  rw [← h0, hs, Shell.one_mul] at hv
+  exact hv.trans (left_factorial_is_derangement hq hodd).symm
+
+/-- **24:E1, the formula.** A vector has `n! P n = P 0 - K n` at every count `n`. -/
+theorem vector_formula {P : Shell p → Shell p} (hP : IsVector P) :
+    ∀ n, factS n * P (Shell.ofNat n) = P 0 + -KS n
+  | 0 => by
+    show (1 : Shell p) * P 0 = P 0 + -0
+    rw [Shell.one_mul, Shell.neg_zero, Shell.add_zero]
+  | n + 1 => by
+    have e : (Shell.ofNat n : Shell p) = Shell.ofNat (n + 1) + -1 := by
+      have h1 : (Shell.ofNat 1 : Shell p) + -1 = 0 := Shell.add_neg 1
+      rw [← ofNat_add' n 1, Shell.add_assoc, h1, Shell.add_zero]
+    have step : P (Shell.ofNat n) = 1 + Shell.ofNat (n + 1) * P (Shell.ofNat (n + 1)) := by
+      have h := hP (Shell.ofNat (n + 1))
+      rw [← e] at h
+      exact h
+    have h1 : Shell.ofNat (n + 1) * P (Shell.ofNat (n + 1)) = P (Shell.ofNat n) + -1 := by
+      rw [step, Shell.add_comm 1, Shell.add_assoc, Shell.add_neg, Shell.add_zero]
+    show Shell.ofNat (n + 1) * factS n * P (Shell.ofNat (n + 1)) = P 0 + -(KS n + factS n)
+    rw [Shell.mul_comm (Shell.ofNat (n + 1)) (factS n), Shell.mul_assoc, h1, Shell.left_distrib,
+      vector_formula hP n, Shell.neg_add_rev, Shell.add_assoc, ← Shell.mul_neg, Shell.mul_one]
+
+/-- **24:E1, the formula on an odd shell.** `n! P n = K p - K n` at every count `n`. -/
+theorem vector_formula_K {q : Nat} (hq : q + 1 = p) (hodd : p % 2 = 1) {P : Shell p → Shell p} (hP : IsVector P)
+    (n : Nat) : factS n * P (Shell.ofNat n) = Shell.ofNat (K p) + -KS n := by
+  rw [vector_formula hP n, vector_zero hq hodd hP]
+
+/-! ### The second order (24:D4): the cut law under a multiplier
+
+On the shell of `M` states let `t` be a residue with `t * N = 0`. The cut law of the cardinality `N` then holds
+after multiplication by `t`. With `M = N * N` and `t = N` this is the count `D N` modulo `N²`. -/
+
+section second
+
+variable {M : Nat} [Pos M]
+
+theorem neg_one_pow_odd' {N : Nat} (hodd : N % 2 = 1) : (-1 : Shell M) ^ N = -1 := by
+  rw [Shell.neg_one_pow]
+  exact ite_eq_right (by rw [hodd]; exact fun e => Nat.noConfusion e)
+
+theorem sign_cut' {N : Nat} (hodd : N % 2 = 1) {n m : Nat} (h : n + (m + 1) + 1 = N) :
+    (-1 : Shell M) ^ n * (-1) ^ (m + 1) = 1 := by
+  apply eq_one_of_mul_neg_one
+  have e : (-1 : Shell M) ^ (n + (m + 1) + 1) = (-1) ^ n * (-1) ^ (m + 1) * -1 := by
+    rw [Shell.pow_succ, Shell.pow_add]
+  rw [← e, h]
+  exact neg_one_pow_odd' hodd
+
+theorem ring_three (t a f c d : Shell M) : t * (a * f * (c * d)) = t * c * (a * f * d) := by
+  rw [Shell.mul_left_comm (a * f) c d, ← Shell.mul_assoc t c (a * f * d)]
+
+theorem ring_four (t a f c c' d : Shell M) (hc : t * c' = -(t * c)) :
+    t * (a * f * (c' * d)) = t * (a * f * (-c * d)) := by
+  rw [ring_three t a f c' d, hc, ← Shell.neg_mul (t * c) (a * f * d), ← ring_three t a f c d,
+    ← Shell.neg_mul c d, ← Shell.mul_neg (a * f) (c * d), ← Shell.mul_neg t (a * f * (c * d))]
+
+/-- Under the multiplier the cut moves by one state without change. -/
+theorem tcut_step {N : Nat} (hodd : N % 2 = 1) {t : Shell M} (ht : t * Shell.ofNat N = 0) {n m : Nat}
+    (h : n + (m + 1) + 1 = N) : t * (cut (n + 1) m : Shell M) = t * cut n (m + 1) := by
+  have hc : t * (Shell.ofNat (m + 1) : Shell M) = -(t * Shell.ofNat (n + 1)) := by
+    apply Shell.eq_neg_of_add_eq_zero
+    rw [← Shell.left_distrib, ofNat_add']
+    have e : m + 1 + (n + 1) = N := by
+      rw [Nat.add_comm (m + 1) (n + 1), Nat.add_assoc n 1 (m + 1), Nat.add_comm 1 (m + 1)]; exact h
+    rw [e]
+    exact ht
+  show t * (KS n + factS n + (-1 : Shell M) ^ (n + 1) * (Shell.ofNat (n + 1) * factS n) * DS m)
+    = t * (KS n + (-1 : Shell M) ^ n * factS n * (Shell.ofNat (m + 1) * DS m + (-1 : Shell M) ^ (m + 1)))
+  rw [Shell.pow_succ, ring_one, Shell.left_distrib ((-1 : Shell M) ^ n * factS n),
+    ring_two _ _ _ (sign_cut' hodd h),
+    Shell.add_comm ((-1 : Shell M) ^ n * factS n * (Shell.ofNat (m + 1) * DS m)) (factS n),
+    ← Shell.add_assoc (KS n) (factS n), Shell.left_distrib t, Shell.left_distrib t (KS n + factS n),
+    ring_four t _ _ _ _ _ hc]
+
+theorem tcut_eq {N : Nat} (hodd : N % 2 = 1) {t : Shell M} (ht : t * Shell.ofNat N = 0) :
+    ∀ n m : Nat, n + m + 1 = N → t * (cut n m : Shell M) = t * DS (n + m)
+  | 0, m, _ => by
+    show t * ((0 : Shell M) + (1 : Shell M) * 1 * DS m) = t * DS (0 + m)
+    rw [Shell.zero_add, Shell.mul_one, Shell.one_mul, Nat.zero_add]
+  | n + 1, m, h => by
+    have h' : n + (m + 1) + 1 = N := by
+      rw [← h, Nat.add_assoc n 1 m, Nat.add_comm 1 m]
+    rw [tcut_step hodd ht h', tcut_eq hodd ht n (m + 1) (by exact h')]
+    have e : n + (m + 1) = n + 1 + m := by rw [Nat.add_assoc n 1 m, Nat.add_comm 1 m]
+    rw [e]
+
+theorem cut_last' {N q : Nat} (hq : q + 1 = N) (hodd : N % 2 = 1) : (cut q 0 : Shell M) = KS (q + 1) := by
+  have hs : (-1 : Shell M) ^ q = 1 := by
+    apply eq_one_of_mul_neg_one
+    rw [← Shell.pow_succ, hq]
+    exact neg_one_pow_odd' hodd
+  show KS q + (-1 : Shell M) ^ q * factS q * (1 : Shell M) = KS q + factS q
+  rw [hs, Shell.one_mul, Shell.mul_one]
+
+end second
+
+/-- 24:D4 on every odd cardinality: `D N = -1 + N K N` on the shell of `N²` states. -/
+theorem derangement_second_order {N q : Nat} [Pos (N * N)] (hq : q + 1 = N) (hodd : N % 2 = 1) :
+    (DS N : Shell (N * N)) = -1 + Shell.ofNat N * Shell.ofNat (K N) := by
+  have ht : (Shell.ofNat N : Shell (N * N)) * Shell.ofNat N = 0 := by
+    rw [ofNat_mul']; exact ofNat_self
+  have e1 : (Shell.ofNat N : Shell (N * N)) * cut q 0 = Shell.ofNat N * DS (q + 0) :=
+    tcut_eq hodd ht q 0 (by rw [Nat.add_zero]; exact hq)
+  have e2 : (cut q 0 : Shell (N * N)) = KS (q + 1) := cut_last' hq hodd
+  have eD : (DS N : Shell (N * N)) = DS (q + 1) := congrArg (fun k => (DS k : Shell (N * N))) hq.symm
+  have eK : (KS (q + 1) : Shell (N * N)) = KS N := congrArg (fun k => (KS k : Shell (N * N))) hq
+  have eq1 : (Shell.ofNat (q + 1) : Shell (N * N)) = Shell.ofNat N :=
+    congrArg (fun k => (Shell.ofNat k : Shell (N * N))) hq
+  have es : (-1 : Shell (N * N)) ^ (q + 1) = -1 := by rw [hq]; exact neg_one_pow_odd' hodd
+  rw [eD]
+  show Shell.ofNat (q + 1) * DS q + (-1 : Shell (N * N)) ^ (q + 1) = -1 + Shell.ofNat N * Shell.ofNat (K N)
+  have e3 : (Shell.ofNat N : Shell (N * N)) * DS q = Shell.ofNat N * Shell.ofNat (K N) := by
+    have e4 : (Shell.ofNat N : Shell (N * N)) * DS (q + 0) = Shell.ofNat N * DS q := rfl
+    rw [← e4, ← e1, e2, eK, KS_eq]
+  rw [eq1, e3, es, Shell.add_comm]
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaWilson.lean -/
+
+/-!
+# FrcCore.Theme.KurepaWilson — Wilson's theorem on a prime shell, with no generator (24-kurepa)
+
+The polynomial `(X - 1)(X - 2)⋯(X - (p - 1)) - (X^(p-1) - 1)` has degree at most `p - 2` and vanishes at the
+`p - 1` nonzero residues, by Fermat's theorem. The root bound makes every coefficient zero, and the constant
+coefficient is `(p - 1)! + 1`. Wilson's reflection `k! m! = (-1)^(k+1)` at `k + m = p - 1` follows, and with it
+24:D3, 24:D5 and 24:E6 (i), (ii). No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+variable {p : Nat} [Pos p]
+
+/-- The polynomial `(X - 1)(X - 2)⋯(X - k)`. -/
+def W : Nat → Shell.Poly p
+  | 0 => fun i => if i = 0 then 1 else 0
+  | k + 1 => Shell.Poly.mul (Shell.Poly.linear (Shell.ofNat (k + 1))) (W k)
+
+theorem W_bound : ∀ k, Shell.Poly.Bound (W k : Shell.Poly p) k
+  | 0 => fun i hi => by
+    show (if i = 0 then 1 else 0 : Shell p) = 0
+    rw [ite_eq_right (Nat.ne_of_gt hi)]
+  | k + 1 => by
+    have h := Shell.Poly.mul_bound (Shell.Poly.linear_bound (Shell.ofNat (k + 1) : Shell p)) (W_bound k)
+    rw [Nat.add_comm 1 k] at h
+    exact h
+
+theorem W_top : ∀ k, (W k : Shell.Poly p) k = 1
+  | 0 => by
+    show (if 0 = 0 then 1 else 0 : Shell p) = 1
+    rw [ite_eq_left rfl]
+  | k + 1 => by
+    show Shell.Poly.mul (Shell.Poly.linear (Shell.ofNat (k + 1))) (W k) (k + 1) = 1
+    rw [Shell.Poly.mul_linear_succ, W_top k, W_bound k (k + 1) (Nat.lt_succ_self k), Shell.mul_zero,
+      Shell.neg_zero, Shell.add_zero]
+
+theorem W_const : ∀ k, (W k : Shell.Poly p) 0 = (-1 : Shell p) ^ k * factS k
+  | 0 => by
+    show (if 0 = 0 then 1 else 0 : Shell p) = (-1 : Shell p) ^ 0 * 1
+    rw [ite_eq_left rfl, Shell.pow_zero, Shell.mul_one]
+  | k + 1 => by
+    show Shell.Poly.mul (Shell.Poly.linear (Shell.ofNat (k + 1))) (W k) 0
+      = (-1 : Shell p) ^ (k + 1) * (Shell.ofNat (k + 1) * factS k)
+    rw [Shell.Poly.mul_linear_zero, W_const k, Shell.pow_succ, ← Shell.mul_neg ((-1 : Shell p) ^ k) 1,
+      Shell.mul_one, ← Shell.neg_mul ((-1 : Shell p) ^ k) (Shell.ofNat (k + 1) * factS k),
+      Shell.mul_left_comm ((-1 : Shell p) ^ k) (Shell.ofNat (k + 1)) (factS k)]
+
+theorem W_roots : ∀ k j, j < k → Shell.Poly.eval (W k : Shell.Poly p) k (Shell.ofNat (j + 1)) = 0
+  | 0, _, h => absurd h (Nat.not_lt_zero _)
+  | k + 1, j, h => by
+    show Shell.Poly.eval (Shell.Poly.mul (Shell.Poly.linear (Shell.ofNat (k + 1))) (W k)) (k + 1)
+      (Shell.ofNat (j + 1)) = 0
+    rw [Shell.Poly.eval_mul_linear (W_bound k)]
+    cases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ h) with
+    | inl hlt => rw [W_roots k j hlt, Shell.mul_zero]
+    | inr heq => rw [heq, Shell.add_neg, Shell.zero_mul]
+
+theorem eval_sub (f g : Shell.Poly p) (n : Nat) (a : Shell p) :
+    Shell.Poly.eval (fun i => f i + -(g i)) n a = Shell.Poly.eval f n a + -(Shell.Poly.eval g n a) := by
+  unfold Shell.Poly.eval
+  rw [← Shell.sum_neg, ← Shell.sum_add]
+  exact Shell.sum_congr _ (fun l _ => by rw [Shell.right_distrib, ← Shell.neg_mul])
+
+/-- The constant coefficient: `(X - 1)⋯(X - (p - 1))` and `X^(p-1) - 1` agree at degree zero. -/
+theorem wilson_poly {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) :
+    (W (q + 1) : Shell.Poly p) 0 + 1 = 0 := by
+  let f : Shell.Poly p := fun i => W (q + 1) i + -(Shell.Poly.xn1 (q + 1) i)
+  have hf : Shell.Poly.Bound f q := by
+    intro i hi
+    show W (q + 1) i + -(Shell.Poly.xn1 (q + 1) i) = 0
+    cases Nat.lt_or_eq_of_le (Nat.succ_le_of_lt hi) with
+    | inl hlt =>
+      rw [W_bound (q + 1) i hlt, Shell.Poly.xn1_bound (q + 1) i hlt, Shell.neg_zero, Shell.add_zero]
+    | inr heq =>
+      rw [← heq, W_top, Shell.Poly.xn1_top, Shell.add_neg]
+  have hlt : ∀ i, i ≤ q → i + 1 < p := fun i hi => by
+    rw [← hq]; exact Nat.succ_lt_succ (Nat.lt_succ_of_le hi)
+  have hinj : ∀ i j, i ≤ q → j ≤ q → (Shell.ofNat (i + 1) : Shell p) = Shell.ofNat (j + 1) → i = j :=
+    fun i j hi hj h => Nat.succ.inj (Shell.Poly.Frame.ofNat_inj_lt (hlt i hi) (hlt j hj) h)
+  have hroot : ∀ i, i ≤ q → Shell.Poly.eval f q (Shell.ofNat (i + 1)) = 0 := by
+    intro i hi
+    have ha : (Shell.ofNat (i + 1) : Shell p) ≠ 0 := Shell.Prime.ofNat_ne_zero (Nat.zero_lt_succ i) (hlt i hi)
+    have hfer : (Shell.ofNat (i + 1) : Shell p) ^ (q + 1) = 1 := by
+      have h := Shell.Prime.fermat hp ha
+      have e : p - 1 = q + 1 := by rw [← hq]; rfl
+      rw [e] at h; exact h
+    rw [← Shell.Poly.eval_bound hf (Nat.le_succ q)]
+    show Shell.Poly.eval (fun i => W (q + 1) i + -(Shell.Poly.xn1 (q + 1) i)) (q + 1) (Shell.ofNat (i + 1)) = 0
+    rw [eval_sub, W_roots (q + 1) i (Nat.lt_succ_of_le hi), Shell.Poly.eval_xn1 (Nat.zero_lt_succ q), hfer,
+      Shell.add_neg, Shell.neg_zero, Shell.add_zero]
+  have h0 : f 0 = 0 :=
+    Shell.Poly.root_bound_of (fun h => Shell.Prime.mul_eq_zero hp h) q f hf
+      (fun i => Shell.ofNat (i + 1)) hinj hroot 0
+  have hx : (Shell.Poly.xn1 (q + 1) : Shell.Poly p) 0 = -1 := by
+    show (if 0 = q + 1 then 1 else if 0 = 0 then -1 else 0 : Shell p) = -1
+    rw [ite_eq_right (Nat.ne_of_lt (Nat.zero_lt_succ q)), ite_eq_left rfl]
+  have h1 : W (q + 1) 0 + -(Shell.Poly.xn1 (q + 1) 0) = (0 : Shell p) := h0
+  rw [hx, Shell.neg_neg] at h1
+  exact h1
+
+/-- 24:D8: Wilson's theorem on an odd prime shell: `(p - 1)! = -1`. -/
+theorem wilson {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    (factS (q + 1) : Shell p) = -1 := by
+  have h := wilson_poly hq hp
+  have hs : (-1 : Shell p) ^ (q + 1) = 1 := by
+    apply eq_one_of_mul_neg_one
+    rw [← Shell.pow_succ, hq]
+    exact neg_one_pow_odd hodd
+  rw [W_const, hs, Shell.one_mul] at h
+  exact Shell.eq_neg_of_add_eq_zero h
+
+/-- 24:D8: Wilson's reflection: `k! m! = (-1)^(k+1)` when `k + m = p - 1`. -/
+theorem wilson_reflection {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    ∀ k m : Nat, k + m = q + 1 → (factS k : Shell p) * factS m = (-1) ^ (k + 1)
+  | 0, m, h => by
+    have e : m = q + 1 := by rw [← h, Nat.zero_add]
+    rw [e, wilson hq hp hodd]
+    show (1 : Shell p) * -1 = (-1) ^ (0 + 1)
+    rw [Shell.one_mul, Nat.zero_add, Shell.pow_one]
+  | k + 1, m, h => by
+    have h' : k + (m + 1) = q + 1 := by
+      rw [← h, Nat.add_assoc k 1 m, Nat.add_comm 1 m]
+    have ih := wilson_reflection hq hp hodd k (m + 1) h'
+    have hc : (Shell.ofNat (m + 1) : Shell p) = -Shell.ofNat (k + 1) := by
+      apply Shell.eq_neg_of_add_eq_zero
+      rw [ofNat_add']
+      have e : m + 1 + (k + 1) = p := by
+        rw [← hq, Nat.add_comm (m + 1) (k + 1), Nat.add_assoc k 1 (m + 1), Nat.add_comm 1 (m + 1)]
+        exact congrArg Nat.succ h'
+      rw [e]
+      exact ofNat_self
+    have ih2 : -(Shell.ofNat (k + 1) * (factS k * factS m)) = (-1 : Shell p) ^ (k + 1) := by
+      rw [← ih]
+      show -(Shell.ofNat (k + 1) * (factS k * factS m)) = factS k * (Shell.ofNat (m + 1) * factS m)
+      rw [hc, ← Shell.neg_mul (Shell.ofNat (k + 1)) (factS m), ← Shell.mul_neg (factS k),
+        Shell.mul_left_comm (factS k) (Shell.ofNat (k + 1)) (factS m)]
+    show Shell.ofNat (k + 1) * factS k * factS m = (-1 : Shell p) ^ (k + 1 + 1)
+    rw [Shell.pow_succ, ← ih2, Shell.neg_mul_neg, Shell.mul_one, Shell.mul_assoc]
+
+/-- 24:D3: `(p - 2)! = 1` on an odd prime shell. -/
+theorem factorial_sub_two {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    (factS q : Shell p) = 1 := by
+  have hw : Shell.ofNat (q + 1) * factS q = (-1 : Shell p) := wilson hq hp hodd
+  have hc : (Shell.ofNat (q + 1) : Shell p) = -1 := by
+    apply Shell.eq_neg_of_add_eq_zero
+    show (Shell.ofNat (q + 1) : Shell p) + Shell.ofNat 1 = 0
+    rw [ofNat_add', hq]
+    exact ofNat_self
+  rw [hc] at hw
+  have e : (-1 : Shell p) * (-1 * factS q) = -1 * -1 := congrArg (fun x => (-1 : Shell p) * x) hw
+  rw [← Shell.mul_assoc, neg_one_sq, Shell.one_mul] at e
+  exact e
+
+/-- 24:D5, the two divisibilities: `(p - 1)! + 1 = 0` and `D p - (p - 1)! = 0` on an odd prime shell. With
+`derangement_second_order` they give `p K p = p W + p M` on the shell of `p²` states, where `p W = (p - 1)! + 1`
+and `p M = D p - (p - 1)!`. -/
+theorem wilson_quotients {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    (factS (q + 1) : Shell p) + 1 = 0 ∧ (DS (q + 1 + 1) : Shell p) + -factS (q + 1) = 0 := by
+  have hw := wilson hq hp hodd
+  have hd : (DS (q + 1 + 1) : Shell p) = -1 := derangement_self (q := q + 1) hq hodd
+  refine ⟨?_, ?_⟩
+  · rw [hw, Shell.neg_add]
+  · rw [hw, hd, Shell.neg_neg, Shell.neg_add]
+
+/-- 24:E6 (i): on a prime shell `p = 4κ + 1` the half-period factorial is a quarter-turn, `ι² = -1`. -/
+theorem half_factorial_sq {κ q : Nat} (hq : q + 2 = p) (hκ : κ + κ + (κ + κ) = q + 1)
+    (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    (factS (κ + κ) : Shell p) * factS (κ + κ) = -1 := by
+  have h := wilson_reflection hq hp hodd (κ + κ) (κ + κ) hκ
+  have hs : (-1 : Shell p) ^ (κ + κ) = 1 := by
+    rw [Shell.pow_add, ← Shell.mul_pow, neg_one_sq, Shell.one_pow]
+  rw [Shell.pow_succ, hs, Shell.one_mul] at h
+  exact h
+
+/-- 24:E6 (ii), first half: `K p = K h + ι D h` at the half-period `h = 2κ`. -/
+theorem half_period_cut {κ q : Nat} (hq : q + 2 = p) (hκ : κ + κ + (κ + κ) = q + 1) (hodd : p % 2 = 1) :
+    (Shell.ofNat (K p) : Shell p) = KS (κ + κ) + factS (κ + κ) * DS (κ + κ) := by
+  have h := cut_law (q := q + 1) hq hodd (n := κ + κ) (m := κ + κ) (by rw [hκ]; exact hq)
+  have hs : (-1 : Shell p) ^ (κ + κ) = 1 := by
+    rw [Shell.pow_add, ← Shell.mul_pow, neg_one_sq, Shell.one_pow]
+  rw [hs, Shell.one_mul] at h
+  exact h
+
+/-- 24:E6 (ii), second half: with `ι² = -1`, `(A + ι D)(A - ι D) = A² + D²`. -/
+theorem norm_form (A D i : Shell p) (hi : i * i = -1) :
+    (A + i * D) * (A + -(i * D)) = A * A + D * D := by
+  have hx : i * D * (i * D) = -(D * D) := by
+    rw [Shell.mul_assoc i D (i * D), Shell.mul_left_comm D i D, ← Shell.mul_assoc i i (D * D), hi,
+      ← Shell.neg_mul 1 (D * D), Shell.one_mul]
+  rw [Shell.right_distrib, Shell.left_distrib A, Shell.left_distrib (i * D), ← Shell.mul_neg A (i * D),
+    ← Shell.mul_neg (i * D) (i * D), hx, Shell.neg_neg, Shell.mul_comm (i * D) A, Shell.add_assoc,
+    ← Shell.add_assoc (-(A * (i * D))), Shell.neg_add, Shell.zero_add]
+
+/-- 24:C7: with a first failure `ℓ`, the coherent cardinalities are exactly the odd primes below `ℓ`. -/
+theorem coherent_iff_below {ℓ : Nat} (hℓ : FRC.Nat.isPrime ℓ) (h3 : 3 ≤ ℓ) (hK : K ℓ % ℓ = 0)
+    (hmin : ∀ q, FRC.Nat.isPrime q → 3 ≤ q → K q % q = 0 → ℓ ≤ q) (N : Nat) :
+    Coherent N ↔ (3 ≤ N ∧ FRC.Nat.isPrime N ∧ N < ℓ) := by
+  constructor
+  · intro h
+    refine ⟨h.1, h.2.1, ?_⟩
+    cases Nat.lt_or_ge N ℓ with
+    | inl hlt => exact hlt
+    | inr hge => exact absurd hK (h.2.2 ℓ hℓ h3 hge)
+  · intro h
+    refine ⟨h.1, h.2.1, fun q hq hq3 hle hz => ?_⟩
+    exact absurd (Nat.lt_of_le_of_lt (Nat.le_trans (hmin q hq hq3 hz) hle) h.2.2) (Nat.lt_irrefl _)
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaVector.lean -/
+
+/-!
+# FrcCore.Theme.KurepaVector — the vector `f(a) = Σ k! a^k` on an odd prime shell (24-kurepa)
+
+The sums of the powers over the nonzero residues of a prime shell: `Σ x^m = 0` for `0 < m < p - 1`, and `-1` when
+every power is `1`. The vector `f` sums to zero over the nonzero residues (24:E3). With `c j` the inverse of `j!`,
+`f(a) = -Σ c j (-1/a)^j` (24:E3), and at `a = 1` the left factorial is minus the alternating sum of the inverse
+factorials (24:E7). No generator and no axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+variable {p : Nat} [Pos p]
+
+theorem sum_swap (F : Nat → Nat → Shell p) (n : Nat) : ∀ m,
+    Shell.sumRange (fun j => Shell.sumRange (fun k => F j k) n) m =
+    Shell.sumRange (fun k => Shell.sumRange (fun j => F j k) m) n
+  | 0 => by
+    rw [Shell.sumRange_zero]
+    exact (Shell.sum_zero n (fun k _ => Shell.sumRange_zero _)).symm
+  | m + 1 => by
+    rw [Shell.sumRange_succ, sum_swap F n m, ← Shell.sum_add]
+    exact Shell.sum_congr n (fun k _ => (Shell.sumRange_succ _ m).symm)
+
+theorem sum_one : ∀ n, Shell.sumRange (fun _ => (1 : Shell p)) n = Shell.ofNat n
+  | 0 => rfl
+  | n + 1 => by
+    rw [Shell.sumRange_succ, sum_one n]
+    exact ofNat_add' n 1
+
+theorem ofNat_pred : (Shell.ofNat (p - 1) : Shell p) = -1 := by
+  apply Shell.eq_neg_of_add_eq_zero
+  show (Shell.ofNat (p - 1) : Shell p) + Shell.ofNat 1 = 0
+  rw [ofNat_add', FRC.Nat.sub_add_cancel Shell.hp]
+  exact ofNat_self
+
+/-- The sum of the `m`-th powers of the nonzero residues is `-1` when every one of them is `1`. -/
+theorem pow_sum_of_one {m : Nat} (h : ∀ j, j < p - 1 → (Shell.Prime.nonzero j : Shell p) ^ m = 1) :
+    Shell.sumRange (fun j => (Shell.Prime.nonzero j : Shell p) ^ m) (p - 1) = -1 := by
+  rw [Shell.sum_congr (p - 1) h, sum_one]
+  exact ofNat_pred
+
+/-- The sum of the `m`-th powers of the nonzero residues of a prime shell is zero for `0 < m < p - 1`. -/
+theorem pow_sum_zero (hp : FRC.Nat.isPrime p) {m : Nat} (hm : 0 < m) (hlt : m < p - 1) :
+    Shell.sumRange (fun j => (Shell.Prime.nonzero j : Shell p) ^ m) (p - 1) = 0 := by
+  obtain ⟨a, ha, ham⟩ := Shell.Prime.exists_pow_ne_one hp hm hlt
+  have hv : ∀ j, j < p - 1 → 0 < (a * Shell.Prime.nonzero j).val := fun j hj =>
+    Shell.Prime.val_pos (Shell.Prime.mul_ne_zero hp ha (Shell.Prime.nonzero_ne_zero hj))
+  have hlt' : ∀ j, j < p - 1 → Shell.Prime.nonzeroIndex a j < p - 1 := fun j hj =>
+    FRC.Nat.pred_lt_pred (hv j hj) (a * Shell.Prime.nonzero j).lt
+  have hinj : ∀ i j, i < p - 1 → j < p - 1 →
+      Shell.Prime.nonzeroIndex a i = Shell.Prime.nonzeroIndex a j → i = j := fun i j hi hj e => by
+    have e2 : (Shell.Prime.nonzero i : Shell p) = Shell.Prime.nonzero j :=
+      Shell.Prime.mul_left_cancel hp ha (Shell.ext (FRC.Nat.eq_of_pred_eq (hv i hi) (hv j hj) e))
+    exact Nat.succ.inj (Shell.Poly.Frame.ofNat_inj_lt (FRC.Nat.succ_lt_of_lt_pred hi)
+      (FRC.Nat.succ_lt_of_lt_pred hj) e2)
+  have hF : ∀ j, j < p - 1 → (Shell.Prime.nonzero (Shell.Prime.nonzeroIndex a j) : Shell p) ^ m =
+      a ^ m * Shell.Prime.nonzero j ^ m := fun j hj => by
+    have e : (Shell.Prime.nonzero (Shell.Prime.nonzeroIndex a j) : Shell p) = a * Shell.Prime.nonzero j := by
+      show Shell.ofNat ((a * Shell.Prime.nonzero j).val - 1 + 1) = a * Shell.Prime.nonzero j
+      rw [FRC.Nat.sub_add_cancel (hv j hj), Shell.ofNat_val]
+    rw [e, Shell.mul_pow]
+  have hperm : Shell.sumRange (fun j => (Shell.Prime.nonzero (Shell.Prime.nonzeroIndex a j) : Shell p) ^ m) (p - 1) =
+      Shell.sumRange (fun j => (Shell.Prime.nonzero j : Shell p) ^ m) (p - 1) :=
+    Shell.sum_perm (fun j => (Shell.Prime.nonzero j : Shell p) ^ m) (Shell.Prime.nonzeroIndex a) (p - 1) hlt' hinj
+  rw [Shell.sum_congr (p - 1) hF, Shell.sum_mul_left] at hperm
+  generalize Shell.sumRange (fun j => (Shell.Prime.nonzero j : Shell p) ^ m) (p - 1) = S at hperm ⊢
+  have hz : (a ^ m + -1) * S = 0 := by
+    rw [Shell.right_distrib, hperm, ← Shell.neg_mul, Shell.one_mul, Shell.add_neg]
+  cases Shell.Prime.mul_eq_zero hp hz with
+  | inl h => exact absurd (Shell.Prime.eq_of_sub_eq_zero h) ham
+  | inr h => exact h
+
+/-- The vector `f(a) = Σ_{k<p} k! a^k` of 24:E3. -/
+def fS (a : Shell p) : Shell p := Shell.sumRange (fun k => factS k * a ^ k) p
+
+/-- 24:E3, the sum: `f` sums to zero over the nonzero residues of an odd prime shell. -/
+theorem f_sum {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    Shell.sumRange (fun j => fS (Shell.Prime.nonzero j : Shell p)) (p - 1) = 0 := by
+  have hp1 : p - 1 = q + 1 := by rw [← hq]; rfl
+  have key : ∀ G : Nat → Shell p, G 0 + Shell.sumRange (fun l => G (l + 1)) q + G (q + 1) = 0 →
+      Shell.sumRange G p = 0 := fun G h => by
+    have e : Shell.sumRange G p = Shell.sumRange G (q + 1 + 1) := congrArg (Shell.sumRange G) hq.symm
+    rw [e, Shell.sumRange_succ, Shell.sumRange_succ']
+    exact h
+  show Shell.sumRange (fun j => Shell.sumRange (fun k => factS k * (Shell.Prime.nonzero j : Shell p) ^ k) p)
+    (p - 1) = 0
+  rw [sum_swap, Shell.sum_congr p
+    (fun k _ => Shell.sum_mul_left (fun j => (Shell.Prime.nonzero j : Shell p) ^ k) (factS k) (p - 1))]
+  refine key _ ?_
+  have h0 : Shell.sumRange (fun j => (Shell.Prime.nonzero j : Shell p) ^ 0) (p - 1) = -1 :=
+    pow_sum_of_one (fun _ _ => rfl)
+  have hmid : ∀ l, l < q → (factS (l + 1) : Shell p) *
+      Shell.sumRange (fun j => (Shell.Prime.nonzero j : Shell p) ^ (l + 1)) (p - 1) = 0 := fun l hl => by
+    have hl' : l + 1 < p - 1 := by rw [hp1]; exact Nat.succ_lt_succ hl
+    rw [pow_sum_zero hp (Nat.zero_lt_succ l) hl', Shell.mul_zero]
+  have htop : Shell.sumRange (fun j => (Shell.Prime.nonzero j : Shell p) ^ (q + 1)) (p - 1) = -1 :=
+    pow_sum_of_one (fun j hj => by
+      have h := Shell.Prime.fermat hp (Shell.Prime.nonzero_ne_zero hj)
+      rw [hp1] at h
+      exact h)
+  show (factS 0 : Shell p) * Shell.sumRange (fun j => (Shell.Prime.nonzero j : Shell p) ^ 0) (p - 1) +
+    Shell.sumRange (fun l => (factS (l + 1) : Shell p) *
+      Shell.sumRange (fun j => (Shell.Prime.nonzero j : Shell p) ^ (l + 1)) (p - 1)) q +
+    factS (q + 1) * Shell.sumRange (fun j => (Shell.Prime.nonzero j : Shell p) ^ (q + 1)) (p - 1) = 0
+  rw [h0, Shell.sum_zero q hmid, htop, wilson hq hp hodd]
+  show (1 : Shell p) * -1 + 0 + -1 * -1 = 0
+  rw [Shell.one_mul, Shell.add_zero, Shell.neg_mul_neg, Shell.one_mul, Shell.neg_add]
+
+theorem neg_one_pow_double (n : Nat) : (-1 : Shell p) ^ n * (-1) ^ n = 1 := by
+  rw [← Shell.mul_pow, Shell.neg_mul_neg, Shell.one_mul, Shell.one_pow]
+
+theorem ring_five (s n F A : Shell p) : s * n * F * (s * A) = s * s * (n * (F * A)) := by
+  rw [Shell.mul_mul_mul_comm (s * n) F s A, Shell.mul_assoc s n s, Shell.mul_comm n s, ← Shell.mul_assoc s s n,
+    Shell.mul_assoc (s * s) n (F * A)]
+
+/-- The inverse of `j!` on an odd prime shell is `(-1)^(j+1) (p - 1 - j)!`, by Wilson's reflection. -/
+theorem inv_fact {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) (c : Nat → Shell p)
+    (hc : ∀ j, j < p → factS j * c j = 1) {j m : Nat} (h : j + m = q + 1) :
+    c j = (-1 : Shell p) ^ j * -1 * factS m := by
+  have hle : j ≤ q + 1 := by rw [← h]; exact Nat.le_add_right j m
+  have hj : j < p := by rw [← hq]; exact Nat.lt_succ_of_le hle
+  have hne : (factS j : Shell p) ≠ 0 := fun e => by
+    have h1 := hc j hj
+    rw [e, Shell.zero_mul] at h1
+    exact Shell.Prime.one_ne_zero hp h1.symm
+  apply Shell.Prime.mul_left_cancel hp hne
+  rw [hc j hj, ← Shell.pow_succ, Shell.mul_left_comm, wilson_reflection hq hp hodd j m h, neg_one_pow_double]
+
+/-- 24:E3: `f(a) = -Σ_j c j (-b)^j` with `a b = 1` and `c j` the inverse of `j!`, on an odd prime shell. -/
+theorem f_eq_neg_exp {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) (c : Nat → Shell p)
+    (hc : ∀ j, j < p → factS j * c j = 1) {a b : Shell p} (hab : a * b = 1) :
+    fS a = -(Shell.sumRange (fun j => c j * (-b) ^ j) p) := by
+  have ha : a ≠ 0 := fun e => by
+    rw [e, Shell.zero_mul] at hab
+    exact Shell.Prime.one_ne_zero hp hab.symm
+  have hp1 : p - 1 = q + 1 := by rw [← hq]; rfl
+  have hfer : a ^ (q + 1) = 1 := by
+    have h := Shell.Prime.fermat hp ha
+    rw [hp1] at h
+    exact h
+  have hterm : ∀ j, j < p → c j * (-b) ^ j = -(factS (q + 1 - j) * a ^ (q + 1 - j)) := fun j hj => by
+    have hj' : j < q + 2 := by rw [hq]; exact hj
+    have hle : j ≤ q + 1 := Nat.le_of_lt_succ hj'
+    have hjm : j + (q + 1 - j) = q + 1 := FRC.Nat.add_sub_of_le hle
+    have hb : b ^ j = a ^ (q + 1 - j) := by
+      have h1 : a ^ j * b ^ j = 1 := by rw [← Shell.mul_pow, hab, Shell.one_pow]
+      have h2 : a ^ j * a ^ (q + 1 - j) = 1 := by rw [← Shell.pow_add, hjm, hfer]
+      calc b ^ j = a ^ j * a ^ (q + 1 - j) * b ^ j := by rw [h2, Shell.one_mul]
+        _ = a ^ (q + 1 - j) * (a ^ j * b ^ j) := by
+          rw [Shell.mul_comm (a ^ j) (a ^ (q + 1 - j)), Shell.mul_assoc]
+        _ = a ^ (q + 1 - j) := by rw [h1, Shell.mul_one]
+    have hneg : (-b) ^ j = (-1 : Shell p) ^ j * b ^ j := by rw [← Shell.mul_pow, Shell.neg_one_mul]
+    rw [inv_fact hq hp hodd c hc hjm, hneg, hb, ring_five, neg_one_pow_double, Shell.one_mul, Shell.neg_one_mul]
+  have hlt : ∀ j, j < p → q + 1 - j < p := fun j _ => by
+    rw [← hq]; exact Nat.lt_succ_of_le (Nat.sub_le (q + 1) j)
+  have hinj : ∀ i j, i < p → j < p → q + 1 - i = q + 1 - j → i = j := fun i j hi hj e => by
+    have hi' : i < q + 2 := by rw [hq]; exact hi
+    have hj' : j < q + 2 := by rw [hq]; exact hj
+    have ei := FRC.Nat.add_sub_of_le (Nat.le_of_lt_succ hi')
+    have ej := FRC.Nat.add_sub_of_le (Nat.le_of_lt_succ hj')
+    rw [e] at ei
+    exact FRC.Nat.add_right_cancel (ei.trans ej.symm)
+  rw [Shell.sum_congr p hterm, Shell.sum_neg, Shell.neg_neg]
+  exact (Shell.sum_perm (fun k => factS k * a ^ k) (fun j => q + 1 - j) p hlt hinj).symm
+
+theorem KS_sum : ∀ n, Shell.sumRange (fun k => (factS k : Shell p)) n = KS n
+  | 0 => rfl
+  | n + 1 => congrArg (fun x => x + factS n) (KS_sum n)
+
+/-- `f(1)` is the left factorial `K p` read on the shell. -/
+theorem fS_one : fS (1 : Shell p) = Shell.ofNat (K p) := by
+  have h1 : ∀ k, k < p → (factS k : Shell p) * (1 : Shell p) ^ k = factS k := fun k _ => by
+    rw [Shell.one_pow, Shell.mul_one]
+  show Shell.sumRange (fun k => factS k * (1 : Shell p) ^ k) p = Shell.ofNat (K p)
+  rw [Shell.sum_congr p h1, KS_sum, KS_eq]
+
+/-- 24:E7: on an odd prime shell the left factorial is minus the alternating sum of the inverse factorials. -/
+theorem left_factorial_coefficients {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1)
+    (c : Nat → Shell p) (hc : ∀ j, j < p → factS j * c j = 1) :
+    (Shell.ofNat (K p) : Shell p) = -(Shell.sumRange (fun j => c j * (-1 : Shell p) ^ j) p) := by
+  rw [← fS_one]
+  exact f_eq_neg_exp hq hp hodd c hc (Shell.one_mul 1)
+
+theorem eq_zero_iff_of_eq_neg {x y : Shell p} (h : x = -y) : x = 0 ↔ y = 0 :=
+  ⟨fun hx => by rw [← Shell.neg_neg y, ← h, hx, Shell.neg_zero], fun hy => by rw [h, hy, Shell.neg_zero]⟩
+
+/-- 24:E7: `K p` vanishes on the shell exactly when the alternating sum of the inverse factorials vanishes. -/
+theorem kurepa_iff_coefficients {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1)
+    (c : Nat → Shell p) (hc : ∀ j, j < p → factS j * c j = 1) :
+    (Shell.ofNat (K p) : Shell p) = 0 ↔ Shell.sumRange (fun j => c j * (-1 : Shell p) ^ j) p = 0 :=
+  eq_zero_iff_of_eq_neg (left_factorial_coefficients hq hp hodd c hc)
+
+/-! ### The product of the changes of frame (24:E9)
+
+The maps `x ↦ r x + 1` take the origin to the unit. With the ratios `a, 2a, …, n a`, the map of ratio `n a` first,
+their product is `x ↦ n! aⁿ x + Σ_{k<n} k! aᵏ` on every shell. On an odd prime shell the product of the `p - 1`
+maps is the reflection `x ↦ f(a) + 1 - x`. At `a = 1`, after the exchange `x ↦ 1 - x` of origin and unit, the
+product is the walk with step `K p`, and it is the exchange itself exactly when `p` divides `K p`. -/
+
+/-- The product of the maps `x ↦ k a x + 1` for `k = 1, …, n`: the map of `k = n` acts first. -/
+def frameProduct (a : Shell p) : Nat → Shell p → Shell p
+  | 0, x => x
+  | n + 1, x => frameProduct a n (Shell.ofNat (n + 1) * a * x + 1)
+
+/-- 24:E9: the product of the first `n` maps is `x ↦ n! aⁿ x + Σ_{k<n} k! aᵏ`, on every shell. -/
+theorem frameProduct_eq (a : Shell p) : ∀ n (x : Shell p),
+    frameProduct a n x = factS n * a ^ n * x + Shell.sumRange (fun k => factS k * a ^ k) n
+  | 0, x => by
+    show x = 1 * a ^ 0 * x + 0
+    rw [Shell.pow_zero, Shell.one_mul, Shell.one_mul, Shell.add_zero]
+  | n + 1, x => by
+    have e : factS n * a ^ n * (Shell.ofNat (n + 1) * a * x) = Shell.ofNat (n + 1) * factS n * a ^ (n + 1) * x := by
+      rw [Shell.pow_succ, ← Shell.mul_assoc (factS n * a ^ n) (Shell.ofNat (n + 1) * a) x,
+        Shell.mul_mul_mul_comm (factS n) (a ^ n) (Shell.ofNat (n + 1)) a, Shell.mul_comm (factS n) (Shell.ofNat (n + 1))]
+    show frameProduct a n (Shell.ofNat (n + 1) * a * x + 1) = Shell.ofNat (n + 1) * factS n * a ^ (n + 1) * x
+      + (Shell.sumRange (fun k => factS k * a ^ k) n + factS n * a ^ n)
+    rw [frameProduct_eq a n, Shell.left_distrib, Shell.mul_one, Shell.add_assoc, Shell.add_comm (factS n * a ^ n), e]
+
+/-- **24:E9, the integers.** With the ratios `1, 2, …, n` the product is `x ↦ n! x + K n`, on every shell. -/
+theorem frameProduct_one (n : Nat) (x : Shell p) : frameProduct (1 : Shell p) n x = factS n * x + KS n := by
+  rw [frameProduct_eq, Shell.one_pow, Shell.mul_one, ← KS_sum n]
+  exact congrArg (fun s => factS n * x + s) (Shell.sum_congr n (fun l _ => by rw [Shell.one_pow, Shell.mul_one]))
+
+/-- **24:E9, the reflection.** On an odd prime shell of `q + 2` states, with the ratios `a, 2a, …, (p - 1) a` for a
+nonzero `a`, the product is the reflection `x ↦ f(a) + 1 - x`. -/
+theorem frameProduct_reflection {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1)
+    {a : Shell p} (ha : a ≠ 0) (x : Shell p) : frameProduct a (q + 1) x = fS a + 1 + -x := by
+  have hpq : p - 1 = q + 1 := congrArg (fun n => n - 1) hq.symm
+  have hf : a ^ (q + 1) = 1 := by rw [← hpq]; exact Shell.Prime.fermat hp ha
+  have ef : fS a = Shell.sumRange (fun k => factS k * a ^ k) (q + 1) + -1 := by
+    have e1 : fS a = Shell.sumRange (fun k => factS k * a ^ k) (q + 2) :=
+      congrArg (fun n => Shell.sumRange (fun k => factS k * a ^ k) n) hq.symm
+    rw [e1, Shell.sumRange_succ, wilson hq hp hodd, hf, Shell.mul_one]
+  rw [frameProduct_eq, wilson hq hp hodd, hf, Shell.mul_one, Shell.neg_one_mul, ef,
+    Shell.add_assoc (Shell.sumRange (fun k => factS k * a ^ k) (q + 1)) (-1) 1, Shell.neg_add, Shell.add_zero,
+    Shell.add_comm]
+
+/-- 24:E9: the product is the exchange `x ↦ 1 - x` of origin and unit exactly when `f(a) = 0`. -/
+theorem frameProduct_exchange_iff {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1)
+    {a : Shell p} (ha : a ≠ 0) : (∀ x : Shell p, frameProduct a (q + 1) x = 1 + -x) ↔ fS a = 0 := by
+  constructor
+  · intro h
+    have h' := h 0
+    rw [frameProduct_reflection hq hp hodd ha, Shell.neg_zero, Shell.add_zero] at h'
+    exact Shell.add_right_cancel ((h'.trans (Shell.add_zero 1)).trans (Shell.zero_add 1).symm)
+  · intro h x
+    rw [frameProduct_reflection hq hp hodd ha, h, Shell.zero_add]
+
+/-- **24:E9, the walk of all the parts.** With the ratios in the order of the counts, the product after the exchange
+`x ↦ 1 - x` is the walk with step `K p`. -/
+theorem frameProduct_walk {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) (x : Shell p) :
+    frameProduct (1 : Shell p) (q + 1) (1 + -x) = x + Shell.ofNat (K p) := by
+  rw [frameProduct_reflection hq hp hodd (Shell.Prime.one_ne_zero hp), fS_one, Shell.neg_add_rev, Shell.neg_neg,
+    Shell.add_assoc, ← Shell.add_assoc 1 (-1) x, Shell.add_neg, Shell.zero_add, Shell.add_comm]
+
+/-- **24:E9, Kurepa's condition.** With the ratios in the order of the counts, the product is the exchange of origin
+and unit exactly when `p` divides `K p`. -/
+theorem kurepa_iff_not_exchange {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    (∀ x : Shell p, frameProduct (1 : Shell p) (q + 1) x = 1 + -x) ↔ (Shell.ofNat (K p) : Shell p) = 0 := by
+  rw [← fS_one]
+  exact frameProduct_exchange_iff hq hp hodd (Shell.Prime.one_ne_zero hp)
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaMoments.lean -/
+
+/-!
+# FrcCore.Theme.KurepaMoments — the moments of the vector `f` on an odd prime shell (24-kurepa)
+
+On an odd prime shell `p = q + 2`: the moment `Σ f(a) a^m` over the nonzero residues is `-(p - 1 - m)!` for
+`0 < m < p - 1`, which is `(-1)^m` times the inverse of `m!` (24:E3 (ii)); the sum of the squares of `f` is `-1`
+(24:E3 (i)); the left factorial is minus the sum of `(-1)^k / k!` over `1 ≤ k ≤ p - 2` (24:E3 (iv)); and on a shell
+`4κ + 1` the left factorial satisfies `K (2 K(h) - K) = K(h)² + D(h)²` (24:E6). No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+variable {p : Nat} [Pos p]
+
+/-- The sum of the `n`-th powers of the nonzero residues. -/
+def PS (n : Nat) : Shell p := Shell.sumRange (fun j => (Shell.Prime.nonzero j : Shell p) ^ n) (p - 1)
+
+/-- The `m`-th moment of the vector `f` over the nonzero residues. -/
+def Mom (m : Nat) : Shell p :=
+  Shell.sumRange (fun j => fS (Shell.Prime.nonzero j : Shell p) * (Shell.Prime.nonzero j : Shell p) ^ m) (p - 1)
+
+omit [Pos p] in
+theorem pred_eq {q : Nat} (hq : q + 2 = p) : p - 1 = q + 1 := by rw [← hq]; rfl
+
+omit [Pos p] in
+theorem two_lt {q : Nat} (hq : q + 2 = p) (hodd : p % 2 = 1) : 2 < p := by
+  cases q with
+  | zero =>
+    have h : (0 + 2) % 2 = 1 := by rw [hq]; exact hodd
+    exact absurd h (by decide)
+  | succ q' =>
+    rw [← hq]
+    exact Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ q'))
+
+theorem sum_three {q : Nat} (hq : q + 2 = p) (G : Nat → Shell p) :
+    Shell.sumRange G p = G 0 + Shell.sumRange (fun l => G (l + 1)) q + G (q + 1) := by
+  have e : Shell.sumRange G p = Shell.sumRange G (q + 1 + 1) := congrArg (Shell.sumRange G) hq.symm
+  rw [e, Shell.sumRange_succ, Shell.sumRange_succ']
+
+theorem fermat_nonzero {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) {j : Nat} (hj : j < p - 1) :
+    (Shell.Prime.nonzero j : Shell p) ^ (q + 1) = 1 := by
+  have h := Shell.Prime.fermat hp (Shell.Prime.nonzero_ne_zero hj)
+  rw [pred_eq hq] at h
+  exact h
+
+theorem PS_top {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) : (PS (q + 1) : Shell p) = -1 :=
+  pow_sum_of_one (fun _ hj => fermat_nonzero hq hp hj)
+
+theorem PS_shift {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (n : Nat) :
+    (PS (n + (q + 1)) : Shell p) = PS n := by
+  have h : ∀ j, j < p - 1 → (Shell.Prime.nonzero j : Shell p) ^ (n + (q + 1)) = Shell.Prime.nonzero j ^ n :=
+    fun j hj => by rw [Shell.pow_add, fermat_nonzero hq hp hj, Shell.mul_one]
+  exact Shell.sum_congr (p - 1) h
+
+theorem PS_low {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) {n : Nat} (h0 : 0 < n) (h1 : n < q + 1) :
+    (PS n : Shell p) = 0 :=
+  pow_sum_zero hp h0 (by rw [pred_eq hq]; exact h1)
+
+/-- The power sum at `l + m` vanishes unless `l + m = p - 1`, for `l ≤ p - 1` and `0 < m < p - 1`. -/
+theorem PS_two {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) {l m : Nat} (hl : l ≤ q + 1) (hm0 : 0 < m)
+    (hm : m < q + 1) (hne : l + m ≠ q + 1) : (PS (l + m) : Shell p) = 0 := by
+  cases Nat.lt_or_ge (l + m) (q + 1) with
+  | inl h => exact PS_low hq hp (Nat.lt_of_lt_of_le hm0 (Nat.le_add_left m l)) h
+  | inr h =>
+    obtain ⟨r, hr⟩ := Nat.le.dest h
+    have hr0 : 0 < r := by
+      cases r with
+      | zero => exact absurd hr.symm hne
+      | succ r => exact Nat.zero_lt_succ r
+    have hlt : q + 1 + r < q + 1 + (q + 1) := by
+      rw [hr]; exact Nat.add_lt_add_of_le_of_lt hl hm
+    have hr1 : r < q + 1 := Nat.lt_of_add_lt_add_left hlt
+    rw [← hr, Nat.add_comm (q + 1) r, PS_shift hq hp r]
+    exact PS_low hq hp hr0 hr1
+
+/-- 24:E3 (ii): the moment `Σ f(a) a^m` is `-(p - 1 - m)!` for `0 < m < p - 1`. -/
+theorem f_moment {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) {m : Nat} (hm0 : 0 < m) (hm : m < q + 1) :
+    (Mom m : Shell p) = -factS (q + 1 - m) := by
+  have hterm : ∀ j, j < p - 1 →
+      fS (Shell.Prime.nonzero j : Shell p) * (Shell.Prime.nonzero j : Shell p) ^ m =
+      Shell.sumRange (fun k => factS k * (Shell.Prime.nonzero j : Shell p) ^ (k + m)) p := fun j _ => by
+    have hk : ∀ k, k < p → (factS k : Shell p) * (Shell.Prime.nonzero j : Shell p) ^ k *
+        (Shell.Prime.nonzero j : Shell p) ^ m = factS k * (Shell.Prime.nonzero j : Shell p) ^ (k + m) :=
+      fun k _ => by rw [Shell.mul_assoc, ← Shell.pow_add]
+    show Shell.sumRange (fun k => factS k * (Shell.Prime.nonzero j : Shell p) ^ k) p *
+      (Shell.Prime.nonzero j : Shell p) ^ m =
+      Shell.sumRange (fun k => factS k * (Shell.Prime.nonzero j : Shell p) ^ (k + m)) p
+    rw [← Shell.sum_mul_right]
+    exact Shell.sum_congr p hk
+  have hinner : ∀ k, k < p →
+      Shell.sumRange (fun j => factS k * (Shell.Prime.nonzero j : Shell p) ^ (k + m)) (p - 1) =
+      factS k * PS (k + m) :=
+    fun k _ => Shell.sum_mul_left (fun j => (Shell.Prime.nonzero j : Shell p) ^ (k + m)) (factS k) (p - 1)
+  have hk0 : q + 1 - m < p := by rw [← hq]; exact Nat.lt_succ_of_le (Nat.sub_le (q + 1) m)
+  have hkm : q + 1 - m + m = q + 1 := FRC.Nat.sub_add_cancel (Nat.le_of_lt hm)
+  have hzero : ∀ l, l < p → l ≠ q + 1 - m → (factS l : Shell p) * PS (l + m) = 0 := fun l hl hne => by
+    have hl' : l < q + 2 := by rw [hq]; exact hl
+    have hne' : l + m ≠ q + 1 := fun e => hne (by rw [← e]; exact (FRC.Nat.add_sub_cancel l m).symm)
+    rw [PS_two hq hp (Nat.le_of_lt_succ hl') hm0 hm hne', Shell.mul_zero]
+  show Shell.sumRange (fun j => fS (Shell.Prime.nonzero j : Shell p) * (Shell.Prime.nonzero j : Shell p) ^ m)
+    (p - 1) = -factS (q + 1 - m)
+  rw [Shell.sum_congr (p - 1) hterm, sum_swap, Shell.sum_congr p hinner, Shell.sum_eq_single hk0 hzero, hkm,
+    PS_top hq hp, ← Shell.mul_neg, Shell.mul_one]
+
+/-- 24:E3 (ii), in the inverse factorials: the moment is `(-1)^m c m`, with `c m` the inverse of `m!`. -/
+theorem f_moment_coefficient {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1)
+    (c : Nat → Shell p) (hc : ∀ j, j < p → factS j * c j = 1) {m : Nat} (hm0 : 0 < m) (hm : m < q + 1) :
+    (Mom m : Shell p) = (-1) ^ m * c m := by
+  rw [f_moment hq hp hm0 hm, inv_fact hq hp hodd c hc (FRC.Nat.add_sub_of_le (Nat.le_of_lt hm)),
+    ← Shell.mul_assoc, ← Shell.mul_assoc, neg_one_pow_double, Shell.one_mul, Shell.neg_one_mul]
+
+theorem Mom_zero {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) : (Mom 0 : Shell p) = 0 := by
+  have h : ∀ j, j < p - 1 → fS (Shell.Prime.nonzero j : Shell p) * (Shell.Prime.nonzero j : Shell p) ^ 0 =
+      fS (Shell.Prime.nonzero j : Shell p) := fun j _ => Shell.mul_one _
+  exact (Shell.sum_congr (p - 1) h).trans (f_sum hq hp hodd)
+
+theorem Mom_top {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    (Mom (q + 1) : Shell p) = 0 := by
+  have h : ∀ j, j < p - 1 → fS (Shell.Prime.nonzero j : Shell p) * (Shell.Prime.nonzero j : Shell p) ^ (q + 1) =
+      fS (Shell.Prime.nonzero j : Shell p) := fun j hj => by rw [fermat_nonzero hq hp hj, Shell.mul_one]
+  exact (Shell.sum_congr (p - 1) h).trans (f_sum hq hp hodd)
+
+theorem neg_one_pow_q {q : Nat} (hq : q + 2 = p) (hodd : p % 2 = 1) : (-1 : Shell p) ^ q = -1 := by
+  have h := neg_one_pow_odd (p := p) hodd
+  have e : (-1 : Shell p) ^ p = (-1) ^ (q + 1 + 1) := congrArg (fun n => (-1 : Shell p) ^ n) hq.symm
+  rw [e, Shell.pow_succ, Shell.pow_succ, Shell.mul_assoc, Shell.neg_mul_neg, Shell.one_mul, Shell.mul_one] at h
+  exact h
+
+/-- The alternating sum `Σ_{l<q} (-1)^l` is `1` on an odd prime shell `p = q + 2`. -/
+theorem alternating_ones {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    Shell.sumRange (fun l => (-1 : Shell p) ^ l) q = 1 := by
+  have h2 : (-1 : Shell p) + -1 ≠ 0 := fun e => by
+    have h := Shell.eq_neg_of_add_eq_zero e
+    rw [Shell.neg_neg] at h
+    exact Shell.Prime.neg_one_ne_one (two_lt hq hodd) h
+  have g := Shell.geom_sum_mul (-1 : Shell p) q
+  rw [neg_one_pow_q hq hodd] at g
+  apply Shell.Prime.mul_left_cancel hp h2
+  rw [Shell.mul_comm, g, Shell.mul_one]
+
+/-- 24:E3 (i): the squares of `f` sum to `-1` over the nonzero residues of an odd prime shell. -/
+theorem f_sum_squares {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    Shell.sumRange (fun j => fS (Shell.Prime.nonzero j : Shell p) * fS (Shell.Prime.nonzero j : Shell p)) (p - 1)
+      = -1 := by
+  have hsq : ∀ j, j < p - 1 → fS (Shell.Prime.nonzero j : Shell p) * fS (Shell.Prime.nonzero j : Shell p) =
+      Shell.sumRange (fun m => factS m * (fS (Shell.Prime.nonzero j : Shell p) *
+        (Shell.Prime.nonzero j : Shell p) ^ m)) p := fun j _ => by
+    have hcomm : ∀ m, m < p → fS (Shell.Prime.nonzero j : Shell p) *
+        (factS m * (Shell.Prime.nonzero j : Shell p) ^ m) =
+        factS m * (fS (Shell.Prime.nonzero j : Shell p) * (Shell.Prime.nonzero j : Shell p) ^ m) :=
+      fun m _ => Shell.mul_left_comm _ _ _
+    show fS (Shell.Prime.nonzero j : Shell p) *
+      Shell.sumRange (fun m => factS m * (Shell.Prime.nonzero j : Shell p) ^ m) p =
+      Shell.sumRange (fun m => factS m * (fS (Shell.Prime.nonzero j : Shell p) *
+        (Shell.Prime.nonzero j : Shell p) ^ m)) p
+    rw [← Shell.sum_mul_left]
+    exact Shell.sum_congr p hcomm
+  have hinner : ∀ m, m < p →
+      Shell.sumRange (fun j => factS m * (fS (Shell.Prime.nonzero j : Shell p) *
+        (Shell.Prime.nonzero j : Shell p) ^ m)) (p - 1) = factS m * Mom m :=
+    fun m _ => Shell.sum_mul_left
+      (fun j => fS (Shell.Prime.nonzero j : Shell p) * (Shell.Prime.nonzero j : Shell p) ^ m) (factS m) (p - 1)
+  have hmid : ∀ l, l < q → (factS (l + 1) : Shell p) * Mom (l + 1) = -((-1 : Shell p) ^ l) := fun l hl => by
+    rw [f_moment hq hp (Nat.zero_lt_succ l) (Nat.succ_lt_succ hl), ← Shell.mul_neg,
+      wilson_reflection hq hp hodd (l + 1) (q + 1 - (l + 1))
+        (FRC.Nat.add_sub_of_le (Nat.succ_le_succ (Nat.le_of_lt hl))),
+      Shell.pow_succ, Shell.pow_succ, Shell.mul_assoc, Shell.neg_mul_neg, Shell.one_mul, Shell.mul_one]
+  rw [Shell.sum_congr (p - 1) hsq, sum_swap, Shell.sum_congr p hinner, sum_three hq]
+  show (factS 0 : Shell p) * Mom 0 + Shell.sumRange (fun l => (factS (l + 1) : Shell p) * Mom (l + 1)) q +
+    factS (q + 1) * Mom (q + 1) = -1
+  rw [Mom_zero hq hp hodd, Shell.sum_congr q hmid, Shell.sum_neg, alternating_ones hq hp hodd,
+    Mom_top hq hp hodd, Shell.mul_zero, Shell.mul_zero, Shell.zero_add, Shell.add_zero]
+
+/-- 24:E3 (iv): the left factorial is minus the sum of `(-1)^k / k!` over `1 ≤ k ≤ p - 2`. -/
+theorem left_factorial_inner_coefficients {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1)
+    (c : Nat → Shell p) (hc : ∀ j, j < p → factS j * c j = 1) :
+    (Shell.ofNat (K p) : Shell p) = -(Shell.sumRange (fun l => c (l + 1) * (-1 : Shell p) ^ (l + 1)) q) := by
+  have h0 : c 0 = 1 := by
+    have h := hc 0 (Nat.lt_trans (Nat.zero_lt_succ 1) (two_lt hq hodd))
+    rw [show (factS 0 : Shell p) = 1 from rfl, Shell.one_mul] at h
+    exact h
+  have hs : (-1 : Shell p) ^ (q + 1) = 1 := by
+    rw [Shell.pow_succ, neg_one_pow_q hq hodd, Shell.neg_mul_neg, Shell.one_mul]
+  have htop : c (q + 1) = -1 := by
+    rw [inv_fact hq hp hodd c hc (Nat.add_zero (q + 1)), hs, Shell.one_mul]
+    show (-1 : Shell p) * 1 = -1
+    rw [Shell.mul_one]
+  rw [left_factorial_coefficients hq hp hodd c hc, sum_three hq]
+  show -(c 0 * (-1 : Shell p) ^ 0 + Shell.sumRange (fun l => c (l + 1) * (-1 : Shell p) ^ (l + 1)) q +
+    c (q + 1) * (-1 : Shell p) ^ (q + 1)) = _
+  rw [h0, htop, hs, Shell.pow_zero, Shell.mul_one, Shell.mul_one, Shell.add_comm (1 : Shell p),
+    Shell.add_assoc, Shell.add_neg, Shell.add_zero]
+
+/-- The norm identity behind 24:E6: from `x = A + i D` and `i² = -1`, `x (2A - x) = A² + D²`. -/
+theorem half_period_norm (x A i D : Shell p) (hx : x = A + i * D) (hi : i * i = -1) :
+    x * (A + A + -x) = A * A + D * D := by
+  have e : A + A + -(A + i * D) = A + -(i * D) := by
+    rw [Shell.neg_add_rev, ← Shell.add_assoc, Shell.add_assoc A A (-A), Shell.add_neg, Shell.add_zero]
+  rw [hx, e]
+  exact norm_form A D i hi
+
+/-- 24:E6, the third clause: `K (2 K(h) - K) = K(h)² + D(h)²` on a prime shell `4κ + 1`, with `h = 2κ`. -/
+theorem half_period_identity {κ q : Nat} (hq : q + 2 = p) (hκ : κ + κ + (κ + κ) = q + 1)
+    (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    (Shell.ofNat (K p) : Shell p) * (KS (κ + κ) + KS (κ + κ) + -Shell.ofNat (K p)) =
+      KS (κ + κ) * KS (κ + κ) + DS (κ + κ) * DS (κ + κ) :=
+  half_period_norm _ _ _ _ (half_period_cut hq hκ hodd) (half_factorial_sq hq hκ hp hodd)
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaWalk.lean -/
+
+/-!
+# FrcCore.Theme.KurepaWalk — the cycles of a walk (24-kurepa)
+
+The walk with step `s` on a system of `N` states returns to its start after `k` steps exactly when `N` divides
+`k s`. The walk is a single cycle, with no return before `N` steps, exactly when `N` and `s` share no divisor
+from `2` on (24:C1). The coefficients of 24:E3 (ii) at `k` and at `p - 1 - k` have the product `(-1)^(k+1)`
+(24:E3 (iii)). No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+theorem mul_self_mod (N t : Nat) (hN : 0 < N) : (N * t) % N = 0 :=
+  FRC.Nat.add_mul_mod_self_left 0 t N hN
+
+/-- 24:C1: the walk with step `s` on `N` states is a single cycle exactly when `N` and `s` share no divisor
+from `2` on. -/
+theorem walk_single_cycle {N s : Nat} (hN : 0 < N) :
+    (∀ k, 0 < k → k < N → (k * s) % N ≠ 0) ↔ (∀ d, 2 ≤ d → N % d = 0 → s % d ≠ 0) := by
+  constructor
+  · intro hw d hd hNd hsd
+    have hd0 : 0 < d := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hd
+    obtain ⟨a, ha⟩ := FRC.Nat.mod_spec d hd0 N
+    obtain ⟨t, ht⟩ := FRC.Nat.mod_spec d hd0 s
+    rw [hNd, Nat.add_zero] at ha
+    rw [hsd, Nat.add_zero] at ht
+    have ha0 : 0 < a := by
+      cases a with
+      | zero => rw [Nat.mul_zero] at ha; exact absurd ha (Nat.ne_of_gt hN)
+      | succ a => exact Nat.zero_lt_succ a
+    have haN : a < N := by
+      have h := FRC.Nat.mul_lt_mul_of_lt_of_pos (Nat.lt_of_lt_of_le (Nat.lt_succ_self 1) hd) ha0
+      rw [Nat.one_mul] at h
+      rw [ha]; exact h
+    apply hw a ha0 haN
+    have e : a * s = N * t := by
+      rw [ht, ha, FRC.Nat.mul_left_comm a d t, ← FRC.Nat.mul_assoc d a t]
+    rw [e]; exact mul_self_mod N t hN
+  · intro hc k hk0 hkN hks
+    cases least_or_none (fun m => 0 < m ∧ (m * s) % N = 0) (fun _ => inferInstance) (k + 1) with
+    | inl hnone => exact hnone k (Nat.lt_succ_self k) ⟨hk0, hks⟩
+    | inr hex =>
+      obtain ⟨k₀, hk₀lt, ⟨hk₀pos, hk₀s⟩, hmin⟩ := hex
+      have hk₀le : k₀ ≤ k := Nat.le_of_lt_succ hk₀lt
+      obtain ⟨a, ha⟩ := FRC.Nat.mod_spec k₀ hk₀pos N
+      have hr : N % k₀ = 0 := by
+        cases Nat.eq_zero_or_pos (N % k₀) with
+        | inl h => exact h
+        | inr hpos =>
+          have hrlt : N % k₀ < k₀ := Nat.mod_lt N hk₀pos
+          have hrs : (N % k₀ * s) % N = 0 := by
+            apply FRC.Nat.mod_eq_zero_of_add hN (a := k₀ * a * s)
+            · rw [← FRC.Nat.add_mul, ← ha]; exact mul_self_mod N s hN
+            · have e : k₀ * a * s = k₀ * s * a := by
+                rw [FRC.Nat.mul_assoc, Nat.mul_comm a s, ← FRC.Nat.mul_assoc]
+              rw [e]; exact FRC.Nat.mul_mod_eq_zero_left hN hk₀s
+          exact absurd (show 0 < N % k₀ ∧ (N % k₀ * s) % N = 0 from ⟨hpos, hrs⟩) (hmin (N % k₀) hrlt)
+      rw [hr, Nat.add_zero] at ha
+      have ha2 : 2 ≤ a := by
+        cases a with
+        | zero => rw [Nat.mul_zero] at ha; exact absurd ha (Nat.ne_of_gt hN)
+        | succ a' =>
+          cases a' with
+          | zero =>
+            have e : N = k₀ := ha.trans (Nat.mul_one k₀)
+            exact absurd (Nat.lt_of_le_of_lt hk₀le hkN) (by rw [e]; exact Nat.lt_irrefl k₀)
+          | succ a'' => exact Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le a''))
+      obtain ⟨t, ht⟩ := FRC.Nat.mod_spec N hN (k₀ * s)
+      rw [hk₀s, Nat.add_zero] at ht
+      have hs : s = a * t := by
+        apply Nat.eq_of_mul_eq_mul_left hk₀pos
+        rw [ht, ha, FRC.Nat.mul_assoc]
+      have ha0 : 0 < a := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) ha2
+      apply hc a ha2
+      · rw [ha, Nat.mul_comm k₀ a]; exact mul_self_mod a k₀ ha0
+      · rw [hs]; exact mul_self_mod a t ha0
+
+variable {p : Nat} [Pos p]
+
+/-- 24:E3 (iii): the coefficients `(-1)^k c k` at `k` and at `p - 1 - k` have the product `(-1)^(k+1)`. -/
+theorem coefficient_reflection {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1)
+    (c : Nat → Shell p) (hc : ∀ j, j < p → factS j * c j = 1) {k m : Nat} (h : k + m = q + 1) :
+    ((-1 : Shell p) ^ k * c k) * ((-1 : Shell p) ^ m * c m) = (-1) ^ (k + 1) := by
+  have e1 : (-1 : Shell p) ^ k * c k = -factS m := by
+    rw [inv_fact hq hp hodd c hc h, ← Shell.mul_assoc, ← Shell.mul_assoc, neg_one_pow_double, Shell.one_mul,
+      Shell.neg_one_mul]
+  have e2 : (-1 : Shell p) ^ m * c m = -factS k := by
+    rw [inv_fact hq hp hodd c hc ((Nat.add_comm m k).trans h), ← Shell.mul_assoc, ← Shell.mul_assoc,
+      neg_one_pow_double, Shell.one_mul, Shell.neg_one_mul]
+  rw [e1, e2, Shell.neg_mul_neg, Shell.mul_comm]
+  exact wilson_reflection hq hp hodd k m h
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaCycles.lean -/
+
+/-!
+# FrcCore.Theme.KurepaCycles — the cycles of a walk, counted (24-kurepa)
+
+The walk with step `s` on `N` states returns to its start after `k` steps exactly when `k₀` divides `k`, with
+`k₀` the least positive return time. Every cycle has `k₀` states. The number `a = N / k₀` of cycles divides `N`
+and `s`, and every common divisor of `N` and `s` divides `a`: `a` is the greatest common divisor (24:C1).
+No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+theorem least_return {N s : Nat} (hN : 0 < N) :
+    ∃ k₀, 0 < k₀ ∧ k₀ ≤ N ∧ (k₀ * s) % N = 0 ∧ ∀ e, e < k₀ → ¬ (0 < e ∧ (e * s) % N = 0) := by
+  cases least_or_none (fun m => 0 < m ∧ (m * s) % N = 0) (fun _ => inferInstance) (N + 1) with
+  | inl hnone =>
+    exact absurd (show 0 < N ∧ (N * s) % N = 0 from ⟨hN, mul_self_mod N s hN⟩) (hnone N (Nat.lt_succ_self N))
+  | inr hex =>
+    obtain ⟨k₀, hk, ⟨h1, h2⟩, hmin⟩ := hex
+    exact ⟨k₀, h1, Nat.le_of_lt_succ hk, h2, hmin⟩
+
+/-- The walk returns after `k` steps exactly when the least return time divides `k`. -/
+theorem return_iff {N s k₀ : Nat} (hN : 0 < N) (h0 : 0 < k₀) (hs : (k₀ * s) % N = 0)
+    (hmin : ∀ e, e < k₀ → ¬ (0 < e ∧ (e * s) % N = 0)) (k : Nat) : (k * s) % N = 0 ↔ k % k₀ = 0 := by
+  obtain ⟨c, hc⟩ := FRC.Nat.mod_spec k₀ h0 k
+  have hmain : (k₀ * c * s) % N = 0 := by
+    have e : k₀ * c * s = k₀ * s * c := by rw [FRC.Nat.mul_assoc, Nat.mul_comm c s, ← FRC.Nat.mul_assoc]
+    rw [e]; exact FRC.Nat.mul_mod_eq_zero_left hN hs
+  constructor
+  · intro hk
+    cases Nat.eq_zero_or_pos (k % k₀) with
+    | inl h => exact h
+    | inr hpos =>
+      have hrs : (k % k₀ * s) % N = 0 := by
+        apply FRC.Nat.mod_eq_zero_of_add hN (a := k₀ * c * s)
+        · rw [← FRC.Nat.add_mul, ← hc]; exact hk
+        · exact hmain
+      exact absurd (show 0 < k % k₀ ∧ (k % k₀ * s) % N = 0 from ⟨hpos, hrs⟩) (hmin (k % k₀) (Nat.mod_lt k h0))
+  · intro hr
+    rw [hr, Nat.add_zero] at hc
+    rw [hc]; exact hmain
+
+/-- 24:C1: the walk with step `s` on `N` states falls into `a` cycles of `k₀` states each, with `N = k₀ a`, and
+`a` is the greatest common divisor of `N` and `s`. -/
+theorem walk_cycles {N s : Nat} (hN : 0 < N) :
+    ∃ k₀ a, N = k₀ * a ∧ 0 < k₀ ∧ (∀ k, (k * s) % N = 0 ↔ k % k₀ = 0) ∧ s % a = 0 ∧
+      (∀ d, 0 < d → N % d = 0 → s % d = 0 → a % d = 0) := by
+  obtain ⟨k₀, h0, _, hs, hmin⟩ := least_return (s := s) hN
+  have hret := return_iff hN h0 hs hmin
+  have hNk : N % k₀ = 0 := (hret N).mp (mul_self_mod N s hN)
+  obtain ⟨a, ha⟩ := FRC.Nat.mod_spec k₀ h0 N
+  rw [hNk, Nat.add_zero] at ha
+  have ha0 : 0 < a := by
+    cases a with
+    | zero => rw [Nat.mul_zero] at ha; exact absurd ha (Nat.ne_of_gt hN)
+    | succ a => exact Nat.zero_lt_succ a
+  obtain ⟨t, ht⟩ := FRC.Nat.mod_spec N hN (k₀ * s)
+  rw [hs, Nat.add_zero] at ht
+  have hsa : s = a * t := by
+    apply Nat.eq_of_mul_eq_mul_left h0
+    rw [ht, ha, FRC.Nat.mul_assoc]
+  refine ⟨k₀, a, ha, h0, hret, ?_, ?_⟩
+  · rw [hsa]; exact mul_self_mod a t ha0
+  · intro d hd hNd hsd
+    obtain ⟨b, hb⟩ := FRC.Nat.mod_spec d hd N
+    rw [hNd, Nat.add_zero] at hb
+    obtain ⟨t', ht'⟩ := FRC.Nat.mod_spec d hd s
+    rw [hsd, Nat.add_zero] at ht'
+    have hbs : (b * s) % N = 0 := by
+      have e : b * s = N * t' := by
+        rw [ht', hb, FRC.Nat.mul_left_comm b d t', ← FRC.Nat.mul_assoc d b t']
+      rw [e]; exact mul_self_mod N t' hN
+    have hbk : b % k₀ = 0 := (hret b).mp hbs
+    obtain ⟨c, hc⟩ := FRC.Nat.mod_spec k₀ h0 b
+    rw [hbk, Nat.add_zero] at hc
+    have hadc : a = d * c := by
+      apply Nat.eq_of_mul_eq_mul_left h0
+      rw [← ha, hb, hc, FRC.Nat.mul_left_comm]
+    rw [hadc]; exact mul_self_mod d c hd
+
+/-- 24:C6, one part at a time: a count `N ≥ 2` is prime exactly when the walk with the step `k!` is a single
+cycle on the `N` states for every `k < N`. -/
+theorem prime_iff_single_cycles {N : Nat} (hN : 2 ≤ N) :
+    FRC.Nat.isPrime N ↔ ∀ k, k < N → ∀ j, 0 < j → j < N → (j * fact k) % N ≠ 0 :=
+  have hN0 : 0 < N := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hN
+  (prime_iff_parts hN).trans
+    ⟨fun h k hk => (walk_single_cycle hN0).mpr (h k hk), fun h k hk => (walk_single_cycle hN0).mp (h k hk)⟩
+
+/-- 24:C6, all parts together: on a prime count the walk with the step `K N` is a single cycle exactly when the
+count does not divide `K N`. -/
+theorem prime_walk_single_cycle {N : Nat} (hp : FRC.Nat.isPrime N) :
+    (∀ j, 0 < j → j < N → (j * K N) % N ≠ 0) ↔ K N % N ≠ 0 :=
+  (walk_single_cycle (prime_pos hp)).trans (prime_walk hp)
+
+/-- 24:B4, 24:C6, 24:C7: on a coherent count every walk generated by one part is a single cycle, and so is the walk
+generated by all the parts. -/
+theorem coherent_single_cycles {N : Nat} (h : Coherent N) :
+    (∀ k, k < N → ∀ j, 0 < j → j < N → (j * fact k) % N ≠ 0) ∧ (∀ j, 0 < j → j < N → (j * K N) % N ≠ 0) :=
+  ⟨(prime_iff_single_cycles h.2.1.1).mp h.2.1, (prime_walk_single_cycle h.2.1).mpr (h.2.2 N h.2.1 h.1 (Nat.le_refl N))⟩
+
+/-! ### The walks in another frame (24:C10)
+
+A frame of a system of `N` states is an origin `b` and a unit `c`, a count that shares no divisor from `2` on with
+`N`. The change of frame `x ↦ c x + b` takes the walk with step `s` to the walk with step `c s`. The two walks return to
+their start at the same times and reach the same states, so they have the same cycles. -/
+
+/-- **24:C10, the change of frame.** The change of frame `x ↦ a x + b` takes one step of the walk with step `s` to one step of
+the walk with step `a s`. -/
+theorem reframe_walk {N : Nat} [Pos N] (a b s x : Shell N) : a * (x + s) + b = (a * x + b) + a * s := by
+  rw [Shell.left_distrib, Shell.add_assoc, Shell.add_comm (a * s) b, ← Shell.add_assoc]
+
+/-- 24:C10: a change of frame whose unit `a` has the inverse `a'` is a law of the system. Its inverse is the change
+of frame `y ↦ a' y - a' b`. -/
+theorem reframe_inverse {N : Nat} [Pos N] {a a' : Shell N} (h : a * a' = 1) (b x : Shell N) :
+    a' * (a * x + b) + -(a' * b) = x ∧ a * (a' * x + -(a' * b)) + b = x := by
+  constructor
+  · rw [Shell.left_distrib, Shell.add_assoc, Shell.add_neg, Shell.add_zero, ← Shell.mul_assoc, Shell.mul_comm a' a,
+      h, Shell.one_mul]
+  · rw [Shell.left_distrib, ← Shell.mul_neg a (a' * b), ← Shell.mul_assoc a a' x, ← Shell.mul_assoc a a' b, h,
+      Shell.one_mul, Shell.one_mul, Shell.add_assoc, Shell.neg_add, Shell.add_zero]
+
+/-- **24:C10, the same cycles.** Let the unit `a` have the inverse `a'`. From a state `x` the walk with step `a s`
+reaches a state `y` exactly when the walk with step `s` does: the two walks have the same cycles. The number `k` of
+steps is counted as a residue of the system. -/
+theorem reframe_same_cycle {N : Nat} [Pos N] {a a' : Shell N} (h : a * a' = 1) (s x y : Shell N) :
+    (∃ k : Shell N, x + k * (a * s) = y) ↔ (∃ k : Shell N, x + k * s = y) := by
+  constructor
+  · intro ⟨k, hk⟩
+    exact ⟨k * a, by rw [Shell.mul_assoc]; exact hk⟩
+  · intro ⟨k, hk⟩
+    refine ⟨k * a', ?_⟩
+    rw [Shell.mul_assoc, ← Shell.mul_assoc a' a s, Shell.mul_comm a' a, h, Shell.one_mul]
+    exact hk
+
+/-- 24:C10: a count `c` that shares no divisor from `2` on with `N` cancels modulo `N`. -/
+theorem coprime_cancel {N c : Nat} (hN : 0 < N) (hc : ∀ d, 2 ≤ d → N % d = 0 → c % d ≠ 0) (m : Nat) :
+    (c * m) % N = 0 ↔ m % N = 0 := by
+  constructor
+  · intro h
+    cases Nat.eq_zero_or_pos (m % N) with
+    | inl h0 => exact h0
+    | inr hpos =>
+      have hr : (m % N * c) % N = 0 := by
+        rw [Nat.mul_comm (m % N) c, FRC.Nat.mul_mod_mod c m N hN]; exact h
+      exact absurd hr ((walk_single_cycle hN).mpr hc (m % N) hpos (Nat.mod_lt m hN))
+  · intro h
+    rw [Nat.mul_comm c m]; exact FRC.Nat.mul_mod_eq_zero_left hN h
+
+/-- 24:C10: the walk with step `c s` returns to its start after `k` steps exactly when the walk with step `s`
+does. -/
+theorem reframe_return {N c : Nat} (hN : 0 < N) (hc : ∀ d, 2 ≤ d → N % d = 0 → c % d ≠ 0) (s k : Nat) :
+    (k * (c * s)) % N = 0 ↔ (k * s) % N = 0 := by
+  rw [FRC.Nat.mul_left_comm k c s]; exact coprime_cancel hN hc (k * s)
+
+/-- If adding `r` leaves the residue of `a` unchanged, then `N` divides `r`. -/
+theorem mod_cancel_left {N a r : Nat} (hN : 0 < N) (h : (a + r) % N = a % N) : r % N = 0 := by
+  obtain ⟨q, hq⟩ := FRC.Nat.mod_spec N hN a
+  obtain ⟨q', hq'⟩ := FRC.Nat.mod_spec N hN (a + r)
+  rw [h] at hq'
+  have e : N * q + r + a % N = N * q' + a % N := by
+    rw [Nat.add_right_comm (N * q) r (a % N), ← hq]; exact hq'
+  have e2 : N * q + r = N * q' := FRC.Nat.add_right_cancel e
+  have h3 : (N * q + r) % N = r % N := FRC.Nat.add_mul_mod_self_left r q N hN
+  rw [← h3, e2]; exact mul_self_mod N q' hN
+
+/-- The residues of `c k` modulo `N` for `k < n`, the last first. -/
+def mulList (c N : Nat) : Nat → List Nat
+  | 0 => []
+  | n + 1 => (c * n) % N :: mulList c N n
+
+theorem mulList_length (c N : Nat) : ∀ n, (mulList c N n).length = n
+  | 0 => rfl
+  | n + 1 => congrArg Nat.succ (mulList_length c N n)
+
+theorem mulList_mem {c N : Nat} : ∀ n e, FRC.Pigeonhole.mem e (mulList c N n) → ∃ k, k < n ∧ e = (c * k) % N
+  | 0, _, h => h.elim
+  | n + 1, e, h =>
+    match h with
+    | Or.inl he => ⟨n, Nat.lt_succ_self n, he⟩
+    | Or.inr hm =>
+      match mulList_mem n e hm with
+      | ⟨k, hk, hek⟩ => ⟨k, Nat.lt_succ_of_lt hk, hek⟩
+
+/-- For `c` with no divisor from `2` on in common with `N`, the residues of `c k` for `k < n ≤ N` are distinct. -/
+theorem mulList_nodup {N c : Nat} (hN : 0 < N) (hc : ∀ d, 2 ≤ d → N % d = 0 → c % d ≠ 0) :
+    ∀ n, n ≤ N → FRC.Pigeonhole.NoDup (mulList c N n)
+  | 0, _ => True.intro
+  | n + 1, hn => by
+    refine ⟨fun hm => ?_, mulList_nodup hN hc n (Nat.le_of_succ_le hn)⟩
+    obtain ⟨k, hk, hek⟩ := mulList_mem n _ hm
+    have hj : k + (n - k) = n := FRC.Nat.add_sub_of_le (Nat.le_of_lt hk)
+    have hsplit : c * n = c * k + c * (n - k) := by rw [← Nat.left_distrib, hj]
+    rw [hsplit] at hek
+    have h0 : (c * (n - k)) % N = 0 := mod_cancel_left hN hek
+    have h1 : (n - k) % N = 0 := (coprime_cancel hN hc (n - k)).mp h0
+    have hlt : n - k < N := Nat.lt_of_le_of_lt (Nat.sub_le n k) (Nat.lt_of_succ_le hn)
+    rw [FRC.Nat.mod_eq_of_lt hlt] at h1
+    rw [h1, Nat.add_zero] at hj
+    rw [hj] at hk
+    exact Nat.lt_irrefl n hk
+
+/-- **24:C10, the unit.** A count `c` that shares no divisor from `2` on with `N` has an inverse modulo `N`: the
+`N` residues of `c k`, `k < N`, are distinct, so one of them is `1`. -/
+theorem coprime_unit {N c : Nat} (hN : 0 < N) (hc : ∀ d, 2 ≤ d → N % d = 0 → c % d ≠ 0) :
+    ∃ c', c' < N ∧ (c * c') % N = 1 % N := by
+  have hmem := FRC.Pigeonhole.mem_of_nodup_of_length_lt N (mulList c N N)
+    (mulList_nodup hN hc N (Nat.le_refl N))
+    (fun e he => by
+      obtain ⟨k, _, hek⟩ := mulList_mem N e he
+      rw [hek]; exact Nat.mod_lt _ hN)
+    (mulList_length c N N) (1 % N) (Nat.mod_lt 1 hN)
+  obtain ⟨k, hk, hek⟩ := mulList_mem N _ hmem
+  exact ⟨k, hk, hek.symm⟩
+
+/-- **24:C10, the same cycles, for every unit.** Let the residue `a` share no divisor from `2` on with `N`. From a
+state `x` the walk with step `a s` reaches a state `y` exactly when the walk with step `s` does. -/
+theorem coprime_same_cycle {N : Nat} [Pos N] {a : Shell N} (hc : ∀ d, 2 ≤ d → N % d = 0 → a.val % d ≠ 0)
+    (s x y : Shell N) : (∃ k : Shell N, x + k * (a * s) = y) ↔ (∃ k : Shell N, x + k * s = y) := by
+  obtain ⟨c', _, h⟩ := coprime_unit (Shell.hp (p := N)) hc
+  have h1 : a * Shell.ofNat c' = 1 := by
+    have e : a * Shell.ofNat c' = Shell.ofNat a.val * Shell.ofNat c' := by rw [Shell.ofNat_val]
+    rw [e, FRC.Shell.Prime.ofNat_mul]; exact Shell.ext h
+  exact reframe_same_cycle h1 s x y
+
+/-- **24:C10, the cycles.** The walks with the steps `s` and `c s` on `N` states fall into the same number `a` of
+cycles, of the same number `k₀` of states each, with `N = k₀ a`. -/
+theorem reframe_cycles {N c : Nat} (hN : 0 < N) (hc : ∀ d, 2 ≤ d → N % d = 0 → c % d ≠ 0) (s : Nat) :
+    ∃ k₀ a, N = k₀ * a ∧ 0 < k₀ ∧ (∀ k, (k * s) % N = 0 ↔ k % k₀ = 0) ∧
+      (∀ k, (k * (c * s)) % N = 0 ↔ k % k₀ = 0) := by
+  obtain ⟨k₀, a, ha, h0, hret, _, _⟩ := walk_cycles (s := s) hN
+  exact ⟨k₀, a, ha, h0, hret, fun k => (reframe_return hN hc s k).trans (hret k)⟩
+
+/-- **24:C10, single cycles.** The walk with step `c s` is a single cycle exactly when the walk with step `s` is:
+the property does not depend on the frame. -/
+theorem reframe_single_cycle {N c : Nat} (hN : 0 < N) (hc : ∀ d, 2 ≤ d → N % d = 0 → c % d ≠ 0) (s : Nat) :
+    (∀ k, 0 < k → k < N → (k * (c * s)) % N ≠ 0) ↔ (∀ k, 0 < k → k < N → (k * s) % N ≠ 0) :=
+  ⟨fun h k hk hkN e => h k hk hkN ((reframe_return hN hc s k).mpr e),
+   fun h k hk hkN e => h k hk hkN ((reframe_return hN hc s k).mp e)⟩
+
+/-- 24:C10: the successor of the new frame is the walk with step `c`, a single cycle. -/
+theorem reframe_successor {N c : Nat} (hN : 0 < N) (hc : ∀ d, 2 ≤ d → N % d = 0 → c % d ≠ 0) :
+    ∀ k, 0 < k → k < N → (k * c) % N ≠ 0 :=
+  (walk_single_cycle hN).mpr hc
+
+/-- 24:C10: a count with an inverse modulo `N` shares no divisor from `2` on with `N`. -/
+theorem unit_coprime {N c c' : Nat} (hN : 0 < N) (h : (c * c') % N = 1 % N) :
+    ∀ d, 2 ≤ d → N % d = 0 → c % d ≠ 0 := by
+  apply (walk_single_cycle hN).mp
+  intro k hk hkN e
+  have h1 : (k * c * c') % N = 0 := FRC.Nat.mul_mod_eq_zero_left hN e
+  rw [FRC.Nat.mul_assoc, ← FRC.Nat.mul_mod_mod k (c * c') N hN, h, FRC.Nat.mul_mod_mod k 1 N hN, Nat.mul_one,
+    FRC.Nat.mod_eq_of_lt hkN] at h1
+  rw [h1] at hk
+  exact Nat.lt_irrefl 0 hk
+
+/-- 24:C10 on a prime count: every count that is no multiple of `N` shares no divisor from `2` on with `N`. On a
+system of prime cardinality every nonzero residue is the unit of a frame. -/
+theorem prime_coprime {N c : Nat} (hp : FRC.Nat.isPrime N) (hc : c % N ≠ 0) :
+    ∀ d, 2 ≤ d → N % d = 0 → c % d ≠ 0 := fun d hd hNd hcd =>
+  match Nat.lt_or_ge d N with
+  | .inl hlt => hp.2 d hlt hd hNd
+  | .inr hge => hc ((Nat.le_antisymm (le_of_mod_zero (prime_pos hp) hNd) hge) ▸ hcd)
+
+/-- **24:C10 on a prime count.** On a system of prime cardinality the walk with step `s` is a single cycle in every
+frame, or in none: for every unit `c`, no multiple of `N`, the walk with step `c s` is a single cycle exactly when
+`N` does not divide `s`. -/
+theorem prime_reframe {N c : Nat} (hp : FRC.Nat.isPrime N) (hc : c % N ≠ 0) (s : Nat) :
+    (∀ k, 0 < k → k < N → (k * (c * s)) % N ≠ 0) ↔ s % N ≠ 0 := by
+  have hN := prime_pos hp
+  apply (reframe_single_cycle hN (prime_coprime hp hc) s).trans
+  constructor
+  · intro h e
+    have h1 := h 1 (Nat.zero_lt_succ 0) hp.1
+    rw [Nat.one_mul] at h1
+    exact h1 e
+  · intro h k hk hkN e
+    cases FRC.Nat.prime_mul_mod hp e with
+    | inl hk0 => rw [FRC.Nat.mod_eq_of_lt hkN] at hk0; rw [hk0] at hk; exact Nat.lt_irrefl 0 hk
+    | inr hs0 => exact h hs0
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaHalf.lean -/
+
+/-!
+# FrcCore.Theme.KurepaHalf — Kurepa's statement as single cycles (24-kurepa)
+
+Kurepa's statement at `N` holds exactly when the walk with the step `K m / 2`, written `half (K m)`, is a single cycle on every system
+of `2 ≤ m ≤ N` states (24:C5). No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+theorem mod_two_of_mod_four {x : Nat} (h : x % 4 = 2) : x % 2 = 0 := by
+  obtain ⟨c, hc⟩ := FRC.Nat.mod_spec 4 (Nat.zero_lt_succ 3) x
+  rw [h] at hc
+  have e4 : 4 * c = 2 * (2 * c) := FRC.Nat.mul_assoc 2 2 c
+  rw [hc, e4]
+  exact FRC.Nat.add_mul_mod_self_left 2 (2 * c) 2 (Nat.zero_lt_succ 1)
+
+/-- The half of a count, by recursion: `half n = n / 2`. -/
+def half : Nat → Nat
+  | 0 => 0
+  | 1 => 0
+  | n + 2 => half n + 1
+
+theorem half_spec : ∀ x, x % 2 = 0 → x = 2 * half x
+  | 0, _ => rfl
+  | 1, h => absurd h (by decide)
+  | n + 2, h => by
+    have h' : n % 2 = 0 := by
+      have e := FRC.Nat.add_mul_mod_self_left n 1 2 (Nat.zero_lt_succ 1)
+      rw [Nat.add_comm] at e
+      exact e.symm.trans h
+    exact congrArg (fun y => y + 2) (half_spec n h')
+
+theorem half_odd {x : Nat} (h : x % 4 = 2) : (half x) % 2 ≠ 0 := fun h2 => by
+  obtain ⟨e, he⟩ := FRC.Nat.mod_spec 2 (Nat.zero_lt_succ 1) (half x)
+  rw [h2, Nat.add_zero] at he
+  have hx := half_spec x (mod_two_of_mod_four h)
+  rw [he] at hx
+  have h4 : x % 4 = 0 := by
+    have e4 : 2 * (2 * e) = 4 * e := (FRC.Nat.mul_assoc 2 2 e).symm
+    rw [hx, e4]
+    exact mul_self_mod 4 e (Nat.zero_lt_succ 3)
+  rw [h] at h4
+  exact absurd h4 (by decide)
+
+/-- 24:C3: `K m` is even from `m = 2` on. -/
+theorem K_even : ∀ m, 2 ≤ m → K m % 2 = 0
+  | 0, h => absurd h (by decide)
+  | 1, h => absurd h (by decide)
+  | 2, _ => rfl
+  | 3, _ => rfl
+  | n + 4, _ => mod_two_of_mod_four (K_mod_four n)
+
+theorem half_even_absurd : ∀ m, 2 ≤ m → m % 2 = 0 → (half (K m)) % 2 = 0 → False
+  | 0, h, _, _ => absurd h (by decide)
+  | 1, h, _, _ => absurd h (by decide)
+  | 2, _, _, hs => absurd hs (by decide)
+  | 3, _, hm, _ => absurd hm (by decide)
+  | n + 4, _, _, hs => half_odd (K_mod_four n) hs
+
+/-- 24:C5: Kurepa's statement at `N` holds exactly when the walk with the step `K m / 2`, written `half (K m)`, is a single cycle on
+every system of `2 ≤ m ≤ N` states. -/
+theorem kurepa_iff_half_walks (N : Nat) :
+    KurepaAt N ↔ ∀ m, 2 ≤ m → m ≤ N → ∀ j, 0 < j → j < m → (j * (half (K m))) % m ≠ 0 := by
+  constructor
+  · intro hK m hm2 hmN
+    have hm0 : 0 < m := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hm2
+    apply (walk_single_cycle hm0).mpr
+    intro d hd hmd hsd
+    obtain ⟨q, _, hq, hdq⟩ := prime_factor d d (Nat.le_refl d) hd
+    have hq0 : 0 < q := prime_pos hq
+    have hd0 : 0 < d := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hd
+    have hmq : m % q = 0 := mod_trans hq0 hd0 hmd hdq
+    have hsq : (half (K m)) % q = 0 := mod_trans hq0 hd0 hsd hdq
+    cases Nat.lt_or_ge q 3 with
+    | inl hlt =>
+      have hq2 : q = 2 := Nat.le_antisymm (Nat.le_of_lt_succ hlt) hq.1
+      rw [hq2] at hmq hsq
+      exact half_even_absurd m hm2 hmq hsq
+    | inr hge =>
+      have hKq : K m % q = 0 := by
+        rw [half_spec (K m) (K_even m hm2), Nat.mul_comm]
+        exact FRC.Nat.mul_mod_eq_zero_left hq0 hsq
+      exact (kurepa_iff_systems N).mp hK m hm0 hmN q hq hge hmq hKq
+  · intro hw
+    apply (kurepa_iff_systems N).mpr
+    intro m hm0 hmN q hq h3 hmq hKq
+    have hqm : q ≤ m := le_of_mod_zero hm0 hmq
+    have hm2 : 2 ≤ m := Nat.le_trans (Nat.le_trans (Nat.le_succ 2) h3) hqm
+    have hsq : (half (K m)) % q = 0 := by
+      have h2 : (2 * (half (K m))) % q = 0 := by
+        rw [← half_spec (K m) (K_even m hm2)]; exact hKq
+      cases FRC.Nat.prime_mul_mod hq h2 with
+      | inl h =>
+        exact absurd h (by
+          rw [FRC.Nat.mod_eq_of_lt (Nat.lt_of_lt_of_le (Nat.lt_succ_self 2) h3)]; decide)
+      | inr h => exact h
+    exact (walk_single_cycle hm0).mp (hw m hm2 hmN) q hq.1 hmq hsq
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaLaws.lean -/
+
+/-!
+# FrcCore.Theme.KurepaLaws — Kurepa's statement as two cycles on the laws (24-kurepa)
+
+For `N ≥ 2`, Kurepa's statement at `N` holds exactly when every common divisor of `N!` and `K N` divides `2`, and
+exactly when the walk with the step `K N` on the `N!` laws falls into two cycles (24:C5, 24:C3). At a first failure
+`ℓ` the common divisors of `ℓ!` and `K ℓ` are the divisors of `2 ℓ` (24:C4). No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+/-- 24:C3: from `N = 2` on, `4` does not divide both `N!` and `K N`. -/
+theorem no_common_four : ∀ N, 2 ≤ N → fact N % 4 = 0 → K N % 4 = 0 → False
+  | 0, h, _, _ => absurd h (by decide)
+  | 1, h, _, _ => absurd h (by decide)
+  | 2, _, hf, _ => absurd hf (by decide)
+  | 3, _, hf, _ => absurd hf (by decide)
+  | n + 4, _, _, hk => by
+    rw [K_mod_four n] at hk
+    exact absurd hk (by decide)
+
+/-- Under Kurepa's statement at `N ≥ 2`, every common divisor of `N!` and `K N` divides `2`. -/
+theorem common_divides_two {N : Nat} (hN : 2 ≤ N) (hK : KurepaAt N) {d : Nat} (hd : 0 < d)
+    (hF : fact N % d = 0) (hKd : K N % d = 0) : 2 % d = 0 := by
+  have hodd : ∀ q, FRC.Nat.isPrime q → d % q = 0 → q = 2 := fun q hq hdq => by
+    cases Nat.lt_or_ge q 3 with
+    | inl hlt => exact Nat.le_antisymm (Nat.le_of_lt_succ hlt) hq.1
+    | inr hge =>
+      exact ((kurepa_iff_common N).mp hK q hq hge
+        ⟨mod_trans (prime_pos hq) hd hKd hdq, mod_trans (prime_pos hq) hd hF hdq⟩).elim
+  cases Nat.lt_or_ge d 3 with
+  | inl hlt =>
+    cases d with
+    | zero => exact absurd hd (Nat.lt_irrefl 0)
+    | succ d1 =>
+      cases d1 with
+      | zero => rfl
+      | succ d2 =>
+        cases d2 with
+        | zero => rfl
+        | succ d3 => exact (Nat.lt_irrefl 3 (Nat.lt_of_le_of_lt (Nat.le_add_left 3 d3) hlt)).elim
+  | inr hge =>
+    exfalso
+    obtain ⟨q, _, hq, hdq⟩ := prime_factor d d (Nat.le_refl d) (Nat.le_trans (Nat.le_succ 2) hge)
+    have hq2 := hodd q hq hdq
+    rw [hq2] at hdq
+    obtain ⟨e, he⟩ := FRC.Nat.mod_spec 2 (Nat.zero_lt_succ 1) d
+    rw [hdq, Nat.add_zero] at he
+    have he2 : 2 ≤ e := by
+      cases Nat.lt_or_ge e 2 with
+      | inr h => exact h
+      | inl h =>
+        have hd2 : d ≤ 2 := by
+          rw [he]; exact Nat.mul_le_mul_left 2 (Nat.le_of_lt_succ h)
+        exact absurd (Nat.le_trans hge hd2) (by decide)
+    have he0 : 0 < e := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) he2
+    have hde : d % e = 0 := by
+      rw [he, Nat.mul_comm]; exact mul_self_mod e 2 he0
+    obtain ⟨q', _, hq', heq'⟩ := prime_factor e e (Nat.le_refl e) he2
+    have hq'2 := hodd q' hq' (mod_trans (prime_pos hq') he0 hde heq')
+    rw [hq'2] at heq'
+    obtain ⟨e', he'⟩ := FRC.Nat.mod_spec 2 (Nat.zero_lt_succ 1) e
+    rw [heq', Nat.add_zero] at he'
+    have h4 : d % 4 = 0 := by
+      rw [he, he', ← FRC.Nat.mul_assoc]
+      exact mul_self_mod 4 e' (Nat.zero_lt_succ 3)
+    exact no_common_four N hN (mod_trans (Nat.zero_lt_succ 3) hd hF h4) (mod_trans (Nat.zero_lt_succ 3) hd hKd h4)
+
+/-- 24:C3, 24:C5, 24:C8: for `N ≥ 2`, Kurepa's statement at `N` holds exactly when every common divisor of `N!` and
+`K N` divides `2`. -/
+theorem kurepa_iff_common_two {N : Nat} (hN : 2 ≤ N) :
+    KurepaAt N ↔ ∀ d, 0 < d → fact N % d = 0 → K N % d = 0 → 2 % d = 0 :=
+  ⟨fun hK _ hd hF hKd => common_divides_two hN hK hd hF hKd,
+   fun h => (kurepa_iff_common N).mpr (fun q hq h3 hc => by
+     have h2 := h q (prime_pos hq) hc.2 hc.1
+     rw [FRC.Nat.mod_eq_of_lt (Nat.lt_of_lt_of_le (Nat.lt_succ_self 2) h3)] at h2
+     exact absurd h2 (by decide))⟩
+
+/-- 24:C5: for `N ≥ 2`, Kurepa's statement at `N` holds exactly when the walk with the step `K N` on the `N!`
+laws falls into two cycles: the least return time `k₀` satisfies `N! = 2 k₀`. -/
+theorem kurepa_iff_two_cycles {N : Nat} (hN : 2 ≤ N) :
+    KurepaAt N ↔ ∃ k₀, fact N = k₀ * 2 ∧ 0 < k₀ ∧ ∀ k, (k * K N) % fact N = 0 ↔ k % k₀ = 0 := by
+  constructor
+  · intro hK
+    obtain ⟨k₀, a, hfa, h0, hret, hsa, huniv⟩ := walk_cycles (s := K N) (fact_pos N)
+    have ha0 : 0 < a := by
+      cases a with
+      | zero => rw [Nat.mul_zero] at hfa; exact absurd hfa (Nat.ne_of_gt (fact_pos N))
+      | succ a => exact Nat.zero_lt_succ a
+    have hFa : fact N % a = 0 := by
+      rw [hfa, Nat.mul_comm]; exact mul_self_mod a k₀ ha0
+    have h2a : 2 % a = 0 := common_divides_two hN hK ha0 hFa hsa
+    have ha2 : a % 2 = 0 := huniv 2 (Nat.zero_lt_succ 1) (fact_mod (Nat.zero_lt_succ 1) N hN) (K_even N hN)
+    have e : a = 2 := Nat.le_antisymm (le_of_mod_zero (Nat.zero_lt_succ 1) h2a) (le_of_mod_zero ha0 ha2)
+    rw [e] at hfa
+    exact ⟨k₀, hfa, h0, hret⟩
+  · intro hex
+    obtain ⟨k₀, hf, h0, hret⟩ := hex
+    apply (kurepa_iff_common_two hN).mpr
+    intro d hd hF hKd
+    obtain ⟨b, hb⟩ := FRC.Nat.mod_spec d hd (fact N)
+    rw [hF, Nat.add_zero] at hb
+    obtain ⟨t, ht⟩ := FRC.Nat.mod_spec d hd (K N)
+    rw [hKd, Nat.add_zero] at ht
+    have hbs : (b * K N) % fact N = 0 := by
+      have e : b * K N = fact N * t := by
+        rw [ht, hb, FRC.Nat.mul_left_comm b d t, ← FRC.Nat.mul_assoc d b t]
+      rw [e]; exact mul_self_mod (fact N) t (fact_pos N)
+    have hbk : b % k₀ = 0 := (hret b).mp hbs
+    obtain ⟨c, hc⟩ := FRC.Nat.mod_spec k₀ h0 b
+    rw [hbk, Nat.add_zero] at hc
+    have h2 : 2 = d * c := by
+      apply Nat.eq_of_mul_eq_mul_left h0
+      rw [← hf, hb, hc, FRC.Nat.mul_left_comm]
+    rw [h2]; exact mul_self_mod d c hd
+
+/-- On an odd count `N ≥ 2`, the half `K N / 2` and `K N` share the same divisors with `N`. -/
+theorem odd_half_coprime {N : Nat} (hN : 2 ≤ N) (hodd : N % 2 = 1) :
+    (∀ d, 2 ≤ d → N % d = 0 → half (K N) % d ≠ 0) ↔ (∀ d, 2 ≤ d → N % d = 0 → K N % d ≠ 0) := by
+  have hK := half_spec (K N) (K_even N hN)
+  constructor
+  · intro h d hd hNd hKd
+    have hd0 : 0 < d := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hd
+    obtain ⟨q, _, hq, hdq⟩ := prime_factor d d (Nat.le_refl d) hd
+    have hq0 := prime_pos hq
+    have hNq : N % q = 0 := mod_trans hq0 hd0 hNd hdq
+    have hKq : K N % q = 0 := mod_trans hq0 hd0 hKd hdq
+    have h3 : 3 ≤ q := by
+      cases Nat.lt_or_ge q 3 with
+      | inr h => exact h
+      | inl hlt =>
+        have hq2 : q = 2 := Nat.le_antisymm (Nat.le_of_lt_succ hlt) hq.1
+        rw [hq2, hodd] at hNq
+        exact absurd hNq (by decide)
+    have h2 : (2 * half (K N)) % q = 0 := by
+      rw [← hK]; exact hKq
+    cases FRC.Nat.prime_mul_mod hq h2 with
+    | inl h' =>
+      rw [FRC.Nat.mod_eq_of_lt (Nat.lt_of_lt_of_le (Nat.lt_succ_self 2) h3)] at h'
+      exact absurd h' (by decide)
+    | inr h' => exact h q hq.1 hNq h'
+  · intro h d hd hNd hsd
+    apply h d hd hNd
+    rw [hK, Nat.mul_comm]
+    exact FRC.Nat.mul_mod_eq_zero_left (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hd) hsd
+
+/-- 24:C6 (2): on an odd count `N ≥ 3` the walk generated by all the parts, with the step `K N / 2`, is a single
+cycle exactly when `N` and `K N` share no divisor from `2` on. -/
+theorem all_parts_walk {N : Nat} (hN : 2 ≤ N) (hodd : N % 2 = 1) :
+    (∀ j, 0 < j → j < N → (j * half (K N)) % N ≠ 0) ↔ (∀ d, 2 ≤ d → N % d = 0 → K N % d ≠ 0) :=
+  (walk_single_cycle (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hN)).trans (odd_half_coprime hN hodd)
+
+/-! ### The divisor at the first failure (24:C4)
+
+If Kurepa's statement fails at `ℓ` and holds at every smaller cardinality, then `ℓ` is an odd prime that divides
+`K ℓ`, and the common divisors of `ℓ!` and `K ℓ` are exactly the divisors of `2 ℓ`: the greatest common divisor at
+the first failure is `2 ℓ`. -/
+
+theorem mod_two_of_ne_zero {x : Nat} (h : x % 2 ≠ 0) : x % 2 = 1 := by
+  have hlt : x % 2 < 2 := Nat.mod_lt x (Nat.zero_lt_succ 1)
+  generalize x % 2 = r at h hlt
+  cases r with
+  | zero => exact absurd rfl h
+  | succ r =>
+    cases r with
+    | zero => rfl
+    | succ r => exact (Nat.lt_irrefl 2 (Nat.lt_of_le_of_lt (Nat.le_add_left 2 r) hlt)).elim
+
+/-- A count divisible by an odd count `ℓ` and by `2` is divisible by `2 ℓ`. -/
+theorem two_mul_dvd {ℓ n : Nat} (hℓ : 0 < ℓ) (hodd : ℓ % 2 ≠ 0) (h1 : n % ℓ = 0) (h2 : n % 2 = 0) :
+    n % (2 * ℓ) = 0 := by
+  obtain ⟨t, ht⟩ := (FRC.Nat.dvd_iff_mod hℓ).mpr h1
+  have ht2 : t % 2 = 0 := by
+    cases Nat.decEq (t % 2) 0 with
+    | isTrue h => exact h
+    | isFalse h =>
+      have e : n % 2 = 1 := by
+        rw [ht, FRC.Nat.mul_mod ℓ t 2 (Nat.zero_lt_succ 1), mod_two_of_ne_zero hodd, mod_two_of_ne_zero h]
+      rw [e] at h2
+      exact absurd h2 (Nat.succ_ne_zero 0)
+  obtain ⟨u, hu⟩ := (FRC.Nat.dvd_iff_mod (Nat.zero_lt_succ 1)).mpr ht2
+  have e : n = 2 * ℓ * u := by
+    rw [ht, hu, FRC.Nat.mul_left_comm ℓ 2 u, FRC.Nat.mul_assoc]
+  rw [e]
+  exact mul_self_mod (2 * ℓ) u (Nat.mul_pos (Nat.zero_lt_succ 1) hℓ)
+
+/-- A count whose prime factors are all `2`, and which `4` does not divide, divides `2`. -/
+theorem divides_two {d : Nat} (hd : 0 < d) (hodd : ∀ q, FRC.Nat.isPrime q → d % q = 0 → q = 2) (h4 : d % 4 ≠ 0) :
+    2 % d = 0 := by
+  cases Nat.lt_or_ge d 3 with
+  | inl hlt =>
+    cases d with
+    | zero => exact absurd hd (Nat.lt_irrefl 0)
+    | succ d1 =>
+      cases d1 with
+      | zero => rfl
+      | succ d2 =>
+        cases d2 with
+        | zero => rfl
+        | succ d3 => exact (Nat.lt_irrefl 3 (Nat.lt_of_le_of_lt (Nat.le_add_left 3 d3) hlt)).elim
+  | inr hge =>
+    exfalso
+    obtain ⟨q, _, hq, hdq⟩ := prime_factor d d (Nat.le_refl d) (Nat.le_trans (Nat.le_succ 2) hge)
+    have hq2 := hodd q hq hdq
+    rw [hq2] at hdq
+    obtain ⟨e, he⟩ := FRC.Nat.mod_spec 2 (Nat.zero_lt_succ 1) d
+    rw [hdq, Nat.add_zero] at he
+    have he2 : 2 ≤ e := by
+      cases Nat.lt_or_ge e 2 with
+      | inr h => exact h
+      | inl h =>
+        have hd2 : d ≤ 2 := by
+          rw [he]; exact Nat.mul_le_mul_left 2 (Nat.le_of_lt_succ h)
+        exact absurd (Nat.le_trans hge hd2) (by decide)
+    have he0 : 0 < e := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) he2
+    have hde : d % e = 0 := by
+      rw [he, Nat.mul_comm]; exact mul_self_mod e 2 he0
+    obtain ⟨q', _, hq', heq'⟩ := prime_factor e e (Nat.le_refl e) he2
+    have hq'2 := hodd q' hq' (mod_trans (prime_pos hq') he0 hde heq')
+    rw [hq'2] at heq'
+    obtain ⟨e', he'⟩ := FRC.Nat.mod_spec 2 (Nat.zero_lt_succ 1) e
+    rw [heq', Nat.add_zero] at he'
+    have h4' : d % 4 = 0 := by
+      rw [he, he', ← FRC.Nat.mul_assoc]
+      exact mul_self_mod 4 e' (Nat.zero_lt_succ 3)
+    exact h4 h4'
+
+/-- **The range (24:C4), the first failure.** If Kurepa's statement fails at `ℓ` and holds at every smaller
+cardinality, then `ℓ` is an odd prime that divides `K ℓ`. -/
+theorem first_failure_prime {ℓ : Nat} (hfail : ¬ KurepaAt ℓ) (hmin : ∀ M, M < ℓ → KurepaAt M) :
+    FRC.Nat.isPrime ℓ ∧ 3 ≤ ℓ ∧ K ℓ % ℓ = 0 :=
+  match (inferInstance : Decidable (FRC.Nat.isPrime ℓ ∧ 3 ≤ ℓ ∧ K ℓ % ℓ = 0)) with
+  | .isTrue h => h
+  | .isFalse hn => absurd (fun q hq h3 hle hK =>
+      match Nat.lt_or_ge q ℓ with
+      | .inl hlt => hmin q hlt q hq h3 (Nat.le_refl q) hK
+      | .inr hge => by
+        have e : q = ℓ := Nat.le_antisymm hle hge
+        rw [e] at hq h3 hK
+        exact hn ⟨hq, h3, hK⟩) hfail
+
+/-- **The range (24:C4), the divisor at the first failure.** Let `ℓ` be an odd prime that divides `K ℓ`, with Kurepa's
+statement at every smaller cardinality. A count divides both `ℓ!` and `K ℓ` exactly when it divides `2 ℓ`: the
+greatest common divisor of `K ℓ` and `ℓ!` is `2 ℓ`. -/
+theorem first_failure_divisor {ℓ : Nat} (hp : FRC.Nat.isPrime ℓ) (h3 : 3 ≤ ℓ) (hK : K ℓ % ℓ = 0)
+    (hmin : ∀ M, M < ℓ → KurepaAt M) {d : Nat} (hd : 0 < d) :
+    (fact ℓ % d = 0 ∧ K ℓ % d = 0) ↔ (2 * ℓ) % d = 0 := by
+  have hℓ0 : 0 < ℓ := prime_pos hp
+  have h2ℓ : 2 ≤ ℓ := hp.1
+  have hoddℓ : ℓ % 2 ≠ 0 := hp.2 2 (Nat.lt_of_lt_of_le (Nat.lt_succ_self 2) h3) (Nat.le_refl 2)
+  have h2ℓ0 : 0 < 2 * ℓ := Nat.mul_pos (Nat.zero_lt_succ 1) hℓ0
+  have hF2 : fact ℓ % (2 * ℓ) = 0 :=
+    two_mul_dvd hℓ0 hoddℓ (fact_mod hℓ0 ℓ (Nat.le_refl ℓ)) (fact_mod (Nat.zero_lt_succ 1) ℓ h2ℓ)
+  have hK2 : K ℓ % (2 * ℓ) = 0 := two_mul_dvd hℓ0 hoddℓ hK (K_even ℓ h2ℓ)
+  constructor
+  · intro ⟨hF, hKd⟩
+    have hprime : ∀ q, FRC.Nat.isPrime q → 3 ≤ q → d % q = 0 → q = ℓ := fun q hq h3q hdq => by
+      have hc := (common_cycle hq).mp
+        ⟨mod_trans (prime_pos hq) hd hKd hdq, mod_trans (prime_pos hq) hd hF hdq⟩
+      cases Nat.lt_or_ge q ℓ with
+      | inl hlt => exact (hmin q hlt q hq h3q (Nat.le_refl q) hc.2).elim
+      | inr hge => exact Nat.le_antisymm hc.1 hge
+    have hno4 : ∀ e, 0 < e → d % e = 0 → e % 4 ≠ 0 := fun e he hde h4 =>
+      no_common_four ℓ h2ℓ
+        (mod_trans (Nat.zero_lt_succ 3) hd hF (mod_trans (Nat.zero_lt_succ 3) he hde h4))
+        (mod_trans (Nat.zero_lt_succ 3) hd hKd (mod_trans (Nat.zero_lt_succ 3) he hde h4))
+    cases Nat.decEq (d % ℓ) 0 with
+    | isFalse hnl =>
+      have h2d : 2 % d = 0 := divides_two hd (fun q hq hdq => by
+        cases Nat.lt_or_ge q 3 with
+        | inl hlt => exact Nat.le_antisymm (Nat.le_of_lt_succ hlt) hq.1
+        | inr hge =>
+          have e := hprime q hq hge hdq
+          rw [e] at hdq
+          exact absurd hdq hnl) (hno4 d hd (FRC.Nat.mod_self d hd))
+      exact mod_trans hd (Nat.zero_lt_succ 1) (mul_self_mod 2 ℓ (Nat.zero_lt_succ 1)) h2d
+    | isTrue hl =>
+      obtain ⟨e, he⟩ := (FRC.Nat.dvd_iff_mod hℓ0).mpr hl
+      have he0 : 0 < e := by
+        cases e with
+        | zero => rw [Nat.mul_zero] at he; rw [he] at hd; exact absurd hd (Nat.lt_irrefl 0)
+        | succ e => exact Nat.zero_lt_succ e
+      have hde : d % e = 0 := by rw [he, Nat.mul_comm]; exact mul_self_mod e ℓ he0
+      obtain ⟨m, hm⟩ : ∃ m, ℓ = m + 1 := ⟨ℓ - 1, (FRC.Nat.sub_add_cancel hℓ0).symm⟩
+      have hfl : fact ℓ = ℓ * fact m := by rw [hm]; rfl
+      obtain ⟨c, hc⟩ := (FRC.Nat.dvd_iff_mod hd).mpr hF
+      have hfm : fact m = e * c := by
+        have h : ℓ * fact m + 0 = ℓ * (e * c) + 0 := by
+          rw [Nat.add_zero, Nat.add_zero, ← hfl, hc, he, FRC.Nat.mul_assoc]
+        exact FRC.Nat.quot_unique hℓ0 hℓ0 h
+      have hFe : fact m % e = 0 := by rw [hfm]; exact mul_self_mod e c he0
+      have h2e : 2 % e = 0 := divides_two he0 (fun q hq heq => by
+        cases Nat.lt_or_ge q 3 with
+        | inl hlt => exact Nat.le_antisymm (Nat.le_of_lt_succ hlt) hq.1
+        | inr hge =>
+          have e1 := hprime q hq hge (mod_trans (prime_pos hq) he0 hde heq)
+          have hle := prime_fact hq m (mod_trans (prime_pos hq) he0 hFe heq)
+          rw [e1, hm] at hle
+          exact absurd hle (Nat.not_succ_le_self m)) (hno4 e he0 hde)
+      obtain ⟨c', hc'⟩ := (FRC.Nat.dvd_iff_mod he0).mpr h2e
+      have e3 : 2 * ℓ = ℓ * e * c' := by
+        rw [hc', Nat.mul_comm (e * c') ℓ, FRC.Nat.mul_assoc]
+      rw [e3, he]
+      exact mul_self_mod (ℓ * e) c' (Nat.mul_pos hℓ0 he0)
+  · intro h
+    exact ⟨mod_trans hd h2ℓ0 hF2 h, mod_trans hd h2ℓ0 hK2 h⟩
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaJoint.lean -/
+
+/-!
+# FrcCore.Theme.KurepaJoint — two cycles that advance together (24-kurepa)
+
+Two cycles of `a` and of `b` states advance together. The pair returns after `k` steps exactly when `L` divides
+`k`, and `a b = L g`: the pairs fall into `g` cycles of `L` states, with `g` the greatest common divisor of `a`
+and `b` (24:C8). A count has a proper divisor exactly when a walk of one part splits it (24:C6). No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+/-- 24:C8: two cycles of `a` and `b` states that advance together fall into `g` cycles of `L` states each, with
+`a b = L g` and `g` the greatest common divisor of `a` and `b`. -/
+theorem joint_cycles {a b : Nat} (ha : 0 < a) (hb : 0 < b) :
+    ∃ L g, a * b = L * g ∧ (∀ k, (k % a = 0 ∧ k % b = 0) ↔ k % L = 0) ∧ a % g = 0 ∧ b % g = 0 ∧
+      (∀ d, 0 < d → a % d = 0 → b % d = 0 → g % d = 0) := by
+  obtain ⟨k₀, g, hbg, h0, hret, hag, huniv⟩ := walk_cycles (N := b) (s := a) hb
+  have hg0 : 0 < g := by
+    cases g with
+    | zero => rw [Nat.mul_zero] at hbg; exact absurd hbg (Nat.ne_of_gt hb)
+    | succ g => exact Nat.zero_lt_succ g
+  have hL0 : 0 < a * k₀ := Nat.mul_pos ha h0
+  refine ⟨a * k₀, g, ?_, ?_, hag, ?_, fun d hd had hbd => huniv d hd hbd had⟩
+  · rw [hbg, ← FRC.Nat.mul_assoc]
+  · intro k
+    constructor
+    · intro hk
+      obtain ⟨j, hj⟩ := FRC.Nat.mod_spec a ha k
+      rw [hk.1, Nat.add_zero] at hj
+      have hjb : (j * a) % b = 0 := by
+        rw [Nat.mul_comm, ← hj]; exact hk.2
+      have hjk : j % k₀ = 0 := (hret j).mp hjb
+      obtain ⟨c, hc⟩ := FRC.Nat.mod_spec k₀ h0 j
+      rw [hjk, Nat.add_zero] at hc
+      rw [hj, hc, ← FRC.Nat.mul_assoc]
+      exact mul_self_mod (a * k₀) c hL0
+    · intro hk
+      obtain ⟨c, hc⟩ := FRC.Nat.mod_spec (a * k₀) hL0 k
+      rw [hk, Nat.add_zero] at hc
+      constructor
+      · rw [hc, FRC.Nat.mul_assoc]; exact mul_self_mod a (k₀ * c) ha
+      · have e : k = k₀ * c * a := by rw [hc, FRC.Nat.mul_assoc, Nat.mul_comm]
+        rw [e]; exact (hret (k₀ * c)).mpr (mul_self_mod k₀ c h0)
+  · rw [hbg, Nat.mul_comm]; exact mul_self_mod g k₀ hg0
+
+/-- 24:C9: two cycles advance together, and the second has `s` states. It is back at its start `y` after `t` steps
+exactly when `s` divides `t`. So the first cycle, read at the returns of the second, moves by the step `s`: the walk with
+the step `s` is the return map of the joint advance. -/
+theorem joint_return {s : Nat} (hs : 0 < s) (y t : Nat) : (y + t) % s = y % s ↔ t % s = 0 := by
+  constructor
+  · intro h
+    have hr : t % s < s := FRC.Nat.mod_lt' t hs
+    have ha : y % s < s := FRC.Nat.mod_lt' y hs
+    rw [FRC.Nat.add_mod y t s hs] at h
+    cases Nat.lt_or_ge (y % s + t % s) s with
+    | inl hlt =>
+      rw [FRC.Nat.mod_eq_of_lt hlt] at h
+      exact FRC.Nat.add_left_cancel (h.trans (Nat.add_zero _).symm)
+    | inr hge =>
+      rw [FRC.Nat.mod_eq_sub_mod hs hge] at h
+      have hlt2 : y % s + t % s - s < s := FRC.Nat.sub_lt_of_lt_add (Nat.add_lt_add ha hr) hge
+      rw [FRC.Nat.mod_eq_of_lt hlt2] at h
+      have e : y % s + t % s = y % s + s := by
+        have h3 := FRC.Nat.sub_add_cancel hge
+        rw [h] at h3; exact h3.symm
+      exact absurd (FRC.Nat.add_left_cancel e) (Nat.ne_of_lt hr)
+  · intro h
+    rw [FRC.Nat.add_mod y t s hs, h, Nat.add_zero, FRC.Nat.mod_mod y s hs]
+
+/-- 24:C6 (3): a count `N ≥ 2` has a divisor `d` with `1 < d < N`, the number of members of a proper subgroup of
+the cycle of `N` residues, exactly when some walk with a step `k!`, `k < N`, is not a single cycle. -/
+theorem subgroup_iff_split {N : Nat} (hN : 2 ≤ N) :
+    (∃ d, 2 ≤ d ∧ d < N ∧ N % d = 0) ↔
+      (∃ k, k < N ∧ ¬ ∀ j, 0 < j → j < N → (j * fact k) % N ≠ 0) := by
+  have hN0 : 0 < N := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hN
+  constructor
+  · intro h
+    obtain ⟨d, hd2, hdN, hNd⟩ := h
+    refine ⟨d, hdN, fun hs => ?_⟩
+    exact (walk_single_cycle hN0).mp hs d hd2 hNd
+      (fact_mod (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hd2) d (Nat.le_refl d))
+  · intro h
+    obtain ⟨k, hk, hns⟩ := h
+    obtain ⟨q, _, hq, hNq⟩ := prime_factor N N (Nat.le_refl N) hN
+    have hqN : q ≤ N := le_of_mod_zero hN0 hNq
+    cases Nat.lt_or_eq_of_le hqN with
+    | inl hlt => exact ⟨q, hq.1, hlt, hNq⟩
+    | inr heq =>
+      have hp : FRC.Nat.isPrime N := by rw [← heq]; exact hq
+      exact (hns ((prime_iff_single_cycles hN).mp hp k hk)).elim
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaMirror.lean -/
+
+/-!
+# FrcCore.Theme.KurepaMirror — the mirror algebra (24-kurepa)
+
+On an odd prime shell the half factorial `u = h!` has the square `s = (-1)^(h+1)` (24:F2). A residue `U + u V` and
+its mirror `U - u V` have the product `U² - s V²` (24:F2). The left factorial vanishes on the shell exactly when
+the cardinality divides it. No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+variable {p : Nat} [Pos p]
+
+/-- 24:F2: `u² = s`, the square of the half factorial on an odd prime shell `p = 2h + 1`. -/
+theorem half_factorial_square {h q : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hp : FRC.Nat.isPrime p)
+    (hodd : p % 2 = 1) : (factS h : Shell p) * factS h = (-1) ^ (h + 1) :=
+  wilson_reflection hq hp hodd h h hh
+
+theorem diff_squares (U X : Shell p) : (U + X) * (U + -X) = U * U + -(X * X) := by
+  rw [Shell.left_distrib, Shell.right_distrib, Shell.right_distrib, ← Shell.mul_neg U X, ← Shell.mul_neg X X,
+    Shell.mul_comm X U, Shell.add_assoc, ← Shell.add_assoc (U * X), Shell.add_neg, Shell.zero_add]
+
+/-- 24:F2: a residue `U + u V` and its mirror `U - u V` have the product `U² - s V²` when `u² = s`. -/
+theorem mirror_product (U u V s : Shell p) (hu : u * u = s) :
+    (U + u * V) * (U + -(u * V)) = U * U + -(s * (V * V)) := by
+  have hX : (u * V) * (u * V) = s * (V * V) := by rw [Shell.mul_mul_mul_comm, hu]
+  rw [diff_squares, hX]
+
+/-- A count vanishes on the shell exactly when the cardinality divides it. -/
+theorem ofNat_eq_zero_iff (n : Nat) : (Shell.ofNat n : Shell p) = 0 ↔ n % p = 0 :=
+  ⟨fun h => Shell.val_injective h, fun h => Shell.ext h⟩
+
+/-- 24:D7, the arithmetic: `(n + 1)! = (n + 1) n!`, so `n!/D n` is `n` times `(n - 1)!/D n`. -/
+theorem fact_succ (n : Nat) : fact (n + 1) = (n + 1) * fact n := rfl
+
+/-- 24:D5, the sum: on the shell of `N²` states, `N K N = ((N - 1)! + 1) + (D N - (N - 1)!)`. With
+`wilson_quotients` each bracket is `N` times a residue, the Wilson quotient `W` and the count `M`. -/
+theorem wilson_quotient_sum {N q : Nat} [Pos (N * N)] (hq : q + 1 = N) (hodd : N % 2 = 1) :
+    (Shell.ofNat N * Shell.ofNat (K N) : Shell (N * N)) = (factS q + 1) + (DS N + -factS q) := by
+  rw [derangement_second_order hq hodd, Shell.add_comm _ (-factS q), Shell.add_add_add_comm, Shell.add_neg,
+    Shell.zero_add, ← Shell.add_assoc, Shell.add_neg, Shell.zero_add]
+
+/-- The inverse factorials exist on an odd prime shell: `c j = (-1)^(j+1) (p - 1 - j)!` satisfies `j! c j = 1`.
+The hypothesis on `c` in 24:E3 and 24:E7 is therefore met. -/
+theorem exists_inv_fact {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    ∃ c : Nat → Shell p, ∀ j, j < p → factS j * c j = 1 :=
+  ⟨fun j => (-1 : Shell p) ^ (j + 1) * factS (q + 1 - j), fun j hj => by
+    have hj' : j < q + 2 := by rw [hq]; exact hj
+    have h := wilson_reflection hq hp hodd j (q + 1 - j) (FRC.Nat.add_sub_of_le (Nat.le_of_lt_succ hj'))
+    show factS j * ((-1 : Shell p) ^ (j + 1) * factS (q + 1 - j)) = 1
+    rw [Shell.mul_left_comm, h, neg_one_pow_double]⟩
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaStep.lean -/
+
+/-!
+# FrcCore.Theme.KurepaStep — the left factorial by a loop of residues (24-kurepa)
+
+On a cardinality `ℓ` the pair `(n! mod ℓ, K n mod ℓ)` is computed by a loop of `n` steps on residues below `ℓ`
+(`stepK`, `stepK_eq`). The residue of the left factorial `K ℓ` modulo `ℓ` is the second entry after `ℓ` steps
+(`K_mod_of_step`). The bounded sentence of 24:G5 states this loop (`Theme/KurepaFrame.lean`). No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+/-- The pair `(n! mod ℓ, K n mod ℓ)`, computed in residues. -/
+def stepK (ℓ : Nat) : Nat → Nat × Nat
+  | 0 => (1 % ℓ, 0)
+  | n + 1 => (((n + 1) * (stepK ℓ n).1) % ℓ, ((stepK ℓ n).2 + (stepK ℓ n).1) % ℓ)
+
+theorem stepK_eq (ℓ : Nat) (hℓ : 0 < ℓ) : ∀ n, stepK ℓ n = (fact n % ℓ, K n % ℓ)
+  | 0 => rfl
+  | n + 1 => by
+    show (((n + 1) * (stepK ℓ n).1) % ℓ, ((stepK ℓ n).2 + (stepK ℓ n).1) % ℓ) =
+      (((n + 1) * fact n) % ℓ, (K n + fact n) % ℓ)
+    rw [stepK_eq ℓ hℓ n]
+    show (((n + 1) * (fact n % ℓ)) % ℓ, (K n % ℓ + fact n % ℓ) % ℓ) =
+      (((n + 1) * fact n) % ℓ, (K n + fact n) % ℓ)
+    rw [FRC.Nat.mul_mod_mod _ _ _ hℓ, ← FRC.Nat.add_mod _ _ _ hℓ]
+
+theorem K_mod_of_step {ℓ v : Nat} (hℓ : 0 < ℓ) (h : (stepK ℓ ℓ).2 = v) : K ℓ % ℓ = v :=
+  (congrArg Prod.snd (stepK_eq ℓ hℓ ℓ)).symm.trans h
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaFrame.lean -/
+
+/-!
+# FrcCore.Theme.KurepaFrame — Kurepa's statement as a bounded sentence (24-kurepa)
+
+For a cardinality `ℓ = m + 1 ≥ 2`, `sentenceAt m` is a sentence of the `Δ₀` language of 5:B6 (`FRC.Logic.Form`):
+"the walk of `ℓ` steps `f ↦ (n + 1) f`, `s ↦ s + f` on the residues below `ℓ`, from `f = 1`, `s = 0`, does not end
+at `s = 0`". Each step is stated with its quotients, so that every term stays below `ℓ²` (`sentenceAt_bound`).
+Over `ℕ` the sentence holds exactly when `ℓ` does not divide the left factorial `K ℓ` (`sentenceAt_sem`). By the
+bounded stability of 5:B6 it has the same value in every frame `W_N` with `ℓ² ≤ N` (`sentence_frame`).
+`windowSentence k` is the conjunction over the cardinalities `3, …, k + 3` (`window_frame`); true in such a frame,
+it gives Kurepa's statement at `k + 3` (`window_kurepa`). A window whose check passes has its sentence true in
+every frame of at least `(k + 3)²` states (`window_true`). At `ℓ = 2` the sentence is false (`frame_two`).
+The sentence "`n` is prime" of the same language has every term at most `n²`; in a frame of more than `n²` states it
+holds exactly when the count `n` is prime (`prime_frame`): a prime residue of a frame is a prime cardinality. Under
+Kurepa's statement at `N`, the sentence of every prime count of at least three states up to `N` holds in every frame
+that reaches its square (`residue_kurepa`). In a frame `W_N` with `N ≤ m` the numeral `m` has no value, so the
+sentence of the cardinality `ℓ = m + 1` is false there, whatever the residue of `K ℓ` is: a frame holds the sentence of
+no cardinality above itself (`sentence_beyond_frame`). No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+open FRC.Logic
+
+/-! ### Booleans, bounds and arithmetic -/
+
+theorem bnot_true : ∀ {b : Bool}, (!b) = true ↔ ¬ (b = true)
+  | true => ⟨fun h => Bool.noConfusion h, fun h => absurd rfl h⟩
+  | false => ⟨fun _ h => Bool.noConfusion h, fun _ => rfl⟩
+
+theorem band_true : ∀ {a b : Bool}, (a && b) = true ↔ (a = true ∧ b = true)
+  | true, true => ⟨fun _ => ⟨rfl, rfl⟩, fun _ => rfl⟩
+  | true, false => ⟨fun h => Bool.noConfusion h, fun h => Bool.noConfusion h.2⟩
+  | false, _ => ⟨fun h => Bool.noConfusion h, fun h => Bool.noConfusion h.1⟩
+
+theorem imp_bool : ∀ {a b : Bool}, (!(a && !b)) = true ↔ (a = true → b = true)
+  | true, true => ⟨fun _ _ => rfl, fun _ => rfl⟩
+  | true, false => ⟨fun h => Bool.noConfusion h, fun h => Bool.noConfusion (h rfl)⟩
+  | false, _ => ⟨fun _ h => Bool.noConfusion h, fun _ => rfl⟩
+
+theorem mx_le {a b c : Nat} (ha : a ≤ c) (hb : b ≤ c) : mx a b ≤ c := by
+  unfold mx
+  match Nat.decLe a b with
+  | isTrue h => rw [ite_eq_left h]; exact hb
+  | isFalse h => rw [ite_eq_right h]; exact ha
+
+theorem maxBelow_le {f : Nat → Nat} {M : Nat} : ∀ n, (∀ x, x < n → f x ≤ M) → maxBelow f n ≤ M
+  | 0, _ => Nat.zero_le M
+  | n + 1, h => mx_le (h n (Nat.lt_succ_self n)) (maxBelow_le n (fun x hx => h x (Nat.lt_succ_of_lt hx)))
+
+theorem evalT_num (env : Nat → Nat) : ∀ n, evalT env (num n) = n
+  | 0 => rfl
+  | n + 1 => congrArg (fun x => x + 1) (evalT_num env n)
+
+theorem boundT_num_le (env : Nat → Nat) : ∀ n, boundT env (num n) ≤ n
+  | 0 => Nat.le_refl 0
+  | n + 1 => by
+    show mx (mx (boundT env (num n)) 1) (evalT env (num n) + 1) ≤ n + 1
+    rw [evalT_num]
+    exact mx_le (mx_le (Nat.le_succ_of_le (boundT_num_le env n)) (Nat.succ_le_succ (Nat.zero_le n)))
+      (Nat.le_refl _)
+
+theorem bT_add {env : Nat → Nat} {s t : Term} {M : Nat} (hs : boundT env s ≤ M) (ht : boundT env t ≤ M)
+    (h : evalT env s + evalT env t ≤ M) : boundT env (Term.add s t) ≤ M := mx_le (mx_le hs ht) h
+
+theorem bT_mul {env : Nat → Nat} {s t : Term} {M : Nat} (hs : boundT env s ≤ M) (ht : boundT env t ≤ M)
+    (h : evalT env s * evalT env t ≤ M) : boundT env (Term.mul s t) ≤ M := mx_le (mx_le hs ht) h
+
+theorem bF_eq {env : Nat → Nat} {s t : Term} {M : Nat} (hs : boundT env s ≤ M) (ht : boundT env t ≤ M) :
+    boundF env (Form.eq s t) ≤ M := mx_le hs ht
+
+theorem bF_conj {env : Nat → Nat} {φ ψ : Form} {M : Nat} (hφ : boundF env φ ≤ M) (hψ : boundF env ψ ≤ M) :
+    boundF env (Form.conj φ ψ) ≤ M := mx_le hφ hψ
+
+theorem bF_ball {env : Nat → Nat} {t : Term} {φ : Form} {M : Nat} (ht : boundT env t ≤ M)
+    (h : ∀ x, x < evalT env t + 1 → boundF (cons x env) φ ≤ M) : boundF env (Form.ball t φ) ≤ M :=
+  mx_le ht (maxBelow_le _ h)
+
+theorem mul_le_mul' {a b c d : Nat} (ha : a ≤ c) (hb : b ≤ d) : a * b ≤ c * d :=
+  Nat.le_trans (Nat.mul_le_mul_left a hb)
+    (by rw [Nat.mul_comm a d, Nat.mul_comm c d]; exact Nat.mul_le_mul_left d ha)
+
+theorem le_mul_succ (m : Nat) : m ≤ m * (m + 1) := by
+  have e := Nat.mul_le_mul_left m (Nat.succ_le_succ (Nat.zero_le m))
+  rw [Nat.mul_one] at e
+  exact e
+
+theorem succ_le_mul_succ {m : Nat} (hm : 1 ≤ m) : m + 1 ≤ m * (m + 1) := by
+  have e := Nat.mul_le_mul_left (m + 1) hm
+  rw [Nat.mul_one, Nat.mul_comm (m + 1) m] at e
+  exact e
+
+theorem quot_lt {L c r x b : Nat} (h : x = L * c + r) (hx : x < L * b) : c < b :=
+  match Nat.lt_or_ge c b with
+  | .inl h' => h'
+  | .inr h' =>
+    absurd (Nat.lt_of_lt_of_le hx (Nat.le_trans (Nat.mul_le_mul_left L h')
+      (by rw [h]; exact Nat.le_add_right (L * c) r : L * c ≤ x))) (Nat.lt_irrefl x)
+
+theorem stepK_lt (m : Nat) : ∀ n, (stepK (m + 1) n).1 < m + 1 ∧ (stepK (m + 1) n).2 < m + 1
+  | 0 => ⟨Nat.mod_lt 1 (Nat.zero_lt_succ m), Nat.zero_lt_succ m⟩
+  | _ + 1 => ⟨Nat.mod_lt _ (Nat.zero_lt_succ m), Nat.mod_lt _ (Nat.zero_lt_succ m)⟩
+
+/-! ### The sentence -/
+
+/-- One step of the walk, in the context `s', f', e, c, s, f` (variables 0 to 5):
+`(n + 1) f = c ℓ + f'` and `s + f = e ℓ + s'`, with `ℓ = m + 1`. -/
+def stepCond (m n : Nat) : Form :=
+  Form.conj
+    (Form.eq (Term.mul (num (n + 1)) (Term.var 5)) (Term.add (Term.mul (Term.var 3) (num (m + 1))) (Term.var 1)))
+    (Form.eq (Term.add (Term.var 4) (Term.var 5)) (Term.add (Term.mul (Term.var 2) (num (m + 1))) (Term.var 0)))
+
+/-- The walk from the state `(f, s) = (n! mod ℓ, K n mod ℓ)` (variables 1 and 0), `r` steps on: "the last `s` is
+not `0`". Each step quantifies the quotients `c ≤ m`, `e ≤ 1` and the next state `f', s' ≤ m`. -/
+def walkF (m : Nat) : Nat → Nat → Form
+  | 0, _ => Form.neg (Form.eq (Term.var 0) Term.zero)
+  | r + 1, n => Form.ball (num m) (Form.ball Term.one (Form.ball (num m) (Form.ball (num m)
+      (Form.neg (Form.conj (stepCond m n) (Form.neg (walkF m r (n + 1))))))))
+
+/-- Kurepa's statement on the cardinality `ℓ = m + 1`, as a closed `Δ₀` sentence: from `f = 1`, `s = 0`, the walk
+of `ℓ` steps does not end at `s = 0`. -/
+def sentenceAt (m : Nat) : Form :=
+  Form.ball Term.one (Form.ball Term.zero
+    (Form.neg (Form.conj (Form.conj (Form.eq (Term.var 1) Term.one) (Form.eq (Term.var 0) Term.zero))
+      (Form.neg (walkF m (m + 1) 0)))))
+
+/-! ### The value over `ℕ` -/
+
+theorem ball_iff (env : Nat → Nat) (t : Term) (φ : Form) :
+    evalF env (Form.ball t φ) = true ↔ ∀ x, x < evalT env t + 1 → evalF (cons x env) φ = true :=
+  allBelow_iff _ _
+
+theorem neg_conj_neg_iff (env : Nat → Nat) (φ ψ : Form) :
+    evalF env (Form.neg (Form.conj φ (Form.neg ψ))) = true ↔ (evalF env φ = true → evalF env ψ = true) :=
+  imp_bool
+
+theorem cond_iff (m n : Nat) (env : Nat → Nat) (c e f' s' : Nat) :
+    evalF (cons s' (cons f' (cons e (cons c env)))) (stepCond m n) = true ↔
+      ((n + 1) * env 1 = c * (m + 1) + f' ∧ env 0 + env 1 = e * (m + 1) + s') := by
+  show (decide (evalT (cons s' (cons f' (cons e (cons c env)))) (num (n + 1)) * env 1 =
+          c * evalT (cons s' (cons f' (cons e (cons c env)))) (num (m + 1)) + f') &&
+        decide (env 0 + env 1 = e * evalT (cons s' (cons f' (cons e (cons c env)))) (num (m + 1)) + s')) = true ↔ _
+  rw [evalT_num, evalT_num]
+  exact ⟨fun h => ⟨of_decide_eq_true (band_true.mp h).1, of_decide_eq_true (band_true.mp h).2⟩,
+    fun h => band_true.mpr ⟨decide_eq_true h.1, decide_eq_true h.2⟩⟩
+
+theorem step_iff (m r n : Nat) (env : Nat → Nat) :
+    evalF env (walkF m (r + 1) n) = true ↔
+      ∀ c, c < m + 1 → ∀ e, e < 1 + 1 → ∀ f', f' < m + 1 → ∀ s', s' < m + 1 →
+        evalF (cons s' (cons f' (cons e (cons c env)))) (stepCond m n) = true →
+        evalF (cons s' (cons f' (cons e (cons c env)))) (walkF m r (n + 1)) = true :=
+  ⟨fun h c hc e he f' hf s' hs =>
+      (neg_conj_neg_iff _ _ _).mp
+        ((ball_iff _ _ _).mp ((ball_iff _ _ _).mp ((ball_iff _ _ _).mp
+          ((ball_iff _ _ _).mp h c (by rw [evalT_num]; exact hc)) e he)
+          f' (by rw [evalT_num]; exact hf)) s' (by rw [evalT_num]; exact hs)),
+   fun h => (ball_iff _ _ _).mpr (fun c hc => (ball_iff _ _ _).mpr (fun e he => (ball_iff _ _ _).mpr (fun f' hf =>
+      (ball_iff _ _ _).mpr (fun s' hs => (neg_conj_neg_iff _ _ _).mpr
+        (h c (by rw [evalT_num] at hc; exact hc) e he f' (by rw [evalT_num] at hf; exact hf)
+          s' (by rw [evalT_num] at hs; exact hs))))))⟩
+
+/-- The walk formula over `ℕ`: from the state after `n` steps, `r` further steps do not end at `0`. -/
+theorem walkF_sem (m : Nat) : ∀ r n (env : Nat → Nat), n + r ≤ m + 1 →
+    env 0 = (stepK (m + 1) n).2 → env 1 = (stepK (m + 1) n).1 →
+    (evalF env (walkF m r n) = true ↔ (stepK (m + 1) (n + r)).2 ≠ 0)
+  | 0, n, env, _, h0, _ => by
+    show (!(decide (env 0 = 0))) = true ↔ (stepK (m + 1) n).2 ≠ 0
+    rw [h0]
+    exact bnot_true.trans ⟨fun h e => h (decide_eq_true e), fun h e => h (of_decide_eq_true e)⟩
+  | r + 1, n, env, hnr, h0, h1 => by
+    have hℓ : 0 < m + 1 := Nat.zero_lt_succ m
+    have hlt := stepK_lt m n
+    have hnm : n + 1 ≤ m + 1 := Nat.le_trans (Nat.succ_le_succ (Nat.le_add_right n r)) hnr
+    have hnr' : n + 1 + r ≤ m + 1 := by rw [Nat.succ_add]; exact hnr
+    have hs1 : ((n + 1) * env 1) % (m + 1) = (stepK (m + 1) (n + 1)).1 :=
+      congrArg (fun x => ((n + 1) * x) % (m + 1)) h1
+    have hs2 : (env 0 + env 1) % (m + 1) = (stepK (m + 1) (n + 1)).2 :=
+      (congrArg (fun x => (x + env 1) % (m + 1)) h0).trans
+        (congrArg (fun x => ((stepK (m + 1) n).2 + x) % (m + 1)) h1)
+    have hgoal : (stepK (m + 1) (n + (r + 1))).2 = (stepK (m + 1) (n + 1 + r)).2 :=
+      congrArg (fun k => (stepK (m + 1) k).2) (Nat.succ_add n r).symm
+    rw [hgoal]
+    have hf1 : env 1 < m + 1 := by rw [h1]; exact hlt.1
+    have hs0 : env 0 < m + 1 := by rw [h0]; exact hlt.2
+    constructor
+    · intro h
+      obtain ⟨cq, hcq⟩ := FRC.Nat.mod_spec (m + 1) hℓ ((n + 1) * env 1)
+      obtain ⟨eq', heq⟩ := FRC.Nat.mod_spec (m + 1) hℓ (env 0 + env 1)
+      have hx1 : (n + 1) * env 1 < (m + 1) * (n + 1) := by
+        rw [Nat.mul_comm (n + 1) (env 1)]
+        exact FRC.Nat.mul_lt_mul_of_lt_of_pos hf1 (Nat.zero_lt_succ n)
+      have hc : cq < m + 1 := Nat.lt_of_lt_of_le (quot_lt hcq hx1) hnm
+      have hx2 : env 0 + env 1 < (m + 1) * (1 + 1) := by
+        rw [Nat.mul_add, Nat.mul_one]
+        exact Nat.add_lt_add hs0 hf1
+      have he : eq' < 1 + 1 := quot_lt heq hx2
+      have hW := (step_iff m r n env).mp h cq hc eq' he (((n + 1) * env 1) % (m + 1))
+        (Nat.mod_lt _ hℓ) ((env 0 + env 1) % (m + 1)) (Nat.mod_lt _ hℓ)
+        ((cond_iff m n env cq eq' _ _).mpr ⟨by rw [Nat.mul_comm cq (m + 1)]; exact hcq,
+          by rw [Nat.mul_comm eq' (m + 1)]; exact heq⟩)
+      exact (walkF_sem m r (n + 1) _ hnr' hs2 hs1).mp hW
+    · intro hne
+      apply (step_iff m r n env).mpr
+      intro c _ e _ f' hf s' hs hcond
+      have hc' := (cond_iff m n env c e f' s').mp hcond
+      have ef : ((n + 1) * env 1) % (m + 1) = f' :=
+        FRC.Nat.mod_unique hf (by rw [Nat.mul_comm (m + 1) c]; exact hc'.1)
+      have es : (env 0 + env 1) % (m + 1) = s' :=
+        FRC.Nat.mod_unique hs (by rw [Nat.mul_comm (m + 1) e]; exact hc'.2)
+      exact (walkF_sem m r (n + 1) _ hnr' (es.symm.trans hs2) (ef.symm.trans hs1)).mpr hne
+
+/-- Over `ℕ` the sentence holds exactly when `ℓ = m + 1` does not divide `K ℓ`. -/
+theorem sentenceAt_sem (m : Nat) (hm : 1 ≤ m) (env : Nat → Nat) :
+    evalF env (sentenceAt m) = true ↔ K (m + 1) % (m + 1) ≠ 0 := by
+  have hℓ : 0 < m + 1 := Nat.zero_lt_succ m
+  have hK : (stepK (m + 1) (0 + (m + 1))).2 = K (m + 1) % (m + 1) := by
+    rw [Nat.zero_add]; exact congrArg Prod.snd (stepK_eq (m + 1) hℓ (m + 1))
+  have h1 : (1 : Nat) = (stepK (m + 1) 0).1 := (FRC.Nat.mod_eq_of_lt (Nat.succ_lt_succ hm)).symm
+  have hsem := fun (env' : Nat → Nat) (e0 : env' 0 = 0) (e1 : env' 1 = 1) =>
+    walkF_sem m (m + 1) 0 env' (by rw [Nat.zero_add]; exact Nat.le_refl _) e0 (e1.trans h1)
+  rw [← hK]
+  constructor
+  · intro h
+    have hw := (neg_conj_neg_iff _ _ _).mp
+      ((ball_iff _ _ _).mp ((ball_iff _ _ _).mp h 1 (Nat.lt_succ_self 1)) 0 (Nat.lt_succ_self 0))
+      (band_true.mpr ⟨decide_eq_true rfl, decide_eq_true rfl⟩)
+    exact (hsem _ rfl rfl).mp hw
+  · intro hne
+    apply (ball_iff _ _ _).mpr
+    intro f _
+    apply (ball_iff _ _ _).mpr
+    intro s _
+    apply (neg_conj_neg_iff _ _ _).mpr
+    intro hinit
+    have hi := band_true.mp hinit
+    exact (hsem _ (of_decide_eq_true hi.2) (of_decide_eq_true hi.1)).mpr hne
+
+/-! ### The bound -/
+
+theorem walkF_bound (m : Nat) (hm : 1 ≤ m) : ∀ r n (env : Nat → Nat), n + r ≤ m + 1 →
+    env 0 ≤ m → env 1 ≤ m → boundF env (walkF m r n) ≤ m * (m + 1) + m
+  | 0, _, env, _, h0, _ => bF_eq (Nat.le_trans h0 (Nat.le_add_left m _)) (Nat.zero_le _)
+  | r + 1, n, env, hnr, h0, h1 => by
+    have hmM : m ≤ m * (m + 1) + m := Nat.le_add_left m _
+    have hPM : m * (m + 1) ≤ m * (m + 1) + m := Nat.le_add_right _ m
+    have hL : m + 1 ≤ m * (m + 1) + m := Nat.le_trans (succ_le_mul_succ hm) hPM
+    have hnm : n + 1 ≤ m + 1 := Nat.le_trans (Nat.succ_le_succ (Nat.le_add_right n r)) hnr
+    have hnr' : n + 1 + r ≤ m + 1 := by rw [Nat.succ_add]; exact hnr
+    have hnumL : ∀ env' : Nat → Nat, boundT env' (num (m + 1)) ≤ m * (m + 1) + m := fun env' =>
+      Nat.le_trans (boundT_num_le env' (m + 1)) hL
+    have hnumm : ∀ env' : Nat → Nat, boundT env' (num m) ≤ m * (m + 1) + m := fun env' =>
+      Nat.le_trans (boundT_num_le env' m) hmM
+    apply bF_ball (hnumm _)
+    intro c hc
+    rw [evalT_num] at hc
+    have hc' : c ≤ m := Nat.le_of_lt_succ hc
+    apply bF_ball (Nat.le_trans hm hmM)
+    intro e he
+    have he' : e ≤ 1 := Nat.le_of_lt_succ he
+    apply bF_ball (hnumm _)
+    intro f' hf
+    rw [evalT_num] at hf
+    have hf' : f' ≤ m := Nat.le_of_lt_succ hf
+    apply bF_ball (hnumm _)
+    intro s' hs
+    rw [evalT_num] at hs
+    have hs' : s' ≤ m := Nat.le_of_lt_succ hs
+    have hcL : c * (m + 1) ≤ m * (m + 1) := mul_le_mul' hc' (Nat.le_refl _)
+    have heL : e * (m + 1) ≤ m + 1 := by
+      have x := Nat.mul_le_mul_left (m + 1) he'
+      rw [Nat.mul_one, Nat.mul_comm (m + 1) e] at x
+      exact x
+    apply bF_conj
+    · apply bF_conj
+      · apply bF_eq
+        · apply bT_mul (Nat.le_trans (boundT_num_le _ (n + 1)) (Nat.le_trans hnm hL)) (Nat.le_trans h1 hmM)
+          rw [evalT_num]
+          exact Nat.le_trans (mul_le_mul' hnm h1) (by rw [Nat.mul_comm (m + 1) m]; exact hPM)
+        · apply bT_add _ (Nat.le_trans hf' hmM)
+          · rw [show evalT (cons s' (cons f' (cons e (cons c env)))) (Term.mul (Term.var 3) (num (m + 1))) =
+              c * evalT (cons s' (cons f' (cons e (cons c env)))) (num (m + 1)) from rfl, evalT_num]
+            exact Nat.add_le_add hcL hf'
+          · apply bT_mul (Nat.le_trans hc' hmM) (hnumL _)
+            rw [evalT_num]
+            exact Nat.le_trans hcL hPM
+      · apply bF_eq
+        · exact bT_add (Nat.le_trans h0 hmM) (Nat.le_trans h1 hmM)
+            (Nat.add_le_add (Nat.le_trans h0 (le_mul_succ m)) h1)
+        · apply bT_add _ (Nat.le_trans hs' hmM)
+          · rw [show evalT (cons s' (cons f' (cons e (cons c env)))) (Term.mul (Term.var 2) (num (m + 1))) =
+              e * evalT (cons s' (cons f' (cons e (cons c env)))) (num (m + 1)) from rfl, evalT_num]
+            exact Nat.add_le_add (Nat.le_trans heL (succ_le_mul_succ hm)) hs'
+          · apply bT_mul (Nat.le_trans he' (Nat.le_trans hm hmM)) (hnumL _)
+            rw [evalT_num]
+            exact Nat.le_trans heL hL
+    · exact walkF_bound m hm r (n + 1) _ hnr' hs' hf'
+
+/-- Every term of the sentence stays below `ℓ²`: at or below `m ℓ + m = ℓ² − 1`. -/
+theorem sentenceAt_bound (m : Nat) (hm : 1 ≤ m) (env : Nat → Nat) :
+    boundF env (sentenceAt m) ≤ m * (m + 1) + m := by
+  have hmM : m ≤ m * (m + 1) + m := Nat.le_add_left m _
+  have h1M : 1 ≤ m * (m + 1) + m := Nat.le_trans hm hmM
+  apply bF_ball h1M
+  intro f hf
+  have hf' : f ≤ 1 := Nat.le_of_lt_succ hf
+  apply bF_ball (Nat.zero_le _)
+  intro s hs
+  have hs' : s ≤ 0 := Nat.le_of_lt_succ hs
+  apply bF_conj
+  · exact bF_conj (bF_eq (Nat.le_trans hf' h1M) h1M) (bF_eq (Nat.le_trans hs' (Nat.zero_le _)) (Nat.zero_le _))
+  · exact walkF_bound m hm (m + 1) 0 _ (by rw [Nat.zero_add]; exact Nat.le_refl _)
+      (Nat.le_trans hs' (Nat.zero_le _)) (Nat.le_trans hf' hm)
+
+/-- 24:G5: in every frame `W_N` with `ℓ² ≤ N` the sentence has its value over `ℕ`: it holds exactly when
+`ℓ = m + 1` does not divide `K ℓ`. -/
+theorem sentence_frame (m : Nat) (hm : 1 ≤ m) (N : Nat) (hN : (m + 1) * (m + 1) ≤ N) (env : Nat → Nat) :
+    evalF? N env (sentenceAt m) = true ↔ K (m + 1) % (m + 1) ≠ 0 := by
+  have hlt : boundF env (sentenceAt m) < N :=
+    Nat.lt_of_lt_of_le (Nat.lt_succ_of_le (sentenceAt_bound m hm env)) (by rw [Nat.succ_mul] at hN; exact hN)
+  rw [stable N (sentenceAt m) env hlt]
+  exact sentenceAt_sem m hm env
+
+/-! ### The sentence of a window -/
+
+/-- Kurepa's statement on the window of cardinalities `3, …, k + 3`: the conjunction of their sentences. -/
+def windowSentence : Nat → Form
+  | 0 => sentenceAt 2
+  | k + 1 => Form.conj (sentenceAt (k + 3)) (windowSentence k)
+
+/-- 24:G5, the general form: in every frame `W_N` with `(k + 3)² ≤ N` the sentence of the window holds exactly
+when no cardinality `ℓ` of `3, …, k + 3` divides `K ℓ`. -/
+theorem window_frame (N : Nat) (env : Nat → Nat) : ∀ k, (k + 3) * (k + 3) ≤ N →
+    (evalF? N env (windowSentence k) = true ↔ ∀ m, 2 ≤ m → m ≤ k + 2 → K (m + 1) % (m + 1) ≠ 0)
+  | 0, hN => (sentence_frame 2 (Nat.le_succ 1) N hN env).trans
+      ⟨fun h m h2 hk => by rw [Nat.le_antisymm hk h2]; exact h, fun h => h 2 (Nat.le_refl 2) (Nat.le_refl 2)⟩
+  | k + 1, hN => by
+    have hN' : (k + 3) * (k + 3) ≤ N :=
+      Nat.le_trans (mul_le_mul' (Nat.le_succ (k + 3)) (Nat.le_succ (k + 3))) hN
+    have ih := window_frame N env k hN'
+    have hk := sentence_frame (k + 3) (Nat.succ_le_succ (Nat.zero_le (k + 2))) N hN env
+    show (evalF? N env (sentenceAt (k + 3)) && evalF? N env (windowSentence k)) = true ↔ _
+    exact ⟨fun h m h2 hm =>
+        match Nat.lt_or_eq_of_le hm with
+        | .inl hlt => ih.mp (band_true.mp h).2 m h2 (Nat.le_of_lt_succ hlt)
+        | .inr e => by rw [e]; exact hk.mp (band_true.mp h).1,
+      fun h => band_true.mpr ⟨hk.mpr (h (k + 3) (Nat.le_add_left 2 (k + 1)) (Nat.le_refl _)),
+        ih.mpr (fun m h2 hm => h m h2 (Nat.le_succ_of_le hm))⟩⟩
+
+/-- 24:G5: The sentence of a window, true in a frame `W_N` with `(k + 3)² ≤ N`, gives Kurepa's statement at the largest
+cardinality of the window. -/
+theorem window_kurepa (N : Nat) (env : Nat → Nat) (k : Nat) (hN : (k + 3) * (k + 3) ≤ N)
+    (h : evalF? N env (windowSentence k) = true) : KurepaAt (k + 3) :=
+  fun q _ h3 hle hK =>
+    match Nat.le.dest h3 with
+    | ⟨j, hj⟩ =>
+      have e : 2 + j + 1 = q := (Nat.add_right_comm 2 j 1).trans hj
+      (window_frame N env k hN).mp h (2 + j) (Nat.le_add_right 2 j)
+        (Nat.le_of_succ_le_succ (by show 2 + j + 1 ≤ k + 3; rw [e]; exact hle)) (by rw [e]; exact hK)
+
+/-! ### The check of a window -/
+
+theorem bor_true : ∀ {a b : Bool}, (a || b) = true → a = true ∨ b = true
+  | true, _ => fun _ => Or.inl rfl
+  | false, true => fun _ => Or.inr rfl
+  | false, false => fun h => Bool.noConfusion h
+
+theorem eq_false_of_not : ∀ {b : Bool}, ¬ (b = true) → b = false
+  | true => fun h => absurd rfl h
+  | false => fun _ => rfl
+
+/-- The check of a window: for every `ℓ = m + 1` with `2 ≤ m < B` the walk does not end at `0`. -/
+def winOK (B : Nat) : Bool :=
+  allBelow (fun m => decide (m < 2) || !(decide ((stepK (m + 1) (m + 1)).2 = 0))) B
+
+theorem check_ne (B : Nat) (hc : winOK B = true) : ∀ m, 2 ≤ m → m < B → K (m + 1) % (m + 1) ≠ 0 :=
+  fun m hm hmB h0 =>
+    match bor_true ((allBelow_iff _ B).mp hc m hmB) with
+    | .inl h => absurd (Nat.lt_of_lt_of_le (of_decide_eq_true h) hm) (Nat.lt_irrefl m)
+    | .inr h => bnot_true.mp h (decide_eq_true ((K_mod_of_step (Nat.zero_lt_succ m) rfl).symm.trans h0))
+
+/-- A window whose check passes: its sentence holds in every frame `W_N` with `(k + 3)² ≤ N`. -/
+theorem window_true (k N : Nat) (hN : (k + 3) * (k + 3) ≤ N) (hc : winOK (k + 3) = true) (env : Nat → Nat) :
+    evalF? N env (windowSentence k) = true :=
+  (window_frame N env k hN).mpr (fun m h2 hm => check_ne (k + 3) hc m h2 (Nat.lt_succ_of_le hm))
+
+/-- 24:G5: The sentence is not vacuous: at the cardinality 2 it is false in every frame `W_N` with `4 ≤ N`,
+because `K 2 = 2`. -/
+theorem frame_two (N : Nat) (hN : 4 ≤ N) (env : Nat → Nat) : evalF? N env (sentenceAt 1) = false :=
+  eq_false_of_not (fun h => (sentence_frame 1 (Nat.le_refl 1) N hN env).mp h rfl)
+
+/-! ### A prime residue of a frame -/
+
+/-- The inner formula of `FRC.Logic.prime 0`, under its two bounded quantifiers: variable `1` is `d`, variable `0`
+is `e`, variable `2` is `x`, and the formula is `¬ (d · e = x ∧ d ≠ 1 ∧ d ≠ x)`. -/
+def primeBody : Form :=
+  Form.neg (Form.conj (Form.eq (Term.mul (Term.var 1) (Term.var 0)) (Term.var 2))
+    (Form.conj (Form.neg (Form.eq (Term.var 1) Term.one)) (Form.neg (Form.eq (Term.var 1) (Term.var 2)))))
+
+theorem prime_unfold : FRC.Logic.prime 0 =
+    Form.conj (Form.lt Term.one (Term.var 0)) (Form.ball (Term.var 0) (Form.ball (Term.var 1) primeBody)) := rfl
+
+theorem primeBody_iff (env : Nat → Nat) (d e : Nat) :
+    evalF (cons e (cons d env)) primeBody = true ↔ ¬ (d * e = env 0 ∧ d ≠ 1 ∧ d ≠ env 0) := by
+  show (!(decide (d * e = env 0) && ((!decide (d = 1)) && (!decide (d = env 0))))) = true ↔ _
+  constructor
+  · intro h hc
+    exact (bnot_true.mp h) (band_true.mpr ⟨decide_eq_true hc.1,
+      band_true.mpr ⟨bnot_true.mpr (fun hq => hc.2.1 (of_decide_eq_true hq)),
+        bnot_true.mpr (fun hr => hc.2.2 (of_decide_eq_true hr))⟩⟩)
+  · intro h
+    exact bnot_true.mpr (fun hb => h ⟨of_decide_eq_true (band_true.mp hb).1,
+      fun hq => (bnot_true.mp (band_true.mp (band_true.mp hb).2).1) (decide_eq_true hq),
+      fun hr => (bnot_true.mp (band_true.mp (band_true.mp hb).2).2) (decide_eq_true hr)⟩)
+
+/-- The sentence "variable `0` is prime" of the bounded language, over `ℕ`: it holds exactly when the value of the
+variable is prime. -/
+theorem prime_sem (env : Nat → Nat) : evalF env (FRC.Logic.prime 0) = true ↔ FRC.Nat.isPrime (env 0) := by
+  rw [prime_unfold]
+  show (decide (1 < env 0) && evalF env (Form.ball (Term.var 0) (Form.ball (Term.var 1) primeBody))) = true ↔ _
+  constructor
+  · intro h
+    have h1 : 1 < env 0 := of_decide_eq_true (band_true.mp h).1
+    have hb := (ball_iff env (Term.var 0) (Form.ball (Term.var 1) primeBody)).mp (band_true.mp h).2
+    refine ⟨h1, fun d hd h2 hmod => ?_⟩
+    have hdpos : 0 < d := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) h2
+    match FRC.Nat.mod_spec d hdpos (env 0) with
+    | ⟨q, hq⟩ =>
+      rw [hmod, Nat.add_zero] at hq
+      have hqle : q ≤ env 0 := by
+        have : q ≤ d * q := Nat.le_mul_of_pos_left q hdpos
+        rw [← hq] at this; exact this
+      have hin := (ball_iff (cons d env) (Term.var 1) primeBody).mp
+        (hb d (Nat.lt_succ_of_lt hd)) q (Nat.lt_succ_of_le hqle)
+      exact (primeBody_iff env d q).mp hin ⟨hq.symm, fun h => absurd h2 (by rw [h]; exact Nat.lt_irrefl 1),
+        Nat.ne_of_lt hd⟩
+  · intro h
+    refine band_true.mpr ⟨decide_eq_true h.1, (ball_iff env (Term.var 0) (Form.ball (Term.var 1) primeBody)).mpr
+      (fun d hd => (ball_iff (cons d env) (Term.var 1) primeBody).mpr (fun e _ => (primeBody_iff env d e).mpr ?_))⟩
+    intro hc
+    have hdx : d < env 0 := Nat.lt_of_le_of_ne (Nat.le_of_lt_succ hd) hc.2.2
+    have hd0 : d ≠ 0 := fun h0 => by
+      have hx : env 0 = 0 := by rw [← hc.1, h0, Nat.zero_mul]
+      exact absurd h.1 (by rw [hx]; exact Nat.not_succ_le_zero 1)
+    have hd2 : 2 ≤ d := by
+      match d, hd0, hc.2.1 with
+      | 0, h0, _ => exact absurd rfl h0
+      | 1, _, h1 => exact absurd rfl h1
+      | k + 2, _, _ => exact Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le k))
+    have hdpos : 0 < d := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hd2
+    have hmod : env 0 % d = 0 := by
+      rw [← hc.1]
+      have := FRC.Nat.add_mul_mod_self_left 0 e d hdpos
+      rw [Nat.add_zero] at this
+      rw [this]; exact FRC.Nat.mod_eq_of_lt hdpos
+    exact h.2 d hdx hd2 hmod
+
+/-- Every value that the evaluation of "variable `0` is prime" touches is at most the square of the variable. -/
+theorem prime_bound (env : Nat → Nat) (h1 : 1 ≤ env 0) : boundF env (FRC.Logic.prime 0) ≤ env 0 * env 0 := by
+  rw [prime_unfold]
+  have hx : env 0 ≤ env 0 * env 0 := Nat.le_mul_of_pos_left (env 0) h1
+  have h11 : 1 ≤ env 0 * env 0 := Nat.le_trans h1 hx
+  refine bF_conj (mx_le h11 hx) (bF_ball hx (fun d hd => bF_ball hx (fun e he => ?_)))
+  have hd' : d ≤ env 0 := Nat.le_of_lt_succ hd
+  have he' : e ≤ env 0 := Nat.le_of_lt_succ he
+  have hdd : d ≤ env 0 * env 0 := Nat.le_trans hd' hx
+  have hee : e ≤ env 0 * env 0 := Nat.le_trans he' hx
+  exact bF_conj (bF_eq (bT_mul hdd hee (mul_le_mul' hd' he')) hx) (bF_conj (bF_eq hdd h11) (bF_eq hdd hx))
+
+/-- 24:G7: a prime residue is a prime cardinality: in every frame of more than `n²` states the sentence
+"`n` is prime" of the bounded language has one value, and it holds exactly when the count `n` is prime. The largest
+term of the sentence is `n²`, so the frame of a Subject of `p` states decides it for `n² < p`. -/
+theorem prime_frame (N : Nat) (env : Nat → Nat) (h1 : 1 ≤ env 0) (hN : env 0 * env 0 < N) :
+    evalF? N env (FRC.Logic.prime 0) = true ↔ FRC.Nat.isPrime (env 0) := by
+  rw [stable N (FRC.Logic.prime 0) env (Nat.lt_of_le_of_lt (prime_bound env h1) hN)]
+  exact prime_sem env
+
+/-- 24:G8: Kurepa's hypothesis at the prime residues: let Kurepa's statement hold at `N`, and let `m + 1 ≤ N` be a
+prime count of at least three states. Then its sentence holds in every frame of at least `(m + 1)²` states. A prime
+residue of a Subject of `p` states has `(m + 1)² < p`, so the frame of the Subject holds the sentence. -/
+theorem residue_kurepa {N : Nat} (h : KurepaAt N) (m : Nat) (hm : 2 ≤ m) (hp : FRC.Nat.isPrime (m + 1))
+    (hle : m + 1 ≤ N) (P : Nat) (hP : (m + 1) * (m + 1) ≤ P) (env : Nat → Nat) :
+    evalF? P env (sentenceAt m) = true :=
+  (sentence_frame m (Nat.le_trans (Nat.le_succ 1) hm) P hP env).mpr (h (m + 1) hp (Nat.succ_le_succ hm) hle)
+
+/-! ### The sentence of a cardinality above the frame -/
+
+theorem frame_add_eq (N : Nat) (env : Nat → Nat) (s t : Term) :
+    evalT? N env (Term.add s t) = (match evalT? N env s, evalT? N env t with
+      | some a, some b => if a + b < N then some (a + b) else none
+      | some _, none => none
+      | none, some _ => none
+      | none, none => none) := rfl
+
+/-- A numeral that the frame does not reach has no value in the frame. -/
+theorem num_none (N : Nat) (env : Nat → Nat) : ∀ k, N ≤ k → evalT? N env (num k) = none
+  | 0, h => by
+    show (if 0 < N then some 0 else none) = none
+    exact ite_eq_right (Nat.not_lt.mpr h)
+  | k + 1, h =>
+    match Nat.lt_or_ge k N with
+    | .inr hk =>
+      have hA : evalT? N env (num k) = none := num_none N env k hk
+      match hB : evalT? N env Term.one with
+      | some b => by
+        show evalT? N env (Term.add (num k) Term.one) = none
+        rw [frame_add_eq, hA, hB]
+      | none => by
+        show evalT? N env (Term.add (num k) Term.one) = none
+        rw [frame_add_eq, hA, hB]
+    | .inl hk =>
+      have hA : evalT? N env (num k) = some k := by
+        have e := evalT_frame N env (num k) (Nat.lt_of_le_of_lt (boundT_num_le env k) hk)
+        rw [evalT_num] at e
+        exact e
+      match Nat.lt_or_ge 1 N with
+      | .inl h1 =>
+        have hB : evalT? N env Term.one = some 1 := ite_eq_left h1
+        by
+          show evalT? N env (Term.add (num k) Term.one) = none
+          rw [frame_add_eq, hA, hB]
+          exact ite_eq_right (Nat.not_lt.mpr h)
+      | .inr h1 =>
+        have hB : evalT? N env Term.one = none := ite_eq_right (Nat.not_lt.mpr h1)
+        by
+          show evalT? N env (Term.add (num k) Term.one) = none
+          rw [frame_add_eq, hA, hB]
+
+/-- A bounded quantifier whose bound has no value in the frame is false in the frame. -/
+theorem ball_none (N : Nat) (env : Nat → Nat) (t : Term) (φ : Form) (h : evalT? N env t = none) :
+    evalF? N env (Form.ball t φ) = false := by
+  show (match evalT? N env t with
+    | some b => allBelow (fun x => evalF? N (cons x env) φ) (b + 1)
+    | none => false) = false
+  rw [h]
+
+/-- The walk of the sentence, of at least one step, is false in a frame that does not reach `m`. -/
+theorem walk_beyond (m N : Nat) (hN : N ≤ m) (r n : Nat) (env : Nat → Nat) :
+    evalF? N env (walkF m (r + 1) n) = false :=
+  ball_none N env (num m) _ (num_none N env m hN)
+
+/-- 24:G5, beyond the frame: in a frame `W_N` with `N ≤ m` the sentence of the cardinality `ℓ = m + 1` is false,
+whatever the residue of `K ℓ` modulo `ℓ` is. A frame holds the sentence of no cardinality above itself. -/
+theorem sentence_beyond_frame (m N : Nat) (hN : N ≤ m) (env : Nat → Nat) :
+    evalF? N env (sentenceAt m) = false :=
+  match Nat.lt_or_ge 1 N with
+  | .inr h1 => ball_none N env Term.one _ (ite_eq_right (Nat.not_lt.mpr h1))
+  | .inl h1 => by
+    have h0 : 0 < N := Nat.lt_trans (Nat.zero_lt_succ 0) h1
+    have hW : evalF? N (cons 0 (cons 1 env)) (walkF m (m + 1) 0) = false := walk_beyond m N hN m 0 _
+    have hone : evalT? N env Term.one = some 1 := ite_eq_left h1
+    have hzero : evalT? N (cons 1 env) Term.zero = some 0 := ite_eq_left h0
+    have inner : evalF? N (cons 0 (cons 1 env))
+        (Form.neg (Form.conj (Form.conj (Form.eq (Term.var 1) Term.one) (Form.eq (Term.var 0) Term.zero))
+          (Form.neg (walkF m (m + 1) 0)))) = false := by
+      have e1 : evalF? N (cons 0 (cons 1 env)) (Form.eq (Term.var 1) Term.one) = true := by
+        show (match evalT? N (cons 0 (cons 1 env)) (Term.var 1), evalT? N (cons 0 (cons 1 env)) Term.one with
+          | some a, some b => decide (a = b)
+          | some _, none => false
+          | none, some _ => false
+          | none, none => false) = true
+        have a1 : evalT? N (cons 0 (cons 1 env)) (Term.var 1) = some 1 := ite_eq_left h1
+        have a2 : evalT? N (cons 0 (cons 1 env)) Term.one = some 1 := ite_eq_left h1
+        rw [a1, a2]
+        rfl
+      have e2 : evalF? N (cons 0 (cons 1 env)) (Form.eq (Term.var 0) Term.zero) = true := by
+        show (match evalT? N (cons 0 (cons 1 env)) (Term.var 0), evalT? N (cons 0 (cons 1 env)) Term.zero with
+          | some a, some b => decide (a = b)
+          | some _, none => false
+          | none, some _ => false
+          | none, none => false) = true
+        have a1 : evalT? N (cons 0 (cons 1 env)) (Term.var 0) = some 0 := ite_eq_left h0
+        have a2 : evalT? N (cons 0 (cons 1 env)) Term.zero = some 0 := ite_eq_left h0
+        rw [a1, a2]
+        rfl
+      show (!((evalF? N (cons 0 (cons 1 env)) (Form.eq (Term.var 1) Term.one) &&
+          evalF? N (cons 0 (cons 1 env)) (Form.eq (Term.var 0) Term.zero)) &&
+          !(evalF? N (cons 0 (cons 1 env)) (walkF m (m + 1) 0)))) = false
+      rw [e1, e2, hW]
+      rfl
+    have mid : evalF? N (cons 1 env) (Form.ball Term.zero
+        (Form.neg (Form.conj (Form.conj (Form.eq (Term.var 1) Term.one) (Form.eq (Term.var 0) Term.zero))
+          (Form.neg (walkF m (m + 1) 0))))) = false := by
+      show (match evalT? N (cons 1 env) Term.zero with
+        | some b => allBelow (fun x => evalF? N (cons x (cons 1 env))
+            (Form.neg (Form.conj (Form.conj (Form.eq (Term.var 1) Term.one) (Form.eq (Term.var 0) Term.zero))
+              (Form.neg (walkF m (m + 1) 0))))) (b + 1)
+        | none => false) = false
+      rw [hzero]
+      show (evalF? N (cons 0 (cons 1 env))
+            (Form.neg (Form.conj (Form.conj (Form.eq (Term.var 1) Term.one) (Form.eq (Term.var 0) Term.zero))
+              (Form.neg (walkF m (m + 1) 0)))) && true) = false
+      rw [inner]
+      rfl
+    show (match evalT? N env Term.one with
+      | some b => allBelow (fun x => evalF? N (cons x env) (Form.ball Term.zero
+          (Form.neg (Form.conj (Form.conj (Form.eq (Term.var 1) Term.one) (Form.eq (Term.var 0) Term.zero))
+            (Form.neg (walkF m (m + 1) 0)))))) (b + 1)
+      | none => false) = false
+    rw [hone]
+    show (evalF? N (cons 1 env) (Form.ball Term.zero
+          (Form.neg (Form.conj (Form.conj (Form.eq (Term.var 1) Term.one) (Form.eq (Term.var 0) Term.zero))
+            (Form.neg (walkF m (m + 1) 0))))) &&
+        allBelow (fun x => evalF? N (cons x env) (Form.ball Term.zero
+          (Form.neg (Form.conj (Form.conj (Form.eq (Term.var 1) Term.one) (Form.eq (Term.var 0) Term.zero))
+            (Form.neg (walkF m (m + 1) 0)))))) 1) = false
+    rw [mid]
+    rfl
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaExp.lean -/
+
+/-!
+# FrcCore.Theme.KurepaExp — the exponential law of an odd prime shell (24-kurepa)
+
+`expS c x = Σ_{j<p} c j x^j` is the exponential series of the shell, with `c j` the inverse of `j!`. The product
+`f(s) f(t)` of two values of the vector `f` splits into the terms `a! s^a b! t^b` with `a + b ≤ p - 2` and the
+rest, and the rest is `expS c (-1/s - 1/t)` by the binomial theorem (`upper_part`). With `f(-1/x) = -expS c x`
+this is the exponential law `expS c x * expS c y = expS c (x + y) + Σ_{a+b ≤ p-2} a! (-1/x)^a b! (-1/y)^b`
+(`exp_law`). No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+variable {p : Nat} [Pos p]
+
+/-- The exponential series of the shell, with the coefficients `c`. -/
+def expS (c : Nat → Shell p) (x : Shell p) : Shell p := Shell.sumRange (fun j => c j * x ^ j) p
+
+omit [Pos p] in
+theorem succ_sub' {i n : Nat} (h : i ≤ n) : n + 1 - i = (n - i) + 1 := by
+  have e := FRC.Nat.add_sub_of_le h
+  calc n + 1 - i = i + (n - i) + 1 - i := by rw [e]
+    _ = (n - i) + 1 + i - i := by rw [Nat.add_comm i (n - i), Nat.add_right_comm (n - i) i 1]
+    _ = (n - i) + 1 := FRC.Nat.add_sub_cancel _ _
+
+/-- Wilson's reflection on the terms: `c j (-1/t)^j = -(m! t^m)` for `j + m = p - 1`. -/
+theorem refl_term {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) (c : Nat → Shell p)
+    (hc : ∀ j, j < p → factS j * c j = 1) {t t' : Shell p} (ht : t * t' = 1) {j m : Nat} (h : j + m = q + 1) :
+    c j * (-t') ^ j = -(factS m * t ^ m) := by
+  have hne : t ≠ 0 := fun e => by
+    rw [e, Shell.zero_mul] at ht
+    exact Shell.Prime.one_ne_zero hp ht.symm
+  have hfer : t ^ (q + 1) = 1 := by
+    have h1 := Shell.Prime.fermat hp hne
+    rw [pred_eq hq] at h1
+    exact h1
+  have hb : t' ^ j = t ^ m := by
+    have h1 : t ^ j * t' ^ j = 1 := by rw [← Shell.mul_pow, ht, Shell.one_pow]
+    have h2 : t ^ j * t ^ m = 1 := by rw [← Shell.pow_add, h, hfer]
+    calc t' ^ j = t ^ j * t ^ m * t' ^ j := by rw [h2, Shell.one_mul]
+      _ = t ^ m * (t ^ j * t' ^ j) := by rw [Shell.mul_comm (t ^ j) (t ^ m), Shell.mul_assoc]
+      _ = t ^ m := by rw [h1, Shell.mul_one]
+  have hneg : (-t') ^ j = (-1 : Shell p) ^ j * t' ^ j := by rw [← Shell.mul_pow, Shell.neg_one_mul]
+  rw [inv_fact hq hp hodd c hc h, hneg, hb, ring_five, neg_one_pow_double, Shell.one_mul, Shell.neg_one_mul]
+
+/-- The last `a + 1` terms of a sequence `v` are minus the first `a + 1` terms of its reflection `z`. -/
+theorem tail_prefix {q : Nat} (v z : Nat → Shell p) (hvz : ∀ j m, j + m = q + 1 → v m = -z j) :
+    ∀ a m, a + m = q + 1 → Shell.sumRange (fun k => v (m + k)) (a + 1) = -Shell.sumRange z (a + 1)
+  | 0, m, h => by
+    show (0 : Shell p) + v (m + 0) = -(0 + z 0)
+    rw [Shell.zero_add, Shell.zero_add]
+    exact hvz 0 m h
+  | a + 1, m, h => by
+    have h' : a + (m + 1) = q + 1 := (Nat.add_right_comm a m 1).trans h
+    have ih := tail_prefix v z hvz a (m + 1) h'
+    have hc : ∀ k, k < a + 1 → v (m + (k + 1)) = v (m + 1 + k) :=
+      fun k _ => congrArg v (Nat.add_right_comm m k 1)
+    have e0 : Shell.sumRange (fun k => v (m + k)) (a + 1 + 1) =
+        v m + Shell.sumRange (fun k => v (m + (k + 1))) (a + 1) :=
+      Shell.sumRange_succ' (fun k => v (m + k)) (a + 1)
+    rw [e0, Shell.sum_congr (a + 1) hc, ih, hvz (a + 1) m h]
+    show -z (a + 1) + -Shell.sumRange z (a + 1) = -(Shell.sumRange z (a + 1) + z (a + 1))
+    rw [Shell.neg_add_rev]
+    exact Shell.add_comm _ _
+
+/-- A sum read backward. -/
+theorem sum_rev (T : Nat → Shell p) (n : Nat) :
+    Shell.sumRange (fun i => T (n - i)) (n + 1) = Shell.sumRange T (n + 1) := by
+  have hlt : ∀ i, i < n + 1 → n - i < n + 1 := fun i _ => Nat.lt_succ_of_le (Nat.sub_le n i)
+  have hinj : ∀ i i', i < n + 1 → i' < n + 1 → n - i = n - i' → i = i' := fun i i' hi hi' e => by
+    have ei := FRC.Nat.add_sub_of_le (Nat.le_of_lt_succ hi)
+    have ei' := FRC.Nat.add_sub_of_le (Nat.le_of_lt_succ hi')
+    rw [e] at ei
+    exact FRC.Nat.add_right_cancel (ei.trans ei'.symm)
+  exact Shell.sum_perm T (fun i => n - i) (n + 1) hlt hinj
+
+/-! ### The binomial theorem on the exponential terms -/
+
+theorem c_zero (c : Nat → Shell p) (hc : ∀ j, j < p → factS j * c j = 1) : c 0 = 1 := by
+  have h := hc 0 Shell.hp
+  rw [show (factS 0 : Shell p) = 1 from rfl, Shell.one_mul] at h
+  exact h
+
+theorem c_step (hp : FRC.Nat.isPrime p) (c : Nat → Shell p) (hc : ∀ j, j < p → factS j * c j = 1) {k : Nat}
+    (hk : k + 1 < p) : Shell.ofNat (k + 1) * c (k + 1) = c k := by
+  have hk' : k < p := Nat.lt_of_succ_lt hk
+  have hne : (factS k : Shell p) ≠ 0 := fun e => by
+    have h1 := hc k hk'
+    rw [e, Shell.zero_mul] at h1
+    exact Shell.Prime.one_ne_zero hp h1.symm
+  apply Shell.Prime.mul_left_cancel hp hne
+  rw [Shell.mul_left_comm (factS k) (Shell.ofNat (k + 1)) (c (k + 1)),
+    ← Shell.mul_assoc (Shell.ofNat (k + 1)) (factS k) (c (k + 1)), hc k hk']
+  exact hc (k + 1) hk
+
+theorem e_step (hp : FRC.Nat.isPrime p) (c : Nat → Shell p) (hc : ∀ j, j < p → factS j * c j = 1)
+    (x : Shell p) {k : Nat} (hk : k + 1 < p) :
+    Shell.ofNat (k + 1) * (c (k + 1) * x ^ (k + 1)) = x * (c k * x ^ k) := by
+  rw [← Shell.mul_assoc (Shell.ofNat (k + 1)) (c (k + 1)) (x ^ (k + 1)), c_step hp c hc hk, Shell.pow_succ,
+    Shell.mul_comm (x ^ k) x, Shell.mul_left_comm (c k) x (x ^ k)]
+
+/-- The sum of the products of the exponential terms of `x` and `y` of total degree `n`. -/
+def conv (c : Nat → Shell p) (x y : Shell p) (n : Nat) : Shell p :=
+  Shell.sumRange (fun i => (c i * x ^ i) * (c (n - i) * y ^ (n - i))) (n + 1)
+
+theorem conv_step (hp : FRC.Nat.isPrime p) (c : Nat → Shell p) (hc : ∀ j, j < p → factS j * c j = 1)
+    (x y : Shell p) {n : Nat} (hn : n + 1 < p) :
+    Shell.ofNat (n + 1) * conv c x y (n + 1) = (x + y) * conv c x y n := by
+  -- the two shifted sums
+  have hA : ∀ i, i < n + 1 → Shell.ofNat (i + 1) *
+      ((c (i + 1) * x ^ (i + 1)) * (c (n + 1 - (i + 1)) * y ^ (n + 1 - (i + 1)))) =
+      x * ((c i * x ^ i) * (c (n - i) * y ^ (n - i))) := fun i hi => by
+    rw [Nat.succ_sub_succ n i,
+      ← Shell.mul_assoc (Shell.ofNat (i + 1)) (c (i + 1) * x ^ (i + 1)) (c (n - i) * y ^ (n - i)),
+      e_step hp c hc x (Nat.lt_of_le_of_lt (Nat.succ_le_succ (Nat.le_of_lt_succ hi)) hn), Shell.mul_assoc]
+  have hB : ∀ i, i < n + 1 → Shell.ofNat (n + 1 - i) *
+      ((c i * x ^ i) * (c (n + 1 - i) * y ^ (n + 1 - i))) =
+      y * ((c i * x ^ i) * (c (n - i) * y ^ (n - i))) := fun i hi => by
+    have hle : i ≤ n := Nat.le_of_lt_succ hi
+    rw [succ_sub' hle,
+      Shell.mul_left_comm (Shell.ofNat (n - i + 1)) (c i * x ^ i) (c (n - i + 1) * y ^ (n - i + 1)),
+      e_step hp c hc y (Nat.lt_of_le_of_lt (Nat.succ_le_succ (Nat.sub_le n i)) hn),
+      Shell.mul_left_comm (c i * x ^ i) y (c (n - i) * y ^ (n - i))]
+  have hsum : ∀ i, i < n + 1 + 1 → Shell.ofNat (n + 1) *
+      ((c i * x ^ i) * (c (n + 1 - i) * y ^ (n + 1 - i))) =
+      Shell.ofNat i * ((c i * x ^ i) * (c (n + 1 - i) * y ^ (n + 1 - i))) +
+      Shell.ofNat (n + 1 - i) * ((c i * x ^ i) * (c (n + 1 - i) * y ^ (n + 1 - i))) := fun i hi => by
+    rw [← Shell.right_distrib, ofNat_add', FRC.Nat.add_sub_of_le (Nat.le_of_lt_succ hi)]
+  have eA : Shell.sumRange (fun i => Shell.ofNat i *
+      ((c i * x ^ i) * (c (n + 1 - i) * y ^ (n + 1 - i)))) (n + 1 + 1) = x * conv c x y n := by
+    have e0 : Shell.sumRange (fun i => Shell.ofNat i *
+        ((c i * x ^ i) * (c (n + 1 - i) * y ^ (n + 1 - i)))) (n + 1 + 1) =
+        (0 : Shell p) * ((c 0 * x ^ 0) * (c (n + 1 - 0) * y ^ (n + 1 - 0))) +
+        Shell.sumRange (fun i => Shell.ofNat (i + 1) *
+          ((c (i + 1) * x ^ (i + 1)) * (c (n + 1 - (i + 1)) * y ^ (n + 1 - (i + 1))))) (n + 1) :=
+      Shell.sumRange_succ' _ (n + 1)
+    rw [e0, Shell.zero_mul, Shell.zero_add, Shell.sum_congr (n + 1) hA, Shell.sum_mul_left]
+    rfl
+  have eB : Shell.sumRange (fun i => Shell.ofNat (n + 1 - i) *
+      ((c i * x ^ i) * (c (n + 1 - i) * y ^ (n + 1 - i)))) (n + 1 + 1) = y * conv c x y n := by
+    have e0 : Shell.sumRange (fun i => Shell.ofNat (n + 1 - i) *
+        ((c i * x ^ i) * (c (n + 1 - i) * y ^ (n + 1 - i)))) (n + 1 + 1) =
+        Shell.sumRange (fun i => Shell.ofNat (n + 1 - i) *
+          ((c i * x ^ i) * (c (n + 1 - i) * y ^ (n + 1 - i)))) (n + 1) +
+        Shell.ofNat (n + 1 - (n + 1)) *
+          ((c (n + 1) * x ^ (n + 1)) * (c (n + 1 - (n + 1)) * y ^ (n + 1 - (n + 1)))) := rfl
+    have ez : (Shell.ofNat (n + 1 - (n + 1)) : Shell p) = 0 := by rw [Nat.sub_self]; rfl
+    rw [e0, ez, Shell.zero_mul, Shell.add_zero, Shell.sum_congr (n + 1) hB, Shell.sum_mul_left]
+    rfl
+  show Shell.ofNat (n + 1) * Shell.sumRange
+      (fun i => (c i * x ^ i) * (c (n + 1 - i) * y ^ (n + 1 - i))) (n + 1 + 1) = (x + y) * conv c x y n
+  rw [← Shell.sum_mul_left, Shell.sum_congr (n + 1 + 1) hsum, Shell.sum_add, eA, eB, ← Shell.right_distrib]
+
+/-- The binomial theorem of the shell on the exponential terms, for a degree below `p`. -/
+theorem binom (hp : FRC.Nat.isPrime p) (c : Nat → Shell p) (hc : ∀ j, j < p → factS j * c j = 1)
+    (x y : Shell p) : ∀ n, n < p → conv c x y n = c n * (x + y) ^ n
+  | 0, _ => by
+    show (0 : Shell p) + (c 0 * x ^ 0) * (c 0 * y ^ 0) = c 0 * (x + y) ^ 0
+    rw [Shell.pow_zero, Shell.pow_zero, Shell.pow_zero, c_zero c hc, Shell.mul_one, Shell.mul_one, Shell.zero_add]
+  | n + 1, h => by
+    have ih := binom hp c hc x y n (Nat.lt_of_succ_lt h)
+    have hne : (Shell.ofNat (n + 1) : Shell p) ≠ 0 := Shell.Prime.ofNat_ne_zero (Nat.zero_lt_succ n) h
+    apply Shell.Prime.mul_left_cancel hp hne
+    rw [conv_step hp c hc x y h, ih, e_step hp c hc (x + y) h]
+
+/-! ### The exponential law -/
+
+/-- The terms of `f(s) f(t)` above the triangle `a + b ≤ p - 2` sum to the exponential of `-1/s - 1/t`. -/
+theorem upper_sum {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) (c : Nat → Shell p)
+    (hc : ∀ j, j < p → factS j * c j = 1) {s s' : Shell p} (hs : s * s' = 1) (t' : Shell p) :
+    Shell.sumRange (fun a => (factS a * s ^ a) * -Shell.sumRange (fun j => c j * (-t') ^ j) (a + 1)) p =
+      expS c (-s' + -t') := by
+  have huw : ∀ i m, i + m = q + 1 → factS m * s ^ m = -(c i * (-s') ^ i) := fun i m h => by
+    rw [refl_term hq hp hodd c hc hs h, Shell.neg_neg]
+  have key : ∀ N, N = q + 2 →
+      Shell.sumRange (fun a => (factS a * s ^ a) * -Shell.sumRange (fun j => c j * (-t') ^ j) (a + 1)) N =
+      Shell.sumRange (fun n => c n * (-s' + -t') ^ n) N := by
+    intro N hN
+    subst hN
+    have step1 : Shell.sumRange
+        (fun a => (factS a * s ^ a) * -Shell.sumRange (fun j => c j * (-t') ^ j) (a + 1)) (q + 2) =
+        Shell.sumRange (fun i => (factS (q + 1 - i) * s ^ (q + 1 - i)) *
+          -Shell.sumRange (fun j => c j * (-t') ^ j) (q + 1 - i + 1)) (q + 2) :=
+      (sum_rev (fun a => (factS a * s ^ a) * -Shell.sumRange (fun j => c j * (-t') ^ j) (a + 1)) (q + 1)).symm
+    have step2 : ∀ i, i < q + 2 → (factS (q + 1 - i) * s ^ (q + 1 - i)) *
+        -Shell.sumRange (fun j => c j * (-t') ^ j) (q + 1 - i + 1) =
+        Shell.sumRange (fun j => (c i * (-s') ^ i) * (c j * (-t') ^ j)) (q + 2 - i) := fun i hi => by
+      have hi' : i ≤ q + 1 := Nat.le_of_lt_succ hi
+      have him : i + (q + 1 - i) = q + 1 := FRC.Nat.add_sub_of_le hi'
+      have el : q + 1 - i + 1 = q + 2 - i := (succ_sub' hi').symm
+      rw [huw i (q + 1 - i) him, el, Shell.neg_mul_neg, Shell.sum_mul_left]
+    have step3 : Shell.sumRange (fun l => Shell.sumRange
+          (fun j => (c j * (-s') ^ j) * (c (l - j) * (-t') ^ (l - j))) (l + 1)) (q + 2) =
+        Shell.sumRange (fun j => Shell.sumRange
+          (fun k => (c j * (-s') ^ j) * (c k * (-t') ^ k)) (q + 2 - j)) (q + 2) :=
+      Shell.sum_triangle (fun j k => (c j * (-s') ^ j) * (c k * (-t') ^ k)) (q + 2)
+    have step4 : ∀ l, l < q + 2 → Shell.sumRange
+        (fun j => (c j * (-s') ^ j) * (c (l - j) * (-t') ^ (l - j))) (l + 1) = c l * (-s' + -t') ^ l :=
+      fun l hl => binom hp c hc (-s') (-t') l (by rw [← hq]; exact hl)
+    rw [step1, Shell.sum_congr (q + 2) step2, ← step3, Shell.sum_congr (q + 2) step4]
+  exact key p hq.symm
+
+/-- The product of two values of `f`: the terms with `a + b ≤ p - 2`, and the exponential of `-1/s - 1/t`. -/
+theorem upper_part {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) (c : Nat → Shell p)
+    (hc : ∀ j, j < p → factS j * c j = 1) {s s' t t' : Shell p} (hs : s * s' = 1) (ht : t * t' = 1) :
+    fS s * fS t =
+      Shell.sumRange (fun a => (factS a * s ^ a) * Shell.sumRange (fun b => factS b * t ^ b) (q + 1 - a)) p +
+      expS c (-s' + -t') := by
+  have hvz : ∀ j m, j + m = q + 1 → factS m * t ^ m = -(c j * (-t') ^ j) := fun j m h => by
+    rw [refl_term hq hp hodd c hc ht h, Shell.neg_neg]
+  have hsplit : ∀ a, a < p → Shell.sumRange (fun b => factS b * t ^ b) p =
+      Shell.sumRange (fun b => factS b * t ^ b) (q + 1 - a) +
+      -Shell.sumRange (fun j => c j * (-t') ^ j) (a + 1) := fun a ha => by
+    have ha2 : a < q + 2 := by rw [hq]; exact ha
+    have ham : a + (q + 1 - a) = q + 1 := FRC.Nat.add_sub_of_le (Nat.le_of_lt_succ ha2)
+    have e' : q + 2 = (q + 1 - a) + (a + 1) :=
+      (congrArg (fun k => k + 1) ((Nat.add_comm (q + 1 - a) a).trans ham)).symm
+    have e1 : Shell.sumRange (fun b => factS b * t ^ b) p =
+        Shell.sumRange (fun b => factS b * t ^ b) ((q + 1 - a) + (a + 1)) :=
+      congrArg (Shell.sumRange (fun b => factS b * t ^ b)) (hq.symm.trans e')
+    have e2 : Shell.sumRange (fun k => factS (q + 1 - a + k) * t ^ (q + 1 - a + k)) (a + 1) =
+        -Shell.sumRange (fun j => c j * (-t') ^ j) (a + 1) :=
+      tail_prefix (fun b => factS b * t ^ b) (fun j => c j * (-t') ^ j) hvz a (q + 1 - a) ham
+    have e3 : Shell.sumRange (fun b => factS b * t ^ b) ((q + 1 - a) + (a + 1)) =
+        Shell.sumRange (fun b => factS b * t ^ b) (q + 1 - a) +
+        Shell.sumRange (fun k => factS (q + 1 - a + k) * t ^ (q + 1 - a + k)) (a + 1) :=
+      Shell.sum_split (fun b => factS b * t ^ b) (q + 1 - a) (a + 1)
+    rw [e1, e3, e2]
+  have hstep : ∀ a, a < p → (factS a * s ^ a) * Shell.sumRange (fun b => factS b * t ^ b) p =
+      (factS a * s ^ a) * Shell.sumRange (fun b => factS b * t ^ b) (q + 1 - a) +
+      (factS a * s ^ a) * -Shell.sumRange (fun j => c j * (-t') ^ j) (a + 1) := fun a ha => by
+    rw [hsplit a ha, Shell.left_distrib]
+  show Shell.sumRange (fun a => factS a * s ^ a) p * Shell.sumRange (fun b => factS b * t ^ b) p =
+    Shell.sumRange (fun a => (factS a * s ^ a) * Shell.sumRange (fun b => factS b * t ^ b) (q + 1 - a)) p +
+    expS c (-s' + -t')
+  rw [← Shell.sum_mul_right, Shell.sum_congr p hstep, Shell.sum_add, upper_sum hq hp hodd c hc hs t']
+
+/-- 24:E3 (v), read for the exponential: `expS c x = -f(-1/x)`. -/
+theorem exp_eq_neg_f {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) (c : Nat → Shell p)
+    (hc : ∀ j, j < p → factS j * c j = 1) {x x' : Shell p} (hx : x * x' = 1) : expS c x = -fS (-x') := by
+  have hx' : (-x') * (-x) = 1 := by
+    rw [Shell.neg_mul_neg, Shell.mul_comm]; exact hx
+  have h := f_eq_neg_exp hq hp hodd c hc hx'
+  have hcong : ∀ j, j < p → c j * (- -x) ^ j = c j * x ^ j := fun j _ => by rw [Shell.neg_neg]
+  rw [Shell.sum_congr p hcong] at h
+  rw [h, Shell.neg_neg]
+  rfl
+
+/-- 24:E4, the exponential law of the shell: for `x x' = 1` and `y y' = 1`,
+`expS c x * expS c y = expS c (x + y) + Σ_{a + b ≤ p - 2} a! (-x')^a b! (-y')^b`. -/
+theorem exp_law {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) (c : Nat → Shell p)
+    (hc : ∀ j, j < p → factS j * c j = 1) {x x' y y' : Shell p} (hx : x * x' = 1) (hy : y * y' = 1) :
+    expS c x * expS c y = expS c (x + y) +
+      Shell.sumRange (fun a => Shell.sumRange
+        (fun b => (factS a * (-x') ^ a) * (factS b * (-y') ^ b)) (q + 1 - a)) (q + 1) := by
+  have hx' : (-x') * (-x) = 1 := by
+    rw [Shell.neg_mul_neg, Shell.mul_comm]; exact hx
+  have hy' : (-y') * (-y) = 1 := by
+    rw [Shell.neg_mul_neg, Shell.mul_comm]; exact hy
+  have hup := upper_part hq hp hodd c hc hx' hy'
+  rw [Shell.neg_neg, Shell.neg_neg] at hup
+  have e1 : Shell.sumRange (fun a => (factS a * (-x') ^ a) *
+        Shell.sumRange (fun b => factS b * (-y') ^ b) (q + 1 - a)) p =
+      Shell.sumRange (fun a => (factS a * (-x') ^ a) *
+        Shell.sumRange (fun b => factS b * (-y') ^ b) (q + 1 - a)) (q + 1) +
+      (factS (q + 1) * (-x') ^ (q + 1)) * Shell.sumRange (fun b => factS b * (-y') ^ b) (q + 1 - (q + 1)) :=
+    congrArg (Shell.sumRange (fun a => (factS a * (-x') ^ a) *
+      Shell.sumRange (fun b => factS b * (-y') ^ b) (q + 1 - a))) hq.symm
+  have hterm : ∀ a, a < q + 1 → (factS a * (-x') ^ a) *
+      Shell.sumRange (fun b => factS b * (-y') ^ b) (q + 1 - a) =
+      Shell.sumRange (fun b => (factS a * (-x') ^ a) * (factS b * (-y') ^ b)) (q + 1 - a) :=
+    fun a _ => (Shell.sum_mul_left (fun b => factS b * (-y') ^ b) (factS a * (-x') ^ a) (q + 1 - a)).symm
+  rw [exp_eq_neg_f hq hp hodd c hc hx, exp_eq_neg_f hq hp hodd c hc hy, Shell.neg_mul_neg, hup, e1,
+    Nat.sub_self, Shell.sumRange_zero, Shell.mul_zero, Shell.add_zero, Shell.sum_congr (q + 1) hterm]
+  exact Shell.add_comm _ _
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaProduct.lean -/
+
+/-!
+# FrcCore.Theme.KurepaProduct — the product `f(a) f(-a)` on an odd prime shell (24-kurepa)
+
+On an odd prime shell `p = 2h + 1`, `f(a) f(-a) = 1 + Σ_{m<h} a^(2m) (2m+1)!/(m+1)` for every `a ≠ 0`
+(`f_product`). The unit is the exponential at zero. The sum collects the terms `i! a^i j! (-a)^j` with
+`i + j ≤ p - 2`: the terms of an odd degree cancel in pairs, and the terms of an even degree telescope. At `a = 1`
+the product is `K A = 1 + V` (`product_at_one`), so `K ≠ 0` wherever `V ≠ -1` (24:E7). No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+variable {p : Nat} [Pos p]
+
+/-- The exponential series at zero. -/
+theorem exp_zero (c : Nat → Shell p) (hc : ∀ j, j < p → factS j * c j = 1) : expS c 0 = 1 := by
+  have key : ∀ N, 0 < N → Shell.sumRange (fun j => c j * (0 : Shell p) ^ j) N = c 0 := fun N hN => by
+    cases N with
+    | zero => exact absurd hN (Nat.lt_irrefl 0)
+    | succ n =>
+      have e0 : Shell.sumRange (fun j => c j * (0 : Shell p) ^ j) (n + 1) =
+          c 0 * (0 : Shell p) ^ 0 + Shell.sumRange (fun l => c (l + 1) * (0 : Shell p) ^ (l + 1)) n :=
+        Shell.sumRange_succ' (fun j => c j * (0 : Shell p) ^ j) n
+      have hz : ∀ l, l < n → c (l + 1) * (0 : Shell p) ^ (l + 1) = 0 := fun l _ => by
+        rw [Shell.pow_succ, Shell.mul_zero, Shell.mul_zero]
+      rw [e0, Shell.sum_zero n hz, Shell.pow_zero, Shell.mul_one, Shell.add_zero]
+  exact (key p Shell.hp).trans (c_zero c hc)
+
+/-- The terms below the triangle, summed by their total degree. -/
+theorem corr_form {q : Nat} (hq : q + 2 = p) (u v : Nat → Shell p) :
+    Shell.sumRange (fun i => u i * Shell.sumRange v (q + 1 - i)) p =
+    Shell.sumRange (fun n => Shell.sumRange (fun i => u i * v (n - i)) (n + 1)) (q + 1) := by
+  have e1 : Shell.sumRange (fun i => u i * Shell.sumRange v (q + 1 - i)) p =
+      Shell.sumRange (fun i => u i * Shell.sumRange v (q + 1 - i)) (q + 1) +
+      u (q + 1) * Shell.sumRange v (q + 1 - (q + 1)) :=
+    congrArg (Shell.sumRange (fun i => u i * Shell.sumRange v (q + 1 - i))) hq.symm
+  have hterm : ∀ i, i < q + 1 → u i * Shell.sumRange v (q + 1 - i) =
+      Shell.sumRange (fun k => u i * v k) (q + 1 - i) :=
+    fun i _ => (Shell.sum_mul_left v (u i) (q + 1 - i)).symm
+  have tri : Shell.sumRange (fun n => Shell.sumRange (fun i => u i * v (n - i)) (n + 1)) (q + 1) =
+      Shell.sumRange (fun i => Shell.sumRange (fun k => u i * v k) (q + 1 - i)) (q + 1) :=
+    Shell.sum_triangle (fun i k => u i * v k) (q + 1)
+  rw [e1, Nat.sub_self, Shell.sumRange_zero, Shell.mul_zero, Shell.add_zero, Shell.sum_congr (q + 1) hterm, tri]
+
+theorem sum_pairs (g : Nat → Shell p) :
+    ∀ h, Shell.sumRange g (h + h) = Shell.sumRange (fun m => g (m + m) + g (m + m + 1)) h
+  | 0 => rfl
+  | h + 1 => by
+    have e : Shell.sumRange g (h + 1 + (h + 1)) = Shell.sumRange g (h + h) + g (h + h) + g (h + h + 1) :=
+      congrArg (fun k => Shell.sumRange g (k + 1)) (Nat.add_right_comm h 1 h)
+    show Shell.sumRange g (h + 1 + (h + 1)) =
+      Shell.sumRange (fun m => g (m + m) + g (m + m + 1)) h + (g (h + h) + g (h + h + 1))
+    rw [e, sum_pairs g h, Shell.add_assoc]
+
+theorem sum_telescope (H : Nat → Shell p) :
+    ∀ m, Shell.sumRange (fun i => H (i + 1) + -H i) m = H m + -H 0
+  | 0 => (Shell.add_neg (H 0)).symm
+  | m + 1 => by
+    show Shell.sumRange (fun i => H (i + 1) + -H i) m + (H (m + 1) + -H m) = H (m + 1) + -H 0
+    rw [sum_telescope H m, Shell.add_comm (H (m + 1)) (-H m),
+      FRC.Shell.add_add_add_comm (H m) (-H 0) (-H m) (H (m + 1)), Shell.add_neg, Shell.zero_add]
+    exact Shell.add_comm _ _
+
+theorem prod_term (F1 x1 F2 s x2 : Shell p) : (F1 * x1) * (F2 * (s * x2)) = (x1 * x2) * (F1 * (F2 * s)) := by
+  rw [← Shell.mul_assoc F2 s x2, Shell.mul_mul_mul_comm F1 x1 (F2 * s) x2,
+    Shell.mul_comm (F1 * (F2 * s)) (x1 * x2)]
+
+/-- The sum of `i! j! (-1)^j` over `i + j = n`. -/
+def Tn (n : Nat) : Shell p :=
+  Shell.sumRange (fun i => factS i * (factS (n - i) * (-1 : Shell p) ^ (n - i))) (n + 1)
+
+theorem tele_term (i m : Nat) :
+    (Shell.ofNat (i + m + 2) : Shell p) * (factS i * (factS m * (-1 : Shell p) ^ m)) =
+      factS (i + 1) * (factS m * (-1 : Shell p) ^ m) +
+      -(factS i * (factS (m + 1) * (-1 : Shell p) ^ (m + 1))) := by
+  have e1 : (factS (i + 1) : Shell p) * (factS m * (-1 : Shell p) ^ m) =
+      Shell.ofNat (i + 1) * (factS i * (factS m * (-1 : Shell p) ^ m)) := Shell.mul_assoc _ _ _
+  have e2 : (factS i : Shell p) * (factS (m + 1) * (-1 : Shell p) ^ (m + 1)) =
+      -(Shell.ofNat (m + 1) * (factS i * (factS m * (-1 : Shell p) ^ m))) := by
+    show (factS i : Shell p) * (Shell.ofNat (m + 1) * factS m * (-1 : Shell p) ^ (m + 1)) =
+      -(Shell.ofNat (m + 1) * (factS i * (factS m * (-1 : Shell p) ^ m)))
+    rw [Shell.pow_succ, Shell.mul_assoc (Shell.ofNat (m + 1)) (factS m) ((-1 : Shell p) ^ m * -1),
+      ← Shell.mul_assoc (factS m) ((-1 : Shell p) ^ m) (-1),
+      ← Shell.mul_neg (factS m * (-1 : Shell p) ^ m) 1, Shell.mul_one,
+      ← Shell.mul_neg (Shell.ofNat (m + 1)) (factS m * (-1 : Shell p) ^ m),
+      ← Shell.mul_neg (factS i) (Shell.ofNat (m + 1) * (factS m * (-1 : Shell p) ^ m)),
+      Shell.mul_left_comm (factS i) (Shell.ofNat (m + 1)) (factS m * (-1 : Shell p) ^ m)]
+  rw [e1, e2, Shell.neg_neg, ← Shell.right_distrib, ofNat_add']
+  exact congrArg (fun k => (Shell.ofNat k : Shell p) * (factS i * (factS m * (-1 : Shell p) ^ m)))
+    (congrArg (fun k => k + 1) (Nat.add_right_comm i m 1))
+
+/-- The telescoping identity: `(n + 2) Σ_{i+j=n} i! j! (-1)^j = (n + 1)! (1 + (-1)^n)`, on every shell. -/
+theorem tele_sum (n : Nat) :
+    (Shell.ofNat (n + 2) : Shell p) * Tn n = factS (n + 1) * (1 + (-1 : Shell p) ^ n) := by
+  have hper : ∀ i, i < n + 1 →
+      (Shell.ofNat (n + 2) : Shell p) * (factS i * (factS (n - i) * (-1 : Shell p) ^ (n - i))) =
+      factS (i + 1) * (factS (n + 1 - (i + 1)) * (-1 : Shell p) ^ (n + 1 - (i + 1))) +
+      -(factS i * (factS (n + 1 - i) * (-1 : Shell p) ^ (n + 1 - i))) := fun i hi => by
+    have hle : i ≤ n := Nat.le_of_lt_succ hi
+    have him : i + (n - i) = n := FRC.Nat.add_sub_of_le hle
+    have h := tele_term (p := p) i (n - i)
+    rw [him] at h
+    rw [Nat.succ_sub_succ n i, succ_sub' hle]
+    exact h
+  have eH1 : (factS (n + 1) : Shell p) * (factS (n + 1 - (n + 1)) * (-1 : Shell p) ^ (n + 1 - (n + 1))) =
+      factS (n + 1) := by
+    rw [Nat.sub_self]
+    show (factS (n + 1) : Shell p) * (1 * 1) = factS (n + 1)
+    rw [Shell.mul_one, Shell.mul_one]
+  have eH0 : -((factS 0 : Shell p) * (factS (n + 1 - 0) * (-1 : Shell p) ^ (n + 1 - 0))) =
+      factS (n + 1) * (-1 : Shell p) ^ n := by
+    show -((1 : Shell p) * (factS (n + 1) * (-1 : Shell p) ^ (n + 1))) = factS (n + 1) * (-1 : Shell p) ^ n
+    rw [Shell.one_mul, Shell.pow_succ, ← Shell.mul_assoc (factS (n + 1)) ((-1 : Shell p) ^ n) (-1),
+      ← Shell.mul_neg (factS (n + 1) * (-1 : Shell p) ^ n) 1, Shell.mul_one, Shell.neg_neg]
+  have etel := sum_telescope
+    (fun i => (factS i : Shell p) * (factS (n + 1 - i) * (-1 : Shell p) ^ (n + 1 - i))) (n + 1)
+  show (Shell.ofNat (n + 2) : Shell p) *
+      Shell.sumRange (fun i => factS i * (factS (n - i) * (-1 : Shell p) ^ (n - i))) (n + 1) =
+    factS (n + 1) * (1 + (-1 : Shell p) ^ n)
+  rw [← Shell.sum_mul_left, Shell.sum_congr (n + 1) hper]
+  refine etel.trans ?_
+  show (factS (n + 1) : Shell p) * (factS (n + 1 - (n + 1)) * (-1 : Shell p) ^ (n + 1 - (n + 1))) +
+      -((factS 0 : Shell p) * (factS (n + 1 - 0) * (-1 : Shell p) ^ (n + 1 - 0))) =
+    factS (n + 1) * (1 + (-1 : Shell p) ^ n)
+  rw [eH1, eH0, Shell.left_distrib, Shell.mul_one]
+
+theorem sign_flip {i m n : Nat} (h : i + m = n) (hn : (-1 : Shell p) ^ n = -1) :
+    (-1 : Shell p) ^ i = -(-1 : Shell p) ^ m := by
+  have e : (-1 : Shell p) ^ i * (-1 : Shell p) ^ m = -1 := by rw [← Shell.pow_add, h, hn]
+  calc (-1 : Shell p) ^ i = (-1 : Shell p) ^ i * ((-1 : Shell p) ^ m * (-1 : Shell p) ^ m) := by
+        rw [neg_one_pow_double, Shell.mul_one]
+    _ = (-1 : Shell p) ^ i * (-1 : Shell p) ^ m * (-1 : Shell p) ^ m := (Shell.mul_assoc _ _ _).symm
+    _ = -(-1 : Shell p) ^ m := by rw [e, Shell.neg_one_mul]
+
+/-- The terms of an odd degree cancel in pairs. -/
+theorem Tn_odd (hp : FRC.Nat.isPrime p) (h2 : (1 : Shell p) + 1 ≠ 0) {n : Nat}
+    (hn : (-1 : Shell p) ^ n = -1) : (Tn n : Shell p) = 0 := by
+  have hrev : ∀ i, i < n + 1 →
+      (factS (n - i) : Shell p) * (factS (n - (n - i)) * (-1 : Shell p) ^ (n - (n - i))) =
+      -(factS i * (factS (n - i) * (-1 : Shell p) ^ (n - i))) := fun i hi => by
+    have him : i + (n - i) = n := FRC.Nat.add_sub_of_le (Nat.le_of_lt_succ hi)
+    have eback : n - (n - i) = i := by
+      have h := FRC.Nat.add_sub_cancel_left (n - i) i
+      rw [Nat.add_comm (n - i) i, him] at h
+      exact h
+    rw [eback, sign_flip him hn, ← Shell.mul_neg (factS i) ((-1 : Shell p) ^ (n - i)),
+      ← Shell.mul_neg (factS (n - i)) (factS i * (-1 : Shell p) ^ (n - i)),
+      Shell.mul_left_comm (factS (n - i)) (factS i) ((-1 : Shell p) ^ (n - i))]
+  have e : Shell.sumRange (fun i => (factS (n - i) : Shell p) *
+        (factS (n - (n - i)) * (-1 : Shell p) ^ (n - (n - i)))) (n + 1) =
+      Shell.sumRange (fun i => (factS i : Shell p) * (factS (n - i) * (-1 : Shell p) ^ (n - i))) (n + 1) :=
+    sum_rev (fun i => (factS i : Shell p) * (factS (n - i) * (-1 : Shell p) ^ (n - i))) n
+  rw [Shell.sum_congr (n + 1) hrev, Shell.sum_neg] at e
+  have h2X : (Tn n : Shell p) + Tn n = 0 := (congrArg (fun y => y + Tn n) e.symm).trans (Shell.neg_add (Tn n))
+  have h3 : ((1 : Shell p) + 1) * Tn n = 0 := by
+    rw [Shell.right_distrib, Shell.one_mul]; exact h2X
+  cases Shell.Prime.mul_eq_zero hp h3 with
+  | inl h => exact absurd h h2
+  | inr h => exact h
+
+theorem neg_one_pow_even (m : Nat) : (-1 : Shell p) ^ (m + m) = 1 := by
+  rw [Shell.pow_add]; exact neg_one_pow_double m
+
+/-- The terms of an even degree `2m`: their sum is `(2m + 1)!/(m + 1)`. -/
+theorem Tn_even (hp : FRC.Nat.isPrime p) (h2 : (1 : Shell p) + 1 ≠ 0) (c : Nat → Shell p)
+    (hc : ∀ j, j < p → factS j * c j = 1) {m : Nat} (hm : m + 1 < p) :
+    (Tn (m + m) : Shell p) = factS (m + m + 1) * (factS m * c (m + 1)) := by
+  have ht := tele_sum (p := p) (m + m)
+  have en : (Shell.ofNat (m + m + 2) : Shell p) = (1 + 1) * Shell.ofNat (m + 1) := by
+    have e : m + m + 2 = (m + 1) + (m + 1) := congrArg (fun k => k + 1) (Nat.add_right_comm m m 1)
+    rw [e, ← ofNat_add', Shell.right_distrib, Shell.one_mul]
+  rw [en, neg_one_pow_even, Shell.mul_assoc, Shell.mul_comm (factS (m + m + 1)) (1 + 1)] at ht
+  have h1 : (Shell.ofNat (m + 1) : Shell p) * Tn (m + m) = factS (m + m + 1) :=
+    Shell.Prime.mul_left_cancel hp h2 ht
+  have hd : (Shell.ofNat (m + 1) : Shell p) * (factS m * c (m + 1)) = 1 :=
+    (Shell.mul_assoc _ _ _).symm.trans (hc (m + 1) hm)
+  calc (Tn (m + m) : Shell p) = Shell.ofNat (m + 1) * (factS m * c (m + 1)) * Tn (m + m) := by
+        rw [hd, Shell.one_mul]
+    _ = factS m * c (m + 1) * (Shell.ofNat (m + 1) * Tn (m + m)) := by
+        rw [Shell.mul_comm (Shell.ofNat (m + 1)) (factS m * c (m + 1)), Shell.mul_assoc]
+    _ = factS (m + m + 1) * (factS m * c (m + 1)) := by rw [h1, Shell.mul_comm]
+
+/-- 24:E5: on an odd prime shell `p = 2h + 1`, `f(a) f(-a) = 1 + Σ_{m<h} a^(2m) (2m+1)!/(m+1)` for `a ≠ 0`,
+with `(2m+1)!/(m+1)` written `(2m+1)! (m! c (m+1))`. -/
+theorem f_product {q h : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1)
+    (c : Nat → Shell p) (hc : ∀ j, j < p → factS j * c j = 1) {a a' : Shell p} (ha : a * a' = 1) :
+    fS a * fS (-a) =
+      1 + Shell.sumRange (fun m => a ^ (m + m) * (factS (m + m + 1) * (factS m * c (m + 1)))) h := by
+  have h2 : (1 : Shell p) + 1 ≠ 0 := fun e =>
+    Shell.Prime.ofNat_ne_zero (Nat.zero_lt_succ 1) (two_lt hq hodd) ((ofNat_add' 1 1).symm.trans e)
+  have ht : (-a) * (-a') = 1 := by rw [Shell.neg_mul_neg]; exact ha
+  have hup := upper_part hq hp hodd c hc ha ht
+  have ez : -a' + - -a' = (0 : Shell p) := by rw [Shell.neg_neg]; exact Shell.neg_add a'
+  rw [ez, exp_zero c hc] at hup
+  have hcorr : Shell.sumRange (fun i => (factS i * a ^ i) *
+        Shell.sumRange (fun b => factS b * (-a) ^ b) (q + 1 - i)) p =
+      Shell.sumRange (fun n => Shell.sumRange
+        (fun i => (factS i * a ^ i) * (factS (n - i) * (-a) ^ (n - i))) (n + 1)) (q + 1) :=
+    corr_form hq (fun i => factS i * a ^ i) (fun b => factS b * (-a) ^ b)
+  have hanti : ∀ n, n < q + 1 → Shell.sumRange
+      (fun i => (factS i * a ^ i) * (factS (n - i) * (-a) ^ (n - i))) (n + 1) = a ^ n * Tn n := fun n _ => by
+    have hterm : ∀ i, i < n + 1 → (factS i * a ^ i) * (factS (n - i) * (-a) ^ (n - i)) =
+        a ^ n * (factS i * (factS (n - i) * (-1 : Shell p) ^ (n - i))) := fun i hi => by
+      have him : i + (n - i) = n := FRC.Nat.add_sub_of_le (Nat.le_of_lt_succ hi)
+      have hneg : (-a) ^ (n - i) = (-1 : Shell p) ^ (n - i) * a ^ (n - i) := by
+        rw [← Shell.mul_pow, Shell.neg_one_mul]
+      rw [hneg, prod_term, ← Shell.pow_add, him]
+    exact (Shell.sum_congr (n + 1) hterm).trans
+      (Shell.sum_mul_left (fun i => factS i * (factS (n - i) * (-1 : Shell p) ^ (n - i))) (a ^ n) (n + 1))
+  have hpair : Shell.sumRange (fun n => a ^ n * Tn n) (h + h) =
+      Shell.sumRange (fun m => a ^ (m + m) * Tn (m + m) + a ^ (m + m + 1) * Tn (m + m + 1)) h :=
+    sum_pairs (fun n => a ^ n * Tn n) h
+  have hval : ∀ m, m < h → a ^ (m + m) * Tn (m + m) + a ^ (m + m + 1) * Tn (m + m + 1) =
+      a ^ (m + m) * (factS (m + m + 1) * (factS m * c (m + 1))) := fun m hm => by
+    have hm1 : m + 1 < p :=
+      Nat.lt_of_le_of_lt (Nat.le_trans (Nat.succ_le_of_lt hm) (Nat.le_add_right h h))
+        (by rw [hh, ← hq]; exact Nat.lt_succ_self (q + 1))
+    have hodd' : (-1 : Shell p) ^ (m + m + 1) = -1 := by
+      rw [Shell.pow_succ, neg_one_pow_even, Shell.one_mul]
+    rw [Tn_odd hp h2 hodd', Tn_even hp h2 c hc hm1, Shell.mul_zero, Shell.add_zero]
+  rw [hup, hcorr, Shell.sum_congr (q + 1) hanti, ← hh, hpair, Shell.sum_congr h hval]
+  exact Shell.add_comm _ _
+
+/-- 24:E5 at `a = 1`: `K A = 1 + V`, with `A = f(-1)` and `V = Σ_{m<h} (2m+1)!/(m+1)`. -/
+theorem product_at_one {q h : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hp : FRC.Nat.isPrime p)
+    (hodd : p % 2 = 1) (c : Nat → Shell p) (hc : ∀ j, j < p → factS j * c j = 1) :
+    (Shell.ofNat (K p) : Shell p) * fS (-1) =
+      1 + Shell.sumRange (fun m => factS (m + m + 1) * (factS m * c (m + 1))) h := by
+  have h1 := f_product hq hh hp hodd c hc (Shell.one_mul (1 : Shell p))
+  have hcong : ∀ m, m < h → (1 : Shell p) ^ (m + m) * (factS (m + m + 1) * (factS m * c (m + 1))) =
+      factS (m + m + 1) * (factS m * c (m + 1)) := fun m _ => by rw [Shell.one_pow, Shell.one_mul]
+  rw [Shell.sum_congr h hcong, fS_one] at h1
+  exact h1
+
+/-- 24:E7, the last clause: on a shell with `V ≠ -1` the left factorial does not vanish. -/
+theorem kurepa_of_V {q h : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hp : FRC.Nat.isPrime p)
+    (hodd : p % 2 = 1) (c : Nat → Shell p) (hc : ∀ j, j < p → factS j * c j = 1)
+    (hV : Shell.sumRange (fun m => factS (m + m + 1) * (factS m * c (m + 1))) h ≠ (-1 : Shell p)) :
+    (Shell.ofNat (K p) : Shell p) ≠ 0 := fun hK => by
+  have h1 := product_at_one hq hh hp hodd c hc
+  rw [hK, Shell.zero_mul] at h1
+  exact hV (Shell.eq_neg_of_add_eq_zero ((Shell.add_comm _ _).trans h1.symm))
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaBell.lean -/
+
+/-!
+# FrcCore.Theme.KurepaBell — the moments of the vector `P` are the Bell numbers (24-kurepa)
+
+The vector `P` of 24:E1 has the value `(-1)^i D i` at the residue `-(i + 1)`, for `i < p`. On an odd prime shell
+its moments are the Bell numbers: `Σ_x P(x) x^n = -B n` for `n < p` (`moments_bell`). So `B (p - 1) = K p + 1`
+(`bell_top`) and `Σ_{n<p} B n = K p` (`bell_sum`) on the shell. The Bell numbers are defined by the Bell triangle:
+each row starts with the last entry of the row before, and each further entry is the sum of its left neighbour and
+of the entry above that neighbour. The mixed moments `Σ_x P(x) x^a (x + 1)^k` obey the two rules of the triangle,
+by the equation `P(z - 1) = 1 + z P(z)` and by the vanishing of the power sums of the shell. No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+/-- A row of the Bell triangle, from the row before and from its own first entry. -/
+def rowStep (prev : Nat → Nat) (first : Nat) : Nat → Nat
+  | 0 => first
+  | k + 1 => rowStep prev first k + prev k
+
+/-- The Bell triangle: row `n`, entry `k`. -/
+def bellRow : Nat → Nat → Nat
+  | 0 => fun _ => 1
+  | n + 1 => rowStep (bellRow n) (bellRow n n)
+
+/-- The Bell number `B n`: the first entry of row `n` of the Bell triangle. -/
+def bell (n : Nat) : Nat := bellRow n 0
+
+theorem bell_values :
+    (bell 0, bell 1, bell 2, bell 3, bell 4, bell 5, bell 6, bell 7) = (1, 1, 2, 5, 15, 52, 203, 877) := rfl
+
+variable {p : Nat} [Pos p]
+
+/-- The residue `-(i + 1)`. -/
+def zP (i : Nat) : Shell p := -Shell.ofNat (i + 1)
+
+/-- The value of the vector `P` at the residue `-(i + 1)`: `(-1)^i D i` (24:E1). -/
+def aP (i : Nat) : Shell p := (-1 : Shell p) ^ i * DS i
+
+/-- The mixed moment `Σ_x P(x) x^a (x + 1)^k`. -/
+def Mm (a k : Nat) : Shell p := Shell.sumRange (fun i => aP i * (zP i ^ a * ((zP i : Shell p) + 1) ^ k)) p
+
+theorem zP_succ (i : Nat) : (zP (i + 1) : Shell p) + 1 = zP i := by
+  show -(Shell.ofNat (i + 1 + 1) : Shell p) + 1 = -Shell.ofNat (i + 1)
+  rw [← ofNat_add' (i + 1) 1, Shell.neg_add_rev, Shell.add_assoc]
+  show -(Shell.ofNat (i + 1) : Shell p) + (-(1 : Shell p) + 1) = -Shell.ofNat (i + 1)
+  rw [Shell.neg_add, Shell.add_zero]
+
+theorem aP_succ (i : Nat) : (aP (i + 1) : Shell p) = 1 + zP i * aP i := vector_down i
+
+theorem zP_period : (zP p : Shell p) = zP 0 := by
+  show -(Shell.ofNat (p + 1) : Shell p) = -Shell.ofNat 1
+  rw [Nat.add_comm p 1, ofNat_add_self']
+
+theorem aP_period {q : Nat} (hq : q + 2 = p) (hodd : p % 2 = 1) : (aP p : Shell p) = aP 0 := by
+  have e : (DS p : Shell p) = -1 := by
+    have ek : (DS p : Shell p) = DS (q + 1 + 1) := congrArg (fun k => (DS k : Shell p)) hq.symm
+    rw [ek]
+    exact derangement_self (q := q + 1) hq hodd
+  have e2 : (-1 : Shell p) ^ p * DS p = 1 := by
+    rw [e, neg_one_pow_odd hodd]
+    exact neg_one_sq
+  have e3 : (-1 : Shell p) ^ 0 * DS 0 = (1 : Shell p) := Shell.one_mul 1
+  exact e2.trans e3.symm
+
+theorem zP_last {q : Nat} (hq : q + 2 = p) : (zP (q + 1) : Shell p) = 0 := by
+  show -(Shell.ofNat (q + 2) : Shell p) = 0
+  rw [hq, ofNat_self, Shell.neg_zero]
+
+theorem ofNat_q {q : Nat} (hq : q + 2 = p) : (Shell.ofNat (q + 1) : Shell p) = -1 := by
+  have h := ofNat_pred (p := p)
+  rw [pred_eq hq] at h
+  exact h
+
+theorem zP_q {q : Nat} (hq : q + 2 = p) : (zP q : Shell p) = 1 := by
+  show -(Shell.ofNat (q + 1) : Shell p) = 1
+  rw [ofNat_q hq, Shell.neg_neg]
+
+theorem zP_ne_zero {q : Nat} (hq : q + 2 = p) {i : Nat} (hi : i < q + 1) : (zP i : Shell p) ≠ 0 := fun h => by
+  have h1 : (Shell.ofNat (i + 1) : Shell p) = 0 := by
+    have e : -(-(Shell.ofNat (i + 1) : Shell p)) = -0 := congrArg (fun x => -x) h
+    rw [Shell.neg_neg, Shell.neg_zero] at e
+    exact e
+  have hlt : i + 1 < p := by rw [← hq]; exact Nat.succ_lt_succ hi
+  exact Shell.Prime.ofNat_ne_zero (Nat.zero_lt_succ i) hlt h1
+
+theorem zP_ne_one {q : Nat} (hq : q + 2 = p) {i : Nat} (hi : i < q) : (zP i : Shell p) ≠ 1 := fun h => by
+  have h1 : (Shell.ofNat (i + 1 + 1) : Shell p) = 0 := by
+    rw [← ofNat_add' (i + 1) 1]
+    show (Shell.ofNat (i + 1) : Shell p) + 1 = 0
+    rw [← h]
+    exact Shell.add_neg _
+  have hlt : i + 1 + 1 < p := by rw [← hq]; exact Nat.succ_lt_succ (Nat.succ_lt_succ hi)
+  exact Shell.Prime.ofNat_ne_zero (Nat.zero_lt_succ (i + 1)) hlt h1
+
+/-! ### The two rules of the triangle -/
+
+/-- The first rule: `Σ P x^a (x+1)^(k+1) = Σ P x^(a+1) (x+1)^k + Σ P x^a (x+1)^k`. -/
+theorem Mm_step (a k : Nat) : (Mm a (k + 1) : Shell p) = Mm (a + 1) k + Mm a k := by
+  have hterm : ∀ i, i < p → (aP i : Shell p) * (zP i ^ a * ((zP i : Shell p) + 1) ^ (k + 1)) =
+      aP i * (zP i ^ (a + 1) * ((zP i : Shell p) + 1) ^ k) + aP i * (zP i ^ a * ((zP i : Shell p) + 1) ^ k) := fun i _ => by
+    rw [Shell.pow_succ ((zP i : Shell p) + 1) k, Shell.pow_succ (zP i) a, Shell.left_distrib (((zP i : Shell p) + 1) ^ k) (zP i) 1,
+      Shell.mul_one, Shell.left_distrib (zP i ^ a), Shell.left_distrib (aP i),
+      Shell.mul_comm (((zP i : Shell p) + 1) ^ k) (zP i), ← Shell.mul_assoc (zP i ^ a) (zP i) (((zP i : Shell p) + 1) ^ k)]
+  exact (Shell.sum_congr p hterm).trans
+    (Shell.sum_add (fun i => (aP i : Shell p) * (zP i ^ (a + 1) * ((zP i : Shell p) + 1) ^ k))
+      (fun i => (aP i : Shell p) * (zP i ^ a * ((zP i : Shell p) + 1) ^ k)) p)
+
+theorem sum_shift (g : Nat → Shell p) (n : Nat) (h : g n = g 0) :
+    Shell.sumRange (fun i => g (i + 1)) n = Shell.sumRange g n := by
+  have e1 : Shell.sumRange g (n + 1) = g 0 + Shell.sumRange (fun i => g (i + 1)) n := Shell.sumRange_succ' g n
+  have e2 : Shell.sumRange g (n + 1) = Shell.sumRange g n + g n := rfl
+  have e3 : Shell.sumRange (fun i => g (i + 1)) n + g 0 = Shell.sumRange g n + g 0 := by
+    rw [Shell.add_comm (Shell.sumRange (fun i => g (i + 1)) n) (g 0), ← e1, e2, h]
+  exact Shell.add_right_cancel e3
+
+/-- The power sums of the shell: `Σ_x x^n = 0` for `n ≤ p - 2`. -/
+theorem zP_pow_sum {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) {n : Nat} (hn : n < q + 1) :
+    Shell.sumRange (fun i => (zP i : Shell p) ^ n) p = 0 := by
+  cases n with
+  | zero =>
+    have h1 : ∀ i, i < p → (zP i : Shell p) ^ 0 = 1 := fun i _ => Shell.pow_zero _
+    rw [Shell.sum_congr p h1, sum_one]
+    exact ofNat_self
+  | succ m =>
+    have e1 : Shell.sumRange (fun i => (zP i : Shell p) ^ (m + 1)) p =
+        Shell.sumRange (fun i => (zP i : Shell p) ^ (m + 1)) (q + 1) + (zP (q + 1) : Shell p) ^ (m + 1) :=
+      congrArg (Shell.sumRange (fun i => (zP i : Shell p) ^ (m + 1))) hq.symm
+    have hterm : ∀ i, i < q + 1 → (zP i : Shell p) ^ (m + 1) =
+        (-1 : Shell p) ^ (m + 1) * (Shell.Prime.nonzero i : Shell p) ^ (m + 1) := fun i _ =>
+      (congrArg (fun x : Shell p => x ^ (m + 1)) (Shell.neg_one_mul (Shell.Prime.nonzero i)).symm).trans
+        (Shell.mul_pow (-1) (Shell.Prime.nonzero i) (m + 1))
+    have hz : Shell.sumRange (fun j => (Shell.Prime.nonzero j : Shell p) ^ (m + 1)) (q + 1) = 0 := by
+      have hlt : m + 1 < p - 1 := by rw [pred_eq hq]; exact hn
+      have h := pow_sum_zero hp (Nat.zero_lt_succ m) hlt
+      rw [pred_eq hq] at h
+      exact h
+    rw [e1, Shell.sum_congr (q + 1) hterm, Shell.sum_mul_left, hz, Shell.mul_zero, zP_last hq, Shell.pow_succ,
+      Shell.mul_zero, Shell.add_zero]
+
+/-- The second rule: `Σ P x^(n+1) = Σ P (x+1)^n` for `n ≤ p - 2`, by `P(z - 1) = 1 + z P(z)`. -/
+theorem Mm_shift {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) {n : Nat}
+    (hn : n < q + 1) : (Mm (n + 1) 0 : Shell p) = Mm 0 n := by
+  have hstep : ∀ i, i < p → (aP (i + 1) : Shell p) * ((zP (i + 1) : Shell p) + 1) ^ n =
+      zP i ^ n + aP i * (zP i ^ (n + 1) * ((zP i : Shell p) + 1) ^ 0) := fun i _ => by
+    rw [zP_succ i, aP_succ i, Shell.right_distrib, Shell.one_mul, Shell.pow_zero, Shell.mul_one, Shell.pow_succ,
+      Shell.mul_comm (zP i) (aP i), Shell.mul_assoc (aP i) (zP i) (zP i ^ n), Shell.mul_comm (zP i) (zP i ^ n)]
+  have hper : (aP p : Shell p) * ((zP p : Shell p) + 1) ^ n = aP 0 * ((zP 0 : Shell p) + 1) ^ n := by
+    rw [aP_period hq hodd, zP_period]
+  have hshift : Shell.sumRange (fun i => (aP (i + 1) : Shell p) * ((zP (i + 1) : Shell p) + 1) ^ n) p =
+      Shell.sumRange (fun i => (aP i : Shell p) * ((zP i : Shell p) + 1) ^ n) p :=
+    sum_shift (fun i => (aP i : Shell p) * ((zP i : Shell p) + 1) ^ n) p hper
+  have h0 : ∀ i, i < p → (aP i : Shell p) * ((zP i : Shell p) + 1) ^ n =
+      aP i * ((zP i : Shell p) ^ 0 * ((zP i : Shell p) + 1) ^ n) := fun i _ => by
+    rw [Shell.pow_zero, Shell.one_mul]
+  rw [Shell.sum_congr p hstep, Shell.sum_add, zP_pow_sum hq hp hn, Shell.zero_add, Shell.sum_congr p h0] at hshift
+  exact hshift
+
+/-! ### The first moment -/
+
+/-- `D n = n! Σ_{j ≤ n} (-1)^j / j!` on the shell, for `n < p`. -/
+theorem DS_exp (c : Nat → Shell p) (hc : ∀ j, j < p → factS j * c j = 1) :
+    ∀ n, n < p → (DS n : Shell p) = factS n * Shell.sumRange (fun j => c j * (-1 : Shell p) ^ j) (n + 1)
+  | 0, _ => by
+    show (1 : Shell p) = 1 * (0 + c 0 * 1)
+    rw [Shell.zero_add, Shell.mul_one, Shell.one_mul]
+    exact (c_zero c hc).symm
+  | n + 1, h => by
+    have ih := DS_exp c hc n (Nat.lt_of_succ_lt h)
+    have hc1 : (Shell.ofNat (n + 1) : Shell p) * factS n * c (n + 1) = 1 := hc (n + 1) h
+    show Shell.ofNat (n + 1) * DS n + (-1 : Shell p) ^ (n + 1) =
+      Shell.ofNat (n + 1) * factS n *
+        (Shell.sumRange (fun j => c j * (-1 : Shell p) ^ j) (n + 1) + c (n + 1) * (-1 : Shell p) ^ (n + 1))
+    rw [ih, ← Shell.mul_assoc (Shell.ofNat (n + 1)) (factS n), Shell.left_distrib,
+      ← Shell.mul_assoc (Shell.ofNat (n + 1) * factS n) (c (n + 1)), hc1, Shell.one_mul]
+
+/-- The sum of the vector `P` over the shell is `-1`. -/
+theorem Mm_zero {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    (Mm 0 0 : Shell p) = -1 := by
+  obtain ⟨c, hc⟩ := exists_inv_fact hq hp hodd
+  have hs : (-1 : Shell p) * -1 = 1 := neg_one_sq
+  have hup := upper_sum hq hp hodd c hc hs (1 : Shell p)
+  have ez : - -(1 : Shell p) + -1 = 0 := by rw [Shell.neg_neg]; exact Shell.add_neg 1
+  rw [ez, exp_zero c hc] at hup
+  have hterm : ∀ a, a < p →
+      (factS a * (-1 : Shell p) ^ a) * -Shell.sumRange (fun j => c j * (-1 : Shell p) ^ j) (a + 1) =
+      -(aP a * (zP a ^ 0 * ((zP a : Shell p) + 1) ^ 0)) := fun a ha => by
+    have e : (aP a : Shell p) * (zP a ^ 0 * ((zP a : Shell p) + 1) ^ 0) = (-1 : Shell p) ^ a * DS a := by
+      show (-1 : Shell p) ^ a * DS a * (1 * 1) = (-1 : Shell p) ^ a * DS a
+      rw [Shell.mul_one, Shell.mul_one]
+    rw [e, DS_exp c hc a ha, ← Shell.mul_neg (factS a * (-1 : Shell p) ^ a), Shell.mul_assoc (factS a),
+      Shell.mul_left_comm ((-1 : Shell p) ^ a) (factS a)]
+  rw [Shell.sum_congr p hterm, Shell.sum_neg] at hup
+  exact (Shell.neg_neg (Mm 0 0)).symm.trans (congrArg (fun x => -x) hup)
+
+theorem aP_sum {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    Shell.sumRange (fun i => (aP i : Shell p)) p = -1 := by
+  have h := Mm_zero hq hp hodd
+  have h1 : ∀ i, i < p → (aP i : Shell p) * ((zP i : Shell p) ^ 0 * ((zP i : Shell p) + 1) ^ 0) = aP i := fun i _ => by
+    show (aP i : Shell p) * (1 * 1) = aP i
+    rw [Shell.mul_one, Shell.mul_one]
+  exact (Shell.sum_congr p h1).symm.trans h
+
+/-! ### The moments -/
+
+theorem bell_level_step {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) {n : Nat}
+    (hn : n + 1 < p) (ih : ∀ k a, a + k = n → (Mm a k : Shell p) = -Shell.ofNat (bellRow n k)) :
+    ∀ k a, a + k = n + 1 → (Mm a k : Shell p) = -Shell.ofNat (bellRow (n + 1) k)
+  | 0, a, h => by
+    have h' : a = n + 1 := h
+    subst h'
+    have hn2 : n + 1 < q + 2 := by rw [hq]; exact hn
+    have hn' : n < q + 1 := Nat.le_of_lt_succ hn2
+    exact (Mm_shift hq hp hodd hn').trans (ih n 0 (Nat.zero_add n))
+  | k + 1, a, h => by
+    have hk : a + k = n := Nat.succ.inj h
+    have h1 : a + 1 + k = n + 1 := by rw [Nat.add_right_comm a 1 k]; exact congrArg Nat.succ hk
+    have e1 := bell_level_step hq hp hodd hn ih k (a + 1) h1
+    have e2 := ih k a hk
+    have e3 : (Mm a (k + 1) : Shell p) = -(Shell.ofNat (bellRow (n + 1) k + bellRow n k)) := by
+      rw [Mm_step a k, e1, e2, ← Shell.neg_add_rev, ofNat_add']
+    exact e3
+
+theorem bell_moments {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    ∀ n, n < p → ∀ k a, a + k = n → (Mm a k : Shell p) = -Shell.ofNat (bellRow n k)
+  | 0, _ => fun k a h => by
+    cases k with
+    | zero =>
+      cases a with
+      | zero => exact Mm_zero hq hp hodd
+      | succ b => exact absurd h (Nat.succ_ne_zero b)
+    | succ k => exact absurd h (Nat.succ_ne_zero (a + k))
+  | n + 1, hn => bell_level_step hq hp hodd hn (bell_moments hq hp hodd n (Nat.lt_of_succ_lt hn))
+
+/-- 24:E2: on an odd prime shell the moments of the vector `P` are the Bell numbers, `Σ_x P(x) x^n = -B n` for
+`n < p`. The sum runs over the residues `x = -(i + 1)`, `i < p`, where `P(x) = (-1)^i D i`, and `0^0 = 1`. -/
+theorem moments_bell {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) {n : Nat}
+    (hn : n < p) : Shell.sumRange (fun i => (aP i : Shell p) * zP i ^ n) p = -Shell.ofNat (bell n) := by
+  have h := bell_moments hq hp hodd n hn 0 n (Nat.add_zero n)
+  have h1 : ∀ i, i < p → (aP i : Shell p) * zP i ^ n =
+      aP i * ((zP i : Shell p) ^ n * ((zP i : Shell p) + 1) ^ 0) := fun i _ => by
+    show (aP i : Shell p) * zP i ^ n = aP i * (zP i ^ n * 1)
+    rw [Shell.mul_one]
+  exact (Shell.sum_congr p h1).trans h
+
+/-! ### The two consequences -/
+
+theorem eq_add_of_neg_add {B Kk : Shell p} (h : -B + Kk = -1) : B = Kk + 1 := by
+  have h2 : B + -Kk = 1 := by
+    have e : -(-B + Kk) = -(-1 : Shell p) := congrArg (fun x => -x) h
+    rw [Shell.neg_add_rev, Shell.neg_neg, Shell.neg_neg] at e
+    exact e
+  calc B = B + (-Kk + Kk) := by rw [Shell.neg_add, Shell.add_zero]
+    _ = (B + -Kk) + Kk := (Shell.add_assoc _ _ _).symm
+    _ = Kk + 1 := by rw [h2]; exact Shell.add_comm 1 Kk
+
+/-- 24:E2, the first consequence: `B (p - 1) = K p + 1` on the shell. -/
+theorem bell_top {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    (Shell.ofNat (bell (q + 1)) : Shell p) = Shell.ofNat (K p) + 1 := by
+  have hlt : q + 1 < p := by rw [← hq]; exact Nat.lt_succ_self (q + 1)
+  have hM := moments_bell hq hp hodd hlt
+  have e : Shell.sumRange (fun i => (aP i : Shell p) * zP i ^ (q + 1)) p =
+      Shell.sumRange (fun i => (aP i : Shell p) * zP i ^ (q + 1)) (q + 1) +
+      aP (q + 1) * (zP (q + 1) : Shell p) ^ (q + 1) :=
+    congrArg (Shell.sumRange (fun i => (aP i : Shell p) * zP i ^ (q + 1))) hq.symm
+  have h1 : ∀ i, i < q + 1 → (aP i : Shell p) * zP i ^ (q + 1) = aP i := fun i hi => by
+    have hf := Shell.Prime.fermat hp (zP_ne_zero hq hi)
+    rw [pred_eq hq] at hf
+    rw [hf, Shell.mul_one]
+  have hS : Shell.sumRange (fun i => (aP i : Shell p)) (q + 1) + aP (q + 1) = -1 :=
+    (congrArg (Shell.sumRange (fun i => (aP i : Shell p))) hq).trans (aP_sum hq hp hodd)
+  have hK : (aP (q + 1) : Shell p) = Shell.ofNat (K p) := by
+    show (-1 : Shell p) ^ (q + 1) * DS (q + 1) = Shell.ofNat (K p)
+    rw [Shell.pow_succ, neg_one_pow_q hq hodd, neg_one_sq, Shell.one_mul]
+    exact (left_factorial_is_derangement (q := q + 1) hq hodd).symm
+  rw [e, Shell.sum_congr (q + 1) h1, zP_last hq, Shell.pow_succ, Shell.mul_zero, Shell.mul_zero,
+    Shell.add_zero] at hM
+  rw [hM, hK] at hS
+  exact eq_add_of_neg_add hS
+
+theorem pow_p_of_ne {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) {z : Shell p} (hz : z ≠ 0) :
+    z ^ p = z := by
+  have h := Shell.Prime.fermat hp hz
+  rw [pred_eq hq] at h
+  have e : z ^ p = z ^ (q + 1) * z := congrArg (fun n => z ^ n) hq.symm
+  rw [e, h, Shell.one_mul]
+
+theorem zero_pow_p {q : Nat} (hq : q + 2 = p) : (0 : Shell p) ^ p = 0 := by
+  have e : (0 : Shell p) ^ p = 0 ^ (q + 1) * 0 := congrArg (fun n => (0 : Shell p) ^ n) hq.symm
+  rw [e, Shell.mul_zero]
+
+/-- `Σ_{n<p} z^n = 1` for a residue `z ≠ 1` of a prime shell. -/
+theorem geom_one (hp : FRC.Nat.isPrime p) {z : Shell p} (hz1 : z ≠ 1) (hzp : z ^ p = z) :
+    Shell.sumRange (fun n => z ^ n) p = 1 := by
+  have h := Shell.geom_sum_mul z p
+  rw [hzp] at h
+  have hne : z + -1 ≠ 0 := fun e => hz1 (Shell.Prime.eq_of_sub_eq_zero e)
+  exact Shell.Prime.mul_left_cancel hp hne
+    (by rw [Shell.mul_one, Shell.mul_comm (z + -1) (Shell.sumRange (fun n => z ^ n) p)]; exact h)
+
+theorem bell_sum_alg {S0 x y T Kk : Shell p} (h1 : -T = S0 + y) (h2 : S0 + x + y = -1) (h3 : x = Kk + -1) :
+    T = Kk := by
+  have e1 : S0 + y = -1 + -x := by
+    calc S0 + y = (S0 + y) + (x + -x) := by rw [Shell.add_neg, Shell.add_zero]
+      _ = (S0 + x) + (y + -x) := Shell.add_add_add_comm S0 y x (-x)
+      _ = (S0 + x + y) + -x := (Shell.add_assoc (S0 + x) y (-x)).symm
+      _ = -1 + -x := by rw [h2]
+  have e2 : -1 + -x = -Kk := by
+    rw [h3, Shell.neg_add_rev, Shell.neg_neg, Shell.add_left_comm (-1) (-Kk) 1, Shell.neg_add, Shell.add_zero]
+  have e4 : -(-T) = -(-Kk) := congrArg (fun z => -z) (h1.trans (e1.trans e2))
+  rw [Shell.neg_neg, Shell.neg_neg] at e4
+  exact e4
+
+/-- 24:E2, the second consequence: `Σ_{n<p} B n = K p` on the shell. -/
+theorem bell_sum {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    Shell.sumRange (fun n => (Shell.ofNat (bell n) : Shell p)) p = Shell.ofNat (K p) := by
+  have hA : Shell.sumRange (fun n => Shell.sumRange (fun i => (aP i : Shell p) * zP i ^ n) p) p =
+      -Shell.sumRange (fun n => (Shell.ofNat (bell n) : Shell p)) p := by
+    rw [Shell.sum_congr p (fun n hn => moments_bell hq hp hodd hn), Shell.sum_neg]
+  have hsw : Shell.sumRange (fun n => Shell.sumRange (fun i => (aP i : Shell p) * zP i ^ n) p) p =
+      Shell.sumRange (fun i => Shell.sumRange (fun n => (aP i : Shell p) * zP i ^ n) p) p :=
+    sum_swap (fun n i => (aP i : Shell p) * zP i ^ n) p p
+  have hB : Shell.sumRange (fun i => Shell.sumRange (fun n => (aP i : Shell p) * zP i ^ n) p) p =
+      Shell.sumRange (fun i => (aP i : Shell p) * Shell.sumRange (fun n => (zP i : Shell p) ^ n) p) p :=
+    Shell.sum_congr p (fun i _ => Shell.sum_mul_left (fun n => (zP i : Shell p) ^ n) (aP i) p)
+  have e : Shell.sumRange (fun i => (aP i : Shell p) * Shell.sumRange (fun n => (zP i : Shell p) ^ n) p) p =
+      Shell.sumRange (fun i => (aP i : Shell p) * Shell.sumRange (fun n => (zP i : Shell p) ^ n) p) q +
+      aP q * Shell.sumRange (fun n => (zP q : Shell p) ^ n) p +
+      aP (q + 1) * Shell.sumRange (fun n => (zP (q + 1) : Shell p) ^ n) p :=
+    congrArg (Shell.sumRange (fun i => (aP i : Shell p) * Shell.sumRange (fun n => (zP i : Shell p) ^ n) p))
+      hq.symm
+  have h1 : ∀ i, i < q → (aP i : Shell p) * Shell.sumRange (fun n => (zP i : Shell p) ^ n) p = aP i :=
+    fun i hi => by
+      rw [geom_one hp (zP_ne_one hq hi) (pow_p_of_ne hq hp (zP_ne_zero hq (Nat.lt_succ_of_lt hi))),
+        Shell.mul_one]
+  have h2 : Shell.sumRange (fun n => (zP q : Shell p) ^ n) p = 0 := by
+    have h1' : ∀ n, n < p → (zP q : Shell p) ^ n = 1 := fun n _ => by rw [zP_q hq, Shell.one_pow]
+    rw [Shell.sum_congr p h1', sum_one]
+    exact ofNat_self
+  have h3 : Shell.sumRange (fun n => (zP (q + 1) : Shell p) ^ n) p = 1 := by
+    rw [zP_last hq]
+    exact geom_one hp (fun h => Shell.Prime.one_ne_zero hp h.symm) (zero_pow_p hq)
+  have hG : Shell.sumRange (fun i => (aP i : Shell p) * Shell.sumRange (fun n => (zP i : Shell p) ^ n) p) p =
+      Shell.sumRange (fun i => (aP i : Shell p)) q + aP (q + 1) := by
+    rw [e, Shell.sum_congr q h1, h2, h3, Shell.mul_zero, Shell.add_zero, Shell.mul_one]
+  have hS : Shell.sumRange (fun i => (aP i : Shell p)) q + aP q + aP (q + 1) = -1 :=
+    (congrArg (Shell.sumRange (fun i => (aP i : Shell p))) hq).trans (aP_sum hq hp hodd)
+  have hq1 : (aP q : Shell p) = Shell.ofNat (K p) + -1 := by
+    have hK : (Shell.ofNat (K p) : Shell p) = DS (q + 1) := left_factorial_is_derangement (q := q + 1) hq hodd
+    have hD : (DS (q + 1) : Shell p) = Shell.ofNat (q + 1) * DS q + (-1 : Shell p) ^ (q + 1) := rfl
+    show (-1 : Shell p) ^ q * DS q = Shell.ofNat (K p) + -1
+    rw [hK, hD, ofNat_q hq, Shell.pow_succ, neg_one_pow_q hq hodd, neg_one_sq, Shell.neg_one_mul, Shell.add_assoc,
+      Shell.add_neg, Shell.add_zero]
+  exact bell_sum_alg (hA.symm.trans (hsw.trans (hB.trans hG))) hS hq1
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaDecomp.lean -/
+
+/-!
+# FrcCore.Theme.KurepaDecomp — the decomposition `K = U + u V` and its mirror (24-kurepa)
+
+On an odd prime shell `p = 2h + 1` put `u = h!`. Wilson's reflection pairs the term `k!` of the left factorial with
+the term `(p - 1 - k)! = -(-1)^k / k!`, so `K = Σ_{k<h} G_k(k!) + u` with `G_k(x) = x - (-1)^k / x` (`pair_sum`).
+For `j + r + 1 = h` the factorial `r!` is `u d_j`, where `d_0 = -2` and `(2j + 3) d_(j+1) = -2 d_j` (`fact_d`), and
+`G_r(u d_j) = u G_j(d_j)` (`pair_term`). So `K = U + u V` for every split `c + m = h`, with
+`U = Σ_{k<c} G_k(k!)` and `V = 1 + Σ_{j<m} G_j(d_j)` (`mirror_decomposition`, `mirror`). Neither `U` nor `V`
+contains `u`: the recurrence of `d` does not. The mirror `U - u V` vanishes on the shells of 103 and of 181 states
+(`mirror_103`, `mirror_181`), by a computation of the kernel. No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+variable {p : Nat} [Pos p]
+
+theorem sum_reflect (A B : Nat → Shell p) : ∀ m, (∀ j t, j + t + 1 = m → A t = B j) →
+    Shell.sumRange A m = Shell.sumRange B m
+  | 0, _ => rfl
+  | m + 1, h => by
+    have e1 : Shell.sumRange A (m + 1) = A 0 + Shell.sumRange (fun t => A (t + 1)) m := Shell.sumRange_succ' A m
+    have ih : Shell.sumRange (fun t => A (t + 1)) m = Shell.sumRange B m :=
+      sum_reflect (fun t => A (t + 1)) B m (fun j t hjt => h j (t + 1) (congrArg Nat.succ hjt))
+    have e0 : A 0 = B m := h m 0 rfl
+    show Shell.sumRange A (m + 1) = Shell.sumRange B m + B m
+    rw [e1, ih, e0]
+    exact Shell.add_comm _ _
+
+omit [Pos p] in
+theorem h_lt {q h : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) : h < p := by
+  have h1 : h ≤ q + 1 := by rw [← hh]; exact Nat.le_add_right h h
+  rw [← hq]
+  exact Nat.lt_succ_of_le h1
+
+theorem two_half {q x : Nat} (hq : q + 2 = p) (hx : x + x = q + 1) :
+    (Shell.ofNat x : Shell p) * -(1 + 1) = 1 := by
+  rw [← Shell.mul_neg, Shell.left_distrib, Shell.mul_one, ofNat_add' x x, hx, ofNat_q hq, Shell.neg_neg]
+
+/-- Wilson's reflection folds the left factorial onto the first half: `K = Σ_{k<h} (k! - (-1)^k / k!) + h!`. -/
+theorem pair_sum {q a : Nat} (hq : q + 2 = p) (hh : (a + 1) + (a + 1) = q + 1) (hp : FRC.Nat.isPrime p)
+    (hodd : p % 2 = 1) (c : Nat → Shell p) (hc : ∀ j, j < p → factS j * c j = 1) :
+    (Shell.ofNat (K p) : Shell p) =
+      Shell.sumRange (fun k => factS k + -(c k * (-1 : Shell p) ^ k)) (a + 1) + factS (a + 1) := by
+  have hvz : ∀ j m, j + m = q + 1 → (factS m : Shell p) = -(c j * (-1 : Shell p) ^ j) := fun j m h => by
+    have e := refl_term hq hp hodd c hc (Shell.one_mul (1 : Shell p)) h
+    rw [e, Shell.neg_neg, Shell.one_pow, Shell.mul_one]
+  have ham : a + (a + 1 + 1) = q + 1 := (congrArg Nat.succ (Nat.succ_add a a)).symm.trans hh
+  have hpp : (a + 1) + (a + 1 + 1) = p := (congrArg Nat.succ hh).trans hq
+  have e1 : (Shell.ofNat (K p) : Shell p) =
+      Shell.sumRange (fun k => (factS k : Shell p)) ((a + 1) + (a + 1 + 1)) := by
+    rw [hpp, KS_sum, KS_eq]
+  have e2 : Shell.sumRange (fun k => (factS k : Shell p)) ((a + 1) + (a + 1 + 1)) =
+      Shell.sumRange (fun k => (factS k : Shell p)) (a + 1) +
+      Shell.sumRange (fun t => (factS (a + 1 + t) : Shell p)) (a + 1 + 1) :=
+    Shell.sum_split (fun k => (factS k : Shell p)) (a + 1) (a + 1 + 1)
+  have e3 : Shell.sumRange (fun t => (factS (a + 1 + t) : Shell p)) (a + 1 + 1) =
+      factS (a + 1) + Shell.sumRange (fun t => (factS (a + 1 + (t + 1)) : Shell p)) (a + 1) :=
+    Shell.sumRange_succ' (fun t => (factS (a + 1 + t) : Shell p)) (a + 1)
+  have e4 : ∀ t, t < a + 1 → (factS (a + 1 + (t + 1)) : Shell p) = factS (a + 1 + 1 + t) := fun t _ =>
+    congrArg (fun n => (factS n : Shell p)) (Nat.succ_add (a + 1) t).symm
+  have e5 : Shell.sumRange (fun k => (factS (a + 1 + 1 + k) : Shell p)) (a + 1) =
+      -Shell.sumRange (fun j => c j * (-1 : Shell p) ^ j) (a + 1) :=
+    tail_prefix (fun m => (factS m : Shell p)) (fun j => c j * (-1 : Shell p) ^ j) hvz a (a + 1 + 1) ham
+  have e6 : Shell.sumRange (fun k => factS k + -(c k * (-1 : Shell p) ^ k)) (a + 1) =
+      Shell.sumRange (fun k => (factS k : Shell p)) (a + 1) +
+      -Shell.sumRange (fun j => c j * (-1 : Shell p) ^ j) (a + 1) :=
+    (Shell.sum_add (fun k => (factS k : Shell p)) (fun k => -(c k * (-1 : Shell p) ^ k)) (a + 1)).trans
+      (congrArg (fun x => Shell.sumRange (fun k => (factS k : Shell p)) (a + 1) + x)
+        (Shell.sum_neg (fun j => c j * (-1 : Shell p) ^ j) (a + 1)))
+  rw [e1, e2, e3, Shell.sum_congr (a + 1) e4, e5, e6,
+    Shell.add_assoc (Shell.sumRange (fun k => (factS k : Shell p)) (a + 1)),
+    Shell.add_comm (factS (a + 1))]
+
+/-- The factorials below the half factorial: `r! = h! d_j` for `j + r + 1 = h`. -/
+theorem fact_d {q h : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1)
+    (d : Nat → Shell p) (hd0 : d 0 = -(1 + 1))
+    (hd : ∀ j, j + 2 ≤ h → Shell.ofNat (j + j + 3) * d (j + 1) = -((1 + 1) * d j)) :
+    ∀ j r, j + r + 1 = h → (factS r : Shell p) = factS h * d j
+  | 0, r, hjr => by
+    have hr : r + 1 = h := (congrArg Nat.succ (Nat.zero_add r)).symm.trans hjr
+    subst hr
+    rw [hd0]
+    show (factS r : Shell p) = Shell.ofNat (r + 1) * factS r * -(1 + 1)
+    rw [Shell.mul_assoc, Shell.mul_comm (factS r), ← Shell.mul_assoc, two_half hq hh, Shell.one_mul]
+  | j + 1, r, hjr => by
+    have hjr' : j + (r + 1) + 1 = h := (congrArg (fun x => x + 1) (Nat.add_right_comm j 1 r)).symm.trans hjr
+    have ih : (Shell.ofNat (r + 1) : Shell p) * factS r = factS h * d j :=
+      fact_d hq hh hp hodd d hd0 hd j (r + 1) hjr'
+    have hj2 : j + 2 ≤ h := Nat.le.intro ((Nat.add_right_comm (j + 1) 1 r).trans hjr)
+    have hrec := hd j hj2
+    have hJR : (Shell.ofNat (j + 1) : Shell p) + Shell.ofNat (r + 1) = Shell.ofNat h := by
+      rw [ofNat_add' (j + 1) (r + 1)]
+      exact congrArg (fun n => (Shell.ofNat n : Shell p)) hjr
+    have hHH : (Shell.ofNat h : Shell p) + Shell.ofNat h = -1 := by
+      rw [ofNat_add' h h, hh]
+      exact ofNat_q hq
+    have hN : (Shell.ofNat (j + j + 3) : Shell p) = Shell.ofNat (j + 1) + Shell.ofNat (j + 1) + 1 := by
+      show (Shell.ofNat (j + j + 3) : Shell p) = Shell.ofNat (j + 1) + Shell.ofNat (j + 1) + Shell.ofNat 1
+      rw [ofNat_add' (j + 1) (j + 1), ofNat_add' ((j + 1) + (j + 1)) 1]
+      exact congrArg (fun n => (Shell.ofNat n : Shell p)) (congrArg (fun x => x + 2) (Nat.succ_add j j)).symm
+    have esum : (Shell.ofNat (j + 1) : Shell p) + Shell.ofNat (j + 1) + 1 +
+        (Shell.ofNat (r + 1) + Shell.ofNat (r + 1)) = 0 := by
+      rw [Shell.add_assoc ((Shell.ofNat (j + 1) : Shell p) + Shell.ofNat (j + 1)) 1,
+        Shell.add_comm 1 ((Shell.ofNat (r + 1) : Shell p) + Shell.ofNat (r + 1)),
+        ← Shell.add_assoc ((Shell.ofNat (j + 1) : Shell p) + Shell.ofNat (j + 1)),
+        Shell.add_add_add_comm (Shell.ofNat (j + 1) : Shell p) (Shell.ofNat (j + 1)), hJR, hHH]
+      exact Shell.neg_add 1
+    have hN3 : (Shell.ofNat (j + j + 3) : Shell p) = -((1 + 1) * Shell.ofNat (r + 1)) := by
+      apply Shell.eq_neg_of_add_eq_zero
+      rw [hN, Shell.right_distrib 1 1 (Shell.ofNat (r + 1) : Shell p), Shell.one_mul]
+      exact esum
+    have hR : (Shell.ofNat (r + 1) : Shell p) ≠ 0 :=
+      Shell.Prime.ofNat_ne_zero (Nat.zero_lt_succ r)
+        (Nat.lt_of_le_of_lt (Nat.le.intro ((Nat.add_comm (r + 1) (j + 1)).trans hjr)) (h_lt hq hh))
+    have h2 : (1 : Shell p) + 1 ≠ 0 := fun e =>
+      Shell.Prime.ofNat_ne_zero (Nat.zero_lt_succ 1) (two_lt hq hodd) ((ofNat_add' 1 1).symm.trans e)
+    have hN0 : (Shell.ofNat (j + j + 3) : Shell p) ≠ 0 := fun e => by
+      have e' : (1 + 1) * (Shell.ofNat (r + 1) : Shell p) = 0 := by
+        rw [← Shell.neg_neg ((1 + 1) * (Shell.ofNat (r + 1) : Shell p)), ← hN3, e, Shell.neg_zero]
+      exact Shell.Prime.mul_ne_zero hp h2 hR e'
+    apply Shell.Prime.mul_left_cancel hp hN0
+    rw [Shell.mul_left_comm (Shell.ofNat (j + j + 3)) (factS h) (d (j + 1)), hrec, hN3, ← Shell.neg_mul,
+      ← Shell.mul_neg, Shell.mul_assoc ((1 : Shell p) + 1) (Shell.ofNat (r + 1)) (factS r), ih,
+      Shell.mul_left_comm (factS h) ((1 : Shell p) + 1) (d j)]
+
+/-- One reflected pair: `G_r(r!) = h! G_j(d_j)` for `j + r + 1 = h`. -/
+theorem pair_term {q h m : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hp : FRC.Nat.isPrime p)
+    (hodd : p % 2 = 1) (c : Nat → Shell p) (hc : ∀ j, j < p → factS j * c j = 1)
+    (d : Nat → Shell p) (hd0 : d 0 = -(1 + 1))
+    (hd : ∀ j, j + 2 ≤ h → Shell.ofNat (j + j + 3) * d (j + 1) = -((1 + 1) * d j))
+    (e : Nat → Shell p) (he : ∀ j, j < m → d j * e j = 1) {j r : Nat} (hj : j < m) (hjr : j + r + 1 = h) :
+    (factS r : Shell p) + -(c r * (-1 : Shell p) ^ r) = factS h * (d j + -((-1 : Shell p) ^ j * e j)) := by
+  have hfd := fact_d hq hh hp hodd d hd0 hd j r hjr
+  have hr : r < p :=
+    Nat.lt_of_le_of_lt (Nat.le.intro (show r + (j + 1) = h from (congrArg Nat.succ (Nat.add_comm r j)).trans hjr)) (h_lt hq hh)
+  have hne : (factS r : Shell p) ≠ 0 := fun e0 => by
+    have h1 := hc r hr
+    rw [e0, Shell.zero_mul] at h1
+    exact Shell.Prime.one_ne_zero hp h1.symm
+  have hsq : (factS h : Shell p) * factS h = (-1) ^ (h + 1) := half_factorial_square hq hh hp hodd
+  have hsign : (-1 : Shell p) ^ (h + 1) * (-1 : Shell p) ^ j = (-1 : Shell p) ^ r := by
+    have eh : (-1 : Shell p) ^ h = (-1 : Shell p) ^ j * (-1 : Shell p) ^ r * -1 := by
+      rw [← hjr, Shell.pow_succ, Shell.pow_add]
+    rw [Shell.pow_succ, eh, Shell.mul_assoc ((-1 : Shell p) ^ j * (-1 : Shell p) ^ r) (-1) (-1), neg_one_sq,
+      Shell.mul_one, Shell.mul_comm ((-1 : Shell p) ^ j) ((-1 : Shell p) ^ r),
+      Shell.mul_assoc ((-1 : Shell p) ^ r) ((-1 : Shell p) ^ j) ((-1 : Shell p) ^ j), neg_one_pow_double,
+      Shell.mul_one]
+  have key : c r * (-1 : Shell p) ^ r = factS h * ((-1 : Shell p) ^ j * e j) := by
+    apply Shell.Prime.mul_left_cancel hp hne
+    rw [← Shell.mul_assoc (factS r) (c r), hc r hr, Shell.one_mul, hfd,
+      Shell.mul_mul_mul_comm (factS h) (d j) (factS h), hsq, Shell.mul_left_comm (d j), he j hj, Shell.mul_one,
+      hsign]
+  rw [key, hfd, Shell.mul_neg (factS h), ← Shell.left_distrib]
+
+/-- 24:F2: `K = U + u V` on an odd prime shell `p = 2h + 1`, for every split `c + m = h`, every sequence `c` of
+inverse factorials, every sequence `d` with `d 0 = -2` and `(2j + 3) d (j+1) = -2 d j`, and inverses `e` of `d`. -/
+theorem mirror_decomposition {q h cc m : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hcm : cc + m = h)
+    (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) (c : Nat → Shell p) (hc : ∀ j, j < p → factS j * c j = 1)
+    (d : Nat → Shell p) (hd0 : d 0 = -(1 + 1))
+    (hd : ∀ j, j + 2 ≤ h → Shell.ofNat (j + j + 3) * d (j + 1) = -((1 + 1) * d j))
+    (e : Nat → Shell p) (he : ∀ j, j < m → d j * e j = 1) :
+    (Shell.ofNat (K p) : Shell p) =
+      Shell.sumRange (fun k => factS k + -(c k * (-1 : Shell p) ^ k)) cc +
+      factS h * (1 + Shell.sumRange (fun j => d j + -((-1 : Shell p) ^ j * e j)) m) := by
+  cases h with
+  | zero => exact absurd hh.symm (Nat.succ_ne_zero q)
+  | succ a =>
+    have e1 := pair_sum hq hh hp hodd c hc
+    have e2 : Shell.sumRange (fun k => factS k + -(c k * (-1 : Shell p) ^ k)) (a + 1) =
+        Shell.sumRange (fun k => factS k + -(c k * (-1 : Shell p) ^ k)) cc +
+        Shell.sumRange (fun t => factS (cc + t) + -(c (cc + t) * (-1 : Shell p) ^ (cc + t))) m := by
+      have h0 := Shell.sum_split (fun k => factS k + -(c k * (-1 : Shell p) ^ k)) cc m
+      rw [hcm] at h0
+      exact h0
+    have e3 : Shell.sumRange (fun t => factS (cc + t) + -(c (cc + t) * (-1 : Shell p) ^ (cc + t))) m =
+        Shell.sumRange (fun j => factS (a + 1) * (d j + -((-1 : Shell p) ^ j * e j))) m :=
+      sum_reflect (fun t => factS (cc + t) + -(c (cc + t) * (-1 : Shell p) ^ (cc + t)))
+        (fun j => factS (a + 1) * (d j + -((-1 : Shell p) ^ j * e j))) m
+        (fun j t hjt => pair_term hq hh hp hodd c hc d hd0 hd e he
+          (Nat.le.intro ((Nat.add_right_comm j 1 t).trans hjt))
+          ((congrArg Nat.succ (Nat.add_left_comm j cc t)).trans ((congrArg (fun x => cc + x) hjt).trans hcm)))
+    have e4 : Shell.sumRange (fun j => factS (a + 1) * (d j + -((-1 : Shell p) ^ j * e j))) m =
+        factS (a + 1) * Shell.sumRange (fun j => d j + -((-1 : Shell p) ^ j * e j)) m :=
+      Shell.sum_mul_left (fun j => d j + -((-1 : Shell p) ^ j * e j)) (factS (a + 1)) m
+    rw [e1, e2, e3, e4, Shell.left_distrib (factS (a + 1)) 1, Shell.mul_one,
+      Shell.add_assoc (Shell.sumRange (fun k => factS k + -(c k * (-1 : Shell p) ^ k)) cc),
+      Shell.add_comm (factS (a + 1)) (factS (a + 1) * Shell.sumRange (fun j => d j + -((-1 : Shell p) ^ j * e j)) m)]
+
+/-! ### The sequences on a shell -/
+
+/-- The inverse of a nonzero residue of a prime shell, by Fermat's theorem. -/
+def inv (x : Shell p) : Shell p := x ^ (p - 2)
+
+theorem mul_inv {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) {x : Shell p} (hx : x ≠ 0) :
+    x * inv x = 1 := by
+  have h := Shell.Prime.fermat hp hx
+  rw [pred_eq hq] at h
+  have e : (inv x : Shell p) = x ^ q :=
+    congrArg (fun n => x ^ n) (by rw [← hq]; exact FRC.Nat.add_sub_cancel q 2)
+  rw [e, Shell.mul_comm x (x ^ q)]
+  exact h
+
+/-- The sequence `d`: `d 0 = -2`, `d (j+1) = -2 d j / (2j + 3)`. -/
+def dM : Nat → Shell p
+  | 0 => -(1 + 1)
+  | j + 1 => -((1 + 1) * dM j) * inv (Shell.ofNat (j + j + 3))
+
+/-- `U = Σ_{k<c} (k! - (-1)^k / k!)`. -/
+def UM (cc : Nat) : Shell p :=
+  Shell.sumRange (fun k => factS k + -(inv (factS k) * (-1 : Shell p) ^ k)) cc
+
+/-- `V = 1 + Σ_{j<m} (d_j - (-1)^j / d_j)`. -/
+def VM (m : Nat) : Shell p :=
+  1 + Shell.sumRange (fun j => dM j + -((-1 : Shell p) ^ j * inv (dM j))) m
+
+theorem factS_ne_zero {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) {r : Nat}
+    (hr : r < p) : (factS r : Shell p) ≠ 0 := fun e0 => by
+  obtain ⟨c, hc⟩ := exists_inv_fact hq hp hodd
+  have h1 := hc r hr
+  rw [e0, Shell.zero_mul] at h1
+  exact Shell.Prime.one_ne_zero hp h1.symm
+
+omit [Pos p] in
+theorem odd_lt {q h j : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hj : j + 2 ≤ h) : j + j + 3 < p := by
+  have e : (j + 2) + (j + 2) = j + j + 4 :=
+    congrArg (fun x => x + 2) ((Nat.succ_add (j + 1) j).trans (congrArg Nat.succ (Nat.succ_add j j)))
+  have h1 : j + j + 4 ≤ q + 1 := by rw [← e, ← hh]; exact Nat.add_le_add hj hj
+  rw [← hq]
+  exact Nat.lt_succ_of_le (Nat.le_of_lt h1)
+
+theorem dM_rec {q h : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hp : FRC.Nat.isPrime p) (j : Nat)
+    (hj : j + 2 ≤ h) : Shell.ofNat (j + j + 3) * (dM (j + 1) : Shell p) = -((1 + 1) * dM j) := by
+  have hN : (Shell.ofNat (j + j + 3) : Shell p) ≠ 0 :=
+    Shell.Prime.ofNat_ne_zero (Nat.zero_lt_succ (j + j + 2)) (odd_lt hq hh hj)
+  show Shell.ofNat (j + j + 3) * (-((1 + 1) * (dM j : Shell p)) * inv (Shell.ofNat (j + j + 3))) = -((1 + 1) * dM j)
+  rw [Shell.mul_left_comm, mul_inv hq hp hN, Shell.mul_one]
+
+/-- 24:F2: `K = U + u V` on an odd prime shell `p = 2h + 1`, for every split `c + m = h`. The residues `U` and `V`
+are defined with no reference to `u = h!`. -/
+theorem mirror {q h cc m : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hcm : cc + m = h)
+    (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    (Shell.ofNat (K p) : Shell p) = UM cc + factS h * VM m := by
+  have hc : ∀ j, j < p → (factS j : Shell p) * inv (factS j) = 1 := fun j hj =>
+    mul_inv hq hp (factS_ne_zero hq hp hodd hj)
+  have hd := dM_rec (p := p) hq hh hp
+  have he : ∀ j, j < m → (dM j : Shell p) * inv (dM j) = 1 := fun j hj => by
+    have hjh : j + 1 ≤ h := Nat.le_trans hj (Nat.le.intro ((Nat.add_comm m cc).trans hcm))
+    obtain ⟨r, hr⟩ := Nat.le.dest hjh
+    have hjr : j + r + 1 = h := (Nat.add_right_comm j r 1).trans hr
+    have hfd := fact_d hq hh hp hodd (dM : Nat → Shell p) rfl hd j r hjr
+    have hrp : r < p :=
+      Nat.lt_of_le_of_lt (Nat.le.intro (show r + (j + 1) = h from (congrArg Nat.succ (Nat.add_comm r j)).trans hjr)) (h_lt hq hh)
+    have hne : (dM j : Shell p) ≠ 0 := fun e0 => by
+      rw [e0, Shell.mul_zero] at hfd
+      exact factS_ne_zero hq hp hodd hrp hfd
+    exact mul_inv hq hp hne
+  exact mirror_decomposition hq hh hcm hp hodd (fun j => inv (factS j)) hc dM rfl hd (fun j => inv (dM j)) he
+
+/-! ### The mirror on two shells -/
+
+/-- 24:F2: the mirror `U - u V` vanishes on the shell of 103 states (`h = 51`, `c = 26`, `m = 25`). -/
+theorem mirror_103 : (UM 26 + -(factS 51 * VM 25) : Shell 103) = 0 := by decide +kernel
+
+/-- 24:F2: the mirror `U - u V` vanishes on the shell of 181 states (`h = 90`, `c = 45`, `m = 45`). -/
+theorem mirror_181 : (UM 45 + -(factS 90 * VM 45) : Shell 181) = 0 := by decide +kernel
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaPerm.lean -/
+
+/-!
+# FrcCore.Theme.KurepaPerm — the laws on `n` states and their counts, first stage (24-kurepa)
+
+The count of the laws with no fixed state has the recurrence `der (n + 2) = (n + 1) (der (n + 1) + der n)`. On
+every shell it is the residue `DS n` of the paper's alternating recurrence (`der_eq`), so the left factorial of an
+odd cardinality is the count `der (p - 1)` on the shell (24:D1). The laws on `n` states are enumerated by the
+insertion of the last state into a cycle. The enumeration is exact (second stage): every member is a law, every
+law is a member, no member occurs twice, and the laws number `n!` (`laws_exact`). The counts of the laws with no
+fixed state and of the single cycles are in `KurepaPermFix.lean` and `KurepaPermCycle.lean`. No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+/-- The number of laws on `n` states with no fixed state, by the recurrence of the count. -/
+def der : Nat → Nat
+  | 0 => 1
+  | 1 => 0
+  | n + 2 => (n + 1) * (der (n + 1) + der n)
+
+section shell
+
+variable {p : Nat} [Pos p]
+
+theorem der_alg (a x y s : Shell p) (h : x = a * y + s) : (a + 1) * x + s * -1 = a * x + a * y := by
+  have e : x + -s = a * y := by rw [h, Shell.add_assoc, Shell.add_neg, Shell.add_zero]
+  rw [Shell.right_distrib, Shell.one_mul, ← Shell.mul_neg, Shell.mul_one, Shell.add_assoc, e]
+
+/-- On every shell the count `der` satisfies the alternating recurrence `D (n+1) = (n+1) D n + (-1)^(n+1)`. -/
+theorem der_step : ∀ n, (Shell.ofNat (der (n + 1)) : Shell p) =
+    Shell.ofNat (n + 1) * Shell.ofNat (der n) + (-1 : Shell p) ^ (n + 1)
+  | 0 => by
+    show (0 : Shell p) = (1 : Shell p) * 1 + (-1 : Shell p) ^ (0 + 1)
+    rw [Shell.pow_succ, Shell.pow_zero, Shell.one_mul, Shell.one_mul, Shell.add_neg]
+  | n + 1 => by
+    have ih := der_step n
+    have e1 : (Shell.ofNat ((n + 1) * (der (n + 1) + der n)) : Shell p) =
+        Shell.ofNat (n + 1) * Shell.ofNat (der (n + 1)) + Shell.ofNat (n + 1) * Shell.ofNat (der n) := by
+      rw [← ofNat_mul', ← ofNat_add' (der (n + 1)) (der n), Shell.left_distrib]
+    have e2 : (Shell.ofNat (n + 1 + 1) : Shell p) = Shell.ofNat (n + 1) + 1 := (ofNat_add' (n + 1) 1).symm
+    show (Shell.ofNat ((n + 1) * (der (n + 1) + der n)) : Shell p) =
+      Shell.ofNat (n + 1 + 1) * Shell.ofNat (der (n + 1)) + (-1 : Shell p) ^ (n + 1 + 1)
+    rw [e1, e2, Shell.pow_succ]
+    exact (der_alg _ _ _ _ ih).symm
+
+/-- The count `der n` is the residue `DS n` on every shell. -/
+theorem der_eq : ∀ n, (Shell.ofNat (der n) : Shell p) = DS n
+  | 0 => rfl
+  | n + 1 => (der_step n).trans
+      (congrArg (fun z => Shell.ofNat (n + 1) * z + (-1 : Shell p) ^ (n + 1)) (der_eq n))
+
+/-- 24:D1 in the count: on an odd cardinality `p = q + 1`, `K p ≡ der q (mod p)`. -/
+theorem left_factorial_count {q : Nat} (hq : q + 1 = p) (hodd : p % 2 = 1) : K p % p = der q % p :=
+  Shell.val_injective ((left_factorial_is_derangement hq hodd).trans (der_eq q).symm)
+
+end shell
+
+/-! ### Lists of values -/
+
+/-- The value of a law at the state `i`: the `i`-th entry of the list, and `0` beyond its end. Lean's own
+`List.getD` depends on `propext`, so the module reads a list by this recursion. -/
+def nth : List Nat → Nat → Nat
+  | [], _ => 0
+  | x :: _, 0 => x
+  | _ :: l, i + 1 => nth l i
+
+theorem length_app {α : Type} : ∀ (l l' : List α), (l ++ l').length = l.length + l'.length
+  | [], _ => (Nat.zero_add _).symm
+  | _ :: l, l' => (congrArg (fun k => k + 1) (length_app l l')).trans (Nat.add_right_comm _ _ _)
+
+theorem nth_app_left : ∀ (l l' : List Nat) (i : Nat), i < l.length → nth (l ++ l') i = nth l i
+  | [], _, i, h => absurd h (Nat.not_lt_zero i)
+  | _ :: _, _, 0, _ => rfl
+  | _ :: l, l', i + 1, h => nth_app_left l l' i (Nat.lt_of_succ_lt_succ h)
+
+theorem nth_app_right : ∀ (l : List Nat) (x : Nat), nth (l ++ [x]) l.length = x
+  | [], _ => rfl
+  | _ :: l, x => nth_app_right l x
+
+theorem length_set : ∀ (l : List Nat) (j v : Nat), (l.set j v).length = l.length
+  | [], _, _ => rfl
+  | _ :: _, 0, _ => rfl
+  | _ :: l, j + 1, v => congrArg (fun k => k + 1) (length_set l j v)
+
+theorem nth_set_eq : ∀ (l : List Nat) (j v : Nat), j < l.length → nth (l.set j v) j = v
+  | [], j, _, h => absurd h (Nat.not_lt_zero j)
+  | _ :: _, 0, _, _ => rfl
+  | _ :: l, j + 1, v, h => nth_set_eq l j v (Nat.lt_of_succ_lt_succ h)
+
+theorem nth_set_ne : ∀ (l : List Nat) (j v i : Nat), i ≠ j → nth (l.set j v) i = nth l i
+  | [], _, _, _, _ => rfl
+  | _ :: _, 0, _, 0, h => absurd rfl h
+  | _ :: _, 0, _, _ + 1, _ => rfl
+  | _ :: _, _ + 1, _, 0, _ => rfl
+  | _ :: l, j + 1, v, i + 1, h => nth_set_ne l j v i (fun e => h (congrArg (fun k => k + 1) e))
+
+/-- Two lists of the same length with the same values are equal. -/
+theorem ext_nth : ∀ (l l' : List Nat), l.length = l'.length → (∀ i, i < l.length → nth l i = nth l' i) → l = l'
+  | [], [], _, _ => rfl
+  | [], _ :: _, h, _ => absurd h.symm (Nat.succ_ne_zero _)
+  | _ :: _, [], h, _ => absurd h (Nat.succ_ne_zero _)
+  | x :: l, y :: l', h, hn => by
+    have e0 : x = y := hn 0 (Nat.zero_lt_succ _)
+    have et : l = l' := ext_nth l l' (Nat.succ.inj h) (fun i hi => hn (i + 1) (Nat.succ_lt_succ hi))
+    rw [e0, et]
+
+/-- The list of the values `f 0, …, f (k - 1)`. -/
+def tab (f : Nat → Nat) : Nat → List Nat
+  | 0 => []
+  | k + 1 => tab f k ++ [f k]
+
+theorem length_tab (f : Nat → Nat) : ∀ k, (tab f k).length = k
+  | 0 => rfl
+  | k + 1 => (length_app (tab f k) [f k]).trans (congrArg (fun m => m + 1) (length_tab f k))
+
+theorem nth_tab (f : Nat → Nat) : ∀ k i, i < k → nth (tab f k) i = f i
+  | 0, i, h => absurd h (Nat.not_lt_zero i)
+  | k + 1, i, h => by
+    show nth (tab f k ++ [f k]) i = f i
+    cases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ h) with
+    | inl hlt =>
+      rw [nth_app_left (tab f k) [f k] i (by rw [length_tab]; exact hlt)]
+      exact nth_tab f k i hlt
+    | inr he =>
+      have e := nth_app_right (tab f k) (f k)
+      rw [length_tab] at e
+      rw [he]; exact e
+
+/-! ### Laws -/
+
+/-- A law on `n` states: a list of `n` values below `n`, no value twice. -/
+@[reducible] def IsLaw (n : Nat) (σ : List Nat) : Prop :=
+  σ.length = n ∧ (∀ i, i < n → nth σ i < n) ∧ (∀ i j, i < n → j < n → nth σ i = nth σ j → i = j)
+
+theorem isLaw_nil : IsLaw 0 [] :=
+  ⟨rfl, fun i h => absurd h (Nat.not_lt_zero i), fun i _ h _ _ => absurd h (Nat.not_lt_zero i)⟩
+
+/-- A law takes every value: the pigeonhole of the core. -/
+theorem law_surj {n : Nat} {τ : List Nat} (h : IsLaw n τ) {v : Nat} (hv : v < n) : ∃ j, j < n ∧ nth τ j = v :=
+  Shell.mem_imageList (Pigeonhole.mem_of_nodup_of_length_lt n (Shell.imageList (nth τ) n)
+    (Shell.imageList_nodup h.2.2 (Nat.le_refl n))
+    (fun _ he => match Shell.mem_imageList he with
+      | ⟨j, hj, ej⟩ => ej ▸ h.2.1 j hj)
+    (Shell.imageList_length (nth τ) n) v hv)
+
+/-- The law on `n + 1` states that inserts the last state `n` after the state `j` in the cycle of `j`; at
+`j = n` the last state is a fixed state. A law is the list of its values. -/
+def insAt (σ : List Nat) (n j : Nat) : List Nat :=
+  if j = n then σ ++ [n] else σ.set j n ++ [nth σ j]
+
+theorem insAt_last (σ : List Nat) (n : Nat) : insAt σ n n = σ ++ [n] := ite_eq_left rfl
+
+theorem insAt_inner (σ : List Nat) {n j : Nat} (h : j ≠ n) : insAt σ n j = σ.set j n ++ [nth σ j] :=
+  ite_eq_right h
+
+theorem length_insAt {σ : List Nat} {n : Nat} (hl : σ.length = n) (j : Nat) : (insAt σ n j).length = n + 1 :=
+  match Nat.decEq j n with
+  | isTrue e => by
+    rw [e, insAt_last]
+    exact (length_app σ [n]).trans (congrArg (fun k => k + 1) hl)
+  | isFalse e => by
+    rw [insAt_inner σ e]
+    exact (length_app (σ.set j n) [nth σ j]).trans (congrArg (fun k => k + 1) ((length_set σ j n).trans hl))
+
+/-- The inserted law sends `j` to the last state. -/
+theorem nth_ins_self {σ : List Nat} {n : Nat} (hl : σ.length = n) {j : Nat} (hj : j ≤ n) :
+    nth (insAt σ n j) j = n :=
+  match Nat.decEq j n with
+  | isTrue e => by
+    rw [e, insAt_last]
+    have h := nth_app_right σ n
+    rw [hl] at h; exact h
+  | isFalse e => by
+    have hlt : j < n := Nat.lt_of_le_of_ne hj e
+    rw [insAt_inner σ e, nth_app_left (σ.set j n) [nth σ j] j (by rw [length_set, hl]; exact hlt)]
+    exact nth_set_eq σ j n (by rw [hl]; exact hlt)
+
+/-- The inserted law keeps the value at every other state below `n`. -/
+theorem nth_ins_other {σ : List Nat} {n : Nat} (hl : σ.length = n) {j i : Nat} (hi : i < n) (hij : i ≠ j) :
+    nth (insAt σ n j) i = nth σ i :=
+  match Nat.decEq j n with
+  | isTrue e => by
+    rw [e, insAt_last]
+    exact nth_app_left σ [n] i (by rw [hl]; exact hi)
+  | isFalse e => by
+    rw [insAt_inner σ e, nth_app_left (σ.set j n) [nth σ j] i (by rw [length_set, hl]; exact hi)]
+    exact nth_set_ne σ j n i hij
+
+/-- The inserted law sends the last state to the old value at `j`, for `j < n`. -/
+theorem nth_ins_top {σ : List Nat} {n : Nat} (hl : σ.length = n) {j : Nat} (hj : j ≠ n) :
+    nth (insAt σ n j) n = nth σ j := by
+  rw [insAt_inner σ hj]
+  have h := nth_app_right (σ.set j n) (nth σ j)
+  rw [length_set, hl] at h; exact h
+
+/-- At a state `i ≠ j` the inserted law has a value of the old law, at the state `c`. -/
+theorem ins_other {σ : List Nat} {n j : Nat} (hl : σ.length = n) (hj : j ≤ n) {i : Nat} (hi : i < n + 1)
+    (hij : i ≠ j) : ∃ c, c < n ∧ nth (insAt σ n j) i = nth σ c ∧ (i < n → c = i) ∧ (i = n → c = j) :=
+  match Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hi) with
+  | Or.inl hlt => ⟨i, hlt, nth_ins_other hl hlt hij, fun _ => rfl, fun e => absurd e (Nat.ne_of_lt hlt)⟩
+  | Or.inr he => by
+    have hjn : j ≠ n := fun e => hij (he.trans e.symm)
+    refine ⟨j, Nat.lt_of_le_of_ne hj hjn, ?_, fun hlt => absurd he (Nat.ne_of_lt hlt), fun _ => rfl⟩
+    rw [he]; exact nth_ins_top hl hjn
+
+/-- The insertion of the last state into a law on `n` states is a law on `n + 1` states. -/
+theorem insAt_law {n j : Nat} {σ : List Nat} (h : IsLaw n σ) (hj : j ≤ n) : IsLaw (n + 1) (insAt σ n j) := by
+  obtain ⟨hl, hv, hinj⟩ := h
+  refine ⟨length_insAt hl j, fun i hi => ?_, fun i i' hi hi' e => ?_⟩
+  · cases Nat.decEq i j with
+    | isTrue ei => rw [ei, nth_ins_self hl hj]; exact Nat.lt_succ_self n
+    | isFalse ei =>
+      obtain ⟨c, hc, ec, _, _⟩ := ins_other hl hj hi ei
+      rw [ec]; exact Nat.lt_succ_of_lt (hv c hc)
+  · cases Nat.decEq i j with
+    | isTrue ei =>
+      cases Nat.decEq i' j with
+      | isTrue ei' => exact ei.trans ei'.symm
+      | isFalse ei' =>
+        obtain ⟨c, hc, ec, _, _⟩ := ins_other hl hj hi' ei'
+        rw [ei, nth_ins_self hl hj, ec] at e
+        exact absurd (hv c hc) (by rw [← e]; exact Nat.lt_irrefl n)
+    | isFalse ei =>
+      obtain ⟨c, hc, ec, c1, c2⟩ := ins_other hl hj hi ei
+      cases Nat.decEq i' j with
+      | isTrue ei' =>
+        rw [ei', nth_ins_self hl hj, ec] at e
+        exact absurd (hv c hc) (by rw [e]; exact Nat.lt_irrefl n)
+      | isFalse ei' =>
+        obtain ⟨c', hc', ec', c1', c2'⟩ := ins_other hl hj hi' ei'
+        rw [ec, ec'] at e
+        have ecc : c = c' := hinj c c' hc hc' e
+        cases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hi) with
+        | inl hlt =>
+          cases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hi') with
+          | inl hlt' => exact (c1 hlt).symm.trans (ecc.trans (c1' hlt'))
+          | inr he' => exact absurd ((c1 hlt).symm.trans (ecc.trans (c2' he'))) ei
+        | inr he =>
+          cases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hi') with
+          | inl hlt' => exact absurd ((c1' hlt').symm.trans (ecc.symm.trans (c2 he))) ei'
+          | inr he' => exact he.trans he'.symm
+
+/-- The insertion determines the law and the place: it is one to one. -/
+theorem insAt_inj {n j j' : Nat} {σ σ' : List Nat} (h : IsLaw n σ) (h' : IsLaw n σ') (hj : j ≤ n) (hj' : j' ≤ n)
+    (e : insAt σ n j = insAt σ' n j') : σ = σ' ∧ j = j' := by
+  have hτ := insAt_law h hj
+  have e1 : nth (insAt σ n j) j = n := nth_ins_self h.1 hj
+  have e2 : nth (insAt σ n j) j' = n := by rw [e]; exact nth_ins_self h'.1 hj'
+  have ej : j = j' := hτ.2.2 j j' (Nat.lt_succ_of_le hj) (Nat.lt_succ_of_le hj') (e1.trans e2.symm)
+  refine ⟨ext_nth σ σ' (h.1.trans h'.1.symm) (fun i hi => ?_), ej⟩
+  rw [h.1] at hi
+  rw [← ej] at e
+  cases Nat.decEq i j with
+  | isTrue ei =>
+    have hjn : j ≠ n := fun en => Nat.ne_of_lt hi (ei.trans en)
+    rw [ei, ← nth_ins_top h.1 hjn, e]; exact nth_ins_top h'.1 hjn
+  | isFalse ei =>
+    rw [← nth_ins_other h.1 hi ei, e]; exact nth_ins_other h'.1 hi ei
+
+/-- The old law read from the new one: the value at `j` is the new value at the last state. -/
+def splitFun (τ : List Nat) (n j i : Nat) : Nat := if i = j then nth τ n else nth τ i
+
+theorem splitFun_self (τ : List Nat) (n j : Nat) : splitFun τ n j j = nth τ n := ite_eq_left rfl
+
+theorem splitFun_other (τ : List Nat) (n : Nat) {j i : Nat} (h : i ≠ j) : splitFun τ n j i = nth τ i :=
+  ite_eq_right h
+
+/-- Every law on `n + 1` states is the insertion of the last state into a law on `n` states. -/
+theorem law_split {n : Nat} {τ : List Nat} (h : IsLaw (n + 1) τ) :
+    ∃ σ j, IsLaw n σ ∧ j ≤ n ∧ τ = insAt σ n j := by
+  obtain ⟨j, hj, hjn⟩ := law_surj h (Nat.lt_succ_self n)
+  obtain ⟨hl, hv, hinj⟩ := h
+  have hjle : j ≤ n := Nat.le_of_lt_succ hj
+  have key : ∀ i, i < n → ∃ c, c < n + 1 ∧ c ≠ j ∧ splitFun τ n j i = nth τ c ∧ (i ≠ j → c = i) ∧
+      (i = j → c = n) := fun i hi =>
+    match Nat.decEq i j with
+    | isTrue e => ⟨n, Nat.lt_succ_self n, fun en => Nat.ne_of_lt hi (e.trans en.symm),
+        by rw [e]; exact splitFun_self τ n j, fun ne => absurd e ne, fun _ => rfl⟩
+    | isFalse e => ⟨i, Nat.lt_succ_of_lt hi, e, splitFun_other τ n e, fun _ => rfl, fun ei => absurd ei e⟩
+  have hlt : (tab (splitFun τ n j) n).length = n := length_tab (splitFun τ n j) n
+  refine ⟨tab (splitFun τ n j) n, j, ⟨hlt, fun i hi => ?_, fun i i' hi hi' e => ?_⟩, hjle, ?_⟩
+  · rw [nth_tab (splitFun τ n j) n i hi]
+    obtain ⟨c, hc, hcj, ec, _, _⟩ := key i hi
+    rw [ec]
+    exact Nat.lt_of_le_of_ne (Nat.le_of_lt_succ (hv c hc)) (fun en => hcj (hinj c j hc hj (en.trans hjn.symm)))
+  · rw [nth_tab (splitFun τ n j) n i hi, nth_tab (splitFun τ n j) n i' hi'] at e
+    obtain ⟨c, hc, _, ec, c1, c2⟩ := key i hi
+    obtain ⟨c', hc', _, ec', c1', c2'⟩ := key i' hi'
+    rw [ec, ec'] at e
+    have ecc : c = c' := hinj c c' hc hc' e
+    cases Nat.decEq i j with
+    | isTrue ei =>
+      cases Nat.decEq i' j with
+      | isTrue ei' => exact ei.trans ei'.symm
+      | isFalse ei' => exact absurd ((c1' ei').symm.trans (ecc.symm.trans (c2 ei))) (Nat.ne_of_lt hi')
+    | isFalse ei =>
+      cases Nat.decEq i' j with
+      | isTrue ei' => exact absurd ((c1 ei).symm.trans (ecc.trans (c2' ei'))) (Nat.ne_of_lt hi)
+      | isFalse ei' => exact (c1 ei).symm.trans (ecc.trans (c1' ei'))
+  · apply ext_nth τ _ (hl.trans (length_insAt hlt j).symm)
+    intro i hi
+    rw [hl] at hi
+    cases Nat.decEq i j with
+    | isTrue ei => rw [ei, nth_ins_self hlt hjle]; exact hjn
+    | isFalse ei =>
+      obtain ⟨c, hc, ec, c1, c2⟩ := ins_other hlt hjle hi ei
+      rw [ec, nth_tab (splitFun τ n j) n c hc]
+      cases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hi) with
+      | inl hlt' => rw [c1 hlt']; exact (splitFun_other τ n ei).symm
+      | inr he => rw [c2 he, he]; exact (splitFun_self τ n j).symm
+
+/-! ### The laws on `n` states, enumerated -/
+
+/-- The insertions of the last state into `σ` at the places below `m`. -/
+def insAll (σ : List Nat) (n : Nat) : Nat → List (List Nat)
+  | 0 => []
+  | k + 1 => insAt σ n k :: insAll σ n k
+
+/-- All the insertions of the last state into the laws of a list. -/
+def lawsStep (n : Nat) : List (List Nat) → List (List Nat)
+  | [] => []
+  | σ :: L => insAll σ n (n + 1) ++ lawsStep n L
+
+/-- The laws on `n` states. -/
+def laws : Nat → List (List Nat)
+  | 0 => [[]]
+  | n + 1 => lawsStep n (laws n)
+
+/-- Membership in a list of laws, by recursion. -/
+def memL (x : List Nat) : List (List Nat) → Prop
+  | [] => False
+  | a :: L => a = x ∨ memL x L
+
+/-- No law twice, by recursion. -/
+def NoDupL : List (List Nat) → Prop
+  | [] => True
+  | a :: L => ¬ memL a L ∧ NoDupL L
+
+theorem memL_app (x : List Nat) : ∀ (L L' : List (List Nat)), memL x (L ++ L') ↔ memL x L ∨ memL x L'
+  | [], _ => ⟨Or.inr, fun h => h.elim False.elim id⟩
+  | _ :: L, L' =>
+    ⟨fun h => h.elim (fun e => Or.inl (Or.inl e))
+        (fun h' => ((memL_app x L L').mp h').elim (fun m => Or.inl (Or.inr m)) Or.inr),
+     fun h => h.elim (fun m => m.elim Or.inl (fun m' => Or.inr ((memL_app x L L').mpr (Or.inl m'))))
+        (fun m => Or.inr ((memL_app x L L').mpr (Or.inr m)))⟩
+
+theorem memL_insAll (τ σ : List Nat) (n : Nat) : ∀ m, memL τ (insAll σ n m) ↔ ∃ j, j < m ∧ insAt σ n j = τ
+  | 0 => ⟨False.elim, fun ⟨j, hj, _⟩ => absurd hj (Nat.not_lt_zero j)⟩
+  | k + 1 =>
+    ⟨fun h => h.elim (fun e => ⟨k, Nat.lt_succ_self k, e⟩)
+        (fun m => match (memL_insAll τ σ n k).mp m with
+          | ⟨j, hj, e⟩ => ⟨j, Nat.lt_succ_of_lt hj, e⟩),
+     fun ⟨j, hj, e⟩ => match Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hj) with
+        | Or.inl hlt => Or.inr ((memL_insAll τ σ n k).mpr ⟨j, hlt, e⟩)
+        | Or.inr he => Or.inl (he ▸ e)⟩
+
+theorem memL_lawsStep (n : Nat) (τ : List Nat) : ∀ L, memL τ (lawsStep n L) ↔
+    ∃ σ, memL σ L ∧ ∃ j, j < n + 1 ∧ insAt σ n j = τ
+  | [] => ⟨False.elim, fun ⟨_, hσ, _⟩ => False.elim hσ⟩
+  | a :: L =>
+    ⟨fun h => ((memL_app τ (insAll a n (n + 1)) (lawsStep n L)).mp h).elim
+        (fun m => ⟨a, Or.inl rfl, (memL_insAll τ a n (n + 1)).mp m⟩)
+        (fun m => match (memL_lawsStep n τ L).mp m with
+          | ⟨σ, hσ, r⟩ => ⟨σ, Or.inr hσ, r⟩),
+     fun ⟨σ, hσ, r⟩ => (memL_app τ (insAll a n (n + 1)) (lawsStep n L)).mpr
+        (hσ.elim (fun e => Or.inl ((memL_insAll τ a n (n + 1)).mpr (e ▸ r)))
+          (fun m => Or.inr ((memL_lawsStep n τ L).mpr ⟨σ, m, r⟩)))⟩
+
+/-- Every member of the enumeration is a law. -/
+theorem laws_sound : ∀ n σ, memL σ (laws n) → IsLaw n σ
+  | 0, _, h => h.elim (fun e => e ▸ isLaw_nil) False.elim
+  | n + 1, _, h => match (memL_lawsStep n _ (laws n)).mp h with
+    | ⟨σ', hσ', _, hj, e⟩ => e ▸ insAt_law (laws_sound n σ' hσ') (Nat.le_of_lt_succ hj)
+
+/-- Every law is a member of the enumeration. -/
+theorem laws_complete : ∀ n σ, IsLaw n σ → memL σ (laws n)
+  | 0, [], _ => Or.inl rfl
+  | 0, _ :: _, h => absurd h.1 (Nat.succ_ne_zero _)
+  | n + 1, σ, h => match law_split h with
+    | ⟨σ', j, hσ', hj, e⟩ =>
+      (memL_lawsStep n σ (laws n)).mpr ⟨σ', laws_complete n σ' hσ', j, Nat.lt_succ_of_le hj, e.symm⟩
+
+theorem nodup_insAll {n : Nat} {σ : List Nat} (h : IsLaw n σ) : ∀ m, m ≤ n + 1 → NoDupL (insAll σ n m)
+  | 0, _ => trivial
+  | k + 1, hk =>
+    ⟨fun hm => match (memL_insAll (insAt σ n k) σ n k).mp hm with
+      | ⟨_, hj, e⟩ =>
+        Nat.ne_of_lt hj (insAt_inj h h (Nat.le_trans (Nat.le_of_lt hj) (Nat.le_of_lt_succ hk))
+          (Nat.le_of_lt_succ hk) e).2,
+     nodup_insAll h k (Nat.le_of_lt hk)⟩
+
+theorem nodup_app : ∀ (L L' : List (List Nat)), NoDupL L → NoDupL L' →
+    (∀ x, memL x L → memL x L' → False) → NoDupL (L ++ L')
+  | [], _, _, h', _ => h'
+  | a :: L, L', h, h', hd =>
+    ⟨fun hm => ((memL_app a L L').mp hm).elim h.1 (hd a (Or.inl rfl)),
+     nodup_app L L' h.2 h' (fun x hx => hd x (Or.inr hx))⟩
+
+theorem nodup_lawsStep (n : Nat) : ∀ L, (∀ σ, memL σ L → IsLaw n σ) → NoDupL L → NoDupL (lawsStep n L)
+  | [], _, _ => trivial
+  | a :: L, hl, hnd =>
+    nodup_app (insAll a n (n + 1)) (lawsStep n L) (nodup_insAll (hl a (Or.inl rfl)) (n + 1) (Nat.le_refl _))
+      (nodup_lawsStep n L (fun σ m => hl σ (Or.inr m)) hnd.2)
+      (fun x hx hx' => match (memL_insAll x a n (n + 1)).mp hx, (memL_lawsStep n x L).mp hx' with
+        | ⟨_, hj, e⟩, ⟨σ, hσ, _, hj', e'⟩ =>
+          hnd.1 ((insAt_inj (hl a (Or.inl rfl)) (hl σ (Or.inr hσ)) (Nat.le_of_lt_succ hj)
+            (Nat.le_of_lt_succ hj') (e.trans e'.symm)).1 ▸ hσ))
+
+/-- No law occurs twice in the enumeration. -/
+theorem laws_nodup : ∀ n, NoDupL (laws n)
+  | 0 => ⟨id, trivial⟩
+  | n + 1 => nodup_lawsStep n (laws n) (laws_sound n) (laws_nodup n)
+
+theorem length_insAll (σ : List Nat) (n : Nat) : ∀ m, (insAll σ n m).length = m
+  | 0 => rfl
+  | k + 1 => congrArg (fun m => m + 1) (length_insAll σ n k)
+
+theorem length_lawsStep (n : Nat) : ∀ L : List (List Nat), (lawsStep n L).length = (n + 1) * L.length
+  | [] => rfl
+  | a :: L => by
+    show (insAll a n (n + 1) ++ lawsStep n L).length = (n + 1) * (L.length + 1)
+    rw [length_app, length_insAll, length_lawsStep n L]
+    exact (Nat.add_comm _ _).trans (Nat.mul_succ _ _).symm
+
+/-- The laws on `n` states number `n!`. -/
+theorem count_laws : ∀ n, (laws n).length = fact n
+  | 0 => rfl
+  | n + 1 => by
+    show (lawsStep n (laws n)).length = (n + 1) * fact n
+    rw [length_lawsStep, count_laws n]
+
+/-- 24:B1, the enumeration is exact: the members of `laws n` are the laws on `n` states, each once, and they
+number `n!`. -/
+theorem laws_exact (n : Nat) :
+    (∀ σ, memL σ (laws n) ↔ IsLaw n σ) ∧ NoDupL (laws n) ∧ (laws n).length = fact n :=
+  ⟨fun σ => ⟨laws_sound n σ, laws_complete n σ⟩, laws_nodup n, count_laws n⟩
+
+/-- The number of laws of all the parts of a system of `n` states together. -/
+def lawsOfParts : Nat → Nat
+  | 0 => 0
+  | n + 1 => lawsOfParts n + (laws n).length
+
+/-- 24:B1: the left factorial `K n` is the number of laws of all the parts of a system of `n` states together. -/
+theorem K_counts_laws : ∀ n, lawsOfParts n = K n
+  | 0 => rfl
+  | n + 1 => by
+    show lawsOfParts n + (laws n).length = K n + fact n
+    rw [K_counts_laws n, count_laws]
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaPermFix.lean -/
+
+/-!
+# FrcCore.Theme.KurepaPermFix — the fixed states of a law under insertion (24-kurepa)
+
+The insertion of the last state as a fixed state adds one fixed state. The insertion after a fixed state removes
+one, and the insertion after any other state changes none. Summed over the laws on `n` states this gives the
+recurrence of the table `A n f`, the number of laws on `n` states with `f` fixed states:
+`A (n+1) f + f A n f = A n (f-1) + (f+1) A n (f+1) + n A n f`. No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+/-- The indicator of an equality of counts. -/
+def ind (a b : Nat) : Nat := if a = b then 1 else 0
+
+theorem ind_self (a : Nat) : ind a a = 1 := ite_eq_left rfl
+
+theorem ind_ne {a b : Nat} (h : a ≠ b) : ind a b = 0 := ite_eq_right h
+
+theorem ind_succ (a b : Nat) : ind (a + 1) (b + 1) = ind a b :=
+  match Nat.decEq a b with
+  | isTrue e => by rw [e, ind_self, ind_self]
+  | isFalse e => by rw [ind_ne e, ind_ne (fun h => e (Nat.succ.inj h))]
+
+theorem ind_mul (a b : Nat) : a * ind a b = b * ind a b :=
+  match Nat.decEq a b with
+  | isTrue e => by rw [e]
+  | isFalse e => by rw [ind_ne e, Nat.mul_zero, Nat.mul_zero]
+
+theorem ind_le_one (a b : Nat) : ind a b ≤ 1 :=
+  match Nat.decEq a b with
+  | isTrue e => by rw [e, ind_self]; exact Nat.le_refl 1
+  | isFalse e => by rw [ind_ne e]; exact Nat.zero_le 1
+
+/-- The sum of `φ` over the indices below `k`. -/
+def sumN (φ : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | k + 1 => sumN φ k + φ k
+
+theorem sumN_congr {φ ψ : Nat → Nat} : ∀ k, (∀ i, i < k → φ i = ψ i) → sumN φ k = sumN ψ k
+  | 0, _ => rfl
+  | k + 1, h => by
+    show sumN φ k + φ k = sumN ψ k + ψ k
+    rw [sumN_congr k (fun i hi => h i (Nat.lt_succ_of_lt hi)), h k (Nat.lt_succ_self k)]
+
+theorem sumN_le {φ : Nat → Nat} (h : ∀ i, φ i ≤ 1) : ∀ k, sumN φ k ≤ k
+  | 0 => Nat.le_refl 0
+  | k + 1 => Nat.add_le_add (sumN_le h k) (h k)
+
+/-- Two sums that differ at one index `j`, where the first term is zero. -/
+theorem sumN_except {φ ψ : Nat → Nat} {j : Nat} (hφ : φ j = 0) : ∀ k, j < k →
+    (∀ i, i < k → i ≠ j → φ i = ψ i) → sumN φ k + ψ j = sumN ψ k
+  | 0, h, _ => absurd h (Nat.not_lt_zero j)
+  | k + 1, h, hc => by
+    show sumN φ k + φ k + ψ j = sumN ψ k + ψ k
+    cases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ h) with
+    | inl hlt =>
+      rw [Nat.add_right_comm (sumN φ k) (φ k) (ψ j),
+        sumN_except hφ k hlt (fun i hi => hc i (Nat.lt_succ_of_lt hi)),
+        hc k (Nat.lt_succ_self k) (Nat.ne_of_gt hlt)]
+    | inr he =>
+      have hcong : sumN φ j = sumN ψ j :=
+        sumN_congr j (fun i hi => hc i (Nat.lt_succ_of_lt (he ▸ hi)) (Nat.ne_of_lt hi))
+      rw [← he, hφ, Nat.add_zero, hcong]
+
+/-- The number of fixed states of a law. -/
+def fixes (σ : List Nat) : Nat := sumN (fun i => ind (nth σ i) i) σ.length
+
+theorem fixes_eq {n : Nat} {σ : List Nat} (hl : σ.length = n) :
+    fixes σ = sumN (fun i => ind (nth σ i) i) n :=
+  congrArg (sumN (fun i => ind (nth σ i) i)) hl
+
+theorem fixes_le {n : Nat} {σ : List Nat} (hl : σ.length = n) : fixes σ ≤ n := by
+  rw [fixes_eq hl]; exact sumN_le (fun i => ind_le_one _ _) n
+
+/-- The insertion of the last state as a fixed state adds one fixed state. -/
+theorem fixes_ins_last {n : Nat} {σ : List Nat} (h : IsLaw n σ) : fixes (insAt σ n n) = fixes σ + 1 := by
+  rw [fixes_eq (length_insAt h.1 n), fixes_eq h.1]
+  show sumN (fun i => ind (nth (insAt σ n n) i) i) n + ind (nth (insAt σ n n) n) n =
+    sumN (fun i => ind (nth σ i) i) n + 1
+  rw [nth_ins_self h.1 (Nat.le_refl n), ind_self,
+    sumN_congr n (fun i hi => congrArg (fun v => ind v i) (nth_ins_other h.1 hi (Nat.ne_of_lt hi)))]
+
+/-- The insertion after a state `j < n` removes the fixed state `j`, if `j` is one, and changes no other. -/
+theorem fixes_ins_inner {n j : Nat} {σ : List Nat} (h : IsLaw n σ) (hj : j < n) :
+    fixes (insAt σ n j) + ind (nth σ j) j = fixes σ := by
+  have hjn : j ≠ n := Nat.ne_of_lt hj
+  have h0 : ind (nth (insAt σ n j) j) j = 0 := by
+    rw [nth_ins_self h.1 (Nat.le_of_lt hj)]; exact ind_ne (Nat.ne_of_gt hj)
+  rw [fixes_eq (length_insAt h.1 j), fixes_eq h.1]
+  show sumN (fun i => ind (nth (insAt σ n j) i) i) n + ind (nth (insAt σ n j) n) n + ind (nth σ j) j =
+    sumN (fun i => ind (nth σ i) i) n
+  rw [nth_ins_top h.1 hjn, ind_ne (Nat.ne_of_lt (h.2.1 j hj)), Nat.add_zero]
+  exact sumN_except (φ := fun i => ind (nth (insAt σ n j) i) i) (ψ := fun i => ind (nth σ i) i) h0 n hj
+    (fun i hi hij => congrArg (fun v => ind v i) (nth_ins_other h.1 hi hij))
+
+/-- The indicator of the number of fixed states after an insertion at `j < n`. -/
+theorem ind_fixes_ins {n j : Nat} {σ : List Nat} (h : IsLaw n σ) (hj : j < n) (f : Nat) :
+    ind (fixes (insAt σ n j)) f + ind (nth σ j) j * ind (fixes σ) f =
+      ind (nth σ j) j * ind (fixes σ) (f + 1) + ind (fixes σ) f := by
+  have e := fixes_ins_inner h hj
+  cases Nat.decEq (nth σ j) j with
+  | isTrue ef =>
+    rw [ef, ind_self] at e
+    rw [ef, ind_self, Nat.one_mul, Nat.one_mul, ← e, ind_succ]
+  | isFalse ef =>
+    rw [ind_ne ef, Nat.add_zero] at e
+    rw [ind_ne ef, Nat.zero_mul, Nat.zero_mul, Nat.add_zero, Nat.zero_add, e]
+
+theorem sum_two (φ u : Nat → Nat) (x y : Nat) : ∀ k, (∀ j, j < k → φ j + u j * y = u j * x + y) →
+    sumN φ k + sumN u k * y = sumN u k * x + k * y
+  | 0, _ => by
+    show 0 + 0 * y = 0 * x + 0 * y
+    rw [Nat.zero_mul, Nat.zero_mul]
+  | k + 1, h => by
+    have ih := sum_two φ u x y k (fun j hj => h j (Nat.lt_succ_of_lt hj))
+    have hk := h k (Nat.lt_succ_self k)
+    show sumN φ k + φ k + (sumN u k + u k) * y = (sumN u k + u k) * x + (k + 1) * y
+    rw [FRC.Nat.add_mul (sumN u k) (u k) y, FRC.Nat.add_mul (sumN u k) (u k) x, Nat.succ_mul k y,
+      FRC.Nat.add_add_add_comm (sumN φ k) (φ k) (sumN u k * y) (u k * y), ih, hk,
+      FRC.Nat.add_add_add_comm (sumN u k * x) (k * y) (u k * x) y]
+
+/-- The insertions of the last state into one law, counted by their fixed states. -/
+theorem per_law {n : Nat} {σ : List Nat} (h : IsLaw n σ) (f : Nat) :
+    sumN (fun j => ind (fixes (insAt σ n j)) f) (n + 1) + fixes σ * ind (fixes σ) f =
+      ind (fixes σ + 1) f + (fixes σ * ind (fixes σ) (f + 1) + n * ind (fixes σ) f) := by
+  have hs := sum_two (fun j => ind (fixes (insAt σ n j)) f) (fun j => ind (nth σ j) j)
+    (ind (fixes σ) (f + 1)) (ind (fixes σ) f) n (fun j hj => ind_fixes_ins h hj f)
+  rw [← fixes_eq h.1] at hs
+  show sumN (fun j => ind (fixes (insAt σ n j)) f) n + ind (fixes (insAt σ n n)) f +
+      fixes σ * ind (fixes σ) f =
+    ind (fixes σ + 1) f + (fixes σ * ind (fixes σ) (f + 1) + n * ind (fixes σ) f)
+  rw [fixes_ins_last h, Nat.add_right_comm _ (ind (fixes σ + 1) f) _, hs]
+  exact Nat.add_comm _ _
+
+/-! ### Sums over a list of laws -/
+
+def sumL (φ : List Nat → Nat) : List (List Nat) → Nat
+  | [] => 0
+  | a :: L => φ a + sumL φ L
+
+theorem sumL_app (φ : List Nat → Nat) : ∀ L L', sumL φ (L ++ L') = sumL φ L + sumL φ L'
+  | [], _ => (Nat.zero_add _).symm
+  | a :: L, L' => by
+    show φ a + sumL φ (L ++ L') = φ a + sumL φ L + sumL φ L'
+    rw [sumL_app φ L L', Nat.add_assoc]
+
+theorem sumL_insAll (φ : List Nat → Nat) (σ : List Nat) (n : Nat) :
+    ∀ m, sumL φ (insAll σ n m) = sumN (fun j => φ (insAt σ n j)) m
+  | 0 => rfl
+  | k + 1 => by
+    show φ (insAt σ n k) + sumL φ (insAll σ n k) = sumN (fun j => φ (insAt σ n j)) k + φ (insAt σ n k)
+    rw [sumL_insAll φ σ n k]
+    exact Nat.add_comm _ _
+
+theorem sumL_lawsStep (φ : List Nat → Nat) (n : Nat) :
+    ∀ L, sumL φ (lawsStep n L) = sumL (fun σ => sumN (fun j => φ (insAt σ n j)) (n + 1)) L
+  | [] => rfl
+  | a :: L => by
+    show sumL φ (insAll a n (n + 1) ++ lawsStep n L) =
+      sumN (fun j => φ (insAt a n j)) (n + 1) + sumL (fun σ => sumN (fun j => φ (insAt σ n j)) (n + 1)) L
+    rw [sumL_app, sumL_insAll, sumL_lawsStep φ n L]
+
+theorem sumL_congr {φ ψ : List Nat → Nat} : ∀ L, (∀ σ, memL σ L → φ σ = ψ σ) → sumL φ L = sumL ψ L
+  | [], _ => rfl
+  | a :: L, h => by
+    show φ a + sumL φ L = ψ a + sumL ψ L
+    rw [h a (Or.inl rfl), sumL_congr L (fun σ m => h σ (Or.inr m))]
+
+theorem sumL_add (φ ψ : List Nat → Nat) : ∀ L, sumL (fun σ => φ σ + ψ σ) L = sumL φ L + sumL ψ L
+  | [] => rfl
+  | a :: L => by
+    show φ a + ψ a + sumL (fun σ => φ σ + ψ σ) L = φ a + sumL φ L + (ψ a + sumL ψ L)
+    rw [sumL_add φ ψ L]
+    exact FRC.Nat.add_add_add_comm _ _ _ _
+
+theorem sumL_mul (c : Nat) (φ : List Nat → Nat) : ∀ L, sumL (fun σ => c * φ σ) L = c * sumL φ L
+  | [] => rfl
+  | a :: L => by
+    show c * φ a + sumL (fun σ => c * φ σ) L = c * (φ a + sumL φ L)
+    rw [sumL_mul c φ L, Nat.mul_add]
+
+theorem sumL_zero : ∀ L, sumL (fun _ => 0) L = 0
+  | [] => rfl
+  | _ :: L => by
+    show 0 + sumL (fun _ => 0) L = 0
+    rw [sumL_zero L]
+
+/-! ### The table of the fixed states -/
+
+/-- The number of laws on `n` states with `f` fixed states. -/
+def A (n f : Nat) : Nat := sumL (fun σ => ind (fixes σ) f) (laws n)
+
+/-- The recurrence of the table, from the insertion of the last state. -/
+theorem table_step (n f : Nat) :
+    A (n + 1) f + f * A n f =
+      sumL (fun σ => ind (fixes σ + 1) f) (laws n) + ((f + 1) * A n (f + 1) + n * A n f) := by
+  have h1 : sumL (fun σ => sumN (fun j => ind (fixes (insAt σ n j)) f) (n + 1) +
+        fixes σ * ind (fixes σ) f) (laws n) =
+      sumL (fun σ => ind (fixes σ + 1) f +
+        (fixes σ * ind (fixes σ) (f + 1) + n * ind (fixes σ) f)) (laws n) :=
+    sumL_congr (laws n) (fun σ m => per_law (laws_sound n σ m) f)
+  have e1 : sumL (fun σ => sumN (fun j => ind (fixes (insAt σ n j)) f) (n + 1)) (laws n) = A (n + 1) f :=
+    (sumL_lawsStep (fun τ => ind (fixes τ) f) n (laws n)).symm
+  have e2 : sumL (fun σ => fixes σ * ind (fixes σ) f) (laws n) = f * A n f :=
+    (sumL_congr (laws n) (fun σ _ => ind_mul (fixes σ) f)).trans
+      (sumL_mul f (fun σ => ind (fixes σ) f) (laws n))
+  have e3 : sumL (fun σ => fixes σ * ind (fixes σ) (f + 1)) (laws n) = (f + 1) * A n (f + 1) :=
+    (sumL_congr (laws n) (fun σ _ => ind_mul (fixes σ) (f + 1))).trans
+      (sumL_mul (f + 1) (fun σ => ind (fixes σ) (f + 1)) (laws n))
+  have e4 : sumL (fun σ => n * ind (fixes σ) f) (laws n) = n * A n f :=
+    sumL_mul n (fun σ => ind (fixes σ) f) (laws n)
+  rw [sumL_add, sumL_add, sumL_add, e1, e2, e3, e4] at h1
+  exact h1
+
+theorem prev_zero (n : Nat) : sumL (fun σ => ind (fixes σ + 1) 0) (laws n) = 0 :=
+  (sumL_congr (laws n) (fun σ _ => ind_ne (Nat.succ_ne_zero (fixes σ)))).trans (sumL_zero (laws n))
+
+theorem prev_succ (n f : Nat) : sumL (fun σ => ind (fixes σ + 1) (f + 1)) (laws n) = A n f :=
+  sumL_congr (laws n) (fun σ _ => ind_succ (fixes σ) f)
+
+/-- No law on `n` states has more than `n` fixed states. -/
+theorem A_zero {n f : Nat} (h : n < f) : A n f = 0 :=
+  (sumL_congr (laws n) (fun σ m =>
+    ind_ne (Nat.ne_of_lt (Nat.lt_of_le_of_lt (fixes_le (laws_sound n σ m).1) h)))).trans (sumL_zero (laws n))
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaPermDer.lean -/
+
+/-!
+# FrcCore.Theme.KurepaPermDer — the laws with no fixed state number `der n` (24-kurepa)
+
+`L r k` is the number of ways to choose `k` states among `r + k`. The table of the fixed states has the closed
+form `A (m + f) f = L m f * der m`: choose the fixed states, and let the other `m` states have none. At `f = 0`
+the laws on `n` states with no fixed state number `der n` (`count_der`). No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+/-- `L r k = C(r + k, k)`, by the sums of the previous row. -/
+def L : Nat → Nat → Nat
+  | 0 => fun _ => 1
+  | r + 1 => fun k => sumN (L r) (k + 1)
+
+theorem L_col : ∀ r, L r 0 = 1
+  | 0 => rfl
+  | r + 1 => (Nat.zero_add (L r 0)).trans (L_col r)
+
+theorem L_one : ∀ k, L 1 k = k + 1
+  | 0 => rfl
+  | k + 1 => congrArg (fun m => m + 1) (L_one k)
+
+theorem R1_step {r : Nat} (h1 : ∀ k, (k + 1) * L r (k + 1) = (r + k + 1) * L r k)
+    (h2 : ∀ k, (r + 1) * L (r + 1) k = (r + k + 1) * L r k) (k : Nat) :
+    (k + 1) * L (r + 1) (k + 1) = (r + 1 + k + 1) * L (r + 1) k := by
+  show (k + 1) * (L (r + 1) k + L r (k + 1)) = (r + 1 + k + 1) * L (r + 1) k
+  rw [Nat.mul_add, h1 k, ← h2 k, ← FRC.Nat.add_mul]
+  exact congrArg (fun m => m * L (r + 1) k) (Nat.add_comm (k + 1) (r + 1))
+
+theorem R2_step {r : Nat} (h1 : ∀ k, (k + 1) * L (r + 1) (k + 1) = (r + 1 + k + 1) * L (r + 1) k) :
+    ∀ k, (r + 1 + 1) * L (r + 1 + 1) k = (r + 1 + k + 1) * L (r + 1) k
+  | 0 => (congrArg (fun x => (r + 1 + 1) * x) (L_col (r + 1 + 1))).trans
+      (congrArg (fun x => (r + 1 + 0 + 1) * x) (L_col (r + 1))).symm
+  | k + 1 => by
+    show (r + 1 + 1) * (L (r + 1 + 1) k + L (r + 1) (k + 1)) = (r + 1 + (k + 1) + 1) * L (r + 1) (k + 1)
+    rw [Nat.mul_add, R2_step h1 k, ← h1 k, ← FRC.Nat.add_mul]
+    exact congrArg (fun m => m * L (r + 1) (k + 1))
+      ((Nat.add_comm (k + 1) (r + 1 + 1)).trans (Nat.add_right_comm (r + 1) 1 (k + 1)))
+
+theorem R12 : ∀ r, (∀ k, (k + 1) * L r (k + 1) = (r + k + 1) * L r k) ∧
+    (∀ k, (r + 1) * L (r + 1) k = (r + k + 1) * L r k)
+  | 0 => ⟨fun k => by
+      show (k + 1) * 1 = (0 + k + 1) * 1
+      rw [Nat.zero_add],
+    fun k => by
+      show (0 + 1) * L 1 k = (0 + k + 1) * 1
+      rw [L_one, Nat.zero_add, Nat.zero_add, Nat.one_mul, Nat.mul_one]⟩
+  | r + 1 =>
+    have h1 : ∀ k, (k + 1) * L (r + 1) (k + 1) = (r + 1 + k + 1) * L (r + 1) k :=
+      fun k => R1_step (R12 r).1 (R12 r).2 k
+    ⟨h1, R2_step h1⟩
+
+/-- `(k + 1) C(r + k + 1, k + 1) = (r + 1) C(r + k + 1, k)`. -/
+theorem absorb (r k : Nat) : (k + 1) * L r (k + 1) = (r + 1) * L (r + 1) k :=
+  ((R12 r).1 k).trans ((R12 r).2 k).symm
+
+theorem step_alg {a x p y n q f : Nat} (ts : a + f * x = p + (y + n * x)) (hn : q + f = n) :
+    a = p + (y + q * x) := by
+  rw [← hn, FRC.Nat.add_mul, ← Nat.add_assoc y (q * x) (f * x), ← Nat.add_assoc p (y + q * x) (f * x)] at ts
+  exact FRC.Nat.add_right_cancel ts
+
+theorem closed_alg {s lp q lq : Nat} (habs : s * lp = q * lq) (d0 d1 : Nat) :
+    s * (lp * d0) + q * (lq * d1) = lq * (q * (d1 + d0)) := by
+  rw [← FRC.Nat.mul_assoc s lp d0, habs, ← FRC.Nat.mul_assoc q lq d1, ← Nat.mul_add,
+    FRC.Nat.mul_left_comm lq q (d1 + d0), ← FRC.Nat.mul_assoc q lq (d1 + d0), Nat.add_comm d0 d1]
+
+theorem table_zero : ∀ m f, m + f = 0 → A 0 f = L m f * der m
+  | 0, 0, _ => rfl
+  | 0, _ + 1, h => absurd h (Nat.succ_ne_zero _)
+  | m + 1, _, h => absurd ((Nat.succ_add m _).symm.trans h) (Nat.succ_ne_zero _)
+
+theorem table_succ (n : Nat) (ih : ∀ m f, m + f = n → A n f = L m f * der m) :
+    ∀ m f, m + f = n + 1 → A (n + 1) f = L m f * der m
+  | 0, f, h => by
+    have ef : f = n + 1 := (Nat.zero_add f).symm.trans h
+    have ts := table_step n (n + 1)
+    rw [A_zero (Nat.lt_succ_self n), A_zero (Nat.lt_succ_of_lt (Nat.lt_succ_self n)), prev_succ,
+      Nat.mul_zero, Nat.mul_zero, Nat.mul_zero, Nat.add_zero, Nat.add_zero, Nat.add_zero,
+      ih 0 n (Nat.zero_add n)] at ts
+    rw [ef]
+    exact ts
+  | 1, f, h => by
+    have ef : f = n := Nat.succ.inj ((Nat.add_comm f 1).trans h)
+    rw [ef]
+    have hP : sumL (fun σ => ind (fixes σ + 1) n) (laws n) = 0 := by
+      cases n with
+      | zero => exact prev_zero 0
+      | succ n' =>
+        exact (prev_succ (n' + 1) n').trans ((ih 1 n' (Nat.add_comm 1 n')).trans (Nat.mul_zero _))
+    have ts := table_step n n
+    rw [hP, A_zero (Nat.lt_succ_self n), Nat.mul_zero, Nat.zero_add, Nat.zero_add] at ts
+    exact (FRC.Nat.add_right_cancel (ts.trans (Nat.zero_add _).symm)).trans (Nat.mul_zero (L 1 n)).symm
+  | m + 2, f, h => by
+    have hn : m + 1 + f = n := Nat.succ.inj ((Nat.succ_add (m + 1) f).symm.trans h)
+    have hY : m + (f + 1) = n := (Nat.add_right_comm m f 1).trans hn
+    have hA : A (n + 1) f = sumL (fun σ => ind (fixes σ + 1) f) (laws n) +
+        ((f + 1) * A n (f + 1) + (m + 1) * A n f) := step_alg (table_step n f) hn
+    rw [ih (m + 1) f hn, ih m (f + 1) hY, closed_alg (absorb m f)] at hA
+    cases f with
+    | zero =>
+      rw [prev_zero, Nat.zero_add, L_col (m + 1)] at hA
+      rw [L_col (m + 2)]
+      exact hA
+    | succ f' =>
+      have hP : m + 2 + f' = n := (Nat.succ_add (m + 1) f').trans hn
+      rw [prev_succ, ih (m + 2) f' hP] at hA
+      rw [hA]
+      exact (FRC.Nat.add_mul _ _ _).symm
+
+/-- The closed form of the table: the laws on `m + f` states with `f` fixed states number `L m f * der m`. -/
+theorem table : ∀ n m f, m + f = n → A n f = L m f * der m
+  | 0 => table_zero
+  | n + 1 => table_succ n (table n)
+
+/-- 24:D1, the count: the laws on `n` states with no fixed state number `der n`. -/
+theorem count_der (n : Nat) : A n 0 = der n :=
+  (table n n 0 (Nat.add_zero n)).trans ((congrArg (fun x => x * der n) (L_col n)).trans (Nat.one_mul _))
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaPermCycle.lean -/
+
+/-!
+# FrcCore.Theme.KurepaPermCycle — the single cycles on `n` states number `(n - 1)!` (24-kurepa)
+
+A law on `n ≥ 1` states is a single cycle when its walk from the state `0` does not return before `n` steps.
+The insertion of the last state after a state `j < n` keeps a single cycle single, and no other insertion gives
+one (`single_ins`, `single_of_ins`). The single cycles on `n + 1` states therefore number `n!`
+(`count_single`), and a single cycle on at least two states has no fixed state (`single_no_fix`). No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+/-- The state after `k` steps of the walk of the law from the state `x`. -/
+def iter (σ : List Nat) : Nat → Nat → Nat
+  | 0, x => x
+  | k + 1, x => nth σ (iter σ k x)
+
+theorem iter_lt {n : Nat} {σ : List Nat} (h : IsLaw n σ) {x : Nat} (hx : x < n) : ∀ k, iter σ k x < n
+  | 0 => hx
+  | k + 1 => h.2.1 _ (iter_lt h hx k)
+
+theorem iter_add (σ : List Nat) (a x : Nat) : ∀ d, iter σ (a + d) x = iter σ d (iter σ a x)
+  | 0 => rfl
+  | d + 1 => congrArg (nth σ) (iter_add σ a x d)
+
+theorem iter_inj {n : Nat} {σ : List Nat} (h : IsLaw n σ) {x y : Nat} (hx : x < n) (hy : y < n) :
+    ∀ k, iter σ k x = iter σ k y → x = y
+  | 0, e => e
+  | k + 1, e => iter_inj h hx hy k (h.2.2 _ _ (iter_lt h hx k) (iter_lt h hy k) e)
+
+/-- If the walk is at the same state after `a` and after `d + a` steps, it is at `0` after `d` steps. -/
+theorem iter_cancel {n : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) {d a : Nat}
+    (e : iter σ (d + a) 0 = iter σ a 0) : iter σ d 0 = 0 :=
+  iter_inj h (iter_lt h hn d) hn a ((iter_add σ d 0 a).symm.trans e)
+
+/-- A single cycle on `n` states: the walk from the state `0` does not return before `n` steps. -/
+@[reducible] def Single (n : Nat) (σ : List Nat) : Prop := ∀ k, k < n → 0 < k → iter σ k 0 ≠ 0
+
+/-- Before its first return the walk visits no state twice. -/
+theorem walk_no_repeat {n : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) {B : Nat}
+    (hB : ∀ d, d < B → 0 < d → iter σ d 0 ≠ 0) :
+    ∀ i i', i < B → i' < B → iter σ i 0 = iter σ i' 0 → i = i' := by
+  have aux : ∀ i i', i ≤ i' → i' < B → iter σ i 0 = iter σ i' 0 → i = i' := fun i i' hle hi' e => by
+    obtain ⟨d, hd⟩ := Nat.le.dest hle
+    cases d with
+    | zero => exact hd
+    | succ d' =>
+      have e' : iter σ (d' + 1 + i) 0 = iter σ i 0 := by
+        rw [Nat.add_comm (d' + 1) i, hd]; exact e.symm
+      have hle' : d' + 1 ≤ i' := by
+        rw [← hd]; exact Nat.le_add_left (d' + 1) i
+      exact absurd (iter_cancel h hn e') (hB (d' + 1) (Nat.lt_of_le_of_lt hle' hi') (Nat.zero_lt_succ d'))
+  intro i i' hi hi' e
+  cases Nat.le_total i i' with
+  | inl hle => exact aux i i' hle hi' e
+  | inr hle => exact (aux i' i hle hi e.symm).symm
+
+theorem walk_bound {n : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) (m : Nat) :
+    ∀ e, Pigeonhole.mem e (Shell.imageList (fun i => iter σ i 0) m) → e < n := fun e he =>
+  match Shell.mem_imageList he with
+  | ⟨i, _, ei⟩ => by
+    have h1 := iter_lt h hn i
+    rw [show iter σ i 0 = e from ei] at h1
+    exact h1
+
+/-- The walk of a law on `n` states returns to the state `0` within `n` steps. -/
+theorem walk_returns {n : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) :
+    ∃ r, 0 < r ∧ r ≤ n ∧ iter σ r 0 = 0 :=
+  match least_or_none (fun d => 0 < d ∧ iter σ d 0 = 0) (fun _ => inferInstance) (n + 1) with
+  | Or.inr ⟨r, hr, ⟨hpos, hw⟩, _⟩ => ⟨r, hpos, Nat.le_of_lt_succ hr, hw⟩
+  | Or.inl hnone => by
+    have hinj := walk_no_repeat h hn (B := n + 1) (fun d hd hpos e => hnone d hd ⟨hpos, e⟩)
+    have hnd := Shell.imageList_nodup (σ := fun i => iter σ i 0) hinj (Nat.le_refl (n + 1))
+    have hle := Pigeonhole.length_le_of_nodup_lt n _ hnd (walk_bound h hn (n + 1))
+    rw [Shell.imageList_length] at hle
+    exact absurd hle (Nat.not_succ_le_self n)
+
+/-- The walk of a single cycle visits every state before `n` steps. -/
+theorem single_surj {n : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) (hs : Single n σ) {x : Nat}
+    (hx : x < n) : ∃ t, t < n ∧ iter σ t 0 = x := by
+  have hinj := walk_no_repeat h hn (B := n) hs
+  have hnd := Shell.imageList_nodup (σ := fun i => iter σ i 0) hinj (Nat.le_refl n)
+  exact Shell.mem_imageList (Pigeonhole.mem_of_nodup_of_length_lt n _ hnd (walk_bound h hn n)
+    (Shell.imageList_length _ n) x hx)
+
+/-- Before its first visit to `j`, the walk of the inserted law is the walk of the old law. -/
+theorem walk_prefix {n j : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) :
+    ∀ k, (∀ i, i < k → iter σ i 0 ≠ j) → iter (insAt σ n j) k 0 = iter σ k 0
+  | 0, _ => rfl
+  | k + 1, hk => by
+    show nth (insAt σ n j) (iter (insAt σ n j) k 0) = nth σ (iter σ k 0)
+    rw [walk_prefix h hn k (fun i hi => hk i (Nat.lt_succ_of_lt hi))]
+    exact nth_ins_other h.1 (iter_lt h hn k) (hk k (Nat.lt_succ_self k))
+
+/-- After its first visit to `j`, at the step `t`, the walk of the inserted law is one step behind the walk of
+the old law, until the old walk visits `j` again. -/
+theorem walk_suffix {n j t : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) (hj : j < n)
+    (ht : iter σ t 0 = j) (hpre : ∀ i, i < t → iter σ i 0 ≠ j) :
+    ∀ k, t < k → (∀ i, t < i → i < k → iter σ i 0 ≠ j) → iter (insAt σ n j) (k + 1) 0 = iter σ k 0
+  | 0, hk, _ => absurd hk (Nat.not_lt_zero t)
+  | k + 1, hk, hmid => by
+    cases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hk) with
+    | inl hlt =>
+      show nth (insAt σ n j) (iter (insAt σ n j) (k + 1) 0) = nth σ (iter σ k 0)
+      rw [walk_suffix h hn hj ht hpre k hlt (fun i hi hik => hmid i hi (Nat.lt_succ_of_lt hik))]
+      exact nth_ins_other h.1 (iter_lt h hn k) (hmid k hlt (Nat.lt_succ_self k))
+    | inr he =>
+      have e1 : iter (insAt σ n j) k 0 = j := by
+        rw [← he]; exact (walk_prefix h hn t hpre).trans ht
+      show nth (insAt σ n j) (nth (insAt σ n j) (iter (insAt σ n j) k 0)) = nth σ (iter σ k 0)
+      rw [e1, nth_ins_self h.1 (Nat.le_of_lt hj), nth_ins_top h.1 (Nat.ne_of_lt hj), ← he, ht]
+
+/-- The insertion of the last state after a state `j < n` of a single cycle is a single cycle. -/
+theorem single_ins {n j : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) (hs : Single n σ) (hj : j < n) :
+    Single (n + 1) (insAt σ n j) := by
+  obtain ⟨t, ht, hwt⟩ := single_surj h hn hs hj
+  have hinj := walk_no_repeat h hn (B := n) hs
+  have huniq : ∀ i, i < n → i ≠ t → iter σ i 0 ≠ j := fun i hi hne e =>
+    hne (hinj i t hi ht (e.trans hwt.symm))
+  have hpre : ∀ i, i < t → iter σ i 0 ≠ j := fun i hi => huniq i (Nat.lt_trans hi ht) (Nat.ne_of_lt hi)
+  intro k hk hpos
+  cases Nat.lt_or_ge t k with
+  | inr hle =>
+    rw [walk_prefix h hn k (fun i hi => hpre i (Nat.lt_of_lt_of_le hi hle))]
+    exact hs k (Nat.lt_of_le_of_lt hle ht) hpos
+  | inl hlt =>
+    cases k with
+    | zero => exact absurd hlt (Nat.not_lt_zero t)
+    | succ k' =>
+      have hk' : k' < n := Nat.lt_of_succ_lt_succ hk
+      cases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hlt) with
+      | inl hlt' =>
+        rw [walk_suffix h hn hj hwt hpre k' hlt'
+          (fun i hi hik => huniq i (Nat.lt_trans hik hk') (Nat.ne_of_gt hi))]
+        exact hs k' hk' (Nat.lt_of_le_of_lt (Nat.zero_le t) hlt')
+      | inr he =>
+        show nth (insAt σ n j) (iter (insAt σ n j) k' 0) ≠ 0
+        rw [← he, walk_prefix h hn t hpre, hwt, nth_ins_self h.1 (Nat.le_of_lt hj)]
+        exact Nat.ne_of_gt hn
+
+/-- A single cycle on `n + 1` states is the insertion of the last state after a state `j < n` of a single
+cycle on `n` states. -/
+theorem single_of_ins {n j : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) (hj : j ≤ n)
+    (hs : Single (n + 1) (insAt σ n j)) : j < n ∧ Single n σ := by
+  have hjn : j < n := by
+    cases Nat.lt_or_eq_of_le hj with
+    | inl hlt => exact hlt
+    | inr he =>
+      obtain ⟨r, hr, hrn, hw⟩ := walk_returns h hn
+      have e := walk_prefix (j := j) h hn r (fun i _ => by rw [he]; exact Nat.ne_of_lt (iter_lt h hn i))
+      exact absurd (e.trans hw) (hs r (Nat.lt_succ_of_le hrn) hr)
+  refine ⟨hjn, fun k hk hpos hwk => ?_⟩
+  cases least_or_none (fun d => 0 < d ∧ iter σ d 0 = 0) (fun _ => inferInstance) (k + 1) with
+  | inl hnone => exact hnone k (Nat.lt_succ_self k) ⟨hpos, hwk⟩
+  | inr hex =>
+    obtain ⟨r, hr, ⟨hrpos, hwr⟩, hmin⟩ := hex
+    have hrk : r ≤ k := Nat.le_of_lt_succ hr
+    have hinj := walk_no_repeat h hn (B := r) (fun d hd hpos' e => hmin d hd ⟨hpos', e⟩)
+    cases least_or_none (fun i => iter σ i 0 = j) (fun _ => inferInstance) r with
+    | inl hno =>
+      exact hs r (Nat.lt_succ_of_lt (Nat.lt_of_le_of_lt hrk hk)) hrpos ((walk_prefix h hn r hno).trans hwr)
+    | inr hex2 =>
+      obtain ⟨t, ht, hwt, hmin2⟩ := hex2
+      have e := walk_suffix h hn hjn hwt hmin2 r ht
+        (fun i hi hir ei => Nat.ne_of_gt hi (hinj i t hir ht (ei.trans hwt.symm)))
+      exact hs (r + 1) (Nat.succ_lt_succ (Nat.lt_of_le_of_lt hrk hk)) (Nat.zero_lt_succ r) (e.trans hwr)
+
+/-! ### The count of the single cycles -/
+
+instance decSingle (n : Nat) (σ : List Nat) : Decidable (Single n σ) :=
+  inferInstanceAs (Decidable (∀ k, k < n → 0 < k → iter σ k 0 ≠ 0))
+
+/-- The indicator of a single cycle. -/
+def sI (σ : List Nat) : Nat := if Single σ.length σ then 1 else 0
+
+theorem sI_pos {n : Nat} {σ : List Nat} (hl : σ.length = n) (h : Single n σ) : sI σ = 1 :=
+  ite_eq_left (by rw [hl]; exact h)
+
+theorem sI_neg {n : Nat} {σ : List Nat} (hl : σ.length = n) (h : ¬ Single n σ) : sI σ = 0 :=
+  ite_eq_right (by rw [hl]; exact h)
+
+theorem sI_ins {n j : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) (hj : j < n) :
+    sI (insAt σ n j) = sI σ :=
+  match decSingle n σ with
+  | isTrue hs => (sI_pos (length_insAt h.1 j) (single_ins h hn hs hj)).trans (sI_pos h.1 hs).symm
+  | isFalse hs =>
+    (sI_neg (length_insAt h.1 j) (fun hτ => hs (single_of_ins h hn (Nat.le_of_lt hj) hτ).2)).trans
+      (sI_neg h.1 hs).symm
+
+theorem sI_ins_last {n : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) : sI (insAt σ n n) = 0 :=
+  sI_neg (length_insAt h.1 n) (fun hτ => Nat.lt_irrefl n (single_of_ins h hn (Nat.le_refl n) hτ).1)
+
+theorem sumN_const (c : Nat) : ∀ k, sumN (fun _ => c) k = k * c
+  | 0 => (Nat.zero_mul c).symm
+  | k + 1 => by
+    show sumN (fun _ => c) k + c = (k + 1) * c
+    rw [sumN_const c k, Nat.succ_mul]
+
+theorem sumN_zero {φ : Nat → Nat} : ∀ k, (∀ i, i < k → φ i = 0) → sumN φ k = 0
+  | 0, _ => rfl
+  | k + 1, h => by
+    show sumN φ k + φ k = 0
+    rw [sumN_zero k (fun i hi => h i (Nat.lt_succ_of_lt hi)), h k (Nat.lt_succ_self k)]
+
+/-- Of the `n + 1` insertions of the last state into a law on `n ≥ 1` states, `n` are single cycles if the law
+is one, and none otherwise. -/
+theorem single_sum {n : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) :
+    sumN (fun j => sI (insAt σ n j)) (n + 1) = n * sI σ := by
+  show sumN (fun j => sI (insAt σ n j)) n + sI (insAt σ n n) = n * sI σ
+  rw [sI_ins_last h hn, Nat.add_zero, sumN_congr n (fun j hj => sI_ins h hn hj)]
+  exact sumN_const (sI σ) n
+
+/-- The number of single cycles on `n` states. -/
+def S (n : Nat) : Nat := sumL sI (laws n)
+
+theorem S_step (n : Nat) : S (n + 2) = (n + 1) * S (n + 1) :=
+  (sumL_lawsStep sI (n + 1) (laws (n + 1))).trans
+    ((sumL_congr (laws (n + 1))
+        (fun σ m => single_sum (laws_sound (n + 1) σ m) (Nat.zero_lt_succ n))).trans
+      (sumL_mul (n + 1) sI (laws (n + 1))))
+
+theorem S_one : S 1 = 1 := by decide
+
+/-- 24:D3, 24:D7, the count: the single cycles on `n + 1` states number `n!`. -/
+theorem count_single : ∀ n, S (n + 1) = fact n
+  | 0 => S_one
+  | n + 1 => (S_step n).trans (congrArg (fun x => (n + 1) * x) (count_single n))
+
+/-- 24:D7: A single cycle on at least two states has no fixed state. -/
+theorem single_no_fix {n : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 2 ≤ n) (hs : Single n σ) :
+    fixes σ = 0 := by
+  have hn0 : 0 < n := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hn
+  rw [fixes_eq h.1]
+  apply sumN_zero
+  intro x hx
+  apply ind_ne
+  intro hfix
+  obtain ⟨t, _, hwt⟩ := single_surj h hn0 hs hx
+  have e : iter σ (1 + t) 0 = iter σ t 0 := by
+    rw [Nat.add_comm 1 t]
+    show nth σ (iter σ t 0) = iter σ t 0
+    rw [hwt]; exact hfix
+  exact hs 1 (Nat.lt_of_lt_of_le (Nat.lt_succ_self 1) hn) (Nat.zero_lt_succ 0) (iter_cancel h hn0 e)
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaPermRows.lean -/
+
+/-!
+# FrcCore.Theme.KurepaPermRows — the counts of rows D1, D3, D5 and D7 (24-kurepa)
+
+The laws on `q + 1` states whose only fixed state is the last one number `der q` (24:D1). The laws on `n ≥ 2`
+states with no fixed state that are not a single cycle number `T n = der n - (n - 1)!`. On an odd prime shell
+`p = q + 2`, `K p = 1 + T (p - 1)` (24:D3), and `p` divides `T p` (24:D5). On the shell of `N²` states,
+`N K N = ((N - 1)! + 1) + T N` (24:D5). The laws on `n` states number `n` times the single cycles (24:D7).
+No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+/-- The indicator of a law on `q + 1` states whose only fixed state is the last one. -/
+def onlyLast (q : Nat) (τ : List Nat) : Nat := ind (nth τ q) q * ind (fixes τ) 1
+
+theorem only_last_ins {q : Nat} {σ : List Nat} (h : IsLaw q σ) :
+    sumN (fun j => onlyLast q (insAt σ q j)) (q + 1) = ind (fixes σ) 0 := by
+  have hz : sumN (fun j => onlyLast q (insAt σ q j)) q = 0 := sumN_zero q (fun j hj => by
+    show ind (nth (insAt σ q j) q) q * ind (fixes (insAt σ q j)) 1 = 0
+    rw [nth_ins_top h.1 (Nat.ne_of_lt hj), ind_ne (Nat.ne_of_lt (h.2.1 j hj)), Nat.zero_mul])
+  show sumN (fun j => onlyLast q (insAt σ q j)) q + onlyLast q (insAt σ q q) = ind (fixes σ) 0
+  rw [hz, Nat.zero_add]
+  show ind (nth (insAt σ q q) q) q * ind (fixes (insAt σ q q)) 1 = ind (fixes σ) 0
+  rw [nth_ins_self h.1 (Nat.le_refl q), ind_self, Nat.one_mul, fixes_ins_last h]
+  exact ind_succ (fixes σ) 0
+
+/-- 24:D1, the count: the laws on `q + 1` states whose only fixed state is the last one number `der q`. -/
+theorem count_only_last (q : Nat) : sumL (onlyLast q) (laws (q + 1)) = der q :=
+  (sumL_lawsStep (onlyLast q) q (laws q)).trans
+    ((sumL_congr (laws q) (fun σ m => only_last_ins (laws_sound q σ m))).trans (count_der q))
+
+/-- The number of laws on `n` states with no fixed state that are not a single cycle. -/
+def T (n : Nat) : Nat := sumL (fun σ => ind (fixes σ) 0 * ind (sI σ) 0) (laws n)
+
+theorem single_alg : ind 0 0 * ind 1 0 + 1 = ind 0 0 := by decide
+
+theorem nonsingle_alg (x : Nat) : x * ind 0 0 + 0 = x := by
+  rw [ind_self, Nat.mul_one, Nat.add_zero]
+
+theorem der_split {n : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 2 ≤ n) :
+    ind (fixes σ) 0 * ind (sI σ) 0 + sI σ = ind (fixes σ) 0 :=
+  match decSingle n σ with
+  | isTrue hs => by
+    rw [sI_pos h.1 hs, single_no_fix h hn hs]
+    exact single_alg
+  | isFalse hs => by
+    rw [sI_neg h.1 hs]
+    exact nonsingle_alg _
+
+/-- The laws with no fixed state are the single cycles and the laws of `T`, for `n ≥ 2`. -/
+theorem T_add {n : Nat} (hn : 2 ≤ n) : T n + S n = der n :=
+  ((sumL_add (fun σ => ind (fixes σ) 0 * ind (sI σ) 0) sI (laws n)).symm.trans
+    (sumL_congr (laws n) (fun σ m => der_split (laws_sound n σ m) hn))).trans (count_der n)
+
+/-- 24:D7: the laws on `n + 1` states number `n + 1` times the single cycles. -/
+theorem laws_per_single (n : Nat) : fact (n + 1) = (n + 1) * S (n + 1) :=
+  congrArg (fun x => (n + 1) * x) (count_single n).symm
+
+section shell
+
+variable {p : Nat} [Pos p]
+
+/-- 24:D1: on an odd cardinality `p = q + 1`, `K p` is congruent to the number of laws on `p` states whose only
+fixed state is the last one. -/
+theorem left_factorial_counts_laws {q : Nat} (hq : q + 1 = p) (hodd : p % 2 = 1) :
+    K p % p = sumL (onlyLast q) (laws (q + 1)) % p := by
+  rw [count_only_last]
+  exact left_factorial_count hq hodd
+
+/-- 24:D3: on an odd prime shell `p = q + 2`, `K p = 1 + T (p - 1)`. -/
+theorem left_factorial_shorter_cycles {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    (Shell.ofNat (K p) : Shell p) = 1 + Shell.ofNat (T (q + 1)) := by
+  have hq0 : 0 < q := by
+    cases q with
+    | zero =>
+      have h : (0 + 2) % 2 = 1 := by rw [hq]; exact hodd
+      exact absurd h (by decide)
+    | succ q' => exact Nat.zero_lt_succ q'
+  have hT : T (q + 1) + fact q = der (q + 1) :=
+    (congrArg (fun x => T (q + 1) + x) (count_single q)).symm.trans (T_add (Nat.succ_le_succ hq0))
+  have h1 : (Shell.ofNat (K p) : Shell p) = DS (q + 1) := left_factorial_is_derangement hq hodd
+  rw [h1, ← der_eq (q + 1), ← hT, ← ofNat_add', ← factS_eq, factorial_sub_two hq hp hodd]
+  exact Shell.add_comm _ _
+
+/-- 24:D5: on an odd prime shell `p = q + 2`, `p` divides the number `T p` of laws on `p` states with no fixed
+state and a cycle shorter than `p`. -/
+theorem shorter_cycles_divisible {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    (Shell.ofNat (T (q + 2)) : Shell p) = 0 := by
+  have hT : T (q + 2) + fact (q + 1) = der (q + 2) :=
+    (congrArg (fun x => T (q + 2) + x) (count_single (q + 1))).symm.trans
+      (T_add (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le q))))
+  have e1 : (Shell.ofNat (der (q + 2)) : Shell p) = -1 :=
+    (der_eq (q + 2)).trans (derangement_self (q := q + 1) hq hodd)
+  have e2 : (Shell.ofNat (fact (q + 1)) : Shell p) = -1 := (factS_eq (q + 1)).symm.trans (wilson hq hp hodd)
+  have e3 : (Shell.ofNat (T (q + 2)) : Shell p) + Shell.ofNat (fact (q + 1)) = Shell.ofNat (der (q + 2)) := by
+    rw [ofNat_add', hT]
+  rw [e2, e1] at e3
+  exact Shell.add_right_cancel (e3.trans (Shell.zero_add (-1)).symm)
+
+end shell
+
+/-- 24:D5, the sum: on the shell of `N²` states, `N K N = ((N - 1)! + 1) + T N` for an odd `N ≥ 2`. With
+`wilson_quotients` and `shorter_cycles_divisible`, each term on the right is `N` times a residue on a prime `N`:
+the Wilson quotient `W` and the count `M`. -/
+theorem wilson_quotient_count {N q : Nat} [Pos (N * N)] (hq : q + 1 = N) (hodd : N % 2 = 1) (hN : 2 ≤ N) :
+    (Shell.ofNat N * Shell.ofNat (K N) : Shell (N * N)) = (factS q + 1) + Shell.ofNat (T N) := by
+  have hS : S N = fact q := by rw [← hq]; exact count_single q
+  have hT : T N + fact q = der N := by rw [← hS]; exact T_add hN
+  have e : (DS N : Shell (N * N)) + -factS q = Shell.ofNat (T N) := by
+    rw [← der_eq N, ← hT, ← ofNat_add', ← factS_eq, Shell.add_assoc, Shell.add_neg, Shell.add_zero]
+  rw [wilson_quotient_sum hq hodd, e]
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaPermSym.lean -/
+
+/-!
+# FrcCore.Theme.KurepaPermSym — the given state of row D1 is any state (24-kurepa)
+
+The laws on `q + 1` states whose only fixed state is a given state `s` number `der q`, for every state `s`
+(`count_only_at`), and so for the origin `s = 0` (`count_only_origin`). The count of `FrcCore.KurepaPermRows` is the
+case of the last state. Conjugation by the exchange of `s` with the last state maps the laws onto themselves, is
+its own inverse, keeps the number of fixed states, and carries the fixed state `s` to the last state. A sum over
+the exact enumeration of the laws does not change under such a map (`sumL_invol`). No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+/-! ### Sums over a list of laws, under a map that is its own inverse -/
+
+/-- Remove the first occurrence of a law from a list. -/
+def eraseL (a : List Nat) : List (List Nat) → List (List Nat)
+  | [] => []
+  | b :: M => if b = a then M else b :: eraseL a M
+
+theorem sumL_erase (f : List Nat → Nat) (a : List Nat) :
+    ∀ M, memL a M → sumL f M = f a + sumL f (eraseL a M)
+  | [], h => False.elim h
+  | b :: M, h =>
+    match (inferInstance : Decidable (b = a)) with
+    | isTrue e => by
+      show f b + sumL f M = f a + sumL f (if b = a then M else b :: eraseL a M)
+      rw [ite_eq_left e, e]
+    | isFalse e => by
+      have hm : memL a M := h.elim (fun e' => absurd e' e) id
+      show f b + sumL f M = f a + sumL f (if b = a then M else b :: eraseL a M)
+      rw [ite_eq_right e, sumL_erase f a M hm]
+      exact Nat.add_left_comm _ _ _
+
+theorem memL_erase_of_ne {x a : List Nat} (hne : x ≠ a) : ∀ M, memL x M → memL x (eraseL a M)
+  | [], h => False.elim h
+  | b :: M, h =>
+    match (inferInstance : Decidable (b = a)) with
+    | isTrue e => by
+      show memL x (if b = a then M else b :: eraseL a M)
+      rw [ite_eq_left e]
+      exact h.elim (fun e' => absurd (e'.symm.trans e) hne) id
+    | isFalse e => by
+      show memL x (if b = a then M else b :: eraseL a M)
+      rw [ite_eq_right e]
+      exact h.elim Or.inl (fun hm => Or.inr (memL_erase_of_ne hne M hm))
+
+/-- A list with no law twice, inside another list, has the smaller sum. -/
+theorem sumL_le_of_subset (f : List Nat → Nat) :
+    ∀ L M, NoDupL L → (∀ x, memL x L → memL x M) → sumL f L ≤ sumL f M
+  | [], _, _, _ => Nat.zero_le _
+  | a :: L, M, hnd, hsub => by
+    have ha : memL a M := hsub a (Or.inl rfl)
+    have ih : sumL f L ≤ sumL f (eraseL a M) :=
+      sumL_le_of_subset f L (eraseL a M) hnd.2 (fun x hx =>
+        memL_erase_of_ne (fun (e : x = a) => hnd.1 (by rw [← e]; exact hx)) M (hsub x (Or.inr hx)))
+    rw [sumL_erase f a M ha]
+    exact Nat.add_le_add_left ih (f a)
+
+/-- The image of a list of laws under a map. -/
+def mapL (φ : List Nat → List Nat) : List (List Nat) → List (List Nat)
+  | [] => []
+  | a :: L => φ a :: mapL φ L
+
+theorem sumL_mapL (f : List Nat → Nat) (φ : List Nat → List Nat) :
+    ∀ L, sumL f (mapL φ L) = sumL (fun σ => f (φ σ)) L
+  | [] => rfl
+  | a :: L => congrArg (fun x => f (φ a) + x) (sumL_mapL f φ L)
+
+theorem memL_mapL (φ : List Nat → List Nat) (y : List Nat) :
+    ∀ L, memL y (mapL φ L) → ∃ x, memL x L ∧ φ x = y
+  | [], h => False.elim h
+  | a :: L, h =>
+    h.elim (fun e => ⟨a, Or.inl rfl, e⟩)
+      (fun hm => match memL_mapL φ y L hm with | ⟨x, hx, e⟩ => ⟨x, Or.inr hx, e⟩)
+
+theorem nodup_mapL (φ : List Nat → List Nat) :
+    ∀ L, NoDupL L → (∀ x y, memL x L → memL y L → φ x = φ y → x = y) → NoDupL (mapL φ L)
+  | [], _, _ => True.intro
+  | a :: L, hnd, hinj =>
+    ⟨fun hm => match memL_mapL φ (φ a) L hm with
+      | ⟨x, hx, e⟩ => hnd.1 ((hinj x a (Or.inr hx) (Or.inl rfl) e) ▸ hx),
+     nodup_mapL φ L hnd.2 (fun x y hx hy => hinj x y (Or.inr hx) (Or.inr hy))⟩
+
+theorem sumL_invol_le (f : List Nat → Nat) (φ : List Nat → List Nat) (L : List (List Nat)) (hnd : NoDupL L)
+    (hφ : ∀ σ, memL σ L → memL (φ σ) L) (hinv : ∀ σ, memL σ L → φ (φ σ) = σ) :
+    sumL (fun σ => f (φ σ)) L ≤ sumL f L := by
+  have hinj : ∀ x y, memL x L → memL y L → φ x = φ y → x = y := fun x y hx hy e =>
+    (hinv x hx).symm.trans ((congrArg φ e).trans (hinv y hy))
+  rw [← sumL_mapL f φ L]
+  exact sumL_le_of_subset f (mapL φ L) L (nodup_mapL φ L hnd hinj)
+    (fun y hy => match memL_mapL φ y L hy with | ⟨x, hx, e⟩ => e ▸ hφ x hx)
+
+/-- A sum over a list with no law twice does not change under a map of the list onto itself that is its own
+inverse. -/
+theorem sumL_invol (f : List Nat → Nat) (φ : List Nat → List Nat) (L : List (List Nat)) (hnd : NoDupL L)
+    (hφ : ∀ σ, memL σ L → memL (φ σ) L) (hinv : ∀ σ, memL σ L → φ (φ σ) = σ) :
+    sumL (fun σ => f (φ σ)) L = sumL f L := by
+  have h1 := sumL_invol_le f φ L hnd hφ hinv
+  have h2 := sumL_invol_le (fun σ => f (φ σ)) φ L hnd hφ hinv
+  have e : sumL (fun σ => f (φ (φ σ))) L = sumL f L :=
+    sumL_congr L (fun σ m => congrArg f (hinv σ m))
+  rw [e] at h2
+  exact Nat.le_antisymm h1 h2
+
+/-! ### The exchange of a state with the last state -/
+
+/-- The exchange of the states `s` and `q`. -/
+def sw (s q i : Nat) : Nat := if i = s then q else if i = q then s else i
+
+theorem sw_s (s q : Nat) : sw s q s = q := ite_eq_left rfl
+
+theorem sw_q {s q : Nat} (h : q ≠ s) : sw s q q = s := by
+  show (if q = s then q else if q = q then s else q) = s
+  rw [ite_eq_right h, ite_eq_left (rfl : q = q)]
+
+theorem sw_other {s q i : Nat} (h1 : i ≠ s) (h2 : i ≠ q) : sw s q i = i := by
+  show (if i = s then q else if i = q then s else i) = i
+  rw [ite_eq_right h1, ite_eq_right h2]
+
+theorem sw_invol {s q : Nat} (hsq : q ≠ s) (i : Nat) : sw s q (sw s q i) = i :=
+  match Nat.decEq i s, Nat.decEq i q with
+  | isTrue e, _ => by rw [e, sw_s, sw_q hsq]
+  | isFalse _, isTrue e => by rw [e, sw_q hsq, sw_s]
+  | isFalse e1, isFalse e2 => by rw [sw_other e1 e2, sw_other e1 e2]
+
+theorem sw_lt {s q : Nat} (hs : s < q) {i : Nat} (hi : i < q + 1) : sw s q i < q + 1 :=
+  match Nat.decEq i s, Nat.decEq i q with
+  | isTrue e, _ => by rw [e, sw_s]; exact Nat.lt_succ_self q
+  | isFalse _, isTrue e => by rw [e, sw_q (Nat.ne_of_gt hs)]; exact Nat.lt_succ_of_lt hs
+  | isFalse e1, isFalse e2 => by rw [sw_other e1 e2]; exact hi
+
+theorem sw_inj {s q : Nat} (hsq : q ≠ s) {i j : Nat} (h : sw s q i = sw s q j) : i = j :=
+  (sw_invol hsq i).symm.trans ((congrArg (sw s q) h).trans (sw_invol hsq j))
+
+theorem ind_iff {a b c d : Nat} (h : a = b ↔ c = d) : ind a b = ind c d :=
+  match Nat.decEq a b with
+  | isTrue e => by rw [e, h.mp e, ind_self, ind_self]
+  | isFalse e => by rw [ind_ne e, ind_ne (fun e' => e (h.mpr e'))]
+
+theorem ind_sw {s q : Nat} (hsq : q ≠ s) (x i : Nat) : ind (sw s q x) i = ind x (sw s q i) :=
+  ind_iff ⟨fun e => by rw [← e, sw_invol hsq], fun e => by rw [e, sw_invol hsq]⟩
+
+/-- Two sums that differ at one index. -/
+theorem sumN_diff {φ ψ : Nat → Nat} {j : Nat} : ∀ k, j < k →
+    (∀ i, i < k → i ≠ j → φ i = ψ i) → sumN φ k + ψ j = sumN ψ k + φ j
+  | 0, h, _ => absurd h (Nat.not_lt_zero j)
+  | k + 1, h, hc => by
+    show sumN φ k + φ k + ψ j = sumN ψ k + ψ k + φ j
+    cases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ h) with
+    | inl hlt =>
+      rw [Nat.add_right_comm (sumN φ k) (φ k) (ψ j),
+        sumN_diff k hlt (fun i hi => hc i (Nat.lt_succ_of_lt hi)),
+        hc k (Nat.lt_succ_self k) (Nat.ne_of_gt hlt), Nat.add_right_comm (sumN ψ k) (φ j) (ψ k)]
+    | inr he =>
+      have hcong : sumN φ j = sumN ψ j :=
+        sumN_congr j (fun i hi => hc i (Nat.lt_succ_of_lt (he ▸ hi)) (Nat.ne_of_lt hi))
+      rw [← he, hcong, Nat.add_right_comm]
+
+/-- A sum over the states does not change under the exchange. -/
+theorem sumN_sw (g : Nat → Nat) {s q : Nat} (hs : s < q) :
+    sumN (fun i => g (sw s q i)) (q + 1) = sumN g (q + 1) := by
+  have hne : q ≠ s := Nat.ne_of_gt hs
+  have h1 : sumN (fun i => g (sw s q i)) q + g s = sumN g q + g (sw s q s) :=
+    sumN_diff (φ := fun i => g (sw s q i)) (ψ := g) q hs
+      (fun i hi hij => congrArg g (sw_other hij (Nat.ne_of_lt hi)))
+  show sumN (fun i => g (sw s q i)) q + g (sw s q q) = sumN g q + g q
+  rw [sw_q hne, h1, sw_s]
+
+/-- The conjugate of a law by the exchange of `s` with the last state `q`. -/
+def conj (s q : Nat) (τ : List Nat) : List Nat := tab (fun i => sw s q (nth τ (sw s q i))) (q + 1)
+
+theorem nth_conj (s q : Nat) (τ : List Nat) {i : Nat} (hi : i < q + 1) :
+    nth (conj s q τ) i = sw s q (nth τ (sw s q i)) :=
+  nth_tab (fun i => sw s q (nth τ (sw s q i))) (q + 1) i hi
+
+theorem conj_law {s q : Nat} (hs : s < q) {τ : List Nat} (h : IsLaw (q + 1) τ) : IsLaw (q + 1) (conj s q τ) :=
+  ⟨length_tab _ (q + 1),
+   fun i hi => by rw [nth_conj s q τ hi]; exact sw_lt hs (h.2.1 _ (sw_lt hs hi)),
+   fun i j hi hj e => by
+    rw [nth_conj s q τ hi, nth_conj s q τ hj] at e
+    exact sw_inj (Nat.ne_of_gt hs) (h.2.2 _ _ (sw_lt hs hi) (sw_lt hs hj) (sw_inj (Nat.ne_of_gt hs) e))⟩
+
+theorem conj_conj {s q : Nat} (hs : s < q) {τ : List Nat} (h : IsLaw (q + 1) τ) : conj s q (conj s q τ) = τ := by
+  have hl : (conj s q (conj s q τ)).length = q + 1 := length_tab _ (q + 1)
+  apply ext_nth _ _ (hl.trans h.1.symm)
+  intro i hi
+  rw [hl] at hi
+  rw [nth_conj s q _ hi, nth_conj s q τ (sw_lt hs hi), sw_invol (Nat.ne_of_gt hs), sw_invol (Nat.ne_of_gt hs)]
+
+theorem fixes_conj {s q : Nat} (hs : s < q) {τ : List Nat} (h : IsLaw (q + 1) τ) :
+    fixes (conj s q τ) = fixes τ := by
+  have hne : q ≠ s := Nat.ne_of_gt hs
+  have hl : (conj s q τ).length = q + 1 := length_tab _ (q + 1)
+  rw [fixes_eq hl, fixes_eq h.1]
+  have hterm : ∀ i, i < q + 1 → ind (nth (conj s q τ) i) i = ind (nth τ (sw s q i)) (sw s q i) := fun i hi => by
+    rw [nth_conj s q τ hi, ind_sw hne]
+  rw [sumN_congr (q + 1) hterm]
+  exact sumN_sw (fun j => ind (nth τ j) j) hs
+
+/-! ### The count -/
+
+/-- The indicator of a law whose only fixed state is `s`. -/
+def onlyAt (s : Nat) (τ : List Nat) : Nat := ind (nth τ s) s * ind (fixes τ) 1
+
+theorem only_at_conj {s q : Nat} (hs : s < q) {τ : List Nat} (h : IsLaw (q + 1) τ) :
+    onlyLast q (conj s q τ) = onlyAt s τ := by
+  have hne : q ≠ s := Nat.ne_of_gt hs
+  show ind (nth (conj s q τ) q) q * ind (fixes (conj s q τ)) 1 = ind (nth τ s) s * ind (fixes τ) 1
+  rw [nth_conj s q τ (Nat.lt_succ_self q), fixes_conj hs h, sw_q hne, ind_sw hne, sw_q hne]
+
+/-- 24:D1, for every state: the laws on `q + 1` states whose only fixed state is `s` number `der q`. -/
+theorem count_only_at (q s : Nat) (hs : s ≤ q) : sumL (onlyAt s) (laws (q + 1)) = der q := by
+  cases Nat.lt_or_eq_of_le hs with
+  | inr e => rw [e]; exact count_only_last q
+  | inl hlt =>
+    have e1 : sumL (onlyAt s) (laws (q + 1)) = sumL (fun τ => onlyLast q (conj s q τ)) (laws (q + 1)) :=
+      sumL_congr (laws (q + 1)) (fun τ m => (only_at_conj hlt (laws_sound (q + 1) τ m)).symm)
+    have e2 : sumL (fun τ => onlyLast q (conj s q τ)) (laws (q + 1)) = sumL (onlyLast q) (laws (q + 1)) :=
+      sumL_invol (onlyLast q) (conj s q) (laws (q + 1)) (laws_nodup (q + 1))
+        (fun τ m => laws_complete (q + 1) _ (conj_law hlt (laws_sound (q + 1) τ m)))
+        (fun τ m => conj_conj hlt (laws_sound (q + 1) τ m))
+    exact e1.trans (e2.trans (count_only_last q))
+
+/-- 24:D1: the laws on `q + 1` states whose only fixed state is the origin number `der q`. -/
+theorem count_only_origin (q : Nat) : sumL (onlyAt 0) (laws (q + 1)) = der q :=
+  count_only_at q 0 (Nat.zero_le q)
+
+section shell
+
+variable {p : Nat} [Pos p]
+
+/-- 24:D1: on an odd cardinality `p = q + 1`, `K p` is congruent to the number of laws on `p` states whose only
+fixed state is a given state `s`. -/
+theorem left_factorial_counts_laws_at {q : Nat} (hq : q + 1 = p) (hodd : p % 2 = 1) (s : Nat) (hs : s ≤ q) :
+    K p % p = sumL (onlyAt s) (laws (q + 1)) % p := by
+  rw [count_only_at q s hs]
+  exact left_factorial_count hq hodd
+
+/-- 24:D1: on an odd cardinality `p = q + 1`, `K p` is congruent to the number of laws on `p` states whose only
+fixed state is the origin. -/
+theorem left_factorial_counts_origin {q : Nat} (hq : q + 1 = p) (hodd : p % 2 = 1) :
+    K p % p = sumL (onlyAt 0) (laws (q + 1)) % p :=
+  left_factorial_counts_laws_at hq hodd 0 (Nat.zero_le q)
+
+end shell
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaBellRec.lean -/
+
+/-!
+# FrcCore.Theme.KurepaBellRec — the Bell triangle and the recurrence of the Bell numbers (24-kurepa)
+
+The numbers `bell n` of `FrcCore.KurepaBell` are the first entries of the rows of the Bell triangle. This module
+proves that they are the Bell numbers of the usual recurrence: `B 0 = 1` and `B (n + 1) = Σ_{j ≤ n} C(n, j) B j`,
+with `C(n, j)` the entries of Pascal's triangle (`bell_zero`, `bell_rec`). The recurrence determines the sequence.
+No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+/-- Pascal's triangle. -/
+def choose : Nat → Nat → Nat
+  | 0, 0 => 1
+  | 0, _ + 1 => 0
+  | _ + 1, 0 => 1
+  | n + 1, k + 1 => choose n k + choose n (k + 1)
+
+theorem choose_zero : ∀ n, choose n 0 = 1
+  | 0 => rfl
+  | _ + 1 => rfl
+
+theorem choose_lt : ∀ n k, n < k → choose n k = 0
+  | 0, 0, h => absurd h (Nat.lt_irrefl 0)
+  | 0, _ + 1, _ => rfl
+  | _ + 1, 0, h => absurd h (Nat.not_lt_zero _)
+  | n + 1, k + 1, h => by
+    have h' : n < k := Nat.lt_of_succ_lt_succ h
+    show choose n k + choose n (k + 1) = 0
+    rw [choose_lt n k h', choose_lt n (k + 1) (Nat.lt_succ_of_lt h')]
+
+theorem sumN_succ' (φ : Nat → Nat) : ∀ k, sumN φ (k + 1) = φ 0 + sumN (fun j => φ (j + 1)) k
+  | 0 => Nat.zero_add (φ 0)
+  | k + 1 => by
+    show sumN φ (k + 1) + φ (k + 1) = φ 0 + (sumN (fun j => φ (j + 1)) k + φ (k + 1))
+    rw [sumN_succ' φ k, Nat.add_assoc]
+
+theorem sumN_add (φ ψ : Nat → Nat) : ∀ k, sumN (fun j => φ j + ψ j) k = sumN φ k + sumN ψ k
+  | 0 => rfl
+  | k + 1 => by
+    show sumN (fun j => φ j + ψ j) k + (φ k + ψ k) = sumN φ k + φ k + (sumN ψ k + ψ k)
+    rw [sumN_add φ ψ k, FRC.Nat.add_add_add_comm]
+
+/-- Pascal's rule, summed against a sequence. -/
+theorem pascal_sum (b : Nat → Nat) (k : Nat) :
+    sumN (fun j => choose (k + 1) j * b j) (k + 2) =
+      sumN (fun j => choose k j * b (j + 1)) (k + 1) + sumN (fun j => choose k j * b j) (k + 1) := by
+  have e1 : sumN (fun j => choose (k + 1) j * b j) (k + 2) =
+      choose (k + 1) 0 * b 0 + sumN (fun j => (choose k j + choose k (j + 1)) * b (j + 1)) (k + 1) :=
+    sumN_succ' (fun j => choose (k + 1) j * b j) (k + 1)
+  have hsplit : ∀ j, j < k + 1 → (choose k j + choose k (j + 1)) * b (j + 1) =
+      choose k j * b (j + 1) + choose k (j + 1) * b (j + 1) := fun j _ => FRC.Nat.add_mul _ _ _
+  have e2 : sumN (fun j => choose k (j + 1) * b (j + 1)) (k + 1) =
+      sumN (fun j => choose k (j + 1) * b (j + 1)) k := by
+    show sumN (fun j => choose k (j + 1) * b (j + 1)) k + choose k (k + 1) * b (k + 1) =
+      sumN (fun j => choose k (j + 1) * b (j + 1)) k
+    rw [choose_lt k (k + 1) (Nat.lt_succ_self k), Nat.zero_mul]
+    rfl
+  have e3 : sumN (fun j => choose k j * b j) (k + 1) =
+      choose k 0 * b 0 + sumN (fun j => choose k (j + 1) * b (j + 1)) k :=
+    sumN_succ' (fun j => choose k j * b j) k
+  rw [e1, sumN_congr (k + 1) hsplit,
+    sumN_add (fun j => choose k j * b (j + 1)) (fun j => choose k (j + 1) * b (j + 1)) (k + 1), e2, e3,
+    choose_zero (k + 1), choose_zero k, Nat.one_mul]
+  exact Nat.add_left_comm _ _ _
+
+/-- The entries of the Bell triangle: `T (m + k, k) = Σ_{j ≤ k} C(k, j) B (m + j)`. -/
+theorem bellRow_binom : ∀ k m, bellRow (m + k) k = sumN (fun j => choose k j * bell (m + j)) (k + 1)
+  | 0, m => by
+    show bell m = 0 + 1 * bell m
+    rw [Nat.zero_add, Nat.one_mul]
+  | k + 1, m => by
+    have ih1 := bellRow_binom k (m + 1)
+    have ih2 := bellRow_binom k m
+    have e1 : bellRow (m + k + 1) k = sumN (fun j => choose k j * bell (m + (j + 1))) (k + 1) := by
+      have hc : ∀ j, j < k + 1 → choose k j * bell (m + 1 + j) = choose k j * bell (m + (j + 1)) := fun j _ =>
+        congrArg (fun t => choose k j * bell t) (Nat.add_right_comm m 1 j)
+      have e0 : bellRow (m + 1 + k) k = bellRow (m + k + 1) k :=
+        congrArg (fun t => bellRow t k) (Nat.add_right_comm m 1 k)
+      exact e0.symm.trans (ih1.trans (sumN_congr (k + 1) hc))
+    show bellRow (m + k + 1) k + bellRow (m + k) k = sumN (fun j => choose (k + 1) j * bell (m + j)) (k + 2)
+    rw [e1, ih2]
+    exact (pascal_sum (fun j => bell (m + j)) k).symm
+
+theorem bell_zero : bell 0 = 1 := rfl
+
+/-- 24:E2: The recurrence of the Bell numbers: `B (n + 1) = Σ_{j ≤ n} C(n, j) B j`. -/
+theorem bell_rec (n : Nat) : bell (n + 1) = sumN (fun j => choose n j * bell j) (n + 1) := by
+  have h := bellRow_binom n 0
+  rw [Nat.zero_add] at h
+  have hc : ∀ j, j < n + 1 → choose n j * bell (0 + j) = choose n j * bell j := fun j _ => by
+    rw [Nat.zero_add]
+  exact h.trans (sumN_congr (n + 1) hc)
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaCharacter.lean -/
+
+/-!
+# FrcCore.Theme.KurepaCharacter — the characters of the factorials on a prime `4m + 3` (24-kurepa)
+
+On a prime shell `p = 2h + 1` the quadratic character of a nonzero residue is `x ↦ x^h`, with the values `1` and
+`-1` (Euler's form). Let `S` be the number of `k < p` whose factorial has the character `1`, and `N` the number of
+those with the character `-1`. On a prime `p = 4n + 3`, where `h = 2n + 1` and `u = h!` is `1` or `-1`,
+`S - N ≡ u + h - 1 (mod 4)` (`character_count`, `character_count_mod`). The reflection
+`χ((p - 1 - k)!) = (-1)^(k+1) χ(k!)` pairs the factorials: a pair with `k` even holds one of each character, and a
+pair with `k` odd holds two of the same. No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+variable {p : Nat} [Pos p]
+
+/-! ### Indicators -/
+
+/-- The indicator of an equality of residues. -/
+def is (x y : Shell p) : Nat := if x = y then 1 else 0
+
+omit [Pos p] in
+theorem is_self (x : Shell p) : is x x = 1 := ite_eq_left rfl
+
+omit [Pos p] in
+theorem is_ne {x y : Shell p} (h : x ≠ y) : is x y = 0 := ite_eq_right h
+
+theorem is_neg_one (y : Shell p) : is (-y) 1 = is y (-1) :=
+  match decEq y (-1) with
+  | isTrue e => by rw [e, Shell.neg_neg, is_self, is_self]
+  | isFalse e => by rw [is_ne e, is_ne (fun h => e (by rw [← h, Shell.neg_neg]))]
+
+theorem is_neg_neg (y : Shell p) : is (-y) (-1) = is y 1 :=
+  match decEq y 1 with
+  | isTrue e => by rw [e, is_self, is_self]
+  | isFalse e => by rw [is_ne e, is_ne (fun h => e (by rw [← Shell.neg_neg y, h, Shell.neg_neg]))]
+
+theorem is_pm_sum (h1 : (-1 : Shell p) ≠ 1) {y : Shell p} (hy : y = 1 ∨ y = -1) :
+    is y 1 + is y (-1) = 1 := by
+  cases hy with
+  | inl e => rw [e, is_self, is_ne (fun h => h1 h.symm)]
+  | inr e => rw [e, is_self, is_ne h1]
+
+theorem pm_of_sq (hp : FRC.Nat.isPrime p) {y : Shell p} (h : y * y = 1) : y = 1 ∨ y = -1 := by
+  have e : (y + 1) * (y + -1) = 0 := by rw [diff_squares, h, Shell.one_mul, Shell.add_neg]
+  cases Shell.Prime.mul_eq_zero hp e with
+  | inl e1 => exact Or.inr (Shell.eq_neg_of_add_eq_zero e1)
+  | inr e2 => exact Or.inl (Shell.Prime.eq_of_sub_eq_zero e2)
+
+/-! ### Sums of counts -/
+
+theorem sumN_split (φ : Nat → Nat) (n : Nat) : ∀ k, sumN φ (n + k) = sumN φ n + sumN (fun t => φ (n + t)) k
+  | 0 => rfl
+  | k + 1 => by
+    show sumN φ (n + k) + φ (n + k) = sumN φ n + (sumN (fun t => φ (n + t)) k + φ (n + k))
+    rw [sumN_split φ n k, Nat.add_assoc]
+
+theorem sumN_reflect (A B : Nat → Nat) : ∀ m, (∀ j t, j + t + 1 = m → A t = B j) → sumN A m = sumN B m
+  | 0, _ => rfl
+  | m + 1, h => by
+    have e1 : sumN A (m + 1) = A 0 + sumN (fun t => A (t + 1)) m := sumN_succ' A m
+    have ih : sumN (fun t => A (t + 1)) m = sumN B m :=
+      sumN_reflect (fun t => A (t + 1)) B m (fun j t hjt => h j (t + 1) (congrArg Nat.succ hjt))
+    have e0 : A 0 = B m := h m 0 rfl
+    show sumN A (m + 1) = sumN B m + B m
+    rw [e1, ih, e0]
+    exact Nat.add_comm _ _
+
+theorem sumN_pairs (g : Nat → Nat) : ∀ n, sumN g (n + n) = sumN (fun i => g (i + i) + g (i + i + 1)) n
+  | 0 => rfl
+  | n + 1 => by
+    have e : sumN g (n + 1 + (n + 1)) = sumN g (n + n) + g (n + n) + g (n + n + 1) :=
+      congrArg (fun k => sumN g (k + 1)) (Nat.add_right_comm n 1 n)
+    show sumN g (n + 1 + (n + 1)) = sumN (fun i => g (i + i) + g (i + i + 1)) n + (g (n + n) + g (n + n + 1))
+    rw [e, sumN_pairs g n, Nat.add_assoc]
+
+/-- A sum over `h + (h + 1)` indices, folded onto the first `h` by a reflection. -/
+theorem sumN_fold (φ ψ : Nat → Nat) (h : Nat) (hr : ∀ j t, j + t + 1 = h → φ (h + (t + 1)) = ψ j) :
+    sumN φ (h + (h + 1)) = φ h + sumN (fun j => φ j + ψ j) h := by
+  have e1 := sumN_split φ h (h + 1)
+  have e2 : sumN (fun t => φ (h + t)) (h + 1) = φ h + sumN (fun t => φ (h + (t + 1))) h :=
+    sumN_succ' (fun t => φ (h + t)) h
+  have e3 : sumN (fun t => φ (h + (t + 1))) h = sumN ψ h := sumN_reflect (fun t => φ (h + (t + 1))) ψ h hr
+  rw [e1, e2, e3, sumN_add φ ψ h]
+  exact Nat.add_left_comm _ _ _
+
+/-- The count behind 24:F4: with `a i + b i = 1`, `Σ (1 + 2 a i) + 4 Σ b i = Σ (1 + 2 b i) + 2n`. -/
+theorem count_alg (a b : Nat → Nat) : ∀ n, (∀ i, i < n → a i + b i = 1) →
+    sumN (fun i => 1 + (a i + a i)) n + ((sumN b n + sumN b n) + (sumN b n + sumN b n)) =
+      sumN (fun i => 1 + (b i + b i)) n + (n + n)
+  | 0, _ => rfl
+  | n + 1, h => by
+    have ih := count_alg a b n (fun i hi => h i (Nat.lt_succ_of_lt hi))
+    have hn := h n (Nat.lt_succ_self n)
+    have eterm : (1 + (a n + a n)) + ((b n + b n) + (b n + b n)) = (1 + (b n + b n)) + 2 := by
+      rw [Nat.add_assoc 1 (a n + a n), ← Nat.add_assoc (a n + a n) (b n + b n) (b n + b n),
+        FRC.Nat.add_add_add_comm (a n) (a n) (b n) (b n), hn, Nat.add_comm (1 + 1) (b n + b n),
+        ← Nat.add_assoc 1 (b n + b n) (1 + 1)]
+    have eQ : (sumN b n + b n + (sumN b n + b n)) + (sumN b n + b n + (sumN b n + b n)) =
+        ((sumN b n + sumN b n) + (sumN b n + sumN b n)) + ((b n + b n) + (b n + b n)) := by
+      rw [FRC.Nat.add_add_add_comm (sumN b n) (b n) (sumN b n) (b n),
+        FRC.Nat.add_add_add_comm (sumN b n + sumN b n) (b n + b n) (sumN b n + sumN b n) (b n + b n)]
+    have en : n + 1 + (n + 1) = n + n + 2 := congrArg Nat.succ (Nat.succ_add n n)
+    show sumN (fun i => 1 + (a i + a i)) n + (1 + (a n + a n)) +
+        ((sumN b n + b n + (sumN b n + b n)) + (sumN b n + b n + (sumN b n + b n))) =
+      sumN (fun i => 1 + (b i + b i)) n + (1 + (b n + b n)) + (n + 1 + (n + 1))
+    rw [eQ, FRC.Nat.add_add_add_comm (sumN (fun i => 1 + (a i + a i)) n) (1 + (a n + a n)), ih, eterm, en,
+      FRC.Nat.add_add_add_comm (sumN (fun i => 1 + (b i + b i)) n) (n + n)]
+
+/-! ### The character -/
+
+/-- The character of `k!` in Euler's form: `(k!)^h`. -/
+def chiF (h k : Nat) : Shell p := (factS k : Shell p) ^ h
+
+/-- The indicator that `k!` has the character `v`. -/
+def I (h : Nat) (v : Shell p) (k : Nat) : Nat := is (chiF h k) v
+
+/-- The indicator that the reflected factorial `(p - 1 - k)!` has the character `v`. -/
+def RI (h : Nat) (v : Shell p) (k : Nat) : Nat := is ((-1 : Shell p) ^ (k + 1) * chiF h k) v
+
+theorem chiF_sq {q h : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1)
+    {k : Nat} (hk : k < p) : (chiF h k : Shell p) * chiF h k = 1 := by
+  have hf := Shell.Prime.fermat hp (factS_ne_zero hq hp hodd hk)
+  rw [pred_eq hq, ← hh, Shell.pow_add] at hf
+  exact hf
+
+theorem sign_pow {h : Nat} (hs : (-1 : Shell p) ^ h = -1) :
+    ∀ k : Nat, ((-1 : Shell p) ^ k) ^ h = (-1 : Shell p) ^ k
+  | 0 => Shell.one_pow h
+  | k + 1 => by
+    show ((-1 : Shell p) ^ k * -1) ^ h = (-1 : Shell p) ^ k * -1
+    rw [Shell.mul_pow, sign_pow hs k, hs]
+
+/-- The reflection of the character: `χ(m!) = (-1)^(j+1) χ(j!)` for `j + m = p - 1`. -/
+theorem chiF_reflect {q h : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hp : FRC.Nat.isPrime p)
+    (hodd : p % 2 = 1) (hs : (-1 : Shell p) ^ h = -1) {j m : Nat} (hjm : j + m = q + 1) :
+    (chiF h m : Shell p) = (-1 : Shell p) ^ (j + 1) * chiF h j := by
+  have hj : j < p := by
+    rw [← hq]
+    exact Nat.lt_succ_of_le (Nat.le.intro hjm)
+  have e1 : (chiF h j : Shell p) * chiF h m = (-1 : Shell p) ^ (j + 1) := by
+    show (factS j : Shell p) ^ h * (factS m : Shell p) ^ h = (-1 : Shell p) ^ (j + 1)
+    rw [← Shell.mul_pow, wilson_reflection hq hp hodd j m hjm, sign_pow hs (j + 1)]
+  calc (chiF h m : Shell p) = (chiF h j * chiF h j) * chiF h m := by
+        rw [chiF_sq hq hh hp hodd hj, Shell.one_mul]
+    _ = chiF h j * (chiF h j * chiF h m) := Shell.mul_assoc _ _ _
+    _ = (-1 : Shell p) ^ (j + 1) * chiF h j := by rw [e1, Shell.mul_comm]
+
+theorem RI_even (h : Nat) (v : Shell p) (i : Nat) : RI h v (i + i) = is (-(chiF h (i + i) : Shell p)) v := by
+  show is ((-1 : Shell p) ^ (i + i + 1) * chiF h (i + i)) v = is (-(chiF h (i + i) : Shell p)) v
+  rw [Shell.pow_succ, neg_one_pow_even, Shell.one_mul, Shell.neg_one_mul]
+
+theorem RI_odd (h : Nat) (v : Shell p) (i : Nat) : RI h v (i + i + 1) = I h v (i + i + 1) := by
+  show is ((-1 : Shell p) ^ (i + i + 1 + 1) * chiF h (i + i + 1)) v = is (chiF h (i + i + 1)) v
+  rw [Shell.pow_succ, Shell.pow_succ, neg_one_pow_even, Shell.one_mul, neg_one_sq, Shell.one_mul]
+
+/-- The count of the factorials with the character `v`, folded onto the first half. -/
+theorem I_fold {q h : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1)
+    (hs : (-1 : Shell p) ^ h = -1) (v : Shell p) :
+    sumN (I h v) p = I h v h + sumN (fun j => I h v j + RI h v j) h := by
+  have hpp : h + (h + 1) = p := (congrArg Nat.succ hh).trans hq
+  have hr : ∀ j t, j + t + 1 = h → I h v (h + (t + 1)) = RI h v j := fun j t hjt => by
+    have hjm : j + (h + (t + 1)) = q + 1 :=
+      (Nat.add_left_comm j h (t + 1)).trans ((congrArg (fun x => h + x) hjt).trans hh)
+    show is (chiF h (h + (t + 1))) v = is ((-1 : Shell p) ^ (j + 1) * chiF h j) v
+    rw [chiF_reflect hq hh hp hodd hs hjm]
+  have e := sumN_fold (I h v) (RI h v) h hr
+  rw [hpp] at e
+  exact e
+
+/-- The first half in pairs, for `h = 2n + 1`. -/
+theorem I_pairs {q h n : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hn : n + n + 1 = h)
+    (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) (v : Shell p)
+    (hv : ∀ y : Shell p, y = 1 ∨ y = -1 → is y v + is (-y) v = 1) :
+    sumN (fun j => I h v j + RI h v j) h =
+      sumN (fun i => 1 + (I h v (i + i + 1) + I h v (i + i + 1))) n + 1 := by
+  have hlt : ∀ j, j < h → j < p := fun j hj => Nat.lt_trans hj (h_lt hq hh)
+  have hev : ∀ i, i + i < h → I h v (i + i) + RI h v (i + i) = 1 := fun i hi => by
+    rw [RI_even]
+    exact hv (chiF h (i + i)) (pm_of_sq hp (chiF_sq hq hh hp hodd (hlt (i + i) hi)))
+  have hterm : ∀ i, i < n → (I h v (i + i) + RI h v (i + i)) + (I h v (i + i + 1) + RI h v (i + i + 1)) =
+      1 + (I h v (i + i + 1) + I h v (i + i + 1)) := fun i hi => by
+    have hi2 : i + i < h := by
+      rw [← hn]
+      exact Nat.lt_succ_of_le (Nat.add_le_add (Nat.le_of_lt hi) (Nat.le_of_lt hi))
+    rw [hev i hi2, RI_odd]
+  have e0 : sumN (fun j => I h v j + RI h v j) h =
+      sumN (fun j => I h v j + RI h v j) (n + n) + (I h v (n + n) + RI h v (n + n)) :=
+    congrArg (sumN (fun j => I h v j + RI h v j)) hn.symm
+  rw [e0, sumN_pairs (fun j => I h v j + RI h v j) n, sumN_congr n hterm,
+    hev n (by rw [← hn]; exact Nat.lt_succ_self (n + n))]
+
+/-! ### The count -/
+
+/-- 24:F4: on a prime `p = 4n + 3`, with `h = 2n + 1` and `u = h!`. `S` counts the `k < p` whose factorial has
+the character `1`, `N` those with the character `-1`, and `Q` the odd `k < h` with the character `-1`.
+If `u = 1` then `S + 4Q = N + h`. If `u = -1` then `S + 2 + 4Q = N + h`. -/
+theorem character_count {q h n : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hn : n + n + 1 = h)
+    (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    ((factS h : Shell p) = 1 ∧
+      sumN (I h (1 : Shell p)) p +
+        ((sumN (fun i => I h (-1 : Shell p) (i + i + 1)) n + sumN (fun i => I h (-1 : Shell p) (i + i + 1)) n) +
+         (sumN (fun i => I h (-1 : Shell p) (i + i + 1)) n + sumN (fun i => I h (-1 : Shell p) (i + i + 1)) n)) =
+      sumN (I h (-1 : Shell p)) p + h) ∨
+    ((factS h : Shell p) = -1 ∧
+      sumN (I h (1 : Shell p)) p + 2 +
+        ((sumN (fun i => I h (-1 : Shell p) (i + i + 1)) n + sumN (fun i => I h (-1 : Shell p) (i + i + 1)) n) +
+         (sumN (fun i => I h (-1 : Shell p) (i + i + 1)) n + sumN (fun i => I h (-1 : Shell p) (i + i + 1)) n)) =
+      sumN (I h (-1 : Shell p)) p + h) := by
+  have h1 : (-1 : Shell p) ≠ 1 := Shell.Prime.neg_one_ne_one (two_lt hq hodd)
+  have hs : (-1 : Shell p) ^ h = -1 := by rw [← hn, Shell.pow_succ, neg_one_pow_even, Shell.one_mul]
+  have hu : (factS h : Shell p) = 1 ∨ (factS h : Shell p) = -1 := by
+    apply pm_of_sq hp
+    rw [half_factorial_square hq hh hp hodd, Shell.pow_succ, hs]
+    exact neg_one_sq
+  have hv1 : ∀ y : Shell p, y = 1 ∨ y = -1 → is y 1 + is (-y) 1 = 1 := fun y hy => by
+    rw [is_neg_one]; exact is_pm_sum h1 hy
+  have hv2 : ∀ y : Shell p, y = 1 ∨ y = -1 → is y (-1) + is (-y) (-1) = 1 := fun y hy => by
+    rw [is_neg_neg, Nat.add_comm]; exact is_pm_sum h1 hy
+  have eS := (I_fold hq hh hp hodd hs (1 : Shell p)).trans
+    (congrArg (fun x => I h (1 : Shell p) h + x) (I_pairs hq hh hn hp hodd (1 : Shell p) hv1))
+  have eN := (I_fold hq hh hp hodd hs (-1 : Shell p)).trans
+    (congrArg (fun x => I h (-1 : Shell p) h + x) (I_pairs hq hh hn hp hodd (-1 : Shell p) hv2))
+  have hab : ∀ i, i < n → I h (1 : Shell p) (i + i + 1) + I h (-1 : Shell p) (i + i + 1) = 1 := fun i hi => by
+    have hlt : i + i + 1 < p := by
+      have h3 : i + i + 1 < h := by
+        rw [← hn]
+        exact Nat.succ_lt_succ (Nat.lt_of_lt_of_le (Nat.add_lt_add_left hi i) (Nat.add_le_add (Nat.le_of_lt hi) (Nat.le_refl n)))
+      exact Nat.lt_trans h3 (h_lt hq hh)
+    exact is_pm_sum h1 (pm_of_sq hp (chiF_sq hq hh hp hodd hlt))
+  have halg := count_alg (fun i => I h (1 : Shell p) (i + i + 1)) (fun i => I h (-1 : Shell p) (i + i + 1)) n hab
+  cases hu with
+  | inl e =>
+    refine Or.inl ⟨e, ?_⟩
+    have e1 : I h (1 : Shell p) h = 1 := by
+      show is ((factS h : Shell p) ^ h) 1 = 1
+      rw [e, Shell.one_pow]; exact is_self 1
+    have e2 : I h (-1 : Shell p) h = 0 := by
+      show is ((factS h : Shell p) ^ h) (-1) = 0
+      rw [e, Shell.one_pow]; exact is_ne (fun x => h1 x.symm)
+    rw [eS, eN, e1, e2, Nat.zero_add, Nat.add_assoc 1,
+      Nat.add_right_comm (sumN (fun i => 1 + (I h (1 : Shell p) (i + i + 1) + I h (1 : Shell p) (i + i + 1))) n) 1,
+      halg, ← hn]
+    exact (Nat.add_comm 1 _).trans (congrArg Nat.succ (Nat.add_right_comm _ (n + n) 1))
+  | inr e =>
+    refine Or.inr ⟨e, ?_⟩
+    have e1 : I h (1 : Shell p) h = 0 := by
+      show is ((factS h : Shell p) ^ h) 1 = 0
+      rw [e, hs]; exact is_ne h1
+    have e2 : I h (-1 : Shell p) h = 1 := by
+      show is ((factS h : Shell p) ^ h) (-1) = 1
+      rw [e, hs]; exact is_self (-1)
+    rw [eS, eN, e1, e2, Nat.zero_add,
+      Nat.add_right_comm (sumN (fun i => 1 + (I h (1 : Shell p) (i + i + 1) + I h (1 : Shell p) (i + i + 1))) n + 1) 2,
+      Nat.add_right_comm (sumN (fun i => 1 + (I h (1 : Shell p) (i + i + 1) + I h (1 : Shell p) (i + i + 1))) n) 1,
+      halg, ← hn, Nat.add_assoc 1]
+    exact (congrArg (fun x => x + 2) (Nat.add_right_comm _ (n + n) 1)).trans (Nat.add_comm _ 1)
+
+theorem four_mul (Q : Nat) : 4 * Q = (Q + Q) + (Q + Q) := by
+  rw [Nat.mul_comm]
+  show (((0 + Q) + Q) + Q) + Q = (Q + Q) + (Q + Q)
+  rw [Nat.zero_add, Nat.add_assoc (Q + Q) Q Q]
+
+theorem mod_four_drop (S Q : Nat) : (S + ((Q + Q) + (Q + Q))) % 4 = S % 4 := by
+  rw [← four_mul, Nat.add_comm]
+  exact FRC.Nat.add_mul_mod_self_left S Q 4 (by decide)
+
+/-- 24:F4, modulo 4: `S - N ≡ u + h - 1`. If `u = 1` then `S ≡ N + h`. If `u = -1` then `S + 2 ≡ N + h`. -/
+theorem character_count_mod {q h n : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hn : n + n + 1 = h)
+    (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
+    ((factS h : Shell p) = 1 ∧ sumN (I h (1 : Shell p)) p % 4 = (sumN (I h (-1 : Shell p)) p + h) % 4) ∨
+    ((factS h : Shell p) = -1 ∧ (sumN (I h (1 : Shell p)) p + 2) % 4 = (sumN (I h (-1 : Shell p)) p + h) % 4) := by
+  cases character_count hq hh hn hp hodd with
+  | inl e => exact Or.inl ⟨e.1, (mod_four_drop _ _).symm.trans (congrArg (fun x => x % 4) e.2)⟩
+  | inr e => exact Or.inr ⟨e.1, (mod_four_drop _ _).symm.trans (congrArg (fun x => x % 4) e.2)⟩
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Theme/KurepaEuler.lean -/
+
+/-!
+# FrcCore.Theme.KurepaEuler — Euler's criterion on a prime shell (24-kurepa)
+
+On an odd prime shell `p = 2h + 1` a nonzero residue `x` is a square exactly when `x^h = 1` (`euler_criterion`).
+A square has `x^h = 1` by Fermat's theorem. Conversely the polynomial `X^h - 1` has the `h` squares
+`1², …, h²` as roots, which are distinct, and a further root would be a root too many. So the indicator
+`I h 1 k` of `FrcCore.KurepaCharacter` is the indicator that `k!` is a square (`factorial_square_iff`). No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+variable {p : Nat} [Pos p]
+
+/-- The polynomial `X^h - 1`. -/
+def xh (h : Nat) : Shell.Poly p := fun i => if i = h then 1 else if i = 0 then -1 else 0
+
+theorem xh_bound (h : Nat) : Shell.Poly.Bound (xh h : Shell.Poly p) h := fun i hi => by
+  have h1 : i ≠ h := Nat.ne_of_gt hi
+  have h0 : i ≠ 0 := fun e => Nat.not_lt_zero h (by rw [e] at hi; exact hi)
+  show (if i = h then (1 : Shell p) else if i = 0 then -1 else 0) = 0
+  rw [ite_eq_right h1, ite_eq_right h0]
+
+theorem xh_top (h : Nat) : (xh h h : Shell p) = 1 := ite_eq_left rfl
+
+theorem xh_eval (a : Nat) (x : Shell p) :
+    Shell.Poly.eval (xh (a + 1)) (a + 1) x = x ^ (a + 1) + -1 := by
+  show Shell.sumRange (fun i => (xh (a + 1) i : Shell p) * x ^ i) (a + 1) + xh (a + 1) (a + 1) * x ^ (a + 1) =
+    x ^ (a + 1) + -1
+  have e2 : Shell.sumRange (fun i => (xh (a + 1) i : Shell p) * x ^ i) (a + 1) = xh (a + 1) 0 * x ^ 0 :=
+    Shell.sum_eq_single (Nat.zero_lt_succ a) (fun l hl hne => by
+      have h1 : l ≠ a + 1 := Nat.ne_of_lt hl
+      show (if l = a + 1 then (1 : Shell p) else if l = 0 then -1 else 0) * x ^ l = 0
+      rw [ite_eq_right h1, ite_eq_right hne, Shell.zero_mul])
+  have e3 : (xh (a + 1) 0 : Shell p) = -1 := by
+    show (if 0 = a + 1 then (1 : Shell p) else if 0 = 0 then -1 else 0) = -1
+    rw [ite_eq_right (Nat.succ_ne_zero a).symm, ite_eq_left (rfl : (0 : Nat) = 0)]
+  rw [xh_top, e2, e3, Shell.pow_zero, Shell.mul_one, Shell.one_mul]
+  exact Shell.add_comm _ _
+
+theorem ofNat_inj {i j : Nat} (hi : i < p) (hj : j < p) (h : (Shell.ofNat i : Shell p) = Shell.ofNat j) :
+    i = j := by
+  have := Shell.val_injective h
+  rw [Shell.val_ofNat, Shell.val_ofNat, FRC.Nat.mod_eq_of_lt hi, FRC.Nat.mod_eq_of_lt hj] at this
+  exact this
+
+/-- The squares `1², …, h²` are distinct. -/
+theorem square_inj {q h : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hp : FRC.Nat.isPrime p) {i j : Nat}
+    (hi : i < h) (hj : j < h)
+    (e : (Shell.ofNat (i + 1) : Shell p) * Shell.ofNat (i + 1) = Shell.ofNat (j + 1) * Shell.ofNat (j + 1)) :
+    i = j := by
+  have hprod : ((Shell.ofNat (i + 1) : Shell p) + Shell.ofNat (j + 1)) *
+      (Shell.ofNat (i + 1) + -Shell.ofNat (j + 1)) = 0 := by
+    rw [diff_squares, e, Shell.add_neg]
+  cases Shell.Prime.mul_eq_zero hp hprod with
+  | inl e1 =>
+    have h1 : (i + 1) + (j + 1) ≤ q + 1 := by rw [← hh]; exact Nat.add_le_add hi hj
+    have hlt : (i + 1) + (j + 1) < p := by rw [← hq]; exact Nat.lt_succ_of_le h1
+    rw [ofNat_add' (i + 1) (j + 1)] at e1
+    exact absurd e1 (Shell.Prime.ofNat_ne_zero (Nat.zero_lt_succ ((i + 1) + j)) hlt)
+  | inr e2 =>
+    exact Nat.succ.inj (ofNat_inj (Nat.lt_of_le_of_lt hi (h_lt hq hh)) (Nat.lt_of_le_of_lt hj (h_lt hq hh))
+      (Shell.Prime.eq_of_sub_eq_zero e2))
+
+theorem square_pow {q h : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hp : FRC.Nat.isPrime p) {y : Shell p}
+    (hy : y ≠ 0) : (y * y) ^ h = 1 := by
+  have hf := Shell.Prime.fermat hp hy
+  rw [pred_eq hq, ← hh, Shell.pow_add] at hf
+  rw [Shell.mul_pow]
+  exact hf
+
+/-- The `h` squares, and one further residue. -/
+def rootSeq (h : Nat) (x : Shell p) (i : Nat) : Shell p :=
+  if i = h then x else Shell.ofNat (i + 1) * Shell.ofNat (i + 1)
+
+theorem rootSeq_top (h : Nat) (x : Shell p) : rootSeq h x h = x := ite_eq_left rfl
+
+theorem rootSeq_lt (h : Nat) (x : Shell p) {i : Nat} (hne : i ≠ h) :
+    rootSeq h x i = Shell.ofNat (i + 1) * Shell.ofNat (i + 1) := ite_eq_right hne
+
+/-- A residue with `x^h = 1` is one of the squares `1², …, h²`. -/
+theorem euler_square {q h : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hp : FRC.Nat.isPrime p) {x : Shell p}
+    (hx : x ^ h = 1) : ∃ j, j < h ∧ (Shell.ofNat (j + 1) : Shell p) * Shell.ofNat (j + 1) = x :=
+  match Shell.decExistsLT (fun j => (Shell.ofNat (j + 1) : Shell p) * Shell.ofNat (j + 1) = x) h with
+  | isTrue e => e
+  | isFalse hno => by
+    exfalso
+    cases h with
+    | zero => exact absurd hh.symm (Nat.succ_ne_zero q)
+    | succ a =>
+      have hdist : ∀ i j, i ≤ a + 1 → j ≤ a + 1 → rootSeq (a + 1) x i = rootSeq (a + 1) x j → i = j :=
+        fun i j hi hj e =>
+          match Nat.decEq i (a + 1), Nat.decEq j (a + 1) with
+          | isTrue ei, isTrue ej => ei.trans ej.symm
+          | isTrue ei, isFalse ej => by
+            rw [ei, rootSeq_top, rootSeq_lt (a + 1) x ej] at e
+            exact absurd ⟨j, Nat.lt_of_le_of_ne hj ej, e.symm⟩ hno
+          | isFalse ei, isTrue ej => by
+            rw [ej, rootSeq_top, rootSeq_lt (a + 1) x ei] at e
+            exact absurd ⟨i, Nat.lt_of_le_of_ne hi ei, e⟩ hno
+          | isFalse ei, isFalse ej => by
+            rw [rootSeq_lt (a + 1) x ei, rootSeq_lt (a + 1) x ej] at e
+            exact square_inj hq hh hp (Nat.lt_of_le_of_ne hi ei) (Nat.lt_of_le_of_ne hj ej) e
+      have hroot : ∀ i, i ≤ a + 1 → Shell.Poly.eval (xh (a + 1)) (a + 1) (rootSeq (a + 1) x i) = 0 :=
+        fun i hi => by
+          rw [xh_eval]
+          exact match Nat.decEq i (a + 1) with
+            | isTrue ei => by rw [ei, rootSeq_top, hx]; exact Shell.add_neg 1
+            | isFalse ei => by
+              have hlt : i + 1 < p := Nat.lt_of_le_of_lt (Nat.lt_of_le_of_ne hi ei) (h_lt hq hh)
+              rw [rootSeq_lt (a + 1) x ei,
+                square_pow hq hh hp (Shell.Prime.ofNat_ne_zero (Nat.zero_lt_succ i) hlt)]
+              exact Shell.add_neg 1
+      have hz := Shell.Poly.root_bound_of (fun {_ _} => Shell.Prime.mul_eq_zero hp) (a + 1) (xh (a + 1))
+        (xh_bound (a + 1)) (rootSeq (a + 1) x) hdist hroot (a + 1)
+      rw [xh_top] at hz
+      exact Shell.Prime.one_ne_zero hp hz
+
+/-- 24:F4: Euler's criterion: on an odd prime shell `p = 2h + 1` a nonzero residue is a square exactly when its power
+`h` is `1`. -/
+theorem euler_criterion {q h : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hp : FRC.Nat.isPrime p)
+    {x : Shell p} (hx : x ≠ 0) : x ^ h = 1 ↔ ∃ y : Shell p, y * y = x :=
+  ⟨fun e => match euler_square hq hh hp e with | ⟨j, _, ej⟩ => ⟨Shell.ofNat (j + 1), ej⟩,
+   fun ⟨y, e⟩ => by
+    have hy : y ≠ 0 := fun ey => hx (by rw [← e, ey, Shell.zero_mul])
+    rw [← e]
+    exact square_pow hq hh hp hy⟩
+
+/-- 24:F4: for `k < p` the factorial `k!` has the character `1` exactly when it is a square. -/
+theorem factorial_square_iff {q h : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hp : FRC.Nat.isPrime p)
+    (hodd : p % 2 = 1) {k : Nat} (hk : k < p) :
+    (chiF h k : Shell p) = 1 ↔ ∃ y : Shell p, y * y = factS k :=
+  euler_criterion hq hh hp (factS_ne_zero hq hp hodd hk)
+
+/-- For `k < p` the factorial `k!` has the character `-1` exactly when it is not a square. -/
+theorem factorial_nonsquare_iff {q h : Nat} (hq : q + 2 = p) (hh : h + h = q + 1) (hp : FRC.Nat.isPrime p)
+    (hodd : p % 2 = 1) {k : Nat} (hk : k < p) :
+    (chiF h k : Shell p) = -1 ↔ ¬ ∃ y : Shell p, y * y = factS k :=
+  ⟨fun e hsq => Shell.Prime.neg_one_ne_one (two_lt hq hodd)
+      (e.symm.trans ((factorial_square_iff hq hh hp hodd hk).mpr hsq)),
+   fun hns => match pm_of_sq hp (chiF_sq hq hh hp hodd hk) with
+     | Or.inl e1 => absurd ((factorial_square_iff hq hh hp hodd hk).mp e1) hns
+     | Or.inr e2 => e2⟩
+
+end Kurepa
+
+end FRC
+
+/-! inlined: FrcCore/Keys/Kurepa.lean -/
+
+/-!
+# FrcCore.Keys.Kurepa — the keyed theorems of the kurepa theme (ledger migration, task LM19)
+
+One declaration per key, `FRC.Ledger.p<key>`, generated by `make_keys.py` from the ledgers' Lean bindings: the theorem
+that every row carrying the key asserts, proved from the themes alone. The paper's module keeps its declaration
+`FRC.<Module>.p<key>` as an alias. Every declaration has no axioms (`check_core_axioms.py`).
+-/
+
+namespace FRC.Ledger
+
+-- Keys of the kurepa theme (generated by make_keys.py from the ledgers' Lean bindings; edit the ledgers, not this file)
+/-- p00216 — 00:A14. \textbf{Completeness on walks}: a count $N\ge2$ is prime iff the walk $x\mapsto x+k!$ is a single cycle on $N$ states for every $k<N$; on a prime $N$ the walk with step $\sum_{k<N}k!$ is a single cycle iff $N$ does not divide that sum --- the formal shadow of A3 for walks, beside A10 (24:C6). -/
+theorem p00216 : (∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Nat.isPrime N ↔ ∀ (k : Nat), k < N → ∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.fact k % N ≠ (0 : Nat))) ∧ ∀ {N : Nat}, FRC.Nat.isPrime N → ((∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.K N % N ≠ (0 : Nat)) ↔ FRC.Kurepa.K N % N ≠ (0 : Nat)) :=
+  And.intro @FRC.Kurepa.prime_iff_single_cycles (@FRC.Kurepa.prime_walk_single_cycle)
+/-- p24008 — 24:B1. A system of $N$ states with its successor; a law is a permutation of the states; the parts are the systems of $k<N$ states; $\Ku N=\sum_{k<N}k!$ is the number of laws of all the parts together. -/
+theorem p24008 : (∀ (n : Nat), (∀ (σ : List Nat), FRC.Kurepa.memL σ (FRC.Kurepa.laws n) ↔ FRC.Kurepa.IsLaw n σ) ∧ FRC.Kurepa.NoDupL (FRC.Kurepa.laws n) ∧ (FRC.Kurepa.laws n).length = FRC.Kurepa.fact n) ∧ ∀ (n : Nat), FRC.Kurepa.lawsOfParts n = FRC.Kurepa.K n :=
+  And.intro @FRC.Kurepa.laws_exact (@FRC.Kurepa.K_counts_laws)
+/-- p24012 — 24:C1. The walk with step $s$ on $N$ states has $\gcd(s,N)$ cycles of equal length. It is a single cycle exactly when $\gcd(s,N)=1$. -/
+theorem p24012 : (∀ {N s : Nat}, (0 : Nat) < N → ∃ k₀ a, N = k₀ * a ∧ (0 : Nat) < k₀ ∧ (∀ (k : Nat), k * s % N = (0 : Nat) ↔ k % k₀ = (0 : Nat)) ∧ s % a = (0 : Nat) ∧ ∀ (d : Nat), (0 : Nat) < d → N % d = (0 : Nat) → s % d = (0 : Nat) → a % d = (0 : Nat)) ∧ ∀ {N s : Nat}, (0 : Nat) < N → ((∀ (k : Nat), (0 : Nat) < k → k < N → k * s % N ≠ (0 : Nat)) ↔ ∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → s % d ≠ (0 : Nat)) :=
+  And.intro @FRC.Kurepa.walk_cycles (@FRC.Kurepa.walk_single_cycle)
+/-- p24013 — 24:C2. For a prime $q$ and $N\ge q$: $q$ divides $k!$ for $k\ge q$, and $\Ku N\equiv\Ku q\pmod q$. -/
+theorem p24013 : (∀ {q : Nat}, (0 : Nat) < q → ∀ (k : Nat), q ≤ k → FRC.Kurepa.fact k % q = (0 : Nat)) ∧ ∀ {q N : Nat}, (0 : Nat) < q → q ≤ N → FRC.Kurepa.K N % q = FRC.Kurepa.K q % q :=
+  And.intro @FRC.Kurepa.fact_mod (@FRC.Kurepa.K_mod)
+/-- p24014 — 24:C3. $\Ku N\equiv2\pmod4$ for $N\ge4$, and the power of $2$ in $\gcd(\Ku N,N!)$ is $2$ for $N\ge2$. -/
+theorem p24014 : (∀ (n : Nat), FRC.Kurepa.K (n + (4 : Nat)) % (4 : Nat) = (2 : Nat)) ∧ (∀ (m : Nat), (2 : Nat) ≤ m → FRC.Kurepa.K m % (2 : Nat) = (0 : Nat)) ∧ ∀ (N : Nat), (2 : Nat) ≤ N → FRC.Kurepa.fact N % (4 : Nat) = (0 : Nat) → FRC.Kurepa.K N % (4 : Nat) = (0 : Nat) → False :=
+  And.intro @FRC.Kurepa.K_mod_four (And.intro @FRC.Kurepa.K_even (@FRC.Kurepa.no_common_four))
+/-- p24015 — 24:C4. The range. An odd prime $q$ divides $\gcd(\Ku N,N!)$ exactly when $q\le N$ and $q\mid\Ku q$. Kurepa's statement at $N$ passes to every smaller cardinality. A first failure $\lst$ is an odd prime with divisor $2\lst$, and every $N\ge\lst$ inherits it. Rests on C2, C3. -/
+theorem p24015 : (∀ {q N : Nat}, FRC.Nat.isPrime q → (FRC.Kurepa.K N % q = (0 : Nat) ∧ FRC.Kurepa.fact N % q = (0 : Nat) ↔ q ≤ N ∧ FRC.Kurepa.K q % q = (0 : Nat))) ∧ (∀ {M N : Nat}, M ≤ N → FRC.Kurepa.KurepaAt N → FRC.Kurepa.KurepaAt M) ∧ (∀ {q N : Nat}, FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → q ≤ N → ¬FRC.Kurepa.KurepaAt N ∧ FRC.Kurepa.K N % q = (0 : Nat) ∧ FRC.Kurepa.fact N % q = (0 : Nat)) ∧ (∀ {ℓ : Nat}, ¬FRC.Kurepa.KurepaAt ℓ → (∀ (M : Nat), M < ℓ → FRC.Kurepa.KurepaAt M) → FRC.Nat.isPrime ℓ ∧ (3 : Nat) ≤ ℓ ∧ FRC.Kurepa.K ℓ % ℓ = (0 : Nat)) ∧ ∀ {ℓ : Nat}, FRC.Nat.isPrime ℓ → (3 : Nat) ≤ ℓ → FRC.Kurepa.K ℓ % ℓ = (0 : Nat) → (∀ (M : Nat), M < ℓ → FRC.Kurepa.KurepaAt M) → ∀ {d : Nat}, (0 : Nat) < d → (FRC.Kurepa.fact ℓ % d = (0 : Nat) ∧ FRC.Kurepa.K ℓ % d = (0 : Nat) ↔ (2 : Nat) * ℓ % d = (0 : Nat)) :=
+  And.intro @FRC.Kurepa.common_cycle (And.intro @FRC.Kurepa.kurepa_mono (And.intro @FRC.Kurepa.failure_inherited (And.intro @FRC.Kurepa.first_failure_prime (@FRC.Kurepa.first_failure_divisor))))
+/-- p24016 — 24:C5. The cycles. Kurepa's statement at $N$ holds exactly when the walk with step $\Ku m/2$ is a single cycle on every system of $2\le m\le N$ states, and exactly when the walk with step $\Ku N$ on the $N!$ laws has two cycles. Rests on C1--C4. -/
+theorem p24016 : (∀ (N : Nat), FRC.Kurepa.KurepaAt N ↔ ∀ (m : Nat), (2 : Nat) ≤ m → m ≤ N → ∀ (j : Nat), (0 : Nat) < j → j < m → j * FRC.Kurepa.half (FRC.Kurepa.K m) % m ≠ (0 : Nat)) ∧ (∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Kurepa.KurepaAt N ↔ ∃ k₀, FRC.Kurepa.fact N = k₀ * (2 : Nat) ∧ (0 : Nat) < k₀ ∧ ∀ (k : Nat), k * FRC.Kurepa.K N % FRC.Kurepa.fact N = (0 : Nat) ↔ k % k₀ = (0 : Nat))) ∧ (∀ (N : Nat), FRC.Kurepa.KurepaAt N ↔ ∀ (m : Nat), (0 : Nat) < m → m ≤ N → ∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → m % q = (0 : Nat) → FRC.Kurepa.K m % q ≠ (0 : Nat)) ∧ ∀ (N : Nat), FRC.Kurepa.KurepaAt N ↔ ∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → ¬(FRC.Kurepa.K N % q = (0 : Nat) ∧ FRC.Kurepa.fact N % q = (0 : Nat)) :=
+  And.intro @FRC.Kurepa.kurepa_iff_half_walks (And.intro @FRC.Kurepa.kurepa_iff_two_cycles (And.intro @FRC.Kurepa.kurepa_iff_systems (@FRC.Kurepa.kurepa_iff_common)))
+/-- p24017 — 24:C6. The walks. On odd $N\ge3$: every walk generated by one part is a single cycle exactly when $N$ is prime; the walk generated by all the parts is a single cycle exactly when $\gcd(N,\Ku N)=1$; a proper subgroup exists exactly when a walk of one part splits. Rests on C1. -/
+theorem p24017 : (∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Nat.isPrime N ↔ ∀ (k : Nat), k < N → ∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.fact k % N ≠ (0 : Nat))) ∧ (∀ {N : Nat}, FRC.Nat.isPrime N → ((∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.K N % N ≠ (0 : Nat)) ↔ FRC.Kurepa.K N % N ≠ (0 : Nat))) ∧ (∀ {N : Nat}, (2 : Nat) ≤ N → ((∃ d, (2 : Nat) ≤ d ∧ d < N ∧ N % d = (0 : Nat)) ↔ ∃ k, k < N ∧ ¬∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.fact k % N ≠ (0 : Nat))) ∧ (∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Nat.isPrime N ↔ ∀ (k : Nat), k < N → ∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → FRC.Kurepa.fact k % d ≠ (0 : Nat))) ∧ ∀ {N : Nat}, FRC.Nat.isPrime N → ((∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → FRC.Kurepa.K N % d ≠ (0 : Nat)) ↔ FRC.Kurepa.K N % N ≠ (0 : Nat)) :=
+  And.intro @FRC.Kurepa.prime_iff_single_cycles (And.intro @FRC.Kurepa.prime_walk_single_cycle (And.intro @FRC.Kurepa.subgroup_iff_split (And.intro @FRC.Kurepa.prime_iff_parts (@FRC.Kurepa.prime_walk))))
+/-- p24018 — 24:C7. The coherent cardinalities are every odd prime if Kurepa's hypothesis holds, and the odd primes below $\lst$ otherwise. Every $N\ge\lst$ contains a smaller cycle. Rests on B4, C4--C6. -/
+theorem p24018 : (∀ {ℓ : Nat}, FRC.Nat.isPrime ℓ → (3 : Nat) ≤ ℓ → FRC.Kurepa.K ℓ % ℓ = (0 : Nat) → (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) → ∀ (N : Nat), FRC.Kurepa.Coherent N ↔ (3 : Nat) ≤ N ∧ FRC.Nat.isPrime N ∧ N < ℓ) ∧ ∀ {N : Nat}, FRC.Kurepa.Coherent N → (∀ (k : Nat), k < N → ∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.fact k % N ≠ (0 : Nat)) ∧ ∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.K N % N ≠ (0 : Nat) :=
+  And.intro @FRC.Kurepa.coherent_iff_below (@FRC.Kurepa.coherent_single_cycles)
+/-- p24019 — 24:C8. Two cycles $C_a$ and $C_b$ that advance together fall into $\gcd(a,b)$ cycles. Kurepa's statement at $N$ holds exactly when the cycles of the $N!$ and of the $\Ku N$ laws share only $C_2$. Rests on A7. -/
+theorem p24019 : (∀ {a b : Nat}, (0 : Nat) < a → (0 : Nat) < b → ∃ L g, a * b = L * g ∧ (∀ (k : Nat), k % a = (0 : Nat) ∧ k % b = (0 : Nat) ↔ k % L = (0 : Nat)) ∧ a % g = (0 : Nat) ∧ b % g = (0 : Nat) ∧ ∀ (d : Nat), (0 : Nat) < d → a % d = (0 : Nat) → b % d = (0 : Nat) → g % d = (0 : Nat)) ∧ ∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Kurepa.KurepaAt N ↔ ∀ (d : Nat), (0 : Nat) < d → FRC.Kurepa.fact N % d = (0 : Nat) → FRC.Kurepa.K N % d = (0 : Nat) → (2 : Nat) % d = (0 : Nat)) :=
+  And.intro @FRC.Kurepa.joint_cycles (@FRC.Kurepa.kurepa_iff_common_two)
+set_option linter.defProp false in
+/-- p24020 — 24:D1. $\Ku\ell\equiv\Dn{\ell-1}\pmod\ell$, the number of laws whose only fixed state is the origin, proved here from the alternating sum. -/
+def p24020 := And.intro @FRC.Kurepa.left_factorial_is_derangement (And.intro @FRC.Kurepa.count_der (And.intro @FRC.Kurepa.count_only_last (And.intro @FRC.Kurepa.count_only_at (And.intro @FRC.Kurepa.count_only_origin (@FRC.Kurepa.left_factorial_counts_origin)))))
+/-- p24021 — 24:D2. $\Dn\ell\equiv-1\pmod\ell$. -/
+theorem p24021 : ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (1 : Nat) = p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.DS (q + (1 : Nat)) = (-1 : FRC.Shell p) :=
+  @FRC.Kurepa.derangement_self
+/-- p24022 — 24:D3. $(\ell-2)!\equiv1$, so $\Ku\ell\equiv1+T_\ell\pmod\ell$, with $T_\ell$ the number of laws of D1 with a cycle shorter than $\ell-1$. Rests on D8. -/
+theorem p24022 : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.factS q = (1 : FRC.Shell p)) ∧ (∀ (n : Nat), FRC.Kurepa.S (n + (1 : Nat)) = FRC.Kurepa.fact n) ∧ ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Shell.ofNat (FRC.Kurepa.K p) = (1 : FRC.Shell p) + FRC.Shell.ofNat (FRC.Kurepa.T (q + (1 : Nat))) :=
+  And.intro @FRC.Kurepa.factorial_sub_two (And.intro @FRC.Kurepa.count_single (@FRC.Kurepa.left_factorial_shorter_cycles))
+/-- p24023 — 24:D4. $\Dn\ell\equiv-1+\ell\,\Ku\ell\pmod{\ell^{2}}$. Rests on D1. -/
+theorem p24023 : ∀ {N q : Nat} [FRC.Pos (N * N)], q + (1 : Nat) = N → N % (2 : Nat) = (1 : Nat) → FRC.Kurepa.DS N = (-1 : FRC.Shell (N * N)) + FRC.Shell.ofNat N * FRC.Shell.ofNat (FRC.Kurepa.K N) :=
+  @FRC.Kurepa.derangement_second_order
+/-- p24024 — 24:D5. $\Ku\ell\equiv W+M_\ell\pmod\ell$, with $W$ the Wilson quotient and $\ell M_\ell$ the number of laws with no fixed state and a cycle shorter than $\ell$. Rests on D4. -/
+theorem p24024 : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.factS (q + (1 : Nat)) + (1 : FRC.Shell p) = (0 : FRC.Shell p) ∧ FRC.Kurepa.DS (q + (1 : Nat) + (1 : Nat)) + -FRC.Kurepa.factS (q + (1 : Nat)) = (0 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Shell.ofNat (FRC.Kurepa.T (q + (2 : Nat))) = (0 : FRC.Shell p)) ∧ ∀ {N q : Nat} [FRC.Pos (N * N)], q + (1 : Nat) = N → N % (2 : Nat) = (1 : Nat) → (2 : Nat) ≤ N → FRC.Shell.ofNat N * FRC.Shell.ofNat (FRC.Kurepa.K N) = FRC.Kurepa.factS q + (1 : FRC.Shell (N * N)) + FRC.Shell.ofNat (FRC.Kurepa.T N) :=
+  And.intro @FRC.Kurepa.wilson_quotients (And.intro @FRC.Kurepa.shorter_cycles_divisible (@FRC.Kurepa.wilson_quotient_count))
+set_option linter.defProp false in
+/-- p24025 — 24:D6. $\Dn{n+\ell}\equiv-\Dn n\pmod\ell$: the residues of the counts have the period $2\ell$, and $\Ku\ell$ is the residue one index before a multiple of $\ell$. -/
+def p24025 := @FRC.Kurepa.derangement_antiperiodic
+/-- p24026 — 24:D7. For $n\ge2$, $n!/\Dn n$ is $n$ times the share of single cycles among the laws on $n$ states with no fixed state. -/
+theorem p24026 : (∀ (n : Nat), FRC.Kurepa.S (n + (1 : Nat)) = FRC.Kurepa.fact n) ∧ (∀ (n : Nat), FRC.Kurepa.fact (n + (1 : Nat)) = (n + (1 : Nat)) * FRC.Kurepa.S (n + (1 : Nat))) ∧ ∀ {n : Nat} {σ : List Nat}, FRC.Kurepa.IsLaw n σ → (2 : Nat) ≤ n → FRC.Kurepa.Single n σ → FRC.Kurepa.fixes σ = (0 : Nat) :=
+  And.intro @FRC.Kurepa.count_single (And.intro @FRC.Kurepa.laws_per_single (@FRC.Kurepa.single_no_fix))
+/-- p24027 — 24:D8. Wilson's theorem $(\ell-1)!\equiv-1$ and its reflection $k!\,(\ell-1-k)!\equiv(-1)^{k+1}$ on an odd prime $\ell$, from Fermat's theorem and the bound on the roots of a polynomial. Agrees with 13:F1 \cite{akhtman2026epi}. -/
+theorem p24027 : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.factS (q + (1 : Nat)) = (-1 : FRC.Shell p)) ∧ ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (k m : Nat), k + m = q + (1 : Nat) → FRC.Kurepa.factS k * FRC.Kurepa.factS m = (-1 : FRC.Shell p) ^ (k + (1 : Nat)) :=
+  And.intro @FRC.Kurepa.wilson (@FRC.Kurepa.wilson_reflection)
+/-- p24028 — 24:E1. One vector $P$ satisfies $P(z-1)=1+zP(z)$ on the shell. $P(0)=\Ku\ell$, $P(-1)=1$, $P(-2)=0$, $P(-n-1)=(-1)^{n}\Dn n$, $n!\,P(n)=\Ku\ell-\Ku n$, and the cut law $\Ku\ell=\Ku n+(-1)^{n}n!\,\Dn{\ell-1-n}$ holds at every $n<\ell$. Rests on D1. -/
+theorem p24028 : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (1 : Nat) = p → p % (2 : Nat) = (1 : Nat) → ∀ {n m : Nat}, n + m + (1 : Nat) = p → FRC.Shell.ofNat (FRC.Kurepa.K p) = FRC.Kurepa.KS n + (-1 : FRC.Shell p) ^ n * FRC.Kurepa.factS n * FRC.Kurepa.DS m) ∧ (∀ {p : Nat} [FRC.Pos p] (n : Nat), (-1 : FRC.Shell p) ^ (n + (1 : Nat)) * FRC.Kurepa.DS (n + (1 : Nat)) = (1 : FRC.Shell p) + -FRC.Shell.ofNat (n + (1 : Nat)) * ((-1 : FRC.Shell p) ^ n * FRC.Kurepa.DS n)) ∧ (∀ {p : Nat} [FRC.Pos p] {P : FRC.Shell p → FRC.Shell p}, FRC.Kurepa.IsVector P ↔ ∀ (z : FRC.Shell p), P z = FRC.Kurepa.vectorP z) ∧ ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (1 : Nat) = p → p % (2 : Nat) = (1 : Nat) → ∀ {P : FRC.Shell p → FRC.Shell p}, FRC.Kurepa.IsVector P → ∀ (n : Nat), FRC.Kurepa.factS n * P (FRC.Shell.ofNat n) = FRC.Shell.ofNat (FRC.Kurepa.K p) + -FRC.Kurepa.KS n :=
+  And.intro @FRC.Kurepa.cut_law (And.intro @FRC.Kurepa.vector_down (And.intro @FRC.Kurepa.vector_iff (@FRC.Kurepa.vector_formula_K)))
+set_option linter.defProp false in
+/-- p24029 — 24:E2. The moments of $P$ are the Bell numbers: $\sum_xP(x)x^{n}=-B_n$ for $n<\ell$. So $B_{\ell-1}=\Ku\ell+1$ and $\sum_{n<\ell}B_n=\Ku\ell$. Rests on E1. -/
+def p24029 := And.intro @FRC.Kurepa.moments_bell (And.intro @FRC.Kurepa.bell_top (And.intro @FRC.Kurepa.bell_sum (@FRC.Kurepa.bell_rec)))
+/-- p24030 — 24:E3. The vector $f(a)=\sum_{k<\ell}k!\,a^{k}$: sum $0$, sum of squares $-1$, coefficients $(-1)^{k}/k!$ on the modes $a\mapsto a^{k}$, and $f(a)=-\fex(-1/a)$. Rests on D8. -/
+theorem p24030 : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Shell.sumRange (fun j => FRC.Kurepa.fS (FRC.Shell.Prime.nonzero j)) (p - (1 : Nat)) = (0 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Shell.sumRange (fun j => FRC.Kurepa.fS (FRC.Shell.Prime.nonzero j) * FRC.Kurepa.fS (FRC.Shell.Prime.nonzero j)) (p - (1 : Nat)) = (-1 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → ∀ {m : Nat}, (0 : Nat) < m → m < q + (1 : Nat) → FRC.Kurepa.Mom m = (-1 : FRC.Shell p) ^ m * c m) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → ∀ {k m : Nat}, k + m = q + (1 : Nat) → (-1 : FRC.Shell p) ^ k * c k * ((-1 : FRC.Shell p) ^ m * c m) = (-1 : FRC.Shell p) ^ (k + (1 : Nat))) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → FRC.Shell.ofNat (FRC.Kurepa.K p) = -FRC.Shell.sumRange (fun l => c (l + (1 : Nat)) * (-1 : FRC.Shell p) ^ (l + (1 : Nat))) q) ∧ ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → ∀ {a b : FRC.Shell p}, a * b = (1 : FRC.Shell p) → FRC.Kurepa.fS a = -FRC.Shell.sumRange (fun j => c j * (-b) ^ j) p :=
+  And.intro @FRC.Kurepa.f_sum (And.intro @FRC.Kurepa.f_sum_squares (And.intro @FRC.Kurepa.f_moment_coefficient (And.intro @FRC.Kurepa.coefficient_reflection (And.intro @FRC.Kurepa.left_factorial_inner_coefficients (@FRC.Kurepa.f_eq_neg_exp)))))
+/-- p24031 — 24:E4. The exponential law of the shell: $\fex(x)\fex(y)=\fex(x+y)$ plus the sum of $(-1)^{a+b}a!\,b!\,x^{-a}y^{-b}$ over $a+b\le\ell-2$. Rests on D8. -/
+theorem p24031 : ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → ∀ {x x' y y' : FRC.Shell p}, x * x' = (1 : FRC.Shell p) → y * y' = (1 : FRC.Shell p) → FRC.Kurepa.expS c x * FRC.Kurepa.expS c y = FRC.Kurepa.expS c (x + y) + FRC.Shell.sumRange (fun a => FRC.Shell.sumRange (fun b => FRC.Kurepa.factS a * (-x') ^ a * (FRC.Kurepa.factS b * (-y') ^ b)) (q + (1 : Nat) - a)) (q + (1 : Nat)) :=
+  @FRC.Kurepa.exp_law
+/-- p24032 — 24:E5. $f(a)f(-a)=1+\sum_{j\le h}a^{2j-2}(2j-1)!/j$ for every $a\neq0$. At $a=1$: $\Ku\ell\cdot A=1+V$. Rests on E3, E4. -/
+theorem p24032 : (∀ {p : Nat} [FRC.Pos p] {q h : Nat}, q + (2 : Nat) = p → h + h = q + (1 : Nat) → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → ∀ {a a' : FRC.Shell p}, a * a' = (1 : FRC.Shell p) → FRC.Kurepa.fS a * FRC.Kurepa.fS (-a) = (1 : FRC.Shell p) + FRC.Shell.sumRange (fun m => a ^ (m + m) * (FRC.Kurepa.factS (m + m + (1 : Nat)) * (FRC.Kurepa.factS m * c (m + (1 : Nat))))) h) ∧ ∀ {p : Nat} [FRC.Pos p] {q h : Nat}, q + (2 : Nat) = p → h + h = q + (1 : Nat) → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → FRC.Shell.ofNat (FRC.Kurepa.K p) * FRC.Kurepa.fS (-1 : FRC.Shell p) = (1 : FRC.Shell p) + FRC.Shell.sumRange (fun m => FRC.Kurepa.factS (m + m + (1 : Nat)) * (FRC.Kurepa.factS m * c (m + (1 : Nat)))) h :=
+  And.intro @FRC.Kurepa.f_product (@FRC.Kurepa.product_at_one)
+set_option linter.defProp false in
+/-- p24033 — 24:E6. On a shell $4\kap+1$ with $\io=h!$: $\io^{2}=-1$; $\Ku\ell=\Ku h+\io\Dn h$; $\Ku\ell\,(2\Ku h-\Ku\ell)=\Ku h^{2}+\Dn h^{2}$. Rests on E1, D8. -/
+def p24033 := And.intro @FRC.Kurepa.half_factorial_sq (And.intro @FRC.Kurepa.half_period_cut (@FRC.Kurepa.half_period_identity))
+/-- p24034 — 24:E7. On a shell, $\ell\nmid\Ku\ell$ exactly when $P(0)\neq0$, and exactly when the coefficients of E3 do not sum to zero. Each holds wherever $V\neq-1$. Rests on E1, E3, E5. -/
+theorem p24034 : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → (FRC.Shell.ofNat (FRC.Kurepa.K p) = (0 : FRC.Shell p) ↔ FRC.Shell.sumRange (fun j => c j * (-1 : FRC.Shell p) ^ j) p = (0 : FRC.Shell p))) ∧ ∀ {p : Nat} [FRC.Pos p] {q h : Nat}, q + (2 : Nat) = p → h + h = q + (1 : Nat) → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → FRC.Shell.sumRange (fun m => FRC.Kurepa.factS (m + m + (1 : Nat)) * (FRC.Kurepa.factS m * c (m + (1 : Nat)))) h ≠ (-1 : FRC.Shell p) → FRC.Shell.ofNat (FRC.Kurepa.K p) ≠ (0 : FRC.Shell p) :=
+  And.intro @FRC.Kurepa.kurepa_iff_coefficients (@FRC.Kurepa.kurepa_of_V)
+/-- p24036 — 24:F1. A statement that holds for every odd prime shell and every residue $a\neq0$ does not imply $f(a)\neq0$: $f(-1)=0$ on $\F_{13}$. -/
+theorem p24036 : FRC.Kurepa.AS (13 : Nat) = (0 : FRC.Shell (13 : Nat)) :=
+  @FRC.Kurepa.alternating_sum_13
+set_option linter.defProp false in
+/-- p24037 — 24:F2. The two reflections: $u^{2}=s$ and $\Ku\ell=U+uV_{\mathrm q}$, where the definitions of $U$ and $V_{\mathrm q}$ do not use $u$. The mirror $U-uV_{\mathrm q}$ vanishes on $\F_{103}$ and $\F_{181}$, so $U$, $V_{\mathrm q}$ and $u^{2}=s$ alone do not prove $\Ku\ell\neq0$. Rests on D8. -/
+def p24037 := And.intro @FRC.Kurepa.half_factorial_square (And.intro @FRC.Kurepa.mirror_product (And.intro @FRC.Kurepa.mirror_decomposition (And.intro @FRC.Kurepa.mirror (And.intro @FRC.Kurepa.mirror_103 (@FRC.Kurepa.mirror_181)))))
+set_option linter.defProp false in
+/-- p24039 — 24:F4. On a prime $\ell=4m+3$: $W_3\equiv u+h-1\pmod4$, with $W_3$ the number of square factorials less the number of non-square ones. Rests on D8. -/
+def p24039 := And.intro @FRC.Kurepa.character_count (And.intro @FRC.Kurepa.character_count_mod (And.intro @FRC.Kurepa.euler_criterion (@FRC.Kurepa.factorial_square_iff)))
+/-- p24041 — 24:G2. Under A6, A8, A10, B4, B7: (1) the totality is coherent; (2) no structure has more than $\Om$ states (G9); (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\lst$ exists, and $\Om$ is the largest prime cardinality below it. Rests on C4--C7, C10, G9. -/
+theorem p24041 : (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∃ ℓ, FRC.Nat.isPrime ℓ ∧ (3 : Nat) ≤ ℓ ∧ FRC.Kurepa.K ℓ % ℓ = (0 : Nat) ∧ Ω < ℓ ∧ (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) ∧ ∀ (r : Nat), FRC.Nat.isPrime r → r < ℓ → r ≤ Ω) ∧ ∀ (N : Nat), ∃ p, FRC.Nat.isPrime p ∧ N < p ∧ p ≤ FRC.Kurepa.fact N + (1 : Nat) :=
+  And.intro @FRC.Kurepa.largest_coherent (@FRC.Kurepa.prime_above)
+/-- p24042 — 24:G3. Under the same rows $\Om\nmid\Ku\Om$, and in classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\Om$. Rests on G2. -/
+theorem p24042 : ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ¬∀ (N : Nat), FRC.Kurepa.KurepaAt N :=
+  @FRC.Kurepa.kurepa_fails
+/-- p24044 — 24:G5. For $\ell\ge2$ the condition $\ell\nmid\Ku\ell$ is a bounded sentence with every term below $\ell^2$. In every arithmetic frame of $N\ge\ell^2$ states the sentence holds exactly when $\ell\nmid\Ku\ell$. In a frame of $N<\ell$ states it is false whatever $\Ku\ell$ is: a frame holds the sentence of no cardinality above itself. -/
+theorem p24044 : (∀ (m : Nat), (1 : Nat) ≤ m → ∀ (N : Nat), (m + (1 : Nat)) * (m + (1 : Nat)) ≤ N → ∀ (env : Nat → Nat), FRC.Logic.evalF? N env (FRC.Kurepa.sentenceAt m) = true ↔ FRC.Kurepa.K (m + (1 : Nat)) % (m + (1 : Nat)) ≠ (0 : Nat)) ∧ (∀ (N : Nat) (env : Nat → Nat) (k : Nat), (k + (3 : Nat)) * (k + (3 : Nat)) ≤ N → (FRC.Logic.evalF? N env (FRC.Kurepa.windowSentence k) = true ↔ ∀ (m : Nat), (2 : Nat) ≤ m → m ≤ k + (2 : Nat) → FRC.Kurepa.K (m + (1 : Nat)) % (m + (1 : Nat)) ≠ (0 : Nat))) ∧ (∀ (N : Nat) (env : Nat → Nat) (k : Nat), (k + (3 : Nat)) * (k + (3 : Nat)) ≤ N → FRC.Logic.evalF? N env (FRC.Kurepa.windowSentence k) = true → FRC.Kurepa.KurepaAt (k + (3 : Nat))) ∧ (∀ (N : Nat), (4 : Nat) ≤ N → ∀ (env : Nat → Nat), FRC.Logic.evalF? N env (FRC.Kurepa.sentenceAt (1 : Nat)) = false) ∧ ∀ (m N : Nat), N ≤ m → ∀ (env : Nat → Nat), FRC.Logic.evalF? N env (FRC.Kurepa.sentenceAt m) = false :=
+  And.intro @FRC.Kurepa.sentence_frame (And.intro @FRC.Kurepa.window_frame (And.intro @FRC.Kurepa.window_kurepa (And.intro @FRC.Kurepa.frame_two (@FRC.Kurepa.sentence_beyond_frame))))
+/-- p24061 — 24:C9. The walk with step $s$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\gcd(N,s)$ cycles. With the laws of B1 counted as cycles (A7), this gives the walks of B3. Rests on A7, C1, C8. -/
+theorem p24061 : ∀ {s : Nat}, (0 : Nat) < s → ∀ (y t : Nat), (y + t) % s = y % s ↔ t % s = (0 : Nat) :=
+  @FRC.Kurepa.joint_return
+/-- p24062 — 24:G6. Under B7, the systems of $2\le m\le\Om$ states contain no closed substructure exactly when Kurepa's statement holds at $\Om$. In classical arithmetic, a statement at every prime $5$ modulo $12$ that implies Kurepa's statement there implies Kurepa's hypothesis. Under B8 and the entropy bound none does. Without the part of no states, three states contain one. Rests on G2, C4, C5. -/
+theorem p24062 : (∀ (C : Nat → Prop) (B : Nat → Nat), (∀ (N : Nat), ∃ p, C p ∧ N < p ∧ p ≤ B N) → (∀ (p : Nat), C p → FRC.Kurepa.KurepaAt p) → ∀ (N : Nat), FRC.Kurepa.KurepaAt N) ∧ (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∀ (C : Nat → Prop) (B : Nat → Nat), (∀ (N : Nat), ∃ p, C p ∧ N < p ∧ p ≤ B N) → ¬∀ (p : Nat), C p → FRC.Kurepa.KurepaAt p) ∧ ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ¬∀ (p : Nat), FRC.Nat.isPrime p → FRC.Kurepa.KurepaAt p :=
+  And.intro @FRC.Kurepa.every_member_gives_hypothesis (And.intro @FRC.Kurepa.not_every_member (@FRC.Kurepa.not_every_prime))
+/-- p24065 — 24:G7, 00:A16. \textbf{Prime residues are prime cardinalities}: for $n\ge1$ and $N>n^2$ the bounded sentence ``$n$ is prime'' holds in the arithmetic frame of $N$ states (5:B6) iff a system of $n$ states has prime cardinality (A15). So a small of a Subject's window is a prime residue (B21) iff it is a prime cardinality (24:G7). -/
+theorem p24065 : ∀ (N : Nat) (env : Nat → Nat), (1 : Nat) ≤ env (0 : Nat) → env (0 : Nat) * env (0 : Nat) < N → (FRC.Logic.evalF? N env (FRC.Logic.prime (0 : Nat)) = true ↔ FRC.Nat.isPrime (env (0 : Nat))) :=
+  @FRC.Kurepa.prime_frame
+/-- p24066 — 24:G8. Under B7 with 00:A3, the sentence of every prime residue $q\ge3$ of a Subject of $\p$ states holds in the frame of $\p$ states: Kurepa's hypothesis holds at every prime residue. Falsifier: a prime residue $q$ with $q\mid\Ku q$. Rests on G5, G6, G7. -/
+theorem p24066 : ∀ {N : Nat}, FRC.Kurepa.KurepaAt N → ∀ (m : Nat), (2 : Nat) ≤ m → FRC.Nat.isPrime (m + (1 : Nat)) → m + (1 : Nat) ≤ N → ∀ (P : Nat), (m + (1 : Nat)) * (m + (1 : Nat)) ≤ P → ∀ (env : Nat → Nat), FRC.Logic.evalF? P env (FRC.Kurepa.sentenceAt m) = true :=
+  @FRC.Kurepa.residue_kurepa
+/-- p24067 — 24:C10. The walks in another frame. For $a$ coprime to $N$ the change of frame $x\mapsto ax+b$ is a law of the system of $N$ states. It takes the walk with step $s$ to the walk with step $as$, and the two walks have the same cycles. Rests on C1. -/
+theorem p24067 : (∀ {N : Nat} [FRC.Pos N] (a b s x : FRC.Shell N), a * (x + s) + b = a * x + b + a * s) ∧ (∀ {N c : Nat}, (0 : Nat) < N → (∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → c % d ≠ (0 : Nat)) → ∀ (k : Nat), (0 : Nat) < k → k < N → k * c % N ≠ (0 : Nat)) ∧ (∀ {N c : Nat}, (0 : Nat) < N → (∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → c % d ≠ (0 : Nat)) → ∃ c', c' < N ∧ c * c' % N = (1 : Nat) % N) ∧ (∀ {N : Nat} [FRC.Pos N] {a : FRC.Shell N}, (∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → a.val % d ≠ (0 : Nat)) → ∀ (s x y : FRC.Shell N), (∃ k, x + k * (a * s) = y) ↔ ∃ k, x + k * s = y) ∧ (∀ {N c : Nat}, (0 : Nat) < N → (∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → c % d ≠ (0 : Nat)) → ∀ (s : Nat), ∃ k₀ a, N = k₀ * a ∧ (0 : Nat) < k₀ ∧ (∀ (k : Nat), k * s % N = (0 : Nat) ↔ k % k₀ = (0 : Nat)) ∧ ∀ (k : Nat), k * (c * s) % N = (0 : Nat) ↔ k % k₀ = (0 : Nat)) ∧ (∀ {N c : Nat}, (0 : Nat) < N → (∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → c % d ≠ (0 : Nat)) → ∀ (s : Nat), (∀ (k : Nat), (0 : Nat) < k → k < N → k * (c * s) % N ≠ (0 : Nat)) ↔ ∀ (k : Nat), (0 : Nat) < k → k < N → k * s % N ≠ (0 : Nat)) ∧ ∀ {N c : Nat}, FRC.Nat.isPrime N → c % N ≠ (0 : Nat) → ∀ (s : Nat), (∀ (k : Nat), (0 : Nat) < k → k < N → k * (c * s) % N ≠ (0 : Nat)) ↔ s % N ≠ (0 : Nat) :=
+  And.intro @FRC.Kurepa.reframe_walk (And.intro @FRC.Kurepa.reframe_successor (And.intro @FRC.Kurepa.coprime_unit (And.intro @FRC.Kurepa.coprime_same_cycle (And.intro @FRC.Kurepa.reframe_cycles (And.intro @FRC.Kurepa.reframe_single_cycle (@FRC.Kurepa.prime_reframe))))))
+/-- p24068 — 24:E9. The maps $\varphi_k:x\mapsto kx+1$: $\varphi_1\circ\dots\circ\varphi_n$ is $x\mapsto n!\,x+\Ku n$. On the shell $\varphi_1\circ\dots\circ\varphi_{\ell-1}$ is the reflection $x\mapsto\Ku\ell+1-x$, and after the exchange $x\mapsto1-x$ it is the walk with step $\Ku\ell$. With the ratios $a,2a,\dots$ the reflection is $x\mapsto f(a)+1-x$. Rests on C10, D8, E3. -/
+theorem p24068 : (∀ {p : Nat} [FRC.Pos p] (n : Nat) (x : FRC.Shell p), FRC.Kurepa.frameProduct (1 : FRC.Shell p) n x = FRC.Kurepa.factS n * x + FRC.Kurepa.KS n) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ {a : FRC.Shell p}, a ≠ (0 : FRC.Shell p) → ∀ (x : FRC.Shell p), FRC.Kurepa.frameProduct a (q + (1 : Nat)) x = FRC.Kurepa.fS a + (1 : FRC.Shell p) + -x) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ {a : FRC.Shell p}, a ≠ (0 : FRC.Shell p) → ((∀ (x : FRC.Shell p), FRC.Kurepa.frameProduct a (q + (1 : Nat)) x = (1 : FRC.Shell p) + -x) ↔ FRC.Kurepa.fS a = (0 : FRC.Shell p))) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (x : FRC.Shell p), FRC.Kurepa.frameProduct (1 : FRC.Shell p) (q + (1 : Nat)) ((1 : FRC.Shell p) + -x) = x + FRC.Shell.ofNat (FRC.Kurepa.K p)) ∧ ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ((∀ (x : FRC.Shell p), FRC.Kurepa.frameProduct (1 : FRC.Shell p) (q + (1 : Nat)) x = (1 : FRC.Shell p) + -x) ↔ FRC.Shell.ofNat (FRC.Kurepa.K p) = (0 : FRC.Shell p)) :=
+  And.intro @FRC.Kurepa.frameProduct_one (And.intro @FRC.Kurepa.frameProduct_reflection (And.intro @FRC.Kurepa.frameProduct_exchange_iff (And.intro @FRC.Kurepa.frameProduct_walk (@FRC.Kurepa.kurepa_iff_not_exchange))))
+/-- p24071 — 24:G9. No structure has more than $\Om$ states: the entropy bound A8, A10, and the totality has no outside (00:A3). A Subject of $\p$ states registers structures of fewer than $\sqrt\p<\Om^{1/4}$ states. The bound is the measured entropy, no count or registration of a larger structure. With Z2 the totality is the largest coherent structure. Rests on A6, A8, A10. -/
+theorem p24071 : ∀ {n p Ω : Nat}, n * n < p → p * p < Ω → n * n * (n * n) < Ω :=
+  @FRC.Kurepa.registered_below_fourth_root
+-- end keys
+
+end FRC.Ledger
+
+/-! inlined: FrcCore/Kurepa.lean -/
+
+/-!
+# FrcCore.Kurepa — 24-kurepa's paper module (9 December 2026)
+
+The predicate declarations of *Kurepa's Hypothesis and the Limit of Arithmetic Coherence* (24-kurepa),
+`FRC.Kurepa.<name>` (named by their rows' declared names, the key in each docstring), one per witnessed row with a Lean
+cell, each the conjunction of the theorems its ledger row cites in the kurepa theme (`Theme/Kurepa*.lean`: the range,
+the cycles and the walks, the counts on a prime cardinality, the vectors of a shell, the mirror and the bounded
+sentence). The declarations are generated by `lean/make_predicates.py` from the paper's ledger; the
+theorems live in the theme files.
+-/
+
+namespace FRC.Kurepa
+
+-- Ledger predicates of 24-kurepa (generated by make_predicates.py from docs/24-kurepa/24-kurepa-ledger.json; edit the ledger, not this section)
+/-- 24:B1 (p24008) — A system of $N$ states with its successor; a law is a permutation of the states; the parts are the systems of $k<N$ states; $\Ku N=\sum_{k<N}k!$ is the number of laws of all the parts together. -/
+theorem laws_of_a_system : (∀ (n : Nat), (∀ (σ : List Nat), FRC.Kurepa.memL σ (FRC.Kurepa.laws n) ↔ FRC.Kurepa.IsLaw n σ) ∧ FRC.Kurepa.NoDupL (FRC.Kurepa.laws n) ∧ (FRC.Kurepa.laws n).length = FRC.Kurepa.fact n) ∧ ∀ (n : Nat), FRC.Kurepa.lawsOfParts n = FRC.Kurepa.K n :=
+  @FRC.Ledger.p24008
+/-- 24:C1 (p24012) — The walk with step $s$ on $N$ states has $\gcd(s,N)$ cycles of equal length. It is a single cycle exactly when $\gcd(s,N)=1$. -/
+theorem cycles_of_a_walk : (∀ {N s : Nat}, (0 : Nat) < N → ∃ k₀ a, N = k₀ * a ∧ (0 : Nat) < k₀ ∧ (∀ (k : Nat), k * s % N = (0 : Nat) ↔ k % k₀ = (0 : Nat)) ∧ s % a = (0 : Nat) ∧ ∀ (d : Nat), (0 : Nat) < d → N % d = (0 : Nat) → s % d = (0 : Nat) → a % d = (0 : Nat)) ∧ ∀ {N s : Nat}, (0 : Nat) < N → ((∀ (k : Nat), (0 : Nat) < k → k < N → k * s % N ≠ (0 : Nat)) ↔ ∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → s % d ≠ (0 : Nat)) :=
+  @FRC.Ledger.p24012
+/-- 24:C2 (p24013) — For a prime $q$ and $N\ge q$: $q$ divides $k!$ for $k\ge q$, and $\Ku N\equiv\Ku q\pmod q$. -/
+theorem reduction_to_primes : (∀ {q : Nat}, (0 : Nat) < q → ∀ (k : Nat), q ≤ k → FRC.Kurepa.fact k % q = (0 : Nat)) ∧ ∀ {q N : Nat}, (0 : Nat) < q → q ≤ N → FRC.Kurepa.K N % q = FRC.Kurepa.K q % q :=
+  @FRC.Ledger.p24013
+/-- 24:C3 (p24014) — $\Ku N\equiv2\pmod4$ for $N\ge4$, and the power of $2$ in $\gcd(\Ku N,N!)$ is $2$ for $N\ge2$. -/
+theorem parity_of_left_factorial : (∀ (n : Nat), FRC.Kurepa.K (n + (4 : Nat)) % (4 : Nat) = (2 : Nat)) ∧ (∀ (m : Nat), (2 : Nat) ≤ m → FRC.Kurepa.K m % (2 : Nat) = (0 : Nat)) ∧ ∀ (N : Nat), (2 : Nat) ≤ N → FRC.Kurepa.fact N % (4 : Nat) = (0 : Nat) → FRC.Kurepa.K N % (4 : Nat) = (0 : Nat) → False :=
+  @FRC.Ledger.p24014
+/-- 24:C4 (p24015) — The range. An odd prime $q$ divides $\gcd(\Ku N,N!)$ exactly when $q\le N$ and $q\mid\Ku q$. Kurepa's statement at $N$ passes to every smaller cardinality. A first failure $\lst$ is an odd prime with divisor $2\lst$, and every $N\ge\lst$ inherits it. Rests on C2, C3. -/
+theorem range_of_statement : (∀ {q N : Nat}, FRC.Nat.isPrime q → (FRC.Kurepa.K N % q = (0 : Nat) ∧ FRC.Kurepa.fact N % q = (0 : Nat) ↔ q ≤ N ∧ FRC.Kurepa.K q % q = (0 : Nat))) ∧ (∀ {M N : Nat}, M ≤ N → FRC.Kurepa.KurepaAt N → FRC.Kurepa.KurepaAt M) ∧ (∀ {q N : Nat}, FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → q ≤ N → ¬FRC.Kurepa.KurepaAt N ∧ FRC.Kurepa.K N % q = (0 : Nat) ∧ FRC.Kurepa.fact N % q = (0 : Nat)) ∧ (∀ {ℓ : Nat}, ¬FRC.Kurepa.KurepaAt ℓ → (∀ (M : Nat), M < ℓ → FRC.Kurepa.KurepaAt M) → FRC.Nat.isPrime ℓ ∧ (3 : Nat) ≤ ℓ ∧ FRC.Kurepa.K ℓ % ℓ = (0 : Nat)) ∧ ∀ {ℓ : Nat}, FRC.Nat.isPrime ℓ → (3 : Nat) ≤ ℓ → FRC.Kurepa.K ℓ % ℓ = (0 : Nat) → (∀ (M : Nat), M < ℓ → FRC.Kurepa.KurepaAt M) → ∀ {d : Nat}, (0 : Nat) < d → (FRC.Kurepa.fact ℓ % d = (0 : Nat) ∧ FRC.Kurepa.K ℓ % d = (0 : Nat) ↔ (2 : Nat) * ℓ % d = (0 : Nat)) :=
+  @FRC.Ledger.p24015
+/-- 24:C5 (p24016) — The cycles. Kurepa's statement at $N$ holds exactly when the walk with step $\Ku m/2$ is a single cycle on every system of $2\le m\le N$ states, and exactly when the walk with step $\Ku N$ on the $N!$ laws has two cycles. Rests on C1--C4. -/
+theorem statement_as_cycles : (∀ (N : Nat), FRC.Kurepa.KurepaAt N ↔ ∀ (m : Nat), (2 : Nat) ≤ m → m ≤ N → ∀ (j : Nat), (0 : Nat) < j → j < m → j * FRC.Kurepa.half (FRC.Kurepa.K m) % m ≠ (0 : Nat)) ∧ (∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Kurepa.KurepaAt N ↔ ∃ k₀, FRC.Kurepa.fact N = k₀ * (2 : Nat) ∧ (0 : Nat) < k₀ ∧ ∀ (k : Nat), k * FRC.Kurepa.K N % FRC.Kurepa.fact N = (0 : Nat) ↔ k % k₀ = (0 : Nat))) ∧ (∀ (N : Nat), FRC.Kurepa.KurepaAt N ↔ ∀ (m : Nat), (0 : Nat) < m → m ≤ N → ∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → m % q = (0 : Nat) → FRC.Kurepa.K m % q ≠ (0 : Nat)) ∧ ∀ (N : Nat), FRC.Kurepa.KurepaAt N ↔ ∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → ¬(FRC.Kurepa.K N % q = (0 : Nat) ∧ FRC.Kurepa.fact N % q = (0 : Nat)) :=
+  @FRC.Ledger.p24016
+/-- 24:C6 (p24017) — The walks. On odd $N\ge3$: every walk generated by one part is a single cycle exactly when $N$ is prime; the walk generated by all the parts is a single cycle exactly when $\gcd(N,\Ku N)=1$; a proper subgroup exists exactly when a walk of one part splits. Rests on C1. -/
+theorem statement_as_walks : (∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Nat.isPrime N ↔ ∀ (k : Nat), k < N → ∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.fact k % N ≠ (0 : Nat))) ∧ (∀ {N : Nat}, FRC.Nat.isPrime N → ((∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.K N % N ≠ (0 : Nat)) ↔ FRC.Kurepa.K N % N ≠ (0 : Nat))) ∧ (∀ {N : Nat}, (2 : Nat) ≤ N → ((∃ d, (2 : Nat) ≤ d ∧ d < N ∧ N % d = (0 : Nat)) ↔ ∃ k, k < N ∧ ¬∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.fact k % N ≠ (0 : Nat))) ∧ (∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Nat.isPrime N ↔ ∀ (k : Nat), k < N → ∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → FRC.Kurepa.fact k % d ≠ (0 : Nat))) ∧ ∀ {N : Nat}, FRC.Nat.isPrime N → ((∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → FRC.Kurepa.K N % d ≠ (0 : Nat)) ↔ FRC.Kurepa.K N % N ≠ (0 : Nat)) :=
+  @FRC.Ledger.p24017
+/-- 24:C7 (p24018) — The coherent cardinalities are every odd prime if Kurepa's hypothesis holds, and the odd primes below $\lst$ otherwise. Every $N\ge\lst$ contains a smaller cycle. Rests on B4, C4--C6. -/
+theorem coherent_cardinalities : (∀ {ℓ : Nat}, FRC.Nat.isPrime ℓ → (3 : Nat) ≤ ℓ → FRC.Kurepa.K ℓ % ℓ = (0 : Nat) → (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) → ∀ (N : Nat), FRC.Kurepa.Coherent N ↔ (3 : Nat) ≤ N ∧ FRC.Nat.isPrime N ∧ N < ℓ) ∧ ∀ {N : Nat}, FRC.Kurepa.Coherent N → (∀ (k : Nat), k < N → ∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.fact k % N ≠ (0 : Nat)) ∧ ∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.K N % N ≠ (0 : Nat) :=
+  @FRC.Ledger.p24018
+/-- 24:C8 (p24019) — Two cycles $C_a$ and $C_b$ that advance together fall into $\gcd(a,b)$ cycles. Kurepa's statement at $N$ holds exactly when the cycles of the $N!$ and of the $\Ku N$ laws share only $C_2$. Rests on A7. -/
+theorem shared_core : (∀ {a b : Nat}, (0 : Nat) < a → (0 : Nat) < b → ∃ L g, a * b = L * g ∧ (∀ (k : Nat), k % a = (0 : Nat) ∧ k % b = (0 : Nat) ↔ k % L = (0 : Nat)) ∧ a % g = (0 : Nat) ∧ b % g = (0 : Nat) ∧ ∀ (d : Nat), (0 : Nat) < d → a % d = (0 : Nat) → b % d = (0 : Nat) → g % d = (0 : Nat)) ∧ ∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Kurepa.KurepaAt N ↔ ∀ (d : Nat), (0 : Nat) < d → FRC.Kurepa.fact N % d = (0 : Nat) → FRC.Kurepa.K N % d = (0 : Nat) → (2 : Nat) % d = (0 : Nat)) :=
+  @FRC.Ledger.p24019
+/-- 24:C9 (p24061) — The walk with step $s$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\gcd(N,s)$ cycles. With the laws of B1 counted as cycles (A7), this gives the walks of B3. Rests on A7, C1, C8. -/
+theorem walk_as_return : ∀ {s : Nat}, (0 : Nat) < s → ∀ (y t : Nat), (y + t) % s = y % s ↔ t % s = (0 : Nat) :=
+  @FRC.Ledger.p24061
+/-- 24:C10 (p24067) — The walks in another frame. For $a$ coprime to $N$ the change of frame $x\mapsto ax+b$ is a law of the system of $N$ states. It takes the walk with step $s$ to the walk with step $as$, and the two walks have the same cycles. Rests on C1. -/
+theorem walks_in_another_frame : (∀ {N : Nat} [FRC.Pos N] (a b s x : FRC.Shell N), a * (x + s) + b = a * x + b + a * s) ∧ (∀ {N c : Nat}, (0 : Nat) < N → (∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → c % d ≠ (0 : Nat)) → ∀ (k : Nat), (0 : Nat) < k → k < N → k * c % N ≠ (0 : Nat)) ∧ (∀ {N c : Nat}, (0 : Nat) < N → (∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → c % d ≠ (0 : Nat)) → ∃ c', c' < N ∧ c * c' % N = (1 : Nat) % N) ∧ (∀ {N : Nat} [FRC.Pos N] {a : FRC.Shell N}, (∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → a.val % d ≠ (0 : Nat)) → ∀ (s x y : FRC.Shell N), (∃ k, x + k * (a * s) = y) ↔ ∃ k, x + k * s = y) ∧ (∀ {N c : Nat}, (0 : Nat) < N → (∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → c % d ≠ (0 : Nat)) → ∀ (s : Nat), ∃ k₀ a, N = k₀ * a ∧ (0 : Nat) < k₀ ∧ (∀ (k : Nat), k * s % N = (0 : Nat) ↔ k % k₀ = (0 : Nat)) ∧ ∀ (k : Nat), k * (c * s) % N = (0 : Nat) ↔ k % k₀ = (0 : Nat)) ∧ (∀ {N c : Nat}, (0 : Nat) < N → (∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → c % d ≠ (0 : Nat)) → ∀ (s : Nat), (∀ (k : Nat), (0 : Nat) < k → k < N → k * (c * s) % N ≠ (0 : Nat)) ↔ ∀ (k : Nat), (0 : Nat) < k → k < N → k * s % N ≠ (0 : Nat)) ∧ ∀ {N c : Nat}, FRC.Nat.isPrime N → c % N ≠ (0 : Nat) → ∀ (s : Nat), (∀ (k : Nat), (0 : Nat) < k → k < N → k * (c * s) % N ≠ (0 : Nat)) ↔ s % N ≠ (0 : Nat) :=
+  @FRC.Ledger.p24067
+set_option linter.defProp false in
+/-- 24:D1 (p24020) — $\Ku\ell\equiv\Dn{\ell-1}\pmod\ell$, the number of laws whose only fixed state is the origin, proved here from the alternating sum. -/
+def left_factorial_counts_one_fixed := @FRC.Ledger.p24020
+/-- 24:D2 (p24021) — $\Dn\ell\equiv-1\pmod\ell$. -/
+theorem derangements_at_prime : ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (1 : Nat) = p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.DS (q + (1 : Nat)) = (-1 : FRC.Shell p) :=
+  @FRC.Ledger.p24021
+/-- 24:D3 (p24022) — $(\ell-2)!\equiv1$, so $\Ku\ell\equiv1+T_\ell\pmod\ell$, with $T_\ell$ the number of laws of D1 with a cycle shorter than $\ell-1$. Rests on D8. -/
+theorem single_cycles_at_prime : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.factS q = (1 : FRC.Shell p)) ∧ (∀ (n : Nat), FRC.Kurepa.S (n + (1 : Nat)) = FRC.Kurepa.fact n) ∧ ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Shell.ofNat (FRC.Kurepa.K p) = (1 : FRC.Shell p) + FRC.Shell.ofNat (FRC.Kurepa.T (q + (1 : Nat))) :=
+  @FRC.Ledger.p24022
+/-- 24:D4 (p24023) — $\Dn\ell\equiv-1+\ell\,\Ku\ell\pmod{\ell^{2}}$. Rests on D1. -/
+theorem second_order_count : ∀ {N q : Nat} [FRC.Pos (N * N)], q + (1 : Nat) = N → N % (2 : Nat) = (1 : Nat) → FRC.Kurepa.DS N = (-1 : FRC.Shell (N * N)) + FRC.Shell.ofNat N * FRC.Shell.ofNat (FRC.Kurepa.K N) :=
+  @FRC.Ledger.p24023
+/-- 24:D5 (p24024) — $\Ku\ell\equiv W+M_\ell\pmod\ell$, with $W$ the Wilson quotient and $\ell M_\ell$ the number of laws with no fixed state and a cycle shorter than $\ell$. Rests on D4. -/
+theorem wilson_quotient_form : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.factS (q + (1 : Nat)) + (1 : FRC.Shell p) = (0 : FRC.Shell p) ∧ FRC.Kurepa.DS (q + (1 : Nat) + (1 : Nat)) + -FRC.Kurepa.factS (q + (1 : Nat)) = (0 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Shell.ofNat (FRC.Kurepa.T (q + (2 : Nat))) = (0 : FRC.Shell p)) ∧ ∀ {N q : Nat} [FRC.Pos (N * N)], q + (1 : Nat) = N → N % (2 : Nat) = (1 : Nat) → (2 : Nat) ≤ N → FRC.Shell.ofNat N * FRC.Shell.ofNat (FRC.Kurepa.K N) = FRC.Kurepa.factS q + (1 : FRC.Shell (N * N)) + FRC.Shell.ofNat (FRC.Kurepa.T N) :=
+  @FRC.Ledger.p24024
+set_option linter.defProp false in
+/-- 24:D6 (p24025) — $\Dn{n+\ell}\equiv-\Dn n\pmod\ell$: the residues of the counts have the period $2\ell$, and $\Ku\ell$ is the residue one index before a multiple of $\ell$. -/
+def antiperiodic_counts := @FRC.Ledger.p24025
+/-- 24:D7 (p24026) — For $n\ge2$, $n!/\Dn n$ is $n$ times the share of single cycles among the laws on $n$ states with no fixed state. -/
+theorem share_of_single_cycles : (∀ (n : Nat), FRC.Kurepa.S (n + (1 : Nat)) = FRC.Kurepa.fact n) ∧ (∀ (n : Nat), FRC.Kurepa.fact (n + (1 : Nat)) = (n + (1 : Nat)) * FRC.Kurepa.S (n + (1 : Nat))) ∧ ∀ {n : Nat} {σ : List Nat}, FRC.Kurepa.IsLaw n σ → (2 : Nat) ≤ n → FRC.Kurepa.Single n σ → FRC.Kurepa.fixes σ = (0 : Nat) :=
+  @FRC.Ledger.p24026
+/-- 24:D8 (p24027) — Wilson's theorem $(\ell-1)!\equiv-1$ and its reflection $k!\,(\ell-1-k)!\equiv(-1)^{k+1}$ on an odd prime $\ell$, from Fermat's theorem and the bound on the roots of a polynomial. Agrees with 13:F1 \cite{akhtman2026epi}. -/
+theorem wilson_and_reflection : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.factS (q + (1 : Nat)) = (-1 : FRC.Shell p)) ∧ ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (k m : Nat), k + m = q + (1 : Nat) → FRC.Kurepa.factS k * FRC.Kurepa.factS m = (-1 : FRC.Shell p) ^ (k + (1 : Nat)) :=
+  @FRC.Ledger.p24027
+/-- 24:E1 (p24028) — One vector $P$ satisfies $P(z-1)=1+zP(z)$ on the shell. $P(0)=\Ku\ell$, $P(-1)=1$, $P(-2)=0$, $P(-n-1)=(-1)^{n}\Dn n$, $n!\,P(n)=\Ku\ell-\Ku n$, and the cut law $\Ku\ell=\Ku n+(-1)^{n}n!\,\Dn{\ell-1-n}$ holds at every $n<\ell$. Rests on D1. -/
+theorem one_vector : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (1 : Nat) = p → p % (2 : Nat) = (1 : Nat) → ∀ {n m : Nat}, n + m + (1 : Nat) = p → FRC.Shell.ofNat (FRC.Kurepa.K p) = FRC.Kurepa.KS n + (-1 : FRC.Shell p) ^ n * FRC.Kurepa.factS n * FRC.Kurepa.DS m) ∧ (∀ {p : Nat} [FRC.Pos p] (n : Nat), (-1 : FRC.Shell p) ^ (n + (1 : Nat)) * FRC.Kurepa.DS (n + (1 : Nat)) = (1 : FRC.Shell p) + -FRC.Shell.ofNat (n + (1 : Nat)) * ((-1 : FRC.Shell p) ^ n * FRC.Kurepa.DS n)) ∧ (∀ {p : Nat} [FRC.Pos p] {P : FRC.Shell p → FRC.Shell p}, FRC.Kurepa.IsVector P ↔ ∀ (z : FRC.Shell p), P z = FRC.Kurepa.vectorP z) ∧ ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (1 : Nat) = p → p % (2 : Nat) = (1 : Nat) → ∀ {P : FRC.Shell p → FRC.Shell p}, FRC.Kurepa.IsVector P → ∀ (n : Nat), FRC.Kurepa.factS n * P (FRC.Shell.ofNat n) = FRC.Shell.ofNat (FRC.Kurepa.K p) + -FRC.Kurepa.KS n :=
+  @FRC.Ledger.p24028
+set_option linter.defProp false in
+/-- 24:E2 (p24029) — The moments of $P$ are the Bell numbers: $\sum_xP(x)x^{n}=-B_n$ for $n<\ell$. So $B_{\ell-1}=\Ku\ell+1$ and $\sum_{n<\ell}B_n=\Ku\ell$. Rests on E1. -/
+def moments_are_bell := @FRC.Ledger.p24029
+/-- 24:E3 (p24030) — The vector $f(a)=\sum_{k<\ell}k!\,a^{k}$: sum $0$, sum of squares $-1$, coefficients $(-1)^{k}/k!$ on the modes $a\mapsto a^{k}$, and $f(a)=-\fex(-1/a)$. Rests on D8. -/
+theorem vector_f : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Shell.sumRange (fun j => FRC.Kurepa.fS (FRC.Shell.Prime.nonzero j)) (p - (1 : Nat)) = (0 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Shell.sumRange (fun j => FRC.Kurepa.fS (FRC.Shell.Prime.nonzero j) * FRC.Kurepa.fS (FRC.Shell.Prime.nonzero j)) (p - (1 : Nat)) = (-1 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → ∀ {m : Nat}, (0 : Nat) < m → m < q + (1 : Nat) → FRC.Kurepa.Mom m = (-1 : FRC.Shell p) ^ m * c m) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → ∀ {k m : Nat}, k + m = q + (1 : Nat) → (-1 : FRC.Shell p) ^ k * c k * ((-1 : FRC.Shell p) ^ m * c m) = (-1 : FRC.Shell p) ^ (k + (1 : Nat))) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → FRC.Shell.ofNat (FRC.Kurepa.K p) = -FRC.Shell.sumRange (fun l => c (l + (1 : Nat)) * (-1 : FRC.Shell p) ^ (l + (1 : Nat))) q) ∧ ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → ∀ {a b : FRC.Shell p}, a * b = (1 : FRC.Shell p) → FRC.Kurepa.fS a = -FRC.Shell.sumRange (fun j => c j * (-b) ^ j) p :=
+  @FRC.Ledger.p24030
+/-- 24:E4 (p24031) — The exponential law of the shell: $\fex(x)\fex(y)=\fex(x+y)$ plus the sum of $(-1)^{a+b}a!\,b!\,x^{-a}y^{-b}$ over $a+b\le\ell-2$. Rests on D8. -/
+theorem exponential_law : ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → ∀ {x x' y y' : FRC.Shell p}, x * x' = (1 : FRC.Shell p) → y * y' = (1 : FRC.Shell p) → FRC.Kurepa.expS c x * FRC.Kurepa.expS c y = FRC.Kurepa.expS c (x + y) + FRC.Shell.sumRange (fun a => FRC.Shell.sumRange (fun b => FRC.Kurepa.factS a * (-x') ^ a * (FRC.Kurepa.factS b * (-y') ^ b)) (q + (1 : Nat) - a)) (q + (1 : Nat)) :=
+  @FRC.Ledger.p24031
+/-- 24:E5 (p24032) — $f(a)f(-a)=1+\sum_{j\le h}a^{2j-2}(2j-1)!/j$ for every $a\neq0$. At $a=1$: $\Ku\ell\cdot A=1+V$. Rests on E3, E4. -/
+theorem product_law : (∀ {p : Nat} [FRC.Pos p] {q h : Nat}, q + (2 : Nat) = p → h + h = q + (1 : Nat) → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → ∀ {a a' : FRC.Shell p}, a * a' = (1 : FRC.Shell p) → FRC.Kurepa.fS a * FRC.Kurepa.fS (-a) = (1 : FRC.Shell p) + FRC.Shell.sumRange (fun m => a ^ (m + m) * (FRC.Kurepa.factS (m + m + (1 : Nat)) * (FRC.Kurepa.factS m * c (m + (1 : Nat))))) h) ∧ ∀ {p : Nat} [FRC.Pos p] {q h : Nat}, q + (2 : Nat) = p → h + h = q + (1 : Nat) → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → FRC.Shell.ofNat (FRC.Kurepa.K p) * FRC.Kurepa.fS (-1 : FRC.Shell p) = (1 : FRC.Shell p) + FRC.Shell.sumRange (fun m => FRC.Kurepa.factS (m + m + (1 : Nat)) * (FRC.Kurepa.factS m * c (m + (1 : Nat)))) h :=
+  @FRC.Ledger.p24032
+set_option linter.defProp false in
+/-- 24:E6 (p24033) — On a shell $4\kap+1$ with $\io=h!$: $\io^{2}=-1$; $\Ku\ell=\Ku h+\io\Dn h$; $\Ku\ell\,(2\Ku h-\Ku\ell)=\Ku h^{2}+\Dn h^{2}$. Rests on E1, D8. -/
+def half_period_shell := @FRC.Ledger.p24033
+/-- 24:E7 (p24034) — On a shell, $\ell\nmid\Ku\ell$ exactly when $P(0)\neq0$, and exactly when the coefficients of E3 do not sum to zero. Each holds wherever $V\neq-1$. Rests on E1, E3, E5. -/
+theorem forms_on_shell : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → (FRC.Shell.ofNat (FRC.Kurepa.K p) = (0 : FRC.Shell p) ↔ FRC.Shell.sumRange (fun j => c j * (-1 : FRC.Shell p) ^ j) p = (0 : FRC.Shell p))) ∧ ∀ {p : Nat} [FRC.Pos p] {q h : Nat}, q + (2 : Nat) = p → h + h = q + (1 : Nat) → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → FRC.Shell.sumRange (fun m => FRC.Kurepa.factS (m + m + (1 : Nat)) * (FRC.Kurepa.factS m * c (m + (1 : Nat)))) h ≠ (-1 : FRC.Shell p) → FRC.Shell.ofNat (FRC.Kurepa.K p) ≠ (0 : FRC.Shell p) :=
+  @FRC.Ledger.p24034
+/-- 24:E9 (p24068) — The maps $\varphi_k:x\mapsto kx+1$: $\varphi_1\circ\dots\circ\varphi_n$ is $x\mapsto n!\,x+\Ku n$. On the shell $\varphi_1\circ\dots\circ\varphi_{\ell-1}$ is the reflection $x\mapsto\Ku\ell+1-x$, and after the exchange $x\mapsto1-x$ it is the walk with step $\Ku\ell$. With the ratios $a,2a,\dots$ the reflection is $x\mapsto f(a)+1-x$. Rests on C10, D8, E3. -/
+theorem product_of_frame_changes : (∀ {p : Nat} [FRC.Pos p] (n : Nat) (x : FRC.Shell p), FRC.Kurepa.frameProduct (1 : FRC.Shell p) n x = FRC.Kurepa.factS n * x + FRC.Kurepa.KS n) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ {a : FRC.Shell p}, a ≠ (0 : FRC.Shell p) → ∀ (x : FRC.Shell p), FRC.Kurepa.frameProduct a (q + (1 : Nat)) x = FRC.Kurepa.fS a + (1 : FRC.Shell p) + -x) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ {a : FRC.Shell p}, a ≠ (0 : FRC.Shell p) → ((∀ (x : FRC.Shell p), FRC.Kurepa.frameProduct a (q + (1 : Nat)) x = (1 : FRC.Shell p) + -x) ↔ FRC.Kurepa.fS a = (0 : FRC.Shell p))) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (x : FRC.Shell p), FRC.Kurepa.frameProduct (1 : FRC.Shell p) (q + (1 : Nat)) ((1 : FRC.Shell p) + -x) = x + FRC.Shell.ofNat (FRC.Kurepa.K p)) ∧ ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ((∀ (x : FRC.Shell p), FRC.Kurepa.frameProduct (1 : FRC.Shell p) (q + (1 : Nat)) x = (1 : FRC.Shell p) + -x) ↔ FRC.Shell.ofNat (FRC.Kurepa.K p) = (0 : FRC.Shell p)) :=
+  @FRC.Ledger.p24068
+/-- 24:F1 (p24036) — A statement that holds for every odd prime shell and every residue $a\neq0$ does not imply $f(a)\neq0$: $f(-1)=0$ on $\F_{13}$. -/
+theorem uniform_statements : FRC.Kurepa.AS (13 : Nat) = (0 : FRC.Shell (13 : Nat)) :=
+  @FRC.Ledger.p24036
+set_option linter.defProp false in
+/-- 24:F2 (p24037) — The two reflections: $u^{2}=s$ and $\Ku\ell=U+uV_{\mathrm q}$, where the definitions of $U$ and $V_{\mathrm q}$ do not use $u$. The mirror $U-uV_{\mathrm q}$ vanishes on $\F_{103}$ and $\F_{181}$, so $U$, $V_{\mathrm q}$ and $u^{2}=s$ alone do not prove $\Ku\ell\neq0$. Rests on D8. -/
+def two_reflections := @FRC.Ledger.p24037
+set_option linter.defProp false in
+/-- 24:F4 (p24039) — On a prime $\ell=4m+3$: $W_3\equiv u+h-1\pmod4$, with $W_3$ the number of square factorials less the number of non-square ones. Rests on D8. -/
+def quadratic_count := @FRC.Ledger.p24039
+/-- 24:G2 (p24041) — Under A6, A8, A10, B4, B7: (1) the totality is coherent; (2) no structure has more than $\Om$ states (G9); (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\lst$ exists, and $\Om$ is the largest prime cardinality below it. Rests on C4--C7, C10, G9. -/
+theorem largest_coherent_structure : (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∃ ℓ, FRC.Nat.isPrime ℓ ∧ (3 : Nat) ≤ ℓ ∧ FRC.Kurepa.K ℓ % ℓ = (0 : Nat) ∧ Ω < ℓ ∧ (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) ∧ ∀ (r : Nat), FRC.Nat.isPrime r → r < ℓ → r ≤ Ω) ∧ ∀ (N : Nat), ∃ p, FRC.Nat.isPrime p ∧ N < p ∧ p ≤ FRC.Kurepa.fact N + (1 : Nat) :=
+  @FRC.Ledger.p24041
+/-- 24:G3 (p24042) — Under the same rows $\Om\nmid\Ku\Om$, and in classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\Om$. Rests on G2. -/
+theorem first_failure_above : ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ¬∀ (N : Nat), FRC.Kurepa.KurepaAt N :=
+  @FRC.Ledger.p24042
+/-- 24:G5 (p24044) — For $\ell\ge2$ the condition $\ell\nmid\Ku\ell$ is a bounded sentence with every term below $\ell^2$. In every arithmetic frame of $N\ge\ell^2$ states the sentence holds exactly when $\ell\nmid\Ku\ell$. In a frame of $N<\ell$ states it is false whatever $\Ku\ell$ is: a frame holds the sentence of no cardinality above itself. -/
+theorem statement_in_frame : (∀ (m : Nat), (1 : Nat) ≤ m → ∀ (N : Nat), (m + (1 : Nat)) * (m + (1 : Nat)) ≤ N → ∀ (env : Nat → Nat), FRC.Logic.evalF? N env (FRC.Kurepa.sentenceAt m) = true ↔ FRC.Kurepa.K (m + (1 : Nat)) % (m + (1 : Nat)) ≠ (0 : Nat)) ∧ (∀ (N : Nat) (env : Nat → Nat) (k : Nat), (k + (3 : Nat)) * (k + (3 : Nat)) ≤ N → (FRC.Logic.evalF? N env (FRC.Kurepa.windowSentence k) = true ↔ ∀ (m : Nat), (2 : Nat) ≤ m → m ≤ k + (2 : Nat) → FRC.Kurepa.K (m + (1 : Nat)) % (m + (1 : Nat)) ≠ (0 : Nat))) ∧ (∀ (N : Nat) (env : Nat → Nat) (k : Nat), (k + (3 : Nat)) * (k + (3 : Nat)) ≤ N → FRC.Logic.evalF? N env (FRC.Kurepa.windowSentence k) = true → FRC.Kurepa.KurepaAt (k + (3 : Nat))) ∧ (∀ (N : Nat), (4 : Nat) ≤ N → ∀ (env : Nat → Nat), FRC.Logic.evalF? N env (FRC.Kurepa.sentenceAt (1 : Nat)) = false) ∧ ∀ (m N : Nat), N ≤ m → ∀ (env : Nat → Nat), FRC.Logic.evalF? N env (FRC.Kurepa.sentenceAt m) = false :=
+  @FRC.Ledger.p24044
+/-- 24:G6 (p24062) — Under B7, the systems of $2\le m\le\Om$ states contain no closed substructure exactly when Kurepa's statement holds at $\Om$. In classical arithmetic, a statement at every prime $5$ modulo $12$ that implies Kurepa's statement there implies Kurepa's hypothesis. Under B8 and the entropy bound none does. Without the part of no states, three states contain one. Rests on G2, C4, C5. -/
+theorem status_of_hypotheses : (∀ (C : Nat → Prop) (B : Nat → Nat), (∀ (N : Nat), ∃ p, C p ∧ N < p ∧ p ≤ B N) → (∀ (p : Nat), C p → FRC.Kurepa.KurepaAt p) → ∀ (N : Nat), FRC.Kurepa.KurepaAt N) ∧ (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∀ (C : Nat → Prop) (B : Nat → Nat), (∀ (N : Nat), ∃ p, C p ∧ N < p ∧ p ≤ B N) → ¬∀ (p : Nat), C p → FRC.Kurepa.KurepaAt p) ∧ ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ¬∀ (p : Nat), FRC.Nat.isPrime p → FRC.Kurepa.KurepaAt p :=
+  @FRC.Ledger.p24062
+/-- 24:G7 (p24065) — For $n\ge1$ and $N>n^2$ the bounded sentence ``$n$ is prime'' holds in the arithmetic frame of $N$ states exactly when a system of $n$ states has prime cardinality. A residue of a Subject's window is a prime residue exactly when it is a prime cardinality (00:A16). Rests on B5, B6, 00:A10. -/
+theorem prime_residue_is_prime_cardinality : ∀ (N : Nat) (env : Nat → Nat), (1 : Nat) ≤ env (0 : Nat) → env (0 : Nat) * env (0 : Nat) < N → (FRC.Logic.evalF? N env (FRC.Logic.prime (0 : Nat)) = true ↔ FRC.Nat.isPrime (env (0 : Nat))) :=
+  @FRC.Ledger.p24065
+/-- 24:G8 (p24066) — Under B7 with 00:A3, the sentence of every prime residue $q\ge3$ of a Subject of $\p$ states holds in the frame of $\p$ states: Kurepa's hypothesis holds at every prime residue. Falsifier: a prime residue $q$ with $q\mid\Ku q$. Rests on G5, G6, G7. -/
+theorem kurepa_at_prime_residues : ∀ {N : Nat}, FRC.Kurepa.KurepaAt N → ∀ (m : Nat), (2 : Nat) ≤ m → FRC.Nat.isPrime (m + (1 : Nat)) → m + (1 : Nat) ≤ N → ∀ (P : Nat), (m + (1 : Nat)) * (m + (1 : Nat)) ≤ P → ∀ (env : Nat → Nat), FRC.Logic.evalF? P env (FRC.Kurepa.sentenceAt m) = true :=
+  @FRC.Ledger.p24066
+/-- 24:G9 (p24071) — No structure has more than $\Om$ states: the entropy bound A8, A10, and the totality has no outside (00:A3). A Subject of $\p$ states registers structures of fewer than $\sqrt\p<\Om^{1/4}$ states. The bound is the measured entropy, no count or registration of a larger structure. With Z2 the totality is the largest coherent structure. Rests on A6, A8, A10. -/
+theorem no_structure_above_totality : ∀ {n p Ω : Nat}, n * n < p → p * p < Ω → n * n * (n * n) < Ω :=
+  @FRC.Ledger.p24071
+-- end ledger predicates
+
+end FRC.Kurepa
+
+/-! inlined: FrcCore/Theme/CountLaw.lean -/
+
+/-!
+# FrcCore.Theme.CountLaw — the reduced forms of a shell, counted (48-monster)
+
+On a prime shell `p = 4κ + 1` the reduced forms `(a, b, c)`, `a c = p + b²`, `−a < 2b ≤ a ≤ c`, number fewer
+than `κ/3` once `3·129² ≤ 4p` (`law_of_counts`). The proof is in integers.
+
+- A reduced form has `3a² ≤ 4p` (`form_range`).
+- For `0 < a < p` the residues `b` modulo `a` with `a ∣ b² + p` number at most the divisors of `a` (`roots_le`).
+  A root `b` is sent to the largest common divisor of `a` and `b − b₀`, with `b₀` a fixed root. The map is
+  injective: the divisor and its cofactor share no divisor from `2` on, because `p` is prime and `4` divides no
+  `b² + p` on a shell `4κ + 1`. No greatest common divisor of the library is used: the largest common divisor is
+  found by search (`lcd`), and coprimality is the form of `FRC.Kurepa.coprime_cancel`.
+- The divisors of the numbers up to `A` number at most `L·A` for `A < 2^L` (`divsum_le`), by blocks of divisors
+  between powers of two.
+- `16 (L + 1) + 1 ≤ A` for `A ≥ 129` with `2^L ≤ A < 2^(L+1)` (`threshold`).
+
+No axioms.
+-/
+
+namespace FRC
+
+namespace CountLaw
+
+/-! ## Residues `x % d = 0` -/
+
+theorem factor {d x : Nat} (hd : 0 < d) (h : x % d = 0) : ∃ q, x = d * q := by
+  obtain ⟨q, hq⟩ := FRC.Nat.mod_spec d hd x
+  rw [h, Nat.add_zero] at hq
+  exact ⟨q, hq⟩
+
+theorem mz_add {d x y : Nat} (hd : 0 < d) (hx : x % d = 0) (hy : y % d = 0) : (x + y) % d = 0 := by
+  rw [FRC.Nat.add_mod x y d hd, hx, hy]; rfl
+
+theorem mz_mul_right {d x : Nat} (hd : 0 < d) (hx : x % d = 0) (y : Nat) : (x * y) % d = 0 :=
+  FRC.Nat.mul_mod_eq_zero_left hd hx
+
+theorem mz_mul_left {d y : Nat} (hd : 0 < d) (hy : y % d = 0) (x : Nat) : (x * y) % d = 0 := by
+  rw [Nat.mul_comm]; exact mz_mul_right hd hy x
+
+theorem mz_cancel {d x y : Nat} (hd : 0 < d) (h : (x + y) % d = 0) (hx : x % d = 0) : y % d = 0 :=
+  FRC.Kurepa.mod_cancel_left hd (by rw [h, hx])
+
+theorem mz_trans {c a x : Nat} (hc : 0 < c) (ha : 0 < a) (hx : x % a = 0) (hac : a % c = 0) : x % c = 0 := by
+  obtain ⟨q, hq⟩ := factor ha hx
+  rw [hq]; exact mz_mul_right hc hac q
+
+theorem mod_one_zero (x : Nat) : x % 1 = 0 :=
+  Nat.le_antisymm (Nat.le_of_lt_succ (Nat.mod_lt x (Nat.zero_lt_succ 0))) (Nat.zero_le _)
+
+theorem pos_left_of_mul {a d e : Nat} (ha : 0 < a) (h : a = d * e) : 0 < d := by
+  cases d with
+  | zero => rw [Nat.zero_mul] at h; rw [h] at ha; exact absurd ha (Nat.lt_irrefl 0)
+  | succ d => exact Nat.succ_pos d
+
+theorem pos_right_of_mul {a d e : Nat} (ha : 0 < a) (h : a = d * e) : 0 < e :=
+  pos_left_of_mul ha (by rw [h, Nat.mul_comm])
+
+/-! ## Counting -/
+
+/-- The number of `k < n` with `P k`. -/
+def cnt (P : Nat → Prop) [DecidablePred P] : Nat → Nat
+  | 0 => 0
+  | n + 1 => cnt P n + (if P n then 1 else 0)
+
+theorem cnt_succ (P : Nat → Prop) [DecidablePred P] (n : Nat) :
+    cnt P (n + 1) = cnt P n + (if P n then 1 else 0) := rfl
+
+theorem ind_congr {p q : Prop} [Decidable p] [Decidable q] (h : p ↔ q) :
+    (if p then 1 else 0 : Nat) = (if q then 1 else 0) := by
+  by_cases hp : p
+  · rw [ite_eq_left hp, ite_eq_left (h.mp hp)]
+  · rw [ite_eq_right hp, ite_eq_right (fun hq => hp (h.mpr hq))]
+
+theorem cnt_congr {P Q : Nat → Prop} [DecidablePred P] [DecidablePred Q] (n : Nat)
+    (h : ∀ k, k < n → (P k ↔ Q k)) : cnt P n = cnt Q n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [cnt_succ, cnt_succ, ih (fun k hk => h k (Nat.lt_succ_of_lt hk)), ind_congr (h n (Nat.lt_succ_self n))]
+
+theorem cnt_remove (Q : Nat → Prop) [DecidablePred Q] (m : Nat) : ∀ M, m < M → Q m →
+    cnt (fun x => Q x ∧ x ≠ m) M + 1 = cnt Q M := by
+  intro M
+  induction M with
+  | zero => intro h; exact absurd h (Nat.not_lt_zero m)
+  | succ M ih =>
+    intro hm hq
+    rw [cnt_succ, cnt_succ]
+    cases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hm) with
+    | inr hmM =>
+      have e : cnt (fun x => Q x ∧ x ≠ m) M = cnt Q M :=
+        cnt_congr M (fun k hk => ⟨fun h => h.1, fun h => ⟨h, fun e => by
+          rw [e, hmM] at hk; exact Nat.lt_irrefl M hk⟩⟩)
+      have e1 : (if Q M ∧ M ≠ m then 1 else 0 : Nat) = 0 := ite_eq_right (fun h => h.2 hmM.symm)
+      have e2 : (if Q M then 1 else 0 : Nat) = 1 := ite_eq_left (hmM ▸ hq)
+      rw [e, e1, e2]
+    | inl hlt =>
+      have e : (if Q M ∧ M ≠ m then 1 else 0 : Nat) = (if Q M then 1 else 0) :=
+        ind_congr ⟨fun h => h.1, fun h => ⟨h, fun e => by rw [e] at hlt; exact Nat.lt_irrefl m hlt⟩⟩
+      rw [e, Nat.add_right_comm, ih hlt hq]
+
+/-- The pigeonhole: an injection of the indices of `P` below `n` into the indices of `Q` below `M`. -/
+theorem cnt_inj (f : Nat → Nat) (M : Nat) : ∀ (n : Nat) (P : Nat → Prop) [DecidablePred P] (Q : Nat → Prop)
+    [DecidablePred Q], (∀ k, k < n → P k → f k < M ∧ Q (f k)) →
+    (∀ j k, j < n → k < n → P j → P k → f j = f k → j = k) → cnt P n ≤ cnt Q M := by
+  intro n
+  induction n with
+  | zero => intro P _ Q _ _ _; exact Nat.zero_le _
+  | succ n ih =>
+    intro P _ Q _ hf hinj
+    rw [cnt_succ]
+    have hf' : ∀ k, k < n → P k → f k < M ∧ Q (f k) := fun k hk hp => hf k (Nat.lt_succ_of_lt hk) hp
+    have hinj' : ∀ j k, j < n → k < n → P j → P k → f j = f k → j = k :=
+      fun j k hj hk => hinj j k (Nat.lt_succ_of_lt hj) (Nat.lt_succ_of_lt hk)
+    by_cases hp : P n
+    · obtain ⟨hm, hq⟩ := hf n (Nat.lt_succ_self n) hp
+      have h1 : cnt P n ≤ cnt (fun x => Q x ∧ x ≠ f n) M := by
+        apply ih P (fun x => Q x ∧ x ≠ f n)
+        · intro k hk hpk
+          obtain ⟨h2, h3⟩ := hf' k hk hpk
+          refine ⟨h2, h3, fun e => ?_⟩
+          have e' := hinj k n (Nat.lt_succ_of_lt hk) (Nat.lt_succ_self n) hpk hp e
+          rw [e'] at hk; exact Nat.lt_irrefl n hk
+        · exact hinj'
+      rw [ite_eq_left hp, ← cnt_remove Q (f n) M hm hq]
+      exact Nat.add_le_add_right h1 1
+    · rw [ite_eq_right hp]; exact ih P Q hf' hinj'
+
+theorem cnt_exists (P : Nat → Prop) [DecidablePred P] : ∀ n, 0 < cnt P n → ∃ k, k < n ∧ P k := by
+  intro n
+  induction n with
+  | zero => intro h; exact absurd h (Nat.lt_irrefl 0)
+  | succ n ih =>
+    intro h
+    by_cases hp : P n
+    · exact ⟨n, Nat.lt_succ_self n, hp⟩
+    · rw [cnt_succ, ite_eq_right hp] at h
+      obtain ⟨k, hk, hpk⟩ := ih h
+      exact ⟨k, Nat.lt_succ_of_lt hk, hpk⟩
+
+/-! ## The largest common divisor, by search -/
+
+/-- The largest `d ≤ n` that divides `a` and `u`, and `0` when there is none. -/
+def lcd (u a : Nat) : Nat → Nat
+  | 0 => 0
+  | n + 1 => if a % (n + 1) = 0 ∧ u % (n + 1) = 0 then n + 1 else lcd u a n
+
+theorem lcd_le (u a : Nat) : ∀ n, lcd u a n ≤ n := by
+  intro n
+  induction n with
+  | zero => exact Nat.le_refl 0
+  | succ n ih =>
+    show (if a % (n + 1) = 0 ∧ u % (n + 1) = 0 then n + 1 else lcd u a n) ≤ n + 1
+    by_cases h : a % (n + 1) = 0 ∧ u % (n + 1) = 0
+    · rw [ite_eq_left h]; exact Nat.le_refl _
+    · rw [ite_eq_right h]; exact Nat.le_succ_of_le ih
+
+theorem lcd_dvd (u a : Nat) : ∀ n, 0 < lcd u a n → a % lcd u a n = 0 ∧ u % lcd u a n = 0 := by
+  intro n
+  induction n with
+  | zero => intro h; exact absurd h (Nat.lt_irrefl 0)
+  | succ n ih =>
+    show 0 < (if a % (n + 1) = 0 ∧ u % (n + 1) = 0 then n + 1 else lcd u a n) →
+      a % (if a % (n + 1) = 0 ∧ u % (n + 1) = 0 then n + 1 else lcd u a n) = 0 ∧
+      u % (if a % (n + 1) = 0 ∧ u % (n + 1) = 0 then n + 1 else lcd u a n) = 0
+    by_cases h : a % (n + 1) = 0 ∧ u % (n + 1) = 0
+    · rw [ite_eq_left h]; intro _; exact h
+    · rw [ite_eq_right h]; exact ih
+
+theorem lcd_max (u a : Nat) : ∀ n c, 0 < c → c ≤ n → a % c = 0 → u % c = 0 → c ≤ lcd u a n := by
+  intro n
+  induction n with
+  | zero => intro c hc hcn; exact absurd (Nat.lt_of_lt_of_le hc hcn) (Nat.lt_irrefl 0)
+  | succ n ih =>
+    intro c hc hcn ha hu
+    show c ≤ (if a % (n + 1) = 0 ∧ u % (n + 1) = 0 then n + 1 else lcd u a n)
+    by_cases h : a % (n + 1) = 0 ∧ u % (n + 1) = 0
+    · rw [ite_eq_left h]; exact hcn
+    · rw [ite_eq_right h]
+      cases Nat.lt_or_eq_of_le hcn with
+      | inl hlt => exact ih c hc (Nat.le_of_lt_succ hlt) ha hu
+      | inr heq => rw [heq] at ha hu; exact absurd ⟨ha, hu⟩ h
+
+theorem lcd_pos (u a : Nat) {n : Nat} (hn : 0 < n) : 0 < lcd u a n :=
+  lcd_max u a n 1 (Nat.zero_lt_succ 0) hn (mod_one_zero a) (mod_one_zero u)
+
+/-! ## The roots of `b² + p` modulo `a` -/
+
+theorem swap4 (X p Y Z : Nat) : X + p + (Y + Z) = Y + p + (Z + X) := by
+  rw [Nat.add_comm (X + p) (Y + Z), Nat.add_assoc Y Z (X + p), ← Nat.add_assoc Z X p, Nat.add_comm (Z + X) p,
+    ← Nat.add_assoc Y p (Z + X)]
+
+/-- With `b₀ + c₀ = a`: `(b + c₀)(b + b₀) ≡ b² − b₀²` modulo `a`. -/
+theorem product_identity (p b b0 c0 : Nat) :
+    (b0 * b0 + p) + (b + c0) * (b + b0) = (b * b + p) + (b0 + c0) * (b + b0) := by
+  rw [FRC.Nat.add_mul b c0 (b + b0), FRC.Nat.add_mul b0 c0 (b + b0), ← Nat.add_assoc, ← Nat.add_assoc,
+    Nat.left_distrib b b b0, Nat.left_distrib b0 b b0, Nat.mul_comm b0 b, swap4]
+
+theorem sum_identity (x b0 c0 : Nat) : (x + c0) + (x + b0) = (b0 + c0) + 2 * x := by
+  rw [FRC.Nat.add_add_add_comm x c0 x b0, Nat.add_comm (x + x) (c0 + b0), Nat.add_comm c0 b0, Nat.two_mul]
+
+theorem square_mod_four : ∀ r, r < 4 → ((r * r) % 4 + 1) % 4 ≠ 0 := by decide
+
+/-- On a shell `p = 4κ + 1` no root exists modulo a multiple of four. -/
+theorem no_root_mod_four {p x : Nat} (hp4 : p % 4 = 1) : (x * x + p) % 4 ≠ 0 := by
+  have h4 : 0 < 4 := Nat.zero_lt_succ 3
+  rw [FRC.Nat.add_mod _ _ 4 h4, FRC.Nat.mul_mod x x 4 h4, hp4]
+  exact square_mod_four (x % 4) (Nat.mod_lt x h4)
+
+/-- The two factors of `a` that a root defines share no divisor from `2` on. -/
+theorem factors_coprime {p a d e x b0 c0 : Nat} (hp : FRC.Nat.isPrime p) (hp4 : p % 4 = 1) (ha : 0 < a)
+    (hap : a < p) (hx : (x * x + p) % a = 0) (hde : a = d * e) (hsum : b0 + c0 = a)
+    (hu : (x + c0) % d = 0) (hv : (x + b0) % e = 0) : ∀ t, 2 ≤ t → e % t = 0 → d % t ≠ 0 := by
+  intro t ht het hdt
+  have ht0 : 0 < t := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) ht
+  have hd0 : 0 < d := pos_left_of_mul ha hde
+  have he0 : 0 < e := pos_right_of_mul ha hde
+  have hat : a % t = 0 := by rw [hde]; exact mz_mul_right ht0 hdt e
+  have hut : (x + c0) % t = 0 := mz_trans ht0 hd0 hu hdt
+  have hvt : (x + b0) % t = 0 := mz_trans ht0 he0 hv het
+  have h1 : (a + 2 * x) % t = 0 := by
+    have := mz_add ht0 hut hvt
+    rw [sum_identity, hsum] at this; exact this
+  have h2 : (2 * x) % t = 0 := mz_cancel ht0 h1 hat
+  have h3 : (2 * x * x) % t = 0 := mz_mul_right ht0 h2 x
+  have h4 : (2 * (x * x + p)) % t = 0 := mz_mul_left ht0 (mz_trans ht0 ha hx hat) 2
+  rw [Nat.left_distrib, ← FRC.Nat.mul_assoc] at h4
+  have h5 : (2 * p) % t = 0 := mz_cancel ht0 h4 h3
+  have hc : ∀ s, 2 ≤ s → t % s = 0 → p % s ≠ 0 := fun s hs hts =>
+    hp.2 s (Nat.lt_of_le_of_lt (Nat.le_trans (FRC.Kurepa.le_of_mod_zero ht0 hts) (FRC.Kurepa.le_of_mod_zero ha hat)) hap) hs
+  have h6 : 2 % t = 0 := (FRC.Kurepa.coprime_cancel ht0 hc 2).mp (by rw [Nat.mul_comm]; exact h5)
+  have ht2 : t = 2 := Nat.le_antisymm (FRC.Kurepa.le_of_mod_zero (Nat.zero_lt_succ 1) h6) ht
+  rw [ht2] at het hdt
+  obtain ⟨d1, hd1⟩ := factor (Nat.zero_lt_succ 1) hdt
+  obtain ⟨e1, he1⟩ := factor (Nat.zero_lt_succ 1) het
+  have ha4 : a % 4 = 0 := by
+    have e4 : a = 4 * (d1 * e1) := by
+      rw [hde, hd1, he1, FRC.Nat.mul_assoc 2 d1 (2 * e1), FRC.Nat.mul_left_comm d1 2 e1, ← FRC.Nat.mul_assoc 2 2]
+    rw [e4]; exact FRC.Kurepa.mul_self_mod 4 _ (Nat.zero_lt_succ 3)
+  exact no_root_mod_four hp4 (mz_trans (Nat.zero_lt_succ 3) ha hx ha4)
+
+/-- The cofactor of the largest common divisor of `a` and `b − b₀` divides `b + b₀`. -/
+theorem cofactor_dvd {p a b b0 c0 e : Nat} (ha : 0 < a) (hb0 : (b0 * b0 + p) % a = 0)
+    (hb : (b * b + p) % a = 0) (hsum : b0 + c0 = a) (hde : a = lcd (b + c0) a a * e) : (b + b0) % e = 0 := by
+  have hd0 : 0 < lcd (b + c0) a a := lcd_pos (b + c0) a ha
+  have he0 : 0 < e := pos_right_of_mul ha hde
+  obtain ⟨hda, hdu⟩ := lcd_dvd (b + c0) a a hd0
+  have hmax := lcd_max (b + c0) a a
+  generalize lcd (b + c0) a a = d at hde hd0 hda hdu hmax
+  -- `a` divides the product
+  have hprod : ((b + c0) * (b + b0)) % a = 0 := by
+    have h1 : ((b * b + p) + (b0 + c0) * (b + b0)) % a = 0 := by
+      rw [hsum]; exact mz_add ha hb (FRC.Kurepa.mul_self_mod a _ ha)
+    rw [← product_identity] at h1
+    exact mz_cancel ha h1 hb0
+  obtain ⟨u1, hu1⟩ := factor hd0 hdu
+  obtain ⟨q, hq⟩ := factor ha hprod
+  have hc : ∀ t, 2 ≤ t → e % t = 0 → u1 % t ≠ 0 := by
+    intro t ht het hut
+    have ht0 : 0 < t := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) ht
+    obtain ⟨e2, he2⟩ := factor ht0 het
+    obtain ⟨u2, hu2⟩ := factor ht0 hut
+    have hdt0 : 0 < d * t := Nat.mul_pos hd0 ht0
+    have h1 : a % (d * t) = 0 := by
+      rw [hde, he2, ← FRC.Nat.mul_assoc]; exact FRC.Kurepa.mul_self_mod (d * t) e2 hdt0
+    have h2 : (b + c0) % (d * t) = 0 := by
+      rw [hu1, hu2, ← FRC.Nat.mul_assoc]; exact FRC.Kurepa.mul_self_mod (d * t) u2 hdt0
+    have h3 : d * t ≤ d := hmax (d * t) hdt0 (FRC.Kurepa.le_of_mod_zero ha h1) h1 h2
+    have h4 : d * 1 < d * t := Nat.mul_lt_mul_of_pos_left ht hd0
+    rw [Nat.mul_one] at h4
+    exact Nat.lt_irrefl d (Nat.lt_of_lt_of_le h4 h3)
+  have h7 : u1 * (b + b0) = e * q := by
+    apply Nat.eq_of_mul_eq_mul_left hd0
+    rw [← FRC.Nat.mul_assoc, ← hu1, ← FRC.Nat.mul_assoc, ← hde]; exact hq
+  have h8 : (u1 * (b + b0)) % e = 0 := by rw [h7]; exact FRC.Kurepa.mul_self_mod e q he0
+  exact (FRC.Kurepa.coprime_cancel he0 hc (b + b0)).mp h8
+
+/-- Two roots with the same largest common divisor are equal. -/
+theorem root_inj_le {p a b0 c0 x m : Nat} (hp : FRC.Nat.isPrime p) (hp4 : p % 4 = 1) (ha : 0 < a) (hap : a < p)
+    (hb0 : (b0 * b0 + p) % a = 0) (hsum : b0 + c0 = a) (hx : (x * x + p) % a = 0)
+    (hy : ((x + m) * (x + m) + p) % a = 0) (hya : x + m < a)
+    (hd : lcd (x + c0) a a = lcd (x + m + c0) a a) : m = 0 := by
+  have hd0 : 0 < lcd (x + c0) a a := lcd_pos (x + c0) a ha
+  obtain ⟨hda, hdu⟩ := lcd_dvd (x + c0) a a hd0
+  obtain ⟨e, he⟩ := factor hd0 hda
+  have hvx := cofactor_dvd ha hb0 hx hsum he
+  have hvy := cofactor_dvd ha hb0 hy hsum (hd ▸ he)
+  have hduy : (x + m + c0) % lcd (x + c0) a a = 0 := by
+    have := (lcd_dvd (x + m + c0) a a (hd ▸ hd0)).2
+    rw [← hd] at this; exact this
+  generalize lcd (x + c0) a a = d at hd0 hda hdu he hduy
+  have he0 : 0 < e := pos_right_of_mul ha he
+  have hmd : m % d = 0 := by
+    rw [Nat.add_right_comm x m c0] at hduy; exact mz_cancel hd0 hduy hdu
+  have hme : m % e = 0 := by
+    rw [Nat.add_right_comm x m b0] at hvy; exact mz_cancel he0 hvy hvx
+  have hc := factors_coprime hp hp4 ha hap hx he hsum hdu hvx
+  obtain ⟨m1, hm1⟩ := factor hd0 hmd
+  have hm1e : m1 % e = 0 := (FRC.Kurepa.coprime_cancel he0 hc m1).mp (hm1 ▸ hme)
+  obtain ⟨m2, hm2⟩ := factor he0 hm1e
+  have hma : m = a * m2 := by rw [hm1, hm2, ← FRC.Nat.mul_assoc, ← he]
+  cases m2 with
+  | zero => rw [hma]; rfl
+  | succ m2 =>
+    have h1 : a ≤ m := by rw [hma]; exact Nat.le_mul_of_pos_right a (Nat.succ_pos m2)
+    exact absurd (Nat.lt_of_le_of_lt (Nat.le_trans h1 (Nat.le_add_left m x)) hya) (Nat.lt_irrefl a)
+
+/-- The residues `b < a` with `a ∣ b² + p`. -/
+def rho (p a : Nat) : Nat := cnt (fun b => (b * b + p) % a = 0) a
+
+/-- The divisors of `a`. -/
+def dv (a : Nat) : Nat := cnt (fun k => 0 < k ∧ a % k = 0) (a + 1)
+
+/-- **48:C2, the roots.** On a shell `p = 4κ + 1` and for `0 < a < p`, the roots of `b² + p` modulo `a` number at most
+the divisors of `a`. -/
+theorem roots_le {p a : Nat} (hp : FRC.Nat.isPrime p) (hp4 : p % 4 = 1) (ha : 0 < a) (hap : a < p) :
+    rho p a ≤ dv a := by
+  unfold rho dv
+  cases Nat.eq_zero_or_pos (cnt (fun b => (b * b + p) % a = 0) a) with
+  | inl h0 => rw [h0]; exact Nat.zero_le _
+  | inr hpos =>
+    obtain ⟨b0, hb0a, hb0⟩ := cnt_exists _ a hpos
+    obtain ⟨c0, hsum⟩ := Nat.le.dest (Nat.le_of_lt hb0a)
+    apply cnt_inj (fun b => lcd (b + c0) a a) (a + 1) a
+    · intro k _ _
+      exact ⟨Nat.lt_succ_of_le (lcd_le (k + c0) a a), lcd_pos (k + c0) a ha,
+        (lcd_dvd (k + c0) a a (lcd_pos (k + c0) a ha)).1⟩
+    · intro j k hj hk hpj hpk hf
+      cases Nat.le_total j k with
+      | inl hjk =>
+        obtain ⟨m, hm⟩ := Nat.le.dest hjk
+        have h0 : m = 0 := root_inj_le hp hp4 ha hap hb0 hsum hpj (by rw [hm]; exact hpk) (by rw [hm]; exact hk)
+          (by rw [hm]; exact hf)
+        rw [h0, Nat.add_zero] at hm; exact hm
+      | inr hkj =>
+        obtain ⟨m, hm⟩ := Nat.le.dest hkj
+        have h0 : m = 0 := root_inj_le hp hp4 ha hap hb0 hsum hpk (by rw [hm]; exact hpj) (by rw [hm]; exact hj)
+          (by rw [hm]; exact hf.symm)
+        rw [h0, Nat.add_zero] at hm; exact hm.symm
+
+/-! ## Sums -/
+
+def sumTo (f : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | n + 1 => sumTo f n + f n
+
+theorem sumTo_succ (f : Nat → Nat) (n : Nat) : sumTo f (n + 1) = sumTo f n + f n := rfl
+
+theorem sumTo_le {f g : Nat → Nat} (n : Nat) (h : ∀ k, k < n → f k ≤ g k) : sumTo f n ≤ sumTo g n := by
+  induction n with
+  | zero => exact Nat.le_refl 0
+  | succ n ih =>
+    exact Nat.add_le_add (ih (fun k hk => h k (Nat.lt_succ_of_lt hk))) (h n (Nat.lt_succ_self n))
+
+theorem sumTo_congr {f g : Nat → Nat} (n : Nat) (h : ∀ k, k < n → f k = g k) : sumTo f n = sumTo g n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [sumTo_succ, sumTo_succ, ih (fun k hk => h k (Nat.lt_succ_of_lt hk)), h n (Nat.lt_succ_self n)]
+
+theorem sumTo_zero {f : Nat → Nat} (n : Nat) (h : ∀ k, k < n → f k = 0) : sumTo f n = 0 := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [sumTo_succ, ih (fun k hk => h k (Nat.lt_succ_of_lt hk)), h n (Nat.lt_succ_self n)]
+
+theorem sumTo_add_fn (g h : Nat → Nat) (m : Nat) :
+    sumTo (fun j => g j + h j) m = sumTo g m + sumTo h m := by
+  induction m with
+  | zero => rfl
+  | succ m ih => rw [sumTo_succ, sumTo_succ, sumTo_succ, ih, FRC.Nat.add_add_add_comm]
+
+theorem sumTo_add (f : Nat → Nat) (m n : Nat) :
+    sumTo f (m + n) = sumTo f m + sumTo (fun k => f (m + k)) n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    show sumTo f (m + n) + f (m + n) = sumTo f m + (sumTo (fun k => f (m + k)) n + f (m + n))
+    rw [ih, Nat.add_assoc]
+
+theorem sumTo_mono_upper (f : Nat → Nat) {n m : Nat} (h : n ≤ m) : sumTo f n ≤ sumTo f m := by
+  obtain ⟨k, hk⟩ := Nat.le.dest h
+  rw [← hk, sumTo_add]; exact Nat.le_add_right _ _
+
+theorem sum_comm (f : Nat → Nat → Nat) (n m : Nat) :
+    sumTo (fun i => sumTo (fun j => f i j) m) n = sumTo (fun j => sumTo (fun i => f i j) n) m := by
+  induction n with
+  | zero => exact (sumTo_zero m (fun _ _ => rfl)).symm
+  | succ n ih =>
+    show sumTo (fun i => sumTo (fun j => f i j) m) n + sumTo (fun j => f n j) m
+       = sumTo (fun j => sumTo (fun i => f i j) n + f n j) m
+    rw [sumTo_add_fn, ih]
+
+/-- If every term times `c` is at most `B`, the sum times `c` is at most `n B`. -/
+theorem sumTo_mul_le {f : Nat → Nat} {c B : Nat} (n : Nat) (h : ∀ i, i < n → f i * c ≤ B) :
+    sumTo f n * c ≤ n * B := by
+  induction n with
+  | zero => show 0 * c ≤ 0 * B; rw [Nat.zero_mul, Nat.zero_mul]; exact Nat.le_refl 0
+  | succ n ih =>
+    rw [sumTo_succ, FRC.Nat.add_mul, Nat.succ_mul]
+    exact Nat.add_le_add (ih (fun i hi => h i (Nat.lt_succ_of_lt hi))) (h n (Nat.lt_succ_self n))
+
+theorem cnt_eq_sum (P : Nat → Prop) [DecidablePred P] (n : Nat) :
+    cnt P n = sumTo (fun k => if P k then 1 else 0) n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [cnt_succ, sumTo_succ, ih]
+
+theorem cnt_mono {P Q : Nat → Prop} [DecidablePred P] [DecidablePred Q] (h : ∀ k, P k → Q k) (n : Nat) :
+    cnt P n ≤ cnt Q n := by
+  rw [cnt_eq_sum, cnt_eq_sum]
+  apply sumTo_le
+  intro k _
+  by_cases hp : P k
+  · rw [ite_eq_left hp, ite_eq_left (h k hp)]; exact Nat.le_refl 1
+  · rw [ite_eq_right hp]; exact Nat.zero_le _
+
+theorem cnt_zero (P : Nat → Prop) [DecidablePred P] (n : Nat) (h : ∀ k, k < n → ¬ P k) : cnt P n = 0 := by
+  rw [cnt_eq_sum]; exact sumTo_zero n (fun k hk => ite_eq_right (h k hk))
+
+/-! ## The divisors of the numbers up to `A` -/
+
+/-- The multiples of `k` among `1, …, A`, for `k` from `1` on. -/
+def mult (k A : Nat) : Nat := sumTo (fun a => if 0 < k ∧ (a + 1) % k = 0 then 1 else 0) A
+
+theorem mult_zero (A : Nat) : mult 0 A = 0 :=
+  sumTo_zero A (fun _ _ => ite_eq_right (fun h => Nat.lt_irrefl 0 h.1))
+
+/-- The multiples of `k` up to `A` number at most `A / k`. -/
+theorem mult_mul_le (k : Nat) : ∀ A, mult k A * k ≤ A := by
+  intro A
+  induction A with
+  | zero => show 0 * k ≤ 0; rw [Nat.zero_mul]; exact Nat.le_refl 0
+  | succ A ih =>
+    show (mult k A + (if 0 < k ∧ (A + 1) % k = 0 then 1 else 0)) * k ≤ A + 1
+    by_cases h : 0 < k ∧ (A + 1) % k = 0
+    · rw [ite_eq_left h]
+      obtain ⟨q, hq⟩ := factor h.1 h.2
+      have h1 : k * mult k A < k * q := by
+        rw [← hq, Nat.mul_comm]; exact Nat.lt_succ_of_le ih
+      have h2 : mult k A < q := by
+        cases Nat.lt_or_ge (mult k A) q with
+        | inl hlt => exact hlt
+        | inr hge => exact absurd (Nat.lt_of_lt_of_le h1 (Nat.mul_le_mul_left k hge)) (Nat.lt_irrefl _)
+      rw [hq, Nat.mul_comm k q]
+      exact Nat.mul_le_mul_right k (Nat.succ_le_of_lt h2)
+    · rw [ite_eq_right h, Nat.add_zero]; exact Nat.le_succ_of_le ih
+
+/-- The divisors of `a`, read on any range that holds them. -/
+theorem dv_eq {a A : Nat} (ha : 0 < a) (haA : a ≤ A) :
+    dv a = sumTo (fun k => if 0 < k ∧ a % k = 0 then 1 else 0) (A + 1) := by
+  unfold dv
+  rw [cnt_eq_sum]
+  obtain ⟨m, hm⟩ := Nat.le.dest (Nat.succ_le_succ haA)
+  have hm' : a + 1 + m = A + 1 := hm
+  rw [← hm', sumTo_add _ (a + 1) m]
+  have h0 : sumTo (fun k => if 0 < a + 1 + k ∧ a % (a + 1 + k) = 0 then 1 else 0) m = 0 :=
+    sumTo_zero m (fun k _ => ite_eq_right (fun h => by
+      have hlt : a < a + 1 + k := Nat.lt_of_lt_of_le (Nat.lt_succ_self a) (Nat.le_add_right _ _)
+      rw [FRC.Nat.mod_eq_of_lt hlt] at h
+      rw [h.2] at ha; exact Nat.lt_irrefl 0 ha))
+  rw [h0]; rfl
+
+/-- The divisors of the numbers `1, …, A`. -/
+def divsum (A : Nat) : Nat := sumTo (fun a => dv (a + 1)) A
+
+theorem divsum_eq (A : Nat) : divsum A = sumTo (fun k => mult k A) (A + 1) := by
+  unfold divsum
+  have h1 : sumTo (fun a => dv (a + 1)) A
+      = sumTo (fun a => sumTo (fun k => if 0 < k ∧ (a + 1) % k = 0 then 1 else 0) (A + 1)) A :=
+    sumTo_congr A (fun a ha => dv_eq (Nat.succ_pos a) (Nat.succ_le_of_lt ha))
+  rw [h1, sum_comm (fun a k => if 0 < k ∧ (a + 1) % k = 0 then 1 else 0) A (A + 1)]
+  rfl
+
+/-- **The divisors, by blocks of `k` between powers of two.** -/
+theorem harm_block (A : Nat) : ∀ j, sumTo (fun k => mult k A) (2 ^ j) ≤ j * A := by
+  intro j
+  induction j with
+  | zero =>
+    show sumTo (fun k => mult k A) 0 + mult 0 A ≤ 0 * A
+    rw [mult_zero, Nat.zero_mul]; exact Nat.le_refl 0
+  | succ j ih =>
+    have hpos : 0 < 2 ^ j := Nat.pow_pos (Nat.zero_lt_succ 1)
+    rw [FRC.Nat.pow_succ', Nat.mul_two, sumTo_add, Nat.succ_mul]
+    have hb : sumTo (fun i => mult (2 ^ j + i) A) (2 ^ j) * 2 ^ j ≤ 2 ^ j * A :=
+      sumTo_mul_le (2 ^ j) (fun i _ =>
+        Nat.le_trans (Nat.mul_le_mul_left _ (Nat.le_add_right (2 ^ j) i)) (mult_mul_le (2 ^ j + i) A))
+    rw [Nat.mul_comm] at hb
+    exact Nat.add_le_add ih (Nat.le_of_mul_le_mul_left hb hpos)
+
+/-- **48:C3, the divisors.** For `A < 2^L` the divisors of the numbers up to `A` number at most `L·A`. -/
+theorem divsum_le {A L : Nat} (h : A < 2 ^ L) : divsum A ≤ L * A := by
+  rw [divsum_eq]
+  exact Nat.le_trans (sumTo_mono_upper _ (Nat.succ_le_of_lt h)) (harm_block A L)
+
+/-! ## The threshold -/
+
+/-- Every positive number lies between two consecutive powers of two. -/
+theorem bit_length : ∀ A, 0 < A → ∃ L, 2 ^ L ≤ A ∧ A < 2 ^ (L + 1) := by
+  intro A
+  induction A with
+  | zero => intro h; exact absurd h (Nat.lt_irrefl 0)
+  | succ n ih =>
+    intro _
+    cases Nat.eq_zero_or_pos n with
+    | inl h0 => rw [h0]; exact ⟨0, by decide, by decide⟩
+    | inr hpos =>
+      obtain ⟨L, h1, h2⟩ := ih hpos
+      cases Nat.lt_or_eq_of_le (Nat.succ_le_of_lt h2) with
+      | inl hlt => exact ⟨L, Nat.le_succ_of_le h1, hlt⟩
+      | inr heq =>
+        have heq' : n + 1 = 2 ^ (L + 1) := heq
+        refine ⟨L + 1, by rw [← heq']; exact Nat.le_refl _, ?_⟩
+        have hp : 0 < 2 ^ (L + 1) := Nat.pow_pos (Nat.zero_lt_succ 1)
+        rw [heq', FRC.Nat.pow_succ' 2 (L + 1), Nat.mul_two]
+        exact Nat.lt_add_of_pos_right hp
+
+theorem pow_big : ∀ n, 16 * (n + 9) + 1 ≤ 2 ^ (n + 8) := by
+  intro n
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    have h16 : 16 ≤ 2 ^ (n + 8) :=
+      Nat.le_trans (Nat.le_trans (Nat.le_mul_of_pos_right 16 (Nat.succ_pos (n + 8))) (Nat.le_succ _)) ih
+    rw [Nat.add_right_comm n 1 9, Nat.mul_succ, Nat.add_right_comm (16 * (n + 9)) 16 1, Nat.add_right_comm n 1 8,
+      FRC.Nat.pow_succ', Nat.mul_two]
+    exact Nat.add_le_add ih h16
+
+/-- **The threshold.** `16 (L + 1) + 1 ≤ A` for `A ≥ 129` with `2^L ≤ A < 2^(L+1)`. -/
+theorem threshold {A L : Nat} (h1 : 2 ^ L ≤ A) (h2 : A < 2 ^ (L + 1)) (h129 : 129 ≤ A) :
+    16 * (L + 1) + 1 ≤ A := by
+  cases Nat.lt_or_ge L 7 with
+  | inl hlt =>
+    have h3 : 2 ^ (L + 1) ≤ 2 ^ 7 := Nat.pow_le_pow_right (Nat.zero_lt_succ 1) (Nat.succ_le_of_lt hlt)
+    have h4 : (129 : Nat) < 2 ^ 7 := Nat.lt_of_le_of_lt h129 (Nat.lt_of_lt_of_le h2 h3)
+    exact absurd h4 (by decide)
+  | inr hge =>
+    cases Nat.lt_or_eq_of_le hge with
+    | inr heq => rw [← heq]; exact h129
+    | inl hlt =>
+      obtain ⟨n, hn⟩ := Nat.le.dest (Nat.succ_le_of_lt hlt)
+      have hL : L = n + 8 := by rw [← hn, Nat.add_comm]
+      rw [hL] at h1 ⊢
+      exact Nat.le_trans (pow_big n) h1
+
+/-! ## The bound -/
+
+/-- The pairs `(a, b)`, `1 ≤ a ≤ A`, `b < a`, with `a ∣ b² + p`. -/
+def total (p A : Nat) : Nat := sumTo (fun a => rho p (a + 1)) A
+
+theorem total_le {p A : Nat} (hp : FRC.Nat.isPrime p) (hp4 : p % 4 = 1) (hA : A < p) :
+    total p A ≤ divsum A :=
+  sumTo_le A (fun k hk => roots_le hp hp4 (Nat.succ_pos k) (Nat.lt_of_le_of_lt (Nat.succ_le_of_lt hk) hA))
+
+theorem lt_of_square {p A : Nat} (hA : 3 * A * A ≤ 4 * p) (h129 : 129 ≤ A) : A < p := by
+  cases Nat.lt_or_ge A p with
+  | inl h => exact h
+  | inr hge =>
+    have hA0 : 0 < A := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 128) h129
+    have h1 : 2 * A ≤ A * A := Nat.mul_le_mul_right A (Nat.le_trans (by decide) h129)
+    have h2 : 3 * (2 * A) ≤ 3 * (A * A) := Nat.mul_le_mul_left 3 h1
+    rw [← FRC.Nat.mul_assoc 3 2 A, ← FRC.Nat.mul_assoc 3 A A] at h2
+    have h3 : 4 * A < 3 * 2 * A := Nat.mul_lt_mul_of_pos_right (by decide) hA0
+    have h4 : 4 * p ≤ 4 * A := Nat.mul_le_mul_left 4 hge
+    exact absurd (Nat.lt_of_lt_of_le h3 (Nat.le_trans h2 (Nat.le_trans hA h4))) (Nat.lt_irrefl _)
+
+/-- **The bound.** On a shell `p = 4κ + 1` with `3A² ≤ 4p` and `A ≥ 129`, twelve times the count is below
+`p − 1`. -/
+theorem count_bound {p A : Nat} (hp : FRC.Nat.isPrime p) (hp4 : p % 4 = 1) (hA : 3 * A * A ≤ 4 * p)
+    (h129 : 129 ≤ A) : 12 * total p A + 1 < p := by
+  have hA0 : 0 < A := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 128) h129
+  obtain ⟨L, hL1, hL2⟩ := bit_length A hA0
+  have h1 : total p A ≤ (L + 1) * A :=
+    Nat.le_trans (total_le hp hp4 (lt_of_square hA h129)) (divsum_le hL2)
+  have h3 : A * (16 * (L + 1) + 1) ≤ A * A := Nat.mul_le_mul_left A (threshold hL1 hL2 h129)
+  rw [Nat.left_distrib, Nat.mul_one, FRC.Nat.mul_left_comm A 16 (L + 1), Nat.mul_comm A (L + 1)] at h3
+  -- `16 T + A ≤ A²`, so `48 T + 3A ≤ 4p`
+  have h4 : 16 * total p A + A ≤ A * A :=
+    Nat.le_trans (Nat.add_le_add_right (Nat.mul_le_mul_left 16 h1) A) h3
+  have h5 : 3 * (16 * total p A + A) ≤ 4 * p := by
+    have := Nat.mul_le_mul_left 3 h4
+    rw [← FRC.Nat.mul_assoc 3 A A] at this
+    exact Nat.le_trans this hA
+  rw [Nat.left_distrib, ← FRC.Nat.mul_assoc 3 16] at h5
+  cases Nat.lt_or_ge (12 * total p A + 1) p with
+  | inl h => exact h
+  | inr hge =>
+    have h6 : 4 * p ≤ 4 * (12 * total p A + 1) := Nat.mul_le_mul_left 4 hge
+    rw [Nat.left_distrib, ← FRC.Nat.mul_assoc 4 12] at h6
+    have h7 : 3 * 129 ≤ 3 * A := Nat.mul_le_mul_left 3 h129
+    have h8 : 3 * 16 * total p A + 3 * 129 ≤ 4 * 12 * total p A + 4 * 1 :=
+      Nat.le_trans (Nat.add_le_add_left h7 _) (Nat.le_trans h5 h6)
+    exact absurd (FRC.Nat.le_of_add_le_add_left h8) (by decide)
+
+/-! ## The reduced forms -/
+
+/-- The square of the middle coefficient, read from its residue `r`: `b = r` when `2r ≤ a`, and `b = r − a`
+otherwise. -/
+def bsq (a r : Nat) : Nat := if 2 * r ≤ a then r * r else (a - r) * (a - r)
+
+/-- The residue `r` gives a reduced form `(a, b, c)` of `p`: `a c = p + b²`, `−a < 2b ≤ a ≤ c`, and `b ≥ 0` when
+`a = c`. The third coefficient is not named: `a ≤ c` reads `a² ≤ b² + p`. -/
+def isForm (p a r : Nat) : Prop :=
+  (r * r + p) % a = 0 ∧ (a * a < bsq a r + p ∨ (a * a = bsq a r + p ∧ 2 * r ≤ a))
+
+instance (p a r : Nat) : Decidable (isForm p a r) := by unfold isForm; exact inferInstance
+
+/-- 48:B1: the reduced forms of `p` with first coefficient at most `A`; `forms p p` counts them all. -/
+def forms (p A : Nat) : Nat := sumTo (fun a => cnt (isForm p (a + 1)) (a + 1)) A
+
+theorem forms_le_total (p A : Nat) : forms p A ≤ total p A :=
+  sumTo_le A (fun a _ => cnt_mono (fun _ h => h.1) (a + 1))
+
+theorem four_square (s : Nat) : 2 * s * (2 * s) = 4 * (s * s) := by
+  rw [FRC.Nat.mul_assoc 2 s (2 * s), FRC.Nat.mul_left_comm s 2 s, ← FRC.Nat.mul_assoc 2 2 (s * s)]
+
+/-- **48:C1, the range.** A reduced form has `3a² ≤ 4p`. -/
+theorem form_range {p a r : Nat} (h : isForm p a r) : 3 * a * a ≤ 4 * p := by
+  have hc : a * a ≤ bsq a r + p := by
+    cases h.2 with
+    | inl h3 => exact Nat.le_of_lt h3
+    | inr h3 => rw [h3.1]; exact Nat.le_refl _
+  have h6 : 4 * bsq a r ≤ a * a := by
+    unfold bsq
+    by_cases hr : 2 * r ≤ a
+    · rw [ite_eq_left hr, ← four_square]; exact Nat.mul_le_mul hr hr
+    · rw [ite_eq_right hr, ← four_square]
+      have hs : 2 * (a - r) ≤ a := by
+        cases Nat.le_total r a with
+        | inl hra =>
+          have h1 : a - r ≤ r := FRC.Nat.sub_le_of_le_add (by
+            rw [← Nat.two_mul]; exact Nat.le_of_lt (Nat.lt_of_not_le hr))
+          rw [Nat.two_mul]
+          have h2 := Nat.add_le_add_left h1 (a - r)
+          rw [FRC.Nat.sub_add_cancel hra] at h2; exact h2
+        | inr har => rw [FRC.Nat.sub_eq_zero_of_le har]; exact Nat.zero_le _
+      exact Nat.mul_le_mul hs hs
+  have h7 : 4 * (a * a) ≤ a * a + 4 * p := by
+    have := Nat.mul_le_mul_left 4 hc
+    rw [Nat.left_distrib] at this
+    exact Nat.le_trans this (Nat.add_le_add_right h6 _)
+  rw [Nat.succ_mul 3 (a * a), Nat.add_comm (a * a) (4 * p)] at h7
+  rw [FRC.Nat.mul_assoc 3 a a]
+  exact FRC.Nat.le_of_add_le_add_right h7
+
+theorem sumTo_extend (f : Nat → Nat) {n m : Nat} (h : n ≤ m) (hf : ∀ k, n ≤ k → f k = 0) :
+    sumTo f m = sumTo f n := by
+  obtain ⟨k, hk⟩ := Nat.le.dest h
+  rw [← hk, sumTo_add, sumTo_zero k (fun i _ => hf (n + i) (Nat.le_add_right n i)), Nat.add_zero]
+
+/-- No reduced form has a first coefficient above `A` when `4p < 3(A + 1)²`. -/
+theorem forms_cut {p A B : Nat} (hAB : A ≤ B) (h : 4 * p < 3 * (A + 1) * (A + 1)) : forms p B = forms p A := by
+  unfold forms
+  apply sumTo_extend _ hAB
+  intro k hk
+  apply cnt_zero
+  intro r _ hr
+  have h1 := form_range hr
+  have hle : A + 1 ≤ k + 1 := Nat.succ_le_succ hk
+  have h2 : 3 * (A + 1) * (A + 1) ≤ 3 * (k + 1) * (k + 1) :=
+    Nat.mul_le_mul (Nat.mul_le_mul_left 3 hle) hle
+  exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h (Nat.le_trans h2 h1))
+
+/-- **48:C4, the law of counts above the threshold.** On a prime shell `p = 4κ + 1` with `A` the largest
+number with `3A² ≤ 4p`, and `A ≥ 129`, the reduced forms of `p` number fewer than `κ/3`. -/
+theorem law_of_counts {p κ A : Nat} (hp : FRC.Nat.isPrime p) (hκ : p = 4 * κ + 1) (hA : 3 * A * A ≤ 4 * p)
+    (hA' : 4 * p < 3 * (A + 1) * (A + 1)) (h129 : 129 ≤ A) : 3 * forms p p < κ := by
+  have hp4 : p % 4 = 1 := by
+    rw [hκ]; exact FRC.Nat.add_mul_mod_self_left 1 κ 4 (Nat.zero_lt_succ 3)
+  have h1 : 12 * forms p p + 1 < p := by
+    rw [forms_cut (Nat.le_of_lt (lt_of_square hA h129)) hA']
+    exact Nat.lt_of_le_of_lt (Nat.add_le_add_right (Nat.mul_le_mul_left 12 (forms_le_total p A)) 1)
+      (count_bound hp hp4 hA h129)
+  have h2 : 4 * (3 * forms p p) < 4 * κ := by
+    rw [← FRC.Nat.mul_assoc 4 3]
+    exact Nat.lt_of_succ_lt_succ (Nat.lt_of_lt_of_le h1 (Nat.le_of_eq hκ))
+  cases Nat.lt_or_ge (3 * forms p p) κ with
+  | inl hlt => exact hlt
+  | inr hge => exact absurd (Nat.lt_of_lt_of_le h2 (Nat.mul_le_mul_left 4 hge)) (Nat.lt_irrefl _)
+
+end CountLaw
+
+end FRC
+
+/-! inlined: FrcCore/Theme/CountCensus.lean -/
+
+/-!
+# FrcCore.Theme.CountCensus — the census of the reduced forms below 12481, decided by the kernel (the countlaw theme)
+
+`law_of_counts` gives `3F < κ` on every prime shell `p = 4κ + 1` from 12481 on. Below 12481 the kernel counts the
+reduced forms of each prime shell (`census`, 48:C5): with `N = ⌈κ/3⌉`, `F ≤ 2N` on each, and `F = 2N` exactly on 5,
+13, 17, 29 and 41. The two together give the statement on every prime shell (`five_shells`, 48:C6). The count runs
+in Boolean and kernel-evaluated operations (`formsB`), proved equal to `forms`; a number with a divisor below 112 is
+skipped, and a prime has none. The capacities 1 to 3120 are decided in thirteen ranges of 240, each cut at the
+least `A` with `4p < 3(A + 1)²` on its range. No axioms.
+-/
+
+namespace FRC.CountLaw
+
+/-! ## The count in Boolean operations -/
+
+/-- `bsq` in Boolean and kernel-evaluated operations. -/
+def bsqB (a r : Nat) : Nat := cond (Nat.ble (Nat.mul 2 r) a) (Nat.mul r r) (Nat.mul (Nat.sub a r) (Nat.sub a r))
+/-- The residue `r` gives a reduced form with first coefficient `a`, as a Boolean. -/
+def formB (p a r : Nat) : Bool :=
+  Nat.beq (Nat.mod (Nat.add (Nat.mul r r) p) a) 0 &&
+    (Nat.blt (Nat.mul a a) (Nat.add (bsqB a r) p) ||
+      (Nat.beq (Nat.mul a a) (Nat.add (bsqB a r) p) && Nat.ble (Nat.mul 2 r) a))
+def cntB (p a n : Nat) : Nat := Nat.rec 0 (fun r acc => Nat.add acc (cond (formB p a r) 1 0)) n
+def formsB (p n : Nat) : Nat := Nat.rec 0 (fun a acc => Nat.add acc (cntB p (Nat.succ a) (Nat.succ a))) n
+def divB (n m : Nat) : Bool :=
+  Nat.rec false (fun d acc => acc || (Nat.ble 2 d && Nat.blt d n && Nat.beq (Nat.mod n d) 0)) m
+def cap3 (κ : Nat) : Nat := Nat.add κ (cond (Nat.beq (Nat.mod κ 3) 0) 0 (cond (Nat.beq (Nat.mod κ 3) 1) 2 1))
+def fiveB (p : Nat) : Bool := Nat.beq p 5 || (Nat.beq p 13 || (Nat.beq p 17 || (Nat.beq p 29 || Nat.beq p 41)))
+def cutOf (p A : Nat) : Nat := cond (Nat.ble p A) p A
+/-- The verdict on a shell from its count `F3 = 3F`, read once. -/
+def judge (p N2 F3 : Nat) : Bool :=
+  Nat.rec (motive := fun _ => Bool) (Nat.ble 0 N2 && (Nat.beq 0 N2 == fiveB p))
+    (fun k _ => Nat.ble (Nat.succ k) N2 && (Nat.beq (Nat.succ k) N2 == fiveB p)) F3
+def rowB (p κ A : Nat) : Bool := judge p (Nat.mul 2 (cap3 κ)) (Nat.mul 3 (formsB p (cutOf p A)))
+def chunkB (lo A len : Nat) : Bool :=
+  Nat.rec true (fun n acc => acc &&
+    (divB (Nat.succ (Nat.mul 4 (Nat.add lo n))) 112 || rowB (Nat.succ (Nat.mul 4 (Nat.add lo n))) (Nat.add lo n) A)) len
+
+/-! ## The Boolean operations agree with the propositions -/
+
+theorem beq_self : ∀ a : Nat, Nat.beq a a = true
+  | 0 => rfl
+  | a + 1 => beq_self a
+
+theorem beq_iff (a b : Nat) : Nat.beq a b = true ↔ a = b := ⟨Nat.eq_of_beq_eq_true, fun h => h ▸ beq_self a⟩
+
+theorem ble_iff (a b : Nat) : Nat.ble a b = true ↔ a ≤ b := ⟨Nat.le_of_ble_eq_true, Nat.ble_eq_true_of_le⟩
+
+theorem blt_iff (a b : Nat) : Nat.blt a b = true ↔ a < b := ble_iff (a + 1) b
+
+theorem and_true_iff (x y : Bool) : (x && y) = true ↔ x = true ∧ y = true := by cases x <;> cases y <;> decide
+
+theorem or_true_iff (x y : Bool) : (x || y) = true ↔ x = true ∨ y = true := by cases x <;> cases y <;> decide
+
+theorem eq_false_of_not {b : Bool} (h : ¬ b = true) : b = false := by
+  cases b with
+  | false => rfl
+  | true => exact absurd rfl h
+
+theorem bool_eq_of_beq {x y : Bool} (h : (x == y) = true) : x = y := by
+  cases x <;> cases y <;> first | rfl | exact absurd h (by decide)
+
+theorem bsqB_eq (a r : Nat) : bsqB a r = bsq a r := by
+  show cond (Nat.ble (2 * r) a) (r * r) ((a - r) * (a - r)) = (if 2 * r ≤ a then r * r else (a - r) * (a - r))
+  by_cases h : 2 * r ≤ a
+  · rw [Nat.ble_eq_true_of_le h, ite_eq_left h]; rfl
+  · rw [eq_false_of_not (fun e => h (Nat.le_of_ble_eq_true e)), ite_eq_right h]; rfl
+
+theorem formB_iff (p a r : Nat) : formB p a r = true ↔ isForm p a r := by
+  show (Nat.beq ((r * r + p) % a) 0 && (Nat.blt (a * a) (bsqB a r + p) ||
+    (Nat.beq (a * a) (bsqB a r + p) && Nat.ble (2 * r) a))) = true ↔ isForm p a r
+  rw [bsqB_eq]
+  exact (and_true_iff _ _).trans (and_congr (beq_iff _ _) ((or_true_iff _ _).trans (or_congr (blt_iff _ _)
+    ((and_true_iff _ _).trans (and_congr (beq_iff _ _) (ble_iff _ _))))))
+
+theorem cntB_eq (p a : Nat) : ∀ n, cntB p a n = cnt (isForm p a) n
+  | 0 => rfl
+  | n + 1 => by
+    show cntB p a n + cond (formB p a n) 1 0 = cnt (isForm p a) n + (if isForm p a n then 1 else 0)
+    rw [cntB_eq p a n]
+    by_cases h : isForm p a n
+    · rw [(formB_iff p a n).2 h, ite_eq_left h]; rfl
+    · rw [eq_false_of_not (fun e => h ((formB_iff p a n).1 e)), ite_eq_right h]; rfl
+
+theorem formsB_eq (p : Nat) : ∀ n, formsB p n = forms p n
+  | 0 => rfl
+  | n + 1 => by
+    show formsB p n + cntB p (n + 1) (n + 1) = forms p n + cnt (isForm p (n + 1)) (n + 1)
+    rw [formsB_eq p n, cntB_eq]
+
+/-- A number that `divB` flags has a divisor `d` with `2 ≤ d < n`. -/
+theorem divB_sound (n : Nat) : ∀ m, divB n m = true → ∃ d, 2 ≤ d ∧ d < n ∧ n % d = 0
+  | 0, h => Bool.noConfusion (h : false = true)
+  | m + 1, h => by
+    have h' : (divB n m || (Nat.ble 2 m && Nat.blt m n && Nat.beq (n % m) 0)) = true := h
+    rcases (or_true_iff _ _).1 h' with e | e
+    · exact divB_sound n m e
+    · obtain ⟨e1, e3⟩ := (and_true_iff _ _).1 e
+      obtain ⟨e1, e2⟩ := (and_true_iff _ _).1 e1
+      exact ⟨m, (ble_iff _ _).1 e1, (blt_iff _ _).1 e2, (beq_iff _ _).1 e3⟩
+
+theorem divB_prime {n : Nat} (hp : FRC.Nat.isPrime n) (m : Nat) : divB n m = false :=
+  eq_false_of_not (fun e => match divB_sound n m e with | ⟨d, h2, hd, h0⟩ => hp.2 d hd h2 h0)
+
+/-- The five shells. -/
+def five (p : Nat) : Prop := p = 5 ∨ (p = 13 ∨ (p = 17 ∨ (p = 29 ∨ p = 41)))
+
+theorem fiveB_iff (p : Nat) : fiveB p = true ↔ five p :=
+  (or_true_iff _ _).trans (or_congr (beq_iff _ _) ((or_true_iff _ _).trans (or_congr (beq_iff _ _)
+    ((or_true_iff _ _).trans (or_congr (beq_iff _ _) ((or_true_iff _ _).trans (or_congr (beq_iff _ _) (beq_iff _ _))))))))
+
+theorem judge_eq (p N2 : Nat) : ∀ F3, judge p N2 F3 = (Nat.ble F3 N2 && (Nat.beq F3 N2 == fiveB p))
+  | 0 => rfl
+  | _ + 1 => rfl
+
+/-- The statement of the census on the shell `4κ + 1`, with `cap3 κ = 3⌈κ/3⌉`. -/
+def Row (κ : Nat) : Prop :=
+  3 * forms (4 * κ + 1) (4 * κ + 1) ≤ 2 * cap3 κ ∧ (3 * forms (4 * κ + 1) (4 * κ + 1) = 2 * cap3 κ ↔ five (4 * κ + 1))
+
+theorem cut_forms {p A : Nat} (h : 4 * p < 3 * (A + 1) * (A + 1)) : forms p (cutOf p A) = forms p p := by
+  show forms p (cond (Nat.ble p A) p A) = forms p p
+  by_cases hpA : p ≤ A
+  · rw [Nat.ble_eq_true_of_le hpA]; rfl
+  · rw [eq_false_of_not (fun e => hpA (Nat.le_of_ble_eq_true e))]
+    exact (forms_cut (Nat.le_of_lt (Nat.lt_of_not_le hpA)) h).symm
+
+theorem rowB_sound {κ A : Nat} (hcut : 4 * (4 * κ + 1) < 3 * (A + 1) * (A + 1)) (h : rowB (4 * κ + 1) κ A = true) :
+    Row κ := by
+  have h' : (Nat.ble (3 * formsB (4 * κ + 1) (cutOf (4 * κ + 1) A)) (2 * cap3 κ) &&
+      (Nat.beq (3 * formsB (4 * κ + 1) (cutOf (4 * κ + 1) A)) (2 * cap3 κ) == fiveB (4 * κ + 1))) = true :=
+    (judge_eq _ _ _).symm.trans h
+  rw [formsB_eq, cut_forms hcut] at h'
+  obtain ⟨e1, e2⟩ := (and_true_iff _ _).1 h'
+  refine ⟨(ble_iff _ _).1 e1, ?_⟩
+  have e3 := bool_eq_of_beq e2
+  exact ⟨fun e => (fiveB_iff _).1 (e3 ▸ (beq_iff _ _).2 e), fun e => (beq_iff _ _).1 (e3.symm ▸ (fiveB_iff _).2 e)⟩
+
+theorem chunk_step (lo A : Nat) : ∀ len, chunkB lo A len = true → ∀ n, n < len →
+    (divB (4 * (lo + n) + 1) 112 || rowB (4 * (lo + n) + 1) (lo + n) A) = true
+  | 0, _, n, hn => absurd hn (Nat.not_lt_zero n)
+  | len + 1, h, n, hn => by
+    have h' : (chunkB lo A len && (divB (4 * (lo + len) + 1) 112 || rowB (4 * (lo + len) + 1) (lo + len) A)) = true := h
+    obtain ⟨e1, e2⟩ := (and_true_iff _ _).1 h'
+    rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hn) with hlt | heq
+    · exact chunk_step lo A len e1 n hlt
+    · rw [heq]; exact e2
+
+/-- A decided range gives the census on each of its prime shells. -/
+theorem chunk_rows {lo A len : Nat} (hc : chunkB lo A len = true)
+    (hcut : 4 * (4 * (lo + len) + 1) < 3 * (A + 1) * (A + 1)) {κ : Nat} (h1 : lo ≤ κ) (h2 : κ < lo + len)
+    (hp : FRC.Nat.isPrime (4 * κ + 1)) : Row κ := by
+  obtain ⟨n, hn⟩ := Nat.le.dest h1
+  have hlt : n < len := by
+    rcases Nat.lt_or_ge n len with h | h
+    · exact h
+    · exact absurd (Nat.lt_of_le_of_lt (Nat.add_le_add_left h lo) (hn ▸ h2)) (Nat.lt_irrefl _)
+  have hs := chunk_step lo A len hc n hlt
+  rw [hn] at hs
+  rcases (or_true_iff _ _).1 hs with e | e
+  · rw [divB_prime hp 112] at e; exact absurd e (by decide)
+  · have hle : 4 * (4 * κ + 1) ≤ 4 * (4 * (lo + len) + 1) :=
+      Nat.mul_le_mul_left 4 (Nat.succ_le_succ (Nat.mul_le_mul_left 4 (Nat.le_of_lt h2)))
+    exact rowB_sound (Nat.lt_of_le_of_lt hle hcut) e
+
+/-! ## The thirteen ranges, decided by the kernel -/
+
+theorem range_0 : chunkB 1 35 240 = true := by decide +kernel
+theorem range_1 : chunkB 241 50 240 = true := by decide +kernel
+theorem range_2 : chunkB 481 62 240 = true := by decide +kernel
+theorem range_3 : chunkB 721 71 240 = true := by decide +kernel
+theorem range_4 : chunkB 961 80 240 = true := by decide +kernel
+theorem range_5 : chunkB 1201 87 240 = true := by decide +kernel
+theorem range_6 : chunkB 1441 94 240 = true := by decide +kernel
+theorem range_7 : chunkB 1681 101 240 = true := by decide +kernel
+theorem range_8 : chunkB 1921 107 240 = true := by decide +kernel
+theorem range_9 : chunkB 2161 113 240 = true := by decide +kernel
+theorem range_10 : chunkB 2401 118 240 = true := by decide +kernel
+theorem range_11 : chunkB 2641 123 240 = true := by decide +kernel
+theorem range_12 : chunkB 2881 129 240 = true := by decide +kernel
+
+/-- 48:C5, the census in the form with `cap3 κ = 3⌈κ/3⌉`: on a prime shell `p = 4κ + 1` below 12481, `3F ≤ 2·cap3 κ`,
+with equality exactly on 5, 13, 17, 29 and 41. -/
+theorem census_rows {κ : Nat} (hp : FRC.Nat.isPrime (4 * κ + 1)) (hlt : 4 * κ + 1 < 12481) : Row κ := by
+  have h1 : 1 ≤ κ := by
+    cases κ with
+    | zero => exact absurd hp.1 (by decide)
+    | succ k => exact Nat.succ_le_succ (Nat.zero_le k)
+  rcases Nat.lt_or_ge κ 241 with h | h0
+  · exact chunk_rows range_0 (by decide) h1 h hp
+  rcases Nat.lt_or_ge κ 481 with h | h1
+  · exact chunk_rows range_1 (by decide) h0 h hp
+  rcases Nat.lt_or_ge κ 721 with h | h2
+  · exact chunk_rows range_2 (by decide) h1 h hp
+  rcases Nat.lt_or_ge κ 961 with h | h3
+  · exact chunk_rows range_3 (by decide) h2 h hp
+  rcases Nat.lt_or_ge κ 1201 with h | h4
+  · exact chunk_rows range_4 (by decide) h3 h hp
+  rcases Nat.lt_or_ge κ 1441 with h | h5
+  · exact chunk_rows range_5 (by decide) h4 h hp
+  rcases Nat.lt_or_ge κ 1681 with h | h6
+  · exact chunk_rows range_6 (by decide) h5 h hp
+  rcases Nat.lt_or_ge κ 1921 with h | h7
+  · exact chunk_rows range_7 (by decide) h6 h hp
+  rcases Nat.lt_or_ge κ 2161 with h | h8
+  · exact chunk_rows range_8 (by decide) h7 h hp
+  rcases Nat.lt_or_ge κ 2401 with h | h9
+  · exact chunk_rows range_9 (by decide) h8 h hp
+  rcases Nat.lt_or_ge κ 2641 with h | h10
+  · exact chunk_rows range_10 (by decide) h9 h hp
+  rcases Nat.lt_or_ge κ 2881 with h | h11
+  · exact chunk_rows range_11 (by decide) h10 h hp
+  rcases Nat.lt_or_ge κ 3121 with h | h12
+  · exact chunk_rows range_12 (by decide) h11 h hp
+  · exact absurd (Nat.lt_of_le_of_lt (Nat.succ_le_succ (Nat.mul_le_mul_left 4 (Nat.le_trans (by decide : 3120 ≤ 3121) h12))) hlt) (Nat.lt_irrefl _)
+
+/-! ## The census with `N = ⌈κ/3⌉`, and the five shells -/
+
+theorem lt_three {r : Nat} (h : r < 3) : r = 0 ∨ r = 1 ∨ r = 2 :=
+  match r, h with
+  | 0, _ => .inl rfl
+  | 1, _ => .inr (.inl rfl)
+  | 2, _ => .inr (.inr rfl)
+  | r + 3, h => absurd h (Nat.not_lt_of_le (Nat.le_add_left 3 r))
+
+theorem three_pin {q N : Nat} (lo : 3 * q ≤ 3 * N) (hi : 3 * N < 3 * (q + 1)) : N = q := by
+  have h1 : q ≤ N := Nat.le_of_mul_le_mul_left lo (by decide)
+  rcases Nat.lt_or_ge N (q + 1) with h | h
+  · exact Nat.le_antisymm (Nat.le_of_lt_succ h) h1
+  · exact absurd (Nat.lt_of_le_of_lt (Nat.mul_le_mul_left 3 h) hi) (Nat.lt_irrefl _)
+
+theorem three_up {q N : Nat} (h : 3 * q < 3 * N) : q + 1 ≤ N := by
+  rcases Nat.lt_or_ge q N with h' | h'
+  · exact h'
+  · exact absurd (Nat.lt_of_lt_of_le h (Nat.mul_le_mul_left 3 h')) (Nat.lt_irrefl _)
+
+/-- `cap3 κ = 3N` for `N = ⌈κ/3⌉`, that is `κ ≤ 3N < κ + 3`. -/
+theorem cap3_spec {κ N : Nat} (h1 : κ ≤ 3 * N) (h2 : 3 * N < κ + 3) : cap3 κ = 3 * N := by
+  obtain ⟨q, hq⟩ := FRC.Nat.mod_spec 3 (by decide) κ
+  have hc : cap3 κ = κ + cond (Nat.beq (κ % 3) 0) 0 (cond (Nat.beq (κ % 3) 1) 2 1) := rfl
+  rcases lt_three (FRC.Nat.mod_lt' κ (by decide : 0 < 3)) with hr | hr | hr
+  · rw [hr] at hq hc
+    have e : κ = 3 * q := hq
+    rw [e] at h1 h2
+    have hN : N = q := three_pin h1 h2
+    rw [hc, e, hN]; rfl
+  · rw [hr] at hq hc
+    have e : κ = 3 * q + 1 := hq
+    rw [e] at h1 h2
+    have hN : N = q + 1 := three_pin (Nat.mul_le_mul_left 3 (three_up (Nat.lt_of_lt_of_le (Nat.lt_succ_self _) h1)))
+      (Nat.lt_of_lt_of_le h2 (Nat.le_add_right (3 * q + 4) 2))
+    rw [hc, e, hN]; rfl
+  · rw [hr] at hq hc
+    have e : κ = 3 * q + 2 := hq
+    rw [e] at h1 h2
+    have hN : N = q + 1 := three_pin (Nat.mul_le_mul_left 3 (three_up (Nat.lt_of_lt_of_le
+        (Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (Nat.le_succ _)) h1)))
+      (Nat.lt_of_lt_of_le h2 (Nat.le_add_right (3 * q + 5) 1))
+    rw [hc, e, hN]; rfl
+
+/-- 48:C5, the census: on a prime shell `p = 4κ + 1` below 12481, with `N = ⌈κ/3⌉`, the reduced forms number at
+most `2N`, and exactly `2N` on 5, 13, 17, 29 and 41 and on no other. The kernel counts the forms of each shell. -/
+theorem census {p κ N : Nat} (hp : FRC.Nat.isPrime p) (hκ : p = 4 * κ + 1) (hlt : p < 12481) (h1 : κ ≤ 3 * N)
+    (h2 : 3 * N < κ + 3) : forms p p ≤ 2 * N ∧ (forms p p = 2 * N ↔ five p) := by
+  subst hκ
+  obtain ⟨r1, r2⟩ := census_rows hp hlt
+  rw [cap3_spec h1 h2, Nat.mul_left_comm 2 3 N] at r1 r2
+  exact ⟨Nat.le_of_mul_le_mul_left r1 (by decide),
+    ⟨fun e => r2.1 (by rw [e]), fun e => Nat.eq_of_mul_eq_mul_left (by decide) (r2.2 e)⟩⟩
+
+/-- The cut of a number: the largest `A` with `3A² ≤ n`. -/
+theorem exists_cut : ∀ n : Nat, ∃ A, 3 * A * A ≤ n ∧ n < 3 * (A + 1) * (A + 1)
+  | 0 => ⟨0, Nat.le_refl 0, by decide⟩
+  | n + 1 => by
+    obtain ⟨A, hA1, hA2⟩ := exists_cut n
+    rcases Nat.lt_or_ge (n + 1) (3 * (A + 1) * (A + 1)) with h | h
+    · exact ⟨A, Nat.le_succ_of_le hA1, h⟩
+    · have s1 : 3 * (A + 1) < 3 * (A + 1 + 1) := Nat.mul_lt_mul_of_pos_left (Nat.lt_succ_self _) (by decide)
+      have s2 : 3 * (A + 1) * (A + 1) < 3 * (A + 1 + 1) * (A + 1) := Nat.mul_lt_mul_of_pos_right s1 (Nat.zero_lt_succ A)
+      have s3 : 3 * (A + 1 + 1) * (A + 1) ≤ 3 * (A + 1 + 1) * (A + 1 + 1) := Nat.mul_le_mul_left _ (Nat.le_succ _)
+      exact ⟨A + 1, h, Nat.lt_of_le_of_lt hA2 (Nat.lt_of_lt_of_le s2 s3)⟩
+
+/-- 48:C6, the five shells: on a prime shell `p = 4κ + 1`, with `N = ⌈κ/3⌉`, the reduced forms number `2N` exactly
+on 5, 13, 17, 29 and 41. Below 12481 this is the census; from 12481 on, `law_of_counts` gives `3F < κ`. -/
+theorem five_shells {p κ N : Nat} (hp : FRC.Nat.isPrime p) (hκ : p = 4 * κ + 1) (h1 : κ ≤ 3 * N)
+    (h2 : 3 * N < κ + 3) : forms p p = 2 * N ↔ five p := by
+  rcases Nat.lt_or_ge p 12481 with hlt | hge
+  · exact (census hp hκ hlt h1 h2).2
+  · obtain ⟨A, hA1, hA2⟩ := exists_cut (4 * p)
+    have h129 : 129 ≤ A := by
+      rcases Nat.lt_or_ge A 129 with h | h
+      · have h3 : 3 * (A + 1) * (A + 1) ≤ 3 * 129 * 129 := Nat.mul_le_mul (Nat.mul_le_mul_left 3 h) h
+        have h4 : 3 * 129 * 129 < 4 * p :=
+          Nat.lt_of_lt_of_le (by decide : 3 * 129 * 129 < 4 * 12481) (Nat.mul_le_mul_left 4 hge)
+        exact absurd (Nat.lt_trans (Nat.lt_of_lt_of_le hA2 h3) h4) (Nat.lt_irrefl _)
+      · exact h
+    have hlaw := law_of_counts hp hκ hA1 hA2 h129
+    constructor
+    · intro e
+      rw [e] at hlaw
+      have h5 : 3 * N ≤ 3 * (2 * N) := Nat.mul_le_mul_left 3 (Nat.le_mul_of_pos_left N (by decide))
+      exact absurd (Nat.lt_of_lt_of_le hlaw h1) (Nat.not_lt_of_le h5)
+    · intro e
+      have h41 : p ≤ 41 := by
+        rcases e with e | e | e | e | e <;> rw [e] <;> decide
+      exact absurd (Nat.le_trans hge h41) (by decide)
+
+end FRC.CountLaw
+
+/-! inlined: FrcCore/Theme/KurepaEvent.lean -/
+
+/-!
+# FrcCore.Theme.KurepaEvent — Kurepa's event as a root of the cut exponential (the countlaw theme)
+
+On an odd prime shell the left factorial `K(p) = 0! + 1! + … + (p−1)!` is the negative of the cut exponential
+`E(x) = Σ_{j<p} x^j / j!` at `−1` (48:D1). The statement follows from the law `E(x) = −f(−1/x)` of the Kurepa theme
+(`Kurepa.exp_eq_neg_f`, 24:E3) at `x = −1` and from `f(1) = K(p)` (`Kurepa.fS_one`). Kurepa's statement fails at `p`
+exactly when `−1` is a root of `E`. The coefficients `c j` enter by their defining relation `j! · c j = 1`. No axioms.
+-/
+
+namespace FRC.CountLaw
+
+open FRC.Shell
+
+variable {p : Nat} [Pos p]
+
+/-- 48:D1: `K(p) = −E(−1)` on an odd prime shell, `E` the cut exponential. -/
+theorem left_factorial_eq_neg_exp {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1)
+    (c : Nat → Shell p) (hc : ∀ j, j < p → Kurepa.factS j * c j = 1) :
+    (ofNat (Kurepa.K p) : Shell p) = -Kurepa.expS c (-1) := by
+  have h := Kurepa.exp_eq_neg_f hq hp hodd c hc (x := -1) (x' := -1) Kurepa.neg_one_sq
+  rw [h, Shell.neg_neg, Shell.neg_neg, Kurepa.fS_one]
+
+/-- 48:D1: `p` divides the left factorial `K(p)` exactly when `−1` is a root of the cut exponential. -/
+theorem kurepa_event {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1)
+    (c : Nat → Shell p) (hc : ∀ j, j < p → Kurepa.factS j * c j = 1) :
+    Kurepa.K p % p = 0 ↔ Kurepa.expS c (-1) = 0 := by
+  have h := left_factorial_eq_neg_exp hq hp hodd c hc
+  constructor
+  · intro hK
+    have h0 : (ofNat (Kurepa.K p) : Shell p) = 0 := Shell.ext hK
+    rw [h] at h0
+    have : - -Kurepa.expS c (-1) = (-0 : Shell p) := congrArg (fun x => -x) h0
+    rw [Shell.neg_neg, Shell.neg_zero] at this
+    exact this
+  · intro hE
+    rw [hE, Shell.neg_zero] at h
+    exact val_injective h
+
+/-- 48:D1 on the Subject's shell `p = 4κ + 1`: `K(p) = −E(−1)`, and `p` divides the left factorial `K(p)` exactly when
+`−1` is a root of the cut exponential `E`. -/
+theorem kurepa_event_shell {κ : Nat} (hp : FRC.Nat.isPrime p) (hκ : p = 4 * κ + 1)
+    (c : Nat → Shell p) (hc : ∀ j, j < p → Kurepa.factS j * c j = 1) :
+    (ofNat (Kurepa.K p) : Shell p) = -Kurepa.expS c (-1) ∧ (Kurepa.K p % p = 0 ↔ Kurepa.expS c (-1) = 0) := by
+  have hκ0 : κ ≠ 0 := fun e => absurd hp.1 (by rw [hκ, e]; decide)
+  obtain ⟨k, hk⟩ : ∃ k, κ = k + 1 := ⟨κ - 1, (FRC.Nat.sub_add_cancel (Nat.pos_of_ne_zero hκ0)).symm⟩
+  have hq : 4 * k + 3 + 2 = p := by rw [hκ, hk, Nat.mul_succ]
+  have hodd : p % 2 = 1 := by
+    rw [hκ, show 4 * κ = 2 * (2 * κ) from (FRC.Nat.mul_assoc 2 2 κ)]
+    exact FRC.Nat.add_mul_mod_self_left 1 (2 * κ) 2 (by decide)
+  exact ⟨left_factorial_eq_neg_exp hq hp hodd c hc, kurepa_event hq hp hodd c hc⟩
+
+end FRC.CountLaw
+
+/-! inlined: FrcCore/Theme/ShellMap.lean -/
+
+/-!
+# FrcCore.Theme.ShellMap — the map of a prime shell and its genus (the countlaw theme)
+
+The directions of a prime shell `p = 4κ + 1` are the `p` residues and the antipode `η`. Three laws act on them: the
+successor `x ↦ x + 1`, the inversion `x ↦ −1/x` and their product `x ↦ −1/(x + 1)`. The inversion is an involution
+whose fixed directions are the two roots of `x² = −1`. The product has order three, and its fixed directions are the
+roots of `x² + x + 1`: two when `3 ∣ κ`, none otherwise. The successor fixes `η` and moves the residues in one cycle.
+A cycle is counted by its least element, so an involution on `n` directions with `F` fixed has `(n + F)/2` cycles and
+a law of order three has `(n + 2F)/3`. Euler's relation then gives the genus `N − 1` with `N = ⌈κ/3⌉` (48:E1), and
+the map is planar exactly on the shells 5 and 13 (48:E2). No axioms.
+-/
+
+namespace FRC.ShellMap
+
+open FRC.CountLaw
+
+/-! ## Counting cycles by their least elements -/
+
+theorem sumTo_one : ∀ n, sumTo (fun _ => 1) n = n
+  | 0 => rfl
+  | n + 1 => by rw [sumTo_succ, sumTo_one n]
+
+/-- A bijection of the indices below `n` carries a count to itself. -/
+theorem cnt_perm (f g : Nat → Nat) (n : Nat) (hf : ∀ x, x < n → f x < n) (hg : ∀ x, x < n → g x < n)
+    (hgf : ∀ x, x < n → g (f x) = x) (hfg : ∀ x, x < n → f (g x) = x) (P : Nat → Prop) [DecidablePred P] :
+    cnt (fun x => P (f x)) n = cnt P n := by
+  apply Nat.le_antisymm
+  · exact cnt_inj f n n (fun x => P (f x)) P (fun k hk h => ⟨hf k hk, h⟩)
+      (fun j k hj hk _ _ e => by rw [← hgf j hj, ← hgf k hk, e])
+  · exact cnt_inj g n n P (fun x => P (f x)) (fun k hk h => ⟨hg k hk, by rw [hfg k hk]; exact h⟩)
+      (fun j k hj hk _ _ e => by rw [← hfg j hj, ← hfg k hk, e])
+
+theorem ind_le (a b : Nat) :
+    (if a ≤ b then 1 else 0 : Nat) + (if b ≤ a then 1 else 0) = 1 + (if b = a then 1 else 0) := by
+  rcases Nat.lt_trichotomy a b with h | h | h
+  · rw [ite_eq_left (Nat.le_of_lt h), ite_eq_right (Nat.not_le_of_lt h),
+      ite_eq_right (fun e : b = a => Nat.lt_irrefl a (e ▸ h))]
+  · rw [ite_eq_left (Nat.le_of_eq h), ite_eq_left (Nat.le_of_eq h.symm), ite_eq_left h.symm]
+  · rw [ite_eq_right (Nat.not_le_of_lt h), ite_eq_left (Nat.le_of_lt h),
+      ite_eq_right (fun e : b = a => Nat.lt_irrefl a (e ▸ h))]
+
+/-- An involution `α` of the indices below `n` has `(n + F)/2` cycles, `F` the number of its fixed indices. A cycle
+`{x, α x}` is counted by its least element. -/
+theorem involution_cycles (α : Nat → Nat) (n : Nat) (hr : ∀ x, x < n → α x < n) (hinv : ∀ x, x < n → α (α x) = x) :
+    2 * cnt (fun x => x ≤ α x) n = n + cnt (fun x => α x = x) n := by
+  have h1 : cnt (fun x => α x ≤ x) n = cnt (fun x => x ≤ α x) n := by
+    rw [← cnt_perm α α n hr hr hinv hinv (fun x => x ≤ α x)]
+    exact cnt_congr n (fun k hk => by rw [hinv k hk])
+  have h2 : cnt (fun x => x ≤ α x) n + cnt (fun x => α x ≤ x) n = n + cnt (fun x => α x = x) n := by
+    rw [cnt_eq_sum, cnt_eq_sum, cnt_eq_sum, ← sumTo_add_fn, sumTo_congr n (fun k _ => ind_le k (α k)),
+      sumTo_add_fn, sumTo_one]
+  rw [Nat.two_mul, ← h2, h1]
+
+theorem ind3 (a b c : Nat) (hd : a ≠ b → b ≠ c ∧ a ≠ c) (he : a = b → b = c) :
+    (if a ≤ b ∧ a ≤ c then 1 else 0 : Nat) + (if b ≤ a ∧ b ≤ c then 1 else 0) + (if c ≤ a ∧ c ≤ b then 1 else 0) =
+      1 + ((if b = a then 1 else 0) + (if b = a then 1 else 0)) := by
+  by_cases hab : a = b
+  · have hbc := he hab
+    have hca : c ≤ a := Nat.le_of_eq (hbc.symm.trans hab.symm)
+    rw [ite_eq_left ⟨Nat.le_of_eq hab, Nat.le_of_eq (hab.trans hbc)⟩,
+      ite_eq_left ⟨Nat.le_of_eq hab.symm, Nat.le_of_eq hbc⟩,
+      ite_eq_left ⟨hca, Nat.le_of_eq hbc.symm⟩, ite_eq_left hab.symm]
+  · obtain ⟨hbc, hac⟩ := hd hab
+    rw [ite_eq_right (fun e : b = a => hab e.symm)]
+    rcases Nat.lt_or_gt_of_ne hab with h | h
+    · rcases Nat.lt_or_gt_of_ne hac with h' | h'
+      · rw [ite_eq_left ⟨Nat.le_of_lt h, Nat.le_of_lt h'⟩, ite_eq_right (fun e => Nat.not_le_of_lt h e.1),
+          ite_eq_right (fun e => Nat.not_le_of_lt h' e.1)]
+      · rw [ite_eq_right (fun e => Nat.not_le_of_lt h' e.2), ite_eq_right (fun e => Nat.not_le_of_lt h e.1),
+          ite_eq_left ⟨Nat.le_of_lt h', Nat.le_of_lt (Nat.lt_trans h' h)⟩]
+    · rcases Nat.lt_or_gt_of_ne hbc with h' | h'
+      · rw [ite_eq_right (fun e => Nat.not_le_of_lt h e.1), ite_eq_left ⟨Nat.le_of_lt h, Nat.le_of_lt h'⟩,
+          ite_eq_right (fun e => Nat.not_le_of_lt h' e.2)]
+      · rw [ite_eq_right (fun e => Nat.not_le_of_lt h e.1), ite_eq_right (fun e => Nat.not_le_of_lt h' e.2),
+          ite_eq_left ⟨Nat.le_of_lt (Nat.lt_trans h' h), Nat.le_of_lt h'⟩]
+
+/-- A law `φ` of order three on the indices below `n` has `(n + 2F)/3` cycles, `F` the number of its fixed indices.
+A cycle `{x, φ x, φ φ x}` is counted by its least element. -/
+theorem order_three_cycles (φ : Nat → Nat) (n : Nat) (hr : ∀ x, x < n → φ x < n)
+    (h3 : ∀ x, x < n → φ (φ (φ x)) = x) :
+    3 * cnt (fun x => x ≤ φ x ∧ x ≤ φ (φ x)) n = n + 2 * cnt (fun x => φ x = x) n := by
+  have hr2 : ∀ x, x < n → φ (φ x) < n := fun x hx => hr _ (hr x hx)
+  have h3' : ∀ x, x < n → φ (φ (φ (φ x))) = φ x := fun x hx => h3 (φ x) (hr x hx)
+  have h1 : cnt (fun x => φ x ≤ x ∧ φ x ≤ φ (φ x)) n = cnt (fun x => x ≤ φ x ∧ x ≤ φ (φ x)) n := by
+    rw [← cnt_perm φ (fun x => φ (φ x)) n hr hr2 h3 h3
+      (fun x => x ≤ φ x ∧ x ≤ φ (φ x))]
+    exact cnt_congr n (fun k hk => by rw [h3 k hk]; exact ⟨fun h => ⟨h.2, h.1⟩, fun h => ⟨h.2, h.1⟩⟩)
+  have h2 : cnt (fun x => φ (φ x) ≤ x ∧ φ (φ x) ≤ φ x) n = cnt (fun x => x ≤ φ x ∧ x ≤ φ (φ x)) n := by
+    rw [← cnt_perm (fun x => φ (φ x)) φ n hr2 hr h3 h3
+      (fun x => x ≤ φ x ∧ x ≤ φ (φ x))]
+    exact cnt_congr n (fun k hk => by
+      show φ (φ k) ≤ k ∧ φ (φ k) ≤ φ k ↔ φ (φ k) ≤ φ (φ (φ k)) ∧ φ (φ k) ≤ φ (φ (φ (φ k)))
+      rw [h3' k hk, h3 k hk])
+  have hpt : ∀ k, k < n →
+      (if k ≤ φ k ∧ k ≤ φ (φ k) then 1 else 0 : Nat) + (if φ k ≤ k ∧ φ k ≤ φ (φ k) then 1 else 0) +
+        (if φ (φ k) ≤ k ∧ φ (φ k) ≤ φ k then 1 else 0) =
+      1 + ((if φ k = k then 1 else 0) + (if φ k = k then 1 else 0)) := fun k hk =>
+    ind3 k (φ k) (φ (φ k))
+      (fun hne => ⟨fun e => hne (by
+          have e2 : φ (φ k) = φ (φ (φ k)) := congrArg φ e
+          rw [h3 k hk] at e2
+          exact e2.symm.trans e.symm),
+        fun e => hne (by
+          have e2 : φ k = φ (φ (φ k)) := congrArg φ e
+          rw [h3 k hk] at e2
+          exact e2.symm)⟩)
+      (fun e => congrArg φ e)
+  have hsum : cnt (fun x => x ≤ φ x ∧ x ≤ φ (φ x)) n + cnt (fun x => φ x ≤ x ∧ φ x ≤ φ (φ x)) n +
+      cnt (fun x => φ (φ x) ≤ x ∧ φ (φ x) ≤ φ x) n = n + (cnt (fun x => φ x = x) n + cnt (fun x => φ x = x) n) := by
+    rw [cnt_eq_sum, cnt_eq_sum, cnt_eq_sum, cnt_eq_sum, ← sumTo_add_fn, ← sumTo_add_fn, sumTo_congr n hpt,
+      sumTo_add_fn, sumTo_add_fn, sumTo_one]
+  rw [h1, h2] at hsum
+  rw [Nat.two_mul, ← hsum, Nat.succ_mul, Nat.two_mul]
+
+/-! ## The three laws on the directions of a prime shell -/
+
+open FRC.Shell
+
+variable {p : Nat} [Pos p]
+
+/-- The directions of the shell: `some x` is the residue `x`, `none` is the antipode `η`. -/
+abbrev Dir (p : Nat) [Pos p] : Type := Option (Shell p)
+
+/-- The successor `x ↦ x + 1`; it fixes the antipode. -/
+def successor : Dir p → Dir p
+  | none => none
+  | some x => some (x + 1)
+
+/-- The inversion `x ↦ −1/x`; it exchanges the origin and the antipode. -/
+def inversion : Dir p → Dir p
+  | none => some 0
+  | some x => if x = 0 then none else some (-(x ^ (p - 2)))
+
+/-- The product of the two laws, `x ↦ −1/(x + 1)`. -/
+def product (d : Dir p) : Dir p := inversion (successor d)
+
+theorem eq_neg_of_add_eq_zero {a b : Shell p} (h : a + b = 0) : a = -b :=
+  Shell.add_right_cancel (h.trans (Shell.neg_add b).symm)
+
+omit [Pos p] in
+theorem shell_ge_five (hp : FRC.Nat.isPrime p) {κ : Nat} (hκ : p = 4 * κ + 1) : 5 ≤ p := by
+  cases κ with
+  | zero => exact absurd hp.1 (by rw [hκ]; decide)
+  | succ k => rw [hκ]; exact Nat.le_add_left 5 (4 * k)
+
+theorem three_ne_zero (hp : FRC.Nat.isPrime p) {κ : Nat} (hκ : p = 4 * κ + 1) : (1 + 1 + 1 : Shell p) ≠ 0 := by
+  have h := Shell.Prime.ofNat_ne_zero (p := p) (k := 3) (by decide)
+    (Nat.lt_of_lt_of_le (by decide) (shell_ge_five hp hκ))
+  rw [← Kurepa.ofNat_add' 2 1, ← Kurepa.ofNat_add' 1 1] at h
+  exact h
+
+theorem mul_inv (hp : FRC.Nat.isPrime p) {x : Shell p} (hx : x ≠ 0) : x * x ^ (p - 2) = 1 := by
+  obtain ⟨q, hq⟩ : ∃ q, p = q + 2 := ⟨p - 2, (FRC.Nat.sub_add_cancel hp.1).symm⟩
+  have h := Shell.Prime.fermat hp hx
+  have e1 : p - 1 = q + 1 := by rw [hq]; rfl
+  have e2 : p - 2 = q := by rw [hq]; rfl
+  rw [e1] at h
+  rw [e2, Shell.mul_comm]
+  exact h
+
+theorem inversion_zero : inversion (some (0 : Shell p)) = none := by
+  show (if (0 : Shell p) = 0 then (none : Dir p) else some (-((0 : Shell p) ^ (p - 2)))) = none
+  exact ite_eq_left rfl
+
+theorem inversion_of (hp : FRC.Nat.isPrime p) {x z : Shell p} (hx : x ≠ 0) (h : x * z = -1) :
+    inversion (some x) = some z := by
+  show (if x = 0 then none else some (-(x ^ (p - 2)))) = some z
+  rw [ite_eq_right hx]
+  have e : x * -(x ^ (p - 2)) = x * z := by rw [← Shell.mul_neg, mul_inv hp hx, h]
+  rw [Shell.Prime.mul_left_cancel hp hx e]
+
+theorem exists_inversion (hp : FRC.Nat.isPrime p) {x : Shell p} (hx : x ≠ 0) :
+    ∃ z : Shell p, x * z = -1 ∧ z ≠ 0 ∧ inversion (some x) = some z := by
+  have h : x * -(x ^ (p - 2)) = -1 := by rw [← Shell.mul_neg, mul_inv hp hx]
+  refine ⟨-(x ^ (p - 2)), h, fun e => ?_, inversion_of hp hx h⟩
+  rw [e, Shell.mul_zero] at h
+  exact Shell.Prime.neg_one_ne_zero hp h.symm
+
+/-- 48:E1: the inversion is an involution of the directions. -/
+theorem inversion_inversion (hp : FRC.Nat.isPrime p) : ∀ d : Dir p, inversion (inversion d) = d
+  | none => inversion_zero
+  | some x => by
+    by_cases hx : x = 0
+    · rw [hx, inversion_zero]; rfl
+    · obtain ⟨z, hz, hz0, e⟩ := exists_inversion hp hx
+      rw [e]
+      exact inversion_of hp hz0 (by rw [Shell.mul_comm]; exact hz)
+
+/-- 48:E1: a direction is fixed by the inversion exactly when it is a residue `x` with `x² = −1`. -/
+theorem inversion_fixed (hp : FRC.Nat.isPrime p) :
+    ∀ d : Dir p, inversion d = d ↔ ∃ x : Shell p, d = some x ∧ x * x = -1
+  | none => ⟨fun h => (nomatch h), fun ⟨_, e, _⟩ => (nomatch e)⟩
+  | some x => by
+    by_cases hx : x = 0
+    · constructor
+      · intro h; rw [hx, inversion_zero] at h; exact nomatch h
+      · intro ⟨y, e, hy⟩
+        have exy : x = y := Option.some.inj e
+        rw [← exy, hx, Shell.zero_mul] at hy
+        exact absurd hy.symm (Shell.Prime.neg_one_ne_zero hp)
+    · obtain ⟨z, hz, _, e⟩ := exists_inversion hp hx
+      rw [e]
+      constructor
+      · intro h
+        have ezx : z = x := Option.some.inj h
+        exact ⟨x, rfl, by rw [ezx] at hz; exact hz⟩
+      · intro ⟨y, ey, hy⟩
+        have exy : x = y := Option.some.inj ey
+        rw [← exy] at hy
+        rw [Shell.Prime.mul_left_cancel hp hx (hz.trans hy.symm)]
+
+theorem product_none : product (none : Dir p) = some 0 := rfl
+
+theorem product_some (x : Shell p) : product (some x) = inversion (some (x + 1)) := rfl
+
+theorem product_zero (hp : FRC.Nat.isPrime p) : product (some (0 : Shell p)) = some (-1) := by
+  rw [product_some, Shell.zero_add]
+  exact inversion_of hp (Shell.Prime.one_ne_zero hp) (Shell.one_mul (-1))
+
+theorem product_neg_one : product (some (-1 : Shell p)) = none := by
+  rw [product_some, Shell.neg_add]; exact inversion_zero
+
+theorem step {a b : Shell p} (h : (a + 1) * b = -1) : (a + 1) * (b + 1) = a := by
+  rw [Shell.left_distrib, h, Shell.mul_one, Shell.add_left_comm, Shell.neg_add, Shell.add_zero]
+
+/-- 48:E1: the product of the successor and the inversion has order three on the directions. -/
+theorem product_cube (hp : FRC.Nat.isPrime p) : ∀ d : Dir p, product (product (product d)) = d
+  | none => by rw [product_none, product_zero hp, product_neg_one]
+  | some x => by
+    by_cases h1 : x + 1 = 0
+    · rw [eq_neg_of_add_eq_zero h1, product_neg_one, product_none, product_zero hp]
+    · obtain ⟨z1, h1z, z10, e1⟩ := exists_inversion hp h1
+      by_cases hx : x = 0
+      · rw [hx, product_zero hp, product_neg_one, product_none]
+      · have s1 : (x + 1) * (z1 + 1) = x := step h1z
+        have h2 : z1 + 1 ≠ 0 := fun e => hx (by rw [← s1, e, Shell.mul_zero])
+        obtain ⟨z2, h2z, _, e2⟩ := exists_inversion hp h2
+        have s2 : (z1 + 1) * (z2 + 1) = z1 := step h2z
+        have h3 : z2 + 1 ≠ 0 := fun e => z10 (by rw [← s2, e, Shell.mul_zero])
+        have h3z : (z2 + 1) * x = -1 := by
+          have e : (z2 + 1) * ((x + 1) * (z1 + 1)) = -1 := by
+            rw [Shell.mul_left_comm, Shell.mul_comm (z2 + 1), s2, h1z]
+          rw [s1] at e
+          exact e
+        rw [product_some x, e1, product_some z1, e2, product_some z2]
+        exact inversion_of hp h3 h3z
+
+/-- 48:E1: a direction is fixed by the product exactly when it is a residue `x` with `x² + x + 1 = 0`. -/
+theorem product_fixed (hp : FRC.Nat.isPrime p) :
+    ∀ d : Dir p, product d = d ↔ ∃ x : Shell p, d = some x ∧ x * x + x + 1 = 0
+  | none => ⟨fun h => (nomatch h), fun ⟨_, e, _⟩ => (nomatch e)⟩
+  | some x => by
+    by_cases h1 : x + 1 = 0
+    · constructor
+      · intro h; rw [product_some, h1, inversion_zero] at h; exact nomatch h
+      · intro ⟨y, e, hy⟩
+        have exy : x = y := Option.some.inj e
+        rw [← exy, Shell.add_assoc, h1, Shell.add_zero] at hy
+        rcases Shell.Prime.mul_eq_zero hp hy with h0 | h0
+        · rw [h0, Shell.zero_add] at h1; exact absurd h1 (Shell.Prime.one_ne_zero hp)
+        · rw [h0, Shell.zero_add] at h1; exact absurd h1 (Shell.Prime.one_ne_zero hp)
+    · obtain ⟨z, hz, _, e⟩ := exists_inversion hp h1
+      have hxx : (x + 1) * x = x * x + x := by rw [Shell.right_distrib, Shell.one_mul]
+      rw [product_some, e]
+      constructor
+      · intro h
+        have ezx : z = x := Option.some.inj h
+        rw [ezx, hxx] at hz
+        exact ⟨x, rfl, by rw [hz, Shell.neg_add]⟩
+      · intro ⟨y, ey, hy⟩
+        have exy : x = y := Option.some.inj ey
+        rw [← exy] at hy
+        have h' : (x + 1) * x = -1 := by rw [hxx]; exact eq_neg_of_add_eq_zero hy
+        rw [Shell.Prime.mul_left_cancel hp h1 (hz.trans h'.symm)]
+
+/-- 48:E1: on the shell `p = 4κ + 1` the inversion fixes exactly two directions, the two roots `i`, `−i` of
+`x² = −1`. -/
+theorem inversion_fixed_pair (hp : FRC.Nat.isPrime p) {κ : Nat} (hκ : p = 4 * κ + 1) :
+    ∃ i : Shell p, i ≠ -i ∧ ∀ d : Dir p, inversion d = d ↔ d = some i ∨ d = some (-i) := by
+  obtain ⟨i, hi⟩ := Shell.Prime.exists_quarter_turn hp hκ
+  have h2 : 2 < p := Nat.lt_of_lt_of_le (by decide) (shell_ge_five hp hκ)
+  refine ⟨i, fun e => ?_, fun d => ?_⟩
+  · have h : i * -i = -1 := by rw [← e]; exact hi
+    rw [← Shell.mul_neg, hi, Shell.neg_neg] at h
+    exact Shell.Prime.neg_one_ne_one h2 h.symm
+  · refine (inversion_fixed hp d).trans ⟨?_, ?_⟩
+    · intro ⟨x, e, hx⟩
+      rcases Shell.Prime.sq_eq_sq hp (hx.trans hi.symm) with h | h
+      · exact .inl (by rw [e, h])
+      · exact .inr (by rw [e, h])
+    · intro h
+      rcases h with h | h
+      · exact ⟨i, h, hi⟩
+      · exact ⟨-i, h, by rw [Shell.neg_mul_neg]; exact hi⟩
+
+theorem cube_identity (y : Shell p) : (y + -1) * (y * y + y + 1) = y * y * y + -1 :=
+  Shell.Frame.RE.sound (Shell.Frame.look [y])
+    (.mul (.add (.var 0) (.neg .one)) (.add (.add (.mul (.var 0) (.var 0)) (.var 0)) .one))
+    (.add (.mul (.mul (.var 0) (.var 0)) (.var 0)) (.neg .one)) (by decide +kernel)
+
+theorem pair_identity (x w : Shell p) :
+    (x + -w) * (x + w + 1) = (x * x + x + 1) + -(w * w + w + 1) :=
+  Shell.Frame.RE.sound (Shell.Frame.look [x, w])
+    (.mul (.add (.var 0) (.neg (.var 1))) (.add (.add (.var 0) (.var 1)) .one))
+    (.add (.add (.add (.mul (.var 0) (.var 0)) (.var 0)) .one)
+      (.neg (.add (.add (.mul (.var 1) (.var 1)) (.var 1)) .one))) (by decide +kernel)
+
+theorem conj_root_identity (w : Shell p) : -(w + 1) * -(w + 1) + -(w + 1) + 1 = w * w + w + 1 :=
+  Shell.Frame.RE.sound (Shell.Frame.look [w])
+    (.add (.add (.mul (.neg (.add (.var 0) .one)) (.neg (.add (.var 0) .one))) (.neg (.add (.var 0) .one))) .one)
+    (.add (.add (.mul (.var 0) (.var 0)) (.var 0)) .one) (by decide +kernel)
+
+theorem disc_identity (w : Shell p) :
+    (w + (w + 1)) * (w + (w + 1)) + (1 + 1 + 1) = (1 + 1 + 1 + 1) * (w * w + w + 1) :=
+  Shell.Frame.RE.sound (Shell.Frame.look [w])
+    (.add (.mul (.add (.var 0) (.add (.var 0) .one)) (.add (.var 0) (.add (.var 0) .one)))
+      (.add (.add .one .one) .one))
+    (.mul (.add (.add (.add .one .one) .one) .one) (.add (.add (.mul (.var 0) (.var 0)) (.var 0)) .one))
+    (by decide +kernel)
+
+theorem cube_of_root {x : Shell p} (hx : x * x + x + 1 = 0) : x * x * x = 1 := by
+  have h := cube_identity x
+  rw [hx, Shell.mul_zero] at h
+  exact Shell.Prime.eq_of_sub_eq_zero h.symm
+
+/-- 48:E1: on the shell `p = 4κ + 1` with `κ = 3m` the product fixes exactly two directions, the two roots of
+`x² + x + 1`. -/
+theorem product_fixed_pair (hp : FRC.Nat.isPrime p) {m : Nat} (hκ : p = 4 * (3 * m) + 1) :
+    ∃ w : Shell p, w ≠ -(w + 1) ∧ ∀ d : Dir p, product d = d ↔ d = some w ∨ d = some (-(w + 1)) := by
+  have hdvd : 3 ∣ p - 1 := ⟨4 * m, by rw [hκ]; exact Nat.mul_left_comm 4 3 m⟩
+  obtain ⟨w, _, hw⟩ := Shell.Prime.exists_order_of_dvd hp 3 3 (Nat.le_refl 3) (by decide) hdvd
+  have hw3 : w * w * w = 1 := by
+    have h := hw.2.1
+    rw [Shell.pow_succ, Shell.pow_succ, Shell.pow_one] at h
+    exact h
+  have hw1 : w ≠ 1 := fun e => hw.2.2 1 (by decide) (by decide) (by rw [Shell.pow_one]; exact e)
+  have hroot : w * w + w + 1 = 0 := by
+    have h := cube_identity w
+    rw [hw3, Shell.add_neg] at h
+    rcases Shell.Prime.mul_eq_zero hp h with h0 | h0
+    · exact absurd (Shell.Prime.eq_of_sub_eq_zero h0) hw1
+    · exact h0
+  refine ⟨w, fun e => ?_, fun d => ?_⟩
+  · have h0 : w + (w + 1) = 0 := by
+      have h := Shell.neg_add (w + 1)
+      rw [← e] at h
+      exact h
+    have h := disc_identity w
+    rw [h0, hroot, Shell.mul_zero, Shell.mul_zero, Shell.zero_add] at h
+    exact three_ne_zero hp hκ h
+  · refine (product_fixed hp d).trans ⟨?_, ?_⟩
+    · intro ⟨x, e, hx⟩
+      have h := pair_identity x w
+      rw [hx, hroot, Shell.neg_zero, Shell.add_zero] at h
+      rcases Shell.Prime.mul_eq_zero hp h with h0 | h0
+      · exact .inl (by rw [e, Shell.Prime.eq_of_sub_eq_zero h0])
+      · rw [Shell.add_assoc] at h0
+        exact .inr (by rw [e, eq_neg_of_add_eq_zero h0])
+    · intro h
+      rcases h with h | h
+      · exact ⟨w, h, hroot⟩
+      · exact ⟨-(w + 1), h, by rw [conj_root_identity]; exact hroot⟩
+
+/-- 48:E1: on the shell `p = 4κ + 1` with `κ = 3m + 1` the product fixes no direction: a root of `x² + x + 1` has
+order three, and three does not divide `p − 1`. -/
+theorem product_fixed_none (hp : FRC.Nat.isPrime p) {m : Nat} (hκ : p = 4 * (3 * m + 1) + 1) :
+    ∀ d : Dir p, product d ≠ d := fun d hd => by
+  obtain ⟨x, _, hx⟩ := (product_fixed hp d).1 hd
+  have h3 : x * x * x = 1 := cube_of_root hx
+  have hx1 : x ≠ 1 := fun e => by
+    rw [e, Shell.one_mul] at hx
+    exact three_ne_zero hp hκ hx
+  have hx2 : x * x ≠ 1 := fun e => by
+    rw [e, Shell.one_mul] at h3
+    exact hx1 h3
+  have hx0 : x ≠ 0 := fun e => by
+    rw [e, Shell.zero_mul] at h3
+    exact Shell.Prime.one_ne_zero hp h3.symm
+  have hord : Shell.Prime.HasOrder x 3 := by
+    refine ⟨by decide, by rw [Shell.pow_succ, Shell.pow_succ, Shell.pow_one]; exact h3, fun l hl h0 => ?_⟩
+    cases l with
+    | zero => exact absurd h0 (Nat.lt_irrefl 0)
+    | succ l =>
+      cases l with
+      | zero => show x ^ 1 ≠ 1; rw [Shell.pow_one]; exact hx1
+      | succ l =>
+        cases l with
+        | zero => show x ^ 2 ≠ 1; rw [Shell.pow_succ, Shell.pow_one]; exact hx2
+        | succ l => exact absurd hl (Nat.not_lt_of_le (Nat.le_add_left 3 l))
+  have hdvd := Shell.Prime.dvd_of_pow_eq_one hord (Shell.Prime.fermat hp hx0)
+  have hmod := (FRC.Nat.dvd_iff_mod (by decide : 0 < 3)).1 hdvd
+  have e : p - 1 = 3 * (4 * m + 1) + 1 := by
+    rw [hκ]
+    show 4 * (3 * m + 1) = 3 * (4 * m + 1) + 1
+    rw [Nat.mul_succ, Nat.mul_succ, Nat.mul_left_comm]
+  rw [e, FRC.Nat.add_mul_mod_self_left 1 (4 * m + 1) 3 (by decide)] at hmod
+  exact absurd hmod (by decide)
+
+/-- The iterate of a law on the directions. -/
+def iter (f : Dir p → Dir p) : Nat → Dir p → Dir p
+  | 0, d => d
+  | n + 1, d => f (iter f n d)
+
+theorem iter_successor : ∀ n : Nat, iter successor n (some (0 : Shell p)) = some (ofNat n)
+  | 0 => rfl
+  | n + 1 => by
+    show successor (iter successor n (some 0)) = some (ofNat (n + 1))
+    rw [iter_successor n]
+    exact congrArg some (Kurepa.ofNat_add' n 1)
+
+/-- The successor fixes the antipode and no residue. -/
+theorem successor_fixed (hp : FRC.Nat.isPrime p) : ∀ d : Dir p, successor d = d ↔ d = none
+  | none => ⟨fun _ => rfl, fun _ => rfl⟩
+  | some x => ⟨fun h => by
+      have e : x + 1 = x := Option.some.inj h
+      have e' : 1 + x = 0 + x := by rw [Shell.add_comm, e, Shell.zero_add]
+      exact absurd (Shell.add_right_cancel e') (Shell.Prime.one_ne_zero hp), fun h => (nomatch h)⟩
+
+/-- 48:E1: the successor has two cycles on the directions of a prime shell: it fixes the antipode and no residue, and
+it carries the origin to every residue. -/
+theorem successor_cycles (hp : FRC.Nat.isPrime p) :
+    (∀ d : Dir p, successor d = d ↔ d = none) ∧ ∀ x : Shell p, iter successor x.val (some 0) = some x :=
+  ⟨successor_fixed hp, fun x => by rw [iter_successor, ofNat_val]⟩
+
+/-! ## The directions in order, the cycles and the genus -/
+
+/-- The index of a direction: a residue by its representative, the antipode last. -/
+def code : Dir p → Nat
+  | none => p
+  | some x => x.val
+
+/-- The direction of an index. -/
+def decode (v : Nat) : Dir p := if v < p then some (ofNat v) else none
+
+theorem code_lt : ∀ d : Dir p, code d < p + 1
+  | none => Nat.lt_succ_self p
+  | some x => Nat.lt_succ_of_lt x.lt
+
+theorem decode_code : ∀ d : Dir p, decode (code d) = d
+  | none => ite_eq_right (Nat.lt_irrefl p)
+  | some x => by
+    show (if x.val < p then some (ofNat x.val) else none) = some x
+    rw [ite_eq_left x.lt, ofNat_val]
+
+theorem code_decode {v : Nat} (hv : v < p + 1) : code (decode v : Dir p) = v := by
+  by_cases h : v < p
+  · have e : (decode v : Dir p) = some (ofNat v) := ite_eq_left h
+    rw [e]
+    show (ofNat v : Shell p).val = v
+    rw [val_ofNat]
+    exact FRC.Nat.mod_eq_of_lt h
+  · have e : (decode v : Dir p) = none := ite_eq_right h
+    rw [e]
+    exact Nat.le_antisymm (Nat.le_of_not_lt h) (Nat.le_of_lt_succ hv)
+
+/-- A law on the directions, read on the indices. -/
+def lift (F : Dir p → Dir p) (v : Nat) : Nat := code (F (decode v))
+
+theorem lift_lt (F : Dir p → Dir p) (v : Nat) : lift F v < p + 1 := code_lt _
+
+theorem lift_lift (F G : Dir p → Dir p) (v : Nat) : lift F (lift G v) = lift (fun d => F (G d)) v := by
+  show code (F (decode (code (G (decode v))))) = code (F (G (decode v)))
+  rw [decode_code]
+
+theorem lift_id {F : Dir p → Dir p} (h : ∀ d, F d = d) {v : Nat} (hv : v < p + 1) : lift F v = v := by
+  show code (F (decode v)) = v
+  rw [h, code_decode hv]
+
+theorem lift_fixed (F : Dir p → Dir p) {v : Nat} (hv : v < p + 1) : lift F v = v ↔ F (decode v) = decode v :=
+  ⟨fun h => by
+    have e : decode (lift F v) = F (decode v) := decode_code _
+    rw [← e, h],
+   fun h => by
+    show code (F (decode v)) = v
+    rw [h, code_decode hv]⟩
+
+theorem cnt_two (P : Nat → Prop) [DecidablePred P] (n a b : Nat) (ha : a < n) (hb : b < n) (hab : a ≠ b)
+    (hP : ∀ k, k < n → (P k ↔ k = a ∨ k = b)) : cnt P n = 2 := by
+  have h1 := cnt_remove P a n ha ((hP a ha).2 (.inl rfl))
+  have h2 := cnt_remove (fun x => P x ∧ x ≠ a) b n hb ⟨(hP b hb).2 (.inr rfl), fun e => hab e.symm⟩
+  have h3 : cnt (fun x => (P x ∧ x ≠ a) ∧ x ≠ b) n = 0 := cnt_zero _ n (fun k hk h => by
+    rcases (hP k hk).1 h.1.1 with e | e
+    · exact h.1.2 e
+    · exact h.2 e)
+  rw [← h1, ← h2, h3]
+
+/-- A law with exactly two fixed directions has two fixed indices. -/
+theorem fixed_two (F : Dir p → Dir p) (d1 d2 : Dir p) (hne : d1 ≠ d2) (h : ∀ d, F d = d ↔ d = d1 ∨ d = d2) :
+    cnt (fun v => lift F v = v) (p + 1) = 2 :=
+  cnt_two _ (p + 1) (code d1) (code d2) (code_lt _) (code_lt _)
+    (fun e => hne (by rw [← decode_code d1, e, decode_code]))
+    (fun k hk => by
+      refine (lift_fixed F hk).trans ((h _).trans ⟨?_, ?_⟩)
+      · intro hd
+        rcases hd with hd | hd
+        · exact .inl (by rw [← hd, code_decode hk])
+        · exact .inr (by rw [← hd, code_decode hk])
+      · intro hd
+        rcases hd with hd | hd
+        · exact .inl (by rw [hd, decode_code])
+        · exact .inr (by rw [hd, decode_code]))
+
+/-- A law with no fixed direction has no fixed index. -/
+theorem fixed_zero (F : Dir p → Dir p) (h : ∀ d, F d ≠ d) : cnt (fun v => lift F v = v) (p + 1) = 0 :=
+  cnt_zero _ _ (fun _ hk e => h _ ((lift_fixed F hk).1 e))
+
+/-- The number of cycles of the inversion on the `p + 1` directions, each cycle counted by its least index. -/
+def inversionCycles (p : Nat) [Pos p] : Nat :=
+  cnt (fun v => v ≤ lift (inversion (p := p)) v) (p + 1)
+
+/-- The number of cycles of the product on the `p + 1` directions, each cycle counted by its least index. -/
+def productCycles (p : Nat) [Pos p] : Nat :=
+  cnt (fun v => v ≤ lift (product (p := p)) v ∧ v ≤ lift (product (p := p)) (lift (product (p := p)) v)) (p + 1)
+
+/-- 48:E1: on the shell `p = 4κ + 1` the inversion has `(p + 3)/2` cycles. -/
+theorem inversion_cycles (hp : FRC.Nat.isPrime p) {κ : Nat} (hκ : p = 4 * κ + 1) : 2 * inversionCycles p = p + 3 := by
+  have h := involution_cycles (lift (inversion (p := p))) (p + 1) (fun x _ => lift_lt _ x)
+    (fun x hx => by rw [lift_lift]; exact lift_id (inversion_inversion hp) hx)
+  obtain ⟨i, hne, hfix⟩ := inversion_fixed_pair hp hκ
+  rw [fixed_two inversion (some i) (some (-i)) (fun e => hne (Option.some.inj e)) hfix] at h
+  exact h
+
+theorem product_cycles (hp : FRC.Nat.isPrime p) :
+    3 * productCycles p = p + 1 + 2 * cnt (fun v => lift (product (p := p)) v = v) (p + 1) :=
+  order_three_cycles (lift (product (p := p))) (p + 1) (fun x _ => lift_lt _ x)
+    (fun x hx => by rw [lift_lift, lift_lift]; exact lift_id (product_cube hp) hx)
+
+/-- 48:E1: with `κ = 3m` the product has `(p + 5)/3` cycles. -/
+theorem product_cycles_three (hp : FRC.Nat.isPrime p) {m : Nat} (hκ : p = 4 * (3 * m) + 1) :
+    3 * productCycles p = p + 5 := by
+  have h := product_cycles hp
+  obtain ⟨w, hne, hfix⟩ := product_fixed_pair hp hκ
+  rw [fixed_two product (some w) (some (-(w + 1))) (fun e => hne (Option.some.inj e)) hfix] at h
+  exact h
+
+/-- 48:E1: with `κ = 3m + 1` the product has `(p + 1)/3` cycles. -/
+theorem product_cycles_one (hp : FRC.Nat.isPrime p) {m : Nat} (hκ : p = 4 * (3 * m + 1) + 1) :
+    3 * productCycles p = p + 1 := by
+  have h := product_cycles hp
+  rw [fixed_zero product (product_fixed_none hp hκ)] at h
+  exact h
+
+theorem lin_a : ∀ m : Nat, 4 * (3 * m) + 1 + 3 = 2 * (6 * m + 2)
+  | 0 => rfl
+  | m + 1 => congrArg (fun t => t + 12) (lin_a m)
+
+theorem lin_b : ∀ m : Nat, 4 * (3 * m) + 1 + 5 = 3 * (4 * m + 2)
+  | 0 => rfl
+  | m + 1 => congrArg (fun t => t + 12) (lin_b m)
+
+theorem shuffle (A B C : Nat) : 2 + (A + 2) + (B + 2) + C = A + B + C + 6 := by
+  rw [Nat.add_comm 2 (A + 2)]
+  show A + 4 + (B + 2) + C = A + B + C + 6
+  rw [Nat.add_right_comm A 4 (B + 2)]
+  show A + B + 6 + C = A + B + C + 6
+  rw [Nat.add_right_comm (A + B) 6 C]
+
+theorem shuffle' (A B C : Nat) : 2 + (A + 4) + (B + 2) + C = A + B + C + 8 := by
+  rw [Nat.add_comm 2 (A + 4)]
+  show A + 6 + (B + 2) + C = A + B + C + 8
+  rw [Nat.add_right_comm A 6 (B + 2)]
+  show A + B + 8 + C = A + B + C + 8
+  rw [Nat.add_right_comm (A + B) 8 C]
+
+theorem twelve (m : Nat) : 6 * m + 4 * m + 2 * m = 4 * (3 * m) := by
+  have h : (6 + 4 + 2) * m = 6 * m + 4 * m + 2 * m := by rw [FRC.Nat.add_mul, FRC.Nat.add_mul]
+  have h' : 4 * 3 * m = 4 * (3 * m) := FRC.Nat.mul_assoc 4 3 m
+  exact h.symm.trans h'
+
+theorem lin_c (m : Nat) : 2 + (6 * m + 2) + (4 * m + 2) + 2 * m = 4 * (3 * m) + 1 + 5 :=
+  (shuffle _ _ _).trans (congrArg (fun t => t + 6) (twelve m))
+
+theorem lin_d : ∀ m : Nat, 4 * (3 * m + 1) + 1 + 3 = 2 * (6 * m + 4)
+  | 0 => rfl
+  | m + 1 => congrArg (fun t => t + 12) (lin_d m)
+
+theorem lin_e : ∀ m : Nat, 4 * (3 * m + 1) + 1 + 1 = 3 * (4 * m + 2)
+  | 0 => rfl
+  | m + 1 => congrArg (fun t => t + 12) (lin_e m)
+
+theorem lin_f (m : Nat) : 2 + (6 * m + 4) + (4 * m + 2) + 2 * (m + 1) = 4 * (3 * m + 1) + 1 + 5 :=
+  congrArg (fun t => t + 2) ((shuffle' _ _ _).trans (congrArg (fun t => t + 8) (twelve m)))
+
+/-- 48:E1 with `κ = 3m`: two cycles of the successor, the cycles of the inversion and of the product, and twice
+`N = m` make `p + 5`; by Euler's relation the genus is `m − 1`. -/
+theorem genus_three (hp : FRC.Nat.isPrime p) {m : Nat} (hκ : p = 4 * (3 * m) + 1) :
+    2 + inversionCycles p + productCycles p + 2 * m = p + 5 := by
+  have he : inversionCycles p = 6 * m + 2 :=
+    Nat.eq_of_mul_eq_mul_left (by decide : 0 < 2) ((inversion_cycles hp hκ).trans (by rw [hκ]; exact lin_a m))
+  have hf : productCycles p = 4 * m + 2 :=
+    Nat.eq_of_mul_eq_mul_left (by decide : 0 < 3) ((product_cycles_three hp hκ).trans (by rw [hκ]; exact lin_b m))
+  rw [he, hf, hκ]
+  exact lin_c m
+
+/-- 48:E1 with `κ = 3m + 1`: the same count with `N = m + 1`; the genus is `m`. -/
+theorem genus_one (hp : FRC.Nat.isPrime p) {m : Nat} (hκ : p = 4 * (3 * m + 1) + 1) :
+    2 + inversionCycles p + productCycles p + 2 * (m + 1) = p + 5 := by
+  have he : inversionCycles p = 6 * m + 4 :=
+    Nat.eq_of_mul_eq_mul_left (by decide : 0 < 2) ((inversion_cycles hp hκ).trans (by rw [hκ]; exact lin_d m))
+  have hf : productCycles p = 4 * m + 2 :=
+    Nat.eq_of_mul_eq_mul_left (by decide : 0 < 3) ((product_cycles_one hp hκ).trans (by rw [hκ]; exact lin_e m))
+  rw [he, hf, hκ]
+  exact lin_f m
+
+omit [Pos p] in
+theorem lt_three {r : Nat} (h : r < 3) : r = 0 ∨ r = 1 ∨ r = 2 :=
+  match r, h with
+  | 0, _ => .inl rfl
+  | 1, _ => .inr (.inl rfl)
+  | 2, _ => .inr (.inr rfl)
+  | r + 3, h => absurd h (Nat.not_lt_of_le (Nat.le_add_left 3 r))
+
+omit [Pos p] in
+/-- On a prime shell `p = 4κ + 1` the capacity is `3m` or `3m + 1`: with `κ = 3m + 2` three divides `p`. -/
+theorem capacity_cases (hp : FRC.Nat.isPrime p) {κ : Nat} (hκ : p = 4 * κ + 1) :
+    (∃ m, κ = 3 * m) ∨ (∃ m, κ = 3 * m + 1) := by
+  obtain ⟨m, hm⟩ := FRC.Nat.mod_spec 3 (by decide) κ
+  rcases lt_three (FRC.Nat.mod_lt' κ (by decide : 0 < 3)) with hr | hr | hr
+  · exact .inl ⟨m, by rw [hr] at hm; exact hm⟩
+  · exact .inr ⟨m, by rw [hr] at hm; exact hm⟩
+  · exfalso
+    rw [hr] at hm
+    have e : p = 3 * (4 * m + 3) := by
+      rw [hκ, hm]
+      show 4 * (3 * m) + 9 = 3 * (4 * m) + 9
+      rw [Nat.mul_left_comm]
+    have h0 : p % 3 = 0 := by
+      rw [e]
+      exact FRC.Nat.add_mul_mod_self_left 0 (4 * m + 3) 3 (by decide)
+    have h5 : 5 ≤ p := by
+      cases κ with
+      | zero => exact absurd hp.1 (by rw [hκ]; decide)
+      | succ k => rw [hκ]; exact Nat.le_add_left 5 (4 * k)
+    exact hp.2 3 (Nat.lt_of_lt_of_le (by decide) h5) (by decide) h0
+
+/-- 48:E1, the genus of the map of a prime shell `p = 4κ + 1`. With `N = ⌈κ/3⌉`, that is `κ ≤ 3N < κ + 3`, the two
+cycles of the successor, the cycles of the inversion and the cycles of the product satisfy
+`2 + c(inversion) + c(product) + 2N = p + 5`. Euler's relation `c(successor) + c(inversion) + c(product) − (p + 1) =
+2 − 2g` on the `p + 1` directions then gives the genus `g = N − 1`. -/
+theorem genus (hp : FRC.Nat.isPrime p) {κ N : Nat} (hκ : p = 4 * κ + 1) (h1 : κ ≤ 3 * N) (h2 : 3 * N < κ + 3) :
+    2 + inversionCycles p + productCycles p + 2 * N = p + 5 := by
+  rcases capacity_cases hp hκ with ⟨m, hm⟩ | ⟨m, hm⟩
+  · rw [hm] at h1 h2 hκ
+    have hle : m ≤ N := Nat.le_of_mul_le_mul_left h1 (by decide)
+    have hge : N ≤ m := by
+      rcases Nat.lt_or_ge N (m + 1) with h | h
+      · exact Nat.le_of_lt_succ h
+      · exact absurd (Nat.lt_of_le_of_lt (Nat.mul_le_mul_left 3 h) h2) (Nat.lt_irrefl _)
+    rw [Nat.le_antisymm hge hle]
+    exact genus_three hp hκ
+  · rw [hm] at h1 h2 hκ
+    have hle : m + 1 ≤ N := by
+      rcases Nat.lt_or_ge m N with h | h
+      · exact h
+      · exact absurd (Nat.le_trans h1 (Nat.mul_le_mul_left 3 h)) (Nat.not_succ_le_self _)
+    have hge : N ≤ m + 1 := by
+      rcases Nat.lt_or_ge N (m + 2) with h | h
+      · exact Nat.le_of_lt_succ h
+      · have h' : 3 * m + 6 < 3 * m + 4 := Nat.lt_of_le_of_lt (Nat.mul_le_mul_left 3 h) h2
+        exact absurd (Nat.lt_of_le_of_lt (Nat.le_add_right (3 * m + 4) 2) h') (Nat.lt_irrefl _)
+    rw [Nat.le_antisymm hge hle]
+    exact genus_one hp hκ
+
+/-- 48:E2: the map of a prime shell `p = 4κ + 1` is planar exactly on the shells 5 and 13. Planar is Euler's relation
+with genus zero: the cycles of the three laws number `(p + 1) + 2`. -/
+theorem planar_iff (hp : FRC.Nat.isPrime p) {κ : Nat} (hκ : p = 4 * κ + 1) :
+    2 + inversionCycles p + productCycles p = p + 3 ↔ p = 5 ∨ p = 13 := by
+  rcases capacity_cases hp hκ with ⟨m, hm⟩ | ⟨m, hm⟩
+  · rw [hm] at hκ
+    have G := genus_three hp hκ
+    constructor
+    · intro h
+      rw [h] at G
+      have e : 2 * m = 2 * 1 := Nat.add_left_cancel G
+      have hm1 : m = 1 := Nat.eq_of_mul_eq_mul_left (by decide) e
+      exact .inr (hκ.trans (by rw [hm1]))
+    · intro h
+      have hm1 : m = 1 := by
+        rcases h with h | h
+        · have e : 4 * (3 * m) + 1 = 5 := hκ.symm.trans h
+          exact match m, e with
+            | 0, e => absurd e (by decide)
+            | m + 1, e => absurd (Nat.le_trans (Nat.le_add_left 13 (4 * (3 * m)) : 13 ≤ 4 * (3 * (m + 1)) + 1)
+                (Nat.le_of_eq e)) (by decide)
+        · have e : 4 * (3 * m) + 1 = 13 := hκ.symm.trans h
+          exact match m, e with
+            | 0, e => absurd e (by decide)
+            | 1, _ => rfl
+            | m + 2, e => absurd (Nat.le_trans (Nat.le_add_left 25 (4 * (3 * m)) : 25 ≤ 4 * (3 * (m + 2)) + 1)
+                (Nat.le_of_eq e)) (by decide)
+      rw [hm1] at G
+      exact Nat.add_right_cancel (G : 2 + inversionCycles p + productCycles p + 2 = p + 3 + 2)
+  · rw [hm] at hκ
+    have G := genus_one hp hκ
+    constructor
+    · intro h
+      rw [h] at G
+      have e : 2 * (m + 1) = 2 * 1 := Nat.add_left_cancel G
+      have hm0 : m = 0 := Nat.succ.inj (Nat.eq_of_mul_eq_mul_left (by decide) e)
+      exact .inl (hκ.trans (by rw [hm0]))
+    · intro h
+      have hm0 : m = 0 := by
+        rcases h with h | h
+        · have e : 4 * (3 * m + 1) + 1 = 5 := hκ.symm.trans h
+          exact match m, e with
+            | 0, _ => rfl
+            | m + 1, e => absurd (Nat.le_trans (Nat.le_add_left 17 (4 * (3 * m)) : 17 ≤ 4 * (3 * (m + 1) + 1) + 1)
+                (Nat.le_of_eq e)) (by decide)
+        · have e : 4 * (3 * m + 1) + 1 = 13 := hκ.symm.trans h
+          exact match m, e with
+            | 0, e => absurd e (by decide)
+            | 1, e => absurd e (by decide)
+            | m + 2, e => absurd (Nat.le_trans (Nat.le_add_left 29 (4 * (3 * m)) : 29 ≤ 4 * (3 * (m + 2) + 1) + 1)
+                (Nat.le_of_eq e)) (by decide)
+      rw [hm0] at G
+      exact Nat.add_right_cancel (G : 2 + inversionCycles p + productCycles p + 2 = p + 3 + 2)
+
+end FRC.ShellMap
+
+/-! inlined: FrcCore/Theme/ChargeCycle.lean -/
+
+/-!
+# FrcCore.Theme.ChargeCycle — the Frobenius on the quadratic extension and the charge cycle (the countlaw theme)
+
+On an odd prime shell `p` with a nonsquare `ν` the power `p` of the extension `𝔽_p[w]/(w² − ν)` is the conjugation:
+`z^p = z̄` (`frobenius`). The proof is generator-free. The extension is a ring of operators with equality as its
+congruence, so the binomial theorem of `Theme/Unipotent.lean` applies; `p` divides the middle binomial coefficients
+because the shell has no zero divisors (`Field.mul_eq_zero`); `a^p = a` is Fermat's theorem; and `w^p = ν^h w = −w`
+with `p = 2h + 1` is Euler's criterion (`Shell.Prime.euler_criterion`). The consequences are the two statements of 48-monster
+on the charge cycle: `z^(p+1) = z z̄ = N(z)`, so the roots of unity of order `p + 1` are the elements of norm one
+(48:F1), and an element of norm one fixed by the conjugation is `1` or `−1` (48:F2). No axioms.
+-/
+
+namespace FRC.ChargeCycle
+
+open FRC.Shell FRC.Extension FRC.Dirac.Operator
+
+variable {p : Nat} [Pos p] {ν : Shell p}
+
+/-! ## The extension as a ring of operators -/
+
+theorem ext_add_assoc (x y z : Ext p ν) : x + y + z = x + (y + z) :=
+  Ext.ext (Shell.add_assoc _ _ _) (Shell.add_assoc _ _ _)
+
+theorem ext_zero_add (x : Ext p ν) : 0 + x = x := Ext.ext (Shell.zero_add _) (Shell.zero_add _)
+
+theorem ext_add_neg (x : Ext p ν) : x + -x = 0 := Ext.ext (Shell.add_neg _) (Shell.add_neg _)
+
+theorem ext_add_mul (x y z : Ext p ν) : (x + y) * z = x * z + y * z := by
+  rw [Ext.mul_comm, ext_mul_add, Ext.mul_comm z x, Ext.mul_comm z y]
+
+/-- The extension is a ring of operators, the congruence being equality. -/
+instance instOpRingExt : OpRing (Ext p ν) where
+  eq := Eq
+  refl := fun _ => rfl
+  symm := Eq.symm
+  trans := Eq.trans
+  add_congr := fun h h' => h ▸ h' ▸ rfl
+  mul_congr := fun h h' => h ▸ h' ▸ rfl
+  neg_congr := fun h => h ▸ rfl
+  add_comm := ext_add_comm
+  add_assoc := ext_add_assoc
+  zero_add := ext_zero_add
+  add_neg := ext_add_neg
+  mul_assoc := Ext.mul_assoc
+  one_mul := Ext.one_mul
+  mul_one := Ext.mul_one
+  left_distrib := ext_mul_add
+  right_distrib := ext_add_mul
+
+theorem eq_of_equiv {a b : Ext p ν} (h : a ≈ b) : a = b := h
+
+theorem opow_eq (z : Ext p ν) : ∀ n : Nat, opow z n = z ^ n
+  | 0 => rfl
+  | n + 1 => by show opow z n * z = z ^ n * z; rw [opow_eq z n]
+
+theorem nsmul_one : ∀ n : Nat, nsmul n (1 : Ext p ν) = Ext.ofShell (ofNat n)
+  | 0 => rfl
+  | n + 1 => by
+    show nsmul n (1 : Ext p ν) + 1 = Ext.ofShell (ofNat (n + 1))
+    rw [nsmul_one n]
+    exact Ext.ext (Shell.Prime.ofNat_add_ofNat n 1) (Shell.add_zero 0)
+
+/-- The extension has characteristic `p`. -/
+theorem char_p : nsmul p (1 : Ext p ν) ≈ 0 := by
+  show nsmul p (1 : Ext p ν) = 0
+  rw [nsmul_one, Shell.Prime.ofNat_self]; rfl
+
+/-! ## The Frobenius, generator-free -/
+
+/-- `p ∣ C(p, k)` for `0 < k < p` on a prime shell. -/
+theorem choose_mod_prime (hp : FRC.Nat.isPrime p) {k : Nat} (h0 : 0 < k) (hk : k < p) : choose p k % p = 0 := by
+  obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, (FRC.Nat.sub_add_cancel h0).symm⟩
+  obtain ⟨p', hp'⟩ : ∃ p', p = p' + 1 :=
+    ⟨p - 1, (FRC.Nat.sub_add_cancel (Nat.lt_of_le_of_lt (Nat.zero_le _) hk)).symm⟩
+  have hid : (k' + 1) * choose p (k' + 1) = p * choose p' k' := by rw [hp']; exact succ_mul_choose_succ p' k'
+  have hsh : (ofNat (k' + 1) : Shell p) * ofNat (choose p (k' + 1)) = 0 := by
+    rw [Shell.Prime.ofNat_mul, hid, ← Shell.Prime.ofNat_mul, Shell.Prime.ofNat_self, Shell.zero_mul]
+  rcases Shell.Prime.mul_eq_zero hp hsh with h | h
+  · exact absurd h (Shell.Prime.ofNat_ne_zero h0 hk)
+  · have := val_injective h
+    rw [val_ofNat, val_zero] at this
+    exact this
+
+/-- The Frobenius is additive on commuting elements of a ring of operators of characteristic `p`, for a prime `p`
+with no generator named: `(x + y)^p ≈ x^p + y^p`. -/
+theorem frobenius_add_ring {R : Type} [Add R] [Mul R] [Neg R] [OfNat R 0] [OfNat R 1] [OpRing R] {p : Nat} [Pos p]
+    (hp : FRC.Nat.isPrime p) (hch : nsmul p (1 : R) ≈ 0) {x y : R} (h : Comm x y) :
+    opow (x + y) p ≈ opow x p + opow y p := by
+  obtain ⟨p', hp'⟩ : ∃ p', p = p' + 1 := ⟨p - 1, (FRC.Nat.sub_add_cancel (Pos.pos : 0 < p)).symm⟩
+  have hmid : ∀ k, k < p' → nsmul (choose p (k + 1)) (opow x (k + 1) * opow y (p - (k + 1))) ≈ 0 := fun k hk => by
+    obtain ⟨q, hq⟩ := FRC.Nat.mod_spec p Pos.pos (choose p (k + 1))
+    rw [choose_mod_prime hp (Nat.zero_lt_succ k) (hp' ▸ Nat.succ_lt_succ hk)] at hq
+    have hq' : choose p (k + 1) = p * q := hq
+    calc nsmul (choose p (k + 1)) (opow x (k + 1) * opow y (p - (k + 1)))
+        ≈ nsmul (p * q) (opow x (k + 1) * opow y (p - (k + 1))) := eq_of_eq (by rw [← hq'])
+      _ ≈ nsmul p (nsmul q (opow x (k + 1) * opow y (p - (k + 1)))) := mul_nsmul _ _ _
+      _ ≈ nsmul p 1 * nsmul q (opow x (k + 1) * opow y (p - (k + 1))) := nsmul_eq_mul_one _ _
+      _ ≈ 0 * nsmul q (opow x (k + 1) * opow y (p - (k + 1))) := mul_congr_left _ hch
+      _ ≈ 0 := zero_mul _
+  calc opow (x + y) p ≈ binom x y p := binomial h p
+    _ ≈ nsmul (choose p 0) (opow x 0 * opow y (p - 0)) +
+          osum (fun k => nsmul (choose p (k + 1)) (opow x (k + 1) * opow y (p - (k + 1)))) p := osum_succ_left _ _
+    _ ≈ opow y p + (osum (fun k => nsmul (choose p (k + 1)) (opow x (k + 1) * opow y (p - (k + 1)))) p' +
+          nsmul (choose p (p' + 1)) (opow x (p' + 1) * opow y (p - (p' + 1)))) := by
+        refine OpRing.add_congr ?_ (eq_of_eq (by rw [hp']; rfl))
+        rw [choose_zero_right, Nat.sub_zero]
+        show nsmul 1 (1 * opow y p) ≈ opow y p
+        exact eq_trans (OpRing.zero_add _) (OpRing.one_mul _)
+    _ ≈ opow y p + (0 + opow x p) := by
+        refine add_congr_right _ (OpRing.add_congr (osum_eq_zero p' hmid) ?_)
+        rw [← hp', choose_self, Nat.sub_self]
+        show nsmul 1 (opow x p * 1) ≈ opow x p
+        exact eq_trans (OpRing.zero_add _) (OpRing.mul_one _)
+    _ ≈ opow x p + opow y p := eq_trans (add_congr_right _ (OpRing.zero_add _)) (OpRing.add_comm _ _)
+
+/-- The Frobenius is additive on the extension of a prime shell: `(x + y)^p = x^p + y^p`. -/
+theorem frobenius_add (hp : FRC.Nat.isPrime p) (x y : Ext p ν) : (x + y) ^ p = x ^ p + y ^ p := by
+  have key := eq_of_equiv (frobenius_add_ring hp (char_p (ν := ν)) (Ext.mul_comm x y : Comm x y))
+  rw [opow_eq, opow_eq, opow_eq] at key
+  exact key
+
+/-- Fermat's theorem with the zero residue: `a^p = a` on a prime shell. -/
+theorem pow_p (hp : FRC.Nat.isPrime p) (a : Shell p) : a ^ p = a := by
+  obtain ⟨p', hp'⟩ : ∃ p', p = p' + 1 := ⟨p - 1, (FRC.Nat.sub_add_cancel (Pos.pos : 0 < p)).symm⟩
+  have hpow : a ^ p = a ^ (p - 1) * a := by
+    have : a ^ p = a ^ (p' + 1) := by rw [← hp']
+    rw [this]
+    have : p - 1 = p' := by rw [hp']; rfl
+    rw [this]; rfl
+  by_cases ha : a = 0
+  · rw [hpow, ha, Shell.mul_zero]
+  · rw [hpow, Shell.Prime.fermat hp ha, Shell.one_mul]
+
+theorem decomp (z : Ext p ν) : z = Ext.ofShell z.re + Ext.ofShell z.im * Ext.w := by
+  rw [Ext.ofShell_mul_eq]
+  exact Ext.ext (by show z.re = z.re + z.im * 0; rw [Shell.mul_zero, Shell.add_zero])
+    (by show z.im = 0 + z.im * 1; rw [Shell.mul_one, Shell.zero_add])
+
+/-- `w^p = −w` on the prime shell `p = 2h + 1` with `ν` a nonsquare. -/
+theorem w_pow_p (hp : FRC.Nat.isPrime p) {h : Nat} (hh : p = h + h + 1) (hν : ¬ ∃ y : Shell p, y * y = ν) :
+    (Ext.w : Ext p ν) ^ p = Ext.ofShell (-1) * Ext.w := by
+  have e : (Ext.w : Ext p ν) ^ p = Ext.w ^ (h + h) * Ext.w := congrArg (fun n => (Ext.w : Ext p ν) ^ n) hh
+  rw [e, Ext.pow_add, ← ext_mul_pow, Ext.w_sq, ext_ofShell_pow, Shell.Prime.nonsquare_pow_half hp hh hν]
+
+/-- 48:F1, the Frobenius: on the prime shell `p = 2h + 1` with `ν` a nonsquare, the power `p` of the extension is the
+conjugation, `z^p = z̄`. -/
+theorem frobenius (hp : FRC.Nat.isPrime p) {h : Nat} (hh : p = h + h + 1) (hν : ¬ ∃ y : Shell p, y * y = ν)
+    (z : Ext p ν) : z ^ p = Ext.conj z := by
+  have e : z ^ p = (Ext.ofShell z.re + Ext.ofShell z.im * Ext.w) ^ p := by rw [← decomp z]
+  rw [e, frobenius_add hp, ext_mul_pow, ext_ofShell_pow, ext_ofShell_pow, pow_p hp, pow_p hp, w_pow_p hp hh hν,
+    Ext.ofShell_mul_eq, Ext.ofShell_mul_eq]
+  exact Ext.ext
+    (by show z.re + z.im * (-1 * 0) = z.re; rw [Shell.mul_zero, Shell.mul_zero, Shell.add_zero])
+    (by show 0 + z.im * (-1 * 1) = -z.im; rw [Shell.mul_one, Shell.zero_add, ← Shell.mul_neg, Shell.mul_one])
+
+/-- 48:F1: `z^(p+1) = z z̄ = N(z)`, an element of the shell. -/
+theorem pow_succ_p (hp : FRC.Nat.isPrime p) {h : Nat} (hh : p = h + h + 1) (hν : ¬ ∃ y : Shell p, y * y = ν)
+    (z : Ext p ν) : z ^ (p + 1) = Ext.ofShell (Ext.norm z) := by
+  show z ^ p * z = Ext.ofShell (Ext.norm z)
+  rw [frobenius hp hh hν, Ext.mul_comm, Ext.mul_conj]
+
+/-- 48:F1: the roots of unity of order `p + 1` in the extension are the elements of norm one. -/
+theorem root_of_unity_iff (hp : FRC.Nat.isPrime p) {h : Nat} (hh : p = h + h + 1) (hν : ¬ ∃ y : Shell p, y * y = ν)
+    (z : Ext p ν) : z ^ (p + 1) = 1 ↔ Ext.norm z = 1 := by
+  rw [pow_succ_p hp hh hν]
+  exact ⟨fun e => Ext.re_congr e, fun e => by rw [e]; rfl⟩
+
+/-- 48:F1 on the Subject's shell `p = 4κ + 1` with `ν` a nonsquare: `z^(p+1) = z z̄ = N(z)`, and `z^(p+1) = 1` exactly
+when `N(z) = 1`. -/
+theorem charge_cycle {κ : Nat} (hp : FRC.Nat.isPrime p) (hκ : p = 4 * κ + 1) (hν : ¬ ∃ y : Shell p, y * y = ν)
+    (z : Ext p ν) : z ^ (p + 1) = Ext.ofShell (Ext.norm z) ∧ (z ^ (p + 1) = 1 ↔ Ext.norm z = 1) := by
+  have hh : p = 2 * κ + 2 * κ + 1 := by
+    rw [hκ, ← Nat.two_mul, ← FRC.Nat.mul_assoc]
+  exact ⟨pow_succ_p hp hh hν z, root_of_unity_iff hp hh hν z⟩
+
+/-! ## The fixed points of the conjugation on the charge cycle -/
+
+/-- 48:F2: on an odd prime shell an element of norm one fixed by the conjugation is `1` or `−1`. -/
+theorem fixed_on_cycle (hp : FRC.Nat.isPrime p) (h2 : 2 < p) (z : Ext p ν) (hn : Ext.norm z = 1)
+    (hc : Ext.conj z = z) : z = 1 ∨ z = -1 := by
+  have him : z.im = 0 := by
+    have e : -z.im = z.im := Ext.im_congr hc
+    have e2 : (1 + 1) * z.im = 0 := by
+      rw [Shell.right_distrib, Shell.one_mul]
+      have : z.im + z.im = z.im + -z.im := by rw [e]
+      rw [this, Shell.add_neg]
+    rcases Shell.Prime.mul_eq_zero hp e2 with h | h
+    · exact absurd h (by
+        have := Shell.Prime.ofNat_ne_zero (p := p) (k := 2) (Nat.zero_lt_succ 1) h2
+        rw [← Shell.Prime.ofNat_add_ofNat 1 1] at this
+        exact this)
+    · exact h
+  have hre : z.re * z.re = 1 := by
+    have : Ext.norm z = z.re * z.re := by
+      show z.re * z.re + -(ν * (z.im * z.im)) = z.re * z.re
+      rw [him, Shell.zero_mul, Shell.mul_zero, Shell.neg_zero, Shell.add_zero]
+    rw [← this]; exact hn
+  rcases Shell.Prime.sq_eq_one hp hre with h | h
+  · exact .inl (Ext.ext h him)
+  · exact .inr (Ext.ext h (by rw [him]; exact Shell.neg_zero.symm))
+
+/-- 48:F2 on the Subject's shell `p = 4κ + 1`: an element of norm one that the conjugation fixes is `1` or `−1`. -/
+theorem fixed_on_charge_cycle {κ : Nat} (hp : FRC.Nat.isPrime p) (hκ : p = 4 * κ + 1) (z : Ext p ν)
+    (hn : Ext.norm z = 1) (hc : Ext.conj z = z) : z = 1 ∨ z = -1 :=
+  fixed_on_cycle hp (Shell.Prime.chart_gt_two hp hκ) z hn hc
+
+/-- 48:F2, the corollary on maps: a map into the elements of norm one that commutes with the conjugation takes the
+value `1` or `−1` at every point that its own involution fixes. The base points of a curve over the shell are such
+points. -/
+theorem equivariant_value {κ : Nat} (hp : FRC.Nat.isPrime p) (hκ : p = 4 * κ + 1) {X : Type} (σ : X → X)
+    (f : X → Ext p ν) (hf : ∀ x, f (σ x) = Ext.conj (f x)) (hn : ∀ x, Ext.norm (f x) = 1) {x : X} (hx : σ x = x) :
+    f x = 1 ∨ f x = -1 :=
+  fixed_on_charge_cycle hp hκ (f x) (hn x) (by rw [← hf x, hx])
+
+end FRC.ChargeCycle
+
+/-! inlined: FrcCore/Theme/PairingOrders.lean -/
+/-!
+# The orders of a pairing with a conjugation (48-monster, row F3)
+
+The two orders of ledger row 48:F3, proved from the properties of the pairing that rows 48:A8 and
+48:A9 import.  No curve is constructed here.  The theorems hold for every abelian group with a
+conjugation and a pairing that have the properties named in the hypotheses.  Lean core only.
+-/
+namespace FRC.PairingOrders
+
+universe u v
+
+/-- An abelian group, written additively. -/
+structure Group (E : Type u) where
+  add : E → E → E
+  zero : E
+  neg : E → E
+  add_assoc : ∀ a b c, add (add a b) c = add a (add b c)
+  add_comm : ∀ a b, add a b = add b a
+  zero_add : ∀ a, add zero a = a
+  neg_add : ∀ a, add (neg a) a = zero
+
+variable {E : Type u} {V : Type v}
+
+/-- `k` copies of a point. -/
+def Group.nsmul (G : Group E) : Nat → E → E
+  | 0, _ => G.zero
+  | k + 1, R => G.add (G.nsmul k R) R
+
+theorem Group.add_zero (G : Group E) (a : E) : G.add a G.zero = a := by
+  rw [G.add_comm]; exact G.zero_add a
+
+theorem Group.cancel (G : Group E) {a b c : E} (h : G.add a b = G.add a c) : b = c := by
+  have h1 : G.add (G.neg a) (G.add a b) = G.add (G.neg a) (G.add a c) :=
+    congrArg (G.add (G.neg a)) h
+  rw [← G.add_assoc, ← G.add_assoc, G.neg_add, G.zero_add, G.zero_add] at h1
+  exact h1
+
+theorem Group.shuffle (G : Group E) (a b c d : E) :
+    G.add (G.add a b) (G.add c d) = G.add (G.add a c) (G.add b d) := by
+  rw [G.add_assoc a b (G.add c d), ← G.add_assoc b c d, G.add_comm b c, G.add_assoc c b d,
+    ← G.add_assoc a c (G.add b d)]
+
+theorem Group.nsmul_zero (G : Group E) (k : Nat) : G.nsmul k G.zero = G.zero := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    show G.add (G.nsmul k G.zero) G.zero = G.zero
+    rw [ih]; exact G.zero_add _
+
+theorem Group.nsmul_add (G : Group E) (a b : Nat) (R : E) :
+    G.nsmul (a + b) R = G.add (G.nsmul a R) (G.nsmul b R) := by
+  induction b with
+  | zero =>
+    show G.nsmul a R = G.add (G.nsmul a R) G.zero
+    exact (G.add_zero _).symm
+  | succ b ih =>
+    show G.add (G.nsmul (a + b) R) R = G.add (G.nsmul a R) (G.add (G.nsmul b R) R)
+    rw [ih, G.add_assoc]
+
+theorem Group.nsmul_dist (G : Group E) (k : Nat) (R S : E) :
+    G.nsmul k (G.add R S) = G.add (G.nsmul k R) (G.nsmul k S) := by
+  induction k with
+  | zero =>
+    show G.zero = G.add G.zero G.zero
+    exact (G.zero_add _).symm
+  | succ k ih =>
+    show G.add (G.nsmul k (G.add R S)) (G.add R S)
+      = G.add (G.add (G.nsmul k R) R) (G.add (G.nsmul k S) S)
+    rw [ih]; exact G.shuffle _ _ _ _
+
+theorem Group.nsmul_mul (G : Group E) (a b : Nat) (R : E) :
+    G.nsmul (a * b) R = G.nsmul a (G.nsmul b R) := by
+  induction a with
+  | zero => rw [Nat.zero_mul]; rfl
+  | succ a ih =>
+    rw [Nat.succ_mul, G.nsmul_add, ih]; rfl
+
+/-- An additive map sends the neutral point to itself. -/
+theorem Group.map_zero (G : Group E) (f : E → E)
+    (hf : ∀ R S, f (G.add R S) = G.add (f R) (f S)) : f G.zero = G.zero := by
+  have h : G.add (f G.zero) (f G.zero) = G.add (f G.zero) G.zero := by
+    rw [← hf, G.zero_add, G.add_zero]
+  exact G.cancel h
+
+theorem Group.map_nsmul (G : Group E) (f : E → E)
+    (hf : ∀ R S, f (G.add R S) = G.add (f R) (f S)) (k : Nat) (R : E) :
+    f (G.nsmul k R) = G.nsmul k (f R) := by
+  induction k with
+  | zero => exact G.map_zero f hf
+  | succ k ih =>
+    show f (G.add (G.nsmul k R) R) = G.add (G.nsmul k (f R)) (f R)
+    rw [hf, ih]
+
+/-- The power of a value. -/
+def npow (mul : V → V → V) (one : V) (x : V) : Nat → V
+  | 0 => one
+  | k + 1 => mul (npow mul one x k) x
+
+section pairing
+
+variable (G : Group E) (mul : V → V → V) (one : V) (e : E → E → V)
+variable (he0 : ∀ R, e R G.zero = one)
+variable (heA : ∀ R S T, e R (G.add S T) = mul (e R S) (e R T))
+
+include he0 heA in
+/-- The power of a value of the pairing is the value at the multiple. -/
+theorem pow_eq (R S : E) (k : Nat) : npow mul one (e R S) k = e R (G.nsmul k S) := by
+  induction k with
+  | zero => exact (he0 R).symm
+  | succ k ih =>
+    show mul (npow mul one (e R S) k) (e R S) = e R (G.add (G.nsmul k S) S)
+    rw [heA, ih]
+
+include he0 heA in
+/-- A point pairs trivially with its own multiples. -/
+theorem self_multiple (h11 : mul one one = one) (P : E) (hPP : e P P = one) (j : Nat) :
+    e P (G.nsmul j P) = one := by
+  induction j with
+  | zero => exact he0 P
+  | succ j ih =>
+    show e P (G.add (G.nsmul j P) P) = one
+    rw [heA, ih, hPP]; exact h11
+
+theorem mul_assoc' (a b c : Nat) : a * b * c = a * (b * c) := by
+  induction c with
+  | zero => rfl
+  | succ c ih =>
+    show a * b * c + a * b = a * (b * c + b)
+    rw [Nat.left_distrib, ih]
+
+theorem half (m j c : Nat) (h : j + j = 2 * m * c) : j = m * c := by
+  apply Nat.eq_of_mul_eq_mul_left (by decide : 0 < 2)
+  rw [Nat.two_mul j, h, mul_assoc']
+
+theorem third (t j c : Nat) (h : j + (j + j) = 3 * t * c) : j = t * c := by
+  apply Nat.eq_of_mul_eq_mul_left (by decide : 0 < 3)
+  have h3 : 3 * j = j + (j + j) := by
+    rw [Nat.succ_mul 2 j, Nat.two_mul, Nat.add_comm (j + j) j]
+  rw [h3, h, mul_assoc']
+
+include he0 heA in
+/-- Row 48:F3, the first order, in its first form.  `σ` is the conjugation.  `P` generates the points that `σ` fixes, and
+`σ` inverts `Q`, a point of order `2m`.  The pairing is linear in its second argument, `e P P = 1`,
+and `e P R = 1` only for a multiple `R` of `P`.  Then `e P Q` has the order `m`. -/
+theorem pairing_order (h11 : mul one one = one)
+    (σ : E → E) (hσ : ∀ R S, σ (G.add R S) = G.add (σ R) (σ S))
+    (P Q : E) (m : Nat)
+    (hPP : e P P = one)
+    (hP : σ P = P)
+    (genP : ∀ R, σ R = R → ∃ j, R = G.nsmul j P)
+    (hQ : G.add Q (σ Q) = G.zero)
+    (nQ : G.nsmul (2 * m) Q = G.zero)
+    (ordQ : ∀ j, G.nsmul j Q = G.zero → ∃ c, j = 2 * m * c)
+    (nondeg : ∀ R, e P R = one → ∃ j, R = G.nsmul j P)
+    (k : Nat) :
+    npow mul one (e P Q) k = one ↔ ∃ c, k = m * c := by
+  have fixP : ∀ j, σ (G.nsmul j P) = G.nsmul j P := fun j =>
+    (G.map_nsmul σ hσ j P).trans (congrArg (G.nsmul j) hP)
+  have inv : ∀ k, G.add (G.nsmul k Q) (G.nsmul k (σ Q)) = G.zero := by
+    intro k
+    rw [← G.nsmul_dist, hQ]; exact G.nsmul_zero k
+  constructor
+  · intro h
+    rw [pow_eq G mul one e he0 heA] at h
+    obtain ⟨j, hj⟩ := nondeg _ h
+    have hfix : σ (G.nsmul k Q) = G.nsmul k Q := by
+      rw [hj]; exact fixP j
+    have h1 : G.nsmul k (σ Q) = G.nsmul k Q := (G.map_nsmul σ hσ k Q).symm.trans hfix
+    have h2 := inv k
+    rw [h1, ← G.nsmul_add] at h2
+    obtain ⟨c, hc⟩ := ordQ _ h2
+    exact ⟨c, half m k c hc⟩
+  · intro h
+    obtain ⟨c, hc⟩ := h
+    subst hc
+    rw [pow_eq G mul one e he0 heA]
+    have h3 : G.add (G.nsmul m Q) (G.nsmul m Q) = G.zero := by
+      rw [← G.nsmul_add, ← Nat.two_mul]; exact nQ
+    have hm : σ (G.nsmul m Q) = G.nsmul m Q := by
+      rw [G.map_nsmul σ hσ]
+      exact G.cancel ((inv m).trans h3.symm)
+    obtain ⟨j, hj⟩ := genP _ hm
+    rw [Nat.mul_comm m c, G.nsmul_mul, hj, ← G.nsmul_mul]
+    exact self_multiple G mul one e he0 heA h11 P hPP _
+
+include he0 heA in
+/-- Row 48:F3, the second order, in its first form.  `φ` is the map `(x, y) ↦ (ωx, y)`: additive, injective, with
+`R + φR + φφR = 0` and `σφ = φφσ`.  `P` is fixed by `σ` and has the order `3t`, and `φ` fixes the
+point `tP`.  Then `e P (φP)` has the order `t`. -/
+theorem distortion_order (h11 : mul one one = one)
+    (σ : E → E) (hσ : ∀ R S, σ (G.add R S) = G.add (σ R) (σ S))
+    (φ : E → E) (hφ : ∀ R S, φ (G.add R S) = G.add (φ R) (φ S))
+    (hφσ : ∀ R, σ (φ R) = φ (φ (σ R)))
+    (φ_inj : ∀ R S, φ R = φ S → R = S)
+    (φ_cubic : ∀ R, G.add R (G.add (φ R) (φ (φ R))) = G.zero)
+    (P : E) (t : Nat)
+    (hPP : e P P = one)
+    (hP : σ P = P)
+    (ordP : ∀ j, G.nsmul j P = G.zero → ∃ c, j = 3 * t * c)
+    (hT : φ (G.nsmul t P) = G.nsmul t P)
+    (nondeg : ∀ R, e P R = one → ∃ j, R = G.nsmul j P)
+    (k : Nat) :
+    npow mul one (e P (φ P)) k = one ↔ ∃ c, k = t * c := by
+  have fixP : ∀ j, σ (G.nsmul j P) = G.nsmul j P := fun j =>
+    (G.map_nsmul σ hσ j P).trans (congrArg (G.nsmul j) hP)
+  constructor
+  · intro h
+    rw [pow_eq G mul one e he0 heA, ← G.map_nsmul φ hφ] at h
+    obtain ⟨j, hj⟩ := nondeg _ h
+    have hfix : σ (φ (G.nsmul k P)) = φ (G.nsmul k P) := by
+      rw [hj]; exact fixP j
+    rw [hφσ, fixP k] at hfix
+    have hk : φ (G.nsmul k P) = G.nsmul k P := φ_inj _ _ hfix
+    have hc := φ_cubic (G.nsmul k P)
+    rw [hk, hk, ← G.nsmul_add, ← G.nsmul_add] at hc
+    obtain ⟨c, hc'⟩ := ordP _ hc
+    exact ⟨c, third t k c hc'⟩
+  · intro h
+    obtain ⟨c, hc⟩ := h
+    subst hc
+    rw [pow_eq G mul one e he0 heA, ← G.map_nsmul φ hφ, Nat.mul_comm t c, G.nsmul_mul,
+      G.map_nsmul φ hφ, hT, ← G.nsmul_mul]
+    exact self_multiple G mul one e he0 heA h11 P hPP _
+
+end pairing
+
+
+section symmetric
+
+variable (mul : V → V → V) (one : V)
+variable (hA : ∀ a b c : V, mul (mul a b) c = mul a (mul b c))
+variable (hr : ∀ a : V, mul a one = a) (hl : ∀ a : V, mul one a = a)
+
+include hA hr in
+theorem npow_add (x : V) (a b : Nat) :
+    npow mul one x (a + b) = mul (npow mul one x a) (npow mul one x b) := by
+  induction b with
+  | zero => exact (hr _).symm
+  | succ b ih =>
+    show mul (npow mul one x (a + b)) x = mul (npow mul one x a) (mul (npow mul one x b) x)
+    rw [ih, hA]
+
+include hA hr in
+theorem npow_mul (x : V) (a b : Nat) :
+    npow mul one x (a * b) = npow mul one (npow mul one x a) b := by
+  induction b with
+  | zero => rfl
+  | succ b ih =>
+    show npow mul one x (a * b + a) = mul (npow mul one (npow mul one x a) b) (npow mul one x a)
+    rw [npow_add mul one hA hr, ih]
+
+include hl in
+theorem npow_one (k : Nat) : npow mul one one k = one := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    show mul (npow mul one one k) one = one
+    rw [ih]; exact hl one
+
+include hA hr in
+theorem npow_comm (x : V) (a b : Nat) :
+    npow mul one (npow mul one x a) b = npow mul one (npow mul one x b) a := by
+  rw [← npow_mul mul one hA hr, ← npow_mul mul one hA hr, Nat.mul_comm a b]
+
+variable (G : Group E) (e : E → E → V)
+variable (he0 : ∀ R, e R G.zero = one)
+variable (heA : ∀ R S T, e R (G.add S T) = mul (e R S) (e R T))
+variable (heL0 : ∀ S, e G.zero S = one)
+variable (heLA : ∀ R T S, e (G.add R T) S = mul (e R S) (e T S))
+
+include heL0 heLA in
+theorem pow_eq_left (R S : E) (k : Nat) : npow mul one (e R S) k = e (G.nsmul k R) S := by
+  induction k with
+  | zero => exact (heL0 S).symm
+  | succ k ih =>
+    show mul (npow mul one (e R S) k) (e R S) = e (G.add (G.nsmul k R) R) S
+    rw [heLA, ih]
+
+include he0 heA heL0 heLA in
+/-- The value of the second pairing on two multiples of `P`. -/
+theorem distortion_value (φ : E → E) (hφ : ∀ R S, φ (G.add R S) = G.add (φ R) (φ S))
+    (P : E) (a b : Nat) :
+    e (G.nsmul a P) (φ (G.nsmul b P)) = npow mul one (npow mul one (e P (φ P)) a) b := by
+  rw [G.map_nsmul φ hφ, ← pow_eq G mul one e he0 heA, ← pow_eq_left mul one G e heL0 heLA]
+
+include hA hr he0 heA heL0 heLA in
+/-- Row 48:F3, the symmetry.  The pairing `(R, S) ↦ e R (φ S)` is symmetric on the multiples of `P`. -/
+theorem distortion_symmetric (φ : E → E) (hφ : ∀ R S, φ (G.add R S) = G.add (φ R) (φ S))
+    (P : E) (a b : Nat) :
+    e (G.nsmul a P) (φ (G.nsmul b P)) = e (G.nsmul b P) (φ (G.nsmul a P)) := by
+  rw [distortion_value mul one G e he0 heA heL0 heLA φ hφ P a b,
+    distortion_value mul one G e he0 heA heL0 heLA φ hφ P b a]
+  exact npow_comm mul one hA hr _ a b
+
+include hl he0 heA heL0 heLA in
+/-- Row 48:F3, the kernel.  If `e P (φP)` has the order `t`, the multiple `aP` pairs trivially
+with every multiple of `P` exactly when `t` divides `a`. -/
+theorem distortion_kernel
+    (φ : E → E) (hφ : ∀ R S, φ (G.add R S) = G.add (φ R) (φ S))
+    (P : E) (t : Nat)
+    (ord : ∀ a, npow mul one (e P (φ P)) a = one ↔ ∃ c, a = t * c)
+    (a : Nat) :
+    (∀ b, e (G.nsmul a P) (φ (G.nsmul b P)) = one) ↔ ∃ c, a = t * c := by
+  constructor
+  · intro h
+    have h1 := h 1
+    rw [distortion_value mul one G e he0 heA heL0 heLA φ hφ P a 1] at h1
+    exact (ord a).mp ((hl _).symm.trans h1)
+  · intro h b
+    rw [distortion_value mul one G e he0 heA heL0 heLA φ hφ P a b, (ord a).mpr h]
+    exact npow_one mul one hl b
+
+/-- The multiples `aP` with `t` dividing `a` are the multiples of `P` that three copies annul. -/
+theorem three_torsion (P : E) (t : Nat)
+    (nP : G.nsmul (3 * t) P = G.zero)
+    (ordP : ∀ j, G.nsmul j P = G.zero → ∃ c, j = 3 * t * c) (a : Nat) :
+    G.nsmul 3 (G.nsmul a P) = G.zero ↔ ∃ c, a = t * c := by
+  constructor
+  · intro h
+    rw [← G.nsmul_mul] at h
+    obtain ⟨c, hc⟩ := ordP _ h
+    refine ⟨c, Nat.eq_of_mul_eq_mul_left (by decide : 0 < 3) ?_⟩
+    rw [hc, mul_assoc']
+  · intro h
+    obtain ⟨c, hc⟩ := h
+    subst hc
+    rw [← G.nsmul_mul, ← mul_assoc', Nat.mul_comm (3 * t) c, G.nsmul_mul, nP]
+    exact G.nsmul_zero c
+
+end symmetric
+
+section weak
+
+variable (mul : V → V → V) (one : V)
+variable (hA : ∀ a b c : V, mul (mul a b) c = mul a (mul b c))
+variable (hr : ∀ a : V, mul a one = a) (hl : ∀ a : V, mul one a = a)
+variable (G : Group E) (e : E → E → V)
+variable (he0 : ∀ R, e R G.zero = one)
+variable (heA : ∀ R S T, e R (G.add S T) = mul (e R S) (e R T))
+variable (heL0 : ∀ S, e G.zero S = one)
+variable (heLA : ∀ R T S, e (G.add R T) S = mul (e R S) (e T S))
+variable (halt : ∀ R, e R R = one)
+
+include hr hl heA heLA halt in
+/-- An alternating pairing is skew. -/
+theorem skew (R S : E) : mul (e R S) (e S R) = one := by
+  have h := halt (G.add R S)
+  rw [heLA, heA, heA, halt, halt, hl, hr] at h
+  exact h
+
+include hA hr hl in
+theorem inv_unique {a b c : V} (hab : mul a b = one) (hbc : mul b c = one) : a = c := by
+  have h : mul (mul a b) c = mul a (mul b c) := hA a b c
+  rw [hab, hbc, hl, hr] at h
+  exact h.symm
+
+include hA hr hl he0 heA heL0 heLA halt in
+/-- A point `S` that the conjugation inverts and that pairs trivially with `P` pairs trivially with
+every double `R + R`. -/
+theorem inverted_trivial
+    (σ : E → E) (hσ : ∀ R S, σ (G.add R S) = G.add (σ R) (σ S)) (hσσ : ∀ R, σ (σ R) = R)
+    (equiv : ∀ R S, mul (e (σ R) (σ S)) (e R S) = one)
+    (P : E) (genP : ∀ R, σ R = R → ∃ j, R = G.nsmul j P)
+    (S : E) (hS : G.add S (σ S) = G.zero) (hPS : e P S = one) (R : E) :
+    e S (G.add R R) = one := by
+  have hSP : e S P = one := by
+    have h := skew mul one hr hl G e heA heLA halt P S
+    rw [hPS, hl] at h; exact h
+  have h1 : e S (σ R) = e S R := by
+    apply inv_unique mul one hA hr hl (b := e (σ S) (σ R))
+    · rw [← heLA, hS]; exact heL0 _
+    · exact equiv S R
+  have hfix : σ (G.add R (σ R)) = G.add R (σ R) := by
+    rw [hσ, hσσ, G.add_comm]
+  obtain ⟨j, hj⟩ := genP _ hfix
+  have h2 : mul (e S R) (e S R) = e S (G.add R (σ R)) := by rw [heA, h1]
+  rw [heA, h2, hj, ← pow_eq G mul one e he0 heA, hSP]
+  exact npow_one mul one hl j
+
+include hA hr hl he0 heA heL0 heLA halt in
+/-- Row 48:F3, the first order, from the properties of row 48:A8.  The pairing is bilinear, alternating
+and nondegenerate, and `e (σR) (σS)` is the inverse of `e R S`.  `σ` is an additive involution, `P`
+generates the points that `σ` fixes, and `σ` inverts `Q`, a point of order `2m`.  Then `e P Q` has
+the order `m`. -/
+theorem pairing_order_weak
+    (σ : E → E) (hσ : ∀ R S, σ (G.add R S) = G.add (σ R) (σ S)) (hσσ : ∀ R, σ (σ R) = R)
+    (equiv : ∀ R S, mul (e (σ R) (σ S)) (e R S) = one)
+    (P Q : E) (m : Nat)
+    (genP : ∀ R, σ R = R → ∃ j, R = G.nsmul j P)
+    (hQ : G.add Q (σ Q) = G.zero)
+    (nQ : G.nsmul (2 * m) Q = G.zero)
+    (ordQ : ∀ j, G.nsmul j Q = G.zero → ∃ c, j = 2 * m * c)
+    (nondeg : ∀ R, (∀ S, e R S = one) → R = G.zero)
+    (k : Nat) :
+    npow mul one (e P Q) k = one ↔ ∃ c, k = m * c := by
+  have inv : ∀ k, G.add (G.nsmul k Q) (G.nsmul k (σ Q)) = G.zero := by
+    intro k
+    rw [← G.nsmul_dist, hQ]; exact G.nsmul_zero k
+  constructor
+  · intro h
+    rw [pow_eq G mul one e he0 heA] at h
+    have hS : G.add (G.nsmul k Q) (σ (G.nsmul k Q)) = G.zero := by
+      rw [G.map_nsmul σ hσ]; exact inv k
+    have h2 : G.add (G.nsmul k Q) (G.nsmul k Q) = G.zero := by
+      apply nondeg
+      intro R
+      rw [heLA, ← heA]
+      exact inverted_trivial mul one hA hr hl G e he0 heA heL0 heLA halt σ hσ hσσ equiv P genP
+        (G.nsmul k Q) hS h R
+    rw [← G.nsmul_add] at h2
+    obtain ⟨c, hc⟩ := ordQ _ h2
+    exact ⟨c, half m k c hc⟩
+  · intro h
+    obtain ⟨c, hc⟩ := h
+    subst hc
+    rw [pow_eq G mul one e he0 heA]
+    have h3 : G.add (G.nsmul m Q) (G.nsmul m Q) = G.zero := by
+      rw [← G.nsmul_add, ← Nat.two_mul]; exact nQ
+    have hm : σ (G.nsmul m Q) = G.nsmul m Q := by
+      rw [G.map_nsmul σ hσ]
+      exact G.cancel ((inv m).trans h3.symm)
+    obtain ⟨j, hj⟩ := genP _ hm
+    rw [Nat.mul_comm m c, G.nsmul_mul, hj, ← G.nsmul_mul]
+    exact self_multiple G mul one e he0 heA (hl one) P (halt P) _
+
+end weak
+
+theorem Group.double_triple (G : Group E) (a b c : E) (h : G.add a (G.add b c) = G.zero) :
+    G.add (G.add a (G.add b b)) (G.add a (G.add c c)) = G.zero := by
+  rw [G.shuffle a (G.add b b) a (G.add c c), G.shuffle b b c c,
+    G.shuffle a a (G.add b c) (G.add b c), h]
+  exact G.zero_add _
+
+theorem parity (c : Nat) : ∃ d, c = 2 * d ∨ c = 2 * d + 1 := by
+  induction c with
+  | zero => exact ⟨0, Or.inl rfl⟩
+  | succ c ih =>
+    obtain ⟨d, h | h⟩ := ih
+    · exact ⟨d, Or.inr (congrArg (· + 1) h)⟩
+    · exact ⟨d + 1, Or.inl (congrArg (· + 1) h)⟩
+
+section weak2
+
+variable (mul : V → V → V) (one : V)
+variable (hA : ∀ a b c : V, mul (mul a b) c = mul a (mul b c))
+variable (hr : ∀ a : V, mul a one = a) (hl : ∀ a : V, mul one a = a)
+variable (G : Group E) (e : E → E → V)
+variable (he0 : ∀ R, e R G.zero = one)
+variable (heA : ∀ R S T, e R (G.add S T) = mul (e R S) (e R T))
+variable (heL0 : ∀ S, e G.zero S = one)
+variable (heLA : ∀ R T S, e (G.add R T) S = mul (e R S) (e T S))
+variable (halt : ∀ R, e R R = one)
+variable (σ : E → E) (hσ : ∀ R S, σ (G.add R S) = G.add (σ R) (σ S)) (hσσ : ∀ R, σ (σ R) = R)
+variable (equiv : ∀ R S, mul (e (σ R) (σ S)) (e R S) = one)
+variable (φ : E → E) (hφ : ∀ R S, φ (G.add R S) = G.add (φ R) (φ S))
+variable (hφσ : ∀ R, σ (φ R) = φ (φ (σ R)))
+variable (φ_inj : ∀ R S, φ R = φ S → R = S)
+variable (φ_cubic : ∀ R, G.add R (G.add (φ R) (φ (φ R))) = G.zero)
+variable (P : E) (genP : ∀ R, σ R = R → ∃ j, R = G.nsmul j P)
+variable (nondeg : ∀ R, (∀ S, e R S = one) → R = G.zero)
+
+include hA hr hl he0 heA heL0 heLA halt hσ hσσ equiv hφ hφσ φ_inj φ_cubic genP nondeg in
+/-- A point `A` that `σ` fixes, with `e P A = 1` and `e P (φA) = 1`, has `6A = O`. -/
+theorem distortion_step (A : E) (hA1 : σ A = A) (hPA : e P A = one) (hx : e P (φ A) = one) :
+    G.add (G.add A A) (G.add (G.add A A) (G.add A A)) = G.zero := by
+  have hPS : e P (G.add A (G.add (φ A) (φ A))) = one := by
+    rw [heA, heA, hx, hPA, hl, hl]
+  have hS : G.add (G.add A (G.add (φ A) (φ A))) (σ (G.add A (G.add (φ A) (φ A)))) = G.zero := by
+    rw [hσ, hσ, hφσ, hA1]
+    exact G.double_triple A (φ A) (φ (φ A)) (φ_cubic A)
+  have hSS : G.add (G.add A (G.add (φ A) (φ A))) (G.add A (G.add (φ A) (φ A))) = G.zero := by
+    apply nondeg
+    intro R
+    rw [heLA, ← heA]
+    exact inverted_trivial mul one hA hr hl G e he0 heA heL0 heLA halt σ hσ hσσ equiv P genP
+      _ hS hPS R
+  rw [G.shuffle A (G.add (φ A) (φ A)) A (G.add (φ A) (φ A)), ← hφ] at hSS
+  have h1 : G.add (φ (G.add A A)) (φ (G.add A A)) = G.add (φ (G.add A A)) (φ (φ (G.add A A))) :=
+    G.cancel (hSS.trans (φ_cubic (G.add A A)).symm)
+  have hB : G.add A A = φ (G.add A A) := φ_inj _ _ (G.cancel h1)
+  have hc := φ_cubic (G.add A A)
+  rw [← hB, ← hB] at hc
+  exact hc
+
+include hA hr hl he0 heA heL0 heLA halt hσ hσσ equiv hφ hφσ φ_cubic genP nondeg in
+/-- A point `T` with `2T = O` that `σ` fixes and with `e P (φT) = 1` is the neutral point. -/
+theorem half_point (T : E) (hT2 : G.add T T = G.zero) (hσT : σ T = T) (hPT : e P (φ T) = one) :
+    T = G.zero := by
+  have key : ∀ R, e T (σ R) = one := by
+    intro R
+    have hUP : e (φ T) P = one := by
+      have h := skew mul one hr hl G e heA heLA halt P (φ T)
+      rw [hPT, hl] at h; exact h
+    have hfix : σ (G.add R (σ R)) = G.add R (σ R) := by
+      rw [hσ, hσσ, G.add_comm]
+    obtain ⟨j, hj⟩ := genP _ hfix
+    have h1 : mul (e (φ T) R) (e (φ T) (σ R)) = one := by
+      rw [← heA, hj, ← pow_eq G mul one e he0 heA, hUP]; exact npow_one mul one hl j
+    have h2 : mul (e (φ (φ T)) (σ R)) (e (φ T) R) = one := by
+      have h := equiv (φ T) R
+      rw [hφσ, hσT] at h; exact h
+    have h3 : e (φ (φ T)) (σ R) = e (φ T) (σ R) := inv_unique mul one hA hr hl h2 h1
+    have h4 : mul (e (φ T) (σ R)) (e (φ T) (σ R)) = one := by
+      rw [← heLA, ← hφ, hT2, G.map_zero φ hφ]; exact heL0 _
+    have h5 : e (G.add T (G.add (φ T) (φ (φ T)))) (σ R) = one := by
+      rw [φ_cubic]; exact heL0 _
+    rw [heLA, heLA, h3, h4, hr] at h5
+    exact h5
+  apply nondeg
+  intro S
+  have h := key (σ S)
+  rw [hσσ] at h; exact h
+
+include hA hr hl he0 heA heL0 heLA halt hσ hσσ equiv hφ hφσ φ_inj φ_cubic genP nondeg in
+/-- Row 48:F3, the second order, from the properties of rows 48:A8 and 48:A9.  `φ` is the map `(x, y) ↦ (ωx, y)`.
+`P` generates the points that `σ` fixes and has the order `6u`, and `φ` fixes the point `2u P`.
+Then `e P (φP)` has the order `2u`. -/
+theorem distortion_order_weak (u : Nat)
+    (hP : σ P = P)
+    (nP : G.nsmul (2 * (3 * u)) P = G.zero)
+    (ordP : ∀ j, G.nsmul j P = G.zero → ∃ c, j = 3 * (2 * u) * c)
+    (hhalf : G.nsmul (3 * u) P ≠ G.zero)
+    (hT : φ (G.nsmul (2 * u) P) = G.nsmul (2 * u) P)
+    (k : Nat) :
+    npow mul one (e P (φ P)) k = one ↔ ∃ c, k = 2 * u * c := by
+  have fixP : ∀ j, σ (G.nsmul j P) = G.nsmul j P := fun j =>
+    (G.map_nsmul σ hσ j P).trans (congrArg (G.nsmul j) hP)
+  have selfP : ∀ j, e P (G.nsmul j P) = one :=
+    self_multiple G mul one e he0 heA (hl one) P (halt P)
+  have mult : ∀ c, npow mul one (e P (φ P)) (2 * u * c) = one := by
+    intro c
+    rw [pow_eq G mul one e he0 heA, ← G.map_nsmul φ hφ, Nat.mul_comm (2 * u) c, G.nsmul_mul,
+      G.map_nsmul φ hφ, hT, ← G.nsmul_mul]
+    exact selfP _
+  constructor
+  · intro h
+    have hx := h
+    rw [pow_eq G mul one e he0 heA, ← G.map_nsmul φ hφ] at hx
+    have h6 := distortion_step mul one hA hr hl G e he0 heA heL0 heLA halt σ hσ hσσ equiv φ hφ hφσ
+      φ_inj φ_cubic P genP nondeg (G.nsmul k P) (fixP k) (selfP k) hx
+    rw [← G.nsmul_add, ← G.nsmul_add, ← G.nsmul_add] at h6
+    obtain ⟨c, hc⟩ := ordP _ h6
+    have hk : k = u * c := half u k c (third (2 * u) (k + k) c hc)
+    obtain ⟨d, hd | hd⟩ := parity c
+    · refine ⟨d, ?_⟩
+      rw [hk, hd, ← mul_assoc', Nat.mul_comm u 2]
+    · exfalso
+      rw [hk, hd, npow_mul mul one hA hr] at h
+      have hy2 : mul (npow mul one (e P (φ P)) u) (npow mul one (e P (φ P)) u) = one := by
+        have h2 : npow mul one (e P (φ P)) (u * 2) = one := by
+          rw [Nat.mul_comm u 2, ← Nat.mul_one (2 * u)]; exact mult 1
+        rw [npow_mul mul one hA hr] at h2
+        have h2' : mul (mul one (npow mul one (e P (φ P)) u)) (npow mul one (e P (φ P)) u) = one := h2
+        rw [hl] at h2'; exact h2'
+      have e1 : npow mul one (npow mul one (e P (φ P)) u) (2 * d) = one := by
+        rw [npow_mul mul one hA hr]
+        have e2 : npow mul one (npow mul one (e P (φ P)) u) 2 = one := by
+          show mul (mul one (npow mul one (e P (φ P)) u)) (npow mul one (e P (φ P)) u) = one
+          rw [hl]; exact hy2
+        rw [e2]; exact npow_one mul one hl d
+      have hy : npow mul one (e P (φ P)) u = one := by
+        have h' : mul (npow mul one (npow mul one (e P (φ P)) u) (2 * d))
+            (npow mul one (e P (φ P)) u) = one := h
+        rw [e1, hl] at h'; exact h'
+      have h3 : npow mul one (e P (φ P)) (u * 3) = one := by
+        rw [npow_mul mul one hA hr, hy]; exact npow_one mul one hl 3
+      rw [Nat.mul_comm u 3, pow_eq G mul one e he0 heA, ← G.map_nsmul φ hφ] at h3
+      have hT2 : G.add (G.nsmul (3 * u) P) (G.nsmul (3 * u) P) = G.zero := by
+        rw [← G.nsmul_add, ← Nat.two_mul]; exact nP
+      exact hhalf (half_point mul one hA hr hl G e he0 heA heL0 heLA halt σ hσ hσσ equiv φ hφ hφσ
+        φ_cubic P genP nondeg _ hT2 (fixP (3 * u)) h3)
+  · intro h
+    obtain ⟨c, hc⟩ := h
+    subst hc
+    exact mult c
+
+end weak2
+
+section conjugation
+
+variable (mul : V → V → V) (one : V) (G : Group E) (e : E → E → V)
+variable (heL0 : ∀ S, e G.zero S = one)
+variable (heLA : ∀ R T S, e (G.add R T) S = mul (e R S) (e T S))
+
+include heL0 heLA in
+/-- The hypothesis `equiv` from row F1.  If `n` copies annul every point, if the pairing commutes
+with the conjugation, and if `z̄ z = z^n` in the value ring (row F1, `n = p + 1`), then
+`e (σR) (σS)` is the inverse of `e R S`. -/
+theorem equiv_of_conj (σ : E → E) (n : Nat) (conj : V → V)
+    (hF1 : ∀ z, mul (conj z) z = npow mul one z n)
+    (hexp : ∀ R, G.nsmul n R = G.zero)
+    (hconj : ∀ R S, e (σ R) (σ S) = conj (e R S)) (R S : E) :
+    mul (e (σ R) (σ S)) (e R S) = one := by
+  rw [hconj, hF1, pow_eq_left mul one G e heL0 heLA, hexp]
+  exact heL0 S
+
+end conjugation
+
+end FRC.PairingOrders
+
+
+/-! inlined: FrcCore/Theme/PairingShell.lean -/
+
+/-!
+  48-monster: the two orders of ledger row 48:F3 on a prime shell.  The value ring is the
+  quadratic extension of the shell, and row F1 (`FRC.ChargeCycle.charge_cycle`) turns "the pairing
+  commutes with the conjugation" into "the conjugate value is the inverse value".  The curve and its
+  pairing enter as hypotheses: the properties that rows A8 and A9 import.
+-/
+namespace FRC.PairingOrders
+
+open FRC.Shell FRC.Extension FRC.Dirac.Operator
+
+variable {p : Nat} [Pos p] {ν : Shell p} {E : Type}
+
+theorem npow_ext (z : Ext p ν) : ∀ n : Nat, npow (fun a b : Ext p ν => a * b) 1 z n = z ^ n
+  | 0 => rfl
+  | n + 1 => by
+    show npow (fun a b : Ext p ν => a * b) 1 z n * z = z ^ n * z
+    rw [npow_ext z n]
+
+/-- Row F1 gives the hypothesis `equiv`: on a prime shell `4κ + 1`, a pairing of exponent `p + 1`
+that commutes with the conjugation has `e (σR) (σS) · e R S = 1`. -/
+theorem equiv_shell {κ : Nat} (hp : FRC.Nat.isPrime p) (hκ : p = 4 * κ + 1)
+    (hν : ¬ ∃ y : Shell p, y * y = ν) (G : Group E) (e : E → E → Ext p ν)
+    (heL0 : ∀ S, e G.zero S = 1) (heLA : ∀ R T S, e (G.add R T) S = e R S * e T S)
+    (σ : E → E) (hexp : ∀ R, G.nsmul (p + 1) R = G.zero)
+    (hconj : ∀ R S, e (σ R) (σ S) = Ext.conj (e R S)) (R S : E) :
+    e (σ R) (σ S) * e R S = 1 :=
+  equiv_of_conj (fun a b : Ext p ν => a * b) 1 G e heL0 heLA σ (p + 1) Ext.conj
+    (fun z => by
+      show Ext.conj z * z = npow (fun a b : Ext p ν => a * b) 1 z (p + 1)
+      rw [npow_ext, (FRC.ChargeCycle.charge_cycle hp hκ hν z).1, Ext.mul_comm, Ext.mul_conj])
+    hexp hconj R S
+
+omit [Pos p] in
+theorem succ_shell {κ : Nat} (hκ : p = 4 * κ + 1) : p + 1 = 2 * (2 * κ + 1) := by
+  rw [hκ]
+  show 4 * κ + 2 = 2 * (2 * κ) + 2
+  rw [← mul_assoc']
+
+/-- 48:F3, the first order.  On a prime shell `p = 4κ + 1`, let a pairing with values in the
+extension be bilinear, alternating and nondegenerate on an abelian group of exponent `p + 1`, and
+let it commute with the conjugation `σ`, an additive involution.  Let `P` generate the points that
+`σ` fixes, and let `σ` invert `Q`, a point of order `p + 1`.  Then `e P Q` has the order
+`(p + 1)/2 = 2κ + 1`. -/
+theorem pairing_order_shell {κ : Nat} (hp : FRC.Nat.isPrime p) (hκ : p = 4 * κ + 1)
+    (hν : ¬ ∃ y : Shell p, y * y = ν)
+    (G : Group E) (e : E → E → Ext p ν)
+    (he0 : ∀ R, e R G.zero = 1) (heA : ∀ R S T, e R (G.add S T) = e R S * e R T)
+    (heL0 : ∀ S, e G.zero S = 1) (heLA : ∀ R T S, e (G.add R T) S = e R S * e T S)
+    (halt : ∀ R, e R R = 1)
+    (nondeg : ∀ R, (∀ S, e R S = 1) → R = G.zero)
+    (hexp : ∀ R, G.nsmul (p + 1) R = G.zero)
+    (σ : E → E) (hσ : ∀ R S, σ (G.add R S) = G.add (σ R) (σ S)) (hσσ : ∀ R, σ (σ R) = R)
+    (hconj : ∀ R S, e (σ R) (σ S) = Ext.conj (e R S))
+    (P Q : E)
+    (genP : ∀ R, σ R = R → ∃ j, R = G.nsmul j P)
+    (hQ : G.add Q (σ Q) = G.zero)
+    (ordQ : ∀ j, G.nsmul j Q = G.zero → ∃ c, j = (p + 1) * c)
+    (k : Nat) : e P Q ^ k = 1 ↔ ∃ c, k = (2 * κ + 1) * c := by
+  have hn := succ_shell hκ
+  have nQ : G.nsmul (2 * (2 * κ + 1)) Q = G.zero := by rw [← hn]; exact hexp Q
+  have ordQ' : ∀ j, G.nsmul j Q = G.zero → ∃ c, j = 2 * (2 * κ + 1) * c := by
+    intro j hj
+    obtain ⟨c, hc⟩ := ordQ j hj
+    exact ⟨c, by rw [hc, hn]⟩
+  rw [← npow_ext]
+  exact pairing_order_weak (fun a b : Ext p ν => a * b) 1 Ext.mul_assoc Ext.mul_one Ext.one_mul G e
+    he0 heA heL0 heLA halt σ hσ hσσ (equiv_shell hp hκ hν G e heL0 heLA σ hexp hconj) P Q
+    (2 * κ + 1) genP hQ nQ ordQ' nondeg k
+
+/-- 48:F3, the second order.  With the pairing and the conjugation of `pairing_order_shell`, let
+`(p + 1)/2 = 3u`, and let `φ` be additive and injective with `R + φR + φφR = O` and `σφ = φφσ`.
+Let `P` generate the points that `σ` fixes, with the order `p + 1`, and let `φ` fix the point
+`2u P`.  Then `e P (φP)` has the order `(p + 1)/3 = 2u`. -/
+theorem distortion_order_shell {κ : Nat} (hp : FRC.Nat.isPrime p) (hκ : p = 4 * κ + 1)
+    (hν : ¬ ∃ y : Shell p, y * y = ν) (u : Nat) (hu : 2 * κ + 1 = 3 * u)
+    (G : Group E) (e : E → E → Ext p ν)
+    (he0 : ∀ R, e R G.zero = 1) (heA : ∀ R S T, e R (G.add S T) = e R S * e R T)
+    (heL0 : ∀ S, e G.zero S = 1) (heLA : ∀ R T S, e (G.add R T) S = e R S * e T S)
+    (halt : ∀ R, e R R = 1)
+    (nondeg : ∀ R, (∀ S, e R S = 1) → R = G.zero)
+    (hexp : ∀ R, G.nsmul (p + 1) R = G.zero)
+    (σ : E → E) (hσ : ∀ R S, σ (G.add R S) = G.add (σ R) (σ S)) (hσσ : ∀ R, σ (σ R) = R)
+    (hconj : ∀ R S, e (σ R) (σ S) = Ext.conj (e R S))
+    (φ : E → E) (hφ : ∀ R S, φ (G.add R S) = G.add (φ R) (φ S))
+    (hφσ : ∀ R, σ (φ R) = φ (φ (σ R)))
+    (φ_inj : ∀ R S, φ R = φ S → R = S)
+    (φ_cubic : ∀ R, G.add R (G.add (φ R) (φ (φ R))) = G.zero)
+    (P : E) (hP : σ P = P)
+    (genP : ∀ R, σ R = R → ∃ j, R = G.nsmul j P)
+    (ordP : ∀ j, G.nsmul j P = G.zero → ∃ c, j = (p + 1) * c)
+    (hhalf : G.nsmul (2 * κ + 1) P ≠ G.zero)
+    (hT : φ (G.nsmul (2 * u) P) = G.nsmul (2 * u) P)
+    (k : Nat) : e P (φ P) ^ k = 1 ↔ ∃ c, k = 2 * u * c := by
+  have hn : p + 1 = 2 * (3 * u) := by rw [succ_shell hκ, hu]
+  have h23 : 2 * (3 * u) = 3 * (2 * u) := by rw [← mul_assoc', ← mul_assoc']
+  have nP : G.nsmul (2 * (3 * u)) P = G.zero := by rw [← hn]; exact hexp P
+  have ordP' : ∀ j, G.nsmul j P = G.zero → ∃ c, j = 3 * (2 * u) * c := by
+    intro j hj
+    obtain ⟨c, hc⟩ := ordP j hj
+    exact ⟨c, by rw [hc, hn, h23]⟩
+  have hhalf' : G.nsmul (3 * u) P ≠ G.zero := by rw [← hu]; exact hhalf
+  rw [← npow_ext]
+  exact distortion_order_weak (fun a b : Ext p ν => a * b) 1 Ext.mul_assoc Ext.mul_one Ext.one_mul G
+    e he0 heA heL0 heLA halt σ hσ hσσ (equiv_shell hp hκ hν G e heL0 heLA σ hexp hconj) φ hφ hφσ
+    φ_inj φ_cubic P genP nondeg u hP nP ordP' hhalf' hT k
+
+/-- 48:F3, the kernel of the second pairing.  With the hypotheses of `distortion_order_shell`,
+the multiple `aP` pairs trivially with every `φ(bP)` exactly when three copies annul `aP`. -/
+theorem distortion_kernel_shell {κ : Nat} (hp : FRC.Nat.isPrime p) (hκ : p = 4 * κ + 1)
+    (hν : ¬ ∃ y : Shell p, y * y = ν) (u : Nat) (hu : 2 * κ + 1 = 3 * u)
+    (G : Group E) (e : E → E → Ext p ν)
+    (he0 : ∀ R, e R G.zero = 1) (heA : ∀ R S T, e R (G.add S T) = e R S * e R T)
+    (heL0 : ∀ S, e G.zero S = 1) (heLA : ∀ R T S, e (G.add R T) S = e R S * e T S)
+    (halt : ∀ R, e R R = 1)
+    (nondeg : ∀ R, (∀ S, e R S = 1) → R = G.zero)
+    (hexp : ∀ R, G.nsmul (p + 1) R = G.zero)
+    (σ : E → E) (hσ : ∀ R S, σ (G.add R S) = G.add (σ R) (σ S)) (hσσ : ∀ R, σ (σ R) = R)
+    (hconj : ∀ R S, e (σ R) (σ S) = Ext.conj (e R S))
+    (φ : E → E) (hφ : ∀ R S, φ (G.add R S) = G.add (φ R) (φ S))
+    (hφσ : ∀ R, σ (φ R) = φ (φ (σ R)))
+    (φ_inj : ∀ R S, φ R = φ S → R = S)
+    (φ_cubic : ∀ R, G.add R (G.add (φ R) (φ (φ R))) = G.zero)
+    (P : E) (hP : σ P = P)
+    (genP : ∀ R, σ R = R → ∃ j, R = G.nsmul j P)
+    (ordP : ∀ j, G.nsmul j P = G.zero → ∃ c, j = (p + 1) * c)
+    (hhalf : G.nsmul (2 * κ + 1) P ≠ G.zero)
+    (hT : φ (G.nsmul (2 * u) P) = G.nsmul (2 * u) P)
+    (a : Nat) :
+    (∀ b, e (G.nsmul a P) (φ (G.nsmul b P)) = 1) ↔ G.nsmul 3 (G.nsmul a P) = G.zero := by
+  have ord : ∀ a, npow (fun a b : Ext p ν => a * b) 1 (e P (φ P)) a = 1 ↔ ∃ c, a = 2 * u * c := by
+    intro a
+    rw [npow_ext]
+    exact distortion_order_shell hp hκ hν u hu G e he0 heA heL0 heLA halt nondeg hexp σ hσ hσσ
+      hconj φ hφ hφσ φ_inj φ_cubic P hP genP ordP hhalf hT a
+  have hn : p + 1 = 2 * (3 * u) := by rw [succ_shell hκ, hu]
+  have h23 : 2 * (3 * u) = 3 * (2 * u) := by rw [← mul_assoc', ← mul_assoc']
+  have nP : G.nsmul (3 * (2 * u)) P = G.zero := by rw [← h23, ← hn]; exact hexp P
+  have ordP' : ∀ j, G.nsmul j P = G.zero → ∃ c, j = 3 * (2 * u) * c := by
+    intro j hj
+    obtain ⟨c, hc⟩ := ordP j hj
+    exact ⟨c, by rw [hc, hn, h23]⟩
+  exact (distortion_kernel (fun a b : Ext p ν => a * b) 1 Ext.one_mul G e he0 heA heL0 heLA φ hφ P
+    (2 * u) ord a).trans (three_torsion G P (2 * u) nP ordP' a).symm
+
+/-- 48:F3, the symmetry of the second pairing on the multiples of `P`. -/
+theorem distortion_symmetric_shell (G : Group E) (e : E → E → Ext p ν)
+    (he0 : ∀ R, e R G.zero = 1) (heA : ∀ R S T, e R (G.add S T) = e R S * e R T)
+    (heL0 : ∀ S, e G.zero S = 1) (heLA : ∀ R T S, e (G.add R T) S = e R S * e T S)
+    (φ : E → E) (hφ : ∀ R S, φ (G.add R S) = G.add (φ R) (φ S)) (P : E) (a b : Nat) :
+    e (G.nsmul a P) (φ (G.nsmul b P)) = e (G.nsmul b P) (φ (G.nsmul a P)) :=
+  distortion_symmetric (fun a b : Ext p ν => a * b) 1 Ext.mul_assoc Ext.mul_one G e he0 heA heL0
+    heLA φ hφ P a b
+
+end FRC.PairingOrders
+
+/-! inlined: FrcCore/Keys/Countlaw.lean -/
+
+/-!
+# FrcCore.Keys.Countlaw — the keyed theorems of the countlaw theme (ledger migration, task LM19)
+
+One declaration per key, `FRC.Ledger.p<key>`, generated by `make_keys.py` from the ledgers' Lean bindings: the theorem
+that every row carrying the key asserts, proved from the themes alone. The paper's module keeps its declaration
+`FRC.<Module>.p<key>` as an alias. Every declaration has no axioms (`check_core_axioms.py`).
+-/
+
+namespace FRC.Ledger
+
+-- Keys of the countlaw theme (generated by make_keys.py from the ledgers' Lean bindings; edit the ledgers, not this file)
+/-- p48016 — 48:C1. A reduced form of $\p$ has $3a^2\le4\p$. -/
+theorem p48016 : ∀ {p a r : Nat}, FRC.CountLaw.isForm p a r → (3 : Nat) * a * a ≤ (4 : Nat) * p :=
+  @FRC.CountLaw.form_range
+/-- p48017 — 48:C2. On a prime shell $\p=4\kap+1$ and for $0<a<\p$, the residues $b$ modulo $a$ with $a\mid b^2+\p$ number at most the divisors of $a$. -/
+theorem p48017 : ∀ {p a : Nat}, FRC.Nat.isPrime p → p % (4 : Nat) = (1 : Nat) → (0 : Nat) < a → a < p → FRC.CountLaw.rho p a ≤ FRC.CountLaw.dv a :=
+  @FRC.CountLaw.roots_le
+/-- p48018 — 48:C3. For $A<2^L$ the divisors of the numbers $1,\dots,A$ number at most $LA$ in all. -/
+theorem p48018 : ∀ {A L : Nat}, A < (2 : Nat) ^ L → FRC.CountLaw.divsum A ≤ L * A :=
+  @FRC.CountLaw.divsum_le
+/-- p48019 — 48:C4. On a prime shell let $A$ be the largest number with $3A^2\le4\p$. If $A\ge129$, then $3F<\kap$. The condition holds from $\p=12481$ on. Rests on C1, C2, C3. -/
+theorem p48019 : ∀ {p κ A : Nat}, FRC.Nat.isPrime p → p = (4 : Nat) * κ + (1 : Nat) → (3 : Nat) * A * A ≤ (4 : Nat) * p → (4 : Nat) * p < (3 : Nat) * (A + (1 : Nat)) * (A + (1 : Nat)) → (129 : Nat) ≤ A → (3 : Nat) * FRC.CountLaw.forms p p < κ :=
+  @FRC.CountLaw.law_of_counts
+/-- p48020 — 48:C5. Census: among the $737$ prime shells below $12481$, $F=2N$ exactly on $5$, $13$, $17$, $29$ and $41$, and $F<2N$ on every other. -/
+theorem p48020 : ∀ {p κ N : Nat}, FRC.Nat.isPrime p → p = (4 : Nat) * κ + (1 : Nat) → p < (12481 : Nat) → κ ≤ (3 : Nat) * N → (3 : Nat) * N < κ + (3 : Nat) → FRC.CountLaw.forms p p ≤ (2 : Nat) * N ∧ (FRC.CountLaw.forms p p = (2 : Nat) * N ↔ FRC.CountLaw.five p) :=
+  @FRC.CountLaw.census
+/-- p48021 — 48:C6. On a prime shell $F=2N$ exactly on $5$, $13$, $17$, $29$ and $41$. Rests on C4, C5. -/
+theorem p48021 : ∀ {p κ N : Nat}, FRC.Nat.isPrime p → p = (4 : Nat) * κ + (1 : Nat) → κ ≤ (3 : Nat) * N → (3 : Nat) * N < κ + (3 : Nat) → (FRC.CountLaw.forms p p = (2 : Nat) * N ↔ FRC.CountLaw.five p) :=
+  @FRC.CountLaw.five_shells
+/-- p48022 — 48:D1. $\Ku\p\equiv-E(-1)\pmod\p$. Kurepa's statement fails at $\p$ exactly when $-1$ is a root of $E$. Rests on A11. -/
+theorem p48022 : ∀ {p : Nat} [FRC.Pos p] {κ : Nat}, FRC.Nat.isPrime p → p = (4 : Nat) * κ + (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → FRC.Shell.ofNat (FRC.Kurepa.K p) = -FRC.Kurepa.expS c (-1 : FRC.Shell p) ∧ (FRC.Kurepa.K p % p = (0 : Nat) ↔ FRC.Kurepa.expS c (-1 : FRC.Shell p) = (0 : FRC.Shell p)) :=
+  @FRC.CountLaw.kurepa_event_shell
+/-- p48023 — 48:E1. On a prime shell the inversion fixes two directions, the product fixes two when $3$ divides $\kap$ and none otherwise, and the successor has two cycles. The genus of the map is $N-1$. -/
+theorem p48023 : (∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → ∀ {κ : Nat}, p = (4 : Nat) * κ + (1 : Nat) → ∃ i, i ≠ -i ∧ ∀ (d : FRC.ShellMap.Dir p), FRC.ShellMap.inversion d = d ↔ d = some i ∨ d = some (-i)) ∧ (∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → ∀ {m : Nat}, p = (4 : Nat) * ((3 : Nat) * m) + (1 : Nat) → ∃ w, w ≠ -(w + (1 : FRC.Shell p)) ∧ ∀ (d : FRC.ShellMap.Dir p), FRC.ShellMap.product d = d ↔ d = some w ∨ d = some (-(w + (1 : FRC.Shell p)))) ∧ (∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → ∀ {m : Nat}, p = (4 : Nat) * ((3 : Nat) * m + (1 : Nat)) + (1 : Nat) → ∀ (d : FRC.ShellMap.Dir p), FRC.ShellMap.product d ≠ d) ∧ (∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → (∀ (d : FRC.ShellMap.Dir p), FRC.ShellMap.successor d = d ↔ d = none) ∧ ∀ (x : FRC.Shell p), FRC.ShellMap.iter FRC.ShellMap.successor x.val (some (0 : FRC.Shell p)) = some x) ∧ ∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → ∀ {κ N : Nat}, p = (4 : Nat) * κ + (1 : Nat) → κ ≤ (3 : Nat) * N → (3 : Nat) * N < κ + (3 : Nat) → (2 : Nat) + FRC.ShellMap.inversionCycles p + FRC.ShellMap.productCycles p + (2 : Nat) * N = p + (5 : Nat) :=
+  And.intro @FRC.ShellMap.inversion_fixed_pair (And.intro @FRC.ShellMap.product_fixed_pair (And.intro @FRC.ShellMap.product_fixed_none (And.intro @FRC.ShellMap.successor_cycles (@FRC.ShellMap.genus))))
+/-- p48024 — 48:E2. The map of a prime shell is planar exactly on $5$ and $13$. Rests on E1. -/
+theorem p48024 : ∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → ∀ {κ : Nat}, p = (4 : Nat) * κ + (1 : Nat) → ((2 : Nat) + FRC.ShellMap.inversionCycles p + FRC.ShellMap.productCycles p = p + (3 : Nat) ↔ p = (5 : Nat) ∨ p = (13 : Nat)) :=
+  @FRC.ShellMap.planar_iff
+/-- p48026 — 48:F1. In the extension of a prime shell $z^{\p+1}=z\bar z$. The roots of unity of order $\p+1$ are exactly the elements of norm one. -/
+theorem p48026 : ∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p} {κ : Nat}, FRC.Nat.isPrime p → p = (4 : Nat) * κ + (1 : Nat) → (¬∃ y, y * y = ν) → ∀ (z : FRC.Extension.Ext p ν), z ^ (p + (1 : Nat)) = FRC.Extension.Ext.ofShell z.norm ∧ (z ^ (p + (1 : Nat)) = (1 : FRC.Extension.Ext p ν) ↔ z.norm = (1 : FRC.Shell p)) :=
+  @FRC.ChargeCycle.charge_cycle
+/-- p48027 — 48:F2. An element of norm one that the conjugation fixes is $1$ or $-1$. A map from the base points of a curve to the charge cycle that commutes with the conjugation has no other value. -/
+theorem p48027 : (∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p} {κ : Nat}, FRC.Nat.isPrime p → p = (4 : Nat) * κ + (1 : Nat) → ∀ (z : FRC.Extension.Ext p ν), z.norm = (1 : FRC.Shell p) → z.conj = z → z = (1 : FRC.Extension.Ext p ν) ∨ z = (-1 : FRC.Extension.Ext p ν)) ∧ ∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p} {κ : Nat}, FRC.Nat.isPrime p → p = (4 : Nat) * κ + (1 : Nat) → ∀ {X : Type} (σ : X → X) (f : X → FRC.Extension.Ext p ν), (∀ (x : X), f (σ x) = (f x).conj) → (∀ (x : X), (f x).norm = (1 : FRC.Shell p)) → ∀ {x : X}, σ x = x → f x = (1 : FRC.Extension.Ext p ν) ∨ f x = (-1 : FRC.Extension.Ext p ν) :=
+  And.intro @FRC.ChargeCycle.fixed_on_charge_cycle (@FRC.ChargeCycle.equivariant_value)
+/-- p48036 — 48:F3. On a supersingular curve of a prime shell $\p=4\kap+1$ let $P$ generate the base points, and let $Q$ generate the points that the conjugation inverts. The Weil pairing of $P$ with $Q$ has the order $(\p+1)/2$. On a shell $5$ modulo $12$ the pairing of $R$ with $(\omega x_S,y_S)$ on $y^2=x^3+1$ is symmetric on the base points and has the order $(\p+1)/3$ at $P$, and its kernel is the base points that three copies annul. Rests on A8, A9, F1. -/
+theorem p48036 : (∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p} {E : Type} {κ : Nat}, FRC.Nat.isPrime p → p = (4 : Nat) * κ + (1 : Nat) → (¬∃ y, y * y = ν) → ∀ (G : FRC.PairingOrders.Group E) (e : E → E → FRC.Extension.Ext p ν), (∀ (R : E), e R G.zero = (1 : FRC.Extension.Ext p ν)) → (∀ (R S T : E), e R (G.add S T) = e R S * e R T) → (∀ (S : E), e G.zero S = (1 : FRC.Extension.Ext p ν)) → (∀ (R T S : E), e (G.add R T) S = e R S * e T S) → (∀ (R : E), e R R = (1 : FRC.Extension.Ext p ν)) → (∀ (R : E), (∀ (S : E), e R S = (1 : FRC.Extension.Ext p ν)) → R = G.zero) → (∀ (R : E), G.nsmul (p + (1 : Nat)) R = G.zero) → ∀ (σ : E → E), (∀ (R S : E), σ (G.add R S) = G.add (σ R) (σ S)) → (∀ (R : E), σ (σ R) = R) → (∀ (R S : E), e (σ R) (σ S) = (e R S).conj) → ∀ (P Q : E), (∀ (R : E), σ R = R → ∃ j, R = G.nsmul j P) → G.add Q (σ Q) = G.zero → (∀ (j : Nat), G.nsmul j Q = G.zero → ∃ c, j = (p + (1 : Nat)) * c) → ∀ (k : Nat), e P Q ^ k = (1 : FRC.Extension.Ext p ν) ↔ ∃ c, k = ((2 : Nat) * κ + (1 : Nat)) * c) ∧ (∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p} {E : Type} {κ : Nat}, FRC.Nat.isPrime p → p = (4 : Nat) * κ + (1 : Nat) → (¬∃ y, y * y = ν) → ∀ (u : Nat), (2 : Nat) * κ + (1 : Nat) = (3 : Nat) * u → ∀ (G : FRC.PairingOrders.Group E) (e : E → E → FRC.Extension.Ext p ν), (∀ (R : E), e R G.zero = (1 : FRC.Extension.Ext p ν)) → (∀ (R S T : E), e R (G.add S T) = e R S * e R T) → (∀ (S : E), e G.zero S = (1 : FRC.Extension.Ext p ν)) → (∀ (R T S : E), e (G.add R T) S = e R S * e T S) → (∀ (R : E), e R R = (1 : FRC.Extension.Ext p ν)) → (∀ (R : E), (∀ (S : E), e R S = (1 : FRC.Extension.Ext p ν)) → R = G.zero) → (∀ (R : E), G.nsmul (p + (1 : Nat)) R = G.zero) → ∀ (σ : E → E), (∀ (R S : E), σ (G.add R S) = G.add (σ R) (σ S)) → (∀ (R : E), σ (σ R) = R) → (∀ (R S : E), e (σ R) (σ S) = (e R S).conj) → ∀ (φ : E → E), (∀ (R S : E), φ (G.add R S) = G.add (φ R) (φ S)) → (∀ (R : E), σ (φ R) = φ (φ (σ R))) → (∀ (R S : E), φ R = φ S → R = S) → (∀ (R : E), G.add R (G.add (φ R) (φ (φ R))) = G.zero) → ∀ (P : E), σ P = P → (∀ (R : E), σ R = R → ∃ j, R = G.nsmul j P) → (∀ (j : Nat), G.nsmul j P = G.zero → ∃ c, j = (p + (1 : Nat)) * c) → G.nsmul ((2 : Nat) * κ + (1 : Nat)) P ≠ G.zero → φ (G.nsmul ((2 : Nat) * u) P) = G.nsmul ((2 : Nat) * u) P → ∀ (k : Nat), e P (φ P) ^ k = (1 : FRC.Extension.Ext p ν) ↔ ∃ c, k = (2 : Nat) * u * c) ∧ (∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p} {E : Type} (G : FRC.PairingOrders.Group E) (e : E → E → FRC.Extension.Ext p ν), (∀ (R : E), e R G.zero = (1 : FRC.Extension.Ext p ν)) → (∀ (R S T : E), e R (G.add S T) = e R S * e R T) → (∀ (S : E), e G.zero S = (1 : FRC.Extension.Ext p ν)) → (∀ (R T S : E), e (G.add R T) S = e R S * e T S) → ∀ (φ : E → E), (∀ (R S : E), φ (G.add R S) = G.add (φ R) (φ S)) → ∀ (P : E) (a b : Nat), e (G.nsmul a P) (φ (G.nsmul b P)) = e (G.nsmul b P) (φ (G.nsmul a P))) ∧ ∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p} {E : Type} {κ : Nat}, FRC.Nat.isPrime p → p = (4 : Nat) * κ + (1 : Nat) → (¬∃ y, y * y = ν) → ∀ (u : Nat), (2 : Nat) * κ + (1 : Nat) = (3 : Nat) * u → ∀ (G : FRC.PairingOrders.Group E) (e : E → E → FRC.Extension.Ext p ν), (∀ (R : E), e R G.zero = (1 : FRC.Extension.Ext p ν)) → (∀ (R S T : E), e R (G.add S T) = e R S * e R T) → (∀ (S : E), e G.zero S = (1 : FRC.Extension.Ext p ν)) → (∀ (R T S : E), e (G.add R T) S = e R S * e T S) → (∀ (R : E), e R R = (1 : FRC.Extension.Ext p ν)) → (∀ (R : E), (∀ (S : E), e R S = (1 : FRC.Extension.Ext p ν)) → R = G.zero) → (∀ (R : E), G.nsmul (p + (1 : Nat)) R = G.zero) → ∀ (σ : E → E), (∀ (R S : E), σ (G.add R S) = G.add (σ R) (σ S)) → (∀ (R : E), σ (σ R) = R) → (∀ (R S : E), e (σ R) (σ S) = (e R S).conj) → ∀ (φ : E → E), (∀ (R S : E), φ (G.add R S) = G.add (φ R) (φ S)) → (∀ (R : E), σ (φ R) = φ (φ (σ R))) → (∀ (R S : E), φ R = φ S → R = S) → (∀ (R : E), G.add R (G.add (φ R) (φ (φ R))) = G.zero) → ∀ (P : E), σ P = P → (∀ (R : E), σ R = R → ∃ j, R = G.nsmul j P) → (∀ (j : Nat), G.nsmul j P = G.zero → ∃ c, j = (p + (1 : Nat)) * c) → G.nsmul ((2 : Nat) * κ + (1 : Nat)) P ≠ G.zero → φ (G.nsmul ((2 : Nat) * u) P) = G.nsmul ((2 : Nat) * u) P → ∀ (a : Nat), (∀ (b : Nat), e (G.nsmul a P) (φ (G.nsmul b P)) = (1 : FRC.Extension.Ext p ν)) ↔ G.nsmul (3 : Nat) (G.nsmul a P) = G.zero :=
+  And.intro @FRC.PairingOrders.pairing_order_shell (And.intro @FRC.PairingOrders.distortion_order_shell (And.intro @FRC.PairingOrders.distortion_symmetric_shell (@FRC.PairingOrders.distortion_kernel_shell)))
+-- end keys
+
+end FRC.Ledger
+
+/-! inlined: FrcCore/Monster.lean -/
+
+/-!
+# FrcCore.Monster — 48-monster's paper module (11 December 2026)
+
+The predicate declarations of *Supersingular Invariants and the Law of Counts on a Prime Shell* (48-monster, working
+title), `FRC.Monster.<name>` (named by their rows' declared names, the key in each docstring), one per witnessed row
+with a Lean cell, each the conjunction of the theorems its ledger row cites in the countlaw theme
+(`Theme/CountLaw.lean`: the range of a reduced form, the roots, the divisors, the bound). The declarations are
+generated by `lean/make_predicates.py` from the paper's ledger; the theorems live in the theme file.
+-/
+
+namespace FRC.Monster
+
+-- Ledger predicates of 48-monster (generated by make_predicates.py from docs/48-monster/48-monster-ledger.json; edit the ledger, not this section)
+/-- 48:C1 (p48016) — A reduced form of $\p$ has $3a^2\le4\p$. -/
+theorem range_of_a_form : ∀ {p a r : Nat}, FRC.CountLaw.isForm p a r → (3 : Nat) * a * a ≤ (4 : Nat) * p :=
+  @FRC.Ledger.p48016
+/-- 48:C2 (p48017) — On a prime shell $\p=4\kap+1$ and for $0<a<\p$, the residues $b$ modulo $a$ with $a\mid b^2+\p$ number at most the divisors of $a$. -/
+theorem roots_at_most_divisors : ∀ {p a : Nat}, FRC.Nat.isPrime p → p % (4 : Nat) = (1 : Nat) → (0 : Nat) < a → a < p → FRC.CountLaw.rho p a ≤ FRC.CountLaw.dv a :=
+  @FRC.Ledger.p48017
+/-- 48:C3 (p48018) — For $A<2^L$ the divisors of the numbers $1,\dots,A$ number at most $LA$ in all. -/
+theorem divisor_sum : ∀ {A L : Nat}, A < (2 : Nat) ^ L → FRC.CountLaw.divsum A ≤ L * A :=
+  @FRC.Ledger.p48018
+/-- 48:C4 (p48019) — On a prime shell let $A$ be the largest number with $3A^2\le4\p$. If $A\ge129$, then $3F<\kap$. The condition holds from $\p=12481$ on. Rests on C1, C2, C3. -/
+theorem law_of_counts : ∀ {p κ A : Nat}, FRC.Nat.isPrime p → p = (4 : Nat) * κ + (1 : Nat) → (3 : Nat) * A * A ≤ (4 : Nat) * p → (4 : Nat) * p < (3 : Nat) * (A + (1 : Nat)) * (A + (1 : Nat)) → (129 : Nat) ≤ A → (3 : Nat) * FRC.CountLaw.forms p p < κ :=
+  @FRC.Ledger.p48019
+/-- 48:C5 (p48020) — Census: among the $737$ prime shells below $12481$, $F=2N$ exactly on $5$, $13$, $17$, $29$ and $41$, and $F<2N$ on every other. -/
+theorem census_of_forms : ∀ {p κ N : Nat}, FRC.Nat.isPrime p → p = (4 : Nat) * κ + (1 : Nat) → p < (12481 : Nat) → κ ≤ (3 : Nat) * N → (3 : Nat) * N < κ + (3 : Nat) → FRC.CountLaw.forms p p ≤ (2 : Nat) * N ∧ (FRC.CountLaw.forms p p = (2 : Nat) * N ↔ FRC.CountLaw.five p) :=
+  @FRC.Ledger.p48020
+/-- 48:C6 (p48021) — On a prime shell $F=2N$ exactly on $5$, $13$, $17$, $29$ and $41$. Rests on C4, C5. -/
+theorem five_shells : ∀ {p κ N : Nat}, FRC.Nat.isPrime p → p = (4 : Nat) * κ + (1 : Nat) → κ ≤ (3 : Nat) * N → (3 : Nat) * N < κ + (3 : Nat) → (FRC.CountLaw.forms p p = (2 : Nat) * N ↔ FRC.CountLaw.five p) :=
+  @FRC.Ledger.p48021
+/-- 48:D1 (p48022) — $\Ku\p\equiv-E(-1)\pmod\p$. Kurepa's statement fails at $\p$ exactly when $-1$ is a root of $E$. Rests on A11. -/
+theorem kurepa_event : ∀ {p : Nat} [FRC.Pos p] {κ : Nat}, FRC.Nat.isPrime p → p = (4 : Nat) * κ + (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → FRC.Shell.ofNat (FRC.Kurepa.K p) = -FRC.Kurepa.expS c (-1 : FRC.Shell p) ∧ (FRC.Kurepa.K p % p = (0 : Nat) ↔ FRC.Kurepa.expS c (-1 : FRC.Shell p) = (0 : FRC.Shell p)) :=
+  @FRC.Ledger.p48022
+/-- 48:E1 (p48023) — On a prime shell the inversion fixes two directions, the product fixes two when $3$ divides $\kap$ and none otherwise, and the successor has two cycles. The genus of the map is $N-1$. -/
+theorem genus_of_the_map : (∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → ∀ {κ : Nat}, p = (4 : Nat) * κ + (1 : Nat) → ∃ i, i ≠ -i ∧ ∀ (d : FRC.ShellMap.Dir p), FRC.ShellMap.inversion d = d ↔ d = some i ∨ d = some (-i)) ∧ (∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → ∀ {m : Nat}, p = (4 : Nat) * ((3 : Nat) * m) + (1 : Nat) → ∃ w, w ≠ -(w + (1 : FRC.Shell p)) ∧ ∀ (d : FRC.ShellMap.Dir p), FRC.ShellMap.product d = d ↔ d = some w ∨ d = some (-(w + (1 : FRC.Shell p)))) ∧ (∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → ∀ {m : Nat}, p = (4 : Nat) * ((3 : Nat) * m + (1 : Nat)) + (1 : Nat) → ∀ (d : FRC.ShellMap.Dir p), FRC.ShellMap.product d ≠ d) ∧ (∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → (∀ (d : FRC.ShellMap.Dir p), FRC.ShellMap.successor d = d ↔ d = none) ∧ ∀ (x : FRC.Shell p), FRC.ShellMap.iter FRC.ShellMap.successor x.val (some (0 : FRC.Shell p)) = some x) ∧ ∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → ∀ {κ N : Nat}, p = (4 : Nat) * κ + (1 : Nat) → κ ≤ (3 : Nat) * N → (3 : Nat) * N < κ + (3 : Nat) → (2 : Nat) + FRC.ShellMap.inversionCycles p + FRC.ShellMap.productCycles p + (2 : Nat) * N = p + (5 : Nat) :=
+  @FRC.Ledger.p48023
+/-- 48:E2 (p48024) — The map of a prime shell is planar exactly on $5$ and $13$. Rests on E1. -/
+theorem planar_shells : ∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → ∀ {κ : Nat}, p = (4 : Nat) * κ + (1 : Nat) → ((2 : Nat) + FRC.ShellMap.inversionCycles p + FRC.ShellMap.productCycles p = p + (3 : Nat) ↔ p = (5 : Nat) ∨ p = (13 : Nat)) :=
+  @FRC.Ledger.p48024
+/-- 48:F1 (p48026) — In the extension of a prime shell $z^{\p+1}=z\bar z$. The roots of unity of order $\p+1$ are exactly the elements of norm one. -/
+theorem charge_cycle_roots : ∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p} {κ : Nat}, FRC.Nat.isPrime p → p = (4 : Nat) * κ + (1 : Nat) → (¬∃ y, y * y = ν) → ∀ (z : FRC.Extension.Ext p ν), z ^ (p + (1 : Nat)) = FRC.Extension.Ext.ofShell z.norm ∧ (z ^ (p + (1 : Nat)) = (1 : FRC.Extension.Ext p ν) ↔ z.norm = (1 : FRC.Shell p)) :=
+  @FRC.Ledger.p48026
+set_option linter.defProp false in
+/-- 48:F2 (p48027) — An element of norm one that the conjugation fixes is $1$ or $-1$. A map from the base points of a curve to the charge cycle that commutes with the conjugation has no other value. -/
+def no_map_from_base_points := @FRC.Ledger.p48027
+set_option linter.defProp false in
+/-- 48:F3 (p48036) — On a supersingular curve of a prime shell $\p=4\kap+1$ let $P$ generate the base points, and let $Q$ generate the points that the conjugation inverts. The Weil pairing of $P$ with $Q$ has the order $(\p+1)/2$. On a shell $5$ modulo $12$ the pairing of $R$ with $(\omega x_S,y_S)$ on $y^2=x^3+1$ is symmetric on the base points and has the order $(\p+1)/3$ at $P$, and its kernel is the base points that three copies annul. Rests on A8, A9, F1. -/
+def pairing_orders := @FRC.Ledger.p48036
+-- end ledger predicates
+
+end FRC.Monster
+
 /-! inlined: FrcCore/Keys/Super.lean -/
 
 /-!
@@ -52841,7 +64526,7 @@ theorem finitude : And (∀ {U : Type} (R : Nat) [FRC.Pos R] (ρ : U → Nat), (
 /-- 00:A3 (p00003) — \textbf{Completeness of the totality}: whatever exists is registered within --- the registration of any totality is onto its registered Universe (A8) --- so no outside (A8), no host (A1). Unique: two totalities each registered whole within the other have one count (5:C2 both ways), one count one Carrier (A6). No proper closed substructure (A10). Observers are parts within (A4). -/
 theorem completeness_of_totality : (∀ {U : Type} (ρ : U → Nat) (a : FRC.Foundation.Registered ρ), ∃ u, FRC.Foundation.register ρ u = a) ∧ ∀ (m n : Nat) [FRC.Pos m] [FRC.Pos n] (f : FRC.Shell m → FRC.Shell n), (∀ (x y : FRC.Shell m), f x = f y → x = y) → ∀ (g : FRC.Shell n → FRC.Shell m), (∀ (x y : FRC.Shell n), g x = g y → x = y) → m = n :=
   @FRC.Ledger.p00003
-/-- 00:A4 (p00197) — \textbf{Incompleteness of observation}: every observation is a registration by an embedded part (C4, A13) of cardinality $\p<\sqrt\Om$ (A6, B8): every reading identifies two members (25:D1, 5:C2) --- an incomplete projection, complete only at the whole count. No frame sees more: one translation carries each member to each, one affine map each frame to each (A6, 1:C2). Horizon: Z1, Z9. -/
+/-- 00:A4 (p00197) — \textbf{Incompleteness of observation}: every observation is a registration by an embedded part (C4, A13) of cardinality $\p<\sqrt\Om$ (A6, B8): every reading identifies two states (25:D1, 5:C2) --- an incomplete projection, complete only at the whole count. No frame sees more: one translation carries each state to each, one affine map each frame to each (A6, 1:C2). Horizon: Z1, Z9. -/
 theorem incompleteness_of_observation : (∀ {Ω o : Nat} [FRC.Pos Ω], o < Ω → ∀ (ρ : FRC.Shell Ω → Nat), (∀ (x : FRC.Shell Ω), ρ x < o) → ∃ x y, x ≠ y ∧ ρ x = ρ y) ∧ (∀ {Ω o : Nat} [FRC.Pos Ω] (ρ : FRC.Shell Ω → Nat), (∀ (x : FRC.Shell Ω), ρ x < o) → (∀ (x y : FRC.Shell Ω), ρ x = ρ y → x = y) → Ω ≤ o) ∧ ∀ {Ω : Nat} [FRC.Pos Ω] (x y : FRC.Shell Ω), ∃ t, x + t = y ∧ ∀ (t' : FRC.Shell Ω), x + t' = y → t' = t :=
   @FRC.Ledger.p00197
 /-- 00:A5 (p00188) — Counting closes by return: the successor $C_q:x\mapsto x{+}1\ (\mathrm{mod}\ q)$ on $q\ge2$ points is one $q$-cycle with no fixed point, so iteration is bounded and cyclic; its interpretation is A2's. -/
@@ -52856,10 +64541,16 @@ theorem quarter_turn_criterion : ∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p �
 /-- 00:A12 (p00164) — \textbf{Every prime carries a frame}: every prime field $\F_\p$ of the totality has a primitive root, so a drive $\gen$ with $\langle\gen\rangle=\F_\p^{\times}$ exists (the formal shadow of C1). -/
 theorem prime_carries_frame : ∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → ∃ g, (g ^ (p - (1 : Nat)) = (1 : FRC.Shell p) ∧ ∀ (l : Nat), l < p - (1 : Nat) → (0 : Nat) < l → g ^ l ≠ (1 : FRC.Shell p)) ∧ ∀ (v : Nat), v < p → (0 : Nat) < v → ∃ m, m < p - (1 : Nat) ∧ (g ^ m).val = v :=
   @FRC.Ledger.p00164
+/-- 00:A14 (p00216) — \textbf{Completeness on walks}: a count $N\ge2$ is prime iff the walk $x\mapsto x+k!$ is a single cycle on $N$ states for every $k<N$; on a prime $N$ the walk with step $\sum_{k<N}k!$ is a single cycle iff $N$ does not divide that sum --- the formal shadow of A3 for walks, beside A10 (24:C6). -/
+theorem completeness_on_walks : (∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Nat.isPrime N ↔ ∀ (k : Nat), k < N → ∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.fact k % N ≠ (0 : Nat))) ∧ ∀ {N : Nat}, FRC.Nat.isPrime N → ((∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.K N % N ≠ (0 : Nat)) ↔ FRC.Kurepa.K N % N ≠ (0 : Nat)) :=
+  @FRC.Ledger.p00216
+/-- 00:A16 (p24065) — \textbf{Prime residues are prime cardinalities}: for $n\ge1$ and $N>n^2$ the bounded sentence ``$n$ is prime'' holds in the arithmetic frame of $N$ states (5:B6) iff a system of $n$ states has prime cardinality (A15). So a small of a Subject's window is a prime residue (B21) iff it is a prime cardinality (24:G7). -/
+theorem prime_residue_is_prime_cardinality : ∀ (N : Nat) (env : Nat → Nat), (1 : Nat) ≤ env (0 : Nat) → env (0 : Nat) * env (0 : Nat) < N → (FRC.Logic.evalF? N env (FRC.Logic.prime (0 : Nat)) = true ↔ FRC.Nat.isPrime (env (0 : Nat))) :=
+  @FRC.Ledger.p24065
 /-- 00:B5 (p00015) — \textbf{The substrate residue}: the quarter-turn ($4\mid\Om-1$, B3) and the triality centre ($3\mid\Om+1$, B4) jointly hold iff $\Om\equiv5\pmod{12}$. Both are relations certified through the namings, never properties of an integer: $Q_4$ by the quantum naming (D4), the triality centre by the strong naming (D6). The inference runs structure $\to$ congruence (A3); a laboratory pattern instantiates the residue or does not (10:E9). -/
 theorem substrate_residue : (∀ (Ω : Nat), (4 : Nat) ∣ Ω - (1 : Nat) ∧ (3 : Nat) ∣ Ω + (1 : Nat) ↔ Ω % (12 : Nat) = (5 : Nat)) ∧ ∀ {Ω : Nat} [FRC.Pos Ω], FRC.Nat.isPrime Ω → (3 : Nat) < Ω → (((∃ ħ, ħ * ħ = (-1 : FRC.Shell Ω)) ∧ ¬∃ ω, ω * ω + ω + (1 : FRC.Shell Ω) = (0 : FRC.Shell Ω)) ↔ Ω % (12 : Nat) = (5 : Nat)) :=
   @FRC.Ledger.p00015
-/-- 00:B7 (p00165) — \textbf{Physical constants are definite Carrier residues}: the register $\{\dS,\Om,c,\hbar,G,k_B\}$ is generator-free in $\dS$ alone --- $G=2\dS=-c^2$, $c^2=2^{-1}$ (C8, D7), $\hbar^2=-1$, $k_B^2=-2$, $|k_B|=\hbar/c$; the defining congruences are the observer's complete certificates, $G$ exact, the rest up to sign (B10); $h:=-\hbar$ is the root-pair partner of $\hbar$ (B3, D7). No Subject counterpart of $G$ or $\hbar$; no fifth constant (C1). -/
+/-- 00:B7 (p00165) — \textbf{Physical constants are definite Carrier states}: the register $\{\dS,\Om,c,\hbar,G,k_B\}$ is generator-free in $\dS$ alone --- $G=2\dS=-c^2$, $c^2=2^{-1}$ (C8, D7), $\hbar^2=-1$, $k_B^2=-2$, $|k_B|=\hbar/c$; the defining congruences are the observer's complete certificates, $G$ exact, the rest up to sign (B10); $h:=-\hbar$ is the root-pair partner of $\hbar$ (B3, D7). No Subject counterpart of $G$ or $\hbar$; no fifth constant (C1). -/
 theorem carrier_register : ∀ {Ω : Nat} [FRC.Pos Ω] (S : Nat), FRC.Nat.isPrime Ω → Ω = (4 : Nat) * S + (1 : Nat) → (2 : FRC.Shell Ω) * FRC.Carrier.csq Ω S = (1 : FRC.Shell Ω) ∧ FRC.Carrier.grav Ω S = -FRC.Carrier.csq Ω S ∧ (2 : FRC.Shell Ω) * FRC.Carrier.grav Ω S = (-1 : FRC.Shell Ω) ∧ (∀ (x : FRC.Shell Ω), (2 : FRC.Shell Ω) * x = (-1 : FRC.Shell Ω) → x = FRC.Carrier.grav Ω S) ∧ (∃ ħ, ħ * ħ = (-1 : FRC.Shell Ω)) ∧ ((∃ c, c * c = FRC.Carrier.csq Ω S) ↔ S % (2 : Nat) = (0 : Nat)) ∧ (∀ (c ħ k : FRC.Shell Ω), c * c = FRC.Carrier.csq Ω S → ħ * ħ = (-1 : FRC.Shell Ω) → k * c = -ħ → k * k = (-2 : FRC.Shell Ω)) ∧ (∀ (x y : FRC.Shell Ω), x * x = y * y → x = y ∨ x = -y) ∧ ∀ (ħ : FRC.Shell Ω), ħ * ħ = (-1 : FRC.Shell Ω) → -ħ * -ħ = (-1 : FRC.Shell Ω) ∧ -ħ ≠ ħ :=
   @FRC.Ledger.p00165
 /-- 00:B8 (p00166) — \textbf{The window ladder}: a nested Subject, $\p^2<\Om$, has its own horizon below the Carrier's quarter-root, $\sqrt\p<\Om^{1/4}$, and its shell below the coherence horizon, $\p<\Om^{1/2}$; the saturating Subject ($\p^2\to\Om$) locks the ladder $\mathrm{small}<\Om^{1/4}<\p\text{-hard}<\Om^{1/2}<\Om\text{-hard}<\Om$, one square-root horizon per embedding (the bands: B12). Lab-verified ($\Om=2{,}408{,}561$). -/

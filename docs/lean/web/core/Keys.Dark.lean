@@ -2483,6 +2483,36 @@ theorem norm_pow (z : Ext p ν) : ∀ n : Nat, norm (z ^ n) = norm z ^ n
 
 end Ext
 
+/-! ## Sums, products and powers (moved from `Theme/Extension.lean`, 11 December 2026; frame-free) -/
+
+variable {ν : Shell p}
+
+theorem ext_add_comm (z z' : Ext p ν) : z + z' = z' + z :=
+  Ext.ext (Shell.add_comm z.re z'.re) (Shell.add_comm z.im z'.im)
+
+theorem ext_mul_add (u a b : Ext p ν) : u * (a + b) = u * a + u * b :=
+  Ext.ext (Shell.Frame.RE.sound (Shell.Frame.look [ν, u.re, u.im, a.re, a.im, b.re, b.im])
+      (.add (.mul (.var 1) (.add (.var 3) (.var 5))) (.mul (.var 0) (.mul (.var 2) (.add (.var 4) (.var 6)))))
+      (.add (.add (.mul (.var 1) (.var 3)) (.mul (.var 0) (.mul (.var 2) (.var 4)))) (.add (.mul (.var 1) (.var 5)) (.mul (.var 0) (.mul (.var 2) (.var 6)))))
+      (by decide +kernel))
+    (Shell.Frame.RE.sound (Shell.Frame.look [ν, u.re, u.im, a.re, a.im, b.re, b.im])
+      (.add (.mul (.var 1) (.add (.var 4) (.var 6))) (.mul (.var 2) (.add (.var 3) (.var 5))))
+      (.add (.add (.mul (.var 1) (.var 4)) (.mul (.var 2) (.var 3))) (.add (.mul (.var 1) (.var 6)) (.mul (.var 2) (.var 5))))
+      (by decide +kernel))
+
+theorem ext_mul_pow (z z' : Ext p ν) : ∀ n : Nat, (z * z') ^ n = z ^ n * z' ^ n
+  | 0 => (Ext.mul_one 1).symm
+  | n + 1 => by
+    show (z * z') ^ n * (z * z') = z ^ n * z * (z' ^ n * z')
+    rw [ext_mul_pow z z' n, Ext.mul_assoc, ← Ext.mul_assoc (z' ^ n), Ext.mul_comm (z' ^ n) z, Ext.mul_assoc (z ^ n),
+      Ext.mul_assoc z]
+
+theorem ext_ofShell_pow (c : Shell p) : ∀ n : Nat, (Ext.ofShell c : Ext p ν) ^ n = Ext.ofShell (c ^ n)
+  | 0 => rfl
+  | n + 1 => by
+    show (Ext.ofShell c : Ext p ν) ^ n * Ext.ofShell c = Ext.ofShell (c ^ n * c)
+    rw [ext_ofShell_pow c n, Ext.ofShell_mul]
+
 end FRC.Extension
 
 /-! inlined: FrcCore/Theme/Symbol.lean -/
