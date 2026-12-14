@@ -4,6 +4,7 @@ census (src = 1, one 10 m pixel per 0.2-degree node, WorldCover label fetched po
 Nodes without a WorldCover label (-1) are dropped. Also reports the agreement of the earlier kNN pseudo-labels
 with the fetched labels. Output: nodes_dev_labelled.npz (X, y, lon, lat, src)."""
 import numpy as np, os
+from design import merge_labels   # D37-a: mangroves (95) merged into herbaceous wetland (90)
 t = np.load('sample_tiles.npz', allow_pickle=True)
 if os.path.exists('census_02.npz'):
     c = np.load('census_02.npz')
@@ -23,7 +24,7 @@ try:
 except FileNotFoundError:
     pass
 X = np.concatenate([t['X'].astype(np.float32), c['X'][keep].astype(np.float32)])
-y = np.concatenate([t['y'].astype(int), lab[keep].astype(int)])
+y = merge_labels(np.concatenate([t['y'].astype(int), lab[keep].astype(int)]))
 lon = np.concatenate([t['lon'], c['lon'][keep]]); lat = np.concatenate([t['lat'], c['lat'][keep]])
 src = np.concatenate([np.zeros(len(t['y']), int), np.ones(int(keep.sum()), int)])
 np.savez('nodes_dev_labelled.npz', X=X, y=y, lon=lon, lat=lat, src=src)

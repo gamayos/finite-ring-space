@@ -1,13 +1,14 @@
-"""d4_sectors.py -- decision D4 on development data: fixed sector counts B in {6,8,12,16,24} against
+"""d4_sectors.py -- decision D4 on development data: fixed sector counts B in {6,8,10,12,16,24} (ten added under D-9, 11 December 2026) against
 density-minimum boundaries, by prefix purity (exact and within one sector), cross-continent coherence of the
 sector -> |lat| reading, populated sectors, and sector width in collision radii. Chart-grade [approx], (dev)."""
 import numpy as np, math
 from sklearn.decomposition import PCA
 from sklearn.neighbors import KNeighborsClassifier, NearestNeighbors
 THETA = 0.021
-names = {10:'tree',20:'shrub',30:'grass',40:'crop',50:'built',60:'bare',70:'snow',80:'water',90:'wetland',95:'mangrove',100:'moss'}
-d = np.load('sample_tiles.npz'); Xt = d['X'] / np.linalg.norm(d['X'], axis=1, keepdims=True); yt = d['y']; lont = d['lon']; latt = d['lat']
-c = np.load('census_02.npz'); Xc = c['X'] / np.linalg.norm(c['X'], axis=1, keepdims=True); lonc = c['lon']; latc = c['lat']
+from design import merge_labels, load_census_02, NAMES   # D37-a (11 December 2026): ten classes, the census from its banked halves
+names = NAMES
+d = np.load('sample_tiles.npz'); Xt = d['X'] / np.linalg.norm(d['X'], axis=1, keepdims=True); yt = merge_labels(d['y']); lont = d['lon']; latt = d['lat']
+c = load_census_02(); Xc = c['X'] / np.linalg.norm(c['X'], axis=1, keepdims=True); lonc = c['lon']; latc = c['lat']
 yc = KNeighborsClassifier(n_neighbors=10).fit(Xt, yt).predict(Xc)
 X = np.vstack([Xt, Xc]); y = np.concatenate([yt, yc]); lon = np.concatenate([lont, lonc]); lat = np.concatenate([latt, latc]); src = np.concatenate([np.zeros(len(Xt), int), np.ones(len(Xc), int)])
 n = len(X); rs = np.random.RandomState(13)
@@ -54,7 +55,7 @@ def evaluate(L2, B_of):
         if len(rA) >= 3: coh.append((np.corrcoef(rA, rO)[0, 1], np.mean(np.abs(np.array(rA) - np.array(rO))), len(rA)))
     return exact, adj, coh
 print('rule                 | purity exact / within one | coherence tree, grass, bare (r, |dlat|, sectors on both continents) | populated sectors (tree/grass/crop/bare/water) | sector width in collision radii (tree)')
-for B in (6, 8, 12, 16, 24):
+for B in (6, 8, 10, 12, 16, 24):
     L2 = np.full(n, -1); B_of = {}
     for cls, (mu, p) in frames.items():
         m = y == cls; L2[m] = sectors_fixed(th[m], B); B_of[cls] = B

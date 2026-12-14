@@ -1,0 +1,282 @@
+{
+ "F1": {
+  "pixels": 602112,
+  "bytes_per_pixel_raw": {
+   "embedding_float32": 256,
+   "class_uint16": 2,
+   "word_uint32": 4
+  },
+  "bytes_per_pixel_zlib": {
+   "embedding_float32": 192.894,
+   "class_uint16": 0.368,
+   "word_uint32": 1.227
+  },
+  "query_seconds": {
+   "prefix_depth1": 0.00033389249998094783,
+   "prefix_depth2": 0.0003152820000025258,
+   "prefix_depth3": 0.00031272949999561206,
+   "prefix_depth4": 0.00031307200001151614,
+   "cosine_scan": 0.011809166500029278
+  },
+  "query_seconds_per_million": {
+   "prefix_depth1": 0.0005545355348854496,
+   "prefix_depth2": 0.0005236268335501133,
+   "prefix_depth3": 0.0005193875890126954,
+   "prefix_depth4": 0.0005199564200871535,
+   "cosine_scan": 0.01961290673500823
+  }
+ },
+ "F7": {
+  "Poland": {
+   "100m": {
+    "blocks": 1936,
+    "block_pixels": 10,
+    "classes": 188,
+    "depth1": {
+     "agree": 0.9648760330578512,
+     "majority_share_median": 0.93
+    },
+    "depth2": {
+     "agree": 0.8171487603305785,
+     "majority_share_median": 0.66
+    }
+   },
+   "1km": {
+    "blocks": 16,
+    "block_pixels": 112,
+    "classes": 11,
+    "depth1": {
+     "agree": 0.9375,
+     "majority_share_median": 0.6832350127551021
+    },
+    "depth2": {
+     "agree": 0.4375,
+     "majority_share_median": 0.3488520408163265
+    }
+   },
+   "10m": {
+    "classes": 515
+   }
+  },
+  "Central Valley": {
+   "100m": {
+    "blocks": 1936,
+    "block_pixels": 10,
+    "classes": 117,
+    "depth1": {
+     "agree": 0.9478305785123967,
+     "majority_share_median": 1.0
+    },
+    "depth2": {
+     "agree": 0.878099173553719,
+     "majority_share_median": 0.9
+    }
+   },
+   "1km": {
+    "blocks": 16,
+    "block_pixels": 112,
+    "classes": 12,
+    "depth1": {
+     "agree": 0.75,
+     "majority_share_median": 0.6538982780612245
+    },
+    "depth2": {
+     "agree": 0.375,
+     "majority_share_median": 0.498405612244898
+    }
+   },
+   "10m": {
+    "classes": 242
+   }
+  },
+  "Mato Grosso": {
+   "100m": {
+    "blocks": 1936,
+    "block_pixels": 10,
+    "classes": 174,
+    "depth1": {
+     "agree": 0.9664256198347108,
+     "majority_share_median": 1.0
+    },
+    "depth2": {
+     "agree": 0.9457644628099173,
+     "majority_share_median": 0.92
+    }
+   },
+   "1km": {
+    "blocks": 16,
+    "block_pixels": 112,
+    "classes": 14,
+    "depth1": {
+     "agree": 0.625,
+     "majority_share_median": 0.619140625
+    },
+    "depth2": {
+     "agree": 0.75,
+     "majority_share_median": 0.5141501913265306
+    }
+   },
+   "10m": {
+    "classes": 509
+   }
+  }
+ },
+ "F4": {
+  "mato_grosso_2023": {
+   "region": "Mato Grosso",
+   "loss_year": 2023,
+   "pixels": 65536,
+   "lost": 5217,
+   "never_lost": 38940,
+   "change_depth_le2_lost": 0.751964730688135,
+   "change_depth_le2_never": 0.34617360041088857,
+   "ratio": 2.172218591468544,
+   "any_change_lost": 0.9994249568717654,
+   "any_change_never": 0.9815870570107859,
+   "first_digit_change_lost": 0.5409239026260303,
+   "first_digit_change_never": 0.037801746276322545,
+   "depth_hist_lost": [
+    3,
+    2822,
+    1101,
+    809,
+    264,
+    156,
+    40,
+    7,
+    15
+   ],
+   "depth_hist_never": [
+    717,
+    1472,
+    12008,
+    9896,
+    5054,
+    5130,
+    2437,
+    1558,
+    668
+   ],
+   "other_transition": {
+    "change_depth_le2_lost": 0.38623730113091814
+   }
+  },
+  "mato_grosso_2024": {
+   "region": "Mato Grosso",
+   "loss_year": 2024,
+   "pixels": 65536,
+   "lost": 30636,
+   "never_lost": 20362,
+   "change_depth_le2_lost": 0.5872176524350438,
+   "change_depth_le2_never": 0.8730478342009625,
+   "ratio": 0.6726065049717254,
+   "any_change_lost": 0.9999673586630108,
+   "any_change_never": 0.9952362243394558,
+   "first_digit_change_lost": 0.5405405405405406,
+   "first_digit_change_never": 0.8200569688635694,
+   "depth_hist_lost": [
+    1,
+    16560,
+    1430,
+    9207,
+    2636,
+    544,
+    177,
+    52,
+    29
+   ],
+   "depth_hist_never": [
+    97,
+    16698,
+    1079,
+    491,
+    665,
+    560,
+    359,
+    306,
+    107
+   ],
+   "other_transition": {
+    "change_depth_le2_lost": 0.5675675675675675
+   }
+  },
+  "poland_2023": {
+   "region": "Poland",
+   "loss_year": 2023,
+   "pixels": 65536,
+   "lost": 1647,
+   "never_lost": 58723,
+   "change_depth_le2_lost": 0.9975713418336369,
+   "change_depth_le2_never": 0.2698601910665327,
+   "ratio": 3.6966228249193325,
+   "any_change_lost": 0.9993928354584092,
+   "any_change_never": 0.9489637790984793,
+   "first_digit_change_lost": 0.9653916211293261,
+   "first_digit_change_never": 0.20390647616777072,
+   "depth_hist_lost": [
+    1,
+    1590,
+    53,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "depth_hist_never": [
+    2997,
+    11974,
+    3873,
+    12253,
+    10610,
+    7328,
+    4636,
+    3626,
+    1426
+   ],
+   "other_transition": {
+    "change_depth_le2_lost": 0.6690953248330298
+   }
+  },
+  "central_valley_2023": {
+   "region": "Central Valley",
+   "loss_year": 2023,
+   "pixels": 65536,
+   "lost": 4350,
+   "never_lost": 27667,
+   "change_depth_le2_lost": 0.11218390804597701,
+   "change_depth_le2_never": 0.2948639173022012,
+   "ratio": 0.3804599391895129,
+   "any_change_lost": 0.9342528735632184,
+   "any_change_never": 0.9623739473018398,
+   "first_digit_change_lost": 0.051264367816091956,
+   "first_digit_change_never": 0.1195648245201865,
+   "depth_hist_lost": [
+    286,
+    223,
+    265,
+    1578,
+    918,
+    140,
+    623,
+    46,
+    271
+   ],
+   "depth_hist_never": [
+    1041,
+    3308,
+    4850,
+    7622,
+    6827,
+    748,
+    2130,
+    545,
+    596
+   ],
+   "other_transition": {
+    "change_depth_le2_lost": 0.25678160919540227
+   }
+  }
+ }
+}

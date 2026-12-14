@@ -13,8 +13,9 @@ import numpy as np, math, json, sys, os
 from sklearn.decomposition import PCA
 from sklearn.cluster import KMeans
 
-SEED = 13; THETA = 0.021; B2 = 12; B3 = 12; K_TAIL = 32; MIN_TRAIN = 400; MIN_SECTOR = 40; EXCESS_RING = 0.30
-names = {10:'tree',20:'shrub',30:'grass',40:'crop',50:'built',60:'bare',70:'snow',80:'water',90:'wetland',95:'mangrove',100:'moss'}
+from design import B2, B3, K_TAIL, NAMES   # D37-a (11 December 2026): the decimal register; B2 = B3 = 12, K_TAIL = 32 before it (D4)
+SEED = 13; THETA = 0.021; MIN_TRAIN = 400; MIN_SECTOR = 40; EXCESS_RING = 0.30
+names = dict(NAMES)
 THRESH_CLASSES = (10, 30, 60, 80)          # M1: tree, grass, bare, water carry thresholds; M2: tree, grass, bare, crop
 M2_CLASSES = (10, 30, 60, 40)
 

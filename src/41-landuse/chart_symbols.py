@@ -7,7 +7,8 @@ from sklearn.cluster import KMeans
 from sklearn.neighbors import NearestNeighbors
 from scipy.sparse.linalg import eigsh
 SEED=13
-d=np.load('sample_tiles.npz'); X=d['X']; y=d['y']; X/=np.linalg.norm(X,axis=1,keepdims=True); n=len(X)
+from design import merge_labels, load_census_02, NAMES   # D37-a (11 December 2026): ten classes, the census from its banked halves
+d=np.load('sample_tiles.npz'); X=d['X']; y=merge_labels(d['y']); X/=np.linalg.norm(X,axis=1,keepdims=True); n=len(X)
 itr,ite=train_test_split(np.arange(n),test_size=0.3,random_state=SEED,stratify=y)
 rs=np.random.RandomState(SEED); idx=rs.choice(n,4000,replace=False)
 S=X[idx]@X[idx].T; iu=np.triu_indices(len(idx),1); cosv=S[iu]; labsame=(y[idx][:,None]==y[idx][None,:])[iu]

@@ -1,0 +1,47 @@
+class 7 mod 8: monomials 132, shells used 178 (largest 6719), fresh shells 50; Mordell or Chowla holds on all
+basis check: 133 reduced vectors, all in the lattice: True; determinant equal to 2^40 times the product of the shells used: True; last coordinate 0 on 132 of them
+relations found: 42
+   -1*V*V -1*u*U*V +1*u*V*L -1*u*V*E
+   -1*U*E +1*L*E -1*E*E -1*u*V*E
+   -1*U*U +1*U*L -1*U*E -1*u*U*V
+   +1*U*L -1*L*L +1*L*E +1*u*V*L
+   +1*U*W1 -1*L*W1 +1*E*W1 +1*u*V*W1
+   +1*U -1*L +1*E +1*u*V
+   +1*V +1*u*U -1*u*L +1*u*E
+   +1*U*V -1*V*L +1*V*E +1*u*V*V
+   +1*U*hm -1*L*hm +1*E*hm +1*u*V*hm
+   +1*U*W2 -1*L*W2 +1*E*W2 +1*u*V*W2
+   +1*U*bq -1*L*bq +1*E*bq +1*u*V*bq
+   -1*U*bq +1*L*bq +1*E*hm +1*E*bq -1*u*V*bq
+   -1*U*hm -1*U*bq -1*L*bq +1*E*bq +1*u*V*bq
+   +1*U*bq -1*L*bq +1*E*bq -1*u*V*hm -1*u*V*bq
+   +1*V*E +1*u*U*E -1*u*L*E +1*u*E*E
+   +1*V*A +1*u*U*A -1*u*A*L +1*u*A*E
+   +1*V*W2 +1*u*U*W2 -1*u*L*W2 +1*u*E*W2
+   +1*V*hm +1*u*U*hm -1*u*L*hm +1*u*E*hm
+   +1*V*bq +1*u*U*bq -1*u*L*bq +1*u*E*bq
+   -1*V*hm -1*V*bq +1*u*U*bq -1*u*L*bq +1*u*E*bq
+   -1*V*bq +1*u*U*hm +1*u*U*bq +1*u*L*bq -1*u*E*bq
+   +1*V*bq +1*u*U*bq -1*u*L*bq -1*u*E*hm -1*u*E*bq
+   +1*U*V +1*u*U*U -1*u*U*L +1*u*U*E
+   +1*V*L +1*u*U*L -1*u*L*L +1*u*L*E
+   +1*U*A -1*A*L +1*A*E +1*u*V*A
+   +1*V*W3 +1*u*U*W3 -1*u*L*W3 +1*u*E*W3
+   +1*V*W1 +1*u*U*W1 -1*u*L*W1 +1*u*E*W1
+   +1*U*W3 -1*L*W3 +1*E*W3 +1*u*V*W3
+   -1*A*hm -2*A*bq
+   -1*W3*hm -2*W3*bq
+   -1*hm*bq -2*bq*bq
+   +1*hm*hm +2*hm*bq
+   +1*u*hm +2*u*bq
+   -1*u*A*hm -2*u*A*bq
+   +1*W1*hm +2*W1*bq
+   -1*hm -2*bq
+   -1*W2*hm -2*W2*bq
+   -1*u*W3*hm -2*u*W3*bq
+   -1*u*W1*hm -2*u*W1*bq
+   -1*u*hm*bq -2*u*bq*bq
+   +1*u*hm*hm +2*u*hm*bq
+   +1*u*W2*hm +2*u*W2*bq
+certificate: least squared Gram-Schmidt norm beyond the relations = 1.253e+12; so no further combination of Euclidean norm below 1119464 vanishes on the shells used
+least squared Gram-Schmidt norm beyond the relations, integer part: 1253201144089; least Euclidean norm of a reduced vector beyond the relations, squared: 980090841507776

@@ -2,7 +2,7 @@ import FrcCore.Theme.Logic
 import FrcCore.Theme.KurepaStep
 
 /-!
-# FrcCore.Theme.KurepaFrame — Kurepa's statement as a bounded sentence (24-kurepa)
+# FrcCore.Theme.KurepaFrame — Kurepa's condition as a bounded sentence (24-kurepa)
 
 For a cardinality `ℓ = m + 1 ≥ 2`, `sentenceAt m` is a sentence of the `Δ₀` language of 5:B6 (`FRC.Logic.Form`):
 "the walk of `ℓ` steps `f ↦ (n + 1) f`, `s ↦ s + f` on the residues below `ℓ`, from `f = 1`, `s = 0`, does not end
@@ -121,7 +121,7 @@ def walkF (m : Nat) : Nat → Nat → Form
   | r + 1, n => Form.ball (num m) (Form.ball Term.one (Form.ball (num m) (Form.ball (num m)
       (Form.neg (Form.conj (stepCond m n) (Form.neg (walkF m r (n + 1))))))))
 
-/-- Kurepa's statement on the cardinality `ℓ = m + 1`, as a closed `Δ₀` sentence: from `f = 1`, `s = 0`, the walk
+/-- Kurepa's condition at the cardinality `ℓ = m + 1`, as a closed `Δ₀` sentence: from `f = 1`, `s = 0`, the walk
 of `ℓ` steps does not end at `s = 0`. -/
 def sentenceAt (m : Nat) : Form :=
   Form.ball Term.one (Form.ball Term.zero

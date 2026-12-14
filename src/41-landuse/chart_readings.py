@@ -23,11 +23,12 @@ from scipy.sparse.linalg import eigsh
 
 SEED = 13
 d = np.load(sys.argv[1] if len(sys.argv) > 1 else 'sample_tiles.npz', allow_pickle=True)
-X = d['X']; y = d['y']; tile = d['tile']
+from design import merge_labels, load_census_02, NAMES   # D37-a (11 December 2026): ten classes, the census from its banked halves
+X = d['X']; y = merge_labels(d['y']); tile = d['tile']
 X = X / np.linalg.norm(X, axis=1, keepdims=True)
 n = len(X)
 classes, counts = np.unique(y, return_counts=True)
-names = {10:'tree',20:'shrub',30:'grass',40:'crop',50:'built',60:'bare',70:'snow',80:'water',90:'wetland',95:'mangrove',100:'moss'}
+names = NAMES
 print(f'n = {n}, classes: ' + ', '.join(f'{names[c]}:{k}' for c, k in zip(classes, counts)))
 Hy = -sum((k/n)*math.log2(k/n) for k in counts)
 print(f'label entropy H(y) = {Hy:.3f} bits; majority-class rate = {counts.max()/n:.3f}')

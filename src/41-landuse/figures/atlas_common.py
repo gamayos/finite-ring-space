@@ -1,5 +1,5 @@
 """atlas_common.py -- the one colour system of the 41-landuse atlas (Definition 7.1 of the manuscript, ledger B6; task T27, V1) and
-the shared loaders. The ring digit is a cyclic hue: the twelve sectors of a circle take twelve hues round the full wheel; the sectors
+the shared loaders. The ring digit is a cyclic hue: the ten sectors of a circle take ten hues round the full wheel; the sectors
 of an arc take an open range of hues (the arc's gap is left without a hue); the next digit is the saturation; the class is the base
 symbol. Every figure is drawn at the manuscript's text width with its type at 8pt (annotations 7pt), below the 11pt text, so that it is included unscaled. Hues are stepped in a lightness-balanced wheel (constant chroma and lightness in the Oklch chart, converted to sRGB and
 clipped), so no sector is brighter than another by accident; the Koeppen groups A-E carry one fixed categorical set with a texture-free
@@ -17,7 +17,8 @@ plt.rcParams.update({'font.size': FS, 'axes.titlesize': FS, 'axes.labelsize': FS
 HERE = os.path.dirname(os.path.abspath(__file__))
 VAL = os.path.abspath(os.path.join(HERE, '..'))                      # validation/
 OUT = os.path.abspath(os.path.join(VAL, '..', 'figures'))            # the manuscript's figures/
-B2 = 12; B3 = 12
+import sys as _sys; _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from design import B2, B3   # D37-a: ten sectors
 NAMES = {10: 'tree', 20: 'shrub', 30: 'grass', 40: 'crop', 50: 'built', 60: 'bare', 70: 'snow', 80: 'water', 90: 'wetland', 100: 'moss'}
 ORDER = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
 SYMBOL = {10: '^', 20: 'v', 30: 's', 40: 'D', 50: 'P', 60: 'o', 70: '*', 80: 'h', 90: 'p', 100: 'X'}       # the class base symbols

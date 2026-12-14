@@ -16,6 +16,7 @@ import argparse, json, time, os, sys, itertools
 import numpy as np
 from sklearn.cluster import KMeans
 from sklearn.metrics import adjusted_mutual_info_score as AMI
+from design import B2   # D37-a
 
 SEED = 13; MIN_CELL = 400; ANGLE_MAX = 30.0; AGREE_MIN = 0.6
 NAMES = {10: 'tree', 20: 'shrub', 30: 'grass', 40: 'crop', 50: 'built', 60: 'bare', 70: 'snow', 80: 'water', 90: 'wetland', 100: 'moss'}
@@ -49,7 +50,7 @@ def agreement(fa, fb, X):
 def excess(fr): return float(fr['ladder'][0][2] - fr['ladder'][0][3])
 
 def sector_of(fr, X):
-    th = phase(fr, X); return np.floor(((th - fr['origin']) % (2*np.pi)) / (2*np.pi) * 12).astype(int)
+    th = phase(fr, X); return np.floor(((th - fr['origin']) % (2*np.pi)) / (2*np.pi) * B2).astype(int)
 
 def r2_means(d, v):
     mu = v.mean(); ss = ((v - mu) ** 2).sum()
@@ -73,7 +74,7 @@ def main():
 
     # ===================== Y1: local frames per continent within (class, sector) cells
     for cls in CLASSES:
-        for s in range(12):
+        for s in range(B2):
             cell = (y == cls) & (s2 == s)
             per = {c: np.flatnonzero(cell & (cont == c)) for c in CONTS}; per = {c: i for c, i in per.items() if len(i) >= MIN_CELL}
             if len(per) < 2: continue
@@ -89,7 +90,7 @@ def main():
             entry['coherent'] = bool(entry['coherent_pairs'] == entry['n_pairs'])
             # the pooled local frame and its readout, where the cell is coherent (and, for the record, where it is not)
             U = np.concatenate(list(per.values())); fp = CF.fit_frame(X[U], np.random.RandomState(SEED)); sec = sector_of(fp, X[U])
-            km = KMeans(12, n_init=2, random_state=SEED).fit(X[U][np.random.RandomState(SEED).choice(len(U), min(len(U), 8000), replace=False)]).predict(X[U])
+            km = KMeans(B2, n_init=2, random_state=SEED).fit(X[U][np.random.RandomState(SEED).choice(len(U), min(len(U), 8000), replace=False)]).predict(X[U])
             entry['pooled'] = dict(excess=round(excess(fp), 3), ring=bool(fp['ring']), arc=bool(fp['arc']))
             if cls == 10:
                 h = height[U]; ok = h >= 0
@@ -120,16 +121,16 @@ def main():
             d = dict(n=int(m.sum()), excess=round(ex, 3), ring=bool(fr['ring']), arc=bool(fr['arc']), gap_deg=fr['gap_deg'], var=round(fr['var'], 3))
             if fr['ring']:
                 la = lat[m]; kg = kop[m]
-                d['sector_median_lat'] = [round(float(np.median(la[sec == k])), 1) if (sec == k).sum() >= 40 else None for k in range(12)]
+                d['sector_median_lat'] = [round(float(np.median(la[sec == k])), 1) if (sec == k).sum() >= 40 else None for k in range(B2)]
                 d['sector_dominant_group'] = []
-                for k in range(12):
+                for k in range(B2):
                     mk = (sec == k) & (kg > 0)
                     if mk.sum() >= 40:
                         g, cnt = np.unique([GROUP[int(v)] for v in kg[mk]], return_counts=True); d['sector_dominant_group'].append([k, int(mk.sum()), str(g[cnt.argmax()]), round(float(cnt.max() / mk.sum()), 2)])
                 kgv = kg > 0
                 if kgv.sum() >= 400:
                     gl = np.array([GROUP[int(v)] for v in kg[kgv]]); d['koppen_AMI_sector'] = float(AMI(gl, sec[kgv]))
-                    km = KMeans(12, n_init=2, random_state=SEED).fit(X[m][np.random.RandomState(SEED).choice(m.sum(), min(m.sum(), 8000), replace=False)]).predict(X[m]); d['koppen_AMI_kmeans'] = float(AMI(gl, km[kgv]))
+                    km = KMeans(B2, n_init=2, random_state=SEED).fit(X[m][np.random.RandomState(SEED).choice(m.sum(), min(m.sum(), 8000), replace=False)]).predict(X[m]); d['koppen_AMI_kmeans'] = float(AMI(gl, km[kgv]))
                 if cls == 40 and c == 'North America':
                     g = cgrp[m]; ok = g >= 0
                     if ok.sum() >= 40: d['cdl_AMI_sector'] = float(AMI(g[ok], sec[ok])); d['cdl_AMI_kmeans'] = float(AMI(g[ok], km[ok])) if 'koppen_AMI_kmeans' in d else None; d['n_cdl'] = int(ok.sum())

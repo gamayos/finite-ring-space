@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Search for a congruence between the factorial sums of a shell and its class-number data (24-kurepa, Theorem 6.3,
-row 24:F3). One run per class of l modulo 8.
+row 24:F6). One run per class of l modulo 8.
 Run: python3 congruence_search.py CLASS [FACTOR]   (CLASS = 3, 7, 1 or 5; shells used = FACTOR times the number of
 monomials, default 1.35; the paper's runs use 1.35 for the classes 3 and 7 and 2.3 for the classes 1 and 5)
 
@@ -21,7 +21,12 @@ integer (a number of this computation only: it stands for the list of the residu
 (python-flint); test on the fresh shells.
 Certificate: with the relations found placed first, the Gram-Schmidt norms of the rest of the reduced basis are
 computed in exact rationals; every integer combination of the monomials that vanishes on all the shells used and has
-Euclidean norm below the least of them is an integer combination of the relations found."""
+Euclidean norm below the least of them is an integer combination of the relations found. The run also checks that
+the reduced vectors are a basis of the lattice: each lies in it, and their determinant is the determinant of the
+lattice, 2^40 times the product of the shells used. The run writes its reduced vectors, the relations found first,
+to congruence_basis_CLASS.json; the ledger file of the paper checks the certificate on them in integers.
+The sign of a reduced vector depends on the version of the library. A change of sign changes neither the lattice
+nor the bound, and the ledger file checks the vectors stored in the repository."""
 import sys, itertools
 from math import isqrt
 from fractions import Fraction
@@ -105,6 +110,10 @@ W = 1 << 40
 rows = [[(1 if j == i else 0) for j in range(n)] + [vec[i] * W] for i in range(n)] + [[0] * n + [Q * W]]
 M = fmpz_mat(rows).lll()
 basis = [[int(M[i, j]) for j in range(n + 1)] for i in range(M.nrows())]
+in_lattice = all((row[n] - W * sum(c * x for c, x in zip(row[:n], vec))) % (Q * W) == 0 for row in basis)
+det = abs(int(fmpz_mat(basis).det())) if len(basis) == n + 1 else 0
+print(f"basis check: {len(basis)} reduced vectors, all in the lattice: {in_lattice}; determinant equal to 2^40 times the "
+      f"product of the shells used: {det == Q * W}; last coordinate 0 on {sum(1 for r in basis if r[n] == 0)} of them")
 def is_rel(row):
     return row[n] == 0 and any(row[:n]) and all(sum(ci * mval(qs[l], mono, l) for ci, mono in zip(row[:n], monos)) % l == 0 for l in test)
 rel = [r for r in basis if is_rel(r)]; rest = [r for r in basis if not is_rel(r)]
@@ -115,6 +124,8 @@ def show(c):
     return " ".join(out)
 print(f"relations found: {len(rel)}")
 for r in rel: print("  ", show(r[:n]))
+import json
+with open(f"congruence_basis_{cls}.json", "w") as fh: json.dump({"cls": cls, "rho": len(rel), "order": rel + rest}, fh, separators=(",", ":"))
 # exact Gram-Schmidt: relations first
 order = rel + rest; gs = []; least = None
 for i, b in enumerate(order):
@@ -125,3 +136,5 @@ for i, b in enumerate(order):
     vv = sum(x * x for x in v); gs.append((v, vv))
     if i >= len(rel): least = vv if least is None else min(least, vv)
 print(f"certificate: least squared Gram-Schmidt norm beyond the relations = {float(least):.3e}; so no further combination of Euclidean norm below {isqrt(int(least))} vanishes on the shells used")
+print(f"least squared Gram-Schmidt norm beyond the relations, integer part: {least.numerator // least.denominator}; "
+      f"least Euclidean norm of a reduced vector beyond the relations, squared: {min(sum(x * x for x in r) for r in rest)}")

@@ -5633,7 +5633,7 @@ theorem prime_above (N : Nat) : ∃ p, isPrime p ∧ N < p ∧ p ≤ fact N + 1 
           FRC.Nat.mod_eq_zero_of_add (prime_pos hq) hmod (fact_mod (prime_pos hq) N hge)
         absurd ((FRC.Nat.mod_eq_of_lt hq.1).symm.trans h1) (Nat.succ_ne_zero 0)), hqle⟩
 
-/-- **The largest coherent structure (24:G2), the arithmetic step.** A coherent count with no coherent count above it lies below a first failure
+/-- **The largest coherent structure (24:G2, 24:P2, 24:P3), the arithmetic step.** A coherent count with no coherent count above it lies below a first failure
 of Kurepa's statement, and it is the largest prime below that failure. The two hypotheses are statements (1) and (2) of
 The largest coherent structure (24:G2), read in the classical extrapolation (the reading 24:B8): the totality is
 coherent (00:A3 and 00:A10, with the naming 24:B7), and no coherent count lies above it (the entropy bound 24:A8,
@@ -5662,12 +5662,39 @@ theorem largest_coherent {Ω : Nat} (h1 : Coherent Ω) (h2 : ∀ N, Coherent N �
           | .inl hlt => Nat.le_trans (Nat.le_of_lt hlt) h1.1
           | .inr hge => h2 r ⟨hge, hr, fun q hq h3 hle hK => hmin q (Nat.lt_of_le_of_lt hle hrℓ) ⟨hq, h3, hK⟩⟩⟩
 
-/-- 24:G3, the consequence of 24:G2: Under the same two hypotheses Kurepa's statement does not hold on every
+/-- 24:G3, 24:P3, the consequence of 24:G2: Under the same two hypotheses Kurepa's statement does not hold on every
 cardinality. -/
 theorem kurepa_fails {Ω : Nat} (h1 : Coherent Ω) (h2 : ∀ N, Coherent N → N ≤ Ω) : ¬ ∀ N, KurepaAt N :=
   fun hall =>
     match largest_coherent h1 h2 with
     | ⟨ℓ, hℓp, hℓ3, hℓK, _⟩ => hall ℓ ℓ hℓp hℓ3 (Nat.le_refl ℓ) hℓK
+
+/-- 24:P1: a coherent count has Kurepa's statement at every count up to it, and no odd prime up to it divides its own
+left factorial. An odd prime `q ≤ Ω` with `q ∣ K q` therefore refutes the coherence of `Ω`. -/
+theorem statement_below_coherent {Ω : Nat} (h1 : Coherent Ω) :
+    (∀ N, N ≤ Ω → KurepaAt N) ∧ ∀ q, isPrime q → 3 ≤ q → q ≤ Ω → K q % q ≠ 0 :=
+  ⟨fun _ hle => kurepa_mono hle h1.2.2, h1.2.2⟩
+
+theorem residue_six : ∀ r, r < 6 → r % 2 = 0 → r % 3 = 1 → r = 4 := by decide
+
+/-- 24:P2, the class of an admissible Carrier: for an even capacity `S` with `S ≡ 1 (mod 3)`, the cardinality
+`4 S + 1` is `17` modulo `24`. -/
+theorem admissible_class {S : Nat} (h2 : S % 2 = 0) (h3 : S % 3 = 1) : (4 * S + 1) % 24 = 17 := by
+  cases FRC.Nat.mod_spec 6 (by decide) S with
+  | intro q hq =>
+    have e2 : S % 2 = S % 6 % 2 := by
+      have a : S = 2 * (3 * q) + S % 6 := by rw [← FRC.Nat.mul_assoc 2 3 q]; exact hq
+      have b := FRC.Nat.add_mul_mod_self_left (S % 6) (3 * q) 2 (by decide)
+      rw [← a] at b; exact b
+    have e3 : S % 3 = S % 6 % 3 := by
+      have a : S = 3 * (2 * q) + S % 6 := by rw [← FRC.Nat.mul_assoc 3 2 q]; exact hq
+      have b := FRC.Nat.add_mul_mod_self_left (S % 6) (2 * q) 3 (by decide)
+      rw [← a] at b; exact b
+    have hr : S % 6 = 4 := residue_six (S % 6) (FRC.Nat.mod_lt' S (by decide)) (e2 ▸ h2) (e3 ▸ h3)
+    rw [hr] at hq
+    have e : 4 * S + 1 = 24 * q + 17 := by
+      rw [hq, Nat.mul_add 4 (6 * q) 4, ← FRC.Nat.mul_assoc 4 6 q, Nat.add_assoc]
+    rw [e, FRC.Nat.add_mul_mod_self_left 17 q 24 (by decide)]
 
 /-- 24:G6, the statement that needs no hypothesis: let a class of counts have a member between each count `N` and a
 bound `B N`, and let Kurepa's statement hold at every member of the class. Then Kurepa's statement holds at every count.

@@ -1,0 +1,99 @@
+{
+ "kornik": {
+  "pixels": 65536,
+  "agreement": {
+   "hemisphere": 1.0,
+   "biome": 1.0,
+   "L1": 1.0,
+   "L2": 1.0,
+   "L3": 1.0,
+   "L4": 0.99993896484375,
+   "L5": 0.99993896484375,
+   "L6": 0.999908447265625,
+   "L7": 0.999908447265625
+  },
+  "class_agreement": 1.0
+ },
+ "m13": {
+  "Poland": {
+   "nodes": 1458,
+   "sampled": 1458,
+   "agreement": {
+    "hemisphere": 1.0,
+    "biome": 1.0,
+    "L1": 1.0,
+    "L2": 1.0,
+    "L3": 1.0,
+    "L4": 1.0,
+    "L5": 1.0,
+    "L6": 1.0,
+    "L7": 1.0
+   },
+   "class_agreement": 1.0,
+   "complete": true,
+   "pass_099": true
+  },
+  "Central Valley": {
+   "nodes": 775,
+   "sampled": 775,
+   "agreement": {
+    "hemisphere": 1.0,
+    "biome": 1.0,
+    "L1": 1.0,
+    "L2": 1.0,
+    "L3": 1.0,
+    "L4": 1.0,
+    "L5": 1.0,
+    "L6": 1.0,
+    "L7": 1.0
+   },
+   "class_agreement": 1.0,
+   "complete": true,
+   "pass_099": true
+  },
+  "Mato Grosso": {
+   "nodes": 225,
+   "sampled": 225,
+   "agreement": {
+    "hemisphere": 1.0,
+    "biome": 1.0,
+    "L1": 1.0,
+    "L2": 1.0,
+    "L3": 1.0,
+    "L4": 1.0,
+    "L5": 1.0,
+    "L6": 1.0,
+    "L7": 1.0
+   },
+   "class_agreement": 1.0,
+   "complete": true,
+   "pass_099": true
+  }
+ },
+ "tiles": {
+  "t37_global/product_tile_poland": {
+   "centre": [
+    50.3,
+    22.7
+   ],
+   "size": 448,
+   "classes": 515
+  },
+  "t37_global/product_tile_central_valley": {
+   "centre": [
+    36.7,
+    -119.901
+   ],
+   "size": 448,
+   "classes": 242
+  },
+  "t37_global/product_tile_mato_grosso": {
+   "centre": [
+    -9.1,
+    -54.7
+   ],
+   "size": 448,
+   "classes": 509
+  }
+ }
+}

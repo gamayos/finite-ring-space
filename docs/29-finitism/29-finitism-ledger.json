@@ -3,7 +3,7 @@
  "tree": "29-finitism-20260708",
  "title": "The Undeclared Posit of Potential Infinity",
  "doi": "https://doi.org/10.20944/preprints202607.0670.v1",
- "generated": "11 December 2026",
+ "generated": "14 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -41,7 +41,7 @@
    "rows": [
     {
      "label": "B1",
-     "predicate": "A formation act of bounded arity yields a new object distinct from its inputs; the paradigms $x\\mapsto\\{x\\}$ and the extension of a finite frame by one element. A configuration is finite and acyclic. In the core a universe is $\\mathit{size}$ objects with a formation image, none where the act fails; a trace is $t$ objects with asserted atoms.",
+     "predicate": "A formation act of bounded arity yields an object distinct from its inputs; the paradigms $x\\mapsto\\{x\\}$ and the extension of a finite frame by one element. A configuration is finite and acyclic. In the core a universe is $\\mathit{size}$ objects with a formation image, none where the act fails; a trace is $t$ objects with asserted atoms.",
      "tag": "D",
      "source": "Def.~\\ref{def:formation}",
      "key": "p29003",
@@ -231,7 +231,7 @@
     },
     {
      "label": "C16",
-     "predicate": "The cyclic frame: every formation act succeeds. On a cyclic frame of at least $s^{K+1}$ formations the stages that an agent of capacity $K$ with one datum presents are pairwise distinct objects, and the act on the last yields an object that the agent does not present. Rests on B4, C11.",
+     "predicate": "On a cyclic frame of $M\\ge2$ formations every formation act succeeds, and any $n\\le M$ successive stages from one datum are pairwise distinct objects. Let $M\\ge s^{K+1}$. The stages that an agent of capacity $K$ with one datum presents are such stages. The act on the last yields an object that the agent does not present. Rests on B4, C11.",
      "tag": "T",
      "source": "Prop.~\\ref{prop:illusion}\\newline \\pywit{formation}{p29046}{C16}, \\leanwit{FrcCore}{p29046}{C16} \\lean{FRC.Formation.cycle\\_total, FRC.Formation.no\\_return, FRC.Formation.cycle\\_no\\_return}",
      "key": "p29046",
@@ -403,7 +403,7 @@
     },
     {
      "label": "E6",
-     "predicate": "The two declared links from the bound (A3) to the stock. First: the bound on an observer is the bound on physical reality as a whole. Second: every formation is a member of one stock, a closed universe with no time of its own, finite by the finite entropy, read as a capacity. The Carrier and $\\Omega=4\\dS+1$ are separate identifications (A2). Without the bound the links give no finite stock.",
+     "predicate": "The two declared links from the bound (A3) to the stock. First: the bound on an observer is the bound on physical reality as a whole. Second: every formation, and each that a possible continuation of a history reaches, is a member of one stock. The stock is a closed universe with no time of its own, finite by the finite entropy, read as a capacity. The Carrier and $\\Omega=4\\dS+1$ are separate identifications (A2). Without the bound the links give no finite stock.",
      "tag": "D",
      "source": "\\S\\ref{sec:intro}; \\S\\ref{sec:actualism}",
      "key": "p29061",

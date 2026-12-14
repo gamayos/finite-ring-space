@@ -1,0 +1,4 @@
+class 3 mod 8: relations read 42; not a consequence of the known relations: 0
+class 7 mod 8: relations read 42; not a consequence of the known relations: 0
+class 1 mod 8: relations read 30; not a consequence of the known relations: 0
+class 5 mod 8: relations read 30; not a consequence of the known relations: 0

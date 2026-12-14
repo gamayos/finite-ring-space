@@ -6,7 +6,8 @@ import numpy as np, math
 from sklearn.decomposition import PCA
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.model_selection import train_test_split
-d = np.load('sample_tiles.npz'); X = d['X'] / np.linalg.norm(d['X'], axis=1, keepdims=True); y = d['y']; tile = d['tile']; tiles = d['tiles']
+from design import merge_labels, load_census_02, NAMES   # D37-a (11 December 2026): ten classes, the census from its banked halves
+d = np.load('sample_tiles.npz'); X = d['X'] / np.linalg.norm(d['X'], axis=1, keepdims=True); y = merge_labels(d['y']); tile = d['tile']; tiles = d['tiles']
 def hist_acc(s_tr, ytr, s_te, yte, bins=32):
     b_tr = np.floor((s_tr % (2*np.pi)) / (2*np.pi) * bins).astype(int); b_te = np.floor((s_te % (2*np.pi)) / (2*np.pi) * bins).astype(int)
     maj = {}

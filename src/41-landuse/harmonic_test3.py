@@ -3,9 +3,10 @@ cover and the second eigenplane; the harmonic ladder across the top eigenplanes;
 carried by the harmonic part.  Chart-grade [approx]."""
 import numpy as np, math, itertools
 from sklearn.decomposition import PCA
-d = np.load('sample_tiles.npz'); X = d['X'] / np.linalg.norm(d['X'], axis=1, keepdims=True); y = d['y']; lon = d['lon']; lat = d['lat']; tile = d['tile']
-c = np.load('census_02.npz'); Xc = c['X'] / np.linalg.norm(c['X'], axis=1, keepdims=True); lonc = c['lon']; latc = c['lat']
-names = {10:'tree',20:'shrub',30:'grass',40:'crop',50:'built',60:'bare',70:'snow',80:'water',90:'wetland',95:'mangrove',100:'moss'}
+from design import merge_labels, load_census_02, NAMES   # D37-a (11 December 2026): ten classes, the census from its banked halves
+d = np.load('sample_tiles.npz'); X = d['X'] / np.linalg.norm(d['X'], axis=1, keepdims=True); y = merge_labels(d['y']); lon = d['lon']; lat = d['lat']; tile = d['tile']
+c = load_census_02(); Xc = c['X'] / np.linalg.norm(c['X'], axis=1, keepdims=True); lonc = c['lon']; latc = c['lat']
+names = NAMES
 pca = PCA(64, random_state=13).fit(X); ev = pca.explained_variance_ratio_
 def ph(Z, j): return np.arctan2(Z[:, 2*j+1], Z[:, 2*j])
 def amp(Z, j): return np.hypot(Z[:, 2*j+1], Z[:, 2*j])

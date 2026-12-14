@@ -1,0 +1,72 @@
+{
+ "n": 414861,
+ "probes": 5000,
+ "register": {
+  "depth_1": {
+   "recall10": 0.88196,
+   "census_share": 0.10755407232783991,
+   "states": 16
+  },
+  "depth_2": {
+   "recall10": 0.70222,
+   "census_share": 0.00998058964327811,
+   "states": 256
+  },
+  "depth_3": {
+   "recall10": 0.52786,
+   "census_share": 0.0007833177859572242,
+   "states": 3674
+  },
+  "depth_4": {
+   "recall10": 0.31772,
+   "census_share": 0.00013310964395303487,
+   "states": 32681
+  },
+  "depth_5": {
+   "recall10": 0.163,
+   "census_share": 4.63625166019462e-05,
+   "states": 132304
+  },
+  "depth_6": {
+   "recall10": 0.0917,
+   "census_share": 2.3713484757545297e-05,
+   "states": 246371
+  },
+  "depth_7": {
+   "recall10": 0.059,
+   "census_share": 1.3737613321088265e-05,
+   "states": 317193
+  },
+  "depth_8": {
+   "recall10": 0.03776,
+   "census_share": 8.563350134141315e-06,
+   "states": 355651
+  }
+ },
+ "pq": {
+  "subcodes_1": {
+   "bits": 8,
+   "recall10": 0.7387,
+   "census_share": 0.005482292623312387,
+   "states": 256
+  },
+  "subcodes_2": {
+   "bits": 16,
+   "recall10": 0.56622,
+   "census_share": 0.001839562648694382,
+   "states": 10188
+  },
+  "subcodes_3": {
+   "bits": 24,
+   "recall10": 0.4551,
+   "census_share": 0.00096939746083628,
+   "states": 37067
+  },
+  "subcodes_4": {
+   "bits": 32,
+   "recall10": 0.37634,
+   "census_share": 0.0006369969700694933,
+   "states": 71441
+  }
+ }
+}

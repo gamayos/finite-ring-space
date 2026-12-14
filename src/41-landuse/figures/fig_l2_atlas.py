@@ -1,7 +1,7 @@
 """fig_l2_atlas.py -- V2 of the atlas (T27): the class ring on the census grid, one world panel per class, every labelled census node
 of the class coloured by its L2 digit under the frame of record (register_global.npz, T16; the hues of atlas_common), the other land
 nodes in grey as the land mask. A ring class takes the hue wheel (closed for a circle, open for an arc); an unordered class (R2's
-fallback index) takes the same twelve hues in index order, which the panel title says. Both hemispheres on one equirectangular chart.
+fallback index) takes the same ten hues in index order, which the panel title says. Both hemispheres on one equirectangular chart.
 Chart-grade [approx]. Output: figures/fig_l2_atlas.pdf."""
 import numpy as np
 from atlas_common import *

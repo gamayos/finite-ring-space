@@ -18,6 +18,7 @@ from sklearn.cluster import KMeans
 from class_frames import fit_frame, names, continent, MIN_TRAIN, SEED, EXCESS_RING, ph, resultant
 from sectors import in_regions
 from seriation_spectrum import gram_spectrum, sectors_of, L
+from design import B2   # D37-a
 
 def unit_centroids(Xu, sec, min_occ=20):
     occ = np.array([(sec == s).sum() for s in range(L)]); idx = np.flatnonzero(occ >= min_occ)
@@ -82,7 +83,7 @@ def run(nodes_path, design_json, outdir='d19_global'):
         frc = fit_frame(Gc, rs); exc, hc, r2c, thc = excess_and_h(frc, Gc); scc = scramble_test(Gc, thc, frc['origin'], rs, 500)
         # (ii) mixture controls
         mix = {}
-        for K in (4, 12):
+        for K in (4, B2):
             Gm = mixture_control(Xc, K, rs); frm = fit_frame(Gm, rs); exm, hm, r2m, _ = excess_and_h(frm, Gm); mix[K] = dict(excess=exm, h=hm, r2=r2m, n=int(len(Gm)))
         # (iii) the pooled null and the per-continent lock
         R = Xc - fr['mu']; Z = R @ fr['comp'].T   # the frame's four components; planes 0 and 1
@@ -96,7 +97,7 @@ def run(nodes_path, design_json, outdir='d19_global'):
         res[cls] = dict(n=int(len(Xc)), ring=bool(fr['ring']), excess=ex, h=hf, r2=r2, scramble=sc, control=dict(excess=exc, h=hc, scramble=scc), mixture=mix,
                         ladder_null=dict(observed=obs, null_mean=nmean, null_sd=nsd, null_p99=n99, z=(obs - nmean) / nsd if nsd > 0 else None), per_continent=per, continents_locking=verd)
         pc = ' '.join(f"{c[:2]}:{v['excess']:.2f}" for c, v in per.items())
-        print(f"{names[cls]:9s} {len(Xc):6d} | {hf:.3f} | {sc['scrambled_median']:.3f} ({sc['scrambled_5_95'][0]:.3f}-{sc['scrambled_5_95'][1]:.3f}) {sc['percentile_of_field']:4.0f} | {hc:.3f} | {scc['scrambled_median']:.3f} | {mix[4]['excess']:.3f} {mix[4]['h']:.3f} | {mix[12]['excess']:.3f} {mix[12]['h']:.3f} | {ex:.3f} ({nmean:.3f}, {nsd:.3f}, {n99:.3f}) | {pc} | {verd[0.2]}/{verd[0.25]}/{verd[0.3]}/{verd[0.35]} of {len(per)}  [{time.time()-t0:.0f} s]", flush=True)
+        print(f"{names[cls]:9s} {len(Xc):6d} | {hf:.3f} | {sc['scrambled_median']:.3f} ({sc['scrambled_5_95'][0]:.3f}-{sc['scrambled_5_95'][1]:.3f}) {sc['percentile_of_field']:4.0f} | {hc:.3f} | {scc['scrambled_median']:.3f} | {mix[4]['excess']:.3f} {mix[4]['h']:.3f} | {mix[B2]['excess']:.3f} {mix[B2]['h']:.3f} | {ex:.3f} ({nmean:.3f}, {nsd:.3f}, {n99:.3f}) | {pc} | {verd[0.2]}/{verd[0.25]}/{verd[0.3]}/{verd[0.35]} of {len(per)}  [{time.time()-t0:.0f} s]", flush=True)
     json.dump(res, open(os.path.join(outdir, 'd19_results.json'), 'w'), indent=1, default=str)
     print(f'[{time.time()-t0:.0f} s] written {outdir}/d19_results.json')
 

@@ -1,0 +1,284 @@
+{
+ "record (11, 12, 12, 32)": {
+  "radix": [
+   10,
+   12,
+   12,
+   32
+  ],
+  "nodes": 414531,
+  "states": 9233,
+  "capacity": 46080,
+  "bits": 15.49,
+  "levels": [
+   {
+    "level": 1,
+    "bits": 3.32,
+    "prefixes": 10,
+    "rmse": 0.8271,
+    "neighbours_in_prefix": 0.812,
+    "unseen_share": 0.0
+   },
+   {
+    "level": 2,
+    "bits": 6.91,
+    "prefixes": 119,
+    "rmse": 0.6086,
+    "neighbours_in_prefix": 0.711,
+    "unseen_share": 0.0
+   },
+   {
+    "level": 3,
+    "bits": 10.49,
+    "prefixes": 1087,
+    "rmse": 0.4898,
+    "neighbours_in_prefix": 0.595,
+    "unseen_share": 0.0002
+   },
+   {
+    "level": 4,
+    "bits": 15.49,
+    "prefixes": 8338,
+    "rmse": 0.4181,
+    "neighbours_in_prefix": 0.475,
+    "unseen_share": 0.0088
+   }
+  ]
+ },
+ "decimal (10, 10, 10, 10)": {
+  "radix": [
+   10,
+   10,
+   10,
+   10
+  ],
+  "nodes": 414531,
+  "states": 4033,
+  "capacity": 10000,
+  "bits": 13.29,
+  "levels": [
+   {
+    "level": 1,
+    "bits": 3.32,
+    "prefixes": 10,
+    "rmse": 0.8261,
+    "neighbours_in_prefix": 0.812,
+    "unseen_share": 0.0
+   },
+   {
+    "level": 2,
+    "bits": 6.64,
+    "prefixes": 100,
+    "rmse": 0.6123,
+    "neighbours_in_prefix": 0.733,
+    "unseen_share": 0.0
+   },
+   {
+    "level": 3,
+    "bits": 9.97,
+    "prefixes": 785,
+    "rmse": 0.503,
+    "neighbours_in_prefix": 0.62,
+    "unseen_share": 0.0001
+   },
+   {
+    "level": 4,
+    "bits": 13.29,
+    "prefixes": 3783,
+    "rmse": 0.4602,
+    "neighbours_in_prefix": 0.513,
+    "unseen_share": 0.0024
+   }
+  ]
+ },
+ "decimal rings, 32 tail": {
+  "radix": [
+   10,
+   10,
+   10,
+   32
+  ],
+  "nodes": 414531,
+  "states": 7794,
+  "capacity": 32000,
+  "bits": 14.97,
+  "levels": [
+   {
+    "level": 1,
+    "bits": 3.32,
+    "prefixes": 10,
+    "rmse": 0.8263,
+    "neighbours_in_prefix": 0.788,
+    "unseen_share": 0.0
+   },
+   {
+    "level": 2,
+    "bits": 6.64,
+    "prefixes": 100,
+    "rmse": 0.6119,
+    "neighbours_in_prefix": 0.706,
+    "unseen_share": 0.0
+   },
+   {
+    "level": 3,
+    "bits": 9.97,
+    "prefixes": 780,
+    "rmse": 0.5028,
+    "neighbours_in_prefix": 0.603,
+    "unseen_share": 0.0002
+   },
+   {
+    "level": 4,
+    "bits": 14.97,
+    "prefixes": 7114,
+    "rmse": 0.4203,
+    "neighbours_in_prefix": 0.478,
+    "unseen_share": 0.0064
+   }
+  ]
+ },
+ "regime": {
+  "cells": 27,
+  "b10_better": 8,
+  "equal": 1,
+  "acc12": 0.7312,
+  "acc10": 0.7265,
+  "per_cell": {
+   "tree|Asia": {
+    "b12": 0.87,
+    "b10": 0.868,
+    "n": 46092
+   },
+   "tree|Europe": {
+    "b12": 0.791,
+    "b10": 0.788,
+    "n": 16095
+   },
+   "tree|North America": {
+    "b12": 0.821,
+    "b10": 0.834,
+    "n": 25110
+   },
+   "shrub|Africa": {
+    "b12": 0.411,
+    "b10": 0.489,
+    "n": 10336
+   },
+   "shrub|Asia": {
+    "b12": 0.804,
+    "b10": 0.797,
+    "n": 1889
+   },
+   "shrub|Oceania": {
+    "b12": 0.965,
+    "b10": 0.969,
+    "n": 3080
+   },
+   "shrub|South America": {
+    "b12": 0.62,
+    "b10": 0.767,
+    "n": 3661
+   },
+   "grass|Asia": {
+    "b12": 0.568,
+    "b10": 0.533,
+    "n": 29839
+   },
+   "grass|Europe": {
+    "b12": 0.578,
+    "b10": 0.555,
+    "n": 9286
+   },
+   "grass|North America": {
+    "b12": 0.661,
+    "b10": 0.681,
+    "n": 18509
+   },
+   "crop|Asia": {
+    "b12": 0.458,
+    "b10": 0.401,
+    "n": 12205
+   },
+   "crop|Europe": {
+    "b12": 0.543,
+    "b10": 0.556,
+    "n": 6897
+   },
+   "crop|Oceania": {
+    "b12": 0.387,
+    "b10": 0.266,
+    "n": 899
+   },
+   "built|Asia": {
+    "b12": 0.33,
+    "b10": 0.333,
+    "n": 1173
+   },
+   "built|Europe": {
+    "b12": 0.63,
+    "b10": 0.587,
+    "n": 530
+   },
+   "built|North America": {
+    "b12": 0.711,
+    "b10": 0.691,
+    "n": 405
+   },
+   "bare|Africa": {
+    "b12": 0.98,
+    "b10": 0.976,
+    "n": 22069
+   },
+   "bare|Europe": {
+    "b12": 0.954,
+    "b10": 0.953,
+    "n": 941
+   },
+   "bare|North America": {
+    "b12": 0.95,
+    "b10": 0.95,
+    "n": 5499
+   },
+   "water|Africa": {
+    "b12": 0.765,
+    "b10": 0.228,
+    "n": 646
+   },
+   "water|Asia": {
+    "b12": 0.504,
+    "b10": 0.503,
+    "n": 3886
+   },
+   "water|Europe": {
+    "b12": 0.669,
+    "b10": 0.691,
+    "n": 1805
+   },
+   "water|Oceania": {
+    "b12": 0.5,
+    "b10": 0.466,
+    "n": 118
+   },
+   "water|South America": {
+    "b12": 0.619,
+    "b10": 0.617,
+    "n": 643
+   },
+   "wetland|Asia": {
+    "b12": 0.766,
+    "b10": 0.673,
+    "n": 5201
+   },
+   "wetland|Europe": {
+    "b12": 0.848,
+    "b10": 0.773,
+    "n": 954
+   },
+   "wetland|North America": {
+    "b12": 0.837,
+    "b10": 0.836,
+    "n": 1720
+   }
+  }
+ }
+}

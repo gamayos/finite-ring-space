@@ -2,7 +2,8 @@
 Renyi-2 support, count dimension, and the sector-conditioned split. Chart-grade [approx]."""
 import numpy as np, math, sys, time
 from sklearn.cluster import KMeans
-d = np.load('census_02.npz'); X = d['X']; lon = d['lon']; lat = d['lat']
+from design import load_census_02   # D37-a: the census from its banked halves
+d = load_census_02(); X = d['X']; lon = d['lon']; lat = d['lat']
 X = X / np.linalg.norm(X, axis=1, keepdims=True); n = len(X)
 THS = [0.021, 0.0265, 0.04, 0.05, 0.06, 0.08, 0.10, 0.12, 0.18, 0.27]
 CTH = [math.cos(t) for t in THS]

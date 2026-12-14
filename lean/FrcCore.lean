@@ -129,6 +129,7 @@ import FrcCore.Theme.KurepaPermSym
 import FrcCore.Theme.KurepaBellRec
 import FrcCore.Theme.KurepaCharacter
 import FrcCore.Theme.KurepaEuler
+import FrcCore.Theme.KurepaBound
 import FrcCore.Theme.CountLaw
 import FrcCore.Theme.CountCensus
 import FrcCore.Theme.KurepaEvent

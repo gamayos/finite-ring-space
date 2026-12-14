@@ -143,15 +143,15 @@ fails if a key's axioms change (no axioms). Nothing imports this file; `lake bui
 #guard_msgs in
 #print axioms FRC.Ledger.p24068
 
--- 24:F1 (p24036)
-/-- info: 'FRC.Ledger.p24036' does not depend on any axioms -/
+-- 24:F2 (p24079)
+/-- info: 'FRC.Ledger.p24079' does not depend on any axioms -/
 #guard_msgs in
-#print axioms FRC.Ledger.p24036
+#print axioms FRC.Ledger.p24079
 
--- 24:F2 (p24037)
-/-- info: 'FRC.Ledger.p24037' does not depend on any axioms -/
+-- 24:F3 (p24081)
+/-- info: 'FRC.Ledger.p24081' does not depend on any axioms -/
 #guard_msgs in
-#print axioms FRC.Ledger.p24037
+#print axioms FRC.Ledger.p24081
 
 -- 24:F4 (p24039)
 /-- info: 'FRC.Ledger.p24039' does not depend on any axioms -/
@@ -173,10 +173,10 @@ fails if a key's axioms change (no axioms). Nothing imports this file; `lake bui
 #guard_msgs in
 #print axioms FRC.Ledger.p24044
 
--- 24:G6 (p24062)
-/-- info: 'FRC.Ledger.p24062' does not depend on any axioms -/
+-- 24:G6 (p24077)
+/-- info: 'FRC.Ledger.p24077' does not depend on any axioms -/
 #guard_msgs in
-#print axioms FRC.Ledger.p24062
+#print axioms FRC.Ledger.p24077
 
 -- 24:G7 (p24065)
 /-- info: 'FRC.Ledger.p24065' does not depend on any axioms -/
@@ -192,3 +192,18 @@ fails if a key's axioms change (no axioms). Nothing imports this file; `lake bui
 /-- info: 'FRC.Ledger.p24071' does not depend on any axioms -/
 #guard_msgs in
 #print axioms FRC.Ledger.p24071
+
+-- 24:P1 (p24045)
+/-- info: 'FRC.Ledger.p24045' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p24045
+
+-- 24:P2 (p24074)
+/-- info: 'FRC.Ledger.p24074' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p24074
+
+-- 24:P3 (p24052)
+/-- info: 'FRC.Ledger.p24052' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FRC.Ledger.p24052

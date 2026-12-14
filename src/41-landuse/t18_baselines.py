@@ -23,7 +23,8 @@ from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
 from sklearn.neighbors import KNeighborsClassifier, NearestNeighbors
 
-SEED = 13; THETA = 0.021; B = (10, 12, 12, 32)
+from design import RADIX, B2, B3, K_TAIL   # D37-a
+SEED = 13; THETA = 0.021; B = RADIX
 NAMES = {10: 'tree', 20: 'shrub', 30: 'grass', 40: 'crop', 50: 'built', 60: 'bare', 70: 'snow', 80: 'water', 90: 'wetland', 100: 'moss'}
 def key(lon, lat): return np.round(lon, 6) * 1000 + np.round(lat, 6) / 1000
 def entropy(codes):
@@ -92,7 +93,7 @@ def main():
         for m, Xs, code, par in ((mtr, Xtr, code_tr, par_tr), (mte, Xte, code_te, par_te)):
             if m.sum() == 0: continue
             L2, _, L3, t = CF.encode(fr, Xs[m]); ci = ycls[c]
-            code[m] = ((ci * 12 + L2) * 12 + L3) * 32 + t; par[0][m] = (ci * 12 + L2) * 12 + L3; par[1][m] = ci * 12 + L2; par[2][m] = ci
+            code[m] = ((ci * B2 + L2) * B3 + L3) * K_TAIL + t; par[0][m] = (ci * B2 + L2) * B3 + L3; par[1][m] = ci * B2 + L2; par[2][m] = ci
     ok = (code_tr >= 0); okt = code_te >= 0
     Dec = centroid_decode(code_tr[ok], Xtr[ok], code_te, [p[ok] for p in par_tr], par_te); Dec[~okt] = Xtr.mean(0)
     evaluate('register', Dec, code_te, math.log2(np.prod(B)))

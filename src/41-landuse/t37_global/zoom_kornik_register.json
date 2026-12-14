@@ -1,0 +1,113 @@
+{
+ "centre": [
+  52.245,
+  17.09
+ ],
+ "size": 256,
+ "pixels": 65536,
+ "hemisphere_north": 1.0,
+ "anchors": {
+  "WA2b": {
+   "tree": {
+    "pixels": 25974,
+    "in_region": 0.816,
+    "others_in_region": 0.153
+   },
+   "water": {
+    "pixels": 7878,
+    "in_region": 0.809,
+    "others_in_region": 0.0
+   },
+   "built": {
+    "pixels": 11976,
+    "in_region": 0.416,
+    "others_in_region": 0.044
+   },
+   "bare": {
+    "pixels": 46,
+    "in_region": 0.0,
+    "others_in_region": 0.001
+   },
+   "grey": {
+    "share": 0.0
+   }
+  },
+  "Q1": {
+   "tree": {
+    "pixels": 25974,
+    "in_region": 0.0,
+    "others_in_region": 0.0
+   },
+   "water": {
+    "pixels": 7878,
+    "in_region": 0.0,
+    "others_in_region": 0.0
+   },
+   "built": {
+    "pixels": 11976,
+    "in_region": 0.443,
+    "others_in_region": 0.125
+   },
+   "bare": {
+    "pixels": 46,
+    "in_region": 0.0,
+    "others_in_region": 0.0
+   },
+   "grey": {
+    "share": 0.202
+   }
+  }
+ },
+ "schemes": {},
+ "classes": 333,
+ "largest_classes": [
+  [
+   "N1FC2",
+   6329
+  ],
+  [
+   "N1EDC",
+   6088
+  ],
+  [
+   "N1EED",
+   5273
+  ],
+  [
+   "N7F65",
+   3344
+  ],
+  [
+   "N1F9D",
+   2891
+  ],
+  [
+   "N1EE2",
+   2586
+  ],
+  [
+   "N1EE9",
+   2333
+  ],
+  [
+   "N7F61",
+   2235
+  ]
+ ],
+ "depth2_prefixes": 12,
+ "biome_digits": {
+  "0": 7811,
+  "1": 40136,
+  "2": 11247,
+  "7": 6342
+ },
+ "worldcover_pixels": {
+  "10": 25974,
+  "30": 8546,
+  "40": 10991,
+  "50": 11976,
+  "60": 46,
+  "80": 7878,
+  "90": 125
+ }
+}

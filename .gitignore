@@ -60,6 +60,8 @@ cover/
 *.log
 # the axiom logs the site serves (site_build.py copies lean/axioms.log and lean/FrcCore/axioms.log under docs/lean/)
 !docs/lean/axioms.log
+# the logs of the congruence search of 24-kurepa, which the paper names (Data availability)
+!docs/24-kurepa/*.log
 !docs/lean/core/axioms.log
 local_settings.py
 db.sqlite3

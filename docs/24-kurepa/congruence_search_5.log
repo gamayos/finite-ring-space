@@ -1,0 +1,35 @@
+class 5 mod 8: monomials 182, shells used 418 (largest 15733), fresh shells 50; Mordell or Chowla holds on all
+basis check: 183 reduced vectors, all in the lattice: True; determinant equal to 2^40 times the product of the shells used: True; last coordinate 0 on 182 of them
+relations found: 30
+   -1*tau*bq +1*om*hp
+   -1*1 -1*tau*tau
+   +1*u +1*u*tau*tau
+   -1*u*tau*bq +1*u*om*hp
+   +1*V -1*u*U +1*u*L -1*u*E
+   +1*U*tau -1*L*tau +1*E*tau +1*u*V*tau
+   +1*U*bq -1*L*bq +1*E*bq +1*u*V*bq
+   +1*U*W3 -1*L*W3 +1*E*W3 +1*u*V*W3
+   +1*U*W1 -1*L*W1 +1*E*W1 +1*u*V*W1
+   +1*V*V -1*u*U*V +1*u*V*L -1*u*V*E
+   +1*U*L -1*L*L +1*L*E +1*u*V*L
+   +1*U*E -1*L*E +1*E*E +1*u*V*E
+   +1*U -1*L +1*E +1*u*V
+   +1*U*om -1*L*om +1*E*om +1*u*V*om
+   +1*U*W2 -1*L*W2 +1*E*W2 +1*u*V*W2
+   +1*U*V -1*V*L +1*V*E +1*u*V*V
+   -1*U*V +1*u*U*U -1*u*U*L +1*u*U*E
+   -1*V*E +1*u*U*E -1*u*L*E +1*u*E*E
+   -1*V*L +1*u*U*L -1*u*L*L +1*u*L*E
+   +1*U*U -1*U*L +1*U*E +1*u*U*V
+   +1*U*hp -1*L*hp +1*E*hp +1*u*V*hp
+   +1*U*A -1*A*L +1*A*E +1*u*V*A
+   +1*V*hp -1*u*U*hp +1*u*L*hp -1*u*E*hp
+   +1*V*W1 -1*u*U*W1 +1*u*L*W1 -1*u*E*W1
+   -1*V*tau +1*u*U*tau -1*u*L*tau +1*u*E*tau
+   +1*V*bq -1*u*U*bq +1*u*L*bq -1*u*E*bq
+   -1*V*W2 +1*u*U*W2 -1*u*L*W2 +1*u*E*W2
+   -1*V*W3 +1*u*U*W3 -1*u*L*W3 +1*u*E*W3
+   -1*V*A +1*u*U*A -1*u*A*L +1*u*A*E
+   +1*V*om -1*u*U*om +1*u*L*om -1*u*E*om
+certificate: least squared Gram-Schmidt norm beyond the relations = 5.580e+07; so no further combination of Euclidean norm below 7469 vanishes on the shells used
+least squared Gram-Schmidt norm beyond the relations, integer part: 55797047; least Euclidean norm of a reduced vector beyond the relations, squared: 306290624

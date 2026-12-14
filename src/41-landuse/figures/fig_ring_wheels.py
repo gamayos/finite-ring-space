@@ -1,5 +1,5 @@
 """fig_ring_wheels.py -- V3 of the atlas (T27): the ring wheel per class on the census, under the frame of record (T12). Outer ring:
-the twelve sectors in the colour system, numbered, each annotated with its dominant Koeppen group and that group's share (decision
+the ten sectors in the colour system, numbered, each annotated with its dominant Koeppen group and that group's share (decision
 D5-a of 11 December; the table `design` of t13_results.json, T13). Middle ring: the Koeppen composition of every sector (the five
 groups A-E, stacked). Inner disc: the phase density of the class ring on the top plane (72 bins; for an unordered class the top-plane
 phase is drawn in grey, the digit being the fallback index). The inset states the ladder reading of rule R2: the plane-1 excess and
@@ -46,6 +46,6 @@ ax = axes.ravel()[10]; ax.axis('off')
 hs = [plt.Line2D([], [], marker='s', linestyle='none', markersize=7, color=KOPPEN[g], label=f'{g}  {KOPPEN_NAME[g]}') for g in GROUPS]
 ax.legend(handles=hs, loc='center', frameon=False, fontsize=FS - 1, title='K\u00f6ppen group', title_fontsize=FS - 1, labelspacing=0.9)
 ax = axes.ravel()[11]; ax.axis('off')
-ax.text(0.02, 0.5, 'outside: the twelve sectors,\nnumbered, with the dominant\nK\u00f6ppen group and its share\n\nmiddle: the K\u00f6ppen\ncomposition of the sector\n\ninside: the phase density on\nthe top plane (grey where\nthe level is unordered)', ha='left', va='center', fontsize=FS - 1, color=INK, linespacing=1.25, transform=ax.transAxes)
+ax.text(0.02, 0.5, 'outside: the ten sectors,\nnumbered, with the dominant\nK\u00f6ppen group and its share\n\nmiddle: the K\u00f6ppen\ncomposition of the sector\n\ninside: the phase density on\nthe top plane (grey where\nthe level is unordered)', ha='left', va='center', fontsize=FS - 1, color=INK, linespacing=1.25, transform=ax.transAxes)
 fig.subplots_adjust(wspace=0.02, hspace=0.12, left=0.0, right=1.0, top=0.98, bottom=0.0)
 savefig(fig, 'fig_ring_wheels.pdf')

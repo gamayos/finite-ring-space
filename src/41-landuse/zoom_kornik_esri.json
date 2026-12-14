@@ -1,0 +1,17 @@
+{
+ "source": "Esri World Imagery (ArcGIS World_Imagery tile service)",
+ "zoom": 16,
+ "tiles": [
+  35875,
+  21571,
+  35882,
+  21578
+ ],
+ "attribution": "Esri, Maxar, Earthstar Geographics, and the GIS User Community",
+ "window": {
+  "west": 17.071220576965718,
+  "east": 17.108779423034285,
+  "south": 52.23350161696011,
+  "north": 52.25649838303988
+ }
+}

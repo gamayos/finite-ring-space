@@ -7,7 +7,8 @@ The statistic measures how far the content is from the product of its levels; it
 the chart, and no claim rests on it.  Usage: python3 level_dependence.py <register_global.npz> [out.json]"""
 import numpy as np, sys, json
 
-names = {0: 'tree', 1: 'shrub', 2: 'grass', 3: 'crop', 4: 'built', 5: 'bare', 6: 'snow', 7: 'water', 8: 'wetland', 9: 'mangrove', 10: 'moss'}
+from design import CLASSES, NAMES, B2, B3, K_TAIL   # D37-a
+names = {i: NAMES[c] for i, c in enumerate(CLASSES)}; STATES = B2 * B3 * K_TAIL
 
 def H(A):
     cnt = np.unique(A, axis=0, return_counts=True)[1]; p = cnt / len(A); return float(-(p * np.log2(p)).sum())
@@ -20,13 +21,13 @@ def run(path, out):
     print(f'nodes {n}; entropies (bits) ' + ', '.join(f'{k} {v:.2f}' for k, v in Hs.items()) + f'; joint {Hall:.2f}; sum of marginals {sum(Hs.values()):.2f}; multi-information {multi:.2f}')
     print('pairwise mutual information (bits): ' + ', '.join(f'I({k}) {v:.2f}' for k, v in pair.items()))
     per = {}; w = {'s2;s3|c': 0.0, 's2;t|c': 0.0, 's3;t|c': 0.0}
-    print('class      n   I(s2;s3|c) I(s2;t|c) I(s3;t|c) | occupied of 4608 | H(s2,s3,t) sum of marginals')
+    print(f'class      n   I(s2;s3|c) I(s2;t|c) I(s3;t|c) | occupied of {STATES} | H(s2,s3,t) sum of marginals')
     for c in np.unique(D[:, 0]):
         Dc = D[D[:, 0] == c]; nc = len(Dc); h = lambda *k: H(Dc[:, list(k)])
         i23 = h(1) + h(2) - h(1, 2); i2t = h(1) + h(3) - h(1, 3); i3t = h(2) + h(3) - h(2, 3)
-        occ = len(np.unique(Dc, axis=0)); per[names[int(c)]] = dict(n=int(nc), I_s2_s3=i23, I_s2_t=i2t, I_s3_t=i3t, occupied=occ, occupied_fraction=occ / 4608, H_joint=h(1, 2, 3), H_sum=h(1) + h(2) + h(3))
+        occ = len(np.unique(Dc, axis=0)); per[names[int(c)]] = dict(n=int(nc), I_s2_s3=i23, I_s2_t=i2t, I_s3_t=i3t, occupied=occ, occupied_fraction=occ / STATES, H_joint=h(1, 2, 3), H_sum=h(1) + h(2) + h(3))
         for k, v in zip(w, (i23, i2t, i3t)): w[k] += v * nc / n
-        print(f"{names[int(c)]:9s} {nc:6d}   {i23:.2f}       {i2t:.2f}      {i3t:.2f}    | {occ:4d} ({occ/4608:.3f})      | {h(1,2,3):.2f} {h(1)+h(2)+h(3):.2f}")
+        print(f"{names[int(c)]:9s} {nc:6d}   {i23:.2f}       {i2t:.2f}      {i3t:.2f}    | {occ:4d} ({occ/STATES:.3f})      | {h(1,2,3):.2f} {h(1)+h(2)+h(3):.2f}")
     print('node-weighted conditional mutual information (bits): ' + ', '.join(f'I({k}) {v:.2f}' for k, v in w.items()))
     json.dump(dict(n=int(n), entropies=Hs, joint=Hall, multi_information=multi, pairwise=pair, per_class=per, conditional_weighted=w), open(out, 'w'), indent=1)
 

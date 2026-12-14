@@ -9,9 +9,10 @@ from sklearn.neighbors import KNeighborsClassifier
 from scipy.linalg import subspace_angles
 
 THETA = 0.021
-names = {10:'tree',20:'shrub',30:'grass',40:'crop',50:'built',60:'bare',70:'snow',80:'water',90:'wetland',95:'mangrove',100:'moss'}
-d = np.load('sample_tiles.npz'); X = d['X'] / np.linalg.norm(d['X'], axis=1, keepdims=True); y = d['y']; lon = d['lon']; lat = d['lat']; tile = d['tile']; tiles = [str(t) for t in d['tiles']]
-c = np.load('census_02.npz'); Xc = c['X'] / np.linalg.norm(c['X'], axis=1, keepdims=True); lonc = c['lon']; latc = c['lat']
+from design import merge_labels, load_census_02, NAMES   # D37-a (11 December 2026): ten classes, the census from its banked halves
+names = NAMES
+d = np.load('sample_tiles.npz'); X = d['X'] / np.linalg.norm(d['X'], axis=1, keepdims=True); y = merge_labels(d['y']); lon = d['lon']; lat = d['lat']; tile = d['tile']; tiles = [str(t) for t in d['tiles']]
+c = load_census_02(); Xc = c['X'] / np.linalg.norm(c['X'], axis=1, keepdims=True); lonc = c['lon']; latc = c['lat']
 rs = np.random.RandomState(13)
 # pseudo-labels for the census from the tile classifier (64-D kNN, 0.864 held-out accuracy on the tiles)
 knn = KNeighborsClassifier(n_neighbors=10).fit(X, y); yc = knn.predict(Xc)

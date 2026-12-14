@@ -218,9 +218,9 @@ table.ledger tr.target td { background: var(--sub-bg); }
 .tag.t { color: var(--pub); background: var(--pub-bg); }   .tag.d { color: var(--dra); background: var(--dra-bg); }
 .tag.i { color: var(--sub); background: var(--sub-bg); }   .tag.r { color: var(--ess); background: var(--ess-bg); }
 .tag.om { color: var(--rev); background: var(--rev-bg); }  .tag.o { color: var(--rej); background: var(--rej-bg); }
-.tag.g, .tag.p { color: var(--ink); background: var(--rule-soft); } .tag.e { color: var(--pre); background: var(--pre-bg); }
+.tag.g, .tag.p { color: var(--ink); background: var(--rule-soft); } .tag.e { color: var(--pre); background: var(--pre-bg); } .tag.n { color: var(--pre); background: var(--pre-bg); }
 .dot.t-t { background: var(--pub); } .dot.t-d { background: var(--dra); } .dot.t-i { background: var(--sub); } .dot.t-r { background: var(--ess); }
-.dot.t-om { background: var(--rev); } .dot.t-o { background: var(--rej); } .dot.t-g, .dot.t-p { background: var(--ink); } .dot.t-e { background: var(--pre); } .dot.t-all { background: var(--ink-faint); }
+.dot.t-om { background: var(--rev); } .dot.t-o { background: var(--rej); } .dot.t-g, .dot.t-p { background: var(--ink); } .dot.t-e { background: var(--pre); } .dot.t-n { background: var(--pre); } .dot.t-all { background: var(--ink-faint); }
 .dot.ok { background: var(--pub); } .dot.fail { background: var(--rej); }
 .wit.ok { color: var(--pub); } .wit.fail { color: var(--rej); }
 /* ---- Lean witnesses (added by tools/site_build.py): the declaration name, its axioms dot, the live link ---- */

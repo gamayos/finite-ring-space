@@ -8,9 +8,10 @@ reading some (a, b) gives a resultant near 1.  Frames tested: released pairs, pa
 (the E2a frame), and the same within one land-cover class.  Chart-grade [approx]."""
 import numpy as np, math, itertools
 from sklearn.decomposition import PCA
-d = np.load('sample_tiles.npz'); X = d['X'] / np.linalg.norm(d['X'], axis=1, keepdims=True); y = d['y']; n = len(X)
-c = np.load('census_02.npz'); Xc = c['X'] / np.linalg.norm(c['X'], axis=1, keepdims=True)
-names = {10:'tree',20:'shrub',30:'grass',40:'crop',50:'built',60:'bare',70:'snow',80:'water',90:'wetland',95:'mangrove',100:'moss'}
+from design import merge_labels, load_census_02, NAMES   # D37-a (11 December 2026): ten classes, the census from its banked halves
+d = np.load('sample_tiles.npz'); X = d['X'] / np.linalg.norm(d['X'], axis=1, keepdims=True); y = merge_labels(d['y']); n = len(X)
+c = load_census_02(); Xc = c['X'] / np.linalg.norm(c['X'], axis=1, keepdims=True)
+names = NAMES
 
 def phases(Z):
     return np.stack([np.arctan2(Z[:, 2*j+1], Z[:, 2*j]) for j in range(Z.shape[1]//2)], 1)

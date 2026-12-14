@@ -35,12 +35,15 @@ def support_bins(th, bins=36):
     h = np.histogram(th % (2*np.pi), bins=bins, range=(0, 2*np.pi))[0]
     return int((h > max(3, 0.002*len(th))).sum())
 
-def sector_distance(i, j, arc, B=12):
+def sector_distance(i, j, arc, B=B2):
     d = np.abs(i - j)
     return d if arc else np.minimum(d, B - d)
 
-def ring_property(Xc, L, arc, B=12, min_sector=MIN_SECTOR):
-    """mean cosine between unit sector centroids at sector distance 1..6; Spearman over the six distances."""
+MIN_POP = -(-2 * B2 // 3)   # the ring-property test needs two thirds of the sectors populated: 8 of 12 (D4), 7 of 10 (D-9)
+DMAX = B2 // 2              # sector distances 1..B/2: 1..6 at twelve, 1..5 at ten
+
+def ring_property(Xc, L, arc, B=B2, min_sector=MIN_SECTOR):
+    """mean cosine between unit sector centroids at sector distance 1..B/2; Spearman over those distances."""
     C, occ = [], []
     for k in range(B):
         mk = L == k
@@ -51,10 +54,10 @@ def ring_property(Xc, L, arc, B=12, min_sector=MIN_SECTOR):
     C = np.array(C); occ = np.array(occ); G = C @ C.T
     for tag, a in (('design', arc), ('cyclic', False)):
         prof = []
-        for d in range(1, 7):
+        for d in range(1, DMAX + 1):
             vals = [G[i, j] for i in range(len(occ)) for j in range(i+1, len(occ)) if sector_distance(occ[i], occ[j], a, B) == d]
             prof.append(float(np.mean(vals)) if vals else None)
-        have = [(d, v) for d, v in zip(range(1, 7), prof) if v is not None]
+        have = [(d, v) for d, v in zip(range(1, DMAX + 1), prof) if v is not None]
         rho = float(spearmanr([d for d, _ in have], [v for _, v in have]).statistic) if len(have) >= 3 else None
         out[tag] = dict(profile=prof, spearman=rho, distances=len(have))
     return out
@@ -122,7 +125,7 @@ def run(nodes_path, outdir, nprobes=20000):
     # --- the design: one frame of record per class on the pool
     frames = {}; L2 = np.full(n, -1); L3 = np.full(n, -1)
     print('\n=== the design (frame of record per class, pool outside the test regions) ===')
-    print('class       n  ring excess  m   var  arc  gap sup  origin   amp cells width | occupancy of the twelve sectors (pop) | L3 ring excess arc')
+    print(f'class       n  ring excess  m   var  arc  gap sup  origin   amp cells width | occupancy of the {B2} sectors (pop) | L3 ring excess arc')
     for cls in np.unique(y):
         m = pool & (y == cls)
         if m.sum() < MIN_TRAIN: continue
@@ -135,15 +138,15 @@ def run(nodes_path, outdir, nprobes=20000):
                 ('meta', np.array([fr['ring'], fr['arc'], fr['origin'], fr['ring2'], fr['arc2'], fr['origin2'], fr['amp']])),
                 ('km2', fr['km2'].cluster_centers_ if fr['km2'] is not None else np.zeros((0, 64))),
                 ('km3', fr['km3'].cluster_centers_ if fr['km3'] is not None else np.zeros((0, 64))))})
-    # --- the ring property on the design frame, every class with >= 8 populated sectors
-    print('\n=== ring property on the design frame (mean sector-centroid cosine at sector distance 1..6; Spearman; design distance | cyclic diagnostic) ===')
+    # --- the ring property on the design frame, every class with >= MIN_POP populated sectors (two thirds)
+    print(f'\n=== ring property on the design frame (mean sector-centroid cosine at sector distance 1..{DMAX}; Spearman; design distance | cyclic diagnostic) ===')
     for cls, fr in frames.items():
         m = y == cls
         rp = ring_property(X[m], L2[m], fr['arc']); res['ring_design'][cls] = rp
         rp3 = ring_property(X[m], L3[m], fr['arc2']); res['ring_design_L3'][cls] = rp3
         if 'design' in rp:
             pr = ' '.join(f'{v:5.2f}' if v is not None else '   --' for v in rp['design']['profile'])
-            rho = rp['design']['spearman']; flag = ('PASS' if rho <= -0.9 else 'FAIL') if (rp['populated'] >= 8 and rho is not None) else 'n/a (< 8 populated)' if rp['populated'] < 8 else '-'
+            rho = rp['design']['spearman']; flag = ('PASS' if rho <= -0.9 else 'FAIL') if (rp['populated'] >= MIN_POP and rho is not None) else f'n/a (< {MIN_POP} populated)' if rp['populated'] < MIN_POP else '-'
             cyc = rp['cyclic']['spearman']
             print(f"{names[cls]:9s} {'arc' if fr['arc'] else 'circle':6s} pop {rp['populated']:2d}: {pr} | rho {rho if rho is None else round(rho,3)} {flag} | cyclic rho {cyc if cyc is None else round(cyc,3)} | L3 pop {rp3['populated']:2d} rho {rp3.get('design',{}).get('spearman')}")
     print(f'[{time.time()-t0:.0f} s]')
@@ -167,8 +170,8 @@ def run(nodes_path, outdir, nprobes=20000):
             m = ev & (y == cls)
             if m.sum() >= MIN_SECTOR: rings[cls] = dict(ring=fr['ring'], arc=fr['arc'], **ring_property(X[m], L2r[m], fr['arc']))
         res['splits'].append(dict(rep=rep, train_blocks=ntr, eval_blocks=len(ub) - ntr, train_nodes=int(tr.sum()), eval_nodes=int(ev.sum()), purity=pur, rings=rings))
-        rp = ' '.join(f"{names[c]}:{r['design']['spearman']:.2f}" for c, r in rings.items() if 'design' in r and r['design']['spearman'] is not None and r['populated'] >= 8)
-        print(f"rep {rep}: train {int(tr.sum())} eval {int(ev.sum())} probes {pur['n']} | purity L1 {pur['L1']:.3f} L1.L2 {pur['L2']:.3f} (within one {pur['L2_within1']:.3f}) L1.L2.L3 {pur['L3']:.3f} | ring rho (>= 8 populated): {rp} [{time.time()-t0:.0f} s]")
+        rp = ' '.join(f"{names[c]}:{r['design']['spearman']:.2f}" for c, r in rings.items() if 'design' in r and r['design']['spearman'] is not None and r['populated'] >= MIN_POP)
+        print(f"rep {rep}: train {int(tr.sum())} eval {int(ev.sum())} probes {pur['n']} | purity L1 {pur['L1']:.3f} L1.L2 {pur['L2']:.3f} (within one {pur['L2_within1']:.3f}) L1.L2.L3 {pur['L3']:.3f} | ring rho (>= {MIN_POP} populated): {rp} [{time.time()-t0:.0f} s]")
     # --- means over the repetitions
     keys = ('L1', 'L2', 'L2_within1', 'L3'); mean_pur = {k: float(np.mean([s['purity'][k] for s in res['splits']])) for k in keys}
     res['purity_mean'] = mean_pur
@@ -181,11 +184,11 @@ def run(nodes_path, outdir, nprobes=20000):
     print('per class (mean): ' + '; '.join(f"{names[c]} {v['L2']:.2f}/{v['L2_within1']:.2f}" for c, v in per.items()))
     ring_mean = {}
     for cls in frames:
-        rhos = [s['rings'][cls]['design']['spearman'] for s in res['splits'] if cls in s['rings'] and 'design' in s['rings'][cls] and s['rings'][cls]['design']['spearman'] is not None and s['rings'][cls]['populated'] >= 8]
+        rhos = [s['rings'][cls]['design']['spearman'] for s in res['splits'] if cls in s['rings'] and 'design' in s['rings'][cls] and s['rings'][cls]['design']['spearman'] is not None and s['rings'][cls]['populated'] >= MIN_POP]
         pops = [s['rings'][cls]['populated'] for s in res['splits'] if cls in s['rings']]
         ring_mean[cls] = dict(spearman_mean=float(np.mean(rhos)) if rhos else None, reps=len(rhos), populated=pops)
     res['ring_mean'] = ring_mean
-    print('ring property, mean Spearman over the repetitions with >= 8 populated sectors: ' + '; '.join(f"{names[c]} {v['spearman_mean']:.3f} ({v['reps']} reps, pop {min(v['populated'])}-{max(v['populated'])}) {'PASS' if v['spearman_mean'] <= -0.9 else 'FAIL'}" for c, v in ring_mean.items() if v['spearman_mean'] is not None))
+    print(f'ring property, mean Spearman over the repetitions with >= {MIN_POP} populated sectors: ' + '; '.join(f"{names[c]} {v['spearman_mean']:.3f} ({v['reps']} reps, pop {min(v['populated'])}-{max(v['populated'])}) {'PASS' if v['spearman_mean'] <= -0.9 else 'FAIL'}" for c, v in ring_mean.items() if v['spearman_mean'] is not None))
     print('not tested (fewer than 8 populated sectors): ' + ', '.join(f"{names[c]} (pop {min(v['populated'])}-{max(v['populated'])})" for c, v in ring_mean.items() if v['spearman_mean'] is None and v['populated']))
     json.dump(res, open(os.path.join(outdir, 't12_results.json'), 'w'), indent=1, default=str)
     print(f'[{time.time()-t0:.0f} s] written {outdir}/t12_results.json, sector_frames_global.npz')

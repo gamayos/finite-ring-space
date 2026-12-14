@@ -3,7 +3,8 @@ content in the tail against the floor, the correlation-integral count dimension 
 sample, and the effective dimension of the residual left by the tower encoding."""
 import numpy as np, math
 from sklearn.decomposition import PCA
-d=np.load('sample_tiles.npz'); X=d['X']; y=d['y']; X/=np.linalg.norm(X,axis=1,keepdims=True); n=len(X)
+from design import merge_labels, load_census_02, NAMES   # D37-a (11 December 2026): ten classes, the census from its banked halves
+d=np.load('sample_tiles.npz'); X=d['X']; y=merge_labels(d['y']); X/=np.linalg.norm(X,axis=1,keepdims=True); n=len(X)
 pca=PCA(64).fit(X); ev=pca.explained_variance_ratio_; lam=pca.explained_variance_
 print('PCA variance shares: top-4 %.3f, top-8 %.3f, top-16 %.3f, top-32 %.3f, 33-64 %.3f' % (ev[:4].sum(), ev[:8].sum(), ev[:16].sum(), ev[:32].sum(), ev[32:].sum()))
 print('eigenvalue ratio lam_33/lam_64 = %.2f (flat tail if near 1); per-component std in the tail: %.4f to %.4f rad' % (lam[32]/lam[63], math.sqrt(lam[32]), math.sqrt(lam[63])))

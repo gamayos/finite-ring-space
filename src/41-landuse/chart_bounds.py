@@ -9,12 +9,13 @@ from sklearn.cluster import KMeans
 from sklearn.neighbors import KNeighborsClassifier
 
 SEED = 13
+from design import merge_labels, load_census_02, NAMES   # D37-a (11 December 2026): ten classes, the census from its banked halves
 d = np.load('sample_tiles.npz', allow_pickle=True)
-X = d['X']; y = d['y']
+X = d['X']; y = merge_labels(d['y'])
 X = X / np.linalg.norm(X, axis=1, keepdims=True)
 n = len(X)
 classes, counts = np.unique(y, return_counts=True)
-names = {10:'tree',20:'shrub',30:'grass',40:'crop',50:'built',60:'bare',70:'snow',80:'water',90:'wetland',95:'mangrove',100:'moss'}
+names = NAMES
 itr, ite = train_test_split(np.arange(n), test_size=0.3, random_state=SEED, stratify=y)
 Xtr, Xte, ytr, yte = X[itr], X[ite], y[itr], y[ite]
 

@@ -4,10 +4,12 @@ Kurepa's left factorial K(N) = 0! + 1! + ... + (N-1)! counts the laws of the par
 is a permutation of the states. The theme holds the exact arithmetic of "Kurepa's Hypothesis and the Limit of Arithmetic
 Coherence": the residues of K(N), of N! and of the derangement numbers D_n; the cycles of a walk x -> x + s; the counts
 of laws by enumeration; the vectors P and f on a prime shell, the Bell numbers and the truncated exponential; and the
-bounded sentence that states "l does not divide K(l)" in an arithmetic frame.
+bounded sentence that states "l does not divide K(l)" in an arithmetic frame; and the replay of the certificate of
+the congruences of bounded degree (Theorem 6.3).
 
-Every function works on residues or on small integers. No function forms N! or K(N) as an integer above N = 82, the
-last cardinality whose factorial is below the cardinality of the Carrier. Integers and the standard library only.
+Every function but the replay works on residues or on small integers. No function forms N! or K(N) as an integer above
+N = 82, the last cardinality whose factorial is below the cardinality of the Carrier. The replay computes determinants
+of integer vectors as integers. Integers and the standard library only.
 """
 import sys
 from math import gcd, isqrt
@@ -274,3 +276,199 @@ def first_failure_model(failures, bound):
     ps = [q for q in primes_upto(bound) if q > 2]
     first = min(failures)
     return first, [q for q in ps if all(f > q for f in failures)]
+
+
+# ---- the certificate of the congruences of bounded degree (24:F6; Theorem 6.3 of the paper) --------------------------------
+# class of l modulo 8: (shells used, relations found, bound), Table 2 of the paper
+CERTIFICATE = {3: (178, 42, 885149), 7: (178, 42, 1119464), 1: (418, 30, 35681), 5: (418, 30, 7469)}
+
+
+def primes_in_class(lo, hi, c):
+    """The primes q with lo <= q < hi and q = c modulo 8."""
+    return [q for q in range(lo, hi) if q % 8 == c and all(q % d for d in range(3, isqrt(q) + 1, 2))]
+
+
+def bernoulli_residue(n, l):
+    """The residue of the Bernoulli number B_n on the shell of l states, from the power sum modulo l^2."""
+    m = l * l
+    return (sum(pow(k, n, m) for k in range(1, l)) % m) // l % l
+
+
+def unit_residues(l):
+    """The residues t/2 and w/2 on a shell l = 4k + 1, for the least solution of t^2 - l w^2 = -4, from the period of
+    the reduced forms of discriminant l. No integer above l is formed: the two numbers are carried as residues."""
+    s = isqrt(l); P, Q = 1, 2
+    a = (P + s) // Q; P = a * Q - P; Q = (l - P * P) // Q
+    P1, Q1 = P, Q; A, B = 1, 0
+    while True:
+        iq = pow(Q, l - 2, l)
+        A, B = A * P * iq % l, (A + B * P) * iq % l
+        a = (P + s) // Q; P = a * Q - P; Q = (l - P * P) // Q
+        if (P, Q) == (P1, Q1): break
+    return A, B
+
+
+def class_number_of_periods(l):
+    """The class number on a shell l = 4k + 1: the number of periods of the reduced forms of discriminant l."""
+    s = isqrt(l); red = set()
+    for P in range(1, s + 1, 2):
+        for Q in range(2, 2 * s + 2, 2):
+            if (l - P * P) % (2 * Q) == 0 and s - P < Q <= s + P: red.add((P, Q))
+    seen = set(); cycles = 0
+    for x in red:
+        if x in seen: continue
+        cycles += 1; P, Q = x
+        while (P, Q) not in seen:
+            seen.add((P, Q)); a = (P + s) // Q; P = a * Q - P; Q = (l - P * P) // Q
+    return cycles
+
+
+def class_quantities(l):
+    """The quantities of Theorem 6.3 on the shell of l states, as residues: u = h!, the quarter sums U and V
+    (K = U + u V), A, L = K(h), E, W1, W2, W3, and the class-number data of the class of l. On l = 4m + 3: hm, the class
+    number from the half sum of the quadratic character, and bq, the Bernoulli number B_(h+1). On l = 4k + 1: tau = t/2,
+    om = w/2, hp, the class number, and bq, the Bernoulli number B_h. The sign of u is checked against the class number."""
+    h = (l - 1) // 2; m = h // 2; c = h - m
+    f = [1] * l
+    for k in range(1, l): f[k] = f[k - 1] * k % l
+    inv = lambda x: pow(x % l, l - 2, l)
+    chi = [-1] * l; chi[0] = 0
+    for k in range(1, h + 1): chi[k * k % l] = 1
+    u = f[h]
+    K = sum(f) % l; A = sum(f[k] if k % 2 == 0 else -f[k] for k in range(l)) % l
+    U = (sum(f[:c]) + sum(f[l - c:])) % l
+    V = (K - U) * inv(u) % l
+    L = sum(f[:h]) % l; E = (L - K) % l
+    W1 = sum(chi[k] * f[k] for k in range(l)) % l
+    cf = 1; W2 = 0; W3 = 0
+    for k in range(l):
+        if k: cf *= chi[k]
+        W2 += cf * f[k]; W3 += cf
+    q = dict(u=u, U=U, V=V, A=A, L=L, E=E, W1=W1, W2=W2 % l, W3=W3 % l)
+    if l % 4 == 3:
+        S = sum(chi[1:h + 1]); hm = S // (2 - chi[2])
+        if hm * (2 - chi[2]) != S or u != (1 if ((hm + 1) // 2) % 2 == 0 else l - 1): raise ValueError(f"shell {l}: the sign of u")
+        q.update(hm=hm % l, bq=bernoulli_residue((l + 1) // 2, l))
+    else:
+        tau, om = unit_residues(l); hp = class_number_of_periods(l)
+        if tau * tau % l != l - 1 or u != (tau if ((hp + 1) // 2) % 2 == 0 else l - tau): raise ValueError(f"shell {l}: the sign of u")
+        q.update(tau=tau, om=om, hp=hp % l, bq=bernoulli_residue((l - 1) // 2, l))
+    return q
+
+
+def certificate_monomials(c):
+    """The monomials of Theorem 6.3 in the class c: 1 or u times a monomial of degree at most 2 in the other quantities.
+    A monomial is (the power of u, the tuple of the names)."""
+    others = ["U", "V", "A", "L", "E", "W1", "W2", "W3"] + (["hm", "bq"] if c % 4 == 3 else ["tau", "om", "hp", "bq"])
+    base = [()]
+    for d in (1, 2): base += _multisets(others, d)
+    return [(0, m) for m in base] + [(1, m) for m in base]
+
+
+def _multisets(names, d):
+    if d == 0: return [()]
+    return [(names[i],) + rest for i in range(len(names)) for rest in _multisets(names[i:], d - 1)]
+
+
+def reduce_by_known_relations(poly, c):
+    """Reduce an integer polynomial {monomial: coefficient} by the known relations of the class c, each used as a rule on
+    its leading monomial: u^2 -> s, L -> U + E + u V, and hm -> -2 bq (classes 3, 7) or tau^2 -> -1, hp om -> tau bq
+    (classes 1, 5). A monomial is a sorted tuple of names. Every step subtracts an integer multiple of one relation, so a
+    polynomial that reduces to nothing is a consequence of the known relations with integer coefficients."""
+    s = 1 if c % 4 == 3 else -1
+    def rewrite(mono):
+        m = list(mono)
+        if "L" in m:
+            m.remove("L"); return [(1, m + ["U"]), (1, m + ["E"]), (1, m + ["u", "V"])]
+        if m.count("u") >= 2:
+            m.remove("u"); m.remove("u"); return [(s, m)]
+        if c % 4 == 3 and "hm" in m:
+            m.remove("hm"); return [(-2, m + ["bq"])]
+        if c % 4 == 1 and m.count("tau") >= 2:
+            m.remove("tau"); m.remove("tau"); return [(-1, m)]
+        if c % 4 == 1 and "hp" in m and "om" in m:
+            m.remove("hp"); m.remove("om"); return [(1, m + ["tau", "bq"])]
+        return None
+    poly = {tuple(sorted(k)): v for k, v in poly.items() if v}
+    while True:
+        for mono, coef in poly.items():
+            r = rewrite(mono)
+            if r is not None: break
+        else: return poly
+        del poly[mono]
+        for k, m in r:
+            key = tuple(sorted(m)); poly[key] = poly.get(key, 0) + coef * k
+            if poly[key] == 0: del poly[key]
+
+
+def certificate_vectors(c):
+    """The reduced vectors of the published program for the class c (docs/24-kurepa/congruence_search.py), with the
+    relations found first: (the number of relations found, the vectors)."""
+    import json, os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "kurepa", f"congruence_basis_{c}.json")
+    with open(path, encoding="utf-8") as fh: d = json.load(fh)
+    return d["rho"], d["order"]
+
+
+def replay_certificate(c):
+    """Replay the certificate of Theorem 6.3 in the class c, in integers. The vectors b_0, ..., b_n have n + 1
+    coordinates: the coefficients of the n monomials and one last coordinate. Returns a dict:
+      shells         the shells used: the first primes of the class above 1000
+      in_lattice     every vector lies in the lattice, checked shell by shell: the last coordinate is 2^40 t, and t is
+                     the sum of the coefficients times the residues of the monomials, modulo the shell
+      relations      the number of relations found; they stand first, with last coordinate 0
+      in_ideal       every relation found reduces to nothing by the known relations
+      generate       the vectors generate the lattice: the last leading minor of their Gram matrix is divisible by 2^80
+                     and then by the square of each shell in turn, with quotient 1
+      dual           for each k beyond the relations found, an integer vector w_k has product 0 with every earlier vector
+                     and a positive product N_k with b_k
+      least          the least integer part of N_k^2 / (w_k . w_k) over these k
+      bound          the largest integer whose square is at most `least`
+    By the bound on a short vector (FRC.Kurepa.short_vector_bound) an integer combination of the vectors with a nonzero
+    coefficient beyond the relations found has squared norm at least `least`. The vectors w_k come from a fraction-free
+    elimination on the Gram matrix; the check of their products is made on the vectors themselves. No rational number is
+    formed. The product of the shells is not formed: the last leading minor is divided by the square of each shell in turn."""
+    nshell, _, _ = CERTIFICATE[c]
+    shells = primes_in_class(1000, 10 ** 6, c)[:nshell]
+    monos = certificate_monomials(c); n = len(monos); m = n + 1
+    rho, order = certificate_vectors(c)
+    def value(q, mono, l):
+        r = q["u"] if mono[0] else 1
+        for x in mono[1]: r = r * q[x] % l
+        return r
+    res = {}
+    for l in shells:
+        q = class_quantities(l); res[l] = [value(q, mono, l) for mono in monos]
+    in_lattice = len(order) == m and all(len(row) == m and row[n] % (1 << 40) == 0 and
+        all((row[n] >> 40) % l == sum(ci * x for ci, x in zip(row, res[l])) % l for l in shells) for row in order)
+    first = all(row[n] == 0 and any(row) for row in order[:rho])
+    in_ideal = True
+    for row in order[:rho]:
+        poly = {}
+        for ci, (pu, names) in zip(row, monos):
+            if ci: poly[tuple(sorted(("u",) * pu + names))] = ci
+        in_ideal = in_ideal and not reduce_by_known_relations(poly, c)
+    # the fraction-free elimination: G on its upper triangle; row i of the multipliers is Lr[i] + [Ld[i]] on b_0..b_k, b_i
+    G = [[sum(x * y for x, y in zip(order[i], order[j])) if j >= i else 0 for j in range(m)] for i in range(m)]
+    Lr = [[] for _ in range(m)]; Ld = [1] * m
+    prev = 1; last = 0; dual = True; least = None
+    for k in range(m):
+        pk = G[k][k]; rk = G[k]; Lk = Lr[k]; dk = Ld[k]; last = pk
+        if pk <= 0: return dict(shells=shells, in_lattice=in_lattice, relations=rho, in_ideal=in_ideal, generate=False, dual=False, least=0, bound=0)
+        if k >= rho:
+            w = [sum(Lk[j] * order[j][i] for j in range(k)) + dk * order[k][i] for i in range(m)]
+            N = sum(x * y for x, y in zip(w, order[k])); ww = sum(x * x for x in w)
+            dual = dual and N > 0 and all(sum(x * y for x, y in zip(w, order[j])) == 0 for j in range(k))
+            q = N * N // ww; least = q if least is None else min(least, q)
+        for i in range(k + 1, m):
+            f = rk[i]; ri = G[i]
+            for j in range(i, m): ri[j] = (ri[j] * pk - f * rk[j]) // prev
+            Lr[i] = [(x * pk - f * y) // prev for x, y in zip(Lr[i], Lk)] + [-f * dk // prev]
+            Ld[i] = Ld[i] * pk // prev
+        prev = pk
+    x = last; generate = x % (1 << 80) == 0; x >>= 80
+    for l in shells:
+        generate = generate and x % (l * l) == 0; x //= l * l
+    generate = generate and x == 1
+    return dict(shells=shells, in_lattice=in_lattice and first, relations=rho, in_ideal=in_ideal, generate=generate, dual=dual,
+                least=least, bound=isqrt(least))

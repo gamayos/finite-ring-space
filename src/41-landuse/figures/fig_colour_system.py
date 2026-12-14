@@ -1,5 +1,5 @@
 """fig_colour_system.py -- V1 of the atlas (T27): the colour system of Definition 7.1 (ledger B6) drawn once. Top: the closed wheel of a
-circle (twelve sectors, twelve hues), the open range of an arc (the gap unhued), and the second digit as saturation (three of twelve
+circle (ten sectors, ten hues), the open range of an arc (the gap unhued), and the second digit as saturation (three of ten
 steps shown). Bottom: the ten class base symbols. Drawn at the text width, type at \\small. Chart-grade [approx].
 Output: figures/fig_colour_system.pdf."""
 import numpy as np
@@ -21,7 +21,7 @@ ax = fig.add_subplot(gs[0, 2])
 for j, (sat, lab) in enumerate(((1.0, 'full'), (0.6, 'mid'), (0.25, 'low'))):
     for k in range(B2): ax.add_patch(plt.Rectangle((k, 2 - j), 0.92, 0.84, facecolor=sector_hue(k, False, sat=sat), edgecolor='none'))
     ax.text(B2 + 0.3, 2 - j + 0.42, lab, ha='left', va='center', fontsize=FS - 1, color=INK)
-ax.set_title('the next digit: saturation\n(three of twelve steps)', fontsize=FS, y=0.98)
+ax.set_title('the next digit: saturation\n(three of ten steps)', fontsize=FS, y=0.98)
 ax.set_xlim(-0.3, B2 + 2.4); ax.set_ylim(-0.3, 3.1); ax.axis('off')
 ax = fig.add_subplot(gs[1, :])
 for i, c in enumerate(ORDER):

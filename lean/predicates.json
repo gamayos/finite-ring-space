@@ -1275,8 +1275,8 @@
    "24:E6": "Kurepa",
    "24:E7": "Kurepa",
    "24:E9": "Kurepa",
-   "24:F1": "Kurepa",
    "24:F2": "Kurepa",
+   "24:F3": "Kurepa",
    "24:F4": "Kurepa",
    "24:G2": "Kurepa",
    "24:G3": "Kurepa",
@@ -1284,7 +1284,10 @@
    "24:G6": "Kurepa",
    "24:G7": "Kurepa",
    "24:G8": "Kurepa",
-   "24:G9": "Kurepa"
+   "24:G9": "Kurepa",
+   "24:P1": "Kurepa",
+   "24:P2": "Kurepa",
+   "24:P3": "Kurepa"
   }
  },
  "48-monster": {

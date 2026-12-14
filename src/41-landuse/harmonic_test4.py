@@ -3,8 +3,9 @@ does the local content carry its own harmonic ladder?  Iterated: PCA within the 
 top eigenplanes with a permutation null, then the ladder against the local fundamental. Chart-grade [approx]."""
 import numpy as np, math, itertools
 from sklearn.decomposition import PCA
-d = np.load('sample_tiles.npz'); X = d['X'] / np.linalg.norm(d['X'], axis=1, keepdims=True); y = d['y']; tile = d['tile']; tiles = d['tiles']
-names = {10:'tree',20:'shrub',30:'grass',40:'crop',50:'built',60:'bare',70:'snow',80:'water',90:'wetland',95:'mangrove',100:'moss'}
+from design import merge_labels, load_census_02, NAMES   # D37-a (11 December 2026): ten classes, the census from its banked halves
+d = np.load('sample_tiles.npz'); X = d['X'] / np.linalg.norm(d['X'], axis=1, keepdims=True); y = merge_labels(d['y']); tile = d['tile']; tiles = d['tiles']
+names = NAMES
 rs = np.random.RandomState(13)
 def ph(Z, j): return np.arctan2(Z[:, 2*j+1], Z[:, 2*j])
 def ladder(Xt, label, yt=None):

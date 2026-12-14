@@ -114,7 +114,8 @@ def main():
                             set_fraction=round(float(size.mean()), 5), set_fraction_median=round(float(np.median(size)), 6), prefixes=int(len(np.unique(pid)))))
             print(f'  {name:14s} level {lev+1} ({bits[lev]:4.1f} bits, {out[-1]["prefixes"]:6d} prefixes): recall@10 {rec.mean():.3f} (median {np.median(rec):.2f}); set fraction {size.mean():.5f} (median {np.median(size):.6f})', flush=True)
         return out
-    res['F5']['register'] = prefix_eval(Dn, 'register', [np.log2(10), np.log2(120), np.log2(1440), np.log2(46080)])
+    from design import RADIX
+    res['F5']['register'] = prefix_eval(Dn, 'register', [float(np.log2(np.prod(RADIX[:k + 1]))) for k in range(4)])
     sub = rs.choice(m, 60000, replace=False); PQ = np.zeros((m, 4), int); cents = []
     for q in range(4):
         sl = slice(16 * q, 16 * q + 16); km = KMeans(256, n_init=1, random_state=SEED, max_iter=50).fit(Xn[sub][:, sl]); PQ[:, q] = km.predict(Xn[:, sl]); cents.append(km.cluster_centers_)

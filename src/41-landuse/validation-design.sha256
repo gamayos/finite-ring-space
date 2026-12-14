@@ -2,3 +2,7 @@
 8b94d41637d1f8ecb4ac5036f660a825fb42758acd6a5955d3c82fe07f05ebc1  validation-design.md  (after the §9 entries D-1..D-4 of 14 Sep 2026, T11 rehearsal; §§1-8 unchanged)
 f6f958bb16c5c0be10358cf3f50355b4c41de405d398346b69b648625ae28aaa  validation-design.md  (after the §9 entries D-5, D-6 of 1 Dec 2026, the state record; §§1-8 unchanged)
 c5faa2e37b1d8538b31c86702abd024ad00a5c760e613f2fbf419e5ffc40f7c2  validation-design.md  (after the §9 entry D-7 of 1 Dec 2026, D10-a; §§1-8 unchanged)
+96cb2d1cb37f56e31ebfffd2a6c270a3b43ec75b1b57c4a9dd576ae67f16c831  validation-design.md  (after the §9 entry D-8 of 11 Dec 2026, D5-a/D30-a; §§1-8 unchanged)
+b2e89eb16eebe1883ce916de1be537aa11615f77d326a63789d5a53cb7d31a23  validation-design.md  (after the §9 entry D-9 of 11 Dec 2026, D37-a, the decimal register; §§1-8 unchanged)
+85b4ab6f9c5f416292237d3643cd05a90dbf4d20d6d3ae4e5d69f1b1080b07d5  validation-design.md  (after the §9 entry D-10 of 12 Dec 2026, D41-a to D50-a, the hexadecimal register; §§1-8 unchanged)
+5ffda228b53ca3a80ccd1f9964f8feeafee21b6ae33bc66c90225e784370e9a0  validation-design.md  (D-10 corrected 12 Dec 2026, 21:50: the hemisphere is the first bit of the word, the class the first four digits; the line above is superseded; §§1-8 unchanged)

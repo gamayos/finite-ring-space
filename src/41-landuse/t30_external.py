@@ -15,7 +15,8 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import normalized_mutual_info_score as NMI, adjusted_mutual_info_score as AMI, roc_auc_score
 from scipy.stats import mannwhitneyu, spearmanr
 
-SEED = 13; B2 = 12; B3 = 12; MIN = 40; PARITY = 0.9; NPERM = 200
+from design import B2, B3   # D37-a
+SEED = 13; MIN = 40; PARITY = 0.9; NPERM = 200
 NAMES = {10: 'tree', 20: 'shrub', 30: 'grass', 40: 'crop', 50: 'built', 60: 'bare', 70: 'snow', 80: 'water', 90: 'wetland', 100: 'moss'}
 REGIONS = {'Poland': (14.1, 24.2, 49.0, 54.9), 'Central Valley': (-123.1, -117.6, 34.8, 41.2), 'Mato Grosso': (-56.0, -53.0, -12.0, -9.0)}
 CONTS = ['Africa', 'Asia', 'Europe', 'North America', 'Oceania', 'South America']

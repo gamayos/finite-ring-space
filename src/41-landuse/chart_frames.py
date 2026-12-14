@@ -1,6 +1,6 @@
 """chart_frames.py -- T34 of the 41-landuse blueprint (decision D5-a of 1 December 2026): the frame data of a ring digit are a chart.
-Exact, integers only. A ring level of the register has L = 12 sectors (D4), the cycle C_12 = F_13^x of the smallest laboratory
-Subject. 9-system (row F4, a chart is an eigenfunction) counts the charts of a cycle of L states in the shell F_p: the injective maps
+Exact, integers only. A ring level of the register has L = 10 sectors (D-9 of 11 December 2026; twelve under D4), the cycle
+C_10 = <25> in F_41^x of the smallest laboratory Subject whose unit cycle holds a ten-cycle (C_12 = F_13^x under D4). 9-system (row F4, a chart is an eigenfunction) counts the charts of a cycle of L states in the shell F_p: the injective maps
 psi with psi(f(x)) = lambda psi(x) are x_j -> a lambda^j with a a unit and lambda of order L, (p - 1) phi(L) of them.  A chart reads
 the sector of index j as the unit a lambda^j; the sector index is recovered as the discrete logarithm of the label to the base lambda.
 The seriation of the ring fixes the cyclic ORDER of the sectors (adjacent sectors are adjacent contents, the Robinson property, P2)
@@ -12,7 +12,7 @@ dihedral orbit of order 2L (origin x orientation), and the frame data of a ring 
 (multiplier lambda_0^k, gcd(k, L) = 1, k != +-1) are the skip orderings: the label of sector j + 1 is the label of sector j times
 lambda_0^k, so adjacent labels are k sectors apart in content.  On the Subject 13 with L = 12 there is one coset: 24 of 48, the skip
 multipliers 6 = 2^5 and 11 = 2^7.  Verified below by enumeration for (12, 13) and for every (L, p) with L | p - 1, 3 <= L < p <= 61.
-Output: the counts, and the 24 charts of (12, 13) with their (origin, orientation)."""
+Output: the counts, the 80 compatible charts of (10, 41) on their four cosets and the 24 of (12, 13), with their (origin, orientation)."""
 from math import gcd
 
 def units(p): return [a for a in range(1, p)]
@@ -41,7 +41,8 @@ def robinson_compatible(a, l, l0, L, p):
 
 def verify(L, p, verbose=False):
     C = charts(L, p); assert len(C) == (p - 1) * phi(L), (L, p, len(C))
-    l0 = min(l for a, l in C)                            # the adjacency generator (any generator serves; the counts do not depend on it)
+    g = min(a for a in units(p) if order(a, p) == p - 1)   # the frame's generator g, the smallest primitive root (2 for p = 13, 6 for p = 41)
+    l0 = pow(g, (p - 1) // L, p)                            # the adjacency step lambda_0 = g^((p-1)/L) (2 for (12, 13), 25 for (10, 41), as in ChartFrames41.lean); the counts do not depend on the choice
     good = [(a, l) for a, l in C if robinson_compatible(a, l, l0, L, p)]
     gens = sorted({l for a, l in good})
     assert len(good) == 2 * (p - 1), (L, p, len(good))
@@ -57,6 +58,7 @@ def verify(L, p, verbose=False):
     return len(C), len(good), len(one_coset)
 
 if __name__ == '__main__':
+    verify(10, 41, verbose=True)   # the decimal laboratory pair (D-9); ChartFrames41.lean decides it in the field itself
     verify(12, 13, verbose=True)
     checked = 0
     for p in [q for q in range(5, 62) if all(q % d for d in range(2, int(q**0.5) + 1))]:

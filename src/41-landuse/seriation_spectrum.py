@@ -1,7 +1,7 @@
 """seriation_spectrum.py -- T33 (second certificate, decision D3-a of 1 December 2026): the mode spectrum of the sector Gram.
 Per WorldCover class, on the pooled frame of the frozen rule R1-R5 (class_frames.fit_frame; the rule is not changed): the ring
-phase is cut into the B2 = 12 sectors of D4, the unit sector centroids give the 12 x 12 Gram G of cosines, and G is read on the
-cycle C_12 as 9-system's states-and-modes duality (rows F3, F4: the modes of a cycle are the finite Fourier transform of its
+phase is cut into the B2 sectors of design.py (ten under D-9; twelve under D4), the unit sector centroids give the B2 x B2 Gram G of
+cosines, and G is read on the cycle C_B2 as 9-system's states-and-modes duality (rows F3, F4: the modes of a cycle are the finite Fourier transform of its
 states). Reported, per class and per ring level (L2, and L3 on the residual):
   (i)   the DFT shares s_k of the cyclic-distance profile g(d) of G, harmonics k = 0..6 -- the discriminating quantity is the
         harmonic share h = (s_2 + s_3)/(1 - s_0), the part of the non-constant spectrum beyond the fundamental: a seriated content

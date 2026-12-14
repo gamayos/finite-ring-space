@@ -1,0 +1,46 @@
+{
+ "radix": [
+  10,
+  10,
+  10,
+  100
+ ],
+ "nodes": 414531,
+ "states": 13155,
+ "capacity": 100000,
+ "bits": 16.61,
+ "levels": [
+  {
+   "level": 1,
+   "bits": 3.32,
+   "prefixes": 10,
+   "rmse": 0.8271,
+   "neighbours_in_prefix": 0.812,
+   "unseen_share": 0.0
+  },
+  {
+   "level": 2,
+   "bits": 6.64,
+   "prefixes": 100,
+   "rmse": 0.6133,
+   "neighbours_in_prefix": 0.731,
+   "unseen_share": 0.0
+  },
+  {
+   "level": 3,
+   "bits": 9.97,
+   "prefixes": 777,
+   "rmse": 0.5037,
+   "neighbours_in_prefix": 0.62,
+   "unseen_share": 0.0002
+  },
+  {
+   "level": 4,
+   "bits": 16.61,
+   "prefixes": 11764,
+   "rmse": 0.3862,
+   "neighbours_in_prefix": 0.457,
+   "unseen_share": 0.0129
+  }
+ ]
+}

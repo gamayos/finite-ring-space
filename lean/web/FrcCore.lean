@@ -1,5 +1,5 @@
 /-! FrcCore — the FRC substrate from first principles, one file for the live instance (no Mathlib,
-no axioms). Generated from FrcCore/*.lean in dependency order (Nat, Pigeonhole, Shell, Series, Cycle, Ring, FrameCore, Frame, Parity, Transform, Orbit, Sum, Theme.Projective, Meridian, Theme.Fourier, Theme.Fractional, Theme.Lifts, Theme.Dichotomy, Theme.Rotations, Theme.Heisenberg, Theme.Spectra, Theme.Exclusivity, Theme.Shift, Theme.Quadratic, Theme.Extension, Theme.Domain, Theme.Spin, Theme.Lorentz, Theme.Register, Poly, Theme.Numbers, Theme.Logic, Theme.SecondOrder, Theme.Formation, Theme.History, Theme.Operations, Theme.Derivation, Theme.Syntax, Theme.Reach, Theme.Diagonal, Theme.Threshold, Theme.Sets, Theme.Equivariant, Theme.Transfer, Theme.Field, Theme.Euler, Theme.Foundation, Theme.Drive, Theme.Framed, Theme.Quaternion, Theme.Carrier, Theme.Subject, Theme.Pair, Theme.Hopf, Theme.Symbol, Theme.Gravity, Theme.Lattice, Theme.Drift, Theme.Relaxation, Theme.Window, Theme.Forced, Theme.Readout, Theme.Static, Theme.Quantum, Theme.Observation, Theme.Interference, Theme.Composite, Theme.Unitary, Theme.Interactions, Theme.Fields, Theme.Horizon, Theme.Zeros, Theme.Ladder, Theme.Count, Theme.Circle, Theme.Steps, Theme.Thue, Theme.WindowModes, Theme.Pairing, Theme.Primes, Theme.Flavour, Theme.Dark, Theme.Hadrons, Theme.Super, Theme.Brackets, Theme.YangMills, Theme.Plaquette, Theme.Strata, Theme.Calibration, Theme.Tally, Theme.Causal, Keys.Fourier, Instances, Keys.Frame, Fourier, Keys.Numbers, Keys.Projective, Theme.Orbital, Keys.Algebra, Keys.Foundation, Algebra, Epi, Dimensions, Quaternion, Keys.Extension, Keys.Gravity, Causality, Representation, Keys.Logic, Reductio, Godel, Finitism, Theme.Cells, Keys.Geometry, Geometry, Complex, Theme.Dirac, Theme.Packed, Theme.Plane, Theme.Hermitian, Theme.OpRing, Theme.Operator, Theme.Unipotent, Theme.Spinor, Theme.Kronecker, Theme.Loss, Theme.Det, Theme.Elim, Theme.Cayley, Theme.Product, Theme.Poly, Theme.CharPoly, Theme.Chirality, Theme.Torus, Theme.Charge, Theme.Rank, Keys.Horizon, Keys.Count, Rh, Entropy, Keys.Relaxation, Gravity, Keys.Dirac, Keys.Operator, Dirac, Keys.Subject, S13, Keys.Quantum, Keys.Strata, Quantum, Pnp, Keys.Interactions, Fields, Keys.Flavour, Flavour, Keys.Dark, Dark, Keys.Hadrons, Hadrons, Keys.Carrier, Keys.Domain, Spacetime, Keys.Yangmills, YangMills, Theme.Kurepa, Theme.KurepaCounts, Theme.KurepaWilson, Theme.KurepaVector, Theme.KurepaMoments, Theme.KurepaWalk, Theme.KurepaCycles, Theme.KurepaHalf, Theme.KurepaLaws, Theme.KurepaJoint, Theme.KurepaMirror, Theme.KurepaStep, Theme.KurepaFrame, Theme.KurepaExp, Theme.KurepaProduct, Theme.KurepaBell, Theme.KurepaDecomp, Theme.KurepaPerm, Theme.KurepaPermFix, Theme.KurepaPermDer, Theme.KurepaPermCycle, Theme.KurepaPermRows, Theme.KurepaPermSym, Theme.KurepaBellRec, Theme.KurepaCharacter, Theme.KurepaEuler, Keys.Kurepa, Kurepa, Theme.CountLaw, Theme.CountCensus, Theme.KurepaEvent, Theme.ShellMap, Theme.ChargeCycle, Theme.PairingOrders, Theme.PairingShell, Keys.Countlaw, Monster, Keys.Super, Master)
+no axioms). Generated from FrcCore/*.lean in dependency order (Nat, Pigeonhole, Shell, Series, Cycle, Ring, FrameCore, Frame, Parity, Transform, Orbit, Sum, Theme.Projective, Meridian, Theme.Fourier, Theme.Fractional, Theme.Lifts, Theme.Dichotomy, Theme.Rotations, Theme.Heisenberg, Theme.Spectra, Theme.Exclusivity, Theme.Shift, Theme.Quadratic, Theme.Extension, Theme.Domain, Theme.Spin, Theme.Lorentz, Theme.Register, Poly, Theme.Numbers, Theme.Logic, Theme.SecondOrder, Theme.Formation, Theme.History, Theme.Operations, Theme.Derivation, Theme.Syntax, Theme.Reach, Theme.Diagonal, Theme.Threshold, Theme.Sets, Theme.Equivariant, Theme.Transfer, Theme.Field, Theme.Euler, Theme.Foundation, Theme.Drive, Theme.Framed, Theme.Quaternion, Theme.Carrier, Theme.Subject, Theme.Pair, Theme.Hopf, Theme.Symbol, Theme.Gravity, Theme.Lattice, Theme.Drift, Theme.Relaxation, Theme.Window, Theme.Forced, Theme.Readout, Theme.Static, Theme.Quantum, Theme.Observation, Theme.Interference, Theme.Composite, Theme.Unitary, Theme.Interactions, Theme.Fields, Theme.Horizon, Theme.Zeros, Theme.Ladder, Theme.Count, Theme.Circle, Theme.Steps, Theme.Thue, Theme.WindowModes, Theme.Pairing, Theme.Primes, Theme.Flavour, Theme.Dark, Theme.Hadrons, Theme.Super, Theme.Brackets, Theme.YangMills, Theme.Plaquette, Theme.Strata, Theme.Calibration, Theme.Tally, Theme.Causal, Keys.Fourier, Instances, Keys.Frame, Fourier, Keys.Numbers, Keys.Projective, Theme.Orbital, Keys.Algebra, Keys.Foundation, Algebra, Epi, Dimensions, Quaternion, Keys.Extension, Keys.Gravity, Causality, Representation, Keys.Logic, Reductio, Godel, Finitism, Theme.Cells, Keys.Geometry, Geometry, Complex, Theme.Dirac, Theme.Packed, Theme.Plane, Theme.Hermitian, Theme.OpRing, Theme.Operator, Theme.Unipotent, Theme.Spinor, Theme.Kronecker, Theme.Loss, Theme.Det, Theme.Elim, Theme.Cayley, Theme.Product, Theme.Poly, Theme.CharPoly, Theme.Chirality, Theme.Torus, Theme.Charge, Theme.Rank, Keys.Horizon, Keys.Count, Rh, Entropy, Keys.Relaxation, Gravity, Keys.Dirac, Keys.Operator, Dirac, Keys.Subject, S13, Keys.Quantum, Keys.Strata, Quantum, Pnp, Keys.Interactions, Fields, Keys.Flavour, Flavour, Keys.Dark, Dark, Keys.Hadrons, Hadrons, Keys.Carrier, Keys.Domain, Spacetime, Keys.Yangmills, YangMills, Theme.Kurepa, Theme.KurepaCounts, Theme.KurepaWilson, Theme.KurepaVector, Theme.KurepaMoments, Theme.KurepaWalk, Theme.KurepaCycles, Theme.KurepaHalf, Theme.KurepaLaws, Theme.KurepaJoint, Theme.KurepaMirror, Theme.KurepaStep, Theme.KurepaFrame, Theme.KurepaExp, Theme.KurepaProduct, Theme.KurepaBell, Theme.KurepaDecomp, Theme.KurepaPerm, Theme.KurepaPermFix, Theme.KurepaPermDer, Theme.KurepaPermCycle, Theme.KurepaPermRows, Theme.KurepaPermSym, Theme.KurepaBellRec, Theme.KurepaCharacter, Theme.KurepaEuler, Theme.KurepaBound, Keys.Kurepa, Kurepa, Theme.CountLaw, Theme.CountCensus, Theme.KurepaEvent, Theme.ShellMap, Theme.ChargeCycle, Theme.PairingOrders, Theme.PairingShell, Keys.Countlaw, Monster, Keys.Super, Master)
 by make_core_web.py; the modules' own headers follow. Check any declaration with `#print axioms`. -/
 
 /-! inlined: FrcCore/Nat.lean -/
@@ -39954,7 +39954,7 @@ theorem p29044 : (∀ (U : FRC.Formation.Universe) (e : Nat → Nat), e (0 : Nat
 /-- p29045 — 29:C15. Proposition horizon (iii): an injective map of a region of one frame into another that preserves the formation arrows of the region in both directions gives every check read into the region one outcome in both frames. A frame with its extension by fresh objects is such a pair, and so are two cyclic frames on one arc. Rests on C4, C11, C12. -/
 theorem p29045 : (∀ (T : FRC.Formation.Trace) (U V : FRC.Formation.Universe) (A : Nat → Prop) (φ e : Nat → Nat), (∀ (i : Nat), i < T.t → A (e i)) → (∀ (x : Nat), A x → x < U.size) → (∀ (x : Nat), A x → φ x < V.size) → (∀ (x y : Nat), A x → A y → φ x = φ y → x = y) → (∀ (x y : Nat), A x → A y → (U.form x = some y ↔ V.form (φ x) = some (φ y))) → (FRC.Formation.Passes T U e ↔ FRC.Formation.Passes T V fun i => φ (e i))) ∧ (∀ (T : FRC.Formation.Trace) (U : FRC.Formation.Universe) (k : Nat) (e : Nat → Nat), (∀ (i : Nat), i < T.t → e i < U.size) → (FRC.Formation.Passes T U e ↔ FRC.Formation.Passes T (FRC.Formation.pad U k) e)) ∧ (∀ (T : FRC.Formation.Trace) (U V : FRC.Formation.Universe) (n : Nat), FRC.Formation.Arc U n → FRC.Formation.Arc V n → ∀ (e : Nat → Nat), (∀ (i : Nat), i < T.t → e i < n) → (FRC.Formation.Passes T U e ↔ FRC.Formation.Passes T V e)) ∧ (∀ (M n : Nat), n < M → FRC.Formation.Arc (FRC.Formation.cycle M) n) ∧ ∀ (D n : Nat), n ≤ D + (1 : Nat) → FRC.Formation.Arc (FRC.Formation.buffer (1 : Nat) D) n :=
   And.intro @FRC.Formation.passes_region (And.intro @FRC.Formation.passes_pad_iff (And.intro @FRC.Formation.arc_agree (And.intro @FRC.Formation.cycle_arc (@FRC.Formation.chain_arc))))
-/-- p29046 — 29:C16. The cyclic frame: every formation act succeeds. On a cyclic frame of at least $s^{K+1}$ formations the stages that an agent of capacity $K$ with one datum presents are pairwise distinct objects, and the act on the last yields an object that the agent does not present. Rests on B4, C11. -/
+/-- p29046 — 29:C16. On a cyclic frame of $M\ge2$ formations every formation act succeeds, and any $n\le M$ successive stages from one datum are pairwise distinct objects. Let $M\ge s^{K+1}$. The stages that an agent of capacity $K$ with one datum presents are such stages. The act on the last yields an object that the agent does not present. Rests on B4, C11. -/
 theorem p29046 : (∀ (M : Nat), (0 : Nat) < M → ∀ (x : Nat), ∃ y, (FRC.Formation.cycle M).form x = some y ∧ y < (FRC.Formation.cycle M).size) ∧ (∀ (M n : Nat), n ≤ M → ∀ (i j : Nat), i < n → j < n → i % M = j % M → i = j) ∧ ∀ (s : Nat), (2 : Nat) ≤ s → ∀ (K n M : Nat), s ^ (K + (1 : Nat)) ≤ M → ∀ (code : Nat → Nat), (∀ (i : Nat), i < n → code (FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) i) < FRC.Logic.records s K) → (∀ (i j : Nat), i < n → j < n → code (FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) i) = code (FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) j) → FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) i = FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) j) → n < s ^ (K + (1 : Nat)) ∧ ∀ (i j : Nat), i < n + (1 : Nat) → j < n + (1 : Nat) → FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) i = FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) j → i = j :=
   And.intro @FRC.Formation.cycle_total (And.intro @FRC.Formation.no_return (@FRC.Formation.cycle_no_return))
 /-- p29058 — 29:C17. Proposition history: let the records of an agent present objects of a finite frame, and choose one record for each presented object. The universe of the presented objects has one object per record, fewer than $s^{K+1}$, whatever the size of the frame. Every check read into the presented objects has there, through the chosen records, its outcome in the frame. Rests on C11, C15. -/
@@ -40560,7 +40560,7 @@ theorem description_undetermined : (∀ (U : FRC.Formation.Universe) (e : Nat �
 /-- 29:C15 (p29045) — Proposition horizon (iii): an injective map of a region of one frame into another that preserves the formation arrows of the region in both directions gives every check read into the region one outcome in both frames. A frame with its extension by fresh objects is such a pair, and so are two cyclic frames on one arc. Rests on C4, C11, C12. -/
 theorem regions_agree : (∀ (T : FRC.Formation.Trace) (U V : FRC.Formation.Universe) (A : Nat → Prop) (φ e : Nat → Nat), (∀ (i : Nat), i < T.t → A (e i)) → (∀ (x : Nat), A x → x < U.size) → (∀ (x : Nat), A x → φ x < V.size) → (∀ (x y : Nat), A x → A y → φ x = φ y → x = y) → (∀ (x y : Nat), A x → A y → (U.form x = some y ↔ V.form (φ x) = some (φ y))) → (FRC.Formation.Passes T U e ↔ FRC.Formation.Passes T V fun i => φ (e i))) ∧ (∀ (T : FRC.Formation.Trace) (U : FRC.Formation.Universe) (k : Nat) (e : Nat → Nat), (∀ (i : Nat), i < T.t → e i < U.size) → (FRC.Formation.Passes T U e ↔ FRC.Formation.Passes T (FRC.Formation.pad U k) e)) ∧ (∀ (T : FRC.Formation.Trace) (U V : FRC.Formation.Universe) (n : Nat), FRC.Formation.Arc U n → FRC.Formation.Arc V n → ∀ (e : Nat → Nat), (∀ (i : Nat), i < T.t → e i < n) → (FRC.Formation.Passes T U e ↔ FRC.Formation.Passes T V e)) ∧ (∀ (M n : Nat), n < M → FRC.Formation.Arc (FRC.Formation.cycle M) n) ∧ ∀ (D n : Nat), n ≤ D + (1 : Nat) → FRC.Formation.Arc (FRC.Formation.buffer (1 : Nat) D) n :=
   @FRC.Ledger.p29045
-/-- 29:C16 (p29046) — The cyclic frame: every formation act succeeds. On a cyclic frame of at least $s^{K+1}$ formations the stages that an agent of capacity $K$ with one datum presents are pairwise distinct objects, and the act on the last yields an object that the agent does not present. Rests on B4, C11. -/
+/-- 29:C16 (p29046) — On a cyclic frame of $M\ge2$ formations every formation act succeeds, and any $n\le M$ successive stages from one datum are pairwise distinct objects. Let $M\ge s^{K+1}$. The stages that an agent of capacity $K$ with one datum presents are such stages. The act on the last yields an object that the agent does not present. Rests on B4, C11. -/
 theorem cycle_no_return : (∀ (M : Nat), (0 : Nat) < M → ∀ (x : Nat), ∃ y, (FRC.Formation.cycle M).form x = some y ∧ y < (FRC.Formation.cycle M).size) ∧ (∀ (M n : Nat), n ≤ M → ∀ (i j : Nat), i < n → j < n → i % M = j % M → i = j) ∧ ∀ (s : Nat), (2 : Nat) ≤ s → ∀ (K n M : Nat), s ^ (K + (1 : Nat)) ≤ M → ∀ (code : Nat → Nat), (∀ (i : Nat), i < n → code (FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) i) < FRC.Logic.records s K) → (∀ (i j : Nat), i < n → j < n → code (FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) i) = code (FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) j) → FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) i = FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) j) → n < s ^ (K + (1 : Nat)) ∧ ∀ (i j : Nat), i < n + (1 : Nat) → j < n + (1 : Nat) → FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) i = FRC.Logic.iter (FRC.Formation.cyc M) (0 : Nat) j → i = j :=
   @FRC.Ledger.p29046
 /-- 29:C17 (p29058) — Proposition history: let the records of an agent present objects of a finite frame, and choose one record for each presented object. The universe of the presented objects has one object per record, fewer than $s^{K+1}$, whatever the size of the frame. Every check read into the presented objects has there, through the chosen records, its outcome in the frame. Rests on C11, C15. -/
@@ -55400,7 +55400,7 @@ theorem prime_above (N : Nat) : ∃ p, isPrime p ∧ N < p ∧ p ≤ fact N + 1 
           FRC.Nat.mod_eq_zero_of_add (prime_pos hq) hmod (fact_mod (prime_pos hq) N hge)
         absurd ((FRC.Nat.mod_eq_of_lt hq.1).symm.trans h1) (Nat.succ_ne_zero 0)), hqle⟩
 
-/-- **The largest coherent structure (24:G2), the arithmetic step.** A coherent count with no coherent count above it lies below a first failure
+/-- **The largest coherent structure (24:G2, 24:P2, 24:P3), the arithmetic step.** A coherent count with no coherent count above it lies below a first failure
 of Kurepa's statement, and it is the largest prime below that failure. The two hypotheses are statements (1) and (2) of
 The largest coherent structure (24:G2), read in the classical extrapolation (the reading 24:B8): the totality is
 coherent (00:A3 and 00:A10, with the naming 24:B7), and no coherent count lies above it (the entropy bound 24:A8,
@@ -55429,12 +55429,39 @@ theorem largest_coherent {Ω : Nat} (h1 : Coherent Ω) (h2 : ∀ N, Coherent N �
           | .inl hlt => Nat.le_trans (Nat.le_of_lt hlt) h1.1
           | .inr hge => h2 r ⟨hge, hr, fun q hq h3 hle hK => hmin q (Nat.lt_of_le_of_lt hle hrℓ) ⟨hq, h3, hK⟩⟩⟩
 
-/-- 24:G3, the consequence of 24:G2: Under the same two hypotheses Kurepa's statement does not hold on every
+/-- 24:G3, 24:P3, the consequence of 24:G2: Under the same two hypotheses Kurepa's statement does not hold on every
 cardinality. -/
 theorem kurepa_fails {Ω : Nat} (h1 : Coherent Ω) (h2 : ∀ N, Coherent N → N ≤ Ω) : ¬ ∀ N, KurepaAt N :=
   fun hall =>
     match largest_coherent h1 h2 with
     | ⟨ℓ, hℓp, hℓ3, hℓK, _⟩ => hall ℓ ℓ hℓp hℓ3 (Nat.le_refl ℓ) hℓK
+
+/-- 24:P1: a coherent count has Kurepa's statement at every count up to it, and no odd prime up to it divides its own
+left factorial. An odd prime `q ≤ Ω` with `q ∣ K q` therefore refutes the coherence of `Ω`. -/
+theorem statement_below_coherent {Ω : Nat} (h1 : Coherent Ω) :
+    (∀ N, N ≤ Ω → KurepaAt N) ∧ ∀ q, isPrime q → 3 ≤ q → q ≤ Ω → K q % q ≠ 0 :=
+  ⟨fun _ hle => kurepa_mono hle h1.2.2, h1.2.2⟩
+
+theorem residue_six : ∀ r, r < 6 → r % 2 = 0 → r % 3 = 1 → r = 4 := by decide
+
+/-- 24:P2, the class of an admissible Carrier: for an even capacity `S` with `S ≡ 1 (mod 3)`, the cardinality
+`4 S + 1` is `17` modulo `24`. -/
+theorem admissible_class {S : Nat} (h2 : S % 2 = 0) (h3 : S % 3 = 1) : (4 * S + 1) % 24 = 17 := by
+  cases FRC.Nat.mod_spec 6 (by decide) S with
+  | intro q hq =>
+    have e2 : S % 2 = S % 6 % 2 := by
+      have a : S = 2 * (3 * q) + S % 6 := by rw [← FRC.Nat.mul_assoc 2 3 q]; exact hq
+      have b := FRC.Nat.add_mul_mod_self_left (S % 6) (3 * q) 2 (by decide)
+      rw [← a] at b; exact b
+    have e3 : S % 3 = S % 6 % 3 := by
+      have a : S = 3 * (2 * q) + S % 6 := by rw [← FRC.Nat.mul_assoc 3 2 q]; exact hq
+      have b := FRC.Nat.add_mul_mod_self_left (S % 6) (2 * q) 3 (by decide)
+      rw [← a] at b; exact b
+    have hr : S % 6 = 4 := residue_six (S % 6) (FRC.Nat.mod_lt' S (by decide)) (e2 ▸ h2) (e3 ▸ h3)
+    rw [hr] at hq
+    have e : 4 * S + 1 = 24 * q + 17 := by
+      rw [hq, Nat.mul_add 4 (6 * q) 4, ← FRC.Nat.mul_assoc 4 6 q, Nat.add_assoc]
+    rw [e, FRC.Nat.add_mul_mod_self_left 17 q 24 (by decide)]
 
 /-- 24:G6, the statement that needs no hypothesis: let a class of counts have a member between each count `N` and a
 bound `B N`, and let Kurepa's statement hold at every member of the class. Then Kurepa's statement holds at every count.
@@ -57608,7 +57635,7 @@ end FRC
 /-! inlined: FrcCore/Theme/KurepaFrame.lean -/
 
 /-!
-# FrcCore.Theme.KurepaFrame — Kurepa's statement as a bounded sentence (24-kurepa)
+# FrcCore.Theme.KurepaFrame — Kurepa's condition as a bounded sentence (24-kurepa)
 
 For a cardinality `ℓ = m + 1 ≥ 2`, `sentenceAt m` is a sentence of the `Δ₀` language of 5:B6 (`FRC.Logic.Form`):
 "the walk of `ℓ` steps `f ↦ (n + 1) f`, `s ↦ s + f` on the residues below `ℓ`, from `f = 1`, `s = 0`, does not end
@@ -57727,7 +57754,7 @@ def walkF (m : Nat) : Nat → Nat → Form
   | r + 1, n => Form.ball (num m) (Form.ball Term.one (Form.ball (num m) (Form.ball (num m)
       (Form.neg (Form.conj (stepCond m n) (Form.neg (walkF m r (n + 1))))))))
 
-/-- Kurepa's statement on the cardinality `ℓ = m + 1`, as a closed `Δ₀` sentence: from `f = 1`, `s = 0`, the walk
+/-- Kurepa's condition at the cardinality `ℓ = m + 1`, as a closed `Δ₀` sentence: from `f = 1`, `s = 0`, the walk
 of `ℓ` steps does not end at `s = 0`. -/
 def sentenceAt (m : Nat) : Form :=
   Form.ball Term.one (Form.ball Term.zero
@@ -61365,6 +61392,229 @@ end Kurepa
 
 end FRC
 
+/-! inlined: FrcCore/Theme/KurepaBound.lean -/
+
+/-!
+# FrcCore.Theme.KurepaBound — the bound on a short vector (24-kurepa, 24:F3)
+
+A vector of integers is given by two vectors of natural numbers, its positive and its negative part. `dotN n f g` is
+the product `Σ_{i<n} f i * g i` of two vectors of natural coordinates. `cauchy` is the inequality
+`(f·g)² ≤ (f·f)(g·g)`. `short_vector_bound` is the general statement that the certificate of Theorem 6.3 applies: if
+`z = k b + r` with `k ≥ 1`, and `w` has product `0` with `r` and product `N` or `-N` with `b`, then
+`N² ≤ (|w|·|w|)(|z|·|z|)`, where `|x|` is the sum of the two parts of `x`. For a vector whose two parts are never both
+nonzero at one place, `|x|·|x|` is the sum of the squares of its entries. No axioms.
+-/
+
+namespace FRC
+
+namespace Kurepa
+
+/-- The product `Σ_{i<n} f i * g i` of two vectors of `n` natural coordinates. -/
+def dotN : Nat → (Nat → Nat) → (Nat → Nat) → Nat
+  | 0, _, _ => 0
+  | n + 1, f, g => dotN n f g + f n * g n
+
+theorem dotN_congr (f : Nat → Nat) {g h : Nat → Nat} :
+    ∀ n, (∀ i, i < n → g i = h i) → dotN n f g = dotN n f h
+  | 0, _ => rfl
+  | n + 1, H => by
+      show dotN n f g + f n * g n = dotN n f h + f n * h n
+      rw [dotN_congr f n (fun i hi => H i (Nat.lt_succ_of_lt hi)), H n (Nat.lt_succ_self n)]
+
+theorem dotN_add (f g h : Nat → Nat) : ∀ n, dotN n f (fun i => g i + h i) = dotN n f g + dotN n f h
+  | 0 => rfl
+  | n + 1 => by
+      show dotN n f (fun i => g i + h i) + f n * (g n + h n) = dotN n f g + f n * g n + (dotN n f h + f n * h n)
+      rw [dotN_add f g h n, Nat.mul_add, FRC.Nat.add_add_add_comm]
+
+theorem dotN_add_left (f f' g : Nat → Nat) : ∀ n, dotN n (fun i => f i + f' i) g = dotN n f g + dotN n f' g
+  | 0 => rfl
+  | n + 1 => by
+      show dotN n (fun i => f i + f' i) g + (f n + f' n) * g n = dotN n f g + f n * g n + (dotN n f' g + f' n * g n)
+      rw [dotN_add_left f f' g n, FRC.Nat.add_mul, FRC.Nat.add_add_add_comm]
+
+theorem dotN_smul (f g : Nat → Nat) (k : Nat) : ∀ n, dotN n f (fun i => k * g i) = k * dotN n f g
+  | 0 => rfl
+  | n + 1 => by
+      show dotN n f (fun i => k * g i) + f n * (k * g n) = k * (dotN n f g + f n * g n)
+      rw [dotN_smul f g k n, Nat.mul_add, FRC.Nat.mul_left_comm (f n) k (g n)]
+
+/-! ### The inequality of Cauchy and Schwarz on natural numbers -/
+
+theorem nat_mul_mul_mul_comm (a b c d : Nat) : a * b * (c * d) = a * c * (b * d) := by
+  rw [FRC.Nat.mul_assoc a b (c * d), FRC.Nat.mul_left_comm b c d, ← FRC.Nat.mul_assoc a c (b * d)]
+
+theorem two_mul_le_sq_of_le {x y : Nat} (h : x ≤ y) : 2 * (x * y) ≤ x * x + y * y := by
+  cases Nat.le.dest h with
+  | intro d hd =>
+    subst hd
+    have h1 : (x + d) * (x + d) = x * (x + d) + d * (x + d) := FRC.Nat.add_mul x d (x + d)
+    have h2 : d * x ≤ d * (x + d) := Nat.mul_le_mul_left d (Nat.le_add_right x d)
+    have h3 : x * x + d * x = x * (x + d) := by
+      rw [← FRC.Nat.add_mul x d x, Nat.mul_comm (x + d) x]
+    have h4 : 2 * (x * (x + d)) = x * x + (x * (x + d) + d * x) := by
+      rw [Nat.two_mul, Nat.add_left_comm (x * x) (x * (x + d)) (d * x), h3]
+    rw [h4, h1]
+    exact Nat.add_le_add_left (Nat.add_le_add_left h2 _) _
+
+theorem two_mul_le_sq (x y : Nat) : 2 * (x * y) ≤ x * x + y * y := by
+  cases Nat.le_total x y with
+  | inl h => exact two_mul_le_sq_of_le h
+  | inr h =>
+    have := two_mul_le_sq_of_le h
+    rw [Nat.mul_comm y x, Nat.add_comm (y * y) (x * x)] at this
+    exact this
+
+/-- For all `s` and `t`: `2 (s t) (f·g) ≤ s² (f·f) + t² (g·g)`. -/
+theorem dotN_weighted (f g : Nat → Nat) (s t : Nat) :
+    ∀ n, 2 * (s * t * dotN n f g) ≤ s * s * dotN n f f + t * t * dotN n g g
+  | 0 => Nat.le_refl _
+  | n + 1 => by
+      show 2 * (s * t * (dotN n f g + f n * g n))
+        ≤ s * s * (dotN n f f + f n * f n) + t * t * (dotN n g g + g n * g n)
+      have ih := dotN_weighted f g s t n
+      have tm := two_mul_le_sq (s * f n) (t * g n)
+      rw [nat_mul_mul_mul_comm s (f n) t (g n), nat_mul_mul_mul_comm s (f n) s (f n),
+        nat_mul_mul_mul_comm t (g n) t (g n)] at tm
+      rw [Nat.mul_add (s * t), Nat.mul_add 2, Nat.mul_add (s * s), Nat.mul_add (t * t),
+        FRC.Nat.add_add_add_comm]
+      exact Nat.add_le_add ih tm
+
+theorem add_eq_zero_left : ∀ {a b : Nat}, a + b = 0 → a = 0
+  | _, 0, h => h
+  | _, _ + 1, h => Nat.noConfusion h
+
+theorem add_eq_zero_right : ∀ {a b : Nat}, a + b = 0 → b = 0
+  | _, 0, _ => rfl
+  | _, _ + 1, h => Nat.noConfusion h
+
+theorem mul_self_eq_zero : ∀ {x : Nat}, x * x = 0 → x = 0
+  | 0, _ => rfl
+  | x + 1, h => by
+      have h' : (x + 1) * x + x + 1 = 0 := h
+      exact Nat.noConfusion h'
+
+theorem dotN_zero_of_sq_zero (f g : Nat → Nat) : ∀ n, dotN n g g = 0 → dotN n f g = 0
+  | 0, _ => rfl
+  | n + 1, h => by
+      have h' : dotN n g g + g n * g n = 0 := h
+      have hg : g n = 0 := mul_self_eq_zero (add_eq_zero_right h')
+      show dotN n f g + f n * g n = 0
+      rw [dotN_zero_of_sq_zero f g n (add_eq_zero_left h'), hg, Nat.mul_zero]
+
+theorem le_of_mul_le_mul_left' {a b c : Nat} (ha : 0 < a) (h : a * b ≤ a * c) : b ≤ c := by
+  cases Nat.lt_or_ge c b with
+  | inl hlt =>
+    have : c * a < b * a := FRC.Nat.mul_lt_mul_of_lt_of_pos hlt ha
+    rw [Nat.mul_comm c a, Nat.mul_comm b a] at this
+    exact absurd (Nat.lt_of_lt_of_le this h) (Nat.lt_irrefl _)
+  | inr hge => exact hge
+
+/-- 24:F3, the inequality of Cauchy and Schwarz: `(f·g)² ≤ (f·f)(g·g)`. -/
+theorem cauchy (f g : Nat → Nat) (n : Nat) :
+    dotN n f g * dotN n f g ≤ dotN n f f * dotN n g g := by
+  cases Nat.lt_or_ge 0 (dotN n g g) with
+  | inr h0 =>
+    have hz : dotN n g g = 0 := Nat.le_antisymm h0 (Nat.zero_le _)
+    rw [dotN_zero_of_sq_zero f g n hz]
+    exact Nat.zero_le _
+  | inl hpos =>
+    have h := dotN_weighted f g (dotN n g g) (dotN n f g) n
+    -- with B = g·g, D = f·g, A = f·f :  2 (B D D) ≤ B B A + D D B
+    rw [Nat.two_mul, FRC.Nat.mul_assoc (dotN n g g) (dotN n f g) (dotN n f g),
+      FRC.Nat.mul_assoc (dotN n g g) (dotN n g g) (dotN n f f),
+      Nat.mul_comm (dotN n f g * dotN n f g) (dotN n g g)] at h
+    have h2 := FRC.Nat.le_of_add_le_add_right h
+    have h3 := le_of_mul_le_mul_left' hpos h2
+    rw [Nat.mul_comm (dotN n g g) (dotN n f f)] at h3
+    exact h3
+
+/-! ### The bound -/
+
+theorem sum_of_three (x1 y1 z1 x2 y2 z2 : Nat) :
+    x1 + y1 + z1 + (x2 + y2 + z2) = x1 + x2 + (y1 + y2) + (z1 + z2) := by
+  rw [FRC.Nat.add_add_add_comm (x1 + y1) z1 (x2 + y2) z2, FRC.Nat.add_add_add_comm x1 y1 x2 y2]
+
+/-- The arithmetic of the bound: from the two products of `z = k b + r` with the parts of `w`. -/
+theorem bound_balance {a1 a2 a3 a4 b1 b2 b3 b4 c1 c2 c3 c4 k N : Nat}
+    (E1 : a1 + k * b1 + c1 = a2 + k * b2 + c2) (E2 : a3 + k * b3 + c3 = a4 + k * b4 + c4)
+    (hr : c2 + c3 = c1 + c4) (hb : b2 + b3 = b1 + b4 + N ∨ b1 + b4 = b2 + b3 + N) :
+    k * N ≤ a1 + a4 + (a2 + a3) := by
+  have S : a1 + k * b1 + c1 + (a4 + k * b4 + c4) = a2 + k * b2 + c2 + (a3 + k * b3 + c3) := by
+    rw [E1, E2]
+  have S1 : a1 + a4 + (k * b1 + k * b4) + (c1 + c4) = a2 + a3 + (k * b2 + k * b3) + (c2 + c3) := by
+    rw [← sum_of_three, ← sum_of_three]; exact S
+  rw [hr] at S1
+  have T := FRC.Nat.add_right_cancel S1
+  rw [← Nat.mul_add, ← Nat.mul_add] at T
+  cases hb with
+  | inl h =>
+    rw [h, Nat.mul_add k (b1 + b4) N] at T
+    have T' : a1 + a4 + k * (b1 + b4) = a2 + a3 + k * N + k * (b1 + b4) := by
+      rw [Nat.add_assoc (a2 + a3) (k * N) (k * (b1 + b4)), Nat.add_comm (k * N) (k * (b1 + b4))]; exact T
+    have U := FRC.Nat.add_right_cancel T'
+    rw [U]
+    exact Nat.le_trans (Nat.le_add_left (k * N) (a2 + a3)) (Nat.le_add_right _ _)
+  | inr h =>
+    rw [h, Nat.mul_add k (b2 + b3) N] at T
+    have T' : a1 + a4 + k * N + k * (b2 + b3) = a2 + a3 + k * (b2 + b3) := by
+      rw [Nat.add_assoc (a1 + a4) (k * N) (k * (b2 + b3)), Nat.add_comm (k * N) (k * (b2 + b3))]; exact T
+    have U := FRC.Nat.add_right_cancel T'
+    rw [← U]
+    exact Nat.le_trans (Nat.le_add_left (k * N) (a1 + a4)) (Nat.le_add_left _ _)
+
+/-- 24:F3, the bound on a short vector. The vectors `w`, `z`, `b`, `r` of `n` integers are given by their positive
+and negative parts. Let `z = k b + r` with `k ≥ 1`, let the product of `w` with `r` be `0`, and let the product of `w`
+with `b` be `N` or `-N`. Then `N² ≤ (|w|·|w|)(|z|·|z|)`. -/
+theorem short_vector_bound (n k N : Nat) (wp wn zp zn bp bn rp rn : Nat → Nat) (hk : 1 ≤ k)
+    (hz : ∀ i, i < n → zp i + k * bn i + rn i = zn i + k * bp i + rp i)
+    (hr : dotN n wp rp + dotN n wn rn = dotN n wp rn + dotN n wn rp)
+    (hb : dotN n wp bp + dotN n wn bn = dotN n wp bn + dotN n wn bp + N
+        ∨ dotN n wp bn + dotN n wn bp = dotN n wp bp + dotN n wn bn + N) :
+    N * N ≤ dotN n (fun i => wp i + wn i) (fun i => wp i + wn i)
+        * dotN n (fun i => zp i + zn i) (fun i => zp i + zn i) := by
+  have lin : ∀ u : Nat → Nat, dotN n u zp + k * dotN n u bn + dotN n u rn
+      = dotN n u zn + k * dotN n u bp + dotN n u rp := by
+    intro u
+    have e := dotN_congr u n hz
+    have l1 : dotN n u (fun i => zp i + k * bn i + rn i) = dotN n u zp + k * dotN n u bn + dotN n u rn := by
+      rw [dotN_add u (fun i => zp i + k * bn i) rn n, dotN_add u zp (fun i => k * bn i) n, dotN_smul u bn k n]
+    have l2 : dotN n u (fun i => zn i + k * bp i + rp i) = dotN n u zn + k * dotN n u bp + dotN n u rp := by
+      rw [dotN_add u (fun i => zn i + k * bp i) rp n, dotN_add u zn (fun i => k * bp i) n, dotN_smul u bp k n]
+    rw [← l1, ← l2]; exact e
+  have hkN := bound_balance (lin wp) (lin wn) hr hb
+  -- the product of |w| with |z|
+  have hT : dotN n (fun i => wp i + wn i) (fun i => zp i + zn i)
+      = dotN n wp zp + dotN n wn zn + (dotN n wp zn + dotN n wn zp) := by
+    rw [dotN_add_left wp wn (fun i => zp i + zn i) n, dotN_add wp zp zn n, dotN_add wn zp zn n,
+      Nat.add_comm (dotN n wn zp) (dotN n wn zn), FRC.Nat.add_add_add_comm]
+  have hN : N ≤ dotN n (fun i => wp i + wn i) (fun i => zp i + zn i) := by
+    rw [hT]
+    have h1 : N ≤ k * N := by
+      have := Nat.mul_le_mul_right N hk
+      rw [Nat.one_mul] at this
+      exact this
+    exact Nat.le_trans h1 hkN
+  exact Nat.le_trans (Nat.mul_le_mul hN hN) (cauchy _ _ n)
+
+/-- 24:F3: for a vector whose positive and negative parts are never both nonzero at one place, `|x|·|x|` is the sum of the
+squares of the two parts: the sum of the squares of the entries of the integer vector. -/
+theorem norm_of_parts (wp wn : Nat → Nat) :
+    ∀ n, (∀ i, i < n → wp i = 0 ∨ wn i = 0) →
+      dotN n (fun i => wp i + wn i) (fun i => wp i + wn i) = dotN n wp wp + dotN n wn wn
+  | 0, _ => rfl
+  | n + 1, H => by
+      show dotN n (fun i => wp i + wn i) (fun i => wp i + wn i) + (wp n + wn n) * (wp n + wn n)
+          = dotN n wp wp + wp n * wp n + (dotN n wn wn + wn n * wn n)
+      rw [norm_of_parts wp wn n (fun i hi => H i (Nat.lt_succ_of_lt hi))]
+      cases H n (Nat.lt_succ_self n) with
+      | inl h => rw [h, Nat.zero_add, Nat.zero_mul, Nat.add_zero, Nat.add_assoc]
+      | inr h => rw [h, Nat.add_zero (wp n), Nat.zero_mul, Nat.add_zero, Nat.add_right_comm]
+
+end Kurepa
+
+end FRC
+
 /-! inlined: FrcCore/Keys/Kurepa.lean -/
 
 /-!
@@ -61453,14 +61703,8 @@ def p24033 := And.intro @FRC.Kurepa.half_factorial_sq (And.intro @FRC.Kurepa.hal
 /-- p24034 — 24:E7. On a shell, $\ell\nmid\Ku\ell$ exactly when $P(0)\neq0$, and exactly when the coefficients of E3 do not sum to zero. Each holds wherever $V\neq-1$. Rests on E1, E3, E5. -/
 theorem p24034 : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → (FRC.Shell.ofNat (FRC.Kurepa.K p) = (0 : FRC.Shell p) ↔ FRC.Shell.sumRange (fun j => c j * (-1 : FRC.Shell p) ^ j) p = (0 : FRC.Shell p))) ∧ ∀ {p : Nat} [FRC.Pos p] {q h : Nat}, q + (2 : Nat) = p → h + h = q + (1 : Nat) → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (c : Nat → FRC.Shell p), (∀ (j : Nat), j < p → FRC.Kurepa.factS j * c j = (1 : FRC.Shell p)) → FRC.Shell.sumRange (fun m => FRC.Kurepa.factS (m + m + (1 : Nat)) * (FRC.Kurepa.factS m * c (m + (1 : Nat)))) h ≠ (-1 : FRC.Shell p) → FRC.Shell.ofNat (FRC.Kurepa.K p) ≠ (0 : FRC.Shell p) :=
   And.intro @FRC.Kurepa.kurepa_iff_coefficients (@FRC.Kurepa.kurepa_of_V)
-/-- p24036 — 24:F1. A statement that holds for every odd prime shell and every residue $a\neq0$ does not imply $f(a)\neq0$: $f(-1)=0$ on $\F_{13}$. -/
-theorem p24036 : FRC.Kurepa.AS (13 : Nat) = (0 : FRC.Shell (13 : Nat)) :=
-  @FRC.Kurepa.alternating_sum_13
 set_option linter.defProp false in
-/-- p24037 — 24:F2. The two reflections: $u^{2}=s$ and $\Ku\ell=U+uV_{\mathrm q}$, where the definitions of $U$ and $V_{\mathrm q}$ do not use $u$. The mirror $U-uV_{\mathrm q}$ vanishes on $\F_{103}$ and $\F_{181}$, so $U$, $V_{\mathrm q}$ and $u^{2}=s$ alone do not prove $\Ku\ell\neq0$. Rests on D8. -/
-def p24037 := And.intro @FRC.Kurepa.half_factorial_square (And.intro @FRC.Kurepa.mirror_product (And.intro @FRC.Kurepa.mirror_decomposition (And.intro @FRC.Kurepa.mirror (And.intro @FRC.Kurepa.mirror_103 (@FRC.Kurepa.mirror_181)))))
-set_option linter.defProp false in
-/-- p24039 — 24:F4. On a prime $\ell=4m+3$: $W_3\equiv u+h-1\pmod4$, with $W_3$ the number of square factorials less the number of non-square ones. Rests on D8. -/
+/-- p24039 — 24:F4. On a prime $\ell=4m+3$: $W_3\equiv u+h-1\pmod4$, with $W_3$ the number of square factorials less the number of non-square ones and $u$ the integer $1$ or $-1$. Rests on D8. -/
 def p24039 := And.intro @FRC.Kurepa.character_count (And.intro @FRC.Kurepa.character_count_mod (And.intro @FRC.Kurepa.euler_criterion (@FRC.Kurepa.factorial_square_iff)))
 /-- p24041 — 24:G2. Under A6, A8, A10, B4, B7: (1) the totality is coherent; (2) no structure has more than $\Om$ states (G9); (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\lst$ exists, and $\Om$ is the largest prime cardinality below it. Rests on C4--C7, C10, G9. -/
 theorem p24041 : (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∃ ℓ, FRC.Nat.isPrime ℓ ∧ (3 : Nat) ≤ ℓ ∧ FRC.Kurepa.K ℓ % ℓ = (0 : Nat) ∧ Ω < ℓ ∧ (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) ∧ ∀ (r : Nat), FRC.Nat.isPrime r → r < ℓ → r ≤ Ω) ∧ ∀ (N : Nat), ∃ p, FRC.Nat.isPrime p ∧ N < p ∧ p ≤ FRC.Kurepa.fact N + (1 : Nat) :=
@@ -61471,12 +61715,15 @@ theorem p24042 : ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.
 /-- p24044 — 24:G5. For $\ell\ge2$ the condition $\ell\nmid\Ku\ell$ is a bounded sentence with every term below $\ell^2$. In every arithmetic frame of $N\ge\ell^2$ states the sentence holds exactly when $\ell\nmid\Ku\ell$. In a frame of $N<\ell$ states it is false whatever $\Ku\ell$ is: a frame holds the sentence of no cardinality above itself. -/
 theorem p24044 : (∀ (m : Nat), (1 : Nat) ≤ m → ∀ (N : Nat), (m + (1 : Nat)) * (m + (1 : Nat)) ≤ N → ∀ (env : Nat → Nat), FRC.Logic.evalF? N env (FRC.Kurepa.sentenceAt m) = true ↔ FRC.Kurepa.K (m + (1 : Nat)) % (m + (1 : Nat)) ≠ (0 : Nat)) ∧ (∀ (N : Nat) (env : Nat → Nat) (k : Nat), (k + (3 : Nat)) * (k + (3 : Nat)) ≤ N → (FRC.Logic.evalF? N env (FRC.Kurepa.windowSentence k) = true ↔ ∀ (m : Nat), (2 : Nat) ≤ m → m ≤ k + (2 : Nat) → FRC.Kurepa.K (m + (1 : Nat)) % (m + (1 : Nat)) ≠ (0 : Nat))) ∧ (∀ (N : Nat) (env : Nat → Nat) (k : Nat), (k + (3 : Nat)) * (k + (3 : Nat)) ≤ N → FRC.Logic.evalF? N env (FRC.Kurepa.windowSentence k) = true → FRC.Kurepa.KurepaAt (k + (3 : Nat))) ∧ (∀ (N : Nat), (4 : Nat) ≤ N → ∀ (env : Nat → Nat), FRC.Logic.evalF? N env (FRC.Kurepa.sentenceAt (1 : Nat)) = false) ∧ ∀ (m N : Nat), N ≤ m → ∀ (env : Nat → Nat), FRC.Logic.evalF? N env (FRC.Kurepa.sentenceAt m) = false :=
   And.intro @FRC.Kurepa.sentence_frame (And.intro @FRC.Kurepa.window_frame (And.intro @FRC.Kurepa.window_kurepa (And.intro @FRC.Kurepa.frame_two (@FRC.Kurepa.sentence_beyond_frame))))
-/-- p24061 — 24:C9. The walk with step $s$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\gcd(N,s)$ cycles. With the laws of B1 counted as cycles (A7), this gives the walks of B3. Rests on A7, C1, C8. -/
+/-- p24045 — 24:P1. Under the rows of G2, Kurepa's statement holds at every cardinality up to $\Om$. Falsifier: an odd prime $q\le\Om$ with $q\mid\Ku q$. Confrontation: no failure below $2^{40}$ (A2). Rests on G2. -/
+theorem p24045 : ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), N ≤ Ω → FRC.Kurepa.KurepaAt N) ∧ ∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → q ≤ Ω → FRC.Kurepa.K q % q ≠ (0 : Nat) :=
+  @FRC.Kurepa.statement_below_coherent
+/-- p24052 — 24:P3. In classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\Om$. Falsifier: Kurepa's statement at that prime, in particular a proof of Kurepa's hypothesis, which refutes B8 or the entropy bound A8, A10. Confrontation: the hypothesis is open. Rests on G2, G3. -/
+theorem p24052 : (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∃ ℓ, FRC.Nat.isPrime ℓ ∧ (3 : Nat) ≤ ℓ ∧ FRC.Kurepa.K ℓ % ℓ = (0 : Nat) ∧ Ω < ℓ ∧ (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) ∧ ∀ (r : Nat), FRC.Nat.isPrime r → r < ℓ → r ≤ Ω) ∧ ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ¬∀ (N : Nat), FRC.Kurepa.KurepaAt N :=
+  And.intro @FRC.Kurepa.largest_coherent (@FRC.Kurepa.kurepa_fails)
+/-- p24061 — 24:C9. The walk with step $s$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\gcd(N,s)$ cycles. With the laws of B1 counted as cycles (A7), in pairs for all the parts, this gives the walks of B3. Rests on A7, C1, C8. -/
 theorem p24061 : ∀ {s : Nat}, (0 : Nat) < s → ∀ (y t : Nat), (y + t) % s = y % s ↔ t % s = (0 : Nat) :=
   @FRC.Kurepa.joint_return
-/-- p24062 — 24:G6. Under B7, the systems of $2\le m\le\Om$ states contain no closed substructure exactly when Kurepa's statement holds at $\Om$. In classical arithmetic, a statement at every prime $5$ modulo $12$ that implies Kurepa's statement there implies Kurepa's hypothesis. Under B8 and the entropy bound none does. Without the part of no states, three states contain one. Rests on G2, C4, C5. -/
-theorem p24062 : (∀ (C : Nat → Prop) (B : Nat → Nat), (∀ (N : Nat), ∃ p, C p ∧ N < p ∧ p ≤ B N) → (∀ (p : Nat), C p → FRC.Kurepa.KurepaAt p) → ∀ (N : Nat), FRC.Kurepa.KurepaAt N) ∧ (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∀ (C : Nat → Prop) (B : Nat → Nat), (∀ (N : Nat), ∃ p, C p ∧ N < p ∧ p ≤ B N) → ¬∀ (p : Nat), C p → FRC.Kurepa.KurepaAt p) ∧ ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ¬∀ (p : Nat), FRC.Nat.isPrime p → FRC.Kurepa.KurepaAt p :=
-  And.intro @FRC.Kurepa.every_member_gives_hypothesis (And.intro @FRC.Kurepa.not_every_member (@FRC.Kurepa.not_every_prime))
 /-- p24065 — 24:G7, 00:A16. \textbf{Prime residues are prime cardinalities}: for $n\ge1$ and $N>n^2$ the bounded sentence ``$n$ is prime'' holds in the arithmetic frame of $N$ states (5:B6) iff a system of $n$ states has prime cardinality (A15). So a small of a Subject's window is a prime residue (B21) iff it is a prime cardinality (24:G7). -/
 theorem p24065 : ∀ (N : Nat) (env : Nat → Nat), (1 : Nat) ≤ env (0 : Nat) → env (0 : Nat) * env (0 : Nat) < N → (FRC.Logic.evalF? N env (FRC.Logic.prime (0 : Nat)) = true ↔ FRC.Nat.isPrime (env (0 : Nat))) :=
   @FRC.Kurepa.prime_frame
@@ -61492,6 +61739,18 @@ theorem p24068 : (∀ {p : Nat} [FRC.Pos p] (n : Nat) (x : FRC.Shell p), FRC.Kur
 /-- p24071 — 24:G9. No structure has more than $\Om$ states: the entropy bound A8, A10, and the totality has no outside (00:A3). A Subject of $\p$ states registers structures of fewer than $\sqrt\p<\Om^{1/4}$ states. The bound is the measured entropy, no count or registration of a larger structure. With Z2 the totality is the largest coherent structure. Rests on A6, A8, A10. -/
 theorem p24071 : ∀ {n p Ω : Nat}, n * n < p → p * p < Ω → n * n * (n * n) < Ω :=
   @FRC.Kurepa.registered_below_fourth_root
+/-- p24074 — 24:P2. In the classical extrapolation, under B8, the largest prime below the first failure is $17$ modulo $24$. Falsifier: a first failure whose preceding prime lies in another class. Confrontation: none yet, since no failure is known. Rests on G2, A9. -/
+theorem p24074 : (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∃ ℓ, FRC.Nat.isPrime ℓ ∧ (3 : Nat) ≤ ℓ ∧ FRC.Kurepa.K ℓ % ℓ = (0 : Nat) ∧ Ω < ℓ ∧ (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) ∧ ∀ (r : Nat), FRC.Nat.isPrime r → r < ℓ → r ≤ Ω) ∧ ∀ {S : Nat}, S % (2 : Nat) = (0 : Nat) → S % (3 : Nat) = (1 : Nat) → ((4 : Nat) * S + (1 : Nat)) % (24 : Nat) = (17 : Nat) :=
+  And.intro @FRC.Kurepa.largest_coherent (@FRC.Kurepa.admissible_class)
+/-- p24077 — 24:G6. Under B7, the systems of $2\le m\le\Om$ states contain no closed substructure exactly when Kurepa's statement holds at $\Om$. In classical arithmetic, a statement at every admissible Carrier (A9) that implies Kurepa's statement there implies Kurepa's hypothesis. Under B8 and the entropy bound none does. Without the part of no states, three states contain one. Rests on G2, C4, C5, A9. -/
+theorem p24077 : (∀ (C : Nat → Prop) (B : Nat → Nat), (∀ (N : Nat), ∃ p, C p ∧ N < p ∧ p ≤ B N) → (∀ (p : Nat), C p → FRC.Kurepa.KurepaAt p) → ∀ (N : Nat), FRC.Kurepa.KurepaAt N) ∧ (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∀ (C : Nat → Prop) (B : Nat → Nat), (∀ (N : Nat), ∃ p, C p ∧ N < p ∧ p ≤ B N) → ¬∀ (p : Nat), C p → FRC.Kurepa.KurepaAt p) ∧ ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ¬∀ (p : Nat), FRC.Nat.isPrime p → FRC.Kurepa.KurepaAt p :=
+  And.intro @FRC.Kurepa.every_member_gives_hypothesis (And.intro @FRC.Kurepa.not_every_member (@FRC.Kurepa.not_every_prime))
+set_option linter.defProp false in
+/-- p24079 — 24:F2. The two reflections: $u^{2}=s$ and $\Ku\ell=U+uV_{\mathrm q}$, where the definitions of $U$ and $V_{\mathrm q}$ do not use $u$. Rests on D8. -/
+def p24079 := And.intro @FRC.Kurepa.half_factorial_square (And.intro @FRC.Kurepa.mirror_product (And.intro @FRC.Kurepa.mirror_decomposition (@FRC.Kurepa.mirror)))
+/-- p24081 — 24:F3. The bound on a short vector: for integer vectors with $\xi=c\,b+r$, $c$ a nonzero integer, and $\eta\cdot r=0$, $(\eta\cdot b)^{2}\le(\eta\cdot\eta)(\xi\cdot\xi)$. The inequality of Cauchy and Schwarz for integer vectors of every dimension is a part of the proof. -/
+theorem p24081 : (∀ (n k N : Nat) (wp wn zp zn bp bn rp rn : Nat → Nat), (1 : Nat) ≤ k → (∀ (i : Nat), i < n → zp i + k * bn i + rn i = zn i + k * bp i + rp i) → FRC.Kurepa.dotN n wp rp + FRC.Kurepa.dotN n wn rn = FRC.Kurepa.dotN n wp rn + FRC.Kurepa.dotN n wn rp → FRC.Kurepa.dotN n wp bp + FRC.Kurepa.dotN n wn bn = FRC.Kurepa.dotN n wp bn + FRC.Kurepa.dotN n wn bp + N ∨ FRC.Kurepa.dotN n wp bn + FRC.Kurepa.dotN n wn bp = FRC.Kurepa.dotN n wp bp + FRC.Kurepa.dotN n wn bn + N → N * N ≤ (FRC.Kurepa.dotN n (fun i => wp i + wn i) fun i => wp i + wn i) * FRC.Kurepa.dotN n (fun i => zp i + zn i) fun i => zp i + zn i) ∧ (∀ (f g : Nat → Nat) (n : Nat), FRC.Kurepa.dotN n f g * FRC.Kurepa.dotN n f g ≤ FRC.Kurepa.dotN n f f * FRC.Kurepa.dotN n g g) ∧ ∀ (wp wn : Nat → Nat) (n : Nat), (∀ (i : Nat), i < n → wp i = (0 : Nat) ∨ wn i = (0 : Nat)) → (FRC.Kurepa.dotN n (fun i => wp i + wn i) fun i => wp i + wn i) = FRC.Kurepa.dotN n wp wp + FRC.Kurepa.dotN n wn wn :=
+  And.intro @FRC.Kurepa.short_vector_bound (And.intro @FRC.Kurepa.cauchy (@FRC.Kurepa.norm_of_parts))
 -- end keys
 
 end FRC.Ledger
@@ -61539,7 +61798,7 @@ theorem coherent_cardinalities : (∀ {ℓ : Nat}, FRC.Nat.isPrime ℓ → (3 : 
 /-- 24:C8 (p24019) — Two cycles $C_a$ and $C_b$ that advance together fall into $\gcd(a,b)$ cycles. Kurepa's statement at $N$ holds exactly when the cycles of the $N!$ and of the $\Ku N$ laws share only $C_2$. Rests on A7. -/
 theorem shared_core : (∀ {a b : Nat}, (0 : Nat) < a → (0 : Nat) < b → ∃ L g, a * b = L * g ∧ (∀ (k : Nat), k % a = (0 : Nat) ∧ k % b = (0 : Nat) ↔ k % L = (0 : Nat)) ∧ a % g = (0 : Nat) ∧ b % g = (0 : Nat) ∧ ∀ (d : Nat), (0 : Nat) < d → a % d = (0 : Nat) → b % d = (0 : Nat) → g % d = (0 : Nat)) ∧ ∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Kurepa.KurepaAt N ↔ ∀ (d : Nat), (0 : Nat) < d → FRC.Kurepa.fact N % d = (0 : Nat) → FRC.Kurepa.K N % d = (0 : Nat) → (2 : Nat) % d = (0 : Nat)) :=
   @FRC.Ledger.p24019
-/-- 24:C9 (p24061) — The walk with step $s$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\gcd(N,s)$ cycles. With the laws of B1 counted as cycles (A7), this gives the walks of B3. Rests on A7, C1, C8. -/
+/-- 24:C9 (p24061) — The walk with step $s$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\gcd(N,s)$ cycles. With the laws of B1 counted as cycles (A7), in pairs for all the parts, this gives the walks of B3. Rests on A7, C1, C8. -/
 theorem walk_as_return : ∀ {s : Nat}, (0 : Nat) < s → ∀ (y t : Nat), (y + t) % s = y % s ↔ t % s = (0 : Nat) :=
   @FRC.Ledger.p24061
 /-- 24:C10 (p24067) — The walks in another frame. For $a$ coprime to $N$ the change of frame $x\mapsto ax+b$ is a law of the system of $N$ states. It takes the walk with step $s$ to the walk with step $as$, and the two walks have the same cycles. Rests on C1. -/
@@ -61593,14 +61852,14 @@ theorem forms_on_shell : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p
 /-- 24:E9 (p24068) — The maps $\varphi_k:x\mapsto kx+1$: $\varphi_1\circ\dots\circ\varphi_n$ is $x\mapsto n!\,x+\Ku n$. On the shell $\varphi_1\circ\dots\circ\varphi_{\ell-1}$ is the reflection $x\mapsto\Ku\ell+1-x$, and after the exchange $x\mapsto1-x$ it is the walk with step $\Ku\ell$. With the ratios $a,2a,\dots$ the reflection is $x\mapsto f(a)+1-x$. Rests on C10, D8, E3. -/
 theorem product_of_frame_changes : (∀ {p : Nat} [FRC.Pos p] (n : Nat) (x : FRC.Shell p), FRC.Kurepa.frameProduct (1 : FRC.Shell p) n x = FRC.Kurepa.factS n * x + FRC.Kurepa.KS n) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ {a : FRC.Shell p}, a ≠ (0 : FRC.Shell p) → ∀ (x : FRC.Shell p), FRC.Kurepa.frameProduct a (q + (1 : Nat)) x = FRC.Kurepa.fS a + (1 : FRC.Shell p) + -x) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ {a : FRC.Shell p}, a ≠ (0 : FRC.Shell p) → ((∀ (x : FRC.Shell p), FRC.Kurepa.frameProduct a (q + (1 : Nat)) x = (1 : FRC.Shell p) + -x) ↔ FRC.Kurepa.fS a = (0 : FRC.Shell p))) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (x : FRC.Shell p), FRC.Kurepa.frameProduct (1 : FRC.Shell p) (q + (1 : Nat)) ((1 : FRC.Shell p) + -x) = x + FRC.Shell.ofNat (FRC.Kurepa.K p)) ∧ ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ((∀ (x : FRC.Shell p), FRC.Kurepa.frameProduct (1 : FRC.Shell p) (q + (1 : Nat)) x = (1 : FRC.Shell p) + -x) ↔ FRC.Shell.ofNat (FRC.Kurepa.K p) = (0 : FRC.Shell p)) :=
   @FRC.Ledger.p24068
-/-- 24:F1 (p24036) — A statement that holds for every odd prime shell and every residue $a\neq0$ does not imply $f(a)\neq0$: $f(-1)=0$ on $\F_{13}$. -/
-theorem uniform_statements : FRC.Kurepa.AS (13 : Nat) = (0 : FRC.Shell (13 : Nat)) :=
-  @FRC.Ledger.p24036
 set_option linter.defProp false in
-/-- 24:F2 (p24037) — The two reflections: $u^{2}=s$ and $\Ku\ell=U+uV_{\mathrm q}$, where the definitions of $U$ and $V_{\mathrm q}$ do not use $u$. The mirror $U-uV_{\mathrm q}$ vanishes on $\F_{103}$ and $\F_{181}$, so $U$, $V_{\mathrm q}$ and $u^{2}=s$ alone do not prove $\Ku\ell\neq0$. Rests on D8. -/
-def two_reflections := @FRC.Ledger.p24037
+/-- 24:F2 (p24079) — The two reflections: $u^{2}=s$ and $\Ku\ell=U+uV_{\mathrm q}$, where the definitions of $U$ and $V_{\mathrm q}$ do not use $u$. Rests on D8. -/
+def two_reflections := @FRC.Ledger.p24079
+/-- 24:F3 (p24081) — The bound on a short vector: for integer vectors with $\xi=c\,b+r$, $c$ a nonzero integer, and $\eta\cdot r=0$, $(\eta\cdot b)^{2}\le(\eta\cdot\eta)(\xi\cdot\xi)$. The inequality of Cauchy and Schwarz for integer vectors of every dimension is a part of the proof. -/
+theorem bound_on_short_vector : (∀ (n k N : Nat) (wp wn zp zn bp bn rp rn : Nat → Nat), (1 : Nat) ≤ k → (∀ (i : Nat), i < n → zp i + k * bn i + rn i = zn i + k * bp i + rp i) → FRC.Kurepa.dotN n wp rp + FRC.Kurepa.dotN n wn rn = FRC.Kurepa.dotN n wp rn + FRC.Kurepa.dotN n wn rp → FRC.Kurepa.dotN n wp bp + FRC.Kurepa.dotN n wn bn = FRC.Kurepa.dotN n wp bn + FRC.Kurepa.dotN n wn bp + N ∨ FRC.Kurepa.dotN n wp bn + FRC.Kurepa.dotN n wn bp = FRC.Kurepa.dotN n wp bp + FRC.Kurepa.dotN n wn bn + N → N * N ≤ (FRC.Kurepa.dotN n (fun i => wp i + wn i) fun i => wp i + wn i) * FRC.Kurepa.dotN n (fun i => zp i + zn i) fun i => zp i + zn i) ∧ (∀ (f g : Nat → Nat) (n : Nat), FRC.Kurepa.dotN n f g * FRC.Kurepa.dotN n f g ≤ FRC.Kurepa.dotN n f f * FRC.Kurepa.dotN n g g) ∧ ∀ (wp wn : Nat → Nat) (n : Nat), (∀ (i : Nat), i < n → wp i = (0 : Nat) ∨ wn i = (0 : Nat)) → (FRC.Kurepa.dotN n (fun i => wp i + wn i) fun i => wp i + wn i) = FRC.Kurepa.dotN n wp wp + FRC.Kurepa.dotN n wn wn :=
+  @FRC.Ledger.p24081
 set_option linter.defProp false in
-/-- 24:F4 (p24039) — On a prime $\ell=4m+3$: $W_3\equiv u+h-1\pmod4$, with $W_3$ the number of square factorials less the number of non-square ones. Rests on D8. -/
+/-- 24:F4 (p24039) — On a prime $\ell=4m+3$: $W_3\equiv u+h-1\pmod4$, with $W_3$ the number of square factorials less the number of non-square ones and $u$ the integer $1$ or $-1$. Rests on D8. -/
 def quadratic_count := @FRC.Ledger.p24039
 /-- 24:G2 (p24041) — Under A6, A8, A10, B4, B7: (1) the totality is coherent; (2) no structure has more than $\Om$ states (G9); (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\lst$ exists, and $\Om$ is the largest prime cardinality below it. Rests on C4--C7, C10, G9. -/
 theorem largest_coherent_structure : (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∃ ℓ, FRC.Nat.isPrime ℓ ∧ (3 : Nat) ≤ ℓ ∧ FRC.Kurepa.K ℓ % ℓ = (0 : Nat) ∧ Ω < ℓ ∧ (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) ∧ ∀ (r : Nat), FRC.Nat.isPrime r → r < ℓ → r ≤ Ω) ∧ ∀ (N : Nat), ∃ p, FRC.Nat.isPrime p ∧ N < p ∧ p ≤ FRC.Kurepa.fact N + (1 : Nat) :=
@@ -61611,9 +61870,9 @@ theorem first_failure_above : ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N
 /-- 24:G5 (p24044) — For $\ell\ge2$ the condition $\ell\nmid\Ku\ell$ is a bounded sentence with every term below $\ell^2$. In every arithmetic frame of $N\ge\ell^2$ states the sentence holds exactly when $\ell\nmid\Ku\ell$. In a frame of $N<\ell$ states it is false whatever $\Ku\ell$ is: a frame holds the sentence of no cardinality above itself. -/
 theorem statement_in_frame : (∀ (m : Nat), (1 : Nat) ≤ m → ∀ (N : Nat), (m + (1 : Nat)) * (m + (1 : Nat)) ≤ N → ∀ (env : Nat → Nat), FRC.Logic.evalF? N env (FRC.Kurepa.sentenceAt m) = true ↔ FRC.Kurepa.K (m + (1 : Nat)) % (m + (1 : Nat)) ≠ (0 : Nat)) ∧ (∀ (N : Nat) (env : Nat → Nat) (k : Nat), (k + (3 : Nat)) * (k + (3 : Nat)) ≤ N → (FRC.Logic.evalF? N env (FRC.Kurepa.windowSentence k) = true ↔ ∀ (m : Nat), (2 : Nat) ≤ m → m ≤ k + (2 : Nat) → FRC.Kurepa.K (m + (1 : Nat)) % (m + (1 : Nat)) ≠ (0 : Nat))) ∧ (∀ (N : Nat) (env : Nat → Nat) (k : Nat), (k + (3 : Nat)) * (k + (3 : Nat)) ≤ N → FRC.Logic.evalF? N env (FRC.Kurepa.windowSentence k) = true → FRC.Kurepa.KurepaAt (k + (3 : Nat))) ∧ (∀ (N : Nat), (4 : Nat) ≤ N → ∀ (env : Nat → Nat), FRC.Logic.evalF? N env (FRC.Kurepa.sentenceAt (1 : Nat)) = false) ∧ ∀ (m N : Nat), N ≤ m → ∀ (env : Nat → Nat), FRC.Logic.evalF? N env (FRC.Kurepa.sentenceAt m) = false :=
   @FRC.Ledger.p24044
-/-- 24:G6 (p24062) — Under B7, the systems of $2\le m\le\Om$ states contain no closed substructure exactly when Kurepa's statement holds at $\Om$. In classical arithmetic, a statement at every prime $5$ modulo $12$ that implies Kurepa's statement there implies Kurepa's hypothesis. Under B8 and the entropy bound none does. Without the part of no states, three states contain one. Rests on G2, C4, C5. -/
+/-- 24:G6 (p24077) — Under B7, the systems of $2\le m\le\Om$ states contain no closed substructure exactly when Kurepa's statement holds at $\Om$. In classical arithmetic, a statement at every admissible Carrier (A9) that implies Kurepa's statement there implies Kurepa's hypothesis. Under B8 and the entropy bound none does. Without the part of no states, three states contain one. Rests on G2, C4, C5, A9. -/
 theorem status_of_hypotheses : (∀ (C : Nat → Prop) (B : Nat → Nat), (∀ (N : Nat), ∃ p, C p ∧ N < p ∧ p ≤ B N) → (∀ (p : Nat), C p → FRC.Kurepa.KurepaAt p) → ∀ (N : Nat), FRC.Kurepa.KurepaAt N) ∧ (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∀ (C : Nat → Prop) (B : Nat → Nat), (∀ (N : Nat), ∃ p, C p ∧ N < p ∧ p ≤ B N) → ¬∀ (p : Nat), C p → FRC.Kurepa.KurepaAt p) ∧ ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ¬∀ (p : Nat), FRC.Nat.isPrime p → FRC.Kurepa.KurepaAt p :=
-  @FRC.Ledger.p24062
+  @FRC.Ledger.p24077
 /-- 24:G7 (p24065) — For $n\ge1$ and $N>n^2$ the bounded sentence ``$n$ is prime'' holds in the arithmetic frame of $N$ states exactly when a system of $n$ states has prime cardinality. A residue of a Subject's window is a prime residue exactly when it is a prime cardinality (00:A16). Rests on B5, B6, 00:A10. -/
 theorem prime_residue_is_prime_cardinality : ∀ (N : Nat) (env : Nat → Nat), (1 : Nat) ≤ env (0 : Nat) → env (0 : Nat) * env (0 : Nat) < N → (FRC.Logic.evalF? N env (FRC.Logic.prime (0 : Nat)) = true ↔ FRC.Nat.isPrime (env (0 : Nat))) :=
   @FRC.Ledger.p24065
@@ -61623,6 +61882,15 @@ theorem kurepa_at_prime_residues : ∀ {N : Nat}, FRC.Kurepa.KurepaAt N → ∀ 
 /-- 24:G9 (p24071) — No structure has more than $\Om$ states: the entropy bound A8, A10, and the totality has no outside (00:A3). A Subject of $\p$ states registers structures of fewer than $\sqrt\p<\Om^{1/4}$ states. The bound is the measured entropy, no count or registration of a larger structure. With Z2 the totality is the largest coherent structure. Rests on A6, A8, A10. -/
 theorem no_structure_above_totality : ∀ {n p Ω : Nat}, n * n < p → p * p < Ω → n * n * (n * n) < Ω :=
   @FRC.Ledger.p24071
+/-- 24:P1 (p24045) — Under the rows of G2, Kurepa's statement holds at every cardinality up to $\Om$. Falsifier: an odd prime $q\le\Om$ with $q\mid\Ku q$. Confrontation: no failure below $2^{40}$ (A2). Rests on G2. -/
+theorem statement_up_to_totality : ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), N ≤ Ω → FRC.Kurepa.KurepaAt N) ∧ ∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → q ≤ Ω → FRC.Kurepa.K q % q ≠ (0 : Nat) :=
+  @FRC.Ledger.p24045
+/-- 24:P2 (p24074) — In the classical extrapolation, under B8, the largest prime below the first failure is $17$ modulo $24$. Falsifier: a first failure whose preceding prime lies in another class. Confrontation: none yet, since no failure is known. Rests on G2, A9. -/
+theorem class_of_largest_prime : (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∃ ℓ, FRC.Nat.isPrime ℓ ∧ (3 : Nat) ≤ ℓ ∧ FRC.Kurepa.K ℓ % ℓ = (0 : Nat) ∧ Ω < ℓ ∧ (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) ∧ ∀ (r : Nat), FRC.Nat.isPrime r → r < ℓ → r ≤ Ω) ∧ ∀ {S : Nat}, S % (2 : Nat) = (0 : Nat) → S % (3 : Nat) = (1 : Nat) → ((4 : Nat) * S + (1 : Nat)) % (24 : Nat) = (17 : Nat) :=
+  @FRC.Ledger.p24074
+/-- 24:P3 (p24052) — In classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\Om$. Falsifier: Kurepa's statement at that prime, in particular a proof of Kurepa's hypothesis, which refutes B8 or the entropy bound A8, A10. Confrontation: the hypothesis is open. Rests on G2, G3. -/
+theorem failure_at_next_prime : (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∃ ℓ, FRC.Nat.isPrime ℓ ∧ (3 : Nat) ≤ ℓ ∧ FRC.Kurepa.K ℓ % ℓ = (0 : Nat) ∧ Ω < ℓ ∧ (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) ∧ ∀ (r : Nat), FRC.Nat.isPrime r → r < ℓ → r ≤ Ω) ∧ ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ¬∀ (N : Nat), FRC.Kurepa.KurepaAt N :=
+  @FRC.Ledger.p24052
 -- end ledger predicates
 
 end FRC.Kurepa

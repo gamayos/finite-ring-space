@@ -18,7 +18,8 @@ from sklearn.neighbors import KNeighborsClassifier, NearestNeighbors
 
 SEED = 13
 THETA = 0.021
-d = np.load('sample_tiles.npz'); X = d['X']; y = d['y']
+from design import merge_labels, load_census_02, NAMES   # D37-a (11 December 2026): ten classes, the census from its banked halves
+d = np.load('sample_tiles.npz'); X = d['X']; y = merge_labels(d['y'])
 X = X / np.linalg.norm(X, axis=1, keepdims=True); n = len(X)
 itr, ite = train_test_split(np.arange(n), test_size=0.3, random_state=SEED, stratify=y)
 Xtr, Xte, ytr, yte = X[itr], X[ite], y[itr], y[ite]

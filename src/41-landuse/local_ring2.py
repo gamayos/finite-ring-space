@@ -6,7 +6,8 @@ from sklearn.decomposition import PCA
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.model_selection import train_test_split
 from scipy.linalg import subspace_angles
-d = np.load('sample_tiles.npz'); X = d['X'] / np.linalg.norm(d['X'], axis=1, keepdims=True); y = d['y']; tile = d['tile']; tiles = d['tiles']
+from design import merge_labels, load_census_02, NAMES   # D37-a (11 December 2026): ten classes, the census from its banked halves
+d = np.load('sample_tiles.npz'); X = d['X'] / np.linalg.norm(d['X'], axis=1, keepdims=True); y = merge_labels(d['y']); tile = d['tile']; tiles = d['tiles']
 planes = {}
 for t in range(len(tiles)):
     m = tile == t; Xt = X[m] - X[m].mean(0); planes[t] = PCA(2, random_state=13).fit(Xt).components_.T

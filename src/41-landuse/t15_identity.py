@@ -11,6 +11,7 @@ Usage: python3 t15_identity.py --nodes nodes_global.npz --y2022 census_03_2022.n
        --ext external_table.npz --t30 <dir of t30_external.py> --out t15_global"""
 import argparse, json, os, sys, time
 import numpy as np
+from design import B2, B3, K_TAIL   # D37-a
 
 NAMES = {10: 'tree', 20: 'shrub', 30: 'grass', 40: 'crop', 50: 'built', 60: 'bare', 70: 'snow', 80: 'water', 90: 'wetland', 100: 'moss'}
 def key(lon, lat): return np.round(lon, 6) * 1000 + np.round(lat, 6) / 1000
@@ -51,7 +52,7 @@ def main():
         for pop, m in (('stable', stable & (y == cls)), ('loss2023', changed & (y == cls))):
             if m.sum() < 40: out[pop] = dict(n=int(m.sum())); continue
             d22 = enc(X22[m]); d23 = enc(X23[m]); d24 = enc(X24[m]); e = dict(n=int(m.sum()))
-            for lev, (a2, a3, a4, B_, ring) in {'L2': (d22[0], d23[0], d24[0], 12, F.ring), 'L3': (d22[1], d23[1], d24[1], 12, F.ring2), 'tail': (d22[2], d23[2], d24[2], 32, False)}.items():
+            for lev, (a2, a3, a4, B_, ring) in {'L2': (d22[0], d23[0], d24[0], B2, F.ring), 'L3': (d22[1], d23[1], d24[1], B3, F.ring2), 'tail': (d22[2], d23[2], d24[2], K_TAIL, False)}.items():
                 same3 = (a2 == a3) & (a3 == a4); same24 = a2 == a4
                 r = dict(unchanged_3y=float(same3.mean()), unchanged_22_24=float(same24.mean()), unchanged_22_23=float((a2 == a3).mean()), unchanged_23_24=float((a3 == a4).mean()), ring=bool(ring))
                 if ring:

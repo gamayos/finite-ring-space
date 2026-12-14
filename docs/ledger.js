@@ -7,7 +7,7 @@ function initLedger(root) {
   var heads = Array.prototype.slice.call(table.querySelectorAll("tbody tr.blockhead"));
   var tally = root.querySelector(".tally"), q = root.querySelector("input[type=search]"), count = root.querySelector(".count"), unit = root.querySelector(".unit"), empty = root.querySelector(".empty");
   var active = "all", query = "";
-  var NAMES = {G:"ground", P:"pillar", T:"theorem", D:"definition", R:"realisation", I:"import", E:"prediction", "Ω":"Ω-hard", O:"open"};
+  var NAMES = {G:"ground", P:"pillar", T:"theorem", D:"definition", R:"realisation", I:"import", E:"prediction", "Ω":"Ω-hard", O:"open", N:"numerical observation"};
   if (window.LEDGER_TAGS === "bypaper") {          /* the predictions page: the tally counts sources, not tags */
     NAMES = {};
     rows.forEach(function (r) { var t = r.dataset.tag; if (!NAMES[t]) NAMES[t] = (t === "00" ? "master" : t); });
