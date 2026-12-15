@@ -55215,7 +55215,9 @@ written in the mod form of `FRC.Nat`. The range (24:C4): a prime divides both `K
 and divides its own left factorial, so Kurepa's statement holds on an initial interval. The cycles (24:C5): Kurepa's
 statement at `N` is the statement that no odd prime splits the walk of any system of at most `N` states. The walks (24:C6):
 a count is prime exactly when it shares no factor with the laws of any one of its parts. The largest coherent structure (24:G2): a coherent count
-with no coherent count above it is the largest prime below the first failure. No axioms.
+with no coherent count above it is the largest prime below the first failure. The condition (24:G3): a count is the
+largest coherent count exactly when it is coherent and its next prime divides its own left factorial, and at most one
+count satisfies the condition. No axioms.
 -/
 
 namespace FRC
@@ -55402,7 +55404,7 @@ theorem prime_above (N : Nat) : ∃ p, isPrime p ∧ N < p ∧ p ≤ fact N + 1 
 
 /-- **The largest coherent structure (24:G2, 24:P2, 24:P3), the arithmetic step.** A coherent count with no coherent count above it lies below a first failure
 of Kurepa's statement, and it is the largest prime below that failure. The two hypotheses are statements (1) and (2) of
-The largest coherent structure (24:G2), read in the classical extrapolation (the reading 24:B8): the totality is
+The largest coherent structure (24:G2), in the classical extrapolation (the reading 24:B8): the totality is
 coherent (00:A3 and 00:A10, with the naming 24:B7), and no coherent count lies above it (the entropy bound 24:A8,
 24:A10, row 24:G9). The conclusion is its statement (4). -/
 theorem largest_coherent {Ω : Nat} (h1 : Coherent Ω) (h2 : ∀ N, Coherent N → N ≤ Ω) :
@@ -55429,12 +55431,62 @@ theorem largest_coherent {Ω : Nat} (h1 : Coherent Ω) (h2 : ∀ N, Coherent N �
           | .inl hlt => Nat.le_trans (Nat.le_of_lt hlt) h1.1
           | .inr hge => h2 r ⟨hge, hr, fun q hq h3 hle hK => hmin q (Nat.lt_of_le_of_lt hle hrℓ) ⟨hq, h3, hK⟩⟩⟩
 
+/-- 24:G2, a corollary: under its two hypotheses the coherent count does not divide its own left
+factorial, and, in the classical extrapolation (24:B8), it is the largest prime cardinality below the first failure of
+Kurepa's statement. -/
+theorem largest_below_failure {Ω : Nat} (h1 : Coherent Ω) (h2 : ∀ N, Coherent N → N ≤ Ω) :
+    K Ω % Ω ≠ 0 ∧ ∃ ℓ, isPrime ℓ ∧ 3 ≤ ℓ ∧ K ℓ % ℓ = 0 ∧
+      (∀ q, isPrime q → 3 ≤ q → K q % q = 0 → ℓ ≤ q) ∧
+      isPrime Ω ∧ Ω < ℓ ∧ (∀ r, isPrime r → r < ℓ → r ≤ Ω) :=
+  ⟨h1.2.2 Ω h1.2.1 h1.1 (Nat.le_refl Ω),
+    match largest_coherent h1 h2 with
+    | ⟨ℓ, hℓp, hℓ3, hℓK, hΩℓ, hmin, hbelow⟩ => ⟨ℓ, hℓp, hℓ3, hℓK, hmin, h1.2.1, hΩℓ, hbelow⟩⟩
+
 /-- 24:G3, 24:P3, the consequence of 24:G2: Under the same two hypotheses Kurepa's statement does not hold on every
 cardinality. -/
 theorem kurepa_fails {Ω : Nat} (h1 : Coherent Ω) (h2 : ∀ N, Coherent N → N ≤ Ω) : ¬ ∀ N, KurepaAt N :=
   fun hall =>
     match largest_coherent h1 h2 with
     | ⟨ℓ, hℓp, hℓ3, hℓK, _⟩ => hall ℓ ℓ hℓp hℓ3 (Nat.le_refl ℓ) hℓK
+
+/-- 24:G3, the next prime above a count: `r` is prime, above `q`, and no prime lies strictly between them. -/
+def NextPrime (q r : Nat) : Prop :=
+  isPrime r ∧ q < r ∧ ∀ a, isPrime a → a < r → a ≤ q
+
+/-- 24:G3, the condition of Corollary 7.5 on a count `q`: Kurepa's statement holds at `q` (it is coherent), and the
+next prime above `q` divides its own left factorial. -/
+def Passes (q : Nat) : Prop :=
+  Coherent q ∧ ∃ r, NextPrime q r ∧ K r % r = 0
+
+/-- 24:G3, Corollary 7.5: a count satisfies the condition exactly when it is coherent and no coherent count lies
+above it. -/
+theorem passes_iff_largest {q : Nat} :
+    Passes q ↔ (Coherent q ∧ ∀ a, Coherent a → a ≤ q) := by
+  constructor
+  · intro h
+    obtain ⟨hc, r, ⟨hr, hqr, hgap⟩, hz⟩ := h
+    refine ⟨hc, ?_⟩
+    intro a ha
+    cases Nat.lt_or_ge a r with
+    | inl hlt => exact hgap a ha.2.1 hlt
+    | inr hge => exact absurd hz (ha.2.2 r hr (Nat.le_trans hc.1 (Nat.le_of_lt hqr)) hge)
+  · intro h
+    obtain ⟨r, hr, _, hK, hlt, _, hgap⟩ := largest_coherent h.1 h.2
+    exact ⟨h.1, r, ⟨hr, hlt, hgap⟩, hK⟩
+
+/-- 24:G3, Corollary 7.5: under the two hypotheses of 24:G2 a count satisfies the condition exactly when it is the
+coherent count `Ω`. -/
+theorem passes_iff_eq {Ω q : Nat} (h1 : Coherent Ω) (h2 : ∀ N, Coherent N → N ≤ Ω) : Passes q ↔ q = Ω :=
+  ⟨fun h => Nat.le_antisymm (h2 q h.1) ((passes_iff_largest.mp h).2 Ω h1),
+   fun h => h ▸ passes_iff_largest.mpr ⟨h1, h2⟩⟩
+
+/-- 24:G3, Corollary 7.5: at most one count satisfies the condition. -/
+theorem passes_unique {a b : Nat} (ha : Passes a) (hb : Passes b) : a = b :=
+  Nat.le_antisymm ((passes_iff_largest.mp hb).2 a ha.1) ((passes_iff_largest.mp ha).2 b hb.1)
+
+/-- 24:G3, Corollary 7.5: a coherent count does not divide its own left factorial. -/
+theorem coherent_not_dvd {N : Nat} (h : Coherent N) : K N % N ≠ 0 :=
+  h.2.2 N h.2.1 h.1 (Nat.le_refl N)
 
 /-- 24:P1: a coherent count has Kurepa's statement at every count up to it, and no odd prime up to it divides its own
 left factorial. An odd prime `q ≤ Ω` with `q ∣ K q` therefore refutes the coherence of `Ω`. -/
@@ -55444,9 +55496,9 @@ theorem statement_below_coherent {Ω : Nat} (h1 : Coherent Ω) :
 
 theorem residue_six : ∀ r, r < 6 → r % 2 = 0 → r % 3 = 1 → r = 4 := by decide
 
-/-- 24:P2, the class of an admissible Carrier: for an even capacity `S` with `S ≡ 1 (mod 3)`, the cardinality
-`4 S + 1` is `17` modulo `24`. -/
-theorem admissible_class {S : Nat} (h2 : S % 2 = 0) (h3 : S % 3 = 1) : (4 * S + 1) % 24 = 17 := by
+/-- 24:P2, 24:A9, the class of the Carrier: for a count `S`, even, with `S ≡ 1 (mod 3)`, the count `4 S + 1` is
+`17` modulo `24`; at the capacity of the Carrier this is `Ω ≡ 17 (mod 24)`. -/
+theorem carrier_class {S : Nat} (h2 : S % 2 = 0) (h3 : S % 3 = 1) : (4 * S + 1) % 24 = 17 := by
   cases FRC.Nat.mod_spec 6 (by decide) S with
   | intro q hq =>
     have e2 : S % 2 = S % 6 % 2 := by
@@ -61631,7 +61683,7 @@ namespace FRC.Ledger
 /-- p00216 — 00:A14. \textbf{Completeness on walks}: a count $N\ge2$ is prime iff the walk $x\mapsto x+k!$ is a single cycle on $N$ states for every $k<N$; on a prime $N$ the walk with step $\sum_{k<N}k!$ is a single cycle iff $N$ does not divide that sum --- the formal shadow of A3 for walks, beside A10 (24:C6). -/
 theorem p00216 : (∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Nat.isPrime N ↔ ∀ (k : Nat), k < N → ∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.fact k % N ≠ (0 : Nat))) ∧ ∀ {N : Nat}, FRC.Nat.isPrime N → ((∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.K N % N ≠ (0 : Nat)) ↔ FRC.Kurepa.K N % N ≠ (0 : Nat)) :=
   And.intro @FRC.Kurepa.prime_iff_single_cycles (@FRC.Kurepa.prime_walk_single_cycle)
-/-- p24008 — 24:B1. A system of $N$ states with its successor; a law is a permutation of the states; the parts are the systems of $k<N$ states; $\Ku N=\sum_{k<N}k!$ is the number of laws of all the parts together. -/
+/-- p24008 — 24:B1. A system of $N$ states with its successor, which closes by return: it returns every state to itself after $N$ steps, not sooner; a count of $s$ is the cycle $C_s$; a law is a permutation of the states; the parts are the systems of $k<N$ states; $\Ku N=\sum_{k<N}k!$ is the number of laws of all the parts together. -/
 theorem p24008 : (∀ (n : Nat), (∀ (σ : List Nat), FRC.Kurepa.memL σ (FRC.Kurepa.laws n) ↔ FRC.Kurepa.IsLaw n σ) ∧ FRC.Kurepa.NoDupL (FRC.Kurepa.laws n) ∧ (FRC.Kurepa.laws n).length = FRC.Kurepa.fact n) ∧ ∀ (n : Nat), FRC.Kurepa.lawsOfParts n = FRC.Kurepa.K n :=
   And.intro @FRC.Kurepa.laws_exact (@FRC.Kurepa.K_counts_laws)
 /-- p24012 — 24:C1. The walk with step $s$ on $N$ states has $\gcd(s,N)$ cycles of equal length. It is a single cycle exactly when $\gcd(s,N)=1$. -/
@@ -61655,7 +61707,7 @@ theorem p24017 : (∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Nat.isPrime N ↔ ∀ 
 /-- p24018 — 24:C7. The coherent cardinalities are every odd prime if Kurepa's hypothesis holds, and the odd primes below $\lst$ otherwise. Every $N\ge\lst$ contains a smaller cycle. Rests on B4, C4--C6. -/
 theorem p24018 : (∀ {ℓ : Nat}, FRC.Nat.isPrime ℓ → (3 : Nat) ≤ ℓ → FRC.Kurepa.K ℓ % ℓ = (0 : Nat) → (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) → ∀ (N : Nat), FRC.Kurepa.Coherent N ↔ (3 : Nat) ≤ N ∧ FRC.Nat.isPrime N ∧ N < ℓ) ∧ ∀ {N : Nat}, FRC.Kurepa.Coherent N → (∀ (k : Nat), k < N → ∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.fact k % N ≠ (0 : Nat)) ∧ ∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.K N % N ≠ (0 : Nat) :=
   And.intro @FRC.Kurepa.coherent_iff_below (@FRC.Kurepa.coherent_single_cycles)
-/-- p24019 — 24:C8. Two cycles $C_a$ and $C_b$ that advance together fall into $\gcd(a,b)$ cycles. Kurepa's statement at $N$ holds exactly when the cycles of the $N!$ and of the $\Ku N$ laws share only $C_2$. Rests on A7. -/
+/-- p24019 — 24:C8. Two cycles $C_a$ and $C_b$ that advance together fall into $\gcd(a,b)$ cycles. Kurepa's statement at $N$ holds exactly when the cycles of the $N!$ and of the $\Ku N$ laws share only $C_2$. Rests on B1. -/
 theorem p24019 : (∀ {a b : Nat}, (0 : Nat) < a → (0 : Nat) < b → ∃ L g, a * b = L * g ∧ (∀ (k : Nat), k % a = (0 : Nat) ∧ k % b = (0 : Nat) ↔ k % L = (0 : Nat)) ∧ a % g = (0 : Nat) ∧ b % g = (0 : Nat) ∧ ∀ (d : Nat), (0 : Nat) < d → a % d = (0 : Nat) → b % d = (0 : Nat) → g % d = (0 : Nat)) ∧ ∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Kurepa.KurepaAt N ↔ ∀ (d : Nat), (0 : Nat) < d → FRC.Kurepa.fact N % d = (0 : Nat) → FRC.Kurepa.K N % d = (0 : Nat) → (2 : Nat) % d = (0 : Nat)) :=
   And.intro @FRC.Kurepa.joint_cycles (@FRC.Kurepa.kurepa_iff_common_two)
 set_option linter.defProp false in
@@ -61664,7 +61716,7 @@ def p24020 := And.intro @FRC.Kurepa.left_factorial_is_derangement (And.intro @FR
 /-- p24021 — 24:D2. $\Dn\ell\equiv-1\pmod\ell$. -/
 theorem p24021 : ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (1 : Nat) = p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.DS (q + (1 : Nat)) = (-1 : FRC.Shell p) :=
   @FRC.Kurepa.derangement_self
-/-- p24022 — 24:D3. $(\ell-2)!\equiv1$, so $\Ku\ell\equiv1+T_\ell\pmod\ell$, with $T_\ell$ the number of laws of D1 with a cycle shorter than $\ell-1$. Rests on D8. -/
+/-- p24022 — 24:D3. $(\ell-2)!\equiv1$, so $\Ku\ell\equiv1+T_\ell\pmod\ell$, with $T_\ell$ the number of laws of D1 whose other $\ell-1$ states form more than one cycle. Rests on D1, D8. -/
 theorem p24022 : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.factS q = (1 : FRC.Shell p)) ∧ (∀ (n : Nat), FRC.Kurepa.S (n + (1 : Nat)) = FRC.Kurepa.fact n) ∧ ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Shell.ofNat (FRC.Kurepa.K p) = (1 : FRC.Shell p) + FRC.Shell.ofNat (FRC.Kurepa.T (q + (1 : Nat))) :=
   And.intro @FRC.Kurepa.factorial_sub_two (And.intro @FRC.Kurepa.count_single (@FRC.Kurepa.left_factorial_shorter_cycles))
 /-- p24023 — 24:D4. $\Dn\ell\equiv-1+\ell\,\Ku\ell\pmod{\ell^{2}}$. Rests on D1. -/
@@ -61674,12 +61726,12 @@ theorem p24023 : ∀ {N q : Nat} [FRC.Pos (N * N)], q + (1 : Nat) = N → N % (2
 theorem p24024 : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.factS (q + (1 : Nat)) + (1 : FRC.Shell p) = (0 : FRC.Shell p) ∧ FRC.Kurepa.DS (q + (1 : Nat) + (1 : Nat)) + -FRC.Kurepa.factS (q + (1 : Nat)) = (0 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Shell.ofNat (FRC.Kurepa.T (q + (2 : Nat))) = (0 : FRC.Shell p)) ∧ ∀ {N q : Nat} [FRC.Pos (N * N)], q + (1 : Nat) = N → N % (2 : Nat) = (1 : Nat) → (2 : Nat) ≤ N → FRC.Shell.ofNat N * FRC.Shell.ofNat (FRC.Kurepa.K N) = FRC.Kurepa.factS q + (1 : FRC.Shell (N * N)) + FRC.Shell.ofNat (FRC.Kurepa.T N) :=
   And.intro @FRC.Kurepa.wilson_quotients (And.intro @FRC.Kurepa.shorter_cycles_divisible (@FRC.Kurepa.wilson_quotient_count))
 set_option linter.defProp false in
-/-- p24025 — 24:D6. $\Dn{n+\ell}\equiv-\Dn n\pmod\ell$: the residues of the counts have the period $2\ell$, and $\Ku\ell$ is the residue one index before a multiple of $\ell$. -/
+/-- p24025 — 24:D6. $\Dn{n+\ell}\equiv-\Dn n\pmod\ell$: the residues of the counts have the period $2\ell$, and $\Ku\ell$ is their residue at the index $\ell-1$ (D1). -/
 def p24025 := @FRC.Kurepa.derangement_antiperiodic
 /-- p24026 — 24:D7. For $n\ge2$, $n!/\Dn n$ is $n$ times the share of single cycles among the laws on $n$ states with no fixed state. -/
 theorem p24026 : (∀ (n : Nat), FRC.Kurepa.S (n + (1 : Nat)) = FRC.Kurepa.fact n) ∧ (∀ (n : Nat), FRC.Kurepa.fact (n + (1 : Nat)) = (n + (1 : Nat)) * FRC.Kurepa.S (n + (1 : Nat))) ∧ ∀ {n : Nat} {σ : List Nat}, FRC.Kurepa.IsLaw n σ → (2 : Nat) ≤ n → FRC.Kurepa.Single n σ → FRC.Kurepa.fixes σ = (0 : Nat) :=
   And.intro @FRC.Kurepa.count_single (And.intro @FRC.Kurepa.laws_per_single (@FRC.Kurepa.single_no_fix))
-/-- p24027 — 24:D8. Wilson's theorem $(\ell-1)!\equiv-1$ and its reflection $k!\,(\ell-1-k)!\equiv(-1)^{k+1}$ on an odd prime $\ell$, from Fermat's theorem and the bound on the roots of a polynomial. Agrees with 13:F1 \cite{akhtman2026epi}. -/
+/-- p24027 — 24:D8. Wilson's theorem $(\ell-1)!\equiv-1$ and its reflection $k!\,(\ell-1-k)!\equiv(-1)^{k+1}$ on an odd prime $\ell$, from Fermat's theorem and the bound on the roots of a polynomial. Agrees with \cite{akhtman2026epi}. -/
 theorem p24027 : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.factS (q + (1 : Nat)) = (-1 : FRC.Shell p)) ∧ ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (k m : Nat), k + m = q + (1 : Nat) → FRC.Kurepa.factS k * FRC.Kurepa.factS m = (-1 : FRC.Shell p) ^ (k + (1 : Nat)) :=
   And.intro @FRC.Kurepa.wilson (@FRC.Kurepa.wilson_reflection)
 /-- p24028 — 24:E1. One vector $P$ satisfies $P(z-1)=1+zP(z)$ on the shell. $P(0)=\Ku\ell$, $P(-1)=1$, $P(-2)=0$, $P(-n-1)=(-1)^{n}\Dn n$, $n!\,P(n)=\Ku\ell-\Ku n$, and the cut law $\Ku\ell=\Ku n+(-1)^{n}n!\,\Dn{\ell-1-n}$ holds at every $n<\ell$. Rests on D1. -/
@@ -61706,28 +61758,28 @@ theorem p24034 : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC
 set_option linter.defProp false in
 /-- p24039 — 24:F4. On a prime $\ell=4m+3$: $W_3\equiv u+h-1\pmod4$, with $W_3$ the number of square factorials less the number of non-square ones and $u$ the integer $1$ or $-1$. Rests on D8. -/
 def p24039 := And.intro @FRC.Kurepa.character_count (And.intro @FRC.Kurepa.character_count_mod (And.intro @FRC.Kurepa.euler_criterion (@FRC.Kurepa.factorial_square_iff)))
-/-- p24041 — 24:G2. Under A6, A8, A10, B4, B7: (1) the totality is coherent; (2) no structure has more than $\Om$ states (G9); (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\lst$ exists, and $\Om$ is the largest prime cardinality below it. Rests on C4--C7, C10, G9. -/
+/-- p24041 — 24:G2. Under A6, A8, A10, B4, B7, B9: (1) the totality is coherent; (2) no structure has more than $\Om$ states (G9); (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\lst$ exists, and $\Om$ is the largest prime cardinality below it. Rests on C4--C6, C10, G9. -/
 theorem p24041 : (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∃ ℓ, FRC.Nat.isPrime ℓ ∧ (3 : Nat) ≤ ℓ ∧ FRC.Kurepa.K ℓ % ℓ = (0 : Nat) ∧ Ω < ℓ ∧ (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) ∧ ∀ (r : Nat), FRC.Nat.isPrime r → r < ℓ → r ≤ Ω) ∧ ∀ (N : Nat), ∃ p, FRC.Nat.isPrime p ∧ N < p ∧ p ≤ FRC.Kurepa.fact N + (1 : Nat) :=
   And.intro @FRC.Kurepa.largest_coherent (@FRC.Kurepa.prime_above)
-/-- p24042 — 24:G3. Under the same rows $\Om\nmid\Ku\Om$, and in classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\Om$. Rests on G2. -/
-theorem p24042 : ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ¬∀ (N : Nat), FRC.Kurepa.KurepaAt N :=
-  @FRC.Kurepa.kurepa_fails
+/-- p24042 — 24:G3. Under the same rows $\Om\nmid\Ku\Om$, and with B8, in classical arithmetic, extrapolated beyond the totality, an odd prime cardinality $q$ is $\Om$ exactly when Kurepa's statement holds at $q$ and the least prime $r>q$ divides $\Ku r$. At most one $q$ satisfies this condition. Rests on G2, C4. -/
+theorem p24042 : (∀ {N : Nat}, FRC.Kurepa.Coherent N → FRC.Kurepa.K N % N ≠ (0 : Nat)) ∧ (∀ {Ω q : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → (FRC.Kurepa.Passes q ↔ q = Ω)) ∧ ∀ {a b : Nat}, FRC.Kurepa.Passes a → FRC.Kurepa.Passes b → a = b :=
+  And.intro @FRC.Kurepa.coherent_not_dvd (And.intro @FRC.Kurepa.passes_iff_eq (@FRC.Kurepa.passes_unique))
 /-- p24044 — 24:G5. For $\ell\ge2$ the condition $\ell\nmid\Ku\ell$ is a bounded sentence with every term below $\ell^2$. In every arithmetic frame of $N\ge\ell^2$ states the sentence holds exactly when $\ell\nmid\Ku\ell$. In a frame of $N<\ell$ states it is false whatever $\Ku\ell$ is: a frame holds the sentence of no cardinality above itself. -/
 theorem p24044 : (∀ (m : Nat), (1 : Nat) ≤ m → ∀ (N : Nat), (m + (1 : Nat)) * (m + (1 : Nat)) ≤ N → ∀ (env : Nat → Nat), FRC.Logic.evalF? N env (FRC.Kurepa.sentenceAt m) = true ↔ FRC.Kurepa.K (m + (1 : Nat)) % (m + (1 : Nat)) ≠ (0 : Nat)) ∧ (∀ (N : Nat) (env : Nat → Nat) (k : Nat), (k + (3 : Nat)) * (k + (3 : Nat)) ≤ N → (FRC.Logic.evalF? N env (FRC.Kurepa.windowSentence k) = true ↔ ∀ (m : Nat), (2 : Nat) ≤ m → m ≤ k + (2 : Nat) → FRC.Kurepa.K (m + (1 : Nat)) % (m + (1 : Nat)) ≠ (0 : Nat))) ∧ (∀ (N : Nat) (env : Nat → Nat) (k : Nat), (k + (3 : Nat)) * (k + (3 : Nat)) ≤ N → FRC.Logic.evalF? N env (FRC.Kurepa.windowSentence k) = true → FRC.Kurepa.KurepaAt (k + (3 : Nat))) ∧ (∀ (N : Nat), (4 : Nat) ≤ N → ∀ (env : Nat → Nat), FRC.Logic.evalF? N env (FRC.Kurepa.sentenceAt (1 : Nat)) = false) ∧ ∀ (m N : Nat), N ≤ m → ∀ (env : Nat → Nat), FRC.Logic.evalF? N env (FRC.Kurepa.sentenceAt m) = false :=
   And.intro @FRC.Kurepa.sentence_frame (And.intro @FRC.Kurepa.window_frame (And.intro @FRC.Kurepa.window_kurepa (And.intro @FRC.Kurepa.frame_two (@FRC.Kurepa.sentence_beyond_frame))))
 /-- p24045 — 24:P1. Under the rows of G2, Kurepa's statement holds at every cardinality up to $\Om$. Falsifier: an odd prime $q\le\Om$ with $q\mid\Ku q$. Confrontation: no failure below $2^{40}$ (A2). Rests on G2. -/
 theorem p24045 : ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), N ≤ Ω → FRC.Kurepa.KurepaAt N) ∧ ∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → q ≤ Ω → FRC.Kurepa.K q % q ≠ (0 : Nat) :=
   @FRC.Kurepa.statement_below_coherent
-/-- p24052 — 24:P3. In classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\Om$. Falsifier: Kurepa's statement at that prime, in particular a proof of Kurepa's hypothesis, which refutes B8 or the entropy bound A8, A10. Confrontation: the hypothesis is open. Rests on G2, G3. -/
+/-- p24052 — 24:P3. In classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\Om$. Falsifier: Kurepa's statement at that prime, in particular a proof of Kurepa's hypothesis, which refutes B8 or the entropy bound A8, A10. Confrontation: the hypothesis is open. Rests on G2. -/
 theorem p24052 : (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∃ ℓ, FRC.Nat.isPrime ℓ ∧ (3 : Nat) ≤ ℓ ∧ FRC.Kurepa.K ℓ % ℓ = (0 : Nat) ∧ Ω < ℓ ∧ (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) ∧ ∀ (r : Nat), FRC.Nat.isPrime r → r < ℓ → r ≤ Ω) ∧ ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ¬∀ (N : Nat), FRC.Kurepa.KurepaAt N :=
   And.intro @FRC.Kurepa.largest_coherent (@FRC.Kurepa.kurepa_fails)
-/-- p24061 — 24:C9. The walk with step $s$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\gcd(N,s)$ cycles. With the laws of B1 counted as cycles (A7), in pairs for all the parts, this gives the walks of B3. Rests on A7, C1, C8. -/
+/-- p24061 — 24:C9. The walk with step $s\ge1$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\gcd(N,s)$ cycles. With the laws of B1 counted as cycles, in pairs for all the parts, this gives the walks of B3. Rests on B1, C1, C8. -/
 theorem p24061 : ∀ {s : Nat}, (0 : Nat) < s → ∀ (y t : Nat), (y + t) % s = y % s ↔ t % s = (0 : Nat) :=
   @FRC.Kurepa.joint_return
 /-- p24065 — 24:G7, 00:A16. \textbf{Prime residues are prime cardinalities}: for $n\ge1$ and $N>n^2$ the bounded sentence ``$n$ is prime'' holds in the arithmetic frame of $N$ states (5:B6) iff a system of $n$ states has prime cardinality (A15). So a small of a Subject's window is a prime residue (B21) iff it is a prime cardinality (24:G7). -/
 theorem p24065 : ∀ (N : Nat) (env : Nat → Nat), (1 : Nat) ≤ env (0 : Nat) → env (0 : Nat) * env (0 : Nat) < N → (FRC.Logic.evalF? N env (FRC.Logic.prime (0 : Nat)) = true ↔ FRC.Nat.isPrime (env (0 : Nat))) :=
   @FRC.Kurepa.prime_frame
-/-- p24066 — 24:G8. Under B7 with 00:A3, the sentence of every prime residue $q\ge3$ of a Subject of $\p$ states holds in the frame of $\p$ states: Kurepa's hypothesis holds at every prime residue. Falsifier: a prime residue $q$ with $q\mid\Ku q$. Rests on G5, G6, G7. -/
+/-- p24066 — 24:G8. Under B7 with B9, the sentence of every prime residue $q\ge3$ of a Subject of $\p$ states holds in the frame of $\p$ states: Kurepa's hypothesis holds at every odd prime residue. Falsifier: an odd prime residue $q$ with $q\mid\Ku q$. Rests on G5, G6, G7. -/
 theorem p24066 : ∀ {N : Nat}, FRC.Kurepa.KurepaAt N → ∀ (m : Nat), (2 : Nat) ≤ m → FRC.Nat.isPrime (m + (1 : Nat)) → m + (1 : Nat) ≤ N → ∀ (P : Nat), (m + (1 : Nat)) * (m + (1 : Nat)) ≤ P → ∀ (env : Nat → Nat), FRC.Logic.evalF? P env (FRC.Kurepa.sentenceAt m) = true :=
   @FRC.Kurepa.residue_kurepa
 /-- p24067 — 24:C10. The walks in another frame. For $a$ coprime to $N$ the change of frame $x\mapsto ax+b$ is a law of the system of $N$ states. It takes the walk with step $s$ to the walk with step $as$, and the two walks have the same cycles. Rests on C1. -/
@@ -61736,13 +61788,13 @@ theorem p24067 : (∀ {N : Nat} [FRC.Pos N] (a b s x : FRC.Shell N), a * (x + s)
 /-- p24068 — 24:E9. The maps $\varphi_k:x\mapsto kx+1$: $\varphi_1\circ\dots\circ\varphi_n$ is $x\mapsto n!\,x+\Ku n$. On the shell $\varphi_1\circ\dots\circ\varphi_{\ell-1}$ is the reflection $x\mapsto\Ku\ell+1-x$, and after the exchange $x\mapsto1-x$ it is the walk with step $\Ku\ell$. With the ratios $a,2a,\dots$ the reflection is $x\mapsto f(a)+1-x$. Rests on C10, D8, E3. -/
 theorem p24068 : (∀ {p : Nat} [FRC.Pos p] (n : Nat) (x : FRC.Shell p), FRC.Kurepa.frameProduct (1 : FRC.Shell p) n x = FRC.Kurepa.factS n * x + FRC.Kurepa.KS n) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ {a : FRC.Shell p}, a ≠ (0 : FRC.Shell p) → ∀ (x : FRC.Shell p), FRC.Kurepa.frameProduct a (q + (1 : Nat)) x = FRC.Kurepa.fS a + (1 : FRC.Shell p) + -x) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ {a : FRC.Shell p}, a ≠ (0 : FRC.Shell p) → ((∀ (x : FRC.Shell p), FRC.Kurepa.frameProduct a (q + (1 : Nat)) x = (1 : FRC.Shell p) + -x) ↔ FRC.Kurepa.fS a = (0 : FRC.Shell p))) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (x : FRC.Shell p), FRC.Kurepa.frameProduct (1 : FRC.Shell p) (q + (1 : Nat)) ((1 : FRC.Shell p) + -x) = x + FRC.Shell.ofNat (FRC.Kurepa.K p)) ∧ ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ((∀ (x : FRC.Shell p), FRC.Kurepa.frameProduct (1 : FRC.Shell p) (q + (1 : Nat)) x = (1 : FRC.Shell p) + -x) ↔ FRC.Shell.ofNat (FRC.Kurepa.K p) = (0 : FRC.Shell p)) :=
   And.intro @FRC.Kurepa.frameProduct_one (And.intro @FRC.Kurepa.frameProduct_reflection (And.intro @FRC.Kurepa.frameProduct_exchange_iff (And.intro @FRC.Kurepa.frameProduct_walk (@FRC.Kurepa.kurepa_iff_not_exchange))))
-/-- p24071 — 24:G9. No structure has more than $\Om$ states: the entropy bound A8, A10, and the totality has no outside (00:A3). A Subject of $\p$ states registers structures of fewer than $\sqrt\p<\Om^{1/4}$ states. The bound is the measured entropy, no count or registration of a larger structure. With Z2 the totality is the largest coherent structure. Rests on A6, A8, A10. -/
+/-- p24071 — 24:G9. No structure has more than $\Om$ states: the entropy bound A8, A10, and the totality has no outside (B9). A Subject of $\p$ states registers structures of fewer than $\sqrt\p<\Om^{1/4}$ states. The bound is the measured entropy, no count or registration of a larger structure. With Z2 the totality is the largest coherent structure. Rests on A6, A8, A10, B9. -/
 theorem p24071 : ∀ {n p Ω : Nat}, n * n < p → p * p < Ω → n * n * (n * n) < Ω :=
   @FRC.Kurepa.registered_below_fourth_root
-/-- p24074 — 24:P2. In the classical extrapolation, under B8, the largest prime below the first failure is $17$ modulo $24$. Falsifier: a first failure whose preceding prime lies in another class. Confrontation: none yet, since no failure is known. Rests on G2, A9. -/
+/-- p24074 — 24:P2. In the classical extrapolation, under B8, the largest prime cardinality below the first failure is $17$ modulo $24$. Falsifier: a first failure whose preceding prime lies in another class. Confrontation: none yet, since no failure is known. Rests on G2, A9. -/
 theorem p24074 : (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∃ ℓ, FRC.Nat.isPrime ℓ ∧ (3 : Nat) ≤ ℓ ∧ FRC.Kurepa.K ℓ % ℓ = (0 : Nat) ∧ Ω < ℓ ∧ (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) ∧ ∀ (r : Nat), FRC.Nat.isPrime r → r < ℓ → r ≤ Ω) ∧ ∀ {S : Nat}, S % (2 : Nat) = (0 : Nat) → S % (3 : Nat) = (1 : Nat) → ((4 : Nat) * S + (1 : Nat)) % (24 : Nat) = (17 : Nat) :=
-  And.intro @FRC.Kurepa.largest_coherent (@FRC.Kurepa.admissible_class)
-/-- p24077 — 24:G6. Under B7, the systems of $2\le m\le\Om$ states contain no closed substructure exactly when Kurepa's statement holds at $\Om$. In classical arithmetic, a statement at every admissible Carrier (A9) that implies Kurepa's statement there implies Kurepa's hypothesis. Under B8 and the entropy bound none does. Without the part of no states, three states contain one. Rests on G2, C4, C5, A9. -/
+  And.intro @FRC.Kurepa.largest_coherent (@FRC.Kurepa.carrier_class)
+/-- p24077 — 24:G6. Under B7, the systems of $2\le m\le\Om$ states contain no closed substructure exactly when Kurepa's statement holds at $\Om$. In classical arithmetic, a statement at every prime $q\equiv17\pmod{24}$ (A9) that implies Kurepa's statement there implies Kurepa's hypothesis. Under B8 and the entropy bound none does. Without the part of no states, three states contain one. Rests on G2, C4, C5, A9. -/
 theorem p24077 : (∀ (C : Nat → Prop) (B : Nat → Nat), (∀ (N : Nat), ∃ p, C p ∧ N < p ∧ p ≤ B N) → (∀ (p : Nat), C p → FRC.Kurepa.KurepaAt p) → ∀ (N : Nat), FRC.Kurepa.KurepaAt N) ∧ (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∀ (C : Nat → Prop) (B : Nat → Nat), (∀ (N : Nat), ∃ p, C p ∧ N < p ∧ p ≤ B N) → ¬∀ (p : Nat), C p → FRC.Kurepa.KurepaAt p) ∧ ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ¬∀ (p : Nat), FRC.Nat.isPrime p → FRC.Kurepa.KurepaAt p :=
   And.intro @FRC.Kurepa.every_member_gives_hypothesis (And.intro @FRC.Kurepa.not_every_member (@FRC.Kurepa.not_every_prime))
 set_option linter.defProp false in
@@ -61771,7 +61823,7 @@ theorems live in the theme files.
 namespace FRC.Kurepa
 
 -- Ledger predicates of 24-kurepa (generated by make_predicates.py from docs/24-kurepa/24-kurepa-ledger.json; edit the ledger, not this section)
-/-- 24:B1 (p24008) — A system of $N$ states with its successor; a law is a permutation of the states; the parts are the systems of $k<N$ states; $\Ku N=\sum_{k<N}k!$ is the number of laws of all the parts together. -/
+/-- 24:B1 (p24008) — A system of $N$ states with its successor, which closes by return: it returns every state to itself after $N$ steps, not sooner; a count of $s$ is the cycle $C_s$; a law is a permutation of the states; the parts are the systems of $k<N$ states; $\Ku N=\sum_{k<N}k!$ is the number of laws of all the parts together. -/
 theorem laws_of_a_system : (∀ (n : Nat), (∀ (σ : List Nat), FRC.Kurepa.memL σ (FRC.Kurepa.laws n) ↔ FRC.Kurepa.IsLaw n σ) ∧ FRC.Kurepa.NoDupL (FRC.Kurepa.laws n) ∧ (FRC.Kurepa.laws n).length = FRC.Kurepa.fact n) ∧ ∀ (n : Nat), FRC.Kurepa.lawsOfParts n = FRC.Kurepa.K n :=
   @FRC.Ledger.p24008
 /-- 24:C1 (p24012) — The walk with step $s$ on $N$ states has $\gcd(s,N)$ cycles of equal length. It is a single cycle exactly when $\gcd(s,N)=1$. -/
@@ -61795,10 +61847,10 @@ theorem statement_as_walks : (∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Nat.isPrim
 /-- 24:C7 (p24018) — The coherent cardinalities are every odd prime if Kurepa's hypothesis holds, and the odd primes below $\lst$ otherwise. Every $N\ge\lst$ contains a smaller cycle. Rests on B4, C4--C6. -/
 theorem coherent_cardinalities : (∀ {ℓ : Nat}, FRC.Nat.isPrime ℓ → (3 : Nat) ≤ ℓ → FRC.Kurepa.K ℓ % ℓ = (0 : Nat) → (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) → ∀ (N : Nat), FRC.Kurepa.Coherent N ↔ (3 : Nat) ≤ N ∧ FRC.Nat.isPrime N ∧ N < ℓ) ∧ ∀ {N : Nat}, FRC.Kurepa.Coherent N → (∀ (k : Nat), k < N → ∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.fact k % N ≠ (0 : Nat)) ∧ ∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.K N % N ≠ (0 : Nat) :=
   @FRC.Ledger.p24018
-/-- 24:C8 (p24019) — Two cycles $C_a$ and $C_b$ that advance together fall into $\gcd(a,b)$ cycles. Kurepa's statement at $N$ holds exactly when the cycles of the $N!$ and of the $\Ku N$ laws share only $C_2$. Rests on A7. -/
+/-- 24:C8 (p24019) — Two cycles $C_a$ and $C_b$ that advance together fall into $\gcd(a,b)$ cycles. Kurepa's statement at $N$ holds exactly when the cycles of the $N!$ and of the $\Ku N$ laws share only $C_2$. Rests on B1. -/
 theorem shared_core : (∀ {a b : Nat}, (0 : Nat) < a → (0 : Nat) < b → ∃ L g, a * b = L * g ∧ (∀ (k : Nat), k % a = (0 : Nat) ∧ k % b = (0 : Nat) ↔ k % L = (0 : Nat)) ∧ a % g = (0 : Nat) ∧ b % g = (0 : Nat) ∧ ∀ (d : Nat), (0 : Nat) < d → a % d = (0 : Nat) → b % d = (0 : Nat) → g % d = (0 : Nat)) ∧ ∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Kurepa.KurepaAt N ↔ ∀ (d : Nat), (0 : Nat) < d → FRC.Kurepa.fact N % d = (0 : Nat) → FRC.Kurepa.K N % d = (0 : Nat) → (2 : Nat) % d = (0 : Nat)) :=
   @FRC.Ledger.p24019
-/-- 24:C9 (p24061) — The walk with step $s$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\gcd(N,s)$ cycles. With the laws of B1 counted as cycles (A7), in pairs for all the parts, this gives the walks of B3. Rests on A7, C1, C8. -/
+/-- 24:C9 (p24061) — The walk with step $s\ge1$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\gcd(N,s)$ cycles. With the laws of B1 counted as cycles, in pairs for all the parts, this gives the walks of B3. Rests on B1, C1, C8. -/
 theorem walk_as_return : ∀ {s : Nat}, (0 : Nat) < s → ∀ (y t : Nat), (y + t) % s = y % s ↔ t % s = (0 : Nat) :=
   @FRC.Ledger.p24061
 /-- 24:C10 (p24067) — The walks in another frame. For $a$ coprime to $N$ the change of frame $x\mapsto ax+b$ is a law of the system of $N$ states. It takes the walk with step $s$ to the walk with step $as$, and the two walks have the same cycles. Rests on C1. -/
@@ -61810,7 +61862,7 @@ def left_factorial_counts_one_fixed := @FRC.Ledger.p24020
 /-- 24:D2 (p24021) — $\Dn\ell\equiv-1\pmod\ell$. -/
 theorem derangements_at_prime : ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (1 : Nat) = p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.DS (q + (1 : Nat)) = (-1 : FRC.Shell p) :=
   @FRC.Ledger.p24021
-/-- 24:D3 (p24022) — $(\ell-2)!\equiv1$, so $\Ku\ell\equiv1+T_\ell\pmod\ell$, with $T_\ell$ the number of laws of D1 with a cycle shorter than $\ell-1$. Rests on D8. -/
+/-- 24:D3 (p24022) — $(\ell-2)!\equiv1$, so $\Ku\ell\equiv1+T_\ell\pmod\ell$, with $T_\ell$ the number of laws of D1 whose other $\ell-1$ states form more than one cycle. Rests on D1, D8. -/
 theorem single_cycles_at_prime : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.factS q = (1 : FRC.Shell p)) ∧ (∀ (n : Nat), FRC.Kurepa.S (n + (1 : Nat)) = FRC.Kurepa.fact n) ∧ ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Shell.ofNat (FRC.Kurepa.K p) = (1 : FRC.Shell p) + FRC.Shell.ofNat (FRC.Kurepa.T (q + (1 : Nat))) :=
   @FRC.Ledger.p24022
 /-- 24:D4 (p24023) — $\Dn\ell\equiv-1+\ell\,\Ku\ell\pmod{\ell^{2}}$. Rests on D1. -/
@@ -61820,12 +61872,12 @@ theorem second_order_count : ∀ {N q : Nat} [FRC.Pos (N * N)], q + (1 : Nat) = 
 theorem wilson_quotient_form : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.factS (q + (1 : Nat)) + (1 : FRC.Shell p) = (0 : FRC.Shell p) ∧ FRC.Kurepa.DS (q + (1 : Nat) + (1 : Nat)) + -FRC.Kurepa.factS (q + (1 : Nat)) = (0 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Shell.ofNat (FRC.Kurepa.T (q + (2 : Nat))) = (0 : FRC.Shell p)) ∧ ∀ {N q : Nat} [FRC.Pos (N * N)], q + (1 : Nat) = N → N % (2 : Nat) = (1 : Nat) → (2 : Nat) ≤ N → FRC.Shell.ofNat N * FRC.Shell.ofNat (FRC.Kurepa.K N) = FRC.Kurepa.factS q + (1 : FRC.Shell (N * N)) + FRC.Shell.ofNat (FRC.Kurepa.T N) :=
   @FRC.Ledger.p24024
 set_option linter.defProp false in
-/-- 24:D6 (p24025) — $\Dn{n+\ell}\equiv-\Dn n\pmod\ell$: the residues of the counts have the period $2\ell$, and $\Ku\ell$ is the residue one index before a multiple of $\ell$. -/
+/-- 24:D6 (p24025) — $\Dn{n+\ell}\equiv-\Dn n\pmod\ell$: the residues of the counts have the period $2\ell$, and $\Ku\ell$ is their residue at the index $\ell-1$ (D1). -/
 def antiperiodic_counts := @FRC.Ledger.p24025
 /-- 24:D7 (p24026) — For $n\ge2$, $n!/\Dn n$ is $n$ times the share of single cycles among the laws on $n$ states with no fixed state. -/
 theorem share_of_single_cycles : (∀ (n : Nat), FRC.Kurepa.S (n + (1 : Nat)) = FRC.Kurepa.fact n) ∧ (∀ (n : Nat), FRC.Kurepa.fact (n + (1 : Nat)) = (n + (1 : Nat)) * FRC.Kurepa.S (n + (1 : Nat))) ∧ ∀ {n : Nat} {σ : List Nat}, FRC.Kurepa.IsLaw n σ → (2 : Nat) ≤ n → FRC.Kurepa.Single n σ → FRC.Kurepa.fixes σ = (0 : Nat) :=
   @FRC.Ledger.p24026
-/-- 24:D8 (p24027) — Wilson's theorem $(\ell-1)!\equiv-1$ and its reflection $k!\,(\ell-1-k)!\equiv(-1)^{k+1}$ on an odd prime $\ell$, from Fermat's theorem and the bound on the roots of a polynomial. Agrees with 13:F1 \cite{akhtman2026epi}. -/
+/-- 24:D8 (p24027) — Wilson's theorem $(\ell-1)!\equiv-1$ and its reflection $k!\,(\ell-1-k)!\equiv(-1)^{k+1}$ on an odd prime $\ell$, from Fermat's theorem and the bound on the roots of a polynomial. Agrees with \cite{akhtman2026epi}. -/
 theorem wilson_and_reflection : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.factS (q + (1 : Nat)) = (-1 : FRC.Shell p)) ∧ ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (k m : Nat), k + m = q + (1 : Nat) → FRC.Kurepa.factS k * FRC.Kurepa.factS m = (-1 : FRC.Shell p) ^ (k + (1 : Nat)) :=
   @FRC.Ledger.p24027
 /-- 24:E1 (p24028) — One vector $P$ satisfies $P(z-1)=1+zP(z)$ on the shell. $P(0)=\Ku\ell$, $P(-1)=1$, $P(-2)=0$, $P(-n-1)=(-1)^{n}\Dn n$, $n!\,P(n)=\Ku\ell-\Ku n$, and the cut law $\Ku\ell=\Ku n+(-1)^{n}n!\,\Dn{\ell-1-n}$ holds at every $n<\ell$. Rests on D1. -/
@@ -61861,34 +61913,34 @@ theorem bound_on_short_vector : (∀ (n k N : Nat) (wp wn zp zn bp bn rp rn : Na
 set_option linter.defProp false in
 /-- 24:F4 (p24039) — On a prime $\ell=4m+3$: $W_3\equiv u+h-1\pmod4$, with $W_3$ the number of square factorials less the number of non-square ones and $u$ the integer $1$ or $-1$. Rests on D8. -/
 def quadratic_count := @FRC.Ledger.p24039
-/-- 24:G2 (p24041) — Under A6, A8, A10, B4, B7: (1) the totality is coherent; (2) no structure has more than $\Om$ states (G9); (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\lst$ exists, and $\Om$ is the largest prime cardinality below it. Rests on C4--C7, C10, G9. -/
+/-- 24:G2 (p24041) — Under A6, A8, A10, B4, B7, B9: (1) the totality is coherent; (2) no structure has more than $\Om$ states (G9); (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\lst$ exists, and $\Om$ is the largest prime cardinality below it. Rests on C4--C6, C10, G9. -/
 theorem largest_coherent_structure : (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∃ ℓ, FRC.Nat.isPrime ℓ ∧ (3 : Nat) ≤ ℓ ∧ FRC.Kurepa.K ℓ % ℓ = (0 : Nat) ∧ Ω < ℓ ∧ (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) ∧ ∀ (r : Nat), FRC.Nat.isPrime r → r < ℓ → r ≤ Ω) ∧ ∀ (N : Nat), ∃ p, FRC.Nat.isPrime p ∧ N < p ∧ p ≤ FRC.Kurepa.fact N + (1 : Nat) :=
   @FRC.Ledger.p24041
-/-- 24:G3 (p24042) — Under the same rows $\Om\nmid\Ku\Om$, and in classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\Om$. Rests on G2. -/
-theorem first_failure_above : ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ¬∀ (N : Nat), FRC.Kurepa.KurepaAt N :=
+/-- 24:G3 (p24042) — Under the same rows $\Om\nmid\Ku\Om$, and with B8, in classical arithmetic, extrapolated beyond the totality, an odd prime cardinality $q$ is $\Om$ exactly when Kurepa's statement holds at $q$ and the least prime $r>q$ divides $\Ku r$. At most one $q$ satisfies this condition. Rests on G2, C4. -/
+theorem first_failure_above : (∀ {N : Nat}, FRC.Kurepa.Coherent N → FRC.Kurepa.K N % N ≠ (0 : Nat)) ∧ (∀ {Ω q : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → (FRC.Kurepa.Passes q ↔ q = Ω)) ∧ ∀ {a b : Nat}, FRC.Kurepa.Passes a → FRC.Kurepa.Passes b → a = b :=
   @FRC.Ledger.p24042
 /-- 24:G5 (p24044) — For $\ell\ge2$ the condition $\ell\nmid\Ku\ell$ is a bounded sentence with every term below $\ell^2$. In every arithmetic frame of $N\ge\ell^2$ states the sentence holds exactly when $\ell\nmid\Ku\ell$. In a frame of $N<\ell$ states it is false whatever $\Ku\ell$ is: a frame holds the sentence of no cardinality above itself. -/
 theorem statement_in_frame : (∀ (m : Nat), (1 : Nat) ≤ m → ∀ (N : Nat), (m + (1 : Nat)) * (m + (1 : Nat)) ≤ N → ∀ (env : Nat → Nat), FRC.Logic.evalF? N env (FRC.Kurepa.sentenceAt m) = true ↔ FRC.Kurepa.K (m + (1 : Nat)) % (m + (1 : Nat)) ≠ (0 : Nat)) ∧ (∀ (N : Nat) (env : Nat → Nat) (k : Nat), (k + (3 : Nat)) * (k + (3 : Nat)) ≤ N → (FRC.Logic.evalF? N env (FRC.Kurepa.windowSentence k) = true ↔ ∀ (m : Nat), (2 : Nat) ≤ m → m ≤ k + (2 : Nat) → FRC.Kurepa.K (m + (1 : Nat)) % (m + (1 : Nat)) ≠ (0 : Nat))) ∧ (∀ (N : Nat) (env : Nat → Nat) (k : Nat), (k + (3 : Nat)) * (k + (3 : Nat)) ≤ N → FRC.Logic.evalF? N env (FRC.Kurepa.windowSentence k) = true → FRC.Kurepa.KurepaAt (k + (3 : Nat))) ∧ (∀ (N : Nat), (4 : Nat) ≤ N → ∀ (env : Nat → Nat), FRC.Logic.evalF? N env (FRC.Kurepa.sentenceAt (1 : Nat)) = false) ∧ ∀ (m N : Nat), N ≤ m → ∀ (env : Nat → Nat), FRC.Logic.evalF? N env (FRC.Kurepa.sentenceAt m) = false :=
   @FRC.Ledger.p24044
-/-- 24:G6 (p24077) — Under B7, the systems of $2\le m\le\Om$ states contain no closed substructure exactly when Kurepa's statement holds at $\Om$. In classical arithmetic, a statement at every admissible Carrier (A9) that implies Kurepa's statement there implies Kurepa's hypothesis. Under B8 and the entropy bound none does. Without the part of no states, three states contain one. Rests on G2, C4, C5, A9. -/
+/-- 24:G6 (p24077) — Under B7, the systems of $2\le m\le\Om$ states contain no closed substructure exactly when Kurepa's statement holds at $\Om$. In classical arithmetic, a statement at every prime $q\equiv17\pmod{24}$ (A9) that implies Kurepa's statement there implies Kurepa's hypothesis. Under B8 and the entropy bound none does. Without the part of no states, three states contain one. Rests on G2, C4, C5, A9. -/
 theorem status_of_hypotheses : (∀ (C : Nat → Prop) (B : Nat → Nat), (∀ (N : Nat), ∃ p, C p ∧ N < p ∧ p ≤ B N) → (∀ (p : Nat), C p → FRC.Kurepa.KurepaAt p) → ∀ (N : Nat), FRC.Kurepa.KurepaAt N) ∧ (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∀ (C : Nat → Prop) (B : Nat → Nat), (∀ (N : Nat), ∃ p, C p ∧ N < p ∧ p ≤ B N) → ¬∀ (p : Nat), C p → FRC.Kurepa.KurepaAt p) ∧ ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ¬∀ (p : Nat), FRC.Nat.isPrime p → FRC.Kurepa.KurepaAt p :=
   @FRC.Ledger.p24077
-/-- 24:G7 (p24065) — For $n\ge1$ and $N>n^2$ the bounded sentence ``$n$ is prime'' holds in the arithmetic frame of $N$ states exactly when a system of $n$ states has prime cardinality. A residue of a Subject's window is a prime residue exactly when it is a prime cardinality (00:A16). Rests on B5, B6, 00:A10. -/
+/-- 24:G7 (p24065) — For $n\ge1$ and $N>n^2$ the bounded sentence ``$n$ is prime'' holds in the arithmetic frame of $N$ states exactly when a system of $n$ states has prime cardinality. A residue of a Subject's window is a prime residue exactly when it is a prime cardinality. Rests on B5, B6, A6. -/
 theorem prime_residue_is_prime_cardinality : ∀ (N : Nat) (env : Nat → Nat), (1 : Nat) ≤ env (0 : Nat) → env (0 : Nat) * env (0 : Nat) < N → (FRC.Logic.evalF? N env (FRC.Logic.prime (0 : Nat)) = true ↔ FRC.Nat.isPrime (env (0 : Nat))) :=
   @FRC.Ledger.p24065
-/-- 24:G8 (p24066) — Under B7 with 00:A3, the sentence of every prime residue $q\ge3$ of a Subject of $\p$ states holds in the frame of $\p$ states: Kurepa's hypothesis holds at every prime residue. Falsifier: a prime residue $q$ with $q\mid\Ku q$. Rests on G5, G6, G7. -/
+/-- 24:G8 (p24066) — Under B7 with B9, the sentence of every prime residue $q\ge3$ of a Subject of $\p$ states holds in the frame of $\p$ states: Kurepa's hypothesis holds at every odd prime residue. Falsifier: an odd prime residue $q$ with $q\mid\Ku q$. Rests on G5, G6, G7. -/
 theorem kurepa_at_prime_residues : ∀ {N : Nat}, FRC.Kurepa.KurepaAt N → ∀ (m : Nat), (2 : Nat) ≤ m → FRC.Nat.isPrime (m + (1 : Nat)) → m + (1 : Nat) ≤ N → ∀ (P : Nat), (m + (1 : Nat)) * (m + (1 : Nat)) ≤ P → ∀ (env : Nat → Nat), FRC.Logic.evalF? P env (FRC.Kurepa.sentenceAt m) = true :=
   @FRC.Ledger.p24066
-/-- 24:G9 (p24071) — No structure has more than $\Om$ states: the entropy bound A8, A10, and the totality has no outside (00:A3). A Subject of $\p$ states registers structures of fewer than $\sqrt\p<\Om^{1/4}$ states. The bound is the measured entropy, no count or registration of a larger structure. With Z2 the totality is the largest coherent structure. Rests on A6, A8, A10. -/
+/-- 24:G9 (p24071) — No structure has more than $\Om$ states: the entropy bound A8, A10, and the totality has no outside (B9). A Subject of $\p$ states registers structures of fewer than $\sqrt\p<\Om^{1/4}$ states. The bound is the measured entropy, no count or registration of a larger structure. With Z2 the totality is the largest coherent structure. Rests on A6, A8, A10, B9. -/
 theorem no_structure_above_totality : ∀ {n p Ω : Nat}, n * n < p → p * p < Ω → n * n * (n * n) < Ω :=
   @FRC.Ledger.p24071
 /-- 24:P1 (p24045) — Under the rows of G2, Kurepa's statement holds at every cardinality up to $\Om$. Falsifier: an odd prime $q\le\Om$ with $q\mid\Ku q$. Confrontation: no failure below $2^{40}$ (A2). Rests on G2. -/
 theorem statement_up_to_totality : ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), N ≤ Ω → FRC.Kurepa.KurepaAt N) ∧ ∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → q ≤ Ω → FRC.Kurepa.K q % q ≠ (0 : Nat) :=
   @FRC.Ledger.p24045
-/-- 24:P2 (p24074) — In the classical extrapolation, under B8, the largest prime below the first failure is $17$ modulo $24$. Falsifier: a first failure whose preceding prime lies in another class. Confrontation: none yet, since no failure is known. Rests on G2, A9. -/
+/-- 24:P2 (p24074) — In the classical extrapolation, under B8, the largest prime cardinality below the first failure is $17$ modulo $24$. Falsifier: a first failure whose preceding prime lies in another class. Confrontation: none yet, since no failure is known. Rests on G2, A9. -/
 theorem class_of_largest_prime : (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∃ ℓ, FRC.Nat.isPrime ℓ ∧ (3 : Nat) ≤ ℓ ∧ FRC.Kurepa.K ℓ % ℓ = (0 : Nat) ∧ Ω < ℓ ∧ (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) ∧ ∀ (r : Nat), FRC.Nat.isPrime r → r < ℓ → r ≤ Ω) ∧ ∀ {S : Nat}, S % (2 : Nat) = (0 : Nat) → S % (3 : Nat) = (1 : Nat) → ((4 : Nat) * S + (1 : Nat)) % (24 : Nat) = (17 : Nat) :=
   @FRC.Ledger.p24074
-/-- 24:P3 (p24052) — In classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\Om$. Falsifier: Kurepa's statement at that prime, in particular a proof of Kurepa's hypothesis, which refutes B8 or the entropy bound A8, A10. Confrontation: the hypothesis is open. Rests on G2, G3. -/
+/-- 24:P3 (p24052) — In classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\Om$. Falsifier: Kurepa's statement at that prime, in particular a proof of Kurepa's hypothesis, which refutes B8 or the entropy bound A8, A10. Confrontation: the hypothesis is open. Rests on G2. -/
 theorem failure_at_next_prime : (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∃ ℓ, FRC.Nat.isPrime ℓ ∧ (3 : Nat) ≤ ℓ ∧ FRC.Kurepa.K ℓ % ℓ = (0 : Nat) ∧ Ω < ℓ ∧ (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) ∧ ∀ (r : Nat), FRC.Nat.isPrime r → r < ℓ → r ≤ Ω) ∧ ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ¬∀ (N : Nat), FRC.Kurepa.KurepaAt N :=
   @FRC.Ledger.p24052
 -- end ledger predicates
