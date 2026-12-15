@@ -950,7 +950,7 @@
     "rows": 70
    },
    {
-    "key": "24-kurepa",
+    "key": "24-kur",
     "dir": "24-kurepa",
     "no": 24,
     "title": "Kurepa's Hypothesis and the Limit of Arithmetic Coherence",
@@ -77216,7 +77216,7 @@
    "text": "The committed cardinality: $\\Omega=4S+1$ at the measured de Sitter entropy $S=3.3\\times10^{122}$ of the Planck cosmology, so $\\Omega\\approx1.3\\times10^{123}$ [approx], with the coherence horizon $\\sqrt\\Omega\\sim10^{61}$ and the decidability horizon $\\Omega^{1/4}\\sim10^{31}$; every floor of Table tab:omega lies below it. \\Ssub:predictions, Tab. tab:omega, [gibbonshawking1977,planck2018] p22005, FrcMathlib{Z3} Quantum.omega_floors"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:A1",
    "key": "p24001",
@@ -77236,7 +77236,7 @@
    "text": "Kurepa's hypothesis, $\\gcd(\\Ku N,N!)=2$ for every $N\\ge2$, and its equivalence with the statement that no odd prime divides its own left factorial. [kurepa1971left,guy2004unsolved]"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:A2",
    "key": "p24002",
@@ -77256,7 +77256,7 @@
    "text": "The verified range: no odd prime below $2^{40}$ divides its left factorial. The proof of 2004 was withdrawn in 2011. [andrejic2021improved,barsky2011erratum]"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:A5",
    "key": "p24083",
@@ -77276,7 +77276,7 @@
    "text": "The sign of the half factorial as a class number: Mordell's congruence on the primes $4m+3$, Chowla's on the shells $4\\kap+1$, and the congruence of Ankeny, Artin and Chowla. The classical congruence $\\cl{-\\ell}\\equiv-2 \\Ber{(\\ell+1)/2}$ holds on the primes $4m+3$ above $3$. [mordell1961congruence,chowla1961class,ankeny1952class,onishi2010congruence]"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:A6",
    "key": "p24004",
@@ -77301,7 +77301,7 @@
    "text": "The master rows 00:A3 (completeness: no outside, no host, no proper closed substructure), 00:A8 (a structure complete in its registration is the thing that it describes) and 00:A10 (completeness is primality). The master row 00:B8: every Subject has $\\p^2<\\Om$, so no window reaches $\\Om^{1/4}$. [frcledger2026,akhtman2026finitism]"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:A7",
    "key": "p24005",
@@ -77324,7 +77324,7 @@
    "text": "The successor of a count closes by return (00:A5). Two cycles fuse exactly when they are coprime (00:F6). [frcledger2026]"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:A8",
    "key": "p24076",
@@ -77344,7 +77344,7 @@
    "text": "The measured de Sitter entropy. The observed cosmological constant is positive, and the cosmological horizon has the finite entropy $\\dS\\approx3.3\\times10^{122}$ \\chart. In the cited literature it bounds the entropy that one observer can access. This is the one empirical input. [planck2018parameters,gibbons1977cosmological,bousso2002holographic]"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:A9",
    "key": "p24075",
@@ -77368,7 +77368,7 @@
    "text": "The admissibility predicate of the framework. A Carrier of $\\Om=4\\dS+1$ states is admissible when $\\Om$ is prime, $\\dS$ is even (00:C8, 00:B14) and $\\dS\\equiv1\\pmod3$ (00:B5). So $\\Om\\equiv17\\pmod{24}$. A Subject of $\\p=4\\kap+1$ states is admissible when $\\p$ is prime and $\\kap>1$, and it is a Subject of the Carrier when $\\p^2<\\Om$. The framed shell $\\Fp(\\chron;0,1,\\gen)$, with half-period $\\PI=2\\kap$ and quarter-turn $\\im=\\gen^{-\\kap}$. \\cite[Definitions 1 and 2]{akhtman2026dimensions} [frcledger2026,akhtman2025algebra]"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:A10",
    "key": "p24051",
@@ -77391,7 +77391,7 @@
    "text": "The count of the totality (00:A7). The framework takes the entropy A8 as a capacity that fixes a count: the physical universe has $\\Om=4\\dS+1$ states. The count is the framework's own, and the cited literature does not state it. A8 with A10 is the entropy bound: no physical structure has more than $\\Om$ states. [frcledger2026]"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:A11",
    "key": "p24084",
@@ -77411,7 +77411,7 @@
    "text": "The 100 prisoners problem on $n$ states, $n$ even. Independent players who choose $n/2$ states uniformly at random all win with chance $2^{-n}$. Players who follow the law all win exactly on the laws with no cycle longer than $n/2$, the share $1-\\sum_{n/2<m\\le n}1/m$. No way of playing wins with a larger chance than this share on a law drawn uniformly. Prop. prop:prisoners [gal2003cell,curtin2006locker]"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:B1",
    "key": "p24008",
@@ -77448,7 +77448,7 @@
    "text": "A system of $N$ states with its successor; a law is a permutation of the states; the parts are the systems of $k<N$ states; $\\Ku N=\\sum_{k<N}k!$ is the number of laws of all the parts together. Def. def:system FrcCore{B1} FRC.Kurepa.laws_exact, FRC.Kurepa.K_counts_laws"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:B2",
    "key": "p24009",
@@ -77468,7 +77468,7 @@
    "text": "Kurepa's statement at $N\\ge2$: $\\gcd(\\Ku N,N!)=2$. Kurepa's hypothesis: the statement at every $N\\ge2$. Kurepa's condition at $\\ell\\ge2$: $\\ell\\nmid\\Ku\\ell$. Def. def:kurepa"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:B3",
    "key": "p24010",
@@ -77491,7 +77491,7 @@
    "text": "The walk with step $s$ on a system of $N$ states is the law $x\\mapsto x+s$. One part generates the steps $k!$, $k<N$. The parts together generate the step $\\Ku N/2$, a residue modulo $N$: their laws counted in pairs, the pairs of the relational cycle $C_{\\Ku N}$ (00:A5). The count in pairs is declared. C9 gives the walks as return maps. Def. def:walk"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:B4",
    "key": "p24011",
@@ -77513,7 +77513,7 @@
    "text": "Arithmetic coherence: a system of $N\\ge3$ states, $N$ odd, is coherent when $N$ is prime and Kurepa's statement holds at $N$. The limit of arithmetic coherence is the first failure $\\lst$ of C4, when it exists. Def. def:coherent"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:B5",
    "key": "p24063",
@@ -77536,7 +77536,7 @@
    "text": "Prime residue: for a Subject of $\\p$ states, a residue $n\\ge2$ of its window, $n^2<\\p$, that is no product of two residues of the window greater than $1$ (00:B21). Not the prime residue classes of the standard usage, which are the units. Every prime residue is below $\\Om^{1/4}$ (A6). Section sec:systems"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:B6",
    "key": "p24064",
@@ -77559,7 +77559,7 @@
    "text": "Prime cardinality: a system of $N\\ge2$ states has prime cardinality when the residues of its counting cycle form a field (00:A15). It is a characteristic of the system and no residue of the system's own frame. Coherence (B4) is prime cardinality with Kurepa's statement. Section sec:systems"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:B7",
    "key": "p24069",
@@ -77583,7 +77583,7 @@
    "text": "Closed substructure on the walks: on the totality and on each of its parts of $m\\ge2$ states, a cycle of the walk with step $\\Ku m/2$ shorter than its system is a proper closed substructure in the sense of 00:A3. A naming (00:A8). Falsifier, with 00:A3: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$ (P1). Def. def:closed"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:B8",
    "key": "p24072",
@@ -77607,7 +77607,7 @@
    "text": "The reading of the classical extrapolation: a coherent cardinality of classical arithmetic is taken as the cardinality of a structure, so the entropy bound A8, A10 applies to it, also above $\\Om$. A naming (00:A8), the paper's own, and no consequence of 00:A8. Falsifier: Kurepa's statement at the next prime above $\\Om$, in particular a proof of Kurepa's hypothesis. Def. def:reading"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:C1",
    "key": "p24012",
@@ -77649,7 +77649,7 @@
    "text": "The walk with step $s$ on $N$ states has $\\gcd(s,N)$ cycles of equal length. It is a single cycle exactly when $\\gcd(s,N)=1$. Lem. lem:walk p24012, FrcCore{C1} FRC.Kurepa.walk_cycles, FRC.Kurepa.walk_single_cycle"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:C2",
    "key": "p24013",
@@ -77691,7 +77691,7 @@
    "text": "For a prime $q$ and $N\\ge q$: $q$ divides $k!$ for $k\\ge q$, and $\\Ku N\\equiv\\Ku q\\pmod q$. Lem. lem:reduction p24013, FrcCore{C2} FRC.Kurepa.fact_mod, FRC.Kurepa.K_mod"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:C3",
    "key": "p24014",
@@ -77741,7 +77741,7 @@
    "text": "$\\Ku N\\equiv2\\pmod4$ for $N\\ge4$, and the power of $2$ in $\\gcd(\\Ku N,N!)$ is $2$ for $N\\ge2$. Lem. lem:parity p24014, FrcCore{C3} FRC.Kurepa.K_mod_four, FRC.Kurepa.K_even, FRC.Kurepa.no_common_four"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:C4",
    "key": "p24015",
@@ -77810,7 +77810,7 @@
    "text": "The range. An odd prime $q$ divides $\\gcd(\\Ku N,N!)$ exactly when $q\\le N$ and $q\\mid\\Ku q$. Kurepa's statement at $N$ passes to every smaller cardinality. A first failure $\\lst$ is an odd prime with divisor $2\\lst$, and every $N\\ge\\lst$ inherits it. Rests on C2, C3. Thm. thm:range [kurepa1971left,ivic1995kurepa] p24015, FrcCore{C4} FRC.Kurepa.common_cycle, FRC.Kurepa.kurepa_mono, FRC.Kurepa.failure_inherited, FRC.Kurepa.first_failure_prime, FRC.Kurepa.first_failure_divisor"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:C5",
    "key": "p24016",
@@ -77871,7 +77871,7 @@
    "text": "The cycles. Kurepa's statement at $N$ holds exactly when the walk with step $\\Ku m/2$ is a single cycle on every system of $2\\le m\\le N$ states, and exactly when the walk with step $\\Ku N$ on the $N!$ laws has two cycles. Rests on C1–C4. Thm. thm:cycle p24016, FrcCore{C5} FRC.Kurepa.kurepa_iff_half_walks, FRC.Kurepa.kurepa_iff_two_cycles, FRC.Kurepa.kurepa_iff_systems, FRC.Kurepa.kurepa_iff_common"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:C6",
    "key": "p24017",
@@ -77941,7 +77941,7 @@
    "text": "The walks. On odd $N\\ge3$: every walk generated by one part is a single cycle exactly when $N$ is prime; the walk generated by all the parts is a single cycle exactly when $\\gcd(N,\\Ku N)=1$; a proper subgroup exists exactly when a walk of one part splits. Rests on C1. Thm. thm:walks 00:A14 [frcledger2026] p24017, FrcCore{C6} FRC.Kurepa.prime_iff_single_cycles, FRC.Kurepa.prime_walk_single_cycle, FRC.Kurepa.subgroup_iff_split, FRC.Kurepa.prime_iff_parts, FRC.Kurepa.prime_walk"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:C7",
    "key": "p24018",
@@ -77987,7 +77987,7 @@
    "text": "The coherent cardinalities are every odd prime if Kurepa's hypothesis holds, and the odd primes below $\\lst$ otherwise. Every $N\\ge\\lst$ contains a smaller cycle. Rests on B4, C4–C6. Cor. cor:coherent p24018, FrcCore{C7} FRC.Kurepa.coherent_iff_below, FRC.Kurepa.coherent_single_cycles"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:C8",
    "key": "p24019",
@@ -78031,7 +78031,7 @@
    "text": "Two cycles $C_a$ and $C_b$ that advance together fall into $\\gcd(a,b)$ cycles. Kurepa's statement at $N$ holds exactly when the cycles of the $N!$ and of the $\\Ku N$ laws share only $C_2$. Rests on A7. Prop. prop:core p24019, FrcCore{C8} FRC.Kurepa.joint_cycles, FRC.Kurepa.kurepa_iff_common_two"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:C9",
    "key": "p24061",
@@ -78071,7 +78071,7 @@
    "text": "The walk with step $s$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\\gcd(N,s)$ cycles. With the laws of B1 counted as cycles (A7), in pairs for all the parts, this gives the walks of B3. Rests on A7, C1, C8. Prop. prop:return p24061, FrcCore{C9} FRC.Kurepa.joint_return"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:C10",
    "key": "p24067",
@@ -78155,7 +78155,7 @@
    "text": "The walks in another frame. For $a$ coprime to $N$ the change of frame $x\\mapsto ax+b$ is a law of the system of $N$ states. It takes the walk with step $s$ to the walk with step $as$, and the two walks have the same cycles. Rests on C1. Prop. prop:reframe p24067, FrcCore{C10} FRC.Kurepa.reframe_walk, FRC.Kurepa.reframe_successor, FRC.Kurepa.coprime_unit, FRC.Kurepa.coprime_same_cycle, FRC.Kurepa.reframe_cycles, FRC.Kurepa.reframe_single_cycle, FRC.Kurepa.prime_reframe"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:D1",
    "key": "p24020",
@@ -78231,7 +78231,7 @@
    "text": "$\\Ku\\ell\\equiv\\Dn{\\ell-1}\\pmod\\ell$, the number of laws whose only fixed state is the origin, proved here from the alternating sum. Prop. prop:counts (i) [ivic1995kurepa,kellner2004kurepa]; 13:F2 [akhtman2026epi] p24020, FrcCore{D1} FRC.Kurepa.left_factorial_is_derangement, FRC.Kurepa.count_der, FRC.Kurepa.count_only_last, FRC.Kurepa.count_only_at, FRC.Kurepa.count_only_origin, FRC.Kurepa.left_factorial_counts_origin"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:D2",
    "key": "p24021",
@@ -78265,7 +78265,7 @@
    "text": "$\\Dn\\ell\\equiv-1\\pmod\\ell$. Prop. prop:counts (ii) \\cite[Cor. 3.2]{sun2013congruences} p24021, FrcCore{D2} FRC.Kurepa.derangement_self"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:D3",
    "key": "p24022",
@@ -78318,7 +78318,7 @@
    "text": "$(\\ell-2)!\\equiv1$, so $\\Ku\\ell\\equiv1+T_\\ell\\pmod\\ell$, with $T_\\ell$ the number of laws of D1 with a cycle shorter than $\\ell-1$. Rests on D8. Prop. prop:counts (iii) \\cite[(2.2)]{andrejic2016searching} p24022, FrcCore{D3} FRC.Kurepa.factorial_sub_two, FRC.Kurepa.count_single, FRC.Kurepa.left_factorial_shorter_cycles"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:D4",
    "key": "p24023",
@@ -78354,7 +78354,7 @@
    "text": "$\\Dn\\ell\\equiv-1+\\ell \\Ku\\ell\\pmod{\\ell^{2}}$. Rests on D1. Prop. prop:counts (iv) p24023, FrcCore{D4} FRC.Kurepa.derangement_second_order"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:D5",
    "key": "p24024",
@@ -78406,7 +78406,7 @@
    "text": "$\\Ku\\ell\\equiv W+M_\\ell\\pmod\\ell$, with $W$ the Wilson quotient and $\\ell M_\\ell$ the number of laws with no fixed state and a cycle shorter than $\\ell$. Rests on D4. Prop. prop:counts (v) p24024, FrcCore{D5} FRC.Kurepa.wilson_quotients, FRC.Kurepa.shorter_cycles_divisible, FRC.Kurepa.wilson_quotient_count"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:D6",
    "key": "p24025",
@@ -78442,7 +78442,7 @@
    "text": "$\\Dn{n+\\ell}\\equiv-\\Dn n\\pmod\\ell$: the residues of the counts have the period $2\\ell$, and $\\Ku\\ell$ is the residue one index before a multiple of $\\ell$. Prop. prop:counts (vi) \\cite[Cor. 3.2]{sun2013congruences}; 13:F3 [akhtman2026epi] p24025, FrcCore{D6} FRC.Kurepa.derangement_antiperiodic"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:D7",
    "key": "p24026",
@@ -78492,7 +78492,7 @@
    "text": "For $n\\ge2$, $n!/\\Dn n$ is $n$ times the share of single cycles among the laws on $n$ states with no fixed state. Prop. prop:counts (vii) p24026, FrcCore{D7} FRC.Kurepa.count_single, FRC.Kurepa.laws_per_single, FRC.Kurepa.single_no_fix"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:D8",
    "key": "p24027",
@@ -78536,7 +78536,7 @@
    "text": "Wilson's theorem $(\\ell-1)!\\equiv-1$ and its reflection $k! (\\ell-1-k)!\\equiv(-1)^{k+1}$ on an odd prime $\\ell$, from Fermat's theorem and the bound on the roots of a polynomial. Agrees with 13:F1 [akhtman2026epi]. Lem. lem:wilson \\cite[(2.1)]{kellner2004kurepa} p24027, FrcCore{D8} FRC.Kurepa.wilson, FRC.Kurepa.wilson_reflection"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:E1",
    "key": "p24028",
@@ -78596,7 +78596,7 @@
    "text": "One vector $P$ satisfies $P(z-1)=1+zP(z)$ on the shell. $P(0)=\\Ku\\ell$, $P(-1)=1$, $P(-2)=0$, $P(-n-1)=(-1)^{n}\\Dn n$, $n! P(n)=\\Ku\\ell-\\Ku n$, and the cut law $\\Ku\\ell=\\Ku n+(-1)^{n}n! \\Dn{\\ell-1-n}$ holds at every $n<\\ell$. Rests on D1. Prop. prop:meridian \\cite[Lemma 2.4]{kellner2004kurepa}, [sun2011curious] p24028, FrcCore{E1} FRC.Kurepa.cut_law, FRC.Kurepa.vector_down, FRC.Kurepa.vector_iff, FRC.Kurepa.vector_formula_K"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:E2",
    "key": "p24029",
@@ -78656,7 +78656,7 @@
    "text": "The moments of $P$ are the Bell numbers: $\\sum_xP(x)x^{n}=-B_n$ for $n<\\ell$. So $B_{\\ell-1}=\\Ku\\ell+1$ and $\\sum_{n<\\ell}B_n=\\Ku\\ell$. Rests on E1. Prop. prop:spectrum [sun2011curious,barsky2004bell] p24029, FrcCore{E2} FRC.Kurepa.moments_bell, FRC.Kurepa.bell_top, FRC.Kurepa.bell_sum, FRC.Kurepa.bell_rec"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:E3",
    "key": "p24030",
@@ -78732,7 +78732,7 @@
    "text": "The vector $f(a)=\\sum_{k<\\ell}k! a^{k}$: sum $0$, sum of squares $-1$, coefficients $(-1)^{k}/k!$ on the modes $a\\mapsto a^{k}$, and $f(a)=-\\fex(-1/a)$. Rests on D8. Prop. prop:latitude p24030, FrcCore{E3} FRC.Kurepa.f_sum, FRC.Kurepa.f_sum_squares, FRC.Kurepa.f_moment_coefficient, FRC.Kurepa.coefficient_reflection, FRC.Kurepa.left_factorial_inner_coefficients, FRC.Kurepa.f_eq_neg_exp"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:E4",
    "key": "p24031",
@@ -78768,7 +78768,7 @@
    "text": "The exponential law of the shell: $\\fex(x)\\fex(y)=\\fex(x+y)$ plus the sum of $(-1)^{a+b}a! b! x^{-a}y^{-b}$ over $a+b\\le\\ell-2$. Rests on D8. Prop. prop:wrap, eq:exchange [mattarei2005artin,avitabile2013grading] p24031, FrcCore{E4} FRC.Kurepa.exp_law"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:E5",
    "key": "p24032",
@@ -78813,7 +78813,7 @@
    "text": "$f(a)f(-a)=1+\\sum_{j\\le h}a^{2j-2}(2j-1)!/j$ for every $a\\neq0$. At $a=1$: $\\Ku\\ell\\cdot A=1+V$. Rests on E3, E4. Prop. prop:wrap, eq:product [belbachir2012alternating] p24032, FrcCore{E5} FRC.Kurepa.f_product, FRC.Kurepa.product_at_one"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:E6",
    "key": "p24033",
@@ -78866,7 +78866,7 @@
    "text": "On a shell $4\\kap+1$ with $\\io=h!$: $\\io^{2}=-1$; $\\Ku\\ell=\\Ku h+\\io\\Dn h$; $\\Ku\\ell (2\\Ku h-\\Ku\\ell)=\\Ku h^{2}+\\Dn h^{2}$. Rests on E1, D8. Prop. prop:quarter p24033, FrcCore{E6} FRC.Kurepa.half_factorial_sq, FRC.Kurepa.half_period_cut, FRC.Kurepa.half_period_identity"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:E7",
    "key": "p24034",
@@ -78912,7 +78912,7 @@
    "text": "On a shell, $\\ell\\nmid\\Ku\\ell$ exactly when $P(0)\\neq0$, and exactly when the coefficients of E3 do not sum to zero. Each holds wherever $V\\neq-1$. Rests on E1, E3, E5. Cor. cor:forms p24034, FrcCore{E7} FRC.Kurepa.kurepa_iff_coefficients, FRC.Kurepa.kurepa_of_V"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:E8",
    "key": "p24078",
@@ -78937,7 +78937,7 @@
    "text": "The census: among the odd primes below $20000$, $V=-1$ exactly on $5$, $13$, $37$ and $463$, where $A=0$, and $\\Ku\\ell\\neq0$ on every one. Sect. sec:shell [oeisA064384] p24078"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:E9",
    "key": "p24068",
@@ -79007,7 +79007,7 @@
    "text": "The maps $\\varphi_k:x\\mapsto kx+1$: $\\varphi_1\\circ\\dots\\circ\\varphi_n$ is $x\\mapsto n! x+\\Ku n$. On the shell $\\varphi_1\\circ\\dots\\circ\\varphi_{\\ell-1}$ is the reflection $x\\mapsto\\Ku\\ell+1-x$, and after the exchange $x\\mapsto1-x$ it is the walk with step $\\Ku\\ell$. With the ratios $a,2a,\\dots$ the reflection is $x\\mapsto f(a)+1-x$. Rests on C10, D8, E3. Prop. prop:product \\cite[Section 1]{andrejic2021improved} p24068, FrcCore{E9} FRC.Kurepa.frameProduct_one, FRC.Kurepa.frameProduct_reflection, FRC.Kurepa.frameProduct_exchange_iff, FRC.Kurepa.frameProduct_walk, FRC.Kurepa.kurepa_iff_not_exchange"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:F1",
    "key": "p24036",
@@ -79032,7 +79032,7 @@
    "text": "On the shell of $13$ states $f(-1)=0$. So a statement that holds for every odd prime shell and every residue $a\\neq0$ does not imply $f(a)\\neq0$. Thm. thm:uniform p24036"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:F2",
    "key": "p24079",
@@ -79092,7 +79092,7 @@
    "text": "The two reflections: $u^{2}=s$ and $\\Ku\\ell=U+uV_{\\mathrm q}$, where the definitions of $U$ and $V_{\\mathrm q}$ do not use $u$. Rests on D8. Thm. thm:mirror p24079, FrcCore{F2} FRC.Kurepa.half_factorial_square, FRC.Kurepa.mirror_product, FRC.Kurepa.mirror_decomposition, FRC.Kurepa.mirror"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:F3",
    "key": "p24081",
@@ -79142,7 +79142,7 @@
    "text": "The bound on a short vector: for integer vectors with $\\xi=c b+r$, $c$ a nonzero integer, and $\\eta\\cdot r=0$, $(\\eta\\cdot b)^{2}\\le(\\eta\\cdot\\eta)(\\xi\\cdot\\xi)$. The inequality of Cauchy and Schwarz for integer vectors of every dimension is a part of the proof. Thm. thm:bounded p24081, FrcCore{F3} FRC.Kurepa.short_vector_bound, FRC.Kurepa.cauchy, FRC.Kurepa.norm_of_parts"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:F4",
    "key": "p24039",
@@ -79202,7 +79202,7 @@
    "text": "On a prime $\\ell=4m+3$: $W_3\\equiv u+h-1\\pmod4$, with $W_3$ the number of square factorials less the number of non-square ones and $u$ the integer $1$ or $-1$. Rests on D8. Sect. sec:limits p24039, FrcCore{F4} FRC.Kurepa.character_count, FRC.Kurepa.character_count_mod, FRC.Kurepa.euler_criterion, FRC.Kurepa.factorial_square_iff"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:F5",
    "key": "p24080",
@@ -79229,7 +79229,7 @@
    "text": "The mirror $U-uV_{\\mathrm q}$ vanishes on the shells of $103$ and $181$ states and on no other odd prime shell below $1200$. So $U$, $V_{\\mathrm q}$ and $u^{2}=s$ alone do not prove $\\Ku\\ell\\neq0$. Rests on F2. Thm. thm:mirror p24080"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:F6",
    "key": "p24082",
@@ -79258,7 +79258,7 @@
    "text": "The certificate on the shells of Table tab:bounded: the reduced vectors generate the vectors of $\\Lambda$, and the relations found follow from the known ones. Vectors $\\eta_k$ with product $0$ with the earlier vectors give the bounds. By F3 a congruence $F+uG\\equiv0$ there with squared norm below the squared bound lies in the ideal. Rests on A5, F2, F3. Thm. thm:bounded, Table tab:bounded p24082"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:G2",
    "key": "p24041",
@@ -79312,7 +79312,7 @@
    "text": "Under A6, A8, A10, B4, B7: (1) the totality is coherent; (2) no structure has more than $\\Om$ states (G9); (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\\lst$ exists, and $\\Om$ is the largest prime cardinality below it. Rests on C4–C7, C10, G9. Thm. thm:largest p24041, FrcCore{G2} FRC.Kurepa.largest_coherent, FRC.Kurepa.prime_above"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:G3",
    "key": "p24042",
@@ -79348,7 +79348,7 @@
    "text": "Under the same rows $\\Om\\nmid\\Ku\\Om$, and in classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\\Om$. Rests on G2. Cor. cor:fails p24042, FrcCore{G3} FRC.Kurepa.kurepa_fails"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:G4",
    "key": "p24043",
@@ -79376,7 +79376,7 @@
    "text": "The laboratory shells: the Subjects $13$, $173$, $1549$ and the Carriers $233$, $30089$, $2408561$, each prime by trial division. Table tab:lab gives their residues; $\\Ku\\ell\\neq0$ on each, and on the first prime above each Carrier, is an instance of A2. On each Subject the sentences of G5 for $\\ell\\ge3$ with $\\ell^2<\\p$ hold in its frame. The values are host-decided. Table tab:lab p24043"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:G5",
    "key": "p24044",
@@ -79442,7 +79442,7 @@
    "text": "For $\\ell\\ge2$ the condition $\\ell\\nmid\\Ku\\ell$ is a bounded sentence with every term below $\\ell^2$. In every arithmetic frame of $N\\ge\\ell^2$ states the sentence holds exactly when $\\ell\\nmid\\Ku\\ell$. In a frame of $N<\\ell$ states it is false whatever $\\Ku\\ell$ is: a frame holds the sentence of no cardinality above itself. Prop. prop:frame [akhtman2026finitism] p24044, FrcCore{G5} FRC.Kurepa.sentence_frame, FRC.Kurepa.window_frame, FRC.Kurepa.window_kurepa, FRC.Kurepa.frame_two, FRC.Kurepa.sentence_beyond_frame"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:G6",
    "key": "p24077",
@@ -79499,7 +79499,7 @@
    "text": "Under B7, the systems of $2\\le m\\le\\Om$ states contain no closed substructure exactly when Kurepa's statement holds at $\\Om$. In classical arithmetic, a statement at every admissible Carrier (A9) that implies Kurepa's statement there implies Kurepa's hypothesis. Under B8 and the entropy bound none does. Without the part of no states, three states contain one. Rests on G2, C4, C5, A9. Prop. prop:status \\cite[Chapter 7]{apostol1976introduction} p24077, FrcCore{G6} FRC.Kurepa.every_member_gives_hypothesis, FRC.Kurepa.not_every_member, FRC.Kurepa.not_every_prime"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:G7",
    "key": "p24065",
@@ -79538,7 +79538,7 @@
    "text": "For $n\\ge1$ and $N>n^2$ the bounded sentence “$n$ is prime” holds in the arithmetic frame of $N$ states exactly when a system of $n$ states has prime cardinality. A residue of a Subject's window is a prime residue exactly when it is a prime cardinality (00:A16). Rests on B5, B6, 00:A10. Prop. prop:residue [akhtman2026finitism] p24065, FrcCore{G7} FRC.Kurepa.prime_frame"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:G8",
    "key": "p24066",
@@ -79578,7 +79578,7 @@
    "text": "Under B7 with 00:A3, the sentence of every prime residue $q\\ge3$ of a Subject of $\\p$ states holds in the frame of $\\p$ states: Kurepa's hypothesis holds at every prime residue. Falsifier: a prime residue $q$ with $q\\mid\\Ku q$. Rests on G5, G6, G7. Cor. cor:residues p24066, FrcCore{G8} FRC.Kurepa.residue_kurepa"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:G9",
    "key": "p24071",
@@ -79618,7 +79618,7 @@
    "text": "No structure has more than $\\Om$ states: the entropy bound A8, A10, and the totality has no outside (00:A3). A Subject of $\\p$ states registers structures of fewer than $\\sqrt\\p<\\Om^{1/4}$ states. The bound is the measured entropy, no count or registration of a larger structure. With Z2 the totality is the largest coherent structure. Rests on A6, A8, A10. Prop. prop:bound p24071, FrcCore{G9} FRC.Kurepa.registered_below_fourth_root"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:P1",
    "key": "p24045",
@@ -79655,7 +79655,7 @@
    "text": "Under the rows of G2, Kurepa's statement holds at every cardinality up to $\\Om$. Falsifier: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$. Confrontation: no failure below $2^{40}$ (A2). Rests on G2. Sect. sec:totality rests on G2, A2 p24045, FrcCore{P1} FRC.Kurepa.statement_below_coherent"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:P2",
    "key": "p24074",
@@ -79701,7 +79701,7 @@
    "text": "In the classical extrapolation, under B8, the largest prime below the first failure is $17$ modulo $24$. Falsifier: a first failure whose preceding prime lies in another class. Confrontation: none yet, since no failure is known. Rests on G2, A9. Sect. sec:totality rests on G2, A9 p24074, FrcCore{P2} FRC.Kurepa.largest_coherent, FRC.Kurepa.admissible_class"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:P3",
    "key": "p24052",
@@ -79749,7 +79749,7 @@
    "text": "In classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\\Om$. Falsifier: Kurepa's statement at that prime, in particular a proof of Kurepa's hypothesis, which refutes B8 or the entropy bound A8, A10. Confrontation: the hypothesis is open. Rests on G2, G3. Sect. sec:totality rests on G2, G3 p24052, FrcCore{P3} FRC.Kurepa.largest_coherent, FRC.Kurepa.kurepa_fails"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:Z1",
    "key": "p24047",
@@ -79771,7 +79771,7 @@
    "text": "The value of $\\Om$ lies in no embedded reader's window. The first failure $\\lst$ is a count of the classical extrapolation: a residue of no shell, with no value in the framework. The check of one cardinality at the scale of $\\Om$ costs about $10^{61}$ operations \\apx. Sect. sec:totality"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:Z2",
    "key": "p24070",
@@ -79797,7 +79797,7 @@
    "text": "Kurepa's statement at $\\Om$, which is the coherence of the totality under 00:A3 and B7. A statement that holds on every admissible Carrier and implies it there proves Kurepa's hypothesis (G6). If the hypothesis fails, it is the condition $\\Om<\\lst$, a value of $\\Om$. A Subject's frame of $\\p$ states decides Kurepa's condition at each $\\ell$ with $\\ell^{2}<\\p$ (G5, G8). Sect. sec:totality"
   },
   {
-   "paper": "24-kurepa",
+   "paper": "24-kur",
    "no": 24,
    "rid": "24:Z3",
    "key": "p24073",

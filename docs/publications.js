@@ -499,7 +499,7 @@ const PUBLICATIONS = [
     ]
   },
   {
-    "key": "24-kurepa",
+    "key": "24-kur",
     "n": 24,
     "title": "Kurepa's Hypothesis and the Limit of Arithmetic Coherence",
     "status": {
