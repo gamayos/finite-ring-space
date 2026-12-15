@@ -1,6 +1,6 @@
 {
  "header": {
-  "generated": "14 December 2026",
+  "generated": "15 December 2026",
   "schema": "frc-register/2",
   "rows": 1406,
   "theorems": 1335,
@@ -3228,7 +3228,7 @@
   {
    "key": "p13064",
    "origin": "13",
-   "statement": "Sun's Conjecture 5.1, $\\sigma_\\p\\equiv(-1)^{(\\p-1)/2}\\bigl(H_{\\p-1}/12+3\\p^{4}B_{\\p-5}/160\\bigr)\\pmod{\\p^{5}}$ for $\\p>5$, is Theorem~5, (44), of Hessami Pilehrood, Hessami Pilehrood and Tauraso (2012); with Glaisher's $H_{\\p-1}\\equiv-\\p^{2}B_{\\p-3}/3\\pmod{\\p^{3}}$ it gives the third-order Bernoulli law of G7 for every prime $\\p\\ge5$ of the totality.",
+   "statement": "Sun's Conjecture 5.1, $\\sigma_\\p\\equiv(-1)^{(\\p-1)/2}\\bigl(H_{\\p-1}/12+3\\p^{4}B_{\\p-5}/160\\bigr)\\pmod{\\p^{5}}$ for $\\p>5$, is Theorem~5, (44), of Hessami Pilehrood, Hessami Pilehrood and Tauraso (2012); with Glaisher's $H_{\\p-1}\\equiv-\\p^{2}B_{\\p-3}/3\\pmod{\\p^{3}}$ it gives the third-order Bernoulli law of G7 on every prime field $\\Fp$ with $\\p\\ge5$.",
    "origin_row": "13:A8",
    "tag": "I",
    "name": null,
@@ -16702,7 +16702,7 @@
   {
    "key": "p13007",
    "origin": "13",
-   "statement": "Equidistribution of $\\lambda(\\im)/\\p$ over the primes $\\p\\equiv1\\pmod4$ (Duke--Friedlander--Iwaniec), read on the shells of the totality as the uniform model: the sole import behind the frequency of calibrated shells (H4) and the generic-growth reading of the heights (J3).",
+   "statement": "Equidistribution of $\\lambda(\\im)/\\p$ over the primes $\\p\\equiv1\\pmod4$ (Duke--Friedlander--Iwaniec), applied to the prime fields $\\Fp$ as the uniform model: the sole import behind the frequency of calibrated shells (H4) and the generic-growth reading of the heights (J3).",
    "origin_row": "13:A7",
    "tag": "I",
    "name": null,
@@ -17024,7 +17024,7 @@
    "statement": "Plateau thresholds of the readout: for $n\\ge n_0(k)=\\Theta(k/\\log k)$ the readout $\\ro(\\varepsilon_n)$ lies within one ulp of $\\ro(\\eR)$, and equals it from the plateau threshold $n_1(k)$, the least $n$ from which the readouts agree, decided through the rounding cell of $\\eR$ ($n_1\\le n_0+1$ for $k<200$, equality at eight precisions); the binary64 constant is the readout of $\\varepsilon_{18}=18!/\\dr{18}$, $n=18$ minimal; $\\varepsilon_{70}$ fixes $100$ digits.",
    "origin_row": "13:D4",
    "tag": "T",
-   "name": "horizon_determination_readout",
+   "name": "plateau_thresholds_readout",
    "tier": 0,
    "check": {
     "href": "py/epi.html#p13020",
@@ -17068,7 +17068,7 @@
   {
    "key": "p13021",
    "origin": "13",
-   "statement": "Feasibility selection: the compound chain $(1+1/n)^{n}$ costs $n\\asymp2^{k}$ steps for $k$ bits against $n_0(k)=\\Theta(k/\\log k)$ for the derangement chain ($n=11,18,70$ at $k=24,53,333$); within a horizon $H$ the compound chain realises $O(\\log H)$ bits and the factorial chain $\\Theta(H\\log H)$; under the feasibility principle the derangement chain is the canonical finite constructor of $e$.",
+   "statement": "Feasibility selection: the compound chain $(1+1/n)^{n}$ costs $n\\asymp2^{k}$ steps for $k$ bits against $n_0(k)=\\Theta(k/\\log k)$ for the derangement chain ($n=11,18,70$ at $k=24,53,333$); within a budget of $H$ steps the compound chain realises $O(\\log H)$ bits and the factorial chain $\\Theta(H\\log H)$; under the feasibility principle the derangement chain is the canonical finite constructor of $e$.",
    "origin_row": "13:D5",
    "tag": "T",
    "name": "feasibility_selection",
@@ -17197,7 +17197,7 @@
    "statement": "Plateau thresholds for $\\pi$: the Machin chain $M_N\\in\\fQ$ has $|M_N-\\piR|<17/((2N+3)5^{2N+3})$; the binary64 constant $884279719003555/281474976710656$ is the readout of $M_{10}$ with $N=10$ minimal; the first $100$ decimal digits are fixed by $M_{71}$; alternating pairing of the two arctangent series gives certified two-sided $\\fQ$-enclosures at every truncation, the Gregory brackets $4S_{2m+1}<\\piR<4S_{2m}$ of width $4/(4m+3)$ the base case.",
    "origin_row": "13:E4",
    "tag": "T",
-   "name": "horizon_determination_pi",
+   "name": "plateau_thresholds_pi",
    "tier": 2,
    "check": {
     "href": "py/epi.html#p13025",
@@ -17320,10 +17320,10 @@
   {
    "key": "p13028",
    "origin": "13",
-   "statement": "The wall identity and the terminal residue of $e$: $\\dr{(\\p-1)}\\equiv\\Ku{\\p}\\pmod\\p$ (the odd-prime case of the Mijajlovi\\'c--\\v Sami congruence, A4), hence $\\rep{\\varepsilon_{\\p-1}}=-(\\Ku{\\p})^{-1}$ whenever $\\p\\nmid\\Ku{\\p}$; existence of the terminal link on a shell is equivalent to $\\p\\nmid\\Ku{\\p}$, universal existence over the shells of the totality to the vanishing of Kurepa's certificate (Z1); re-verified in the derangement form by the package for all $22{,}043$ odd primes $\\p<2.5\\times10^{5}$ and by the same program run to $1.6\\times10^{6}$ ($121{,}126$ odd primes), with zero failures of either condition. Beyond $n=\\p-1$, the wall, $n!\\equiv0$.",
+   "statement": "The wall identity and the wall invariant of $e$: $\\dr{(\\p-1)}\\equiv\\Ku{\\p}\\pmod\\p$ (the odd-prime case of the Mijajlovi\\'c--\\v Sami congruence, A4), hence $\\rep{\\varepsilon_{\\p-1}}=-(\\Ku{\\p})^{-1}$ whenever $\\p\\nmid\\Ku{\\p}$; existence of the link at the index $-1$ on a shell is equivalent to $\\p\\nmid\\Ku{\\p}$, and the existence of the link on every odd prime field $\\Fp$ is Kurepa's hypothesis (F3); re-verified in the derangement form by the package for all $22{,}043$ odd primes $\\p<2.5\\times10^{5}$ and by the same program run to $1.6\\times10^{6}$ ($121{,}126$ odd primes), with zero failures of either condition. Beyond $n=\\p-1$, the wall, $n!\\equiv0$.",
    "origin_row": "13:F2",
    "tag": "T",
-   "name": "wall_identity_terminal_residue",
+   "name": "wall_identity_invariant_e",
    "tier": 0,
    "check": {
     "href": "py/epi.html#p13028",
@@ -17357,7 +17357,7 @@
   {
    "key": "p13029",
    "origin": "13",
-   "statement": "Antiperiodicity (Miska, 2016, the period $2\\p$ of $\\dr{n}\\bmod\\p$; reproved here): $\\dr{(n+\\p)}\\equiv-\\dr{n}\\pmod\\p$ for every odd prime $\\p$ and every $n\\ge0$ of the totality, so $\\dr{n}\\bmod\\p$ depends on $n\\bmod2\\p$; the blind set $Z_0(\\p)=\\{n<\\p:\\dr{n}\\equiv0\\}$ always contains $1$, and Kurepa's hypothesis is $\\p-1\\notin Z_0(\\p)$ for every odd prime $\\p$ of the totality.",
+   "statement": "Antiperiodicity (Miska, 2016, the period $2\\p$ of $\\dr{n}\\bmod\\p$; reproved here): $\\dr{(n+\\p)}\\equiv-\\dr{n}\\pmod\\p$ on every odd prime field $\\Fp$ and for every $n\\ge0$, so $\\dr{n}\\bmod\\p$ depends on $n\\bmod2\\p$; the blind set $Z_0(\\p)=\\{n<\\p:\\dr{n}\\equiv0\\}$ always contains $1$, and Kurepa's hypothesis is $\\p-1\\notin Z_0(\\p)$ on every odd prime field $\\Fp$.",
    "origin_row": "13:F3",
    "tag": "T",
    "name": "antiperiodicity",
@@ -17453,7 +17453,7 @@
   {
    "key": "p13032",
    "origin": "13",
-   "statement": "The $\\p=13$ picture: the residue line $\\rep{\\varepsilon_n}$, $n=2,\\dots,12$, is $2,3,7,11,1,6,\\text{blind},2,8,10,9$ --- blind at $n=8$ ($\\dr{8}=14833=13\\cdot1141$) and terminating on $\\rep{\\varepsilon_{12}}=-(\\Ku{13})^{-1}=9$, the common reading of $6/5$ and $11/7$ --- while the metric row freezes onto $2.71828\\ldots$ by $n\\approx9$: the thesis in miniature.",
+   "statement": "The $\\p=13$ picture: the residue line $\\rep{\\varepsilon_n}$, $n=2,\\dots,12$, is $2,3,7,11,1,6,\\text{blind},2,8,10,9$ --- blind at $n=8$ ($\\dr{8}=14833=13\\cdot1141$) and reaching $\\rep{\\varepsilon_{12}}=-(\\Ku{13})^{-1}=9$, the common reading of $6/5$ and $11/7$ --- while the metric row freezes onto $2.71828\\ldots$ by $n\\approx9$: the thesis in miniature.",
    "origin_row": "13:F6",
    "tag": "T",
    "name": "shell_13_picture_e",
@@ -17581,7 +17581,7 @@
   {
    "key": "p13035",
    "origin": "13",
-   "statement": "The half-wall terminus, the calibration face: $\\rep{w_m}=m^{-1}=\\piA^{-1}=4\\piA\\equiv-2$ for every odd prime of the totality, the return statistics trivialising at the wall ($16^{m}\\equiv1$, $\\Cb{m}^{2}\\equiv1$) and exposing the naked inverse scale; the identities are the calibration web of $2\\piA\\equiv-1$, and $\\rep{w_{\\piA}}\\piA\\equiv1\\iff(4\\kap)^{2}\\equiv1$; the lower chain is blind at the wall and nowhere below.",
+   "statement": "The half-wall terminus, the calibration face: $\\rep{w_m}=m^{-1}=\\piA^{-1}=4\\piA\\equiv-2$ on every odd prime field $\\Fp$, the return statistics trivialising at the wall ($16^{m}\\equiv1$, $\\Cb{m}^{2}\\equiv1$) and exposing the naked inverse scale; the identities are the calibration web of $2\\piA\\equiv-1$, and $\\rep{w_{\\piA}}\\piA\\equiv1\\iff(4\\kap)^{2}\\equiv1$; the lower chain is blind at the wall and nowhere below.",
    "origin_row": "13:G2",
    "tag": "T",
    "name": "half_wall_calibration_face",
@@ -17699,7 +17699,7 @@
   {
    "key": "p13039",
    "origin": "13",
-   "statement": "First-order wall vanishing of the arcsin chain: $\\sigma_\\p=\\sum_{k<m}\\Cb{k}/((2k+1)16^{k})\\equiv0\\pmod\\p$ for every prime $\\p\\ge5$ of the totality, $\\sigma_3=1$ the sole exception; proved entirely in finite arithmetic through the key identity $A+B=2L$ (coefficient bookkeeping of the formal antiderivative of $(1-s^{2})^{m}$), Wilson reflection, Lerch's congruence and the binomial transfer $\\Cb{k}\\equiv(-4)^{k}\\binom mk$; proved in Lean for every prime $\\p\\ge5$ on Mathlib, the same route. Verified for all $428$ odd primes $5\\le\\p<3000$; the ingredients for $m\\le60$, $\\p<500$.",
+   "statement": "First-order wall vanishing of the arcsin chain: $\\sigma_\\p=\\sum_{k<m}\\Cb{k}/((2k+1)16^{k})\\equiv0\\pmod\\p$ on every prime field $\\Fp$ with $\\p\\ge5$, $\\sigma_3=1$ the sole exception; proved entirely in finite arithmetic through the key identity $A+B=2L$ (coefficient bookkeeping of the formal antiderivative of $(1-s^{2})^{m}$), Wilson reflection, Lerch's congruence and the binomial transfer $\\Cb{k}\\equiv(-4)^{k}\\binom mk$; proved in Lean on Mathlib for every prime field $\\Fp$ with $\\p\\ge5$, by the same route. Verified for all $428$ odd primes $5\\le\\p<3000$; the ingredients for $m\\le60$, $\\p<500$.",
    "origin_row": "13:G6",
    "tag": "T",
    "name": "first_order_wall_vanishing",
@@ -17731,7 +17731,7 @@
   {
    "key": "p13040",
    "origin": "13",
-   "statement": "Second and third order at the arcsin wall: $\\sigma_\\p\\equiv0\\pmod{\\p^{2}}$ is Sun's theorem (A5), re-verified for $5\\le\\p<300$; the blind-range sum $\\sum_{m<k<\\p}\\Cb{k}/((2k+1)16^{k})\\equiv\\p E_{\\p-3}/3\\pmod{\\p^{2}}$ (A5), re-verified for $5\\le\\p<80$; at third order $\\sigma_\\p/\\p^{2}\\equiv(-1)^{(\\p+1)/2}B_{\\p-3}/36\\pmod\\p$ for all $1227$ primes $5\\le\\p<10^{4}$, the mod-$\\p^{3}$ reading of Sun's Conjecture 5.1 with the Wolstenholme refinement, a theorem for every prime $\\p\\ge5$ of the totality (A8): Wolstenholme-trivial at orders $\\p,\\p^{2}$, Bernoulli at $\\p^{3}$, the Euler content beyond the wall.",
+   "statement": "Second and third order at the arcsin wall: $\\sigma_\\p\\equiv0\\pmod{\\p^{2}}$ is Sun's theorem (A5), re-verified for $5\\le\\p<300$; the blind-range sum $\\sum_{m<k<\\p}\\Cb{k}/((2k+1)16^{k})\\equiv\\p E_{\\p-3}/3\\pmod{\\p^{2}}$ (A5), re-verified for $5\\le\\p<80$; at third order $\\sigma_\\p/\\p^{2}\\equiv(-1)^{(\\p+1)/2}B_{\\p-3}/36\\pmod\\p$ for all $1227$ primes $5\\le\\p<10^{4}$, the mod-$\\p^{3}$ reading of Sun's Conjecture 5.1 with the Wolstenholme refinement, a theorem on every prime field $\\Fp$ with $\\p\\ge5$ (A8): Wolstenholme-trivial at orders $\\p,\\p^{2}$, Bernoulli at $\\p^{3}$, the Euler content beyond the wall.",
    "origin_row": "13:G7",
    "tag": "T",
    "name": "second_third_order_arcsin_wall",
@@ -17877,7 +17877,7 @@
    "statement": "The exact angular counterpart of $\\pi$: $\\chi(-1)=e^{\\imR\\piR}$ exactly in every shell, for every generator and either chirality, since $-1=\\gen^{(\\p-1)/2}$ sits at arc fraction one half --- Euler's identity as the half-turn tautology $\\gen^{2\\kap}=-1$ under the dictionary, with no calibration and no error term.",
    "origin_row": "13:H2",
    "tag": "T",
-   "name": "exact_angular_carrier_pi",
+   "name": "exact_angular_counterpart_pi",
    "tier": 0,
    "check": {
     "href": "py/epi.html#p13044",
@@ -18002,7 +18002,7 @@
   {
    "key": "p13048",
    "origin": "13",
-   "statement": "Emergence of the classical $e$: (i) in every shell with $\\p>n_1+|Z_0(\\p)|+1$ a non-blind scale in $[n_1,n_1+|Z_0(\\p)|]$ reads out $\\ro(\\eR)$, at binary64 exactly $18!/\\dr{18}$; (ii) the frame-internal continuation is the residue line, antiperiodic in its derangement denominators, blind on $Z_0(\\p)$, terminating on $-(\\Ku{\\p})^{-1}$, read out beyond $n_1$ as one dyadic rational; (iii) $\\chi(\\eP)$ approaches $e^{\\imR}$ along the calibrated shells, exact calibration impossible, no pointwise link between the counterparts. Composed from D4, F2, F3, F5, H3--H5.",
+   "statement": "Emergence of the classical $e$: (i) in every shell with $\\p>n_1+|Z_0(\\p)|+1$ a non-blind scale in $[n_1,n_1+|Z_0(\\p)|]$ reads out $\\ro(\\eR)$, at binary64 exactly $18!/\\dr{18}$; (ii) the frame-internal continuation is the residue line, antiperiodic in its derangement denominators, blind on $Z_0(\\p)$, taking $-(\\Ku{\\p})^{-1}$ at the index $-1$, read out beyond $n_1$ as one dyadic rational; (iii) $\\chi(\\eP)$ lies within $\\varepsilon$ of $e^{\\imR}$ on the $\\varepsilon$-calibrated shells, at the frequency of H4, exact calibration impossible, no pointwise link between the counterparts. Composed from D4, F2, F3, F5, H3--H5.",
    "origin_row": "13:I1",
    "tag": "T",
    "name": "emergence_classical_e",
@@ -18121,7 +18121,7 @@
   {
    "key": "p13050",
    "origin": "13",
-   "statement": "The duality: $\\pi$ is angular-exact and wall-trivial (tautological counterpart, terminus the calibration face $-2$, Fermat quotient one order down, two-squares quarter invariant, empty blind set below the wall, geometric $\\fQ$-rate, the series law split Bernoulli/Euler across the wall) and $e$ angular-approximate and wall-wild (calibration impossible, terminus the open Kurepa quantity, no quarter invariant, Poisson blind set, factorial $\\fQ$-rate, the group law broken at the wall); each constant exact on the axis where the other is approximate: $\\pi$ a structural, $e$ a statistical constant of the finite frame.",
+   "statement": "The duality: $\\pi$ is angular-exact and wall-trivial (tautological counterpart, terminus the calibration face $-2$, Fermat quotient one order down, two-squares quarter invariant, empty blind set below the wall, geometric $\\fQ$-rate, the series law split Bernoulli/Euler across the wall) and $e$ angular-approximate and wall-wild (calibration impossible, wall invariant the Kurepa quantity, no quarter invariant, a blind set of Poisson size \\apx{}, factorial $\\fQ$-rate, the group law broken at the wall); each constant exact on the axis where the other is approximate: $\\pi$ a structural, $e$ a statistical constant of the finite frame.",
    "origin_row": "13:I3",
    "tag": "T",
    "name": "e_pi_duality",
@@ -18183,7 +18183,7 @@
   {
    "key": "p13051",
    "origin": "13",
-   "statement": "CRT stability: under the composite lift to $q=\\prod\\p_i$ the half-wall invariant of $\\pi$ glues to $-2$ modulo every $q$, since $2\\piA\\equiv-1$ holds in every fibre, while the terminal content of $e$, $(-(\\Ku{\\p_i})^{-1})_i$, varies fibrewise. The two selectors resolve the $\\p=13$ coincidence: the same residue $6$ reaches $\\piR$ through C4 and $\\eR$ through C1.",
+   "statement": "CRT stability: under the composite lift to $q=\\prod\\p_i$ the half-wall invariant of $\\pi$ glues to $-2$ modulo every $q$, since $2\\piA\\equiv-1$ holds in every fibre, while the wall invariant of $e$, $(-(\\Ku{\\p_i})^{-1})_i$, varies fibrewise. The two selectors resolve the $\\p=13$ coincidence: the same residue $6$ reaches $\\piR$ through C4 and $\\eR$ through C1.",
    "origin_row": "13:I4",
    "tag": "T",
    "name": "crt_stability",
@@ -18365,7 +18365,7 @@
   {
    "key": "p13057",
    "origin": "13",
-   "statement": "Two constants, two walls: both attach their full-resolution shell content to sparse-prime problems (Kurepa non-vanishing for $e$, a prescribed Fermat quotient of Wieferich type for $\\pi$); for each shell the bounded observer holds an exact finite certificate and holds no uniform certificate across all shells --- per-instance decidability without a uniform bound, the characteristic shape of statements at the wall; Kurepa's hypothesis is not thereby decided; the frequency of the persistence shells is a range reading (G4), their totality not a predicate of the paper.",
+   "statement": "Two constants, two walls: both attach their full-resolution shell content to sparse-prime problems (Kurepa non-vanishing for $e$, a prescribed Fermat quotient of Wieferich type for $\\pi$); for each shell the bounded observer holds an exact finite certificate and holds no certificate uniform in $\\p$ --- per-instance decidability without a uniform bound, the characteristic shape of statements at the wall; Kurepa's hypothesis is not thereby decided; the persistence shells are counted on stated ranges (G4), and no count of them beyond a stated range is a predicate of the paper.",
    "origin_row": "13:J6",
    "tag": "T",
    "name": "two_constants_two_walls",
@@ -18407,7 +18407,7 @@
   {
    "key": "p13061",
    "origin": "13",
-   "statement": "Kurepa's certificate over the totality: the count of shells on which the left factorial vanishes, Kurepa's hypothesis its vanishing. Each shell decides its own case within its window; the count over all shells is a count above every shell, in no embedded reader's window: $\\Om$-hard, decided on a hosted Carrier by its host.",
+   "statement": "Kurepa's certificate over the totality: the count of shells on which the left factorial vanishes, Kurepa's hypothesis its vanishing. Each shell decides its own case within its window. The count over all shells lies in no embedded reader's window: $\\Om$-hard as a tally, host-decided on a hosted Carrier. Its value zero is derived in 24:G2.",
    "origin_row": "13:Z1",
    "tag": "Ω",
    "name": null,
@@ -64383,7 +64383,7 @@
    "tag": "I",
    "name": null,
    "lean_name": null,
-   "statement": "Equidistribution of $\\lambda(\\im)/\\p$ over the primes $\\p\\equiv1\\pmod4$ (Duke--Friedlander--Iwaniec), read on the shells of the totality as the uniform model: the sole import behind the frequency of calibrated shells (H4) and the generic-growth reading of the heights (J3).",
+   "statement": "Equidistribution of $\\lambda(\\im)/\\p$ over the primes $\\p\\equiv1\\pmod4$ (Duke--Friedlander--Iwaniec), applied to the prime fields $\\Fp$ as the uniform model: the sole import behind the frequency of calibrated shells (H4) and the generic-growth reading of the heights (J3).",
    "source": "\\cite{duke1995equidistribution}",
    "page": "13-epi/index.html#A7",
    "witness": {
@@ -64394,7 +64394,7 @@
     "p13054",
     "p13069"
    ],
-   "text": "Equidistribution of $\\lambda(\\im)/\\p$ over the primes $\\p\\equiv1\\pmod4$ (Duke–Friedlander–Iwaniec), read on the shells of the totality as the uniform model: the sole import behind the frequency of calibrated shells (H4) and the generic-growth reading of the heights (J3). [duke1995equidistribution]"
+   "text": "Equidistribution of $\\lambda(\\im)/\\p$ over the primes $\\p\\equiv1\\pmod4$ (Duke–Friedlander–Iwaniec), applied to the prime fields $\\Fp$ as the uniform model: the sole import behind the frequency of calibrated shells (H4) and the generic-growth reading of the heights (J3). [duke1995equidistribution]"
   },
   {
    "paper": "13-epi",
@@ -64406,7 +64406,7 @@
    "tag": "I",
    "name": null,
    "lean_name": null,
-   "statement": "Sun's Conjecture 5.1, $\\sigma_\\p\\equiv(-1)^{(\\p-1)/2}\\bigl(H_{\\p-1}/12+3\\p^{4}B_{\\p-5}/160\\bigr)\\pmod{\\p^{5}}$ for $\\p>5$, is Theorem~5, (44), of Hessami Pilehrood, Hessami Pilehrood and Tauraso (2012); with Glaisher's $H_{\\p-1}\\equiv-\\p^{2}B_{\\p-3}/3\\pmod{\\p^{3}}$ it gives the third-order Bernoulli law of G7 for every prime $\\p\\ge5$ of the totality.",
+   "statement": "Sun's Conjecture 5.1, $\\sigma_\\p\\equiv(-1)^{(\\p-1)/2}\\bigl(H_{\\p-1}/12+3\\p^{4}B_{\\p-5}/160\\bigr)\\pmod{\\p^{5}}$ for $\\p>5$, is Theorem~5, (44), of Hessami Pilehrood, Hessami Pilehrood and Tauraso (2012); with Glaisher's $H_{\\p-1}\\equiv-\\p^{2}B_{\\p-3}/3\\pmod{\\p^{3}}$ it gives the third-order Bernoulli law of G7 on every prime field $\\Fp$ with $\\p\\ge5$.",
    "source": "\\cite{hpt2012,glaisher1900residues}",
    "page": "13-epi/index.html#A8",
    "witness": {
@@ -64417,7 +64417,7 @@
     "p13040",
     "p13064"
    ],
-   "text": "Sun's Conjecture 5.1, $\\sigma_\\p\\equiv(-1)^{(\\p-1)/2}\\bigl(H_{\\p-1}/12+3\\p^{4}B_{\\p-5}/160\\bigr)\\pmod{\\p^{5}}$ for $\\p>5$, is Theorem 5, (44), of Hessami Pilehrood, Hessami Pilehrood and Tauraso (2012); with Glaisher's $H_{\\p-1}\\equiv-\\p^{2}B_{\\p-3}/3\\pmod{\\p^{3}}$ it gives the third-order Bernoulli law of G7 for every prime $\\p\\ge5$ of the totality. [hpt2012,glaisher1900residues]"
+   "text": "Sun's Conjecture 5.1, $\\sigma_\\p\\equiv(-1)^{(\\p-1)/2}\\bigl(H_{\\p-1}/12+3\\p^{4}B_{\\p-5}/160\\bigr)\\pmod{\\p^{5}}$ for $\\p>5$, is Theorem 5, (44), of Hessami Pilehrood, Hessami Pilehrood and Tauraso (2012); with Glaisher's $H_{\\p-1}\\equiv-\\p^{2}B_{\\p-3}/3\\pmod{\\p^{3}}$ it gives the third-order Bernoulli law of G7 on every prime field $\\Fp$ with $\\p\\ge5$. [hpt2012,glaisher1900residues]"
   },
   {
    "paper": "13-epi",
@@ -64535,7 +64535,7 @@
     "lean": []
    },
    "refs": [
-    "p00219"
+    "p00220"
    ],
    "text": "Chains and their two lives: a chain is a sequence in $\\fQ$ given by explicit integer formulas, with an external metric life read against $\\R$ and an internal residue life read through $\\rep{\\cdot}$; no third life — the shell carries no completion of $\\fQ$, and the continuum enters only as the chart. This is the statement of record superseding the framed-real construction of [akhtman2025algebra], \\S4.4. \\Ssec:setting; Fig. fig:framed-rationals"
   },
@@ -64838,7 +64838,7 @@
    "block": "D",
    "tag": "T",
    "name": null,
-   "lean_name": "horizon_determination_readout",
+   "lean_name": "plateau_thresholds_readout",
    "statement": "Plateau thresholds of the readout: for $n\\ge n_0(k)=\\Theta(k/\\log k)$ the readout $\\ro(\\varepsilon_n)$ lies within one ulp of $\\ro(\\eR)$, and equals it from the plateau threshold $n_1(k)$, the least $n$ from which the readouts agree, decided through the rounding cell of $\\eR$ ($n_1\\le n_0+1$ for $k<200$, equality at eight precisions); the binary64 constant is the readout of $\\varepsilon_{18}=18!/\\dr{18}$, $n=18$ minimal; $\\varepsilon_{70}$ fixes $100$ digits.",
    "source": "Thm.~\\ref{thm:readout-e}, Rem.~\\ref{rem:readout-verif}\\newline \\pywit{epi}{p13020}{D4}, \\leanwit{FrcCore}{p13020}{D4}, \\leanwit{FrcMathlib}{p13020}{D4} \\lean{Epi.readout\\_binary64, Epi.readout\\_within\\_ulp, Epi.readout\\_plateau, Epi.readout\\_six\\_bits, FRC.Epi.readout\\_e\\_core}",
    "page": "13-epi/index.html#D4",
@@ -64905,7 +64905,7 @@
    "tag": "T",
    "name": null,
    "lean_name": "feasibility_selection",
-   "statement": "Feasibility selection: the compound chain $(1+1/n)^{n}$ costs $n\\asymp2^{k}$ steps for $k$ bits against $n_0(k)=\\Theta(k/\\log k)$ for the derangement chain ($n=11,18,70$ at $k=24,53,333$); within a horizon $H$ the compound chain realises $O(\\log H)$ bits and the factorial chain $\\Theta(H\\log H)$; under the feasibility principle the derangement chain is the canonical finite constructor of $e$.",
+   "statement": "Feasibility selection: the compound chain $(1+1/n)^{n}$ costs $n\\asymp2^{k}$ steps for $k$ bits against $n_0(k)=\\Theta(k/\\log k)$ for the derangement chain ($n=11,18,70$ at $k=24,53,333$); within a budget of $H$ steps the compound chain realises $O(\\log H)$ bits and the factorial chain $\\Theta(H\\log H)$; under the feasibility principle the derangement chain is the canonical finite constructor of $e$.",
    "source": "Prop.~\\ref{prop:feasibility-e}\\newline \\pywit{epi}{p13021}{D5}, \\leanwit{FrcCore}{p13021}{D5}, \\leanwit{FrcMathlib}{p13021}{D5} \\lean{Epi.derangement\\_cost, Epi.compound\\_cost, FRC.Epi.derangement\\_cost\\_core}",
    "page": "13-epi/index.html#D5",
    "witness": {
@@ -64943,7 +64943,7 @@
     ]
    },
    "refs": [],
-   "text": "Feasibility selection: the compound chain $(1+1/n)^{n}$ costs $n\\asymp2^{k}$ steps for $k$ bits against $n_0(k)=\\Theta(k/\\log k)$ for the derangement chain ($n=11,18,70$ at $k=24,53,333$); within a horizon $H$ the compound chain realises $O(\\log H)$ bits and the factorial chain $\\Theta(H\\log H)$; under the feasibility principle the derangement chain is the canonical finite constructor of $e$. Prop. prop:feasibility-e p13021, FrcCore{D5}, FrcMathlib{D5} Epi.derangement_cost, Epi.compound_cost, FRC.Epi.derangement_cost_core"
+   "text": "Feasibility selection: the compound chain $(1+1/n)^{n}$ costs $n\\asymp2^{k}$ steps for $k$ bits against $n_0(k)=\\Theta(k/\\log k)$ for the derangement chain ($n=11,18,70$ at $k=24,53,333$); within a budget of $H$ steps the compound chain realises $O(\\log H)$ bits and the factorial chain $\\Theta(H\\log H)$; under the feasibility principle the derangement chain is the canonical finite constructor of $e$. Prop. prop:feasibility-e p13021, FrcCore{D5}, FrcMathlib{D5} Epi.derangement_cost, Epi.compound_cost, FRC.Epi.derangement_cost_core"
   },
   {
    "paper": "13-epi",
@@ -65078,7 +65078,7 @@
    "block": "E",
    "tag": "T",
    "name": null,
-   "lean_name": "horizon_determination_pi",
+   "lean_name": "plateau_thresholds_pi",
    "statement": "Plateau thresholds for $\\pi$: the Machin chain $M_N\\in\\fQ$ has $|M_N-\\piR|<17/((2N+3)5^{2N+3})$; the binary64 constant $884279719003555/281474976710656$ is the readout of $M_{10}$ with $N=10$ minimal; the first $100$ decimal digits are fixed by $M_{71}$; alternating pairing of the two arctangent series gives certified two-sided $\\fQ$-enclosures at every truncation, the Gregory brackets $4S_{2m+1}<\\piR<4S_{2m}$ of width $4/(4m+3)$ the base case.",
    "source": "Thm.~\\ref{thm:readout-pi}\\newline \\pywit{epi}{p13025}{E4}, \\leanwit{FrcMathlib}{p13025}{E4} \\lean{Epi.machin\\_bound, Epi.readout\\_binary64\\_pi, Epi.machin\\_hundred\\_digits, Epi.arctan\\_pairing, Epi.machin\\_pairing, Epi.gregory\\_brackets}",
    "page": "13-epi/index.html#E4",
@@ -65254,8 +65254,8 @@
    "block": "F",
    "tag": "T",
    "name": null,
-   "lean_name": "wall_identity_terminal_residue",
-   "statement": "The wall identity and the terminal residue of $e$: $\\dr{(\\p-1)}\\equiv\\Ku{\\p}\\pmod\\p$ (the odd-prime case of the Mijajlovi\\'c--\\v Sami congruence, A4), hence $\\rep{\\varepsilon_{\\p-1}}=-(\\Ku{\\p})^{-1}$ whenever $\\p\\nmid\\Ku{\\p}$; existence of the terminal link on a shell is equivalent to $\\p\\nmid\\Ku{\\p}$, universal existence over the shells of the totality to the vanishing of Kurepa's certificate (Z1); re-verified in the derangement form by the package for all $22{,}043$ odd primes $\\p<2.5\\times10^{5}$ and by the same program run to $1.6\\times10^{6}$ ($121{,}126$ odd primes), with zero failures of either condition. Beyond $n=\\p-1$, the wall, $n!\\equiv0$.",
+   "lean_name": "wall_identity_invariant_e",
+   "statement": "The wall identity and the wall invariant of $e$: $\\dr{(\\p-1)}\\equiv\\Ku{\\p}\\pmod\\p$ (the odd-prime case of the Mijajlovi\\'c--\\v Sami congruence, A4), hence $\\rep{\\varepsilon_{\\p-1}}=-(\\Ku{\\p})^{-1}$ whenever $\\p\\nmid\\Ku{\\p}$; existence of the link at the index $-1$ on a shell is equivalent to $\\p\\nmid\\Ku{\\p}$, and the existence of the link on every odd prime field $\\Fp$ is Kurepa's hypothesis (F3); re-verified in the derangement form by the package for all $22{,}043$ odd primes $\\p<2.5\\times10^{5}$ and by the same program run to $1.6\\times10^{6}$ ($121{,}126$ odd primes), with zero failures of either condition. Beyond $n=\\p-1$, the wall, $n!\\equiv0$.",
    "source": "Thm.~\\ref{thm:wall-e}\\newline \\pywit{epi}{p13028}{F2}, \\leanwit{FrcCore}{p13028}{F2}, \\leanwit{FrcMathlib}{p13028}{F2} \\lean{Epi.derangements\\_wall\\_zmod, Epi.terminal\\_residue, FRC.Epi.terminal13}",
    "page": "13-epi/index.html#F2",
    "witness": {
@@ -65294,9 +65294,9 @@
    },
    "refs": [
     "p13004",
-    "p13061"
+    "p13029"
    ],
-   "text": "The wall identity and the terminal residue of $e$: $\\dr{(\\p-1)}\\equiv\\Ku{\\p}\\pmod\\p$ (the odd-prime case of the Mijajlovi\\'c–\\v Sami congruence, A4), hence $\\rep{\\varepsilon_{\\p-1}}=-(\\Ku{\\p})^{-1}$ whenever $\\p\\nmid\\Ku{\\p}$; existence of the terminal link on a shell is equivalent to $\\p\\nmid\\Ku{\\p}$, universal existence over the shells of the totality to the vanishing of Kurepa's certificate (Z1); re-verified in the derangement form by the package for all $22{,}043$ odd primes $\\p<2.5\\times10^{5}$ and by the same program run to $1.6\\times10^{6}$ ($121{,}126$ odd primes), with zero failures of either condition. Beyond $n=\\p-1$, the wall, $n!\\equiv0$. Thm. thm:wall-e p13028, FrcCore{F2}, FrcMathlib{F2} Epi.derangements_wall_zmod, Epi.terminal_residue, FRC.Epi.terminal13"
+   "text": "The wall identity and the wall invariant of $e$: $\\dr{(\\p-1)}\\equiv\\Ku{\\p}\\pmod\\p$ (the odd-prime case of the Mijajlovi\\'c–\\v Sami congruence, A4), hence $\\rep{\\varepsilon_{\\p-1}}=-(\\Ku{\\p})^{-1}$ whenever $\\p\\nmid\\Ku{\\p}$; existence of the link at the index $-1$ on a shell is equivalent to $\\p\\nmid\\Ku{\\p}$, and the existence of the link on every odd prime field $\\Fp$ is Kurepa's hypothesis (F3); re-verified in the derangement form by the package for all $22{,}043$ odd primes $\\p<2.5\\times10^{5}$ and by the same program run to $1.6\\times10^{6}$ ($121{,}126$ odd primes), with zero failures of either condition. Beyond $n=\\p-1$, the wall, $n!\\equiv0$. Thm. thm:wall-e p13028, FrcCore{F2}, FrcMathlib{F2} Epi.derangements_wall_zmod, Epi.terminal_residue, FRC.Epi.terminal13"
   },
   {
    "paper": "13-epi",
@@ -65308,7 +65308,7 @@
    "tag": "T",
    "name": null,
    "lean_name": "antiperiodicity",
-   "statement": "Antiperiodicity (Miska, 2016, the period $2\\p$ of $\\dr{n}\\bmod\\p$; reproved here): $\\dr{(n+\\p)}\\equiv-\\dr{n}\\pmod\\p$ for every odd prime $\\p$ and every $n\\ge0$ of the totality, so $\\dr{n}\\bmod\\p$ depends on $n\\bmod2\\p$; the blind set $Z_0(\\p)=\\{n<\\p:\\dr{n}\\equiv0\\}$ always contains $1$, and Kurepa's hypothesis is $\\p-1\\notin Z_0(\\p)$ for every odd prime $\\p$ of the totality.",
+   "statement": "Antiperiodicity (Miska, 2016, the period $2\\p$ of $\\dr{n}\\bmod\\p$; reproved here): $\\dr{(n+\\p)}\\equiv-\\dr{n}\\pmod\\p$ on every odd prime field $\\Fp$ and for every $n\\ge0$, so $\\dr{n}\\bmod\\p$ depends on $n\\bmod2\\p$; the blind set $Z_0(\\p)=\\{n<\\p:\\dr{n}\\equiv0\\}$ always contains $1$, and Kurepa's hypothesis is $\\p-1\\notin Z_0(\\p)$ on every odd prime field $\\Fp$.",
    "source": "Thm.~\\ref{thm:antiperiod}\\newline \\pywit{epi}{p13029}{F3}, \\leanwit{FrcCore}{p13029}{F3}, \\leanwit{FrcMathlib}{p13029}{F3} \\lean{Epi.derangements\\_antiperiodic\\_zmod, FRC.Epi.dr\\_antiperiodic, FRC.Epi.dr\\_succ}",
    "page": "13-epi/index.html#F3",
    "witness": {
@@ -65346,7 +65346,7 @@
     ]
    },
    "refs": [],
-   "text": "Antiperiodicity (Miska, 2016, the period $2\\p$ of $\\dr{n}\\bmod\\p$; reproved here): $\\dr{(n+\\p)}\\equiv-\\dr{n}\\pmod\\p$ for every odd prime $\\p$ and every $n\\ge0$ of the totality, so $\\dr{n}\\bmod\\p$ depends on $n\\bmod2\\p$; the blind set $Z_0(\\p)=\\{n<\\p:\\dr{n}\\equiv0\\}$ always contains $1$, and Kurepa's hypothesis is $\\p-1\\notin Z_0(\\p)$ for every odd prime $\\p$ of the totality. Thm. thm:antiperiod p13029, FrcCore{F3}, FrcMathlib{F3} Epi.derangements_antiperiodic_zmod, FRC.Epi.dr_antiperiodic, FRC.Epi.dr_succ"
+   "text": "Antiperiodicity (Miska, 2016, the period $2\\p$ of $\\dr{n}\\bmod\\p$; reproved here): $\\dr{(n+\\p)}\\equiv-\\dr{n}\\pmod\\p$ on every odd prime field $\\Fp$ and for every $n\\ge0$, so $\\dr{n}\\bmod\\p$ depends on $n\\bmod2\\p$; the blind set $Z_0(\\p)=\\{n<\\p:\\dr{n}\\equiv0\\}$ always contains $1$, and Kurepa's hypothesis is $\\p-1\\notin Z_0(\\p)$ on every odd prime field $\\Fp$. Thm. thm:antiperiod p13029, FrcCore{F3}, FrcMathlib{F3} Epi.derangements_antiperiodic_zmod, FRC.Epi.dr_antiperiodic, FRC.Epi.dr_succ"
   },
   {
    "paper": "13-epi",
@@ -65438,7 +65438,7 @@
    "tag": "T",
    "name": null,
    "lean_name": "shell_13_picture_e",
-   "statement": "The $\\p=13$ picture: the residue line $\\rep{\\varepsilon_n}$, $n=2,\\dots,12$, is $2,3,7,11,1,6,\\text{blind},2,8,10,9$ --- blind at $n=8$ ($\\dr{8}=14833=13\\cdot1141$) and terminating on $\\rep{\\varepsilon_{12}}=-(\\Ku{13})^{-1}=9$, the common reading of $6/5$ and $11/7$ --- while the metric row freezes onto $2.71828\\ldots$ by $n\\approx9$: the thesis in miniature.",
+   "statement": "The $\\p=13$ picture: the residue line $\\rep{\\varepsilon_n}$, $n=2,\\dots,12$, is $2,3,7,11,1,6,\\text{blind},2,8,10,9$ --- blind at $n=8$ ($\\dr{8}=14833=13\\cdot1141$) and reaching $\\rep{\\varepsilon_{12}}=-(\\Ku{13})^{-1}=9$, the common reading of $6/5$ and $11/7$ --- while the metric row freezes onto $2.71828\\ldots$ by $n\\approx9$: the thesis in miniature.",
    "source": "\\S\\ref{sec:wall-e}\\newline \\pywit{epi}{p13032}{F6}, \\leanwit{FrcCore}{p13032}{F6} \\lean{FRC.Epi.residue\\_line\\_e13, FRC.Epi.terminal13}",
    "page": "13-epi/index.html#F6",
    "witness": {
@@ -65468,7 +65468,7 @@
     ]
    },
    "refs": [],
-   "text": "The $\\p=13$ picture: the residue line $\\rep{\\varepsilon_n}$, $n=2,\\dots,12$, is $2,3,7,11,1,6,blind,2,8,10,9$ — blind at $n=8$ ($\\dr{8}=14833=13\\cdot1141$) and terminating on $\\rep{\\varepsilon_{12}}=-(\\Ku{13})^{-1}=9$, the common reading of $6/5$ and $11/7$ — while the metric row freezes onto $2.71828\\ldots$ by $n\\approx9$: the thesis in miniature. \\Ssec:wall-e p13032, FrcCore{F6} FRC.Epi.residue_line_e13, FRC.Epi.terminal13"
+   "text": "The $\\p=13$ picture: the residue line $\\rep{\\varepsilon_n}$, $n=2,\\dots,12$, is $2,3,7,11,1,6,blind,2,8,10,9$ — blind at $n=8$ ($\\dr{8}=14833=13\\cdot1141$) and reaching $\\rep{\\varepsilon_{12}}=-(\\Ku{13})^{-1}=9$, the common reading of $6/5$ and $11/7$ — while the metric row freezes onto $2.71828\\ldots$ by $n\\approx9$: the thesis in miniature. \\Ssec:wall-e p13032, FrcCore{F6} FRC.Epi.residue_line_e13, FRC.Epi.terminal13"
   },
   {
    "paper": "13-epi",
@@ -65612,7 +65612,7 @@
    "tag": "T",
    "name": null,
    "lean_name": "half_wall_calibration_face",
-   "statement": "The half-wall terminus, the calibration face: $\\rep{w_m}=m^{-1}=\\piA^{-1}=4\\piA\\equiv-2$ for every odd prime of the totality, the return statistics trivialising at the wall ($16^{m}\\equiv1$, $\\Cb{m}^{2}\\equiv1$) and exposing the naked inverse scale; the identities are the calibration web of $2\\piA\\equiv-1$, and $\\rep{w_{\\piA}}\\piA\\equiv1\\iff(4\\kap)^{2}\\equiv1$; the lower chain is blind at the wall and nowhere below.",
+   "statement": "The half-wall terminus, the calibration face: $\\rep{w_m}=m^{-1}=\\piA^{-1}=4\\piA\\equiv-2$ on every odd prime field $\\Fp$, the return statistics trivialising at the wall ($16^{m}\\equiv1$, $\\Cb{m}^{2}\\equiv1$) and exposing the naked inverse scale; the identities are the calibration web of $2\\piA\\equiv-1$, and $\\rep{w_{\\piA}}\\piA\\equiv1\\iff(4\\kap)^{2}\\equiv1$; the lower chain is blind at the wall and nowhere below.",
    "source": "Thm.~\\ref{thm:halfwall}\\newline \\pywit{epi}{p13035}{G2}, \\leanwit{FrcMathlib}{p13035}{G2} \\lean{Epi.half\\_wall\\_terminus}",
    "page": "13-epi/index.html#G2",
    "witness": {
@@ -65634,7 +65634,7 @@
     ]
    },
    "refs": [],
-   "text": "The half-wall terminus, the calibration face: $\\rep{w_m}=m^{-1}=\\piA^{-1}=4\\piA\\equiv-2$ for every odd prime of the totality, the return statistics trivialising at the wall ($16^{m}\\equiv1$, $\\Cb{m}^{2}\\equiv1$) and exposing the naked inverse scale; the identities are the calibration web of $2\\piA\\equiv-1$, and $\\rep{w_{\\piA}}\\piA\\equiv1\\iff(4\\kap)^{2}\\equiv1$; the lower chain is blind at the wall and nowhere below. Thm. thm:halfwall p13035, FrcMathlib{G2} Epi.half_wall_terminus"
+   "text": "The half-wall terminus, the calibration face: $\\rep{w_m}=m^{-1}=\\piA^{-1}=4\\piA\\equiv-2$ on every odd prime field $\\Fp$, the return statistics trivialising at the wall ($16^{m}\\equiv1$, $\\Cb{m}^{2}\\equiv1$) and exposing the naked inverse scale; the identities are the calibration web of $2\\piA\\equiv-1$, and $\\rep{w_{\\piA}}\\piA\\equiv1\\iff(4\\kap)^{2}\\equiv1$; the lower chain is blind at the wall and nowhere below. Thm. thm:halfwall p13035, FrcMathlib{G2} Epi.half_wall_terminus"
   },
   {
    "paper": "13-epi",
@@ -65771,7 +65771,7 @@
    "tag": "T",
    "name": null,
    "lean_name": "first_order_wall_vanishing",
-   "statement": "First-order wall vanishing of the arcsin chain: $\\sigma_\\p=\\sum_{k<m}\\Cb{k}/((2k+1)16^{k})\\equiv0\\pmod\\p$ for every prime $\\p\\ge5$ of the totality, $\\sigma_3=1$ the sole exception; proved entirely in finite arithmetic through the key identity $A+B=2L$ (coefficient bookkeeping of the formal antiderivative of $(1-s^{2})^{m}$), Wilson reflection, Lerch's congruence and the binomial transfer $\\Cb{k}\\equiv(-4)^{k}\\binom mk$; proved in Lean for every prime $\\p\\ge5$ on Mathlib, the same route. Verified for all $428$ odd primes $5\\le\\p<3000$; the ingredients for $m\\le60$, $\\p<500$.",
+   "statement": "First-order wall vanishing of the arcsin chain: $\\sigma_\\p=\\sum_{k<m}\\Cb{k}/((2k+1)16^{k})\\equiv0\\pmod\\p$ on every prime field $\\Fp$ with $\\p\\ge5$, $\\sigma_3=1$ the sole exception; proved entirely in finite arithmetic through the key identity $A+B=2L$ (coefficient bookkeeping of the formal antiderivative of $(1-s^{2})^{m}$), Wilson reflection, Lerch's congruence and the binomial transfer $\\Cb{k}\\equiv(-4)^{k}\\binom mk$; proved in Lean on Mathlib for every prime field $\\Fp$ with $\\p\\ge5$, by the same route. Verified for all $428$ odd primes $5\\le\\p<3000$; the ingredients for $m\\le60$, $\\p<500$.",
    "source": "Thm.~\\ref{thm:vanish}, eq.~\\eqref{eq:key}\\newline \\pywit{epi}{p13039}{G6}, \\leanwit{FrcCore}{p13039}{G6}, \\leanwit{FrcMathlib}{p13039}{G6} \\lean{FRC.Epi.sigma\\_vanishes\\_all, Epi.arcsin\\_wall\\_vanishing}",
    "page": "13-epi/index.html#G6",
    "witness": {
@@ -65801,7 +65801,7 @@
     ]
    },
    "refs": [],
-   "text": "First-order wall vanishing of the arcsin chain: $\\sigma_\\p=\\sum_{k<m}\\Cb{k}/((2k+1)16^{k})\\equiv0\\pmod\\p$ for every prime $\\p\\ge5$ of the totality, $\\sigma_3=1$ the sole exception; proved entirely in finite arithmetic through the key identity $A+B=2L$ (coefficient bookkeeping of the formal antiderivative of $(1-s^{2})^{m}$), Wilson reflection, Lerch's congruence and the binomial transfer $\\Cb{k}\\equiv(-4)^{k}\\binom mk$; proved in Lean for every prime $\\p\\ge5$ on Mathlib, the same route. Verified for all $428$ odd primes $5\\le\\p<3000$; the ingredients for $m\\le60$, $\\p<500$. Thm. thm:vanish, eq. eq:key p13039, FrcCore{G6}, FrcMathlib{G6} FRC.Epi.sigma_vanishes_all, Epi.arcsin_wall_vanishing"
+   "text": "First-order wall vanishing of the arcsin chain: $\\sigma_\\p=\\sum_{k<m}\\Cb{k}/((2k+1)16^{k})\\equiv0\\pmod\\p$ on every prime field $\\Fp$ with $\\p\\ge5$, $\\sigma_3=1$ the sole exception; proved entirely in finite arithmetic through the key identity $A+B=2L$ (coefficient bookkeeping of the formal antiderivative of $(1-s^{2})^{m}$), Wilson reflection, Lerch's congruence and the binomial transfer $\\Cb{k}\\equiv(-4)^{k}\\binom mk$; proved in Lean on Mathlib for every prime field $\\Fp$ with $\\p\\ge5$, by the same route. Verified for all $428$ odd primes $5\\le\\p<3000$; the ingredients for $m\\le60$, $\\p<500$. Thm. thm:vanish, eq. eq:key p13039, FrcCore{G6}, FrcMathlib{G6} FRC.Epi.sigma_vanishes_all, Epi.arcsin_wall_vanishing"
   },
   {
    "paper": "13-epi",
@@ -65813,7 +65813,7 @@
    "tag": "T",
    "name": null,
    "lean_name": "second_third_order_arcsin_wall",
-   "statement": "Second and third order at the arcsin wall: $\\sigma_\\p\\equiv0\\pmod{\\p^{2}}$ is Sun's theorem (A5), re-verified for $5\\le\\p<300$; the blind-range sum $\\sum_{m<k<\\p}\\Cb{k}/((2k+1)16^{k})\\equiv\\p E_{\\p-3}/3\\pmod{\\p^{2}}$ (A5), re-verified for $5\\le\\p<80$; at third order $\\sigma_\\p/\\p^{2}\\equiv(-1)^{(\\p+1)/2}B_{\\p-3}/36\\pmod\\p$ for all $1227$ primes $5\\le\\p<10^{4}$, the mod-$\\p^{3}$ reading of Sun's Conjecture 5.1 with the Wolstenholme refinement, a theorem for every prime $\\p\\ge5$ of the totality (A8): Wolstenholme-trivial at orders $\\p,\\p^{2}$, Bernoulli at $\\p^{3}$, the Euler content beyond the wall.",
+   "statement": "Second and third order at the arcsin wall: $\\sigma_\\p\\equiv0\\pmod{\\p^{2}}$ is Sun's theorem (A5), re-verified for $5\\le\\p<300$; the blind-range sum $\\sum_{m<k<\\p}\\Cb{k}/((2k+1)16^{k})\\equiv\\p E_{\\p-3}/3\\pmod{\\p^{2}}$ (A5), re-verified for $5\\le\\p<80$; at third order $\\sigma_\\p/\\p^{2}\\equiv(-1)^{(\\p+1)/2}B_{\\p-3}/36\\pmod\\p$ for all $1227$ primes $5\\le\\p<10^{4}$, the mod-$\\p^{3}$ reading of Sun's Conjecture 5.1 with the Wolstenholme refinement, a theorem on every prime field $\\Fp$ with $\\p\\ge5$ (A8): Wolstenholme-trivial at orders $\\p,\\p^{2}$, Bernoulli at $\\p^{3}$, the Euler content beyond the wall.",
    "source": "Thm.~\\ref{thm:super}, Rem.~\\ref{rem:hierarchy}; rests on A3, G6\\newline \\pywit{epi}{p13040}{G7}, \\leanwit{FrcCore}{p13040}{G7} \\lean{FRC.Epi.sigma\\_vanishes\\_mod\\_sq}",
    "page": "13-epi/index.html#G7",
    "witness": {
@@ -65840,7 +65840,7 @@
     "p13039",
     "p13064"
    ],
-   "text": "Second and third order at the arcsin wall: $\\sigma_\\p\\equiv0\\pmod{\\p^{2}}$ is Sun's theorem (A5), re-verified for $5\\le\\p<300$; the blind-range sum $\\sum_{m<k<\\p}\\Cb{k}/((2k+1)16^{k})\\equiv\\p E_{\\p-3}/3\\pmod{\\p^{2}}$ (A5), re-verified for $5\\le\\p<80$; at third order $\\sigma_\\p/\\p^{2}\\equiv(-1)^{(\\p+1)/2}B_{\\p-3}/36\\pmod\\p$ for all $1227$ primes $5\\le\\p<10^{4}$, the mod-$\\p^{3}$ reading of Sun's Conjecture 5.1 with the Wolstenholme refinement, a theorem for every prime $\\p\\ge5$ of the totality (A8): Wolstenholme-trivial at orders $\\p,\\p^{2}$, Bernoulli at $\\p^{3}$, the Euler content beyond the wall. Thm. thm:super, Rem. rem:hierarchy; rests on A3, G6 p13040, FrcCore{G7} FRC.Epi.sigma_vanishes_mod_sq"
+   "text": "Second and third order at the arcsin wall: $\\sigma_\\p\\equiv0\\pmod{\\p^{2}}$ is Sun's theorem (A5), re-verified for $5\\le\\p<300$; the blind-range sum $\\sum_{m<k<\\p}\\Cb{k}/((2k+1)16^{k})\\equiv\\p E_{\\p-3}/3\\pmod{\\p^{2}}$ (A5), re-verified for $5\\le\\p<80$; at third order $\\sigma_\\p/\\p^{2}\\equiv(-1)^{(\\p+1)/2}B_{\\p-3}/36\\pmod\\p$ for all $1227$ primes $5\\le\\p<10^{4}$, the mod-$\\p^{3}$ reading of Sun's Conjecture 5.1 with the Wolstenholme refinement, a theorem on every prime field $\\Fp$ with $\\p\\ge5$ (A8): Wolstenholme-trivial at orders $\\p,\\p^{2}$, Bernoulli at $\\p^{3}$, the Euler content beyond the wall. Thm. thm:super, Rem. rem:hierarchy; rests on A3, G6 p13040, FrcCore{G7} FRC.Epi.sigma_vanishes_mod_sq"
   },
   {
    "paper": "13-epi",
@@ -66005,7 +66005,7 @@
    "block": "H",
    "tag": "T",
    "name": null,
-   "lean_name": "exact_angular_carrier_pi",
+   "lean_name": "exact_angular_counterpart_pi",
    "statement": "The exact angular counterpart of $\\pi$: $\\chi(-1)=e^{\\imR\\piR}$ exactly in every shell, for every generator and either chirality, since $-1=\\gen^{(\\p-1)/2}$ sits at arc fraction one half --- Euler's identity as the half-turn tautology $\\gen^{2\\kap}=-1$ under the dictionary, with no calibration and no error term.",
    "source": "Thm.~\\ref{thm:exact-pi}\\newline \\pywit{epi}{p13044}{H2}, \\leanwit{FrcCore}{p13044}{H2} \\lean{FRC.Shell.Frame.half\\_period}",
    "page": "13-epi/index.html#H2",
@@ -66181,7 +66181,7 @@
    "tag": "T",
    "name": null,
    "lean_name": "emergence_classical_e",
-   "statement": "Emergence of the classical $e$: (i) in every shell with $\\p>n_1+|Z_0(\\p)|+1$ a non-blind scale in $[n_1,n_1+|Z_0(\\p)|]$ reads out $\\ro(\\eR)$, at binary64 exactly $18!/\\dr{18}$; (ii) the frame-internal continuation is the residue line, antiperiodic in its derangement denominators, blind on $Z_0(\\p)$, terminating on $-(\\Ku{\\p})^{-1}$, read out beyond $n_1$ as one dyadic rational; (iii) $\\chi(\\eP)$ approaches $e^{\\imR}$ along the calibrated shells, exact calibration impossible, no pointwise link between the counterparts. Composed from D4, F2, F3, F5, H3--H5.",
+   "statement": "Emergence of the classical $e$: (i) in every shell with $\\p>n_1+|Z_0(\\p)|+1$ a non-blind scale in $[n_1,n_1+|Z_0(\\p)|]$ reads out $\\ro(\\eR)$, at binary64 exactly $18!/\\dr{18}$; (ii) the frame-internal continuation is the residue line, antiperiodic in its derangement denominators, blind on $Z_0(\\p)$, taking $-(\\Ku{\\p})^{-1}$ at the index $-1$, read out beyond $n_1$ as one dyadic rational; (iii) $\\chi(\\eP)$ lies within $\\varepsilon$ of $e^{\\imR}$ on the $\\varepsilon$-calibrated shells, at the frequency of H4, exact calibration impossible, no pointwise link between the counterparts. Composed from D4, F2, F3, F5, H3--H5.",
    "source": "Thm.~\\ref{thm:main-e}\\newline \\pywit{epi}{p13048}{I1}, \\leanwit{FrcCore}{p13048}{I1}, \\leanwit{FrcMathlib}{p13048}{I1} \\lean{Epi.readout\\_binary64, Epi.calibration\\_ne\\_one, Epi.calibrated\\_778933, FRC.Epi.readout\\_e\\_core, FRC.Epi.terminal13, FRC.Epi.dr\\_antiperiodic, FRC.Epi.blind\\_census, FRC.Epi.no\\_exact\\_calibration}",
    "page": "13-epi/index.html#I1",
    "witness": {
@@ -66264,9 +66264,10 @@
     "p13029",
     "p13031",
     "p13045",
-    "p13047"
+    "p13047",
+    "p13069"
    ],
-   "text": "Emergence of the classical $e$: (i) in every shell with $\\p>n_1+|Z_0(\\p)|+1$ a non-blind scale in $[n_1,n_1+|Z_0(\\p)|]$ reads out $\\ro(\\eR)$, at binary64 exactly $18!/\\dr{18}$; (ii) the frame-internal continuation is the residue line, antiperiodic in its derangement denominators, blind on $Z_0(\\p)$, terminating on $-(\\Ku{\\p})^{-1}$, read out beyond $n_1$ as one dyadic rational; (iii) $\\chi(\\eP)$ approaches $e^{\\imR}$ along the calibrated shells, exact calibration impossible, no pointwise link between the counterparts. Composed from D4, F2, F3, F5, H3–H5. Thm. thm:main-e p13048, FrcCore{I1}, FrcMathlib{I1} Epi.readout_binary64, Epi.calibration_ne_one, Epi.calibrated_778933, FRC.Epi.readout_e_core, FRC.Epi.terminal13, FRC.Epi.dr_antiperiodic, FRC.Epi.blind_census, FRC.Epi.no_exact_calibration"
+   "text": "Emergence of the classical $e$: (i) in every shell with $\\p>n_1+|Z_0(\\p)|+1$ a non-blind scale in $[n_1,n_1+|Z_0(\\p)|]$ reads out $\\ro(\\eR)$, at binary64 exactly $18!/\\dr{18}$; (ii) the frame-internal continuation is the residue line, antiperiodic in its derangement denominators, blind on $Z_0(\\p)$, taking $-(\\Ku{\\p})^{-1}$ at the index $-1$, read out beyond $n_1$ as one dyadic rational; (iii) $\\chi(\\eP)$ lies within $\\varepsilon$ of $e^{\\imR}$ on the $\\varepsilon$-calibrated shells, at the frequency of H4, exact calibration impossible, no pointwise link between the counterparts. Composed from D4, F2, F3, F5, H3–H5. Thm. thm:main-e p13048, FrcCore{I1}, FrcMathlib{I1} Epi.readout_binary64, Epi.calibration_ne_one, Epi.calibrated_778933, FRC.Epi.readout_e_core, FRC.Epi.terminal13, FRC.Epi.dr_antiperiodic, FRC.Epi.blind_census, FRC.Epi.no_exact_calibration"
   },
   {
    "paper": "13-epi",
@@ -66366,7 +66367,7 @@
    "tag": "T",
    "name": null,
    "lean_name": "e_pi_duality",
-   "statement": "The duality: $\\pi$ is angular-exact and wall-trivial (tautological counterpart, terminus the calibration face $-2$, Fermat quotient one order down, two-squares quarter invariant, empty blind set below the wall, geometric $\\fQ$-rate, the series law split Bernoulli/Euler across the wall) and $e$ angular-approximate and wall-wild (calibration impossible, terminus the open Kurepa quantity, no quarter invariant, Poisson blind set, factorial $\\fQ$-rate, the group law broken at the wall); each constant exact on the axis where the other is approximate: $\\pi$ a structural, $e$ a statistical constant of the finite frame.",
+   "statement": "The duality: $\\pi$ is angular-exact and wall-trivial (tautological counterpart, terminus the calibration face $-2$, Fermat quotient one order down, two-squares quarter invariant, empty blind set below the wall, geometric $\\fQ$-rate, the series law split Bernoulli/Euler across the wall) and $e$ angular-approximate and wall-wild (calibration impossible, wall invariant the Kurepa quantity, no quarter invariant, a blind set of Poisson size \\apx{}, factorial $\\fQ$-rate, the group law broken at the wall); each constant exact on the axis where the other is approximate: $\\pi$ a structural, $e$ a statistical constant of the finite frame.",
    "source": "\\S\\ref{sec:duality}\\newline \\pywit{epi}{p13050}{I3}, \\leanwit{FrcCore}{p13050}{I3}, \\leanwit{FrcMathlib}{p13050}{I3} \\lean{Epi.calibration\\_ne\\_one, Epi.machin\\_bound, Epi.compound\\_cost, FRC.Epi.residue\\_line\\_pi13, FRC.Epi.terminal13, FRC.Epi.kurepa\\_alt\\_values, FRC.Epi.blind\\_census, FRC.Epi.no\\_exact\\_calibration}",
    "page": "13-epi/index.html#I3",
    "witness": {
@@ -66444,7 +66445,7 @@
     ]
    },
    "refs": [],
-   "text": "The duality: $\\pi$ is angular-exact and wall-trivial (tautological counterpart, terminus the calibration face $-2$, Fermat quotient one order down, two-squares quarter invariant, empty blind set below the wall, geometric $\\fQ$-rate, the series law split Bernoulli/Euler across the wall) and $e$ angular-approximate and wall-wild (calibration impossible, terminus the open Kurepa quantity, no quarter invariant, Poisson blind set, factorial $\\fQ$-rate, the group law broken at the wall); each constant exact on the axis where the other is approximate: $\\pi$ a structural, $e$ a statistical constant of the finite frame. \\Ssec:duality p13050, FrcCore{I3}, FrcMathlib{I3} Epi.calibration_ne_one, Epi.machin_bound, Epi.compound_cost, FRC.Epi.residue_line_pi13, FRC.Epi.terminal13, FRC.Epi.kurepa_alt_values, FRC.Epi.blind_census, FRC.Epi.no_exact_calibration"
+   "text": "The duality: $\\pi$ is angular-exact and wall-trivial (tautological counterpart, terminus the calibration face $-2$, Fermat quotient one order down, two-squares quarter invariant, empty blind set below the wall, geometric $\\fQ$-rate, the series law split Bernoulli/Euler across the wall) and $e$ angular-approximate and wall-wild (calibration impossible, wall invariant the Kurepa quantity, no quarter invariant, a blind set of Poisson size \\apx{}, factorial $\\fQ$-rate, the group law broken at the wall); each constant exact on the axis where the other is approximate: $\\pi$ a structural, $e$ a statistical constant of the finite frame. \\Ssec:duality p13050, FrcCore{I3}, FrcMathlib{I3} Epi.calibration_ne_one, Epi.machin_bound, Epi.compound_cost, FRC.Epi.residue_line_pi13, FRC.Epi.terminal13, FRC.Epi.kurepa_alt_values, FRC.Epi.blind_census, FRC.Epi.no_exact_calibration"
   },
   {
    "paper": "13-epi",
@@ -66456,7 +66457,7 @@
    "tag": "T",
    "name": null,
    "lean_name": "crt_stability",
-   "statement": "CRT stability: under the composite lift to $q=\\prod\\p_i$ the half-wall invariant of $\\pi$ glues to $-2$ modulo every $q$, since $2\\piA\\equiv-1$ holds in every fibre, while the terminal content of $e$, $(-(\\Ku{\\p_i})^{-1})_i$, varies fibrewise. The two selectors resolve the $\\p=13$ coincidence: the same residue $6$ reaches $\\piR$ through C4 and $\\eR$ through C1.",
+   "statement": "CRT stability: under the composite lift to $q=\\prod\\p_i$ the half-wall invariant of $\\pi$ glues to $-2$ modulo every $q$, since $2\\piA\\equiv-1$ holds in every fibre, while the wall invariant of $e$, $(-(\\Ku{\\p_i})^{-1})_i$, varies fibrewise. The two selectors resolve the $\\p=13$ coincidence: the same residue $6$ reaches $\\piR$ through C4 and $\\eR$ through C1.",
    "source": "Cor.~\\ref{cor:crt}\\newline \\pywit{epi}{p13051}{I4}, \\leanwit{FrcCore}{p13051}{I4} \\lean{FRC.Shell.Frame.two\\_pi}",
    "page": "13-epi/index.html#I4",
    "witness": {
@@ -66481,7 +66482,7 @@
     "p13012",
     "p13015"
    ],
-   "text": "CRT stability: under the composite lift to $q=\\prod\\p_i$ the half-wall invariant of $\\pi$ glues to $-2$ modulo every $q$, since $2\\piA\\equiv-1$ holds in every fibre, while the terminal content of $e$, $(-(\\Ku{\\p_i})^{-1})_i$, varies fibrewise. The two selectors resolve the $\\p=13$ coincidence: the same residue $6$ reaches $\\piR$ through C4 and $\\eR$ through C1. Cor. cor:crt p13051, FrcCore{I4} FRC.Shell.Frame.two_pi"
+   "text": "CRT stability: under the composite lift to $q=\\prod\\p_i$ the half-wall invariant of $\\pi$ glues to $-2$ modulo every $q$, since $2\\piA\\equiv-1$ holds in every fibre, while the wall invariant of $e$, $(-(\\Ku{\\p_i})^{-1})_i$, varies fibrewise. The two selectors resolve the $\\p=13$ coincidence: the same residue $6$ reaches $\\piR$ through C4 and $\\eR$ through C1. Cor. cor:crt p13051, FrcCore{I4} FRC.Shell.Frame.two_pi"
   },
   {
    "paper": "13-epi",
@@ -66711,7 +66712,7 @@
    "tag": "T",
    "name": null,
    "lean_name": "two_constants_two_walls",
-   "statement": "Two constants, two walls: both attach their full-resolution shell content to sparse-prime problems (Kurepa non-vanishing for $e$, a prescribed Fermat quotient of Wieferich type for $\\pi$); for each shell the bounded observer holds an exact finite certificate and holds no uniform certificate across all shells --- per-instance decidability without a uniform bound, the characteristic shape of statements at the wall; Kurepa's hypothesis is not thereby decided; the frequency of the persistence shells is a range reading (G4), their totality not a predicate of the paper.",
+   "statement": "Two constants, two walls: both attach their full-resolution shell content to sparse-prime problems (Kurepa non-vanishing for $e$, a prescribed Fermat quotient of Wieferich type for $\\pi$); for each shell the bounded observer holds an exact finite certificate and holds no certificate uniform in $\\p$ --- per-instance decidability without a uniform bound, the characteristic shape of statements at the wall; Kurepa's hypothesis is not thereby decided; the persistence shells are counted on stated ranges (G4), and no count of them beyond a stated range is a predicate of the paper.",
    "source": "\\S\\ref{sec:consequences}\\newline \\pywit{epi}{p13057}{J6}, \\leanwit{FrcCore}{p13057}{J6}, \\leanwit{FrcMathlib}{p13057}{J6} \\lean{Epi.derangements\\_wall\\_zmod, Epi.half\\_wall\\_second\\_order, FRC.Epi.terminal13, FRC.Epi.invariants\\_13\\_1093}",
    "page": "13-epi/index.html#J6",
    "witness": {
@@ -66759,7 +66760,7 @@
    "refs": [
     "p13037"
    ],
-   "text": "Two constants, two walls: both attach their full-resolution shell content to sparse-prime problems (Kurepa non-vanishing for $e$, a prescribed Fermat quotient of Wieferich type for $\\pi$); for each shell the bounded observer holds an exact finite certificate and holds no uniform certificate across all shells — per-instance decidability without a uniform bound, the characteristic shape of statements at the wall; Kurepa's hypothesis is not thereby decided; the frequency of the persistence shells is a range reading (G4), their totality not a predicate of the paper. \\Ssec:consequences p13057, FrcCore{J6}, FrcMathlib{J6} Epi.derangements_wall_zmod, Epi.half_wall_second_order, FRC.Epi.terminal13, FRC.Epi.invariants_13_1093"
+   "text": "Two constants, two walls: both attach their full-resolution shell content to sparse-prime problems (Kurepa non-vanishing for $e$, a prescribed Fermat quotient of Wieferich type for $\\pi$); for each shell the bounded observer holds an exact finite certificate and holds no certificate uniform in $\\p$ — per-instance decidability without a uniform bound, the characteristic shape of statements at the wall; Kurepa's hypothesis is not thereby decided; the persistence shells are counted on stated ranges (G4), and no count of them beyond a stated range is a predicate of the paper. \\Ssec:consequences p13057, FrcCore{J6}, FrcMathlib{J6} Epi.derangements_wall_zmod, Epi.half_wall_second_order, FRC.Epi.terminal13, FRC.Epi.invariants_13_1093"
   },
   {
    "paper": "13-epi",
@@ -66771,8 +66772,8 @@
    "tag": "Ω",
    "name": null,
    "lean_name": null,
-   "statement": "Kurepa's certificate over the totality: the count of shells on which the left factorial vanishes, Kurepa's hypothesis its vanishing. Each shell decides its own case within its window; the count over all shells is a count above every shell, in no embedded reader's window: $\\Om$-hard, decided on a hosted Carrier by its host.",
-   "source": "Thm.~\\ref{thm:wall-e}, \\S\\ref{sec:consequences}\\newline \\pywit{epi}{p13061}{Z1}; rests on F2, F8, 00:A5, 00:B8, 00:Z3",
+   "statement": "Kurepa's certificate over the totality: the count of shells on which the left factorial vanishes, Kurepa's hypothesis its vanishing. Each shell decides its own case within its window. The count over all shells lies in no embedded reader's window: $\\Om$-hard as a tally, host-decided on a hosted Carrier. Its value zero is derived in 24:G2.",
+   "source": "Thm.~\\ref{thm:wall-e}, \\S\\ref{sec:consequences}\\newline \\pywit{epi}{p13061}{Z1}; rests on F2, F8, 00:A5, 00:B8, 00:Z3; 24:G2",
    "page": "13-epi/index.html#Z1",
    "witness": {
     "py": {
@@ -66789,9 +66790,10 @@
     "p00166",
     "p00197",
     "p13028",
-    "p13066"
+    "p13066",
+    "p24041"
    ],
-   "text": "Kurepa's certificate over the totality: the count of shells on which the left factorial vanishes, Kurepa's hypothesis its vanishing. Each shell decides its own case within its window; the count over all shells is a count above every shell, in no embedded reader's window: $\\Om$-hard, decided on a hosted Carrier by its host. Thm. thm:wall-e, \\Ssec:consequences p13061; rests on F2, F8, 00:A5, 00:B8, 00:Z3"
+   "text": "Kurepa's certificate over the totality: the count of shells on which the left factorial vanishes, Kurepa's hypothesis its vanishing. Each shell decides its own case within its window. The count over all shells lies in no embedded reader's window: $\\Om$-hard as a tally, host-decided on a hosted Carrier. Its value zero is derived in 24:G2. Thm. thm:wall-e, \\Ssec:consequences p13061; rests on F2, F8, 00:A5, 00:B8, 00:Z3; 24:G2"
   },
   {
    "paper": "13-epi",

@@ -9,7 +9,7 @@ import epi as dcommon
 
 PKG = "13-epi"; NB = f"frc-{PKG}.ipynb"; PAPER = "13"
 LEDGER_URL = f"https://finitering.space/{PKG}/"; APPENDIX = "A"          # the paper's ledger page and the appendix that carries the ledger
-CITE = "Akhtman, Preprints 2026"; DOI = "https://doi.org/10.20944/preprints202607.1141.v1"                       # the heading's citation, linked to the article
+CITE = "Akhtman, Mathematics 14(23), 4524 (2026)"; DOI = "https://doi.org/10.3390/math14234524"                       # the heading's citation, linked to the article
 SCRIPT = "epi.py"; SCRIPTS = f"[`{SCRIPT}`](https://finitering.space/py/epi.html)"; RUNTIME = "≈ 60 s; the C pass of block kur is the slow part"      # the one script, linked to its source page
 LEDGER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", PKG, f"{PKG}-ledger.json")
 cells = []
@@ -45,7 +45,7 @@ for r in witnessed:
 md("""## Summary
 
 The cells above are the paper's python-witnessed predicates; the whole script, family by family, is `python3 epi.py`
-(47 family checks, 861 exact micro-checks, `results.json`), `python3 -m frc_13_epi` once installed.""", "summary")
+(47 family checks, 862 exact micro-checks, `results.json`), `python3 -m frc_13_epi` once installed.""", "summary")
 code(f"""{INSTALL}
 from frc_13_epi import verify_all
 assert verify_all(), "a family check failed"

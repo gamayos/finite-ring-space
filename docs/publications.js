@@ -499,6 +499,32 @@ const PUBLICATIONS = [
     ]
   },
   {
+    "key": "24-kurepa",
+    "n": 24,
+    "title": "Kurepa's Hypothesis and the Limit of Arithmetic Coherence",
+    "status": {
+      "kind": "preprint"
+    },
+    "doi": "https://www.alphaxiv.org/abs/2612.kurepa-hypothesis-arithmetic-coherence",
+    "doiLabel": "2612.kurepa-hypothesis-arithmetic-coherence",
+    "ledger": "24-kurepa/index.html",
+    "schema": true,
+    "links": [
+      {
+        "href": "https://colab.research.google.com/github/gamayos/finite-ring-space/blob/main/frc/ledgers/p24_kurepa.ipynb",
+        "label": "python",
+        "count": 44,
+        "title": "44 predicates checked, all passing: the notebook p24_kurepa.ipynb on Google Colab, one cell per predicate"
+      },
+      {
+        "href": "https://live.lean-lang.org/#project=lean-v4.34.0&url=https://finitering.space/lean/web/core/Kurepa.lean",
+        "label": "lean",
+        "count": 40,
+        "title": "40 predicates proved in the core (no axioms): the core module Kurepa as one executable file (plain Lean, no Mathlib) in Lean Live"
+      }
+    ]
+  },
+  {
     "key": "25-göd",
     "n": 25,
     "title": "Incompleteness Without Infinity",
@@ -867,4 +893,4 @@ const PUBLICATIONS = [
   }
 ];
 
-const GENERATED = "14 December 2026";
+const GENERATED = "15 December 2026";

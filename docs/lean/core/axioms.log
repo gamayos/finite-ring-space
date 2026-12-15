@@ -6270,11 +6270,11 @@
 'FRC.Epi.ofNat_add_self' does not depend on any axioms
 'FRC.Epi.orientation_transport_rule' does not depend on any axioms
 'FRC.Epi.coincidence_forces_typing' does not depend on any axioms
-'FRC.Epi.horizon_determination_readout' does not depend on any axioms
+'FRC.Epi.plateau_thresholds_readout' does not depend on any axioms
 'FRC.Epi.feasibility_selection' does not depend on any axioms
 'FRC.Epi.arcsin_chain' does not depend on any axioms
 'FRC.Epi.feasibility_hierarchy' does not depend on any axioms
-'FRC.Epi.wall_identity_terminal_residue' does not depend on any axioms
+'FRC.Epi.wall_identity_invariant_e' does not depend on any axioms
 'FRC.Epi.antiperiodicity' does not depend on any axioms
 'FRC.Epi.series_duals_wall' does not depend on any axioms
 'FRC.Epi.blind_scale_statistics' does not depend on any axioms
@@ -6285,7 +6285,7 @@
 'FRC.Epi.first_order_wall_vanishing' does not depend on any axioms
 'FRC.Epi.second_third_order_arcsin_wall' does not depend on any axioms
 'FRC.Epi.shell_13_picture_pi' does not depend on any axioms
-'FRC.Epi.exact_angular_carrier_pi' does not depend on any axioms
+'FRC.Epi.exact_angular_counterpart_pi' does not depend on any axioms
 'FRC.Epi.exact_calibration_impossible' does not depend on any axioms
 'FRC.Epi.calibrated_shells_fixed_precision' does not depend on any axioms
 'FRC.Epi.emergence_classical_e' does not depend on any axioms

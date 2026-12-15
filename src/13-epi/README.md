@@ -1,7 +1,7 @@
 # 13-epi validation package
 
 Validation package of *Finite Field Realisation of the Classical Constants π and e* (Akhtman, 2026), `13-epi` of the
-FRC corpus. One script, `epi.py` (since 24 September 2026; the registry and the six suites merged, the two C passes beside it), seven blocks, 47 family checks over 861 exact micro-checks, driven by `frc-13-epi.ipynb` (Google Colab: one cell per ledger predicate, any cell on its own, or
+FRC corpus. One script, `epi.py` (since 24 September 2026; the registry and the six suites merged, the two C passes beside it), seven blocks, 47 family checks over 862 exact micro-checks, driven by `frc-13-epi.ipynb` (Google Colab: one cell per ledger predicate, any cell on its own, or
 *Runtime → Run all*, ≈ 60 s) or run whole. Integers, residues and exact rationals throughout: the external
 targets e and π enter only as certified rational brackets of the paper's own chains (the subfactorial chain, the
 Machin chain), and the binary64 constants only as the objects of study of the readout theorems, compared exactly

@@ -6283,11 +6283,11 @@ import FrcBridge.Subject
 #print axioms FRC.Epi.ofNat_add_self
 #print axioms FRC.Epi.orientation_transport_rule
 #print axioms FRC.Epi.coincidence_forces_typing
-#print axioms FRC.Epi.horizon_determination_readout
+#print axioms FRC.Epi.plateau_thresholds_readout
 #print axioms FRC.Epi.feasibility_selection
 #print axioms FRC.Epi.arcsin_chain
 #print axioms FRC.Epi.feasibility_hierarchy
-#print axioms FRC.Epi.wall_identity_terminal_residue
+#print axioms FRC.Epi.wall_identity_invariant_e
 #print axioms FRC.Epi.antiperiodicity
 #print axioms FRC.Epi.series_duals_wall
 #print axioms FRC.Epi.blind_scale_statistics
@@ -6298,7 +6298,7 @@ import FrcBridge.Subject
 #print axioms FRC.Epi.first_order_wall_vanishing
 #print axioms FRC.Epi.second_third_order_arcsin_wall
 #print axioms FRC.Epi.shell_13_picture_pi
-#print axioms FRC.Epi.exact_angular_carrier_pi
+#print axioms FRC.Epi.exact_angular_counterpart_pi
 #print axioms FRC.Epi.exact_calibration_impossible
 #print axioms FRC.Epi.calibrated_shells_fixed_precision
 #print axioms FRC.Epi.emergence_classical_e

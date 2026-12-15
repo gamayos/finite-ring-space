@@ -648,14 +648,14 @@ import FrcMathlib
 #print axioms FRC.Epi.joint_return_tally_pairs
 #print axioms FRC.Epi.tail_form
 #print axioms FRC.Epi.superexponential_enclosure
-#print axioms FRC.Epi.horizon_determination_readout
+#print axioms FRC.Epi.plateau_thresholds_readout
 #print axioms FRC.Epi.feasibility_selection
 #print axioms FRC.Epi.two_sided_monotone_enclosure
 #print axioms FRC.Epi.arcsin_chain
-#print axioms FRC.Epi.horizon_determination_pi
+#print axioms FRC.Epi.plateau_thresholds_pi
 #print axioms FRC.Epi.feasibility_hierarchy
 #print axioms FRC.Epi.wilson_reflection_identity
-#print axioms FRC.Epi.wall_identity_terminal_residue
+#print axioms FRC.Epi.wall_identity_invariant_e
 #print axioms FRC.Epi.antiperiodicity
 #print axioms FRC.Epi.series_duals_wall
 #print axioms FRC.Epi.fixed_shell_tower_e

@@ -1,6 +1,6 @@
 """
-epi.py — the validation package of "Finite Field Realisation of the Classical Constants π and e" (Akhtman, 2026; Preprints
-doi 10.20944/preprints202607.1141.v1), the paper 13-epi of the FRC corpus (finite-ring-space/src/13-epi); one script since
+epi.py — the validation package of "Finite Field Realisation of the Classical Constants π and e" (Akhtman, 2026; Mathematics
+14(23), 4524, doi 10.3390/math14234524), the paper 13-epi of the FRC corpus (finite-ring-space/src/13-epi); one script since
 24 September 2026 (the registry epicommon.py and the six suites validate_e, validate_pi, validate_pi2, validate_towers,
 kurepa_wall, frame_invariants merged; the two C passes stay beside it as kurepa_wall.c and frame_invariants.c, compiled on the
 fly — a pure-python pass to a smaller bound runs without a compiler).
