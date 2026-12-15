@@ -1,9 +1,9 @@
 {
- "paper": "24-kurepa",
+ "paper": "24-kur",
  "tree": "24-kurepa-20261207",
  "title": "Kurepa's Hypothesis and the Limit of Arithmetic Coherence",
- "doi": null,
- "generated": "14 December 2026",
+ "doi": "https://www.alphaxiv.org/abs/2612.kurepa-hypothesis-arithmetic-coherence",
+ "generated": "15 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -35,18 +35,10 @@
     },
     {
      "label": "A6",
-     "predicate": "The master rows 00:A3 (completeness: no outside, no host, no proper closed substructure), 00:A8 (a structure complete in its registration is the thing that it describes) and 00:A10 (completeness is primality). The master row 00:B8: every Subject has $\\p^2<\\Om$, so no window reaches $\\Om^{1/4}$.",
+     "predicate": "Completeness as the cited Definition~1 states it: one complete totality, with no proper substrate beneath the prime field of a frame (its form here: B9). The realisation doctrine (the cited Appendix~A): consequences defend a statement of what a physical term denotes, and a falsifier refutes it. The statement on ideals: completeness is primality. The window: every Subject has $\\p^2<\\Om$.",
      "tag": "I",
-     "source": "\\cite{frcledger2026,akhtman2026finitism}",
+     "source": "\\cite[Definitions~1 and~2, Appendix~A]{akhtman2026dimensions}",
      "key": "p24004",
-     "name": null
-    },
-    {
-     "label": "A7",
-     "predicate": "The successor of a count closes by return (00:A5). Two cycles fuse exactly when they are coprime (00:F6).",
-     "tag": "I",
-     "source": "\\cite{frcledger2026}",
-     "key": "p24005",
      "name": null
     },
     {
@@ -59,26 +51,18 @@
     },
     {
      "label": "A9",
-     "predicate": "The admissibility predicate of the framework. A Carrier of $\\Om=4\\dS+1$ states is admissible when $\\Om$ is prime, $\\dS$ is even (00:C8, 00:B14) and $\\dS\\equiv1\\pmod3$ (00:B5). So $\\Om\\equiv17\\pmod{24}$. A Subject of $\\p=4\\kap+1$ states is admissible when $\\p$ is prime and $\\kap>1$, and it is a Subject of the Carrier when $\\p^2<\\Om$. The framed shell $\\Fp(\\chron;0,1,\\gen)$, with half-period $\\PI=2\\kap$ and quarter-turn $\\im=\\gen^{-\\kap}$.",
+     "predicate": "The physical Carrier has an even capacity $\\dS$ with $\\dS\\equiv1\\pmod3$, so $\\Om=4\\dS+1\\equiv17\\pmod{24}$, and $\\Om$ is a prime cardinality. A Subject has $\\p=4\\kap+1$ states, with $\\p$ prime and $\\p^2<\\Om$. The framed shell $\\Fp$ with primitive root $\\gen$, half-period $\\PI=2\\kap$ and quarter-turn $\\im=\\gen^{-\\kap}$.",
      "tag": "I",
-     "source": "\\cite[Definitions~1 and~2]{akhtman2026dimensions}\\newline \\cite{frcledger2026,akhtman2025algebra}",
+     "source": "\\cite[Definitions~1 and~2]{akhtman2026dimensions}\\newline \\cite{akhtman2025algebra}",
      "key": "p24075",
      "name": null
     },
     {
      "label": "A10",
-     "predicate": "The count of the totality (00:A7). The framework takes the entropy A8 as a capacity that fixes a count: the physical universe has $\\Om=4\\dS+1$ states. The count is the framework's own, and the cited literature does not state it. A8 with A10 is the entropy bound: no physical structure has more than $\\Om$ states.",
+     "predicate": "The count of the totality. The framework takes the entropy A8 as a capacity that fixes a count: the physical universe has $\\Om=4\\dS+1$ states. The count is the framework's own, and the cited literature does not state it. A8 with A10 is the entropy bound: no physical structure has more than $\\Om$ states.",
      "tag": "I",
-     "source": "\\cite{frcledger2026}",
+     "source": "\\cite[Definition~1]{akhtman2026dimensions}",
      "key": "p24051",
-     "name": null
-    },
-    {
-     "label": "A11",
-     "predicate": "The 100 prisoners problem on $n$ states, $n$ even. Independent players who choose $n/2$ states uniformly at random all win with chance $2^{-n}$. Players who follow the law all win exactly on the laws with no cycle longer than $n/2$, the share $1-\\sum_{n/2<m\\le n}1/m$. No way of playing wins with a larger chance than this share on a law drawn uniformly.",
-     "tag": "I",
-     "source": "Prop.~\\ref{prop:prisoners}\\newline \\cite{gal2003cell,curtin2006locker}",
-     "key": "p24084",
      "name": null
     }
    ]
@@ -89,7 +73,7 @@
    "rows": [
     {
      "label": "B1",
-     "predicate": "A system of $N$ states with its successor; a law is a permutation of the states; the parts are the systems of $k<N$ states; $\\Ku N=\\sum_{k<N}k!$ is the number of laws of all the parts together.",
+     "predicate": "A system of $N$ states with its successor, which closes by return: it returns every state to itself after $N$ steps, not sooner; a count of $s$ is the cycle $C_s$; a law is a permutation of the states; the parts are the systems of $k<N$ states; $\\Ku N=\\sum_{k<N}k!$ is the number of laws of all the parts together.",
      "tag": "D",
      "source": "Def.~\\ref{def:system}\\newline \\leanwit{FrcCore}{p24008}{B1} \\lean{FRC.Kurepa.laws\\_exact, FRC.Kurepa.K\\_counts\\_laws}",
      "key": "p24008",
@@ -105,7 +89,7 @@
     },
     {
      "label": "B3",
-     "predicate": "The walk with step $s$ on a system of $N$ states is the law $x\\mapsto x+s$. One part generates the steps $k!$, $k<N$. The parts together generate the step $\\Ku N/2$, a residue modulo $N$: their laws counted in pairs, the pairs of the relational cycle $C_{\\Ku N}$ (00:A5). The count in pairs is declared. C9 gives the walks as return maps.",
+     "predicate": "The walk with step $s$ on a system of $N$ states is the law $x\\mapsto x+s$. One part generates the steps $k!$, $k<N$. The parts together generate the step $\\Ku N/2$, a residue modulo $N$: their laws counted in pairs, the pairs of the relational cycle $C_{\\Ku N}$ (B1). The count in pairs is declared. C9 gives the walks as return maps.",
      "tag": "D",
      "source": "Def.~\\ref{def:walk}",
      "key": "p24010",
@@ -121,7 +105,7 @@
     },
     {
      "label": "B5",
-     "predicate": "Prime residue: for a Subject of $\\p$ states, a residue $n\\ge2$ of its window, $n^2<\\p$, that is no product of two residues of the window greater than $1$ (00:B21). Not the prime residue classes of the standard usage, which are the units. Every prime residue is below $\\Om^{1/4}$ (A6).",
+     "predicate": "Prime residue: for a Subject of $\\p$ states, a residue $n\\ge2$ of its window, $n^2<\\p$, that is no product of two residues of the window greater than $1$. Not the prime residue classes of the standard usage, which are the units. Every prime residue is below $\\Om^{1/4}$ (A6).",
      "tag": "D",
      "source": "Section~\\ref{sec:systems}",
      "key": "p24063",
@@ -129,7 +113,7 @@
     },
     {
      "label": "B6",
-     "predicate": "Prime cardinality: a system of $N\\ge2$ states has prime cardinality when the residues of its counting cycle form a field (00:A15). It is a characteristic of the system and no residue of the system's own frame. Coherence (B4) is prime cardinality with Kurepa's statement.",
+     "predicate": "Prime cardinality: a system of $N\\ge2$ states has prime cardinality when the residues of its counting cycle form a field. It is a characteristic of the system and no residue of the system's own frame. Coherence (B4) is prime cardinality with Kurepa's statement.",
      "tag": "D",
      "source": "Section~\\ref{sec:systems}",
      "key": "p24064",
@@ -137,7 +121,7 @@
     },
     {
      "label": "B7",
-     "predicate": "Closed substructure on the walks: on the totality and on each of its parts of $m\\ge2$ states, a cycle of the walk with step $\\Ku m/2$ shorter than its system is a proper closed substructure in the sense of 00:A3. A naming (00:A8). Falsifier, with 00:A3: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$ (P1).",
+     "predicate": "Closed substructure on the walks: on the totality and on each of its parts of $m\\ge2$ states, a cycle of the walk with step $\\Ku m/2$ shorter than its system is a proper closed substructure in the sense of B9. A naming (A6). Falsifier, with B9: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$ (P1).",
      "tag": "D",
      "source": "Def.~\\ref{def:closed}",
      "key": "p24069",
@@ -145,10 +129,18 @@
     },
     {
      "label": "B8",
-     "predicate": "The reading of the classical extrapolation: a coherent cardinality of classical arithmetic is taken as the cardinality of a structure, so the entropy bound A8, A10 applies to it, also above $\\Om$. A naming (00:A8), the paper's own, and no consequence of 00:A8. Falsifier: Kurepa's statement at the next prime above $\\Om$, in particular a proof of Kurepa's hypothesis.",
+     "predicate": "The reading of the classical extrapolation: a coherent cardinality of classical arithmetic is taken as the cardinality of a structure, so the entropy bound A8, A10 applies to it, also above $\\Om$. A naming (A6), the paper's own, and no consequence of A6. Falsifier: Kurepa's statement at the next prime above $\\Om$, in particular a proof of Kurepa's hypothesis.",
      "tag": "D",
      "source": "Def.~\\ref{def:reading}",
      "key": "p24072",
+     "name": null
+    },
+    {
+     "label": "B9",
+     "predicate": "Completeness, the paper's form: the complete totality of A6 has no outside and no proper closed substructure. The paper's own form of the cited Definition~1. Falsifier, with B7: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$ (P1).",
+     "tag": "D",
+     "source": "Section~\\ref{sec:totality}\\newline \\cite[Definition~1]{akhtman2026dimensions}",
+     "key": "p24088",
      "name": null
     }
    ]
@@ -201,7 +193,7 @@
      "label": "C6",
      "predicate": "The walks. On odd $N\\ge3$: every walk generated by one part is a single cycle exactly when $N$ is prime; the walk generated by all the parts is a single cycle exactly when $\\gcd(N,\\Ku N)=1$; a proper subgroup exists exactly when a walk of one part splits. Rests on C1.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:walks}\\newline 00:A14 \\cite{frcledger2026}\\newline \\pywit{kurepa}{p24017}{C6}, \\leanwit{FrcCore}{p24017}{C6} \\lean{FRC.Kurepa.prime\\_iff\\_single\\_cycles, FRC.Kurepa.prime\\_walk\\_single\\_cycle, FRC.Kurepa.subgroup\\_iff\\_split, FRC.Kurepa.prime\\_iff\\_parts, FRC.Kurepa.prime\\_walk}",
+     "source": "Thm.~\\ref{thm:walks}\\newline \\pywit{kurepa}{p24017}{C6}, \\leanwit{FrcCore}{p24017}{C6} \\lean{FRC.Kurepa.prime\\_iff\\_single\\_cycles, FRC.Kurepa.prime\\_walk\\_single\\_cycle, FRC.Kurepa.subgroup\\_iff\\_split, FRC.Kurepa.prime\\_iff\\_parts, FRC.Kurepa.prime\\_walk}",
      "key": "p24017",
      "name": "statement_as_walks"
     },
@@ -215,7 +207,7 @@
     },
     {
      "label": "C8",
-     "predicate": "Two cycles $C_a$ and $C_b$ that advance together fall into $\\gcd(a,b)$ cycles. Kurepa's statement at $N$ holds exactly when the cycles of the $N!$ and of the $\\Ku N$ laws share only $C_2$. Rests on A7.",
+     "predicate": "Two cycles $C_a$ and $C_b$ that advance together fall into $\\gcd(a,b)$ cycles. Kurepa's statement at $N$ holds exactly when the cycles of the $N!$ and of the $\\Ku N$ laws share only $C_2$. Rests on B1.",
      "tag": "T",
      "source": "Prop.~\\ref{prop:core}\\newline \\pywit{kurepa}{p24019}{C8}, \\leanwit{FrcCore}{p24019}{C8} \\lean{FRC.Kurepa.joint\\_cycles, FRC.Kurepa.kurepa\\_iff\\_common\\_two}",
      "key": "p24019",
@@ -223,7 +215,7 @@
     },
     {
      "label": "C9",
-     "predicate": "The walk with step $s$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\\gcd(N,s)$ cycles. With the laws of B1 counted as cycles (A7), in pairs for all the parts, this gives the walks of B3. Rests on A7, C1, C8.",
+     "predicate": "The walk with step $s\\ge1$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\\gcd(N,s)$ cycles. With the laws of B1 counted as cycles, in pairs for all the parts, this gives the walks of B3. Rests on B1, C1, C8.",
      "tag": "T",
      "source": "Prop.~\\ref{prop:return}\\newline \\pywit{kurepa}{p24061}{C9}, \\leanwit{FrcCore}{p24061}{C9} \\lean{FRC.Kurepa.joint\\_return}",
      "key": "p24061",
@@ -247,7 +239,7 @@
      "label": "D1",
      "predicate": "$\\Ku\\ell\\equiv\\Dn{\\ell-1}\\pmod\\ell$, the number of laws whose only fixed state is the origin, proved here from the alternating sum.",
      "tag": "T",
-     "source": "Prop.~\\ref{prop:counts} (i)\\newline \\cite{ivic1995kurepa,kellner2004kurepa}; 13:F2 \\cite{akhtman2026epi}\\newline \\pywit{kurepa}{p24020}{D1}, \\leanwit{FrcCore}{p24020}{D1} \\lean{FRC.Kurepa.left\\_factorial\\_is\\_derangement, FRC.Kurepa.count\\_der, FRC.Kurepa.count\\_only\\_last, FRC.Kurepa.count\\_only\\_at, FRC.Kurepa.count\\_only\\_origin, FRC.Kurepa.left\\_factorial\\_counts\\_origin}",
+     "source": "Prop.~\\ref{prop:counts} (i)\\newline \\cite{ivic1995kurepa,kellner2004kurepa,akhtman2026epi}\\newline \\pywit{kurepa}{p24020}{D1}, \\leanwit{FrcCore}{p24020}{D1} \\lean{FRC.Kurepa.left\\_factorial\\_is\\_derangement, FRC.Kurepa.count\\_der, FRC.Kurepa.count\\_only\\_last, FRC.Kurepa.count\\_only\\_at, FRC.Kurepa.count\\_only\\_origin, FRC.Kurepa.left\\_factorial\\_counts\\_origin}",
      "key": "p24020",
      "name": "left_factorial_counts_one_fixed"
     },
@@ -261,7 +253,7 @@
     },
     {
      "label": "D3",
-     "predicate": "$(\\ell-2)!\\equiv1$, so $\\Ku\\ell\\equiv1+T_\\ell\\pmod\\ell$, with $T_\\ell$ the number of laws of D1 with a cycle shorter than $\\ell-1$. Rests on D8.",
+     "predicate": "$(\\ell-2)!\\equiv1$, so $\\Ku\\ell\\equiv1+T_\\ell\\pmod\\ell$, with $T_\\ell$ the number of laws of D1 whose other $\\ell-1$ states form more than one cycle. Rests on D1, D8.",
      "tag": "T",
      "source": "Prop.~\\ref{prop:counts} (iii)\\newline \\cite[(2.2)]{andrejic2016searching}\\newline \\pywit{kurepa}{p24022}{D3}, \\leanwit{FrcCore}{p24022}{D3} \\lean{FRC.Kurepa.factorial\\_sub\\_two, FRC.Kurepa.count\\_single, FRC.Kurepa.left\\_factorial\\_shorter\\_cycles}",
      "key": "p24022",
@@ -285,9 +277,9 @@
     },
     {
      "label": "D6",
-     "predicate": "$\\Dn{n+\\ell}\\equiv-\\Dn n\\pmod\\ell$: the residues of the counts have the period $2\\ell$, and $\\Ku\\ell$ is the residue one index before a multiple of $\\ell$.",
+     "predicate": "$\\Dn{n+\\ell}\\equiv-\\Dn n\\pmod\\ell$: the residues of the counts have the period $2\\ell$, and $\\Ku\\ell$ is their residue at the index $\\ell-1$ (D1).",
      "tag": "T",
-     "source": "Prop.~\\ref{prop:counts} (vi)\\newline \\cite[Cor.~3.2]{sun2013congruences}; 13:F3 \\cite{akhtman2026epi}\\newline \\pywit{kurepa}{p24025}{D6}, \\leanwit{FrcCore}{p24025}{D6} \\lean{FRC.Kurepa.derangement\\_antiperiodic}",
+     "source": "Prop.~\\ref{prop:counts} (vi)\\newline \\cite[Cor.~3.2]{sun2013congruences}, \\cite{akhtman2026epi}\\newline \\pywit{kurepa}{p24025}{D6}, \\leanwit{FrcCore}{p24025}{D6} \\lean{FRC.Kurepa.derangement\\_antiperiodic}",
      "key": "p24025",
      "name": "antiperiodic_counts"
     },
@@ -301,7 +293,7 @@
     },
     {
      "label": "D8",
-     "predicate": "Wilson's theorem $(\\ell-1)!\\equiv-1$ and its reflection $k!\\,(\\ell-1-k)!\\equiv(-1)^{k+1}$ on an odd prime $\\ell$, from Fermat's theorem and the bound on the roots of a polynomial. Agrees with 13:F1 \\cite{akhtman2026epi}.",
+     "predicate": "Wilson's theorem $(\\ell-1)!\\equiv-1$ and its reflection $k!\\,(\\ell-1-k)!\\equiv(-1)^{k+1}$ on an odd prime $\\ell$, from Fermat's theorem and the bound on the roots of a polynomial. Agrees with \\cite{akhtman2026epi}.",
      "tag": "T",
      "source": "Lem.~\\ref{lem:wilson}\\newline \\cite[(2.1)]{kellner2004kurepa}\\newline \\pywit{kurepa}{p24027}{D8}, \\leanwit{FrcCore}{p24027}{D8} \\lean{FRC.Kurepa.wilson, FRC.Kurepa.wilson\\_reflection}",
      "key": "p24027",
@@ -438,6 +430,14 @@
      "source": "Thm.~\\ref{thm:bounded}, Table~\\ref{tab:bounded}\\newline \\pywit{kurepa}{p24082}{F6}",
      "key": "p24082",
      "name": null
+    },
+    {
+     "label": "F7",
+     "predicate": "The bounds on the coefficients: a pair has $132$ coefficients in the classes $3$ and $7$ and $182$ in the classes $1$ and $5$. With every coefficient of absolute value at most $77042$, $97436$, $2644$ and $553$ in the classes $3$, $7$, $1$ and $5$, its squared norm lies below the squared bound of Table~\\ref{tab:bounded}. Rests on F6.",
+     "tag": "N",
+     "source": "Cor.~\\ref{cor:coefficients}\\newline \\pywit{kurepa}{p24086}{F7}",
+     "key": "p24086",
+     "name": null
     }
    ]
   },
@@ -447,7 +447,7 @@
    "rows": [
     {
      "label": "G2",
-     "predicate": "Under A6, A8, A10, B4, B7: (1) the totality is coherent; (2) no structure has more than $\\Om$ states (G9); (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\\lst$ exists, and $\\Om$ is the largest prime cardinality below it. Rests on C4--C7, C10, G9.",
+     "predicate": "Under A6, A8, A10, B4, B7, B9: (1) the totality is coherent; (2) no structure has more than $\\Om$ states (G9); (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\\lst$ exists, and $\\Om$ is the largest prime cardinality below it. Rests on C4--C6, C10, G9.",
      "tag": "T",
      "source": "Thm.~\\ref{thm:largest}\\newline \\pywit{kurepa}{p24041}{G2}, \\leanwit{FrcCore}{p24041}{G2} \\lean{FRC.Kurepa.largest\\_coherent, FRC.Kurepa.prime\\_above}",
      "key": "p24041",
@@ -455,15 +455,15 @@
     },
     {
      "label": "G3",
-     "predicate": "Under the same rows $\\Om\\nmid\\Ku\\Om$, and in classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\\Om$. Rests on G2.",
+     "predicate": "Under the same rows $\\Om\\nmid\\Ku\\Om$, and with B8, in classical arithmetic, extrapolated beyond the totality, an odd prime cardinality $q$ is $\\Om$ exactly when Kurepa's statement holds at $q$ and the least prime $r>q$ divides $\\Ku r$. At most one $q$ satisfies this condition. Rests on G2, C4.",
      "tag": "T",
-     "source": "Cor.~\\ref{cor:fails}\\newline \\pywit{kurepa}{p24042}{G3}, \\leanwit{FrcCore}{p24042}{G3} \\lean{FRC.Kurepa.kurepa\\_fails}",
+     "source": "Cor.~\\ref{cor:fails}\\newline \\pywit{kurepa}{p24042}{G3}, \\leanwit{FrcCore}{p24042}{G3} \\lean{FRC.Kurepa.coherent\\_not\\_dvd, FRC.Kurepa.passes\\_iff\\_eq, FRC.Kurepa.passes\\_unique}",
      "key": "p24042",
      "name": "first_failure_above"
     },
     {
      "label": "G4",
-     "predicate": "The laboratory shells: the Subjects $13$, $173$, $1549$ and the Carriers $233$, $30089$, $2408561$, each prime by trial division. Table~\\ref{tab:lab} gives their residues; $\\Ku\\ell\\neq0$ on each, and on the first prime above each Carrier, is an instance of A2. On each Subject the sentences of G5 for $\\ell\\ge3$ with $\\ell^2<\\p$ hold in its frame. The values are host-decided.",
+     "predicate": "The laboratory Subjects $13$, $173$, $1549$, each prime by trial division. Table~\\ref{tab:lab} gives their residues; $\\Ku\\ell\\neq0$ on each is an instance of A2. On each Subject the sentences of G5 for $\\ell\\ge3$ with $\\ell^2<\\p$ hold in its frame.",
      "tag": "N",
      "source": "Table~\\ref{tab:lab}\\newline \\pywit{kurepa}{p24043}{G4}",
      "key": "p24043",
@@ -473,13 +473,13 @@
      "label": "G5",
      "predicate": "For $\\ell\\ge2$ the condition $\\ell\\nmid\\Ku\\ell$ is a bounded sentence with every term below $\\ell^2$. In every arithmetic frame of $N\\ge\\ell^2$ states the sentence holds exactly when $\\ell\\nmid\\Ku\\ell$. In a frame of $N<\\ell$ states it is false whatever $\\Ku\\ell$ is: a frame holds the sentence of no cardinality above itself.",
      "tag": "T",
-     "source": "Prop.~\\ref{prop:frame}\\newline \\cite{akhtman2026finitism}\\newline \\pywit{kurepa}{p24044}{G5}, \\leanwit{FrcCore}{p24044}{G5} \\lean{FRC.Kurepa.sentence\\_frame, FRC.Kurepa.window\\_frame, FRC.Kurepa.window\\_kurepa, FRC.Kurepa.frame\\_two, FRC.Kurepa.sentence\\_beyond\\_frame}",
+     "source": "Prop.~\\ref{prop:frame}\\newline \\pywit{kurepa}{p24044}{G5}, \\leanwit{FrcCore}{p24044}{G5} \\lean{FRC.Kurepa.sentence\\_frame, FRC.Kurepa.window\\_frame, FRC.Kurepa.window\\_kurepa, FRC.Kurepa.frame\\_two, FRC.Kurepa.sentence\\_beyond\\_frame}",
      "key": "p24044",
      "name": "statement_in_frame"
     },
     {
      "label": "G6",
-     "predicate": "Under B7, the systems of $2\\le m\\le\\Om$ states contain no closed substructure exactly when Kurepa's statement holds at $\\Om$. In classical arithmetic, a statement at every admissible Carrier (A9) that implies Kurepa's statement there implies Kurepa's hypothesis. Under B8 and the entropy bound none does. Without the part of no states, three states contain one. Rests on G2, C4, C5, A9.",
+     "predicate": "Under B7, the systems of $2\\le m\\le\\Om$ states contain no closed substructure exactly when Kurepa's statement holds at $\\Om$. In classical arithmetic, a statement at every prime $q\\equiv17\\pmod{24}$ (A9) that implies Kurepa's statement there implies Kurepa's hypothesis. Under B8 and the entropy bound none does. Without the part of no states, three states contain one. Rests on G2, C4, C5, A9.",
      "tag": "T",
      "source": "Prop.~\\ref{prop:status}\\newline \\cite[Chapter~7]{apostol1976introduction}\\newline \\pywit{kurepa}{p24077}{G6}, \\leanwit{FrcCore}{p24077}{G6} \\lean{FRC.Kurepa.every\\_member\\_gives\\_hypothesis, FRC.Kurepa.not\\_every\\_member, FRC.Kurepa.not\\_every\\_prime}",
      "key": "p24077",
@@ -487,15 +487,15 @@
     },
     {
      "label": "G7",
-     "predicate": "For $n\\ge1$ and $N>n^2$ the bounded sentence ``$n$ is prime'' holds in the arithmetic frame of $N$ states exactly when a system of $n$ states has prime cardinality. A residue of a Subject's window is a prime residue exactly when it is a prime cardinality (00:A16). Rests on B5, B6, 00:A10.",
+     "predicate": "For $n\\ge1$ and $N>n^2$ the bounded sentence ``$n$ is prime'' holds in the arithmetic frame of $N$ states exactly when a system of $n$ states has prime cardinality. A residue of a Subject's window is a prime residue exactly when it is a prime cardinality. Rests on B5, B6, A6.",
      "tag": "T",
-     "source": "Prop.~\\ref{prop:residue}\\newline \\cite{akhtman2026finitism}\\newline \\pywit{kurepa}{p24065}{G7}, \\leanwit{FrcCore}{p24065}{G7} \\lean{FRC.Kurepa.prime\\_frame}",
+     "source": "Prop.~\\ref{prop:residue}\\newline \\pywit{kurepa}{p24065}{G7}, \\leanwit{FrcCore}{p24065}{G7} \\lean{FRC.Kurepa.prime\\_frame}",
      "key": "p24065",
      "name": "prime_residue_is_prime_cardinality"
     },
     {
      "label": "G8",
-     "predicate": "Under B7 with 00:A3, the sentence of every prime residue $q\\ge3$ of a Subject of $\\p$ states holds in the frame of $\\p$ states: Kurepa's hypothesis holds at every prime residue. Falsifier: a prime residue $q$ with $q\\mid\\Ku q$. Rests on G5, G6, G7.",
+     "predicate": "Under B7 with B9, the sentence of every prime residue $q\\ge3$ of a Subject of $\\p$ states holds in the frame of $\\p$ states: Kurepa's hypothesis holds at every odd prime residue. Falsifier: an odd prime residue $q$ with $q\\mid\\Ku q$. Rests on G5, G6, G7.",
      "tag": "T",
      "source": "Cor.~\\ref{cor:residues}\\newline \\pywit{kurepa}{p24066}{G8}, \\leanwit{FrcCore}{p24066}{G8} \\lean{FRC.Kurepa.residue\\_kurepa}",
      "key": "p24066",
@@ -503,11 +503,19 @@
     },
     {
      "label": "G9",
-     "predicate": "No structure has more than $\\Om$ states: the entropy bound A8, A10, and the totality has no outside (00:A3). A Subject of $\\p$ states registers structures of fewer than $\\sqrt\\p<\\Om^{1/4}$ states. The bound is the measured entropy, no count or registration of a larger structure. With Z2 the totality is the largest coherent structure. Rests on A6, A8, A10.",
+     "predicate": "No structure has more than $\\Om$ states: the entropy bound A8, A10, and the totality has no outside (B9). A Subject of $\\p$ states registers structures of fewer than $\\sqrt\\p<\\Om^{1/4}$ states. The bound is the measured entropy, no count or registration of a larger structure. With Z2 the totality is the largest coherent structure. Rests on A6, A8, A10, B9.",
      "tag": "T",
      "source": "Prop.~\\ref{prop:bound}\\newline \\pywit{kurepa}{p24071}{G9}, \\leanwit{FrcCore}{p24071}{G9} \\lean{FRC.Kurepa.registered\\_below\\_fourth\\_root}",
      "key": "p24071",
      "name": "no_structure_above_totality"
+    },
+    {
+     "label": "G10",
+     "predicate": "The controls: among the odd primes below $20000$ the count $\\Ku\\ell-1$, without the part of no states, vanishes exactly on $3$ and $11$. The count $\\Ku\\ell-2$, without the parts of no state and of one state, vanishes exactly on $31$ and $373$.",
+     "tag": "N",
+     "source": "Table~\\ref{tab:controls}\\newline \\pywit{kurepa}{p24085}{G10}",
+     "key": "p24085",
+     "name": null
     }
    ]
   },
@@ -525,17 +533,17 @@
     },
     {
      "label": "P2",
-     "predicate": "In the classical extrapolation, under B8, the largest prime below the first failure is $17$ modulo $24$. Falsifier: a first failure whose preceding prime lies in another class. Confrontation: none yet, since no failure is known. Rests on G2, A9.",
+     "predicate": "In the classical extrapolation, under B8, the largest prime cardinality below the first failure is $17$ modulo $24$. Falsifier: a first failure whose preceding prime lies in another class. Confrontation: none yet, since no failure is known. Rests on G2, A9.",
      "tag": "T",
-     "source": "Sect.~\\ref{sec:totality}\\newline rests on G2, A9\\newline \\pywit{kurepa}{p24074}{P2}, \\leanwit{FrcCore}{p24074}{P2} \\lean{FRC.Kurepa.largest\\_coherent, FRC.Kurepa.admissible\\_class}",
+     "source": "Sect.~\\ref{sec:totality}\\newline rests on G2, A9\\newline \\pywit{kurepa}{p24074}{P2}, \\leanwit{FrcCore}{p24074}{P2} \\lean{FRC.Kurepa.largest\\_coherent, FRC.Kurepa.carrier\\_class}",
      "key": "p24074",
      "name": "class_of_largest_prime"
     },
     {
      "label": "P3",
-     "predicate": "In classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\\Om$. Falsifier: Kurepa's statement at that prime, in particular a proof of Kurepa's hypothesis, which refutes B8 or the entropy bound A8, A10. Confrontation: the hypothesis is open. Rests on G2, G3.",
+     "predicate": "In classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\\Om$. Falsifier: Kurepa's statement at that prime, in particular a proof of Kurepa's hypothesis, which refutes B8 or the entropy bound A8, A10. Confrontation: the hypothesis is open. Rests on G2.",
      "tag": "T",
-     "source": "Sect.~\\ref{sec:totality}\\newline rests on G2, G3\\newline \\pywit{kurepa}{p24052}{P3}, \\leanwit{FrcCore}{p24052}{P3} \\lean{FRC.Kurepa.largest\\_coherent, FRC.Kurepa.kurepa\\_fails}",
+     "source": "Sect.~\\ref{sec:totality}\\newline rests on G2\\newline \\pywit{kurepa}{p24052}{P3}, \\leanwit{FrcCore}{p24052}{P3} \\lean{FRC.Kurepa.largest\\_coherent, FRC.Kurepa.kurepa\\_fails}",
      "key": "p24052",
      "name": "failure_at_next_prime"
     }
@@ -555,7 +563,7 @@
     },
     {
      "label": "Z2",
-     "predicate": "Kurepa's statement at $\\Om$, which is the coherence of the totality under 00:A3 and B7. A statement that holds on every admissible Carrier and implies it there proves Kurepa's hypothesis (G6). If the hypothesis fails, it is the condition $\\Om<\\lst$, a value of $\\Om$. A Subject's frame of $\\p$ states decides Kurepa's condition at each $\\ell$ with $\\ell^{2}<\\p$ (G5, G8).",
+     "predicate": "Kurepa's statement at $\\Om$, the coherence of the totality under B7 and B9. In classical arithmetic a statement at every prime $q\\equiv17\\pmod{24}$ that implies it there proves Kurepa's hypothesis (G6). If the hypothesis fails, it is the condition $\\Om<\\lst$ on the value of $\\Om$. A Subject's frame of $\\p$ states decides Kurepa's condition at each $\\ell$ with $\\ell^{2}<\\p$ (G5, G8).",
      "tag": "Ω",
      "source": "Sect.~\\ref{sec:totality}",
      "key": "p24070",
@@ -563,7 +571,7 @@
     },
     {
      "label": "Z3",
-     "predicate": "Under B8, $\\Om$ is the largest prime below the first failure $\\lst$ (G3). The sentence holds at one cardinality of classical arithmetic at most (C7). The residue that decides it, $\\Ku q$ at the first prime $q$ above $\\Om$, is a residue of no shell, and no frame of the totality holds its sentence (G5). A laboratory host decides it (G4).",
+     "predicate": "In the classical extrapolation, under B8, $\\Om$ is the largest prime cardinality below the first failure $\\lst$ (G2). This property holds at one cardinality at most (G3). Given Kurepa's statement at $\\Om$, it holds exactly when the first prime $r>\\Om$ divides $\\Ku r$, a count of the classical extrapolation, and no frame of the totality holds the sentence of $r$ (G5).",
      "tag": "Ω",
      "source": "Sect.~\\ref{sec:totality}",
      "key": "p24073",
@@ -581,12 +589,12 @@
   {
    "tag": "D",
    "name": "Definition",
-   "text": "A naming. It has no empirical content of its own, and a naming that a master row tests states its falsifier. A definition row may have a Lean declaration."
+   "text": "A naming. It has no empirical content of its own, and a naming that a statement of the framework tests states its falsifier. A definition row may have a Lean declaration."
   },
   {
    "tag": "T",
    "name": "Theorem",
-   "text": "An exact statement, blind to $\\Om$ and to $\\p$: decided in integer arithmetic on the laboratory shells by the named check and proved for every shell in Lean."
+   "text": "An exact statement, blind to $\\Om$ and to $\\p$: decided in integer arithmetic by the named check on the stated cardinalities, and proved for every shell in Lean."
   },
   {
    "tag": "N",
@@ -596,7 +604,7 @@
   {
    "tag": "Ω",
    "name": "$\\Omega$-hard",
-   "text": "A value decided by the totality, in no embedded reader's window. A closed row."
+   "text": "A value in no embedded reader's window, or a condition on one that no relation certifies from the imports. A closed row."
   }
  ],
  "master": {
@@ -665,7 +673,7 @@
    {
     "name": "FRC.Kurepa.fact_mod",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 36,
+    "line": 38,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -674,7 +682,7 @@
    {
     "name": "FRC.Kurepa.K_mod",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 59,
+    "line": 61,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -685,7 +693,7 @@
    {
     "name": "FRC.Kurepa.K_mod_four",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 113,
+    "line": 115,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -714,7 +722,7 @@
    {
     "name": "FRC.Kurepa.common_cycle",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 78,
+    "line": 80,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -723,7 +731,7 @@
    {
     "name": "FRC.Kurepa.kurepa_mono",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 95,
+    "line": 97,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -732,7 +740,7 @@
    {
     "name": "FRC.Kurepa.failure_inherited",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 99,
+    "line": 101,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -779,7 +787,7 @@
    {
     "name": "FRC.Kurepa.kurepa_iff_systems",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 105,
+    "line": 107,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -788,7 +796,7 @@
    {
     "name": "FRC.Kurepa.kurepa_iff_common",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 89,
+    "line": 91,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -826,7 +834,7 @@
    {
     "name": "FRC.Kurepa.prime_iff_parts",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 123,
+    "line": 125,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -835,7 +843,7 @@
    {
     "name": "FRC.Kurepa.prime_walk",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 138,
+    "line": 140,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1522,16 +1530,16 @@
    {
     "name": "FRC.Kurepa.largest_coherent",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 201,
+    "line": 203,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "**The largest coherent structure (24:G2, 24:P2, 24:P3), the arithmetic step.** A coherent count with no coherent count above it lies below a first failure of Kurepa's statement, and it is the largest prime below that failure. The two hypotheses are statements (1) and (2) of The largest coherent structure (24:G2), read in the classical extrapolation (the reading 24:B8): the totality is coherent (00:A3 and 00:A10, with the naming 24:B7), and no coherent count lies above it (the entropy bound 24:A8, 24:A10, row 24:G9). The conclusion is its statement (4)."
+    "doc": "**The largest coherent structure (24:G2, 24:P2, 24:P3), the arithmetic step.** A coherent count with no coherent count above it lies below a first failure of Kurepa's statement, and it is the largest prime below that failure. The two hypotheses are statements (1) and (2) of The largest coherent structure (24:G2), in the classical extrapolation (the reading 24:B8): the totality is coherent (00:A3 and 00:A10, with the naming 24:B7), and no coherent count lies above it (the entropy bound 24:A8, 24:A10, row 24:G9). The conclusion is its statement (4)."
    },
    {
     "name": "FRC.Kurepa.prime_above",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 186,
+    "line": 188,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1540,13 +1548,31 @@
   ],
   "G3": [
    {
-    "name": "FRC.Kurepa.kurepa_fails",
+    "name": "FRC.Kurepa.coherent_not_dvd",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 227,
+    "line": 281,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "24:G3, 24:P3, the consequence of 24:G2: Under the same two hypotheses Kurepa's statement does not hold on every cardinality."
+    "doc": "24:G3, Corollary 7.5: a coherent count does not divide its own left factorial."
+   },
+   {
+    "name": "FRC.Kurepa.passes_iff_eq",
+    "module": "FrcCore/Theme/Kurepa",
+    "line": 272,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "24:G3, Corollary 7.5: under the two hypotheses of 24:G2 a count satisfies the condition exactly when it is the coherent count `Ω`."
+   },
+   {
+    "name": "FRC.Kurepa.passes_unique",
+    "module": "FrcCore/Theme/Kurepa",
+    "line": 277,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "24:G3, Corollary 7.5: at most one count satisfies the condition."
    }
   ],
   "G5": [
@@ -1600,7 +1626,7 @@
    {
     "name": "FRC.Kurepa.every_member_gives_hypothesis",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 262,
+    "line": 314,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1609,7 +1635,7 @@
    {
     "name": "FRC.Kurepa.not_every_member",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 271,
+    "line": 323,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1618,7 +1644,7 @@
    {
     "name": "FRC.Kurepa.not_every_prime",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 278,
+    "line": 330,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1651,7 +1677,7 @@
    {
     "name": "FRC.Kurepa.registered_below_fourth_root",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 284,
+    "line": 336,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1662,7 +1688,7 @@
    {
     "name": "FRC.Kurepa.statement_below_coherent",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 234,
+    "line": 286,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1673,36 +1699,36 @@
    {
     "name": "FRC.Kurepa.largest_coherent",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 201,
+    "line": 203,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "**The largest coherent structure (24:G2, 24:P2, 24:P3), the arithmetic step.** A coherent count with no coherent count above it lies below a first failure of Kurepa's statement, and it is the largest prime below that failure. The two hypotheses are statements (1) and (2) of The largest coherent structure (24:G2), read in the classical extrapolation (the reading 24:B8): the totality is coherent (00:A3 and 00:A10, with the naming 24:B7), and no coherent count lies above it (the entropy bound 24:A8, 24:A10, row 24:G9). The conclusion is its statement (4)."
+    "doc": "**The largest coherent structure (24:G2, 24:P2, 24:P3), the arithmetic step.** A coherent count with no coherent count above it lies below a first failure of Kurepa's statement, and it is the largest prime below that failure. The two hypotheses are statements (1) and (2) of The largest coherent structure (24:G2), in the classical extrapolation (the reading 24:B8): the totality is coherent (00:A3 and 00:A10, with the naming 24:B7), and no coherent count lies above it (the entropy bound 24:A8, 24:A10, row 24:G9). The conclusion is its statement (4)."
    },
    {
-    "name": "FRC.Kurepa.admissible_class",
+    "name": "FRC.Kurepa.carrier_class",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 242,
+    "line": 294,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "24:P2, the class of an admissible Carrier: for an even capacity `S` with `S ≡ 1 (mod 3)`, the cardinality `4 S + 1` is `17` modulo `24`."
+    "doc": "24:P2, 24:A9, the class of the Carrier: for a count `S`, even, with `S ≡ 1 (mod 3)`, the count `4 S + 1` is `17` modulo `24`; at the capacity of the Carrier this is `Ω ≡ 17 (mod 24)`."
    }
   ],
   "P3": [
    {
     "name": "FRC.Kurepa.largest_coherent",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 201,
+    "line": 203,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "**The largest coherent structure (24:G2, 24:P2, 24:P3), the arithmetic step.** A coherent count with no coherent count above it lies below a first failure of Kurepa's statement, and it is the largest prime below that failure. The two hypotheses are statements (1) and (2) of The largest coherent structure (24:G2), read in the classical extrapolation (the reading 24:B8): the totality is coherent (00:A3 and 00:A10, with the naming 24:B7), and no coherent count lies above it (the entropy bound 24:A8, 24:A10, row 24:G9). The conclusion is its statement (4)."
+    "doc": "**The largest coherent structure (24:G2, 24:P2, 24:P3), the arithmetic step.** A coherent count with no coherent count above it lies below a first failure of Kurepa's statement, and it is the largest prime below that failure. The two hypotheses are statements (1) and (2) of The largest coherent structure (24:G2), in the classical extrapolation (the reading 24:B8): the totality is coherent (00:A3 and 00:A10, with the naming 24:B7), and no coherent count lies above it (the entropy bound 24:A8, 24:A10, row 24:G9). The conclusion is its statement (4)."
    },
    {
     "name": "FRC.Kurepa.kurepa_fails",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 227,
+    "line": 240,
     "axioms": [],
     "tier": 0,
     "ok": true,

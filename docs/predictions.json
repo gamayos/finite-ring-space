@@ -1,5 +1,5 @@
 {
- "generated": "14 December 2026",
+ "generated": "15 December 2026",
  "rows": [
   {
    "id": "00:P1",
@@ -382,6 +382,48 @@
    "restated": [],
    "witnessed": false,
    "page": "22-quantum/index.html"
+  },
+  {
+   "id": "24:P1",
+   "paper": "24-kur",
+   "label": "P1",
+   "key": "p24045",
+   "tag": "T",
+   "lean_name": "statement_up_to_totality",
+   "predicate": "Under the rows of G2, Kurepa's statement holds at every cardinality up to $\\Om$. Falsifier: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$. Confrontation: no failure below $2^{40}$ (A2). Rests on G2.",
+   "source": "Sect.~\\ref{sec:totality}\\newline rests on G2, A2\\newline \\pywit{kurepa}{p24045}{P1}, \\leanwit{FrcCore}{p24045}{P1} \\lean{FRC.Kurepa.statement\\_below\\_coherent}",
+   "master": [],
+   "restated": [],
+   "witnessed": false,
+   "page": "24-kurepa/index.html"
+  },
+  {
+   "id": "24:P2",
+   "paper": "24-kur",
+   "label": "P2",
+   "key": "p24074",
+   "tag": "T",
+   "lean_name": "class_of_largest_prime",
+   "predicate": "In the classical extrapolation, under B8, the largest prime cardinality below the first failure is $17$ modulo $24$. Falsifier: a first failure whose preceding prime lies in another class. Confrontation: none yet, since no failure is known. Rests on G2, A9.",
+   "source": "Sect.~\\ref{sec:totality}\\newline rests on G2, A9\\newline \\pywit{kurepa}{p24074}{P2}, \\leanwit{FrcCore}{p24074}{P2} \\lean{FRC.Kurepa.largest\\_coherent, FRC.Kurepa.carrier\\_class}",
+   "master": [],
+   "restated": [],
+   "witnessed": false,
+   "page": "24-kurepa/index.html"
+  },
+  {
+   "id": "24:P3",
+   "paper": "24-kur",
+   "label": "P3",
+   "key": "p24052",
+   "tag": "T",
+   "lean_name": "failure_at_next_prime",
+   "predicate": "In classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\\Om$. Falsifier: Kurepa's statement at that prime, in particular a proof of Kurepa's hypothesis, which refutes B8 or the entropy bound A8, A10. Confrontation: the hypothesis is open. Rests on G2.",
+   "source": "Sect.~\\ref{sec:totality}\\newline rests on G2\\newline \\pywit{kurepa}{p24052}{P3}, \\leanwit{FrcCore}{p24052}{P3} \\lean{FRC.Kurepa.largest\\_coherent, FRC.Kurepa.kurepa\\_fails}",
+   "master": [],
+   "restated": [],
+   "witnessed": false,
+   "page": "24-kurepa/index.html"
   },
   {
    "id": "27:P1",

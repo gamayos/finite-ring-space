@@ -67,7 +67,7 @@ class KurepaLedgerTest(unittest.TestCase):
         from frc.ledgers import p24_kurepa as L
         for b in sorted(L.BLOCK): L.R.run_block(b)
         self.assertTrue(L.R.summary(write=False, expect=list(L.LEDGER)))
-        self.assertEqual(len(L.LEDGER), 44)
+        self.assertEqual(len(L.LEDGER), 46)
         recs = {r["id"]: r for r in L.R.results}
         self.assertEqual(set(L.LEDGER), set(recs))
         for cid, r in recs.items():

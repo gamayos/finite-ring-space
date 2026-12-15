@@ -29,7 +29,8 @@ const VENUES = {
   "RSL": "The Review of Symbolic Logic",
   "JMP": "Journal of Mathematical Philosophy",
   "Topoi": "Topoi: An International Review of Philosophy",
-  "Studia": "Studia Logica"
+  "Studia": "Studia Logica",
+  "CMP": "Communications in Mathematical Physics"
 };
 
 const PUBLICATIONS = [
@@ -513,8 +514,8 @@ const PUBLICATIONS = [
       {
         "href": "https://colab.research.google.com/github/gamayos/finite-ring-space/blob/main/frc/ledgers/p24_kurepa.ipynb",
         "label": "python",
-        "count": 44,
-        "title": "44 predicates checked, all passing: the notebook p24_kurepa.ipynb on Google Colab, one cell per predicate"
+        "count": 46,
+        "title": "46 predicates checked, all passing: the notebook p24_kurepa.ipynb on Google Colab, one cell per predicate"
       },
       {
         "href": "https://live.lean-lang.org/#project=lean-v4.34.0&url=https://finitering.space/lean/web/core/Kurepa.lean",
@@ -659,8 +660,8 @@ const PUBLICATIONS = [
     "status": {
       "kind": "preprint"
     },
-    "doi": "https://doi.org/10.20944/preprints202607.0670.v1",
-    "doiLabel": "pp202607.0670.v1",
+    "doi": "https://www.alphaxiv.org/abs/2612.potential-infinity-bounded-actualism",
+    "doiLabel": "2612.potential-infinity-bounded-actualism",
     "ledger": "29-finitism/index.html",
     "schema": true,
     "links": [

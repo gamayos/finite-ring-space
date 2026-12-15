@@ -5448,7 +5448,9 @@ written in the mod form of `FRC.Nat`. The range (24:C4): a prime divides both `K
 and divides its own left factorial, so Kurepa's statement holds on an initial interval. The cycles (24:C5): Kurepa's
 statement at `N` is the statement that no odd prime splits the walk of any system of at most `N` states. The walks (24:C6):
 a count is prime exactly when it shares no factor with the laws of any one of its parts. The largest coherent structure (24:G2): a coherent count
-with no coherent count above it is the largest prime below the first failure. No axioms.
+with no coherent count above it is the largest prime below the first failure. The condition (24:G3): a count is the
+largest coherent count exactly when it is coherent and its next prime divides its own left factorial, and at most one
+count satisfies the condition. No axioms.
 -/
 
 namespace FRC
@@ -5635,7 +5637,7 @@ theorem prime_above (N : Nat) : ∃ p, isPrime p ∧ N < p ∧ p ≤ fact N + 1 
 
 /-- **The largest coherent structure (24:G2, 24:P2, 24:P3), the arithmetic step.** A coherent count with no coherent count above it lies below a first failure
 of Kurepa's statement, and it is the largest prime below that failure. The two hypotheses are statements (1) and (2) of
-The largest coherent structure (24:G2), read in the classical extrapolation (the reading 24:B8): the totality is
+The largest coherent structure (24:G2), in the classical extrapolation (the reading 24:B8): the totality is
 coherent (00:A3 and 00:A10, with the naming 24:B7), and no coherent count lies above it (the entropy bound 24:A8,
 24:A10, row 24:G9). The conclusion is its statement (4). -/
 theorem largest_coherent {Ω : Nat} (h1 : Coherent Ω) (h2 : ∀ N, Coherent N → N ≤ Ω) :
@@ -5662,12 +5664,62 @@ theorem largest_coherent {Ω : Nat} (h1 : Coherent Ω) (h2 : ∀ N, Coherent N �
           | .inl hlt => Nat.le_trans (Nat.le_of_lt hlt) h1.1
           | .inr hge => h2 r ⟨hge, hr, fun q hq h3 hle hK => hmin q (Nat.lt_of_le_of_lt hle hrℓ) ⟨hq, h3, hK⟩⟩⟩
 
+/-- 24:G2, a corollary: under its two hypotheses the coherent count does not divide its own left
+factorial, and, in the classical extrapolation (24:B8), it is the largest prime cardinality below the first failure of
+Kurepa's statement. -/
+theorem largest_below_failure {Ω : Nat} (h1 : Coherent Ω) (h2 : ∀ N, Coherent N → N ≤ Ω) :
+    K Ω % Ω ≠ 0 ∧ ∃ ℓ, isPrime ℓ ∧ 3 ≤ ℓ ∧ K ℓ % ℓ = 0 ∧
+      (∀ q, isPrime q → 3 ≤ q → K q % q = 0 → ℓ ≤ q) ∧
+      isPrime Ω ∧ Ω < ℓ ∧ (∀ r, isPrime r → r < ℓ → r ≤ Ω) :=
+  ⟨h1.2.2 Ω h1.2.1 h1.1 (Nat.le_refl Ω),
+    match largest_coherent h1 h2 with
+    | ⟨ℓ, hℓp, hℓ3, hℓK, hΩℓ, hmin, hbelow⟩ => ⟨ℓ, hℓp, hℓ3, hℓK, hmin, h1.2.1, hΩℓ, hbelow⟩⟩
+
 /-- 24:G3, 24:P3, the consequence of 24:G2: Under the same two hypotheses Kurepa's statement does not hold on every
 cardinality. -/
 theorem kurepa_fails {Ω : Nat} (h1 : Coherent Ω) (h2 : ∀ N, Coherent N → N ≤ Ω) : ¬ ∀ N, KurepaAt N :=
   fun hall =>
     match largest_coherent h1 h2 with
     | ⟨ℓ, hℓp, hℓ3, hℓK, _⟩ => hall ℓ ℓ hℓp hℓ3 (Nat.le_refl ℓ) hℓK
+
+/-- 24:G3, the next prime above a count: `r` is prime, above `q`, and no prime lies strictly between them. -/
+def NextPrime (q r : Nat) : Prop :=
+  isPrime r ∧ q < r ∧ ∀ a, isPrime a → a < r → a ≤ q
+
+/-- 24:G3, the condition of Corollary 7.5 on a count `q`: Kurepa's statement holds at `q` (it is coherent), and the
+next prime above `q` divides its own left factorial. -/
+def Passes (q : Nat) : Prop :=
+  Coherent q ∧ ∃ r, NextPrime q r ∧ K r % r = 0
+
+/-- 24:G3, Corollary 7.5: a count satisfies the condition exactly when it is coherent and no coherent count lies
+above it. -/
+theorem passes_iff_largest {q : Nat} :
+    Passes q ↔ (Coherent q ∧ ∀ a, Coherent a → a ≤ q) := by
+  constructor
+  · intro h
+    obtain ⟨hc, r, ⟨hr, hqr, hgap⟩, hz⟩ := h
+    refine ⟨hc, ?_⟩
+    intro a ha
+    cases Nat.lt_or_ge a r with
+    | inl hlt => exact hgap a ha.2.1 hlt
+    | inr hge => exact absurd hz (ha.2.2 r hr (Nat.le_trans hc.1 (Nat.le_of_lt hqr)) hge)
+  · intro h
+    obtain ⟨r, hr, _, hK, hlt, _, hgap⟩ := largest_coherent h.1 h.2
+    exact ⟨h.1, r, ⟨hr, hlt, hgap⟩, hK⟩
+
+/-- 24:G3, Corollary 7.5: under the two hypotheses of 24:G2 a count satisfies the condition exactly when it is the
+coherent count `Ω`. -/
+theorem passes_iff_eq {Ω q : Nat} (h1 : Coherent Ω) (h2 : ∀ N, Coherent N → N ≤ Ω) : Passes q ↔ q = Ω :=
+  ⟨fun h => Nat.le_antisymm (h2 q h.1) ((passes_iff_largest.mp h).2 Ω h1),
+   fun h => h ▸ passes_iff_largest.mpr ⟨h1, h2⟩⟩
+
+/-- 24:G3, Corollary 7.5: at most one count satisfies the condition. -/
+theorem passes_unique {a b : Nat} (ha : Passes a) (hb : Passes b) : a = b :=
+  Nat.le_antisymm ((passes_iff_largest.mp hb).2 a ha.1) ((passes_iff_largest.mp ha).2 b hb.1)
+
+/-- 24:G3, Corollary 7.5: a coherent count does not divide its own left factorial. -/
+theorem coherent_not_dvd {N : Nat} (h : Coherent N) : K N % N ≠ 0 :=
+  h.2.2 N h.2.1 h.1 (Nat.le_refl N)
 
 /-- 24:P1: a coherent count has Kurepa's statement at every count up to it, and no odd prime up to it divides its own
 left factorial. An odd prime `q ≤ Ω` with `q ∣ K q` therefore refutes the coherence of `Ω`. -/
@@ -5677,9 +5729,9 @@ theorem statement_below_coherent {Ω : Nat} (h1 : Coherent Ω) :
 
 theorem residue_six : ∀ r, r < 6 → r % 2 = 0 → r % 3 = 1 → r = 4 := by decide
 
-/-- 24:P2, the class of an admissible Carrier: for an even capacity `S` with `S ≡ 1 (mod 3)`, the cardinality
-`4 S + 1` is `17` modulo `24`. -/
-theorem admissible_class {S : Nat} (h2 : S % 2 = 0) (h3 : S % 3 = 1) : (4 * S + 1) % 24 = 17 := by
+/-- 24:P2, 24:A9, the class of the Carrier: for a count `S`, even, with `S ≡ 1 (mod 3)`, the count `4 S + 1` is
+`17` modulo `24`; at the capacity of the Carrier this is `Ω ≡ 17 (mod 24)`. -/
+theorem carrier_class {S : Nat} (h2 : S % 2 = 0) (h3 : S % 3 = 1) : (4 * S + 1) % 24 = 17 := by
   cases FRC.Nat.mod_spec 6 (by decide) S with
   | intro q hq =>
     have e2 : S % 2 = S % 6 % 2 := by
