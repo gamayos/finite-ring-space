@@ -4791,6 +4791,9 @@ import FrcBridge.Subject
 #print axioms FRC.Kurepa.K_even
 #print axioms FRC.Kurepa.half_even_absurd
 #print axioms FRC.Kurepa.kurepa_iff_half_walks
+#print axioms FRC.Kurepa.FrameUnit
+#print axioms FRC.Kurepa.CoherentUnits
+#print axioms FRC.Kurepa.coherent_iff_units
 #print axioms FRC.Kurepa.no_common_four
 #print axioms FRC.Kurepa.common_divides_two
 #print axioms FRC.Kurepa.kurepa_iff_common_two
@@ -6122,6 +6125,7 @@ import FrcBridge.Subject
 #print axioms FRC.Ledger.p24077
 #print axioms FRC.Ledger.p24079
 #print axioms FRC.Ledger.p24081
+#print axioms FRC.Ledger.p24089
 #print axioms FRC.Ledger.p48016
 #print axioms FRC.Ledger.p48017
 #print axioms FRC.Ledger.p48018
@@ -7246,6 +7250,7 @@ import FrcBridge.Subject
 #print axioms FRC.Kurepa.shared_core
 #print axioms FRC.Kurepa.walk_as_return
 #print axioms FRC.Kurepa.walks_in_another_frame
+#print axioms FRC.Kurepa.coherence_by_frames
 #print axioms FRC.Kurepa.left_factorial_counts_one_fixed
 #print axioms FRC.Kurepa.derangements_at_prime
 #print axioms FRC.Kurepa.single_cycles_at_prime

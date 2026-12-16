@@ -4778,6 +4778,9 @@
 'FRC.Kurepa.K_even' does not depend on any axioms
 'FRC.Kurepa.half_even_absurd' does not depend on any axioms
 'FRC.Kurepa.kurepa_iff_half_walks' does not depend on any axioms
+'FRC.Kurepa.FrameUnit' does not depend on any axioms
+'FRC.Kurepa.CoherentUnits' does not depend on any axioms
+'FRC.Kurepa.coherent_iff_units' does not depend on any axioms
 'FRC.Kurepa.no_common_four' does not depend on any axioms
 'FRC.Kurepa.common_divides_two' does not depend on any axioms
 'FRC.Kurepa.kurepa_iff_common_two' does not depend on any axioms
@@ -6109,6 +6112,7 @@
 'FRC.Ledger.p24077' does not depend on any axioms
 'FRC.Ledger.p24079' does not depend on any axioms
 'FRC.Ledger.p24081' does not depend on any axioms
+'FRC.Ledger.p24089' does not depend on any axioms
 'FRC.Ledger.p48016' does not depend on any axioms
 'FRC.Ledger.p48017' does not depend on any axioms
 'FRC.Ledger.p48018' does not depend on any axioms
@@ -7233,6 +7237,7 @@
 'FRC.Kurepa.shared_core' does not depend on any axioms
 'FRC.Kurepa.walk_as_return' does not depend on any axioms
 'FRC.Kurepa.walks_in_another_frame' does not depend on any axioms
+'FRC.Kurepa.coherence_by_frames' does not depend on any axioms
 'FRC.Kurepa.left_factorial_counts_one_fixed' does not depend on any axioms
 'FRC.Kurepa.derangements_at_prime' does not depend on any axioms
 'FRC.Kurepa.single_cycles_at_prime' does not depend on any axioms

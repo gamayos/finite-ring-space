@@ -1,5 +1,5 @@
 {
- "generated": "15 December 2026",
+ "generated": "16 December 2026",
  "rows": [
   {
    "id": "00:P1",
@@ -418,7 +418,7 @@
    "key": "p24052",
    "tag": "T",
    "lean_name": "failure_at_next_prime",
-   "predicate": "In classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\\Om$. Falsifier: Kurepa's statement at that prime, in particular a proof of Kurepa's hypothesis, which refutes B8 or the entropy bound A8, A10. Confrontation: the hypothesis is open. Rests on G2.",
+   "predicate": "In classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\\Om$. Falsifier: Kurepa's statement at that prime, in particular a proof of the classical hypothesis, which refutes B8 or the entropy bound A8, A10. Confrontation: the classical hypothesis is open. Rests on G2.",
    "source": "Sect.~\\ref{sec:totality}\\newline rests on G2\\newline \\pywit{kurepa}{p24052}{P3}, \\leanwit{FrcCore}{p24052}{P3} \\lean{FRC.Kurepa.largest\\_coherent, FRC.Kurepa.kurepa\\_fails}",
    "master": [],
    "restated": [],

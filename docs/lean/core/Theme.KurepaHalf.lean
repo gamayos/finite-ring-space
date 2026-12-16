@@ -100,6 +100,37 @@ theorem kurepa_iff_half_walks (N : Nat) :
       | inr h => exact h
     exact (walk_single_cycle hm0).mp (hw m hm2 hmN) q hq.1 hmq hsq
 
+/-! ### Coherence by frames (24:B4, 24:C11)
+
+The unit of a frame of a system of `N` states is a count that shares no divisor from `2` on with `N`. A system is
+coherent when the counts of the laws of its parts are units of frames: `k!` on the system for every `k < N`, and `K m / 2`
+on the system of `m` states for every `2 ≤ m ≤ N` (24:B4). Coherence is then primality with Kurepa's statement (24:C11). -/
+
+/-- 24:B4: the count `c` is the unit of a frame of the system of `N` states, a count coprime to `N` (the frame of a system,
+Section 2 of the paper; 24:C10). -/
+def FrameUnit (N c : Nat) : Prop := ∀ d, 2 ≤ d → N % d = 0 → c % d ≠ 0
+
+/-- 24:B4: a system of `N ≥ 3` states is coherent when the counts of the laws of its parts are units of frames: `k!` on
+the system for every `k < N`, and `K m / 2` on the system of `m` states for every `2 ≤ m ≤ N`. The definition of the
+paper takes `N` odd; for even `N ≥ 4` both sides of `coherent_iff_units` fail, so the equivalence holds for every `N`. -/
+def CoherentUnits (N : Nat) : Prop :=
+  3 ≤ N ∧ (∀ k, k < N → FrameUnit N (fact k)) ∧ (∀ m, 2 ≤ m → m ≤ N → FrameUnit m (half (K m)))
+
+/-- **24:C11, coherence by frames.** A system of `N` states is coherent by frames exactly when `N` is at least three and
+prime, and Kurepa's statement holds at `N`. -/
+theorem coherent_iff_units (N : Nat) : CoherentUnits N ↔ Coherent N := by
+  constructor
+  · intro ⟨h3, hk, hm⟩
+    have h2 : 2 ≤ N := Nat.le_trans (Nat.le_succ 2) h3
+    refine ⟨h3, (prime_iff_parts h2).mpr hk, (kurepa_iff_half_walks N).mpr ?_⟩
+    intro m hm2 hmN
+    exact (walk_single_cycle (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hm2)).mpr (hm m hm2 hmN)
+  · intro ⟨h3, hp, hK⟩
+    have h2 : 2 ≤ N := Nat.le_trans (Nat.le_succ 2) h3
+    refine ⟨h3, (prime_iff_parts h2).mp hp, ?_⟩
+    intro m hm2 hmN
+    exact (walk_single_cycle (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hm2)).mp ((kurepa_iff_half_walks N).mp hK m hm2 hmN)
+
 end Kurepa
 
 end FRC

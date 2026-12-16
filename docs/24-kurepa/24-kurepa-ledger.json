@@ -3,7 +3,7 @@
  "tree": "24-kurepa-20261207",
  "title": "Kurepa's Hypothesis and the Limit of Arithmetic Coherence",
  "doi": "https://www.alphaxiv.org/abs/2612.kurepa-hypothesis-arithmetic-coherence",
- "generated": "15 December 2026",
+ "generated": "16 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -97,7 +97,7 @@
     },
     {
      "label": "B4",
-     "predicate": "Arithmetic coherence: a system of $N\\ge3$ states, $N$ odd, is coherent when $N$ is prime and Kurepa's statement holds at $N$. The limit of arithmetic coherence is the first failure $\\lst$ of C4, when it exists.",
+     "predicate": "Arithmetic coherence: a system of $N\\ge3$ states, $N$ odd, is coherent when the counts of the laws of its parts are units of frames, coprime to the cardinalities of their systems: $k!$ on the system for every $k<N$, and $\\Ku m/2$ on $m$ states, $2\\le m\\le N$. The limit of arithmetic coherence is the first failure $\\lst$ of C4, when it exists.",
      "tag": "D",
      "source": "Def.~\\ref{def:coherent}",
      "key": "p24011",
@@ -113,7 +113,7 @@
     },
     {
      "label": "B6",
-     "predicate": "Prime cardinality: a system of $N\\ge2$ states has prime cardinality when the residues of its counting cycle form a field. It is a characteristic of the system and no residue of the system's own frame. Coherence (B4) is prime cardinality with Kurepa's statement.",
+     "predicate": "Prime cardinality: a system of $N\\ge2$ states has prime cardinality when the residues of its counting cycle form a field. It is a characteristic of the system and no residue of the system's own frame.",
      "tag": "D",
      "source": "Section~\\ref{sec:systems}",
      "key": "p24064",
@@ -121,7 +121,7 @@
     },
     {
      "label": "B7",
-     "predicate": "Closed substructure on the walks: on the totality and on each of its parts of $m\\ge2$ states, a cycle of the walk with step $\\Ku m/2$ shorter than its system is a proper closed substructure in the sense of B9. A naming (A6). Falsifier, with B9: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$ (P1).",
+     "predicate": "Closed substructure on the walks: on the totality and on each of its parts of $m\\ge2$ states, a cycle of the walk with step $\\Ku m/2$ shorter than its system is a proper closed substructure in the sense of B9. A naming (A6), imported by the master ledger as row A17. Falsifier, with B9: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$ (P1).",
      "tag": "D",
      "source": "Def.~\\ref{def:closed}",
      "key": "p24069",
@@ -129,7 +129,7 @@
     },
     {
      "label": "B8",
-     "predicate": "The reading of the classical extrapolation: a coherent cardinality of classical arithmetic is taken as the cardinality of a structure, so the entropy bound A8, A10 applies to it, also above $\\Om$. A naming (A6), the paper's own, and no consequence of A6. Falsifier: Kurepa's statement at the next prime above $\\Om$, in particular a proof of Kurepa's hypothesis.",
+     "predicate": "The reading of the classical extrapolation: a coherent cardinality of classical arithmetic is taken as the cardinality of a structure, so the entropy bound A8, A10 applies to it, also above $\\Om$. A naming (A6), the paper's own, and no consequence of A6. Falsifier: Kurepa's statement at the next prime above $\\Om$, in particular a proof of the classical hypothesis.",
      "tag": "D",
      "source": "Def.~\\ref{def:reading}",
      "key": "p24072",
@@ -199,7 +199,7 @@
     },
     {
      "label": "C7",
-     "predicate": "The coherent cardinalities are every odd prime if Kurepa's hypothesis holds, and the odd primes below $\\lst$ otherwise. Every $N\\ge\\lst$ contains a smaller cycle. Rests on B4, C4--C6.",
+     "predicate": "The coherent cardinalities are every odd prime if Kurepa's hypothesis holds, and the odd primes below $\\lst$ otherwise. Every $N\\ge\\lst$ contains a smaller cycle. Rests on B4, C1, C3--C6, C11.",
      "tag": "T",
      "source": "Cor.~\\ref{cor:coherent}\\newline \\pywit{kurepa}{p24018}{C7}, \\leanwit{FrcCore}{p24018}{C7} \\lean{FRC.Kurepa.coherent\\_iff\\_below, FRC.Kurepa.coherent\\_single\\_cycles}",
      "key": "p24018",
@@ -228,6 +228,14 @@
      "source": "Prop.~\\ref{prop:reframe}\\newline \\pywit{kurepa}{p24067}{C10}, \\leanwit{FrcCore}{p24067}{C10} \\lean{FRC.Kurepa.reframe\\_walk, FRC.Kurepa.reframe\\_successor, FRC.Kurepa.coprime\\_unit, FRC.Kurepa.coprime\\_same\\_cycle, FRC.Kurepa.reframe\\_cycles, FRC.Kurepa.reframe\\_single\\_cycle, FRC.Kurepa.prime\\_reframe}",
      "key": "p24067",
      "name": "walks_in_another_frame"
+    },
+    {
+     "label": "C11",
+     "predicate": "Coherence by frames: an odd system of $N\\ge3$ states is coherent (B4) exactly when $N$ is prime and Kurepa's statement holds at $N$. Rests on B4, C1, C5, C6.",
+     "tag": "T",
+     "source": "Cor.~\\ref{cor:coherent}\\newline \\pywit{kurepa}{p24089}{C11}, \\leanwit{FrcCore}{p24089}{C11} \\lean{FRC.Kurepa.coherent\\_iff\\_units}",
+     "key": "p24089",
+     "name": "coherence_by_frames"
     }
    ]
   },
@@ -447,7 +455,7 @@
    "rows": [
     {
      "label": "G2",
-     "predicate": "Under A6, A8, A10, B4, B7, B9: (1) the totality is coherent; (2) no structure has more than $\\Om$ states (G9); (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\\lst$ exists, and $\\Om$ is the largest prime cardinality below it. Rests on C4--C6, C10, G9.",
+     "predicate": "Under A6, A8, A10, B4, B7, B9: (1) the totality is coherent; (2) no structure has more than $\\Om$ states; (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\\lst$ exists, and $\\Om$ is the largest prime cardinality below it. Rests on C1, C4--C6, C10--C11, G9.",
      "tag": "T",
      "source": "Thm.~\\ref{thm:largest}\\newline \\pywit{kurepa}{p24041}{G2}, \\leanwit{FrcCore}{p24041}{G2} \\lean{FRC.Kurepa.largest\\_coherent, FRC.Kurepa.prime\\_above}",
      "key": "p24041",
@@ -541,7 +549,7 @@
     },
     {
      "label": "P3",
-     "predicate": "In classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\\Om$. Falsifier: Kurepa's statement at that prime, in particular a proof of Kurepa's hypothesis, which refutes B8 or the entropy bound A8, A10. Confrontation: the hypothesis is open. Rests on G2.",
+     "predicate": "In classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\\Om$. Falsifier: Kurepa's statement at that prime, in particular a proof of the classical hypothesis, which refutes B8 or the entropy bound A8, A10. Confrontation: the classical hypothesis is open. Rests on G2.",
      "tag": "T",
      "source": "Sect.~\\ref{sec:totality}\\newline rests on G2\\newline \\pywit{kurepa}{p24052}{P3}, \\leanwit{FrcCore}{p24052}{P3} \\lean{FRC.Kurepa.largest\\_coherent, FRC.Kurepa.kurepa\\_fails}",
      "key": "p24052",
@@ -626,6 +634,9 @@
   ],
   "B5": [
    "B21"
+  ],
+  "B7": [
+   "A17"
   ]
  },
  "lean": {
@@ -964,6 +975,17 @@
     "tier": 0,
     "ok": true,
     "doc": "**24:C10 on a prime count.** On a system of prime cardinality the walk with step `s` is a single cycle in every frame, or in none: for every unit `c`, no multiple of `N`, the walk with step `c s` is a single cycle exactly when `N` does not divide `s`."
+   }
+  ],
+  "C11": [
+   {
+    "name": "FRC.Kurepa.coherent_iff_units",
+    "module": "FrcCore/Theme/KurepaHalf",
+    "line": 121,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "**24:C11, coherence by frames.** A system of `N` states is coherent by frames exactly when `N` is at least three and prime, and Kurepa's statement holds at `N`."
    }
   ],
   "D1": [
@@ -1530,7 +1552,7 @@
    {
     "name": "FRC.Kurepa.largest_coherent",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 203,
+    "line": 204,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1539,7 +1561,7 @@
    {
     "name": "FRC.Kurepa.prime_above",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 188,
+    "line": 189,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1550,7 +1572,7 @@
    {
     "name": "FRC.Kurepa.coherent_not_dvd",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 281,
+    "line": 282,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1559,7 +1581,7 @@
    {
     "name": "FRC.Kurepa.passes_iff_eq",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 272,
+    "line": 273,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1568,7 +1590,7 @@
    {
     "name": "FRC.Kurepa.passes_unique",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 277,
+    "line": 278,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1626,7 +1648,7 @@
    {
     "name": "FRC.Kurepa.every_member_gives_hypothesis",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 314,
+    "line": 315,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1635,7 +1657,7 @@
    {
     "name": "FRC.Kurepa.not_every_member",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 323,
+    "line": 324,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1644,7 +1666,7 @@
    {
     "name": "FRC.Kurepa.not_every_prime",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 330,
+    "line": 331,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1677,7 +1699,7 @@
    {
     "name": "FRC.Kurepa.registered_below_fourth_root",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 336,
+    "line": 337,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1688,7 +1710,7 @@
    {
     "name": "FRC.Kurepa.statement_below_coherent",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 286,
+    "line": 287,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1699,7 +1721,7 @@
    {
     "name": "FRC.Kurepa.largest_coherent",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 203,
+    "line": 204,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1708,7 +1730,7 @@
    {
     "name": "FRC.Kurepa.carrier_class",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 294,
+    "line": 295,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1719,7 +1741,7 @@
    {
     "name": "FRC.Kurepa.largest_coherent",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 203,
+    "line": 204,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1728,7 +1750,7 @@
    {
     "name": "FRC.Kurepa.kurepa_fails",
     "module": "FrcCore/Theme/Kurepa",
-    "line": 240,
+    "line": 241,
     "axioms": [],
     "tier": 0,
     "ok": true,

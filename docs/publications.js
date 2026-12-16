@@ -514,14 +514,14 @@ const PUBLICATIONS = [
       {
         "href": "https://colab.research.google.com/github/gamayos/finite-ring-space/blob/main/frc/ledgers/p24_kurepa.ipynb",
         "label": "python",
-        "count": 46,
-        "title": "46 predicates checked, all passing: the notebook p24_kurepa.ipynb on Google Colab, one cell per predicate"
+        "count": 47,
+        "title": "47 predicates checked, all passing: the notebook p24_kurepa.ipynb on Google Colab, one cell per predicate"
       },
       {
         "href": "https://live.lean-lang.org/#project=lean-v4.34.0&url=https://finitering.space/lean/web/core/Kurepa.lean",
         "label": "lean",
-        "count": 40,
-        "title": "40 predicates proved in the core (no axioms): the core module Kurepa as one executable file (plain Lean, no Mathlib) in Lean Live"
+        "count": 41,
+        "title": "41 predicates proved in the core (no axioms): the core module Kurepa as one executable file (plain Lean, no Mathlib) in Lean Live"
       }
     ]
   },
@@ -894,4 +894,4 @@ const PUBLICATIONS = [
   }
 ];
 
-const GENERATED = "15 December 2026";
+const GENERATED = "16 December 2026";

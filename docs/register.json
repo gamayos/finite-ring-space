@@ -1,20 +1,20 @@
 {
  "header": {
-  "generated": "15 December 2026",
+  "generated": "16 December 2026",
   "schema": "frc-register/2",
-  "rows": 1370,
-  "theorems": 1299,
+  "rows": 1372,
+  "theorems": 1300,
   "counts": {
-   "keys": 1299,
-   "rows": 1370,
-   "shared": 61,
+   "keys": 1300,
+   "rows": 1372,
+   "shared": 62,
    "by_tag": {
     "D": 249,
     "G": 1,
     "I": 163,
     "N": 7,
     "O": 16,
-    "T": 833,
+    "T": 834,
     "Ω": 30
    }
   },
@@ -85,7 +85,7 @@
      }
     ],
     "legend": [],
-    "rows": 137
+    "rows": 138
    },
    {
     "key": "1-alg",
@@ -1023,7 +1023,7 @@
       "text": "A value in no embedded reader's window, or a condition on one that no relation certifies from the imports. A closed row."
      }
     ],
-    "rows": 65
+    "rows": 66
    },
    {
     "key": "25-göd",
@@ -2044,7 +2044,7 @@
    "check": {
     "href": "py/kurepa.html#p24065",
     "script": "p24_kurepa.py",
-    "line": 598,
+    "line": 607,
     "verdict": "pass"
    },
    "declarations": [
@@ -2065,6 +2065,22 @@
     "24:G7"
    ],
    "realisations": []
+  },
+  {
+   "key": "p24069",
+   "origin": "24",
+   "statement": "Closed substructure on the walks: on the totality and on each of its parts of $m\\ge2$ states, a cycle of the walk with step $\\Ku m/2$ shorter than its system is a proper closed substructure in the sense of B9. A naming (A6), imported by the master ledger as row A17. Falsifier, with B9: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$ (P1).",
+   "origin_row": "24:B7",
+   "tag": "D",
+   "name": null,
+   "tier": null,
+   "check": null,
+   "declarations": [],
+   "aliases": [],
+   "rows": [
+    "00:A17",
+    "24:B7"
+   ]
   },
   {
    "key": "p00219",
@@ -25478,7 +25494,7 @@
   {
    "key": "p24011",
    "origin": "24",
-   "statement": "Arithmetic coherence: a system of $N\\ge3$ states, $N$ odd, is coherent when $N$ is prime and Kurepa's statement holds at $N$. The limit of arithmetic coherence is the first failure $\\lst$ of C4, when it exists.",
+   "statement": "Arithmetic coherence: a system of $N\\ge3$ states, $N$ odd, is coherent when the counts of the laws of its parts are units of frames, coprime to the cardinalities of their systems: $k!$ on the system for every $k<N$, and $\\Ku m/2$ on $m$ states, $2\\le m\\le N$. The limit of arithmetic coherence is the first failure $\\lst$ of C4, when it exists.",
    "origin_row": "24:B4",
    "tag": "D",
    "name": null,
@@ -25508,7 +25524,7 @@
   {
    "key": "p24064",
    "origin": "24",
-   "statement": "Prime cardinality: a system of $N\\ge2$ states has prime cardinality when the residues of its counting cycle form a field. It is a characteristic of the system and no residue of the system's own frame. Coherence (B4) is prime cardinality with Kurepa's statement.",
+   "statement": "Prime cardinality: a system of $N\\ge2$ states has prime cardinality when the residues of its counting cycle form a field. It is a characteristic of the system and no residue of the system's own frame.",
    "origin_row": "24:B6",
    "tag": "D",
    "name": null,
@@ -25521,24 +25537,9 @@
    ]
   },
   {
-   "key": "p24069",
-   "origin": "24",
-   "statement": "Closed substructure on the walks: on the totality and on each of its parts of $m\\ge2$ states, a cycle of the walk with step $\\Ku m/2$ shorter than its system is a proper closed substructure in the sense of B9. A naming (A6). Falsifier, with B9: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$ (P1).",
-   "origin_row": "24:B7",
-   "tag": "D",
-   "name": null,
-   "tier": null,
-   "check": null,
-   "declarations": [],
-   "aliases": [],
-   "rows": [
-    "24:B7"
-   ]
-  },
-  {
    "key": "p24072",
    "origin": "24",
-   "statement": "The reading of the classical extrapolation: a coherent cardinality of classical arithmetic is taken as the cardinality of a structure, so the entropy bound A8, A10 applies to it, also above $\\Om$. A naming (A6), the paper's own, and no consequence of A6. Falsifier: Kurepa's statement at the next prime above $\\Om$, in particular a proof of Kurepa's hypothesis.",
+   "statement": "The reading of the classical extrapolation: a coherent cardinality of classical arithmetic is taken as the cardinality of a structure, so the entropy bound A8, A10 applies to it, also above $\\Om$. A naming (A6), the paper's own, and no consequence of A6. Falsifier: Kurepa's statement at the next prime above $\\Om$, in particular a proof of the classical hypothesis.",
    "origin_row": "24:B8",
    "tag": "D",
    "name": null,
@@ -25805,7 +25806,7 @@
   {
    "key": "p24018",
    "origin": "24",
-   "statement": "The coherent cardinalities are every odd prime if Kurepa's hypothesis holds, and the odd primes below $\\lst$ otherwise. Every $N\\ge\\lst$ contains a smaller cycle. Rests on B4, C4--C6.",
+   "statement": "The coherent cardinalities are every odd prime if Kurepa's hypothesis holds, and the odd primes below $\\lst$ otherwise. Every $N\\ge\\lst$ contains a smaller cycle. Rests on B4, C1, C3--C6, C11.",
    "origin_row": "24:C7",
    "tag": "T",
    "name": "coherent_cardinalities",
@@ -25951,6 +25952,33 @@
    "realisations": []
   },
   {
+   "key": "p24089",
+   "origin": "24",
+   "statement": "Coherence by frames: an odd system of $N\\ge3$ states is coherent (B4) exactly when $N$ is prime and Kurepa's statement holds at $N$. Rests on B4, C1, C5, C6.",
+   "origin_row": "24:C11",
+   "tag": "T",
+   "name": "coherence_by_frames",
+   "tier": 0,
+   "check": {
+    "href": "py/kurepa.html#p24089",
+    "script": "p24_kurepa.py",
+    "line": 237,
+    "verdict": "pass"
+   },
+   "declarations": [
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/KurepaHalf",
+     "name": "FRC.Kurepa.coherent_iff_units"
+    }
+   ],
+   "aliases": [],
+   "rows": [
+    "24:C11"
+   ],
+   "realisations": []
+  },
+  {
    "key": "p24020",
    "origin": "24",
    "statement": "$\\Ku\\ell\\equiv\\Dn{\\ell-1}\\pmod\\ell$, the number of laws whose only fixed state is the origin, proved here from the alternating sum.",
@@ -25961,7 +25989,7 @@
    "check": {
     "href": "py/kurepa.html#p24020",
     "script": "p24_kurepa.py",
-    "line": 267,
+    "line": 276,
     "verdict": "pass"
    },
    "declarations": [
@@ -26013,7 +26041,7 @@
    "check": {
     "href": "py/kurepa.html#p24021",
     "script": "p24_kurepa.py",
-    "line": 271,
+    "line": 280,
     "verdict": "pass"
    },
    "declarations": [
@@ -26040,7 +26068,7 @@
    "check": {
     "href": "py/kurepa.html#p24022",
     "script": "p24_kurepa.py",
-    "line": 275,
+    "line": 284,
     "verdict": "pass"
    },
    "declarations": [
@@ -26077,7 +26105,7 @@
    "check": {
     "href": "py/kurepa.html#p24023",
     "script": "p24_kurepa.py",
-    "line": 282,
+    "line": 291,
     "verdict": "pass"
    },
    "declarations": [
@@ -26104,7 +26132,7 @@
    "check": {
     "href": "py/kurepa.html#p24024",
     "script": "p24_kurepa.py",
-    "line": 286,
+    "line": 295,
     "verdict": "pass"
    },
    "declarations": [
@@ -26141,7 +26169,7 @@
    "check": {
     "href": "py/kurepa.html#p24025",
     "script": "p24_kurepa.py",
-    "line": 292,
+    "line": 301,
     "verdict": "pass"
    },
    "declarations": [
@@ -26168,7 +26196,7 @@
    "check": {
     "href": "py/kurepa.html#p24026",
     "script": "p24_kurepa.py",
-    "line": 296,
+    "line": 305,
     "verdict": "pass"
    },
    "declarations": [
@@ -26205,7 +26233,7 @@
    "check": {
     "href": "py/kurepa.html#p24027",
     "script": "p24_kurepa.py",
-    "line": 301,
+    "line": 310,
     "verdict": "pass"
    },
    "declarations": [
@@ -26237,7 +26265,7 @@
    "check": {
     "href": "py/kurepa.html#p24028",
     "script": "p24_kurepa.py",
-    "line": 370,
+    "line": 379,
     "verdict": "pass"
    },
    "declarations": [
@@ -26279,7 +26307,7 @@
    "check": {
     "href": "py/kurepa.html#p24029",
     "script": "p24_kurepa.py",
-    "line": 375,
+    "line": 384,
     "verdict": "pass"
    },
    "declarations": [
@@ -26321,7 +26349,7 @@
    "check": {
     "href": "py/kurepa.html#p24030",
     "script": "p24_kurepa.py",
-    "line": 379,
+    "line": 388,
     "verdict": "pass"
    },
    "declarations": [
@@ -26373,7 +26401,7 @@
    "check": {
     "href": "py/kurepa.html#p24031",
     "script": "p24_kurepa.py",
-    "line": 384,
+    "line": 393,
     "verdict": "pass"
    },
    "declarations": [
@@ -26400,7 +26428,7 @@
    "check": {
     "href": "py/kurepa.html#p24032",
     "script": "p24_kurepa.py",
-    "line": 388,
+    "line": 397,
     "verdict": "pass"
    },
    "declarations": [
@@ -26432,7 +26460,7 @@
    "check": {
     "href": "py/kurepa.html#p24033",
     "script": "p24_kurepa.py",
-    "line": 393,
+    "line": 402,
     "verdict": "pass"
    },
    "declarations": [
@@ -26469,7 +26497,7 @@
    "check": {
     "href": "py/kurepa.html#p24034",
     "script": "p24_kurepa.py",
-    "line": 398,
+    "line": 407,
     "verdict": "pass"
    },
    "declarations": [
@@ -26501,7 +26529,7 @@
    "check": {
     "href": "py/kurepa.html#p24078",
     "script": "p24_kurepa.py",
-    "line": 402,
+    "line": 411,
     "verdict": "pass"
    },
    "declarations": [],
@@ -26521,7 +26549,7 @@
    "check": {
     "href": "py/kurepa.html#p24068",
     "script": "p24_kurepa.py",
-    "line": 417,
+    "line": 426,
     "verdict": "pass"
    },
    "declarations": [
@@ -26568,7 +26596,7 @@
    "check": {
     "href": "py/kurepa.html#p24036",
     "script": "p24_kurepa.py",
-    "line": 473,
+    "line": 482,
     "verdict": "pass"
    },
    "declarations": [],
@@ -26588,7 +26616,7 @@
    "check": {
     "href": "py/kurepa.html#p24079",
     "script": "p24_kurepa.py",
-    "line": 477,
+    "line": 486,
     "verdict": "pass"
    },
    "declarations": [
@@ -26630,7 +26658,7 @@
    "check": {
     "href": "py/kurepa.html#p24081",
     "script": "p24_kurepa.py",
-    "line": 481,
+    "line": 490,
     "verdict": "pass"
    },
    "declarations": [
@@ -26667,7 +26695,7 @@
    "check": {
     "href": "py/kurepa.html#p24039",
     "script": "p24_kurepa.py",
-    "line": 500,
+    "line": 509,
     "verdict": "pass"
    },
    "declarations": [
@@ -26709,7 +26737,7 @@
    "check": {
     "href": "py/kurepa.html#p24080",
     "script": "p24_kurepa.py",
-    "line": 496,
+    "line": 505,
     "verdict": "pass"
    },
    "declarations": [],
@@ -26729,7 +26757,7 @@
    "check": {
     "href": "py/kurepa.html#p24082",
     "script": "p24_kurepa.py",
-    "line": 644,
+    "line": 653,
     "verdict": "pass"
    },
    "declarations": [],
@@ -26749,7 +26777,7 @@
    "check": {
     "href": "py/kurepa.html#p24086",
     "script": "p24_kurepa.py",
-    "line": 658,
+    "line": 667,
     "verdict": "pass"
    },
    "declarations": [],
@@ -26761,7 +26789,7 @@
   {
    "key": "p24041",
    "origin": "24",
-   "statement": "Under A6, A8, A10, B4, B7, B9: (1) the totality is coherent; (2) no structure has more than $\\Om$ states (G9); (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\\lst$ exists, and $\\Om$ is the largest prime cardinality below it. Rests on C4--C6, C10, G9.",
+   "statement": "Under A6, A8, A10, B4, B7, B9: (1) the totality is coherent; (2) no structure has more than $\\Om$ states; (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\\lst$ exists, and $\\Om$ is the largest prime cardinality below it. Rests on C1, C4--C6, C10--C11, G9.",
    "origin_row": "24:G2",
    "tag": "T",
    "name": "largest_coherent_structure",
@@ -26769,7 +26797,7 @@
    "check": {
     "href": "py/kurepa.html#p24041",
     "script": "p24_kurepa.py",
-    "line": 520,
+    "line": 529,
     "verdict": "pass"
    },
    "declarations": [
@@ -26801,7 +26829,7 @@
    "check": {
     "href": "py/kurepa.html#p24042",
     "script": "p24_kurepa.py",
-    "line": 525,
+    "line": 534,
     "verdict": "pass"
    },
    "declarations": [
@@ -26838,7 +26866,7 @@
    "check": {
     "href": "py/kurepa.html#p24043",
     "script": "p24_kurepa.py",
-    "line": 544,
+    "line": 553,
     "verdict": "pass"
    },
    "declarations": [],
@@ -26858,7 +26886,7 @@
    "check": {
     "href": "py/kurepa.html#p24044",
     "script": "p24_kurepa.py",
-    "line": 559,
+    "line": 568,
     "verdict": "pass"
    },
    "declarations": [
@@ -26905,7 +26933,7 @@
    "check": {
     "href": "py/kurepa.html#p24077",
     "script": "p24_kurepa.py",
-    "line": 574,
+    "line": 583,
     "verdict": "pass"
    },
    "declarations": [
@@ -26942,7 +26970,7 @@
    "check": {
     "href": "py/kurepa.html#p24066",
     "script": "p24_kurepa.py",
-    "line": 611,
+    "line": 620,
     "verdict": "pass"
    },
    "declarations": [
@@ -26969,7 +26997,7 @@
    "check": {
     "href": "py/kurepa.html#p24071",
     "script": "p24_kurepa.py",
-    "line": 624,
+    "line": 633,
     "verdict": "pass"
    },
    "declarations": [
@@ -26996,7 +27024,7 @@
    "check": {
     "href": "py/kurepa.html#p24085",
     "script": "p24_kurepa.py",
-    "line": 631,
+    "line": 640,
     "verdict": "pass"
    },
    "declarations": [],
@@ -27016,7 +27044,7 @@
    "check": {
     "href": "py/kurepa.html#p24045",
     "script": "p24_kurepa.py",
-    "line": 675,
+    "line": 684,
     "verdict": "pass"
    },
    "declarations": [
@@ -27043,7 +27071,7 @@
    "check": {
     "href": "py/kurepa.html#p24074",
     "script": "p24_kurepa.py",
-    "line": 684,
+    "line": 693,
     "verdict": "pass"
    },
    "declarations": [
@@ -27067,7 +27095,7 @@
   {
    "key": "p24052",
    "origin": "24",
-   "statement": "In classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\\Om$. Falsifier: Kurepa's statement at that prime, in particular a proof of Kurepa's hypothesis, which refutes B8 or the entropy bound A8, A10. Confrontation: the hypothesis is open. Rests on G2.",
+   "statement": "In classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\\Om$. Falsifier: Kurepa's statement at that prime, in particular a proof of the classical hypothesis, which refutes B8 or the entropy bound A8, A10. Confrontation: the classical hypothesis is open. Rests on G2.",
    "origin_row": "24:P3",
    "tag": "T",
    "name": "failure_at_next_prime",
@@ -27075,7 +27103,7 @@
    "check": {
     "href": "py/kurepa.html#p24052",
     "script": "p24_kurepa.py",
-    "line": 691,
+    "line": 700,
     "verdict": "pass"
    },
    "declarations": [
@@ -41991,7 +42019,7 @@
    "name": "Completeness on walks",
    "lean_name": "completeness_on_walks",
    "statement": "\\textbf{Completeness on walks}: a count $N\\ge2$ is prime iff the walk $x\\mapsto x+k!$ is a single cycle on $N$ states for every $k<N$; on a prime $N$ the walk with step $\\sum_{k<N}k!$ is a single cycle iff $N$ does not divide that sum --- the formal shadow of A3 for walks, beside A10 (24:C6).",
-   "source": "",
+   "source": "24-kur (C6)",
    "page": "ledger.html#A14",
    "witness": {
     "script": "24:p24_kurepa.py",
@@ -42017,8 +42045,10 @@
     "p00162",
     "p24017"
    ],
-   "sources": [],
-   "text": "Completeness on walks: Completeness on walks: a count $N\\ge2$ is prime iff the walk $x\\mapsto x+k!$ is a single cycle on $N$ states for every $k<N$; on a prime $N$ the walk with step $\\sum_{k<N}k!$ is a single cycle iff $N$ does not divide that sum — the formal shadow of A3 for walks, beside A10 (24:C6). 24:p24_kurepa.py"
+   "sources": [
+    "24-kur"
+   ],
+   "text": "Completeness on walks: Completeness on walks: a count $N\\ge2$ is prime iff the walk $x\\mapsto x+k!$ is a single cycle on $N$ states for every $k<N$; on a prime $N$ the walk with step $\\sum_{k<N}k!$ is a single cycle iff $N$ does not divide that sum — the formal shadow of A3 for walks, beside A10 (24:C6). 24-kur (C6) 24:p24_kurepa.py"
   },
   {
    "paper": "00",
@@ -42031,7 +42061,7 @@
    "name": "Prime cardinality",
    "lean_name": null,
    "statement": "\\textbf{Prime cardinality}: a system of $N\\ge2$ states has prime cardinality when the residues of its counting cycle (A5) form a field. It is a characteristic of the system and no number of its frame: among the system's residues it is $0$. A10 and A14 state the property by ideals and by walks. $\\Om$ is a prime cardinality and no number.",
-   "source": "",
+   "source": "24-kur (B6)",
    "page": "ledger.html#A15",
    "witness": {
     "script": null,
@@ -42041,10 +42071,13 @@
    "refs": [
     "p00162",
     "p00188",
-    "p00216"
+    "p00216",
+    "p24064"
    ],
-   "sources": [],
-   "text": "Prime cardinality: Prime cardinality: a system of $N\\ge2$ states has prime cardinality when the residues of its counting cycle (A5) form a field. It is a characteristic of the system and no number of its frame: among the system's residues it is $0$. A10 and A14 state the property by ideals and by walks. $\\Om$ is a prime cardinality and no number."
+   "sources": [
+    "24-kur"
+   ],
+   "text": "Prime cardinality: Prime cardinality: a system of $N\\ge2$ states has prime cardinality when the residues of its counting cycle (A5) form a field. It is a characteristic of the system and no number of its frame: among the system's residues it is $0$. A10 and A14 state the property by ideals and by walks. $\\Om$ is a prime cardinality and no number. 24-kur (B6)"
   },
   {
    "paper": "00",
@@ -42057,7 +42090,7 @@
    "name": "Prime residues are prime cardinalities",
    "lean_name": "prime_residue_is_prime_cardinality",
    "statement": "\\textbf{Prime residues are prime cardinalities}: for $n\\ge1$ and $N>n^2$ the bounded sentence ``$n$ is prime'' holds in the arithmetic frame of $N$ states (5:B6) iff a system of $n$ states has prime cardinality (A15). So a small of a Subject's window is a prime residue (B21) iff it is a prime cardinality (24:G7).",
-   "source": "",
+   "source": "24-kur (G7)",
    "page": "ledger.html#A16",
    "witness": {
     "script": "24:p24_kurepa.py",
@@ -42084,8 +42117,37 @@
     "p05010",
     "p24065"
    ],
-   "sources": [],
-   "text": "Prime residues are prime cardinalities: Prime residues are prime cardinalities: for $n\\ge1$ and $N>n^2$ the bounded sentence “$n$ is prime” holds in the arithmetic frame of $N$ states (5:B6) iff a system of $n$ states has prime cardinality (A15). So a small of a Subject's window is a prime residue (B21) iff it is a prime cardinality (24:G7). 24:p24_kurepa.py"
+   "sources": [
+    "24-kur"
+   ],
+   "text": "Prime residues are prime cardinalities: Prime residues are prime cardinalities: for $n\\ge1$ and $N>n^2$ the bounded sentence “$n$ is prime” holds in the arithmetic frame of $N$ states (5:B6) iff a system of $n$ states has prime cardinality (A15). So a small of a Subject's window is a prime residue (B21) iff it is a prime cardinality (24:G7). 24-kur (G7) 24:p24_kurepa.py"
+  },
+  {
+   "paper": "00",
+   "no": 0,
+   "rid": "00:A17",
+   "key": "p24069",
+   "label": "A17",
+   "block": "A",
+   "tag": "I",
+   "name": "Closed substructure on the walks",
+   "lean_name": null,
+   "statement": "\\textbf{Closed substructure on the walks}: the naming of 24-kurepa that a cycle of the walk generated by all the parts, on the totality or a part, shorter than its system is a proper closed substructure in the sense of A3, imported from its row of origin (24:B7), which states it with its falsifier.",
+   "source": "24-kur (B7)",
+   "page": "ledger.html#A17",
+   "witness": {
+    "script": null,
+    "py": null,
+    "lean": []
+   },
+   "refs": [
+    "p00003",
+    "p24069"
+   ],
+   "sources": [
+    "24-kur"
+   ],
+   "text": "Closed substructure on the walks: Closed substructure on the walks: the naming of 24-kurepa that a cycle of the walk generated by all the parts, on the totality or a part, shorter than its system is a proper closed substructure in the sense of A3, imported from its row of origin (24:B7), which states it with its falsifier. 24-kur (B7)"
   },
   {
    "paper": "00",
@@ -42781,7 +42843,7 @@
    "name": "Prime residues",
    "lean_name": null,
    "statement": "\\textbf{Prime residues}: a prime residue of a Subject is a small of its window (B8, B22), $2\\le n$, $n^2<\\p$, that is no product of two smalls above $1$. The term does not mean the prime residue classes of the standard usage, which are the units. Outside the window every nonzero residue is a product. $\\p$ is no prime residue (A15).",
-   "source": "",
+   "source": "24-kur (B5)",
    "page": "ledger.html#B21",
    "witness": {
     "script": null,
@@ -42791,10 +42853,13 @@
    "refs": [
     "p00166",
     "p00217",
-    "p00220"
+    "p00220",
+    "p24063"
    ],
-   "sources": [],
-   "text": "Prime residues: Prime residues: a prime residue of a Subject is a small of its window (B8, B22), $2\\le n$, $n^2<\\p$, that is no product of two smalls above $1$. The term does not mean the prime residue classes of the standard usage, which are the units. Outside the window every nonzero residue is a product. $\\p$ is no prime residue (A15)."
+   "sources": [
+    "24-kur"
+   ],
+   "text": "Prime residues: Prime residues: a prime residue of a Subject is a small of its window (B8, B22), $2\\le n$, $n^2<\\p$, that is no product of two smalls above $1$. The term does not mean the prime residue classes of the standard usage, which are the units. Outside the window every nonzero residue is a product. $\\p$ is no prime residue (A15). 24-kur (B5)"
   },
   {
    "paper": "00",
@@ -46159,7 +46224,7 @@
    "name": "RH, Goldbach, P-vs-NP and Kurepa are the spectral, additive",
    "lean_name": null,
    "statement": "RH, Goldbach, P-vs-NP and Kurepa are the spectral, additive, computational and factorial faces of one horizon clause: each a uniform check over the totality whose per-instance statements are $\\Om$-blind relations (Z10, Z11; 13:F2) and whose uniform form is an $\\Om$-hard value (Z3, Z4), host-decided on a hosted Carrier. An $\\Om$-hard value says nothing about whether a derivation exists (Kurepa: 24:G2).",
-   "source": "25-göd, 20-rh, 26-pnp, 13-epi",
+   "source": "25-göd, 20-rh, 26-pnp, 13-epi, 24-kur",
    "page": "ledger.html#Z2",
    "witness": {
     "script": null,
@@ -46178,9 +46243,10 @@
     "25-göd",
     "20-rh",
     "26-pnp",
-    "13-epi"
+    "13-epi",
+    "24-kur"
    ],
-   "text": "RH, Goldbach, P-vs-NP and Kurepa are the spectral, additive: RH, Goldbach, P-vs-NP and Kurepa are the spectral, additive, computational and factorial faces of one horizon clause: each a uniform check over the totality whose per-instance statements are $\\Om$-blind relations (Z10, Z11; 13:F2) and whose uniform form is an $\\Om$-hard value (Z3, Z4), host-decided on a hosted Carrier. An $\\Om$-hard value says nothing about whether a derivation exists (Kurepa: 24:G2). 25-göd, 20-rh, 26-pnp, 13-epi"
+   "text": "RH, Goldbach, P-vs-NP and Kurepa are the spectral, additive: RH, Goldbach, P-vs-NP and Kurepa are the spectral, additive, computational and factorial faces of one horizon clause: each a uniform check over the totality whose per-instance statements are $\\Om$-blind relations (Z10, Z11; 13:F2) and whose uniform form is an $\\Om$-hard value (Z3, Z4), host-decided on a hosted Carrier. An $\\Om$-hard value says nothing about whether a derivation exists (Kurepa: 24:G2). 25-göd, 20-rh, 26-pnp, 13-epi, 24-kur"
   },
   {
    "paper": "00",
@@ -46223,7 +46289,7 @@
    "name": "The four certificates: RH = every cell of the cycle clean",
    "lean_name": null,
    "statement": "RH $=$ every cell of the cycle clean (20:D5); Goldbach $=$ the uniform per-$n$ parity positivity; P-vs-NP $=$ the forward-invertibility of the scale descent; Kurepa $=$ the left factorial nonzero on every shell (13:Z1, 24:G2). Each a uniform check over the totality, in no embedded reader's window; per-instance statements frame-decided (Z10, Z11); the whole-state certificate $\\Om$-hard as a tally (20:Z1).",
-   "source": "20-rh, 26-pnp, 13-epi",
+   "source": "20-rh, 26-pnp, 13-epi, 24-kur",
    "page": "ledger.html#Z4",
    "witness": {
     "script": null,
@@ -46239,9 +46305,10 @@
    "sources": [
     "20-rh",
     "26-pnp",
-    "13-epi"
+    "13-epi",
+    "24-kur"
    ],
-   "text": "The four certificates: RH = every cell of the cycle clean: RH $=$ every cell of the cycle clean (20:D5); Goldbach $=$ the uniform per-$n$ parity positivity; P-vs-NP $=$ the forward-invertibility of the scale descent; Kurepa $=$ the left factorial nonzero on every shell (13:Z1, 24:G2). Each a uniform check over the totality, in no embedded reader's window; per-instance statements frame-decided (Z10, Z11); the whole-state certificate $\\Om$-hard as a tally (20:Z1). 20-rh, 26-pnp, 13-epi"
+   "text": "The four certificates: RH = every cell of the cycle clean: RH $=$ every cell of the cycle clean (20:D5); Goldbach $=$ the uniform per-$n$ parity positivity; P-vs-NP $=$ the forward-invertibility of the scale descent; Kurepa $=$ the left factorial nonzero on every shell (13:Z1, 24:G2). Each a uniform check over the totality, in no embedded reader's window; per-instance statements frame-decided (Z10, Z11); the whole-state certificate $\\Om$-hard as a tally (20:Z1). 20-rh, 26-pnp, 13-epi, 24-kur"
   },
   {
    "paper": "00",
@@ -76757,7 +76824,7 @@
    "tag": "D",
    "name": null,
    "lean_name": null,
-   "statement": "Arithmetic coherence: a system of $N\\ge3$ states, $N$ odd, is coherent when $N$ is prime and Kurepa's statement holds at $N$. The limit of arithmetic coherence is the first failure $\\lst$ of C4, when it exists.",
+   "statement": "Arithmetic coherence: a system of $N\\ge3$ states, $N$ odd, is coherent when the counts of the laws of its parts are units of frames, coprime to the cardinalities of their systems: $k!$ on the system for every $k<N$, and $\\Ku m/2$ on $m$ states, $2\\le m\\le N$. The limit of arithmetic coherence is the first failure $\\lst$ of C4, when it exists.",
    "source": "Def.~\\ref{def:coherent}",
    "page": "24-kurepa/index.html#B4",
    "witness": {
@@ -76767,7 +76834,7 @@
    "refs": [
     "p24015"
    ],
-   "text": "Arithmetic coherence: a system of $N\\ge3$ states, $N$ odd, is coherent when $N$ is prime and Kurepa's statement holds at $N$. The limit of arithmetic coherence is the first failure $\\lst$ of C4, when it exists. Def. def:coherent"
+   "text": "Arithmetic coherence: a system of $N\\ge3$ states, $N$ odd, is coherent when the counts of the laws of its parts are units of frames, coprime to the cardinalities of their systems: $k!$ on the system for every $k<N$, and $\\Ku m/2$ on $m$ states, $2\\le m\\le N$. The limit of arithmetic coherence is the first failure $\\lst$ of C4, when it exists. Def. def:coherent"
   },
   {
    "paper": "24-kur",
@@ -76802,7 +76869,7 @@
    "tag": "D",
    "name": null,
    "lean_name": null,
-   "statement": "Prime cardinality: a system of $N\\ge2$ states has prime cardinality when the residues of its counting cycle form a field. It is a characteristic of the system and no residue of the system's own frame. Coherence (B4) is prime cardinality with Kurepa's statement.",
+   "statement": "Prime cardinality: a system of $N\\ge2$ states has prime cardinality when the residues of its counting cycle form a field. It is a characteristic of the system and no residue of the system's own frame.",
    "source": "Section~\\ref{sec:systems}",
    "page": "24-kurepa/index.html#B6",
    "witness": {
@@ -76810,10 +76877,9 @@
     "lean": []
    },
    "refs": [
-    "p00217",
-    "p24011"
+    "p00217"
    ],
-   "text": "Prime cardinality: a system of $N\\ge2$ states has prime cardinality when the residues of its counting cycle form a field. It is a characteristic of the system and no residue of the system's own frame. Coherence (B4) is prime cardinality with Kurepa's statement. Section sec:systems"
+   "text": "Prime cardinality: a system of $N\\ge2$ states has prime cardinality when the residues of its counting cycle form a field. It is a characteristic of the system and no residue of the system's own frame. Section sec:systems"
   },
   {
    "paper": "24-kur",
@@ -76825,7 +76891,7 @@
    "tag": "D",
    "name": null,
    "lean_name": null,
-   "statement": "Closed substructure on the walks: on the totality and on each of its parts of $m\\ge2$ states, a cycle of the walk with step $\\Ku m/2$ shorter than its system is a proper closed substructure in the sense of B9. A naming (A6). Falsifier, with B9: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$ (P1).",
+   "statement": "Closed substructure on the walks: on the totality and on each of its parts of $m\\ge2$ states, a cycle of the walk with step $\\Ku m/2$ shorter than its system is a proper closed substructure in the sense of B9. A naming (A6), imported by the master ledger as row A17. Falsifier, with B9: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$ (P1).",
    "source": "Def.~\\ref{def:closed}",
    "page": "24-kurepa/index.html#B7",
    "witness": {
@@ -76835,9 +76901,10 @@
    "refs": [
     "p24004",
     "p24045",
+    "p24069",
     "p24088"
    ],
-   "text": "Closed substructure on the walks: on the totality and on each of its parts of $m\\ge2$ states, a cycle of the walk with step $\\Ku m/2$ shorter than its system is a proper closed substructure in the sense of B9. A naming (A6). Falsifier, with B9: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$ (P1). Def. def:closed"
+   "text": "Closed substructure on the walks: on the totality and on each of its parts of $m\\ge2$ states, a cycle of the walk with step $\\Ku m/2$ shorter than its system is a proper closed substructure in the sense of B9. A naming (A6), imported by the master ledger as row A17. Falsifier, with B9: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$ (P1). Def. def:closed"
   },
   {
    "paper": "24-kur",
@@ -76849,7 +76916,7 @@
    "tag": "D",
    "name": null,
    "lean_name": null,
-   "statement": "The reading of the classical extrapolation: a coherent cardinality of classical arithmetic is taken as the cardinality of a structure, so the entropy bound A8, A10 applies to it, also above $\\Om$. A naming (A6), the paper's own, and no consequence of A6. Falsifier: Kurepa's statement at the next prime above $\\Om$, in particular a proof of Kurepa's hypothesis.",
+   "statement": "The reading of the classical extrapolation: a coherent cardinality of classical arithmetic is taken as the cardinality of a structure, so the entropy bound A8, A10 applies to it, also above $\\Om$. A naming (A6), the paper's own, and no consequence of A6. Falsifier: Kurepa's statement at the next prime above $\\Om$, in particular a proof of the classical hypothesis.",
    "source": "Def.~\\ref{def:reading}",
    "page": "24-kurepa/index.html#B8",
    "witness": {
@@ -76861,7 +76928,7 @@
     "p24051",
     "p24076"
    ],
-   "text": "The reading of the classical extrapolation: a coherent cardinality of classical arithmetic is taken as the cardinality of a structure, so the entropy bound A8, A10 applies to it, also above $\\Om$. A naming (A6), the paper's own, and no consequence of A6. Falsifier: Kurepa's statement at the next prime above $\\Om$, in particular a proof of Kurepa's hypothesis. Def. def:reading"
+   "text": "The reading of the classical extrapolation: a coherent cardinality of classical arithmetic is taken as the cardinality of a structure, so the entropy bound A8, A10 applies to it, also above $\\Om$. A naming (A6), the paper's own, and no consequence of A6. Falsifier: Kurepa's statement at the next prime above $\\Om$, in particular a proof of the classical hypothesis. Def. def:reading"
   },
   {
    "paper": "24-kur",
@@ -77231,7 +77298,7 @@
    "tag": "T",
    "name": null,
    "lean_name": "coherent_cardinalities",
-   "statement": "The coherent cardinalities are every odd prime if Kurepa's hypothesis holds, and the odd primes below $\\lst$ otherwise. Every $N\\ge\\lst$ contains a smaller cycle. Rests on B4, C4--C6.",
+   "statement": "The coherent cardinalities are every odd prime if Kurepa's hypothesis holds, and the odd primes below $\\lst$ otherwise. Every $N\\ge\\lst$ contains a smaller cycle. Rests on B4, C1, C3--C6, C11.",
    "source": "Cor.~\\ref{cor:coherent}\\newline \\pywit{kurepa}{p24018}{C7}, \\leanwit{FrcCore}{p24018}{C7} \\lean{FRC.Kurepa.coherent\\_iff\\_below, FRC.Kurepa.coherent\\_single\\_cycles}",
    "page": "24-kurepa/index.html#C7",
    "witness": {
@@ -77262,10 +77329,12 @@
    },
    "refs": [
     "p24011",
-    "p24015",
-    "p24017"
+    "p24012",
+    "p24014",
+    "p24017",
+    "p24089"
    ],
-   "text": "The coherent cardinalities are every odd prime if Kurepa's hypothesis holds, and the odd primes below $\\lst$ otherwise. Every $N\\ge\\lst$ contains a smaller cycle. Rests on B4, C4–C6. Cor. cor:coherent p24018, FrcCore{C7} FRC.Kurepa.coherent_iff_below, FRC.Kurepa.coherent_single_cycles"
+   "text": "The coherent cardinalities are every odd prime if Kurepa's hypothesis holds, and the odd primes below $\\lst$ otherwise. Every $N\\ge\\lst$ contains a smaller cycle. Rests on B4, C1, C3–C6, C11. Cor. cor:coherent p24018, FrcCore{C7} FRC.Kurepa.coherent_iff_below, FRC.Kurepa.coherent_single_cycles"
   },
   {
    "paper": "24-kur",
@@ -77437,6 +77506,45 @@
   {
    "paper": "24-kur",
    "no": 24,
+   "rid": "24:C11",
+   "key": "p24089",
+   "label": "C11",
+   "block": "C",
+   "tag": "T",
+   "name": null,
+   "lean_name": "coherence_by_frames",
+   "statement": "Coherence by frames: an odd system of $N\\ge3$ states is coherent (B4) exactly when $N$ is prime and Kurepa's statement holds at $N$. Rests on B4, C1, C5, C6.",
+   "source": "Cor.~\\ref{cor:coherent}\\newline \\pywit{kurepa}{p24089}{C11}, \\leanwit{FrcCore}{p24089}{C11} \\lean{FRC.Kurepa.coherent\\_iff\\_units}",
+   "page": "24-kurepa/index.html#C11",
+   "witness": {
+    "py": {
+     "href": "py/kurepa.html#p24089",
+     "script": "p24_kurepa.py",
+     "line": 237,
+     "verdict": "pass"
+    },
+    "lean": [
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/KurepaHalf",
+      "name": "FRC.Kurepa.coherent_iff_units",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Kurepa.coherent_iff_units"
+     }
+    ]
+   },
+   "refs": [
+    "p24011",
+    "p24012",
+    "p24016",
+    "p24017"
+   ],
+   "text": "Coherence by frames: an odd system of $N\\ge3$ states is coherent (B4) exactly when $N$ is prime and Kurepa's statement holds at $N$. Rests on B4, C1, C5, C6. Cor. cor:coherent p24089, FrcCore{C11} FRC.Kurepa.coherent_iff_units"
+  },
+  {
+   "paper": "24-kur",
+   "no": 24,
    "rid": "24:D1",
    "key": "p24020",
    "label": "D1",
@@ -77451,7 +77559,7 @@
     "py": {
      "href": "py/kurepa.html#p24020",
      "script": "p24_kurepa.py",
-     "line": 267,
+     "line": 276,
      "verdict": "pass"
     },
     "lean": [
@@ -77525,7 +77633,7 @@
     "py": {
      "href": "py/kurepa.html#p24021",
      "script": "p24_kurepa.py",
-     "line": 271,
+     "line": 280,
      "verdict": "pass"
     },
     "lean": [
@@ -77559,7 +77667,7 @@
     "py": {
      "href": "py/kurepa.html#p24022",
      "script": "p24_kurepa.py",
-     "line": 275,
+     "line": 284,
      "verdict": "pass"
     },
     "lean": [
@@ -77612,7 +77720,7 @@
     "py": {
      "href": "py/kurepa.html#p24023",
      "script": "p24_kurepa.py",
-     "line": 282,
+     "line": 291,
      "verdict": "pass"
     },
     "lean": [
@@ -77648,7 +77756,7 @@
     "py": {
      "href": "py/kurepa.html#p24024",
      "script": "p24_kurepa.py",
-     "line": 286,
+     "line": 295,
      "verdict": "pass"
     },
     "lean": [
@@ -77700,7 +77808,7 @@
     "py": {
      "href": "py/kurepa.html#p24025",
      "script": "p24_kurepa.py",
-     "line": 292,
+     "line": 301,
      "verdict": "pass"
     },
     "lean": [
@@ -77736,7 +77844,7 @@
     "py": {
      "href": "py/kurepa.html#p24026",
      "script": "p24_kurepa.py",
-     "line": 296,
+     "line": 305,
      "verdict": "pass"
     },
     "lean": [
@@ -77786,7 +77894,7 @@
     "py": {
      "href": "py/kurepa.html#p24027",
      "script": "p24_kurepa.py",
-     "line": 301,
+     "line": 310,
      "verdict": "pass"
     },
     "lean": [
@@ -77828,7 +77936,7 @@
     "py": {
      "href": "py/kurepa.html#p24028",
      "script": "p24_kurepa.py",
-     "line": 370,
+     "line": 379,
      "verdict": "pass"
     },
     "lean": [
@@ -77888,7 +77996,7 @@
     "py": {
      "href": "py/kurepa.html#p24029",
      "script": "p24_kurepa.py",
-     "line": 375,
+     "line": 384,
      "verdict": "pass"
     },
     "lean": [
@@ -77948,7 +78056,7 @@
     "py": {
      "href": "py/kurepa.html#p24030",
      "script": "p24_kurepa.py",
-     "line": 379,
+     "line": 388,
      "verdict": "pass"
     },
     "lean": [
@@ -78024,7 +78132,7 @@
     "py": {
      "href": "py/kurepa.html#p24031",
      "script": "p24_kurepa.py",
-     "line": 384,
+     "line": 393,
      "verdict": "pass"
     },
     "lean": [
@@ -78060,7 +78168,7 @@
     "py": {
      "href": "py/kurepa.html#p24032",
      "script": "p24_kurepa.py",
-     "line": 388,
+     "line": 397,
      "verdict": "pass"
     },
     "lean": [
@@ -78105,7 +78213,7 @@
     "py": {
      "href": "py/kurepa.html#p24033",
      "script": "p24_kurepa.py",
-     "line": 393,
+     "line": 402,
      "verdict": "pass"
     },
     "lean": [
@@ -78158,7 +78266,7 @@
     "py": {
      "href": "py/kurepa.html#p24034",
      "script": "p24_kurepa.py",
-     "line": 398,
+     "line": 407,
      "verdict": "pass"
     },
     "lean": [
@@ -78204,7 +78312,7 @@
     "py": {
      "href": "py/kurepa.html#p24078",
      "script": "p24_kurepa.py",
-     "line": 402,
+     "line": 411,
      "verdict": "pass"
     },
     "lean": []
@@ -78229,7 +78337,7 @@
     "py": {
      "href": "py/kurepa.html#p24068",
      "script": "p24_kurepa.py",
-     "line": 417,
+     "line": 426,
      "verdict": "pass"
     },
     "lean": [
@@ -78299,7 +78407,7 @@
     "py": {
      "href": "py/kurepa.html#p24036",
      "script": "p24_kurepa.py",
-     "line": 473,
+     "line": 482,
      "verdict": "pass"
     },
     "lean": []
@@ -78324,7 +78432,7 @@
     "py": {
      "href": "py/kurepa.html#p24079",
      "script": "p24_kurepa.py",
-     "line": 477,
+     "line": 486,
      "verdict": "pass"
     },
     "lean": [
@@ -78384,7 +78492,7 @@
     "py": {
      "href": "py/kurepa.html#p24081",
      "script": "p24_kurepa.py",
-     "line": 481,
+     "line": 490,
      "verdict": "pass"
     },
     "lean": [
@@ -78434,7 +78542,7 @@
     "py": {
      "href": "py/kurepa.html#p24039",
      "script": "p24_kurepa.py",
-     "line": 500,
+     "line": 509,
      "verdict": "pass"
     },
     "lean": [
@@ -78494,7 +78602,7 @@
     "py": {
      "href": "py/kurepa.html#p24080",
      "script": "p24_kurepa.py",
-     "line": 496,
+     "line": 505,
      "verdict": "pass"
     },
     "lean": []
@@ -78521,7 +78629,7 @@
     "py": {
      "href": "py/kurepa.html#p24082",
      "script": "p24_kurepa.py",
-     "line": 644,
+     "line": 653,
      "verdict": "pass"
     },
     "lean": []
@@ -78550,7 +78658,7 @@
     "py": {
      "href": "py/kurepa.html#p24086",
      "script": "p24_kurepa.py",
-     "line": 658,
+     "line": 667,
      "verdict": "pass"
     },
     "lean": []
@@ -78570,14 +78678,14 @@
    "tag": "T",
    "name": null,
    "lean_name": "largest_coherent_structure",
-   "statement": "Under A6, A8, A10, B4, B7, B9: (1) the totality is coherent; (2) no structure has more than $\\Om$ states (G9); (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\\lst$ exists, and $\\Om$ is the largest prime cardinality below it. Rests on C4--C6, C10, G9.",
+   "statement": "Under A6, A8, A10, B4, B7, B9: (1) the totality is coherent; (2) no structure has more than $\\Om$ states; (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\\lst$ exists, and $\\Om$ is the largest prime cardinality below it. Rests on C1, C4--C6, C10--C11, G9.",
    "source": "Thm.~\\ref{thm:largest}\\newline \\pywit{kurepa}{p24041}{G2}, \\leanwit{FrcCore}{p24041}{G2} \\lean{FRC.Kurepa.largest\\_coherent, FRC.Kurepa.prime\\_above}",
    "page": "24-kurepa/index.html#G2",
    "witness": {
     "py": {
      "href": "py/kurepa.html#p24041",
      "script": "p24_kurepa.py",
-     "line": 520,
+     "line": 529,
      "verdict": "pass"
     },
     "lean": [
@@ -78603,6 +78711,7 @@
     "p00112",
     "p24004",
     "p24011",
+    "p24012",
     "p24015",
     "p24017",
     "p24051",
@@ -78611,9 +78720,10 @@
     "p24071",
     "p24072",
     "p24076",
-    "p24088"
+    "p24088",
+    "p24089"
    ],
-   "text": "Under A6, A8, A10, B4, B7, B9: (1) the totality is coherent; (2) no structure has more than $\\Om$ states (G9); (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\\lst$ exists, and $\\Om$ is the largest prime cardinality below it. Rests on C4–C6, C10, G9. Thm. thm:largest p24041, FrcCore{G2} FRC.Kurepa.largest_coherent, FRC.Kurepa.prime_above"
+   "text": "Under A6, A8, A10, B4, B7, B9: (1) the totality is coherent; (2) no structure has more than $\\Om$ states; (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\\lst$ exists, and $\\Om$ is the largest prime cardinality below it. Rests on C1, C4–C6, C10–C11, G9. Thm. thm:largest p24041, FrcCore{G2} FRC.Kurepa.largest_coherent, FRC.Kurepa.prime_above"
   },
   {
    "paper": "24-kur",
@@ -78632,7 +78742,7 @@
     "py": {
      "href": "py/kurepa.html#p24042",
      "script": "p24_kurepa.py",
-     "line": 525,
+     "line": 534,
      "verdict": "pass"
     },
     "lean": [
@@ -78686,7 +78796,7 @@
     "py": {
      "href": "py/kurepa.html#p24043",
      "script": "p24_kurepa.py",
-     "line": 544,
+     "line": 553,
      "verdict": "pass"
     },
     "lean": []
@@ -78714,7 +78824,7 @@
     "py": {
      "href": "py/kurepa.html#p24044",
      "script": "p24_kurepa.py",
-     "line": 559,
+     "line": 568,
      "verdict": "pass"
     },
     "lean": [
@@ -78780,7 +78890,7 @@
     "py": {
      "href": "py/kurepa.html#p24077",
      "script": "p24_kurepa.py",
-     "line": 574,
+     "line": 583,
      "verdict": "pass"
     },
     "lean": [
@@ -78837,7 +78947,7 @@
     "py": {
      "href": "py/kurepa.html#p24065",
      "script": "p24_kurepa.py",
-     "line": 598,
+     "line": 607,
      "verdict": "pass"
     },
     "lean": [
@@ -78876,7 +78986,7 @@
     "py": {
      "href": "py/kurepa.html#p24066",
      "script": "p24_kurepa.py",
-     "line": 611,
+     "line": 620,
      "verdict": "pass"
     },
     "lean": [
@@ -78916,7 +79026,7 @@
     "py": {
      "href": "py/kurepa.html#p24071",
      "script": "p24_kurepa.py",
-     "line": 624,
+     "line": 633,
      "verdict": "pass"
     },
     "lean": [
@@ -78956,7 +79066,7 @@
     "py": {
      "href": "py/kurepa.html#p24085",
      "script": "p24_kurepa.py",
-     "line": 631,
+     "line": 640,
      "verdict": "pass"
     },
     "lean": []
@@ -78981,7 +79091,7 @@
     "py": {
      "href": "py/kurepa.html#p24045",
      "script": "p24_kurepa.py",
-     "line": 675,
+     "line": 684,
      "verdict": "pass"
     },
     "lean": [
@@ -79018,7 +79128,7 @@
     "py": {
      "href": "py/kurepa.html#p24074",
      "script": "p24_kurepa.py",
-     "line": 684,
+     "line": 693,
      "verdict": "pass"
     },
     "lean": [
@@ -79057,14 +79167,14 @@
    "tag": "T",
    "name": null,
    "lean_name": "failure_at_next_prime",
-   "statement": "In classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\\Om$. Falsifier: Kurepa's statement at that prime, in particular a proof of Kurepa's hypothesis, which refutes B8 or the entropy bound A8, A10. Confrontation: the hypothesis is open. Rests on G2.",
+   "statement": "In classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\\Om$. Falsifier: Kurepa's statement at that prime, in particular a proof of the classical hypothesis, which refutes B8 or the entropy bound A8, A10. Confrontation: the classical hypothesis is open. Rests on G2.",
    "source": "Sect.~\\ref{sec:totality}\\newline rests on G2\\newline \\pywit{kurepa}{p24052}{P3}, \\leanwit{FrcCore}{p24052}{P3} \\lean{FRC.Kurepa.largest\\_coherent, FRC.Kurepa.kurepa\\_fails}",
    "page": "24-kurepa/index.html#P3",
    "witness": {
     "py": {
      "href": "py/kurepa.html#p24052",
      "script": "p24_kurepa.py",
-     "line": 691,
+     "line": 700,
      "verdict": "pass"
     },
     "lean": [
@@ -79092,7 +79202,7 @@
     "p24072",
     "p24076"
    ],
-   "text": "In classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\\Om$. Falsifier: Kurepa's statement at that prime, in particular a proof of Kurepa's hypothesis, which refutes B8 or the entropy bound A8, A10. Confrontation: the hypothesis is open. Rests on G2. Sect. sec:totality rests on G2 p24052, FrcCore{P3} FRC.Kurepa.largest_coherent, FRC.Kurepa.kurepa_fails"
+   "text": "In classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\\Om$. Falsifier: Kurepa's statement at that prime, in particular a proof of the classical hypothesis, which refutes B8 or the entropy bound A8, A10. Confrontation: the classical hypothesis is open. Rests on G2. Sect. sec:totality rests on G2 p24052, FrcCore{P3} FRC.Kurepa.largest_coherent, FRC.Kurepa.kurepa_fails"
   },
   {
    "paper": "24-kur",

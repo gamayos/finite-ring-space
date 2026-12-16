@@ -145,8 +145,9 @@ theorem prime_walk {N : Nat} (hp : isPrime N) :
       | .inl hlt => hp.2 d hlt hd hNd
       | .inr hge => h ((Nat.le_antisymm (le_of_mod_zero (prime_pos hp) hNd) hge) ▸ hK)⟩
 
-/-- 24:B4: a count of at least three states is coherent when it contains no smaller cycle: it is prime, and Kurepa's
-statement holds at it. -/
+/-- 24:C11: a system of at least three states is coherent exactly when its cardinality is prime and Kurepa's statement
+holds at it. The definition of coherence by frames, 24:B4, is `CoherentUnits`, and `coherent_iff_units` states the
+equivalence. -/
 def Coherent (N : Nat) : Prop := 3 ≤ N ∧ isPrime N ∧ KurepaAt N
 
 /-- A bounded search returns a least witness or none. -/
