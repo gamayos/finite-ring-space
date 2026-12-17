@@ -1,6 +1,6 @@
 """The ledger file of 24-kurepa (frc/ledgers/p24_kurepa.py; 9 December 2026) and the kurepa theme's primitives it uses
 (frc/kurepa.py): the residues of the three counts against the integers, the walks against the greatest common divisor,
-the counts of laws against direct enumeration, the vectors of a shell against their defining relations, the bounded
+the counts of permutations against direct enumeration, the vectors of a shell against their defining relations, the bounded
 sentence against the walk it states; the ledger green, every check EXACT, its markers on its deciding checks."""
 import re
 import unittest

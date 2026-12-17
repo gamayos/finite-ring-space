@@ -3,7 +3,7 @@ import FrcCore.Theme.KurepaPermDer
 /-!
 # FrcCore.Theme.KurepaPermCycle — the single cycles on `n` states number `(n - 1)!` (24-kurepa)
 
-A law on `n ≥ 1` states is a single cycle when its walk from the state `0` does not return before `n` steps.
+A permutation on `n ≥ 1` states is a single cycle when its walk from the state `0` does not return before `n` steps.
 The insertion of the last state after a state `j < n` keeps a single cycle single, and no other insertion gives
 one (`single_ins`, `single_of_ins`). The single cycles on `n + 1` states therefore number `n!`
 (`count_single`), and a single cycle on at least two states has no fixed state (`single_no_fix`). No axioms.
@@ -13,7 +13,7 @@ namespace FRC
 
 namespace Kurepa
 
-/-- The state after `k` steps of the walk of the law from the state `x`. -/
+/-- The state after `k` steps of the walk of the permutation from the state `x`. -/
 def iter (σ : List Nat) : Nat → Nat → Nat
   | 0, x => x
   | k + 1, x => nth σ (iter σ k x)
@@ -66,7 +66,7 @@ theorem walk_bound {n : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) (m : 
     rw [show iter σ i 0 = e from ei] at h1
     exact h1
 
-/-- The walk of a law on `n` states returns to the state `0` within `n` steps. -/
+/-- The walk of a permutation on `n` states returns to the state `0` within `n` steps. -/
 theorem walk_returns {n : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) :
     ∃ r, 0 < r ∧ r ≤ n ∧ iter σ r 0 = 0 :=
   match least_or_none (fun d => 0 < d ∧ iter σ d 0 = 0) (fun _ => inferInstance) (n + 1) with
@@ -86,7 +86,7 @@ theorem single_surj {n : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) (hs 
   exact Shell.mem_imageList (Pigeonhole.mem_of_nodup_of_length_lt n _ hnd (walk_bound h hn n)
     (Shell.imageList_length _ n) x hx)
 
-/-- Before its first visit to `j`, the walk of the inserted law is the walk of the old law. -/
+/-- Before its first visit to `j`, the walk of the inserted permutation is the walk of the old permutation. -/
 theorem walk_prefix {n j : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) :
     ∀ k, (∀ i, i < k → iter σ i 0 ≠ j) → iter (insAt σ n j) k 0 = iter σ k 0
   | 0, _ => rfl
@@ -95,8 +95,8 @@ theorem walk_prefix {n j : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) :
     rw [walk_prefix h hn k (fun i hi => hk i (Nat.lt_succ_of_lt hi))]
     exact nth_ins_other h.1 (iter_lt h hn k) (hk k (Nat.lt_succ_self k))
 
-/-- After its first visit to `j`, at the step `t`, the walk of the inserted law is one step behind the walk of
-the old law, until the old walk visits `j` again. -/
+/-- After its first visit to `j`, at the step `t`, the walk of the inserted permutation is one step behind the walk of
+the old permutation, until the old walk visits `j` again. -/
 theorem walk_suffix {n j t : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) (hj : j < n)
     (ht : iter σ t 0 = j) (hpre : ∀ i, i < t → iter σ i 0 ≠ j) :
     ∀ k, t < k → (∀ i, t < i → i < k → iter σ i 0 ≠ j) → iter (insAt σ n j) (k + 1) 0 = iter σ k 0
@@ -205,7 +205,7 @@ theorem sumN_zero {φ : Nat → Nat} : ∀ k, (∀ i, i < k → φ i = 0) → su
     show sumN φ k + φ k = 0
     rw [sumN_zero k (fun i hi => h i (Nat.lt_succ_of_lt hi)), h k (Nat.lt_succ_self k)]
 
-/-- Of the `n + 1` insertions of the last state into a law on `n ≥ 1` states, `n` are single cycles if the law
+/-- Of the `n + 1` insertions of the last state into a permutation on `n ≥ 1` states, `n` are single cycles if the permutation
 is one, and none otherwise. -/
 theorem single_sum {n : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) :
     sumN (fun j => sI (insAt σ n j)) (n + 1) = n * sI σ := by

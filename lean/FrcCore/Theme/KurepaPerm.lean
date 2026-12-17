@@ -1,13 +1,13 @@
 import FrcCore.Theme.KurepaWilson
 
 /-!
-# FrcCore.Theme.KurepaPerm — the laws on `n` states and their counts, first stage (24-kurepa)
+# FrcCore.Theme.KurepaPerm — the permutations on `n` states and their counts, first stage (24-kurepa)
 
-The count of the laws with no fixed state has the recurrence `der (n + 2) = (n + 1) (der (n + 1) + der n)`. On
+The count of the permutations with no fixed state has the recurrence `der (n + 2) = (n + 1) (der (n + 1) + der n)`. On
 every shell it is the residue `DS n` of the paper's alternating recurrence (`der_eq`), so the left factorial of an
-odd cardinality is the count `der (p - 1)` on the shell (24:D1). The laws on `n` states are enumerated by the
-insertion of the last state into a cycle. The enumeration is exact (second stage): every member is a law, every
-law is a member, no member occurs twice, and the laws number `n!` (`laws_exact`). The counts of the laws with no
+odd cardinality is the count `der (p - 1)` on the shell (24:D1). The permutations on `n` states are enumerated by the
+insertion of the last state into a cycle. The enumeration is exact (second stage): every member is a permutation, every
+permutation is a member, no member occurs twice, and the permutations number `n!` (`laws_exact`). The counts of the permutations with no
 fixed state and of the single cycles are in `KurepaPermFix.lean` and `KurepaPermCycle.lean`. No axioms.
 -/
 
@@ -15,7 +15,7 @@ namespace FRC
 
 namespace Kurepa
 
-/-- The number of laws on `n` states with no fixed state, by the recurrence of the count. -/
+/-- The number of permutations on `n` states with no fixed state, by the recurrence of the count. -/
 def der : Nat → Nat
   | 0 => 1
   | 1 => 0
@@ -60,7 +60,7 @@ end shell
 
 /-! ### Lists of values -/
 
-/-- The value of a law at the state `i`: the `i`-th entry of the list, and `0` beyond its end. Lean's own
+/-- The value of a permutation at the state `i`: the `i`-th entry of the list, and `0` beyond its end. Lean's own
 `List.getD` depends on `propext`, so the module reads a list by this recursion. -/
 def nth : List Nat → Nat → Nat
   | [], _ => 0
@@ -129,16 +129,16 @@ theorem nth_tab (f : Nat → Nat) : ∀ k i, i < k → nth (tab f k) i = f i
       rw [length_tab] at e
       rw [he]; exact e
 
-/-! ### Laws -/
+/-! ### Permutations -/
 
-/-- A law on `n` states: a list of `n` values below `n`, no value twice. -/
+/-- A permutation on `n` states: a list of `n` values below `n`, no value twice. -/
 @[reducible] def IsLaw (n : Nat) (σ : List Nat) : Prop :=
   σ.length = n ∧ (∀ i, i < n → nth σ i < n) ∧ (∀ i j, i < n → j < n → nth σ i = nth σ j → i = j)
 
 theorem isLaw_nil : IsLaw 0 [] :=
   ⟨rfl, fun i h => absurd h (Nat.not_lt_zero i), fun i _ h _ _ => absurd h (Nat.not_lt_zero i)⟩
 
-/-- A law takes every value: the pigeonhole of the core. -/
+/-- A permutation takes every value: the pigeonhole of the core. -/
 theorem law_surj {n : Nat} {τ : List Nat} (h : IsLaw n τ) {v : Nat} (hv : v < n) : ∃ j, j < n ∧ nth τ j = v :=
   Shell.mem_imageList (Pigeonhole.mem_of_nodup_of_length_lt n (Shell.imageList (nth τ) n)
     (Shell.imageList_nodup h.2.2 (Nat.le_refl n))
@@ -146,8 +146,8 @@ theorem law_surj {n : Nat} {τ : List Nat} (h : IsLaw n τ) {v : Nat} (hv : v < 
       | ⟨j, hj, ej⟩ => ej ▸ h.2.1 j hj)
     (Shell.imageList_length (nth τ) n) v hv)
 
-/-- The law on `n + 1` states that inserts the last state `n` after the state `j` in the cycle of `j`; at
-`j = n` the last state is a fixed state. A law is the list of its values. -/
+/-- The permutation on `n + 1` states that inserts the last state `n` after the state `j` in the cycle of `j`; at
+`j = n` the last state is a fixed state. A permutation is the list of its values. -/
 def insAt (σ : List Nat) (n j : Nat) : List Nat :=
   if j = n then σ ++ [n] else σ.set j n ++ [nth σ j]
 
@@ -165,7 +165,7 @@ theorem length_insAt {σ : List Nat} {n : Nat} (hl : σ.length = n) (j : Nat) : 
     rw [insAt_inner σ e]
     exact (length_app (σ.set j n) [nth σ j]).trans (congrArg (fun k => k + 1) ((length_set σ j n).trans hl))
 
-/-- The inserted law sends `j` to the last state. -/
+/-- The inserted permutation sends `j` to the last state. -/
 theorem nth_ins_self {σ : List Nat} {n : Nat} (hl : σ.length = n) {j : Nat} (hj : j ≤ n) :
     nth (insAt σ n j) j = n :=
   match Nat.decEq j n with
@@ -178,7 +178,7 @@ theorem nth_ins_self {σ : List Nat} {n : Nat} (hl : σ.length = n) {j : Nat} (h
     rw [insAt_inner σ e, nth_app_left (σ.set j n) [nth σ j] j (by rw [length_set, hl]; exact hlt)]
     exact nth_set_eq σ j n (by rw [hl]; exact hlt)
 
-/-- The inserted law keeps the value at every other state below `n`. -/
+/-- The inserted permutation keeps the value at every other state below `n`. -/
 theorem nth_ins_other {σ : List Nat} {n : Nat} (hl : σ.length = n) {j i : Nat} (hi : i < n) (hij : i ≠ j) :
     nth (insAt σ n j) i = nth σ i :=
   match Nat.decEq j n with
@@ -189,14 +189,14 @@ theorem nth_ins_other {σ : List Nat} {n : Nat} (hl : σ.length = n) {j i : Nat}
     rw [insAt_inner σ e, nth_app_left (σ.set j n) [nth σ j] i (by rw [length_set, hl]; exact hi)]
     exact nth_set_ne σ j n i hij
 
-/-- The inserted law sends the last state to the old value at `j`, for `j < n`. -/
+/-- The inserted permutation sends the last state to the old value at `j`, for `j < n`. -/
 theorem nth_ins_top {σ : List Nat} {n : Nat} (hl : σ.length = n) {j : Nat} (hj : j ≠ n) :
     nth (insAt σ n j) n = nth σ j := by
   rw [insAt_inner σ hj]
   have h := nth_app_right (σ.set j n) (nth σ j)
   rw [length_set, hl] at h; exact h
 
-/-- At a state `i ≠ j` the inserted law has a value of the old law, at the state `c`. -/
+/-- At a state `i ≠ j` the inserted permutation has a value of the old permutation, at the state `c`. -/
 theorem ins_other {σ : List Nat} {n j : Nat} (hl : σ.length = n) (hj : j ≤ n) {i : Nat} (hi : i < n + 1)
     (hij : i ≠ j) : ∃ c, c < n ∧ nth (insAt σ n j) i = nth σ c ∧ (i < n → c = i) ∧ (i = n → c = j) :=
   match Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hi) with
@@ -206,7 +206,7 @@ theorem ins_other {σ : List Nat} {n j : Nat} (hl : σ.length = n) (hj : j ≤ n
     refine ⟨j, Nat.lt_of_le_of_ne hj hjn, ?_, fun hlt => absurd he (Nat.ne_of_lt hlt), fun _ => rfl⟩
     rw [he]; exact nth_ins_top hl hjn
 
-/-- The insertion of the last state into a law on `n` states is a law on `n + 1` states. -/
+/-- The insertion of the last state into a permutation on `n` states is a permutation on `n + 1` states. -/
 theorem insAt_law {n j : Nat} {σ : List Nat} (h : IsLaw n σ) (hj : j ≤ n) : IsLaw (n + 1) (insAt σ n j) := by
   obtain ⟨hl, hv, hinj⟩ := h
   refine ⟨length_insAt hl j, fun i hi => ?_, fun i i' hi hi' e => ?_⟩
@@ -243,7 +243,7 @@ theorem insAt_law {n j : Nat} {σ : List Nat} (h : IsLaw n σ) (hj : j ≤ n) : 
           | inl hlt' => exact absurd ((c1' hlt').symm.trans (ecc.symm.trans (c2 he))) ei'
           | inr he' => exact he.trans he'.symm
 
-/-- The insertion determines the law and the place: it is one to one. -/
+/-- The insertion determines the permutation and the place: it is one to one. -/
 theorem insAt_inj {n j j' : Nat} {σ σ' : List Nat} (h : IsLaw n σ) (h' : IsLaw n σ') (hj : j ≤ n) (hj' : j' ≤ n)
     (e : insAt σ n j = insAt σ' n j') : σ = σ' ∧ j = j' := by
   have hτ := insAt_law h hj
@@ -260,7 +260,7 @@ theorem insAt_inj {n j j' : Nat} {σ σ' : List Nat} (h : IsLaw n σ) (h' : IsLa
   | isFalse ei =>
     rw [← nth_ins_other h.1 hi ei, e]; exact nth_ins_other h'.1 hi ei
 
-/-- The old law read from the new one: the value at `j` is the new value at the last state. -/
+/-- The old permutation read from the new one: the value at `j` is the new value at the last state. -/
 def splitFun (τ : List Nat) (n j i : Nat) : Nat := if i = j then nth τ n else nth τ i
 
 theorem splitFun_self (τ : List Nat) (n j : Nat) : splitFun τ n j j = nth τ n := ite_eq_left rfl
@@ -268,7 +268,7 @@ theorem splitFun_self (τ : List Nat) (n j : Nat) : splitFun τ n j j = nth τ n
 theorem splitFun_other (τ : List Nat) (n : Nat) {j i : Nat} (h : i ≠ j) : splitFun τ n j i = nth τ i :=
   ite_eq_right h
 
-/-- Every law on `n + 1` states is the insertion of the last state into a law on `n` states. -/
+/-- Every permutation on `n + 1` states is the insertion of the last state into a permutation on `n` states. -/
 theorem law_split {n : Nat} {τ : List Nat} (h : IsLaw (n + 1) τ) :
     ∃ σ j, IsLaw n σ ∧ j ≤ n ∧ τ = insAt σ n j := by
   obtain ⟨j, hj, hjn⟩ := law_surj h (Nat.lt_succ_self n)
@@ -312,29 +312,29 @@ theorem law_split {n : Nat} {τ : List Nat} (h : IsLaw (n + 1) τ) :
       | inl hlt' => rw [c1 hlt']; exact (splitFun_other τ n ei).symm
       | inr he => rw [c2 he, he]; exact (splitFun_self τ n j).symm
 
-/-! ### The laws on `n` states, enumerated -/
+/-! ### The permutations on `n` states, enumerated -/
 
 /-- The insertions of the last state into `σ` at the places below `m`. -/
 def insAll (σ : List Nat) (n : Nat) : Nat → List (List Nat)
   | 0 => []
   | k + 1 => insAt σ n k :: insAll σ n k
 
-/-- All the insertions of the last state into the laws of a list. -/
+/-- All the insertions of the last state into the permutations of a list. -/
 def lawsStep (n : Nat) : List (List Nat) → List (List Nat)
   | [] => []
   | σ :: L => insAll σ n (n + 1) ++ lawsStep n L
 
-/-- The laws on `n` states. -/
+/-- The permutations on `n` states. -/
 def laws : Nat → List (List Nat)
   | 0 => [[]]
   | n + 1 => lawsStep n (laws n)
 
-/-- Membership in a list of laws, by recursion. -/
+/-- Membership in a list of permutations, by recursion. -/
 def memL (x : List Nat) : List (List Nat) → Prop
   | [] => False
   | a :: L => a = x ∨ memL x L
 
-/-- No law twice, by recursion. -/
+/-- No permutation twice, by recursion. -/
 def NoDupL : List (List Nat) → Prop
   | [] => True
   | a :: L => ¬ memL a L ∧ NoDupL L
@@ -369,13 +369,13 @@ theorem memL_lawsStep (n : Nat) (τ : List Nat) : ∀ L, memL τ (lawsStep n L) 
         (hσ.elim (fun e => Or.inl ((memL_insAll τ a n (n + 1)).mpr (e ▸ r)))
           (fun m => Or.inr ((memL_lawsStep n τ L).mpr ⟨σ, m, r⟩)))⟩
 
-/-- Every member of the enumeration is a law. -/
+/-- Every member of the enumeration is a permutation. -/
 theorem laws_sound : ∀ n σ, memL σ (laws n) → IsLaw n σ
   | 0, _, h => h.elim (fun e => e ▸ isLaw_nil) False.elim
   | n + 1, _, h => match (memL_lawsStep n _ (laws n)).mp h with
     | ⟨σ', hσ', _, hj, e⟩ => e ▸ insAt_law (laws_sound n σ' hσ') (Nat.le_of_lt_succ hj)
 
-/-- Every law is a member of the enumeration. -/
+/-- Every permutation is a member of the enumeration. -/
 theorem laws_complete : ∀ n σ, IsLaw n σ → memL σ (laws n)
   | 0, [], _ => Or.inl rfl
   | 0, _ :: _, h => absurd h.1 (Nat.succ_ne_zero _)
@@ -409,7 +409,7 @@ theorem nodup_lawsStep (n : Nat) : ∀ L, (∀ σ, memL σ L → IsLaw n σ) →
           hnd.1 ((insAt_inj (hl a (Or.inl rfl)) (hl σ (Or.inr hσ)) (Nat.le_of_lt_succ hj)
             (Nat.le_of_lt_succ hj') (e.trans e'.symm)).1 ▸ hσ))
 
-/-- No law occurs twice in the enumeration. -/
+/-- No permutation occurs twice in the enumeration. -/
 theorem laws_nodup : ∀ n, NoDupL (laws n)
   | 0 => ⟨id, trivial⟩
   | n + 1 => nodup_lawsStep n (laws n) (laws_sound n) (laws_nodup n)
@@ -425,25 +425,25 @@ theorem length_lawsStep (n : Nat) : ∀ L : List (List Nat), (lawsStep n L).leng
     rw [length_app, length_insAll, length_lawsStep n L]
     exact (Nat.add_comm _ _).trans (Nat.mul_succ _ _).symm
 
-/-- The laws on `n` states number `n!`. -/
+/-- The permutations on `n` states number `n!`. -/
 theorem count_laws : ∀ n, (laws n).length = fact n
   | 0 => rfl
   | n + 1 => by
     show (lawsStep n (laws n)).length = (n + 1) * fact n
     rw [length_lawsStep, count_laws n]
 
-/-- 24:B1, the enumeration is exact: the members of `laws n` are the laws on `n` states, each once, and they
+/-- 24:B1, the enumeration is exact: the members of `permutations n` are the permutations on `n` states, each once, and they
 number `n!`. -/
 theorem laws_exact (n : Nat) :
     (∀ σ, memL σ (laws n) ↔ IsLaw n σ) ∧ NoDupL (laws n) ∧ (laws n).length = fact n :=
   ⟨fun σ => ⟨laws_sound n σ, laws_complete n σ⟩, laws_nodup n, count_laws n⟩
 
-/-- The number of laws of all the parts of a system of `n` states together. -/
+/-- The number of permutations of all the parts of a system of `n` states together. -/
 def lawsOfParts : Nat → Nat
   | 0 => 0
   | n + 1 => lawsOfParts n + (laws n).length
 
-/-- 24:B1: the left factorial `K n` is the number of laws of all the parts of a system of `n` states together. -/
+/-- 24:B1: the left factorial `K n` is the number of permutations of all the parts of a system of `n` states together. -/
 theorem K_counts_laws : ∀ n, lawsOfParts n = K n
   | 0 => rfl
   | n + 1 => by

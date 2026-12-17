@@ -3,11 +3,11 @@ import FrcCore.Theme.Field
 /-!
 # FrcCore.Theme.Kurepa — Kurepa's statement on every cardinality (24-kurepa)
 
-The left factorial `K N = Σ_{k<N} k!` counts the laws on the systems of fewer than `N` states. Divisibility is
+The left factorial `K N = Σ_{k<N} k!` counts the permutations on the systems of fewer than `N` states. Divisibility is
 written in the mod form of `FRC.Nat`. The range (24:C4): a prime divides both `K N` and `N!` exactly when it is at most `N`
 and divides its own left factorial, so Kurepa's statement holds on an initial interval. The cycles (24:C5): Kurepa's
 statement at `N` is the statement that no odd prime splits the walk of any system of at most `N` states. The walks (24:C6):
-a count is prime exactly when it shares no factor with the laws of any one of its parts. The largest coherent structure (24:G2): a coherent count
+a count is prime exactly when it shares no factor with the permutations of any one of its parts. The largest coherent structure (24:G2): a coherent count
 with no coherent count above it is the largest prime below the first failure. The condition (24:G3): a count is the
 largest coherent count exactly when it is coherent and its next prime divides its own left factorial, and at most one
 count satisfies the condition. No axioms.
@@ -19,12 +19,12 @@ namespace Kurepa
 
 open FRC.Nat (isPrime)
 
-/-- `n!`, the number of laws on a system of `n` states. -/
+/-- `n!`, the number of permutations on a system of `n` states. -/
 def fact : Nat → Nat
   | 0 => 1
   | n + 1 => (n + 1) * fact n
 
-/-- Kurepa's left factorial `K N = Σ_{k<N} k!`, the number of laws on the parts of a system of `N` states. -/
+/-- Kurepa's left factorial `K N = Σ_{k<N} k!`, the number of permutations on the parts of a system of `N` states. -/
 def K : Nat → Nat
   | 0 => 0
   | n + 1 => K n + fact n
@@ -120,7 +120,7 @@ theorem K_mod_four : ∀ n, K (n + 4) % 4 = 2
       Nat.add_zero, FRC.Nat.mod_mod _ _ (Nat.zero_lt_succ 3)]
     exact K_mod_four n
 
-/-- **The walks (24:C6), one part at a time.** A count is prime exactly when it shares no factor with the laws of any one
+/-- **The walks (24:C6), one part at a time.** A count is prime exactly when it shares no factor with the permutations of any one
 of its parts: every walk with a step `k!`, `k < N`, is one cycle. -/
 theorem prime_iff_parts {N : Nat} (hN : 2 ≤ N) :
     isPrime N ↔ ∀ k, k < N → ∀ d, 2 ≤ d → N % d = 0 → fact k % d ≠ 0 :=
@@ -146,8 +146,8 @@ theorem prime_walk {N : Nat} (hp : isPrime N) :
       | .inr hge => h ((Nat.le_antisymm (le_of_mod_zero (prime_pos hp) hNd) hge) ▸ hK)⟩
 
 /-- 24:C11: a system of at least three states is coherent exactly when its cardinality is prime and Kurepa's statement
-holds at it. The definition of coherence by frames, 24:B4, is `CoherentUnits`, and `coherent_iff_units` states the
-equivalence. -/
+holds at it. Coherence, 24:B4, is defined by reversible rescalings, `CoherentRev`; `coherent_reversible_iff` states the
+equivalence, through the form by units of frames, `CoherentUnits`, and `coherent_iff_units`. -/
 def Coherent (N : Nat) : Prop := 3 ≤ N ∧ isPrime N ∧ KurepaAt N
 
 /-- A bounded search returns a least witness or none. -/

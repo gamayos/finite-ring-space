@@ -4,10 +4,10 @@ import FrcCore.Theme.KurepaMirror
 /-!
 # FrcCore.Theme.KurepaPermRows — the counts of rows D1, D3, D5 and D7 (24-kurepa)
 
-The laws on `q + 1` states whose only fixed state is the last one number `der q` (24:D1). The laws on `n ≥ 2`
+The permutations on `q + 1` states whose only fixed state is the last one number `der q` (24:D1). The permutations on `n ≥ 2`
 states with no fixed state that are not a single cycle number `T n = der n - (n - 1)!`. On an odd prime shell
 `p = q + 2`, `K p = 1 + T (p - 1)` (24:D3), and `p` divides `T p` (24:D5). On the shell of `N²` states,
-`N K N = ((N - 1)! + 1) + T N` (24:D5). The laws on `n` states number `n` times the single cycles (24:D7).
+`N K N = ((N - 1)! + 1) + T N` (24:D5). The permutations on `n` states number `n` times the single cycles (24:D7).
 No axioms.
 -/
 
@@ -15,7 +15,7 @@ namespace FRC
 
 namespace Kurepa
 
-/-- The indicator of a law on `q + 1` states whose only fixed state is the last one. -/
+/-- The indicator of a permutation on `q + 1` states whose only fixed state is the last one. -/
 def onlyLast (q : Nat) (τ : List Nat) : Nat := ind (nth τ q) q * ind (fixes τ) 1
 
 theorem only_last_ins {q : Nat} {σ : List Nat} (h : IsLaw q σ) :
@@ -29,12 +29,12 @@ theorem only_last_ins {q : Nat} {σ : List Nat} (h : IsLaw q σ) :
   rw [nth_ins_self h.1 (Nat.le_refl q), ind_self, Nat.one_mul, fixes_ins_last h]
   exact ind_succ (fixes σ) 0
 
-/-- 24:D1, the count: the laws on `q + 1` states whose only fixed state is the last one number `der q`. -/
+/-- 24:D1, the count: the permutations on `q + 1` states whose only fixed state is the last one number `der q`. -/
 theorem count_only_last (q : Nat) : sumL (onlyLast q) (laws (q + 1)) = der q :=
   (sumL_lawsStep (onlyLast q) q (laws q)).trans
     ((sumL_congr (laws q) (fun σ m => only_last_ins (laws_sound q σ m))).trans (count_der q))
 
-/-- The number of laws on `n` states with no fixed state that are not a single cycle. -/
+/-- The number of permutations on `n` states with no fixed state that are not a single cycle. -/
 def T (n : Nat) : Nat := sumL (fun σ => ind (fixes σ) 0 * ind (sI σ) 0) (laws n)
 
 theorem single_alg : ind 0 0 * ind 1 0 + 1 = ind 0 0 := by decide
@@ -52,12 +52,12 @@ theorem der_split {n : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 2 ≤ n) :
     rw [sI_neg h.1 hs]
     exact nonsingle_alg _
 
-/-- The laws with no fixed state are the single cycles and the laws of `T`, for `n ≥ 2`. -/
+/-- The permutations with no fixed state are the single cycles and the permutations of `T`, for `n ≥ 2`. -/
 theorem T_add {n : Nat} (hn : 2 ≤ n) : T n + S n = der n :=
   ((sumL_add (fun σ => ind (fixes σ) 0 * ind (sI σ) 0) sI (laws n)).symm.trans
     (sumL_congr (laws n) (fun σ m => der_split (laws_sound n σ m) hn))).trans (count_der n)
 
-/-- 24:D7: the laws on `n + 1` states number `n + 1` times the single cycles. -/
+/-- 24:D7: the permutations on `n + 1` states number `n + 1` times the single cycles. -/
 theorem laws_per_single (n : Nat) : fact (n + 1) = (n + 1) * S (n + 1) :=
   congrArg (fun x => (n + 1) * x) (count_single n).symm
 
@@ -65,7 +65,7 @@ section shell
 
 variable {p : Nat} [Pos p]
 
-/-- 24:D1: on an odd cardinality `p = q + 1`, `K p` is congruent to the number of laws on `p` states whose only
+/-- 24:D1: on an odd cardinality `p = q + 1`, `K p` is congruent to the number of permutations on `p` states whose only
 fixed state is the last one. -/
 theorem left_factorial_counts_laws {q : Nat} (hq : q + 1 = p) (hodd : p % 2 = 1) :
     K p % p = sumL (onlyLast q) (laws (q + 1)) % p := by
@@ -87,7 +87,7 @@ theorem left_factorial_shorter_cycles {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.i
   rw [h1, ← der_eq (q + 1), ← hT, ← ofNat_add', ← factS_eq, factorial_sub_two hq hp hodd]
   exact Shell.add_comm _ _
 
-/-- 24:D5: on an odd prime shell `p = q + 2`, `p` divides the number `T p` of laws on `p` states with no fixed
+/-- 24:D5: on an odd prime shell `p = q + 2`, `p` divides the number `T p` of permutations on `p` states with no fixed
 state and a cycle shorter than `p`. -/
 theorem shorter_cycles_divisible {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
     (Shell.ofNat (T (q + 2)) : Shell p) = 0 := by

@@ -3,7 +3,7 @@ import FrcCore.Theme.Kurepa
 /-!
 # FrcCore.Theme.KurepaCounts — the counts behind the left factorial on a shell (24-kurepa)
 
-On a shell of odd cardinality `p = q + 1` the left factorial `K p`, the factorials and the numbers `D n` of laws
+On a shell of odd cardinality `p = q + 1` the left factorial `K p`, the factorials and the numbers `D n` of permutations
 with no fixed state are residues of the shell. The cut law `K p = K n + (-1)^n n! D m` holds at every cut
 `n + m = q`. At `n = 0` it is `K p = D q` (24:D1), and with `P (-n-1) = (-1)^n D n` it is the vector of 24:E1.
 `D p = -1` (24:D2) and `D (n + p) = -D n` (24:D6). The shell has exactly one vector with `P (z - 1) = 1 + z P z`,
@@ -41,7 +41,7 @@ def KS : Nat → Shell p
   | 0 => 0
   | n + 1 => KS n + factS n
 
-/-- The number `D n` of laws on `n` states with no fixed state, read on the shell:
+/-- The number `D n` of permutations on `n` states with no fixed state, read on the shell:
 `D 0 = 1`, `D (n + 1) = (n + 1) D n + (-1)^(n + 1)`. -/
 def DS : Nat → Shell p
   | 0 => 1

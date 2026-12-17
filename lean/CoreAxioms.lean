@@ -4794,6 +4794,12 @@ import FrcBridge.Subject
 #print axioms FRC.Kurepa.FrameUnit
 #print axioms FRC.Kurepa.CoherentUnits
 #print axioms FRC.Kurepa.coherent_iff_units
+#print axioms FRC.Kurepa.Reversible
+#print axioms FRC.Kurepa.reversible_of_le
+#print axioms FRC.Kurepa.reversible_iff_unit
+#print axioms FRC.Kurepa.CoherentRev
+#print axioms FRC.Kurepa.coherent_rev_iff_units
+#print axioms FRC.Kurepa.coherent_reversible_iff
 #print axioms FRC.Kurepa.no_common_four
 #print axioms FRC.Kurepa.common_divides_two
 #print axioms FRC.Kurepa.kurepa_iff_common_two

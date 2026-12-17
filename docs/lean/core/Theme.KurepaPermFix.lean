@@ -1,11 +1,11 @@
 import FrcCore.Theme.KurepaPerm
 
 /-!
-# FrcCore.Theme.KurepaPermFix — the fixed states of a law under insertion (24-kurepa)
+# FrcCore.Theme.KurepaPermFix — the fixed states of a permutation under insertion (24-kurepa)
 
 The insertion of the last state as a fixed state adds one fixed state. The insertion after a fixed state removes
-one, and the insertion after any other state changes none. Summed over the laws on `n` states this gives the
-recurrence of the table `A n f`, the number of laws on `n` states with `f` fixed states:
+one, and the insertion after any other state changes none. Summed over the permutations on `n` states this gives the
+recurrence of the table `A n f`, the number of permutations on `n` states with `f` fixed states:
 `A (n+1) f + f A n f = A n (f-1) + (f+1) A n (f+1) + n A n f`. No axioms.
 -/
 
@@ -66,7 +66,7 @@ theorem sumN_except {φ ψ : Nat → Nat} {j : Nat} (hφ : φ j = 0) : ∀ k, j 
         sumN_congr j (fun i hi => hc i (Nat.lt_succ_of_lt (he ▸ hi)) (Nat.ne_of_lt hi))
       rw [← he, hφ, Nat.add_zero, hcong]
 
-/-- The number of fixed states of a law. -/
+/-- The number of fixed states of a permutation. -/
 def fixes (σ : List Nat) : Nat := sumN (fun i => ind (nth σ i) i) σ.length
 
 theorem fixes_eq {n : Nat} {σ : List Nat} (hl : σ.length = n) :
@@ -123,7 +123,7 @@ theorem sum_two (φ u : Nat → Nat) (x y : Nat) : ∀ k, (∀ j, j < k → φ j
       FRC.Nat.add_add_add_comm (sumN φ k) (φ k) (sumN u k * y) (u k * y), ih, hk,
       FRC.Nat.add_add_add_comm (sumN u k * x) (k * y) (u k * x) y]
 
-/-- The insertions of the last state into one law, counted by their fixed states. -/
+/-- The insertions of the last state into one permutation, counted by their fixed states. -/
 theorem per_law {n : Nat} {σ : List Nat} (h : IsLaw n σ) (f : Nat) :
     sumN (fun j => ind (fixes (insAt σ n j)) f) (n + 1) + fixes σ * ind (fixes σ) f =
       ind (fixes σ + 1) f + (fixes σ * ind (fixes σ) (f + 1) + n * ind (fixes σ) f) := by
@@ -136,7 +136,7 @@ theorem per_law {n : Nat} {σ : List Nat} (h : IsLaw n σ) (f : Nat) :
   rw [fixes_ins_last h, Nat.add_right_comm _ (ind (fixes σ + 1) f) _, hs]
   exact Nat.add_comm _ _
 
-/-! ### Sums over a list of laws -/
+/-! ### Sums over a list of permutations -/
 
 def sumL (φ : List Nat → Nat) : List (List Nat) → Nat
   | [] => 0
@@ -191,7 +191,7 @@ theorem sumL_zero : ∀ L, sumL (fun _ => 0) L = 0
 
 /-! ### The table of the fixed states -/
 
-/-- The number of laws on `n` states with `f` fixed states. -/
+/-- The number of permutations on `n` states with `f` fixed states. -/
 def A (n f : Nat) : Nat := sumL (fun σ => ind (fixes σ) f) (laws n)
 
 /-- The recurrence of the table, from the insertion of the last state. -/
@@ -222,7 +222,7 @@ theorem prev_zero (n : Nat) : sumL (fun σ => ind (fixes σ + 1) 0) (laws n) = 0
 theorem prev_succ (n f : Nat) : sumL (fun σ => ind (fixes σ + 1) (f + 1)) (laws n) = A n f :=
   sumL_congr (laws n) (fun σ _ => ind_succ (fixes σ) f)
 
-/-- No law on `n` states has more than `n` fixed states. -/
+/-- No permutation on `n` states has more than `n` fixed states. -/
 theorem A_zero {n f : Nat} (h : n < f) : A n f = 0 :=
   (sumL_congr (laws n) (fun σ m =>
     ind_ne (Nat.ne_of_lt (Nat.lt_of_le_of_lt (fixes_le (laws_sound n σ m).1) h)))).trans (sumL_zero (laws n))

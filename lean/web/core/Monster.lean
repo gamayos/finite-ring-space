@@ -5443,11 +5443,11 @@ end FRC.Dirac.Operator
 /-!
 # FrcCore.Theme.Kurepa — Kurepa's statement on every cardinality (24-kurepa)
 
-The left factorial `K N = Σ_{k<N} k!` counts the laws on the systems of fewer than `N` states. Divisibility is
+The left factorial `K N = Σ_{k<N} k!` counts the permutations on the systems of fewer than `N` states. Divisibility is
 written in the mod form of `FRC.Nat`. The range (24:C4): a prime divides both `K N` and `N!` exactly when it is at most `N`
 and divides its own left factorial, so Kurepa's statement holds on an initial interval. The cycles (24:C5): Kurepa's
 statement at `N` is the statement that no odd prime splits the walk of any system of at most `N` states. The walks (24:C6):
-a count is prime exactly when it shares no factor with the laws of any one of its parts. The largest coherent structure (24:G2): a coherent count
+a count is prime exactly when it shares no factor with the permutations of any one of its parts. The largest coherent structure (24:G2): a coherent count
 with no coherent count above it is the largest prime below the first failure. The condition (24:G3): a count is the
 largest coherent count exactly when it is coherent and its next prime divides its own left factorial, and at most one
 count satisfies the condition. No axioms.
@@ -5459,12 +5459,12 @@ namespace Kurepa
 
 open FRC.Nat (isPrime)
 
-/-- `n!`, the number of laws on a system of `n` states. -/
+/-- `n!`, the number of permutations on a system of `n` states. -/
 def fact : Nat → Nat
   | 0 => 1
   | n + 1 => (n + 1) * fact n
 
-/-- Kurepa's left factorial `K N = Σ_{k<N} k!`, the number of laws on the parts of a system of `N` states. -/
+/-- Kurepa's left factorial `K N = Σ_{k<N} k!`, the number of permutations on the parts of a system of `N` states. -/
 def K : Nat → Nat
   | 0 => 0
   | n + 1 => K n + fact n
@@ -5560,7 +5560,7 @@ theorem K_mod_four : ∀ n, K (n + 4) % 4 = 2
       Nat.add_zero, FRC.Nat.mod_mod _ _ (Nat.zero_lt_succ 3)]
     exact K_mod_four n
 
-/-- **The walks (24:C6), one part at a time.** A count is prime exactly when it shares no factor with the laws of any one
+/-- **The walks (24:C6), one part at a time.** A count is prime exactly when it shares no factor with the permutations of any one
 of its parts: every walk with a step `k!`, `k < N`, is one cycle. -/
 theorem prime_iff_parts {N : Nat} (hN : 2 ≤ N) :
     isPrime N ↔ ∀ k, k < N → ∀ d, 2 ≤ d → N % d = 0 → fact k % d ≠ 0 :=
@@ -5586,8 +5586,8 @@ theorem prime_walk {N : Nat} (hp : isPrime N) :
       | .inr hge => h ((Nat.le_antisymm (le_of_mod_zero (prime_pos hp) hNd) hge) ▸ hK)⟩
 
 /-- 24:C11: a system of at least three states is coherent exactly when its cardinality is prime and Kurepa's statement
-holds at it. The definition of coherence by frames, 24:B4, is `CoherentUnits`, and `coherent_iff_units` states the
-equivalence. -/
+holds at it. Coherence, 24:B4, is defined by reversible rescalings, `CoherentRev`; `coherent_reversible_iff` states the
+equivalence, through the form by units of frames, `CoherentUnits`, and `coherent_iff_units`. -/
 def Coherent (N : Nat) : Prop := 3 ≤ N ∧ isPrime N ∧ KurepaAt N
 
 /-- A bounded search returns a least witness or none. -/
@@ -5791,7 +5791,7 @@ end FRC
 /-!
 # FrcCore.Theme.KurepaCounts — the counts behind the left factorial on a shell (24-kurepa)
 
-On a shell of odd cardinality `p = q + 1` the left factorial `K p`, the factorials and the numbers `D n` of laws
+On a shell of odd cardinality `p = q + 1` the left factorial `K p`, the factorials and the numbers `D n` of permutations
 with no fixed state are residues of the shell. The cut law `K p = K n + (-1)^n n! D m` holds at every cut
 `n + m = q`. At `n = 0` it is `K p = D q` (24:D1), and with `P (-n-1) = (-1)^n D n` it is the vector of 24:E1.
 `D p = -1` (24:D2) and `D (n + p) = -D n` (24:D6). The shell has exactly one vector with `P (z - 1) = 1 + z P z`,
@@ -5829,7 +5829,7 @@ def KS : Nat → Shell p
   | 0 => 0
   | n + 1 => KS n + factS n
 
-/-- The number `D n` of laws on `n` states with no fixed state, read on the shell:
+/-- The number `D n` of permutations on `n` states with no fixed state, read on the shell:
 `D 0 = 1`, `D (n + 1) = (n + 1) D n + (-1)^(n + 1)`. -/
 def DS : Nat → Shell p
   | 0 => 1
@@ -7132,7 +7132,7 @@ the walk with step `a s`. -/
 theorem reframe_walk {N : Nat} [Pos N] (a b s x : Shell N) : a * (x + s) + b = (a * x + b) + a * s := by
   rw [Shell.left_distrib, Shell.add_assoc, Shell.add_comm (a * s) b, ← Shell.add_assoc]
 
-/-- 24:C10: a change of frame whose unit `a` has the inverse `a'` is a law of the system. Its inverse is the change
+/-- 24:C10: a change of frame whose unit `a` has the inverse `a'` is a permutation of the system. Its inverse is the change
 of frame `y ↦ a' y - a' b`. -/
 theorem reframe_inverse {N : Nat} [Pos N] {a a' : Shell N} (h : a * a' = 1) (b x : Shell N) :
     a' * (a * x + b) + -(a' * b) = x ∧ a * (a' * x + -(a' * b)) + b = x := by

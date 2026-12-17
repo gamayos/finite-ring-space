@@ -1,11 +1,11 @@
 import FrcCore.Theme.KurepaPermFix
 
 /-!
-# FrcCore.Theme.KurepaPermDer — the laws with no fixed state number `der n` (24-kurepa)
+# FrcCore.Theme.KurepaPermDer — the permutations with no fixed state number `der n` (24-kurepa)
 
 `L r k` is the number of ways to choose `k` states among `r + k`. The table of the fixed states has the closed
 form `A (m + f) f = L m f * der m`: choose the fixed states, and let the other `m` states have none. At `f = 0`
-the laws on `n` states with no fixed state number `der n` (`count_der`). No axioms.
+the permutations on `n` states with no fixed state number `der n` (`count_der`). No axioms.
 -/
 
 namespace FRC
@@ -112,12 +112,12 @@ theorem table_succ (n : Nat) (ih : ∀ m f, m + f = n → A n f = L m f * der m)
       rw [hA]
       exact (FRC.Nat.add_mul _ _ _).symm
 
-/-- The closed form of the table: the laws on `m + f` states with `f` fixed states number `L m f * der m`. -/
+/-- The closed form of the table: the permutations on `m + f` states with `f` fixed states number `L m f * der m`. -/
 theorem table : ∀ n m f, m + f = n → A n f = L m f * der m
   | 0 => table_zero
   | n + 1 => table_succ n (table n)
 
-/-- 24:D1, the count: the laws on `n` states with no fixed state number `der n`. -/
+/-- 24:D1, the count: the permutations on `n` states with no fixed state number `der n`. -/
 theorem count_der (n : Nat) : A n 0 = der n :=
   (table n n 0 (Nat.add_zero n)).trans ((congrArg (fun x => x * der n) (L_col n)).trans (Nat.one_mul _))
 

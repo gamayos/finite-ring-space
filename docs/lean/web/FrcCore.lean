@@ -55210,11 +55210,11 @@ end FRC.YangMills
 /-!
 # FrcCore.Theme.Kurepa — Kurepa's statement on every cardinality (24-kurepa)
 
-The left factorial `K N = Σ_{k<N} k!` counts the laws on the systems of fewer than `N` states. Divisibility is
+The left factorial `K N = Σ_{k<N} k!` counts the permutations on the systems of fewer than `N` states. Divisibility is
 written in the mod form of `FRC.Nat`. The range (24:C4): a prime divides both `K N` and `N!` exactly when it is at most `N`
 and divides its own left factorial, so Kurepa's statement holds on an initial interval. The cycles (24:C5): Kurepa's
 statement at `N` is the statement that no odd prime splits the walk of any system of at most `N` states. The walks (24:C6):
-a count is prime exactly when it shares no factor with the laws of any one of its parts. The largest coherent structure (24:G2): a coherent count
+a count is prime exactly when it shares no factor with the permutations of any one of its parts. The largest coherent structure (24:G2): a coherent count
 with no coherent count above it is the largest prime below the first failure. The condition (24:G3): a count is the
 largest coherent count exactly when it is coherent and its next prime divides its own left factorial, and at most one
 count satisfies the condition. No axioms.
@@ -55226,12 +55226,12 @@ namespace Kurepa
 
 open FRC.Nat (isPrime)
 
-/-- `n!`, the number of laws on a system of `n` states. -/
+/-- `n!`, the number of permutations on a system of `n` states. -/
 def fact : Nat → Nat
   | 0 => 1
   | n + 1 => (n + 1) * fact n
 
-/-- Kurepa's left factorial `K N = Σ_{k<N} k!`, the number of laws on the parts of a system of `N` states. -/
+/-- Kurepa's left factorial `K N = Σ_{k<N} k!`, the number of permutations on the parts of a system of `N` states. -/
 def K : Nat → Nat
   | 0 => 0
   | n + 1 => K n + fact n
@@ -55327,7 +55327,7 @@ theorem K_mod_four : ∀ n, K (n + 4) % 4 = 2
       Nat.add_zero, FRC.Nat.mod_mod _ _ (Nat.zero_lt_succ 3)]
     exact K_mod_four n
 
-/-- **The walks (24:C6), one part at a time.** A count is prime exactly when it shares no factor with the laws of any one
+/-- **The walks (24:C6), one part at a time.** A count is prime exactly when it shares no factor with the permutations of any one
 of its parts: every walk with a step `k!`, `k < N`, is one cycle. -/
 theorem prime_iff_parts {N : Nat} (hN : 2 ≤ N) :
     isPrime N ↔ ∀ k, k < N → ∀ d, 2 ≤ d → N % d = 0 → fact k % d ≠ 0 :=
@@ -55353,8 +55353,8 @@ theorem prime_walk {N : Nat} (hp : isPrime N) :
       | .inr hge => h ((Nat.le_antisymm (le_of_mod_zero (prime_pos hp) hNd) hge) ▸ hK)⟩
 
 /-- 24:C11: a system of at least three states is coherent exactly when its cardinality is prime and Kurepa's statement
-holds at it. The definition of coherence by frames, 24:B4, is `CoherentUnits`, and `coherent_iff_units` states the
-equivalence. -/
+holds at it. Coherence, 24:B4, is defined by reversible rescalings, `CoherentRev`; `coherent_reversible_iff` states the
+equivalence, through the form by units of frames, `CoherentUnits`, and `coherent_iff_units`. -/
 def Coherent (N : Nat) : Prop := 3 ≤ N ∧ isPrime N ∧ KurepaAt N
 
 /-- A bounded search returns a least witness or none. -/
@@ -55558,7 +55558,7 @@ end FRC
 /-!
 # FrcCore.Theme.KurepaCounts — the counts behind the left factorial on a shell (24-kurepa)
 
-On a shell of odd cardinality `p = q + 1` the left factorial `K p`, the factorials and the numbers `D n` of laws
+On a shell of odd cardinality `p = q + 1` the left factorial `K p`, the factorials and the numbers `D n` of permutations
 with no fixed state are residues of the shell. The cut law `K p = K n + (-1)^n n! D m` holds at every cut
 `n + m = q`. At `n = 0` it is `K p = D q` (24:D1), and with `P (-n-1) = (-1)^n D n` it is the vector of 24:E1.
 `D p = -1` (24:D2) and `D (n + p) = -D n` (24:D6). The shell has exactly one vector with `P (z - 1) = 1 + z P z`,
@@ -55596,7 +55596,7 @@ def KS : Nat → Shell p
   | 0 => 0
   | n + 1 => KS n + factS n
 
-/-- The number `D n` of laws on `n` states with no fixed state, read on the shell:
+/-- The number `D n` of permutations on `n` states with no fixed state, read on the shell:
 `D 0 = 1`, `D (n + 1) = (n + 1) D n + (-1)^(n + 1)`. -/
 def DS : Nat → Shell p
   | 0 => 1
@@ -56899,7 +56899,7 @@ the walk with step `a s`. -/
 theorem reframe_walk {N : Nat} [Pos N] (a b s x : Shell N) : a * (x + s) + b = (a * x + b) + a * s := by
   rw [Shell.left_distrib, Shell.add_assoc, Shell.add_comm (a * s) b, ← Shell.add_assoc]
 
-/-- 24:C10: a change of frame whose unit `a` has the inverse `a'` is a law of the system. Its inverse is the change
+/-- 24:C10: a change of frame whose unit `a` has the inverse `a'` is a permutation of the system. Its inverse is the change
 of frame `y ↦ a' y - a' b`. -/
 theorem reframe_inverse {N : Nat} [Pos N] {a a' : Shell N} (h : a * a' = 1) (b x : Shell N) :
     a' * (a * x + b) + -(a' * b) = x ∧ a * (a' * x + -(a' * b)) + b = x := by
@@ -57177,16 +57177,18 @@ theorem kurepa_iff_half_walks (N : Nat) :
 /-! ### Coherence by frames (24:B4, 24:C11)
 
 The unit of a frame of a system of `N` states is a count that shares no divisor from `2` on with `N`. A system is
-coherent when the counts of the laws of its parts are units of frames: `k!` on the system for every `k < N`, and `K m / 2`
-on the system of `m` states for every `2 ≤ m ≤ N` (24:B4). Coherence is then primality with Kurepa's statement (24:C11). -/
+coherent when the rescalings by the counts of the permutations of its parts are reversible: `k!` on the system for every
+`k < N`, and `K m / 2` on the system of `m` states for every `2 ≤ m ≤ N` (24:B4). A rescaling is reversible exactly when
+its count is the unit of a frame (`reversible_iff_unit`), and coherence is then primality with Kurepa's statement
+(24:C11). -/
 
 /-- 24:B4: the count `c` is the unit of a frame of the system of `N` states, a count coprime to `N` (the frame of a system,
 Section 2 of the paper; 24:C10). -/
 def FrameUnit (N c : Nat) : Prop := ∀ d, 2 ≤ d → N % d = 0 → c % d ≠ 0
 
-/-- 24:B4: a system of `N ≥ 3` states is coherent when the counts of the laws of its parts are units of frames: `k!` on
-the system for every `k < N`, and `K m / 2` on the system of `m` states for every `2 ≤ m ≤ N`. The definition of the
-paper takes `N` odd; for even `N ≥ 4` both sides of `coherent_iff_units` fail, so the equivalence holds for every `N`. -/
+/-- 24:B4, by units: a system of `N ≥ 3` states whose counts of the permutations of its parts are units of frames:
+`k!` on the system for every `k < N`, and `K m / 2` on the system of `m` states for every `2 ≤ m ≤ N`. For even `N ≥ 4`
+both sides of `coherent_iff_units` fail, so the equivalence holds for every `N`. -/
 def CoherentUnits (N : Nat) : Prop :=
   3 ≤ N ∧ (∀ k, k < N → FrameUnit N (fact k)) ∧ (∀ m, 2 ≤ m → m ≤ N → FrameUnit m (half (K m)))
 
@@ -57205,6 +57207,68 @@ theorem coherent_iff_units (N : Nat) : CoherentUnits N ↔ Coherent N := by
     intro m hm2 hmN
     exact (walk_single_cycle (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hm2)).mp ((kurepa_iff_half_walks N).mp hK m hm2 hmN)
 
+/-! ### Coherence by reversibility (24:B4, 24:C11)
+
+The rescaling `x ↦ c x + b` takes the state `x` steps from the origin to the state that the walk with step `c` reaches
+from `b` after `x` steps. It sends no two states to the same state exactly when that walk visits every state, so exactly
+when `c` is the unit of a frame (Section 2 of the paper; 24:C1). -/
+
+/-- 24:B4: the rescaling `x ↦ c x + b` of the system of `N` states is reversible: for every residue `b` it sends no
+two states to the same state. -/
+def Reversible (N c : Nat) : Prop :=
+  ∀ b x y, x < N → y < N → (c * x + b) % N = (c * y + b) % N → x = y
+
+theorem reversible_of_le {N c b x y : Nat} (hN : 0 < N)
+    (hw : ∀ k, 0 < k → k < N → (k * c) % N ≠ 0) (hx : x < N) (hyx : y ≤ x)
+    (h : (c * x + b) % N = (c * y + b) % N) : x = y := by
+  have hj : y + (x - y) = x := FRC.Nat.add_sub_of_le hyx
+  have e : c * x + b = (c * y + b) + c * (x - y) := by
+    rw [Nat.add_right_comm, ← Nat.left_distrib, hj]
+  rw [e] at h
+  have h0 : (c * (x - y)) % N = 0 := mod_cancel_left hN h
+  cases Nat.eq_zero_or_pos (x - y) with
+  | inl hz => rw [hz, Nat.add_zero] at hj; exact hj.symm
+  | inr hpos =>
+    have hlt : x - y < N := Nat.lt_of_le_of_lt (Nat.sub_le x y) hx
+    have h1 : ((x - y) * c) % N = 0 := by rw [Nat.mul_comm]; exact h0
+    exact absurd h1 (hw (x - y) hpos hlt)
+
+/-- **24:B4, a reversible rescaling.** The rescaling `x ↦ c x + b` of the system of `N` states is reversible exactly
+when `c` is the unit of a frame. -/
+theorem reversible_iff_unit {N c : Nat} (hN : 0 < N) : Reversible N c ↔ FrameUnit N c := by
+  refine Iff.trans ?_ (walk_single_cycle hN)
+  constructor
+  · intro hr k hk0 hkN hks
+    have e : (c * k + 0) % N = (c * 0 + 0) % N := by
+      rw [Nat.add_zero, Nat.add_zero, Nat.mul_zero, Nat.mul_comm c k, hks, FRC.Nat.mod_eq_of_lt hN]
+    exact Nat.ne_of_gt hk0 (hr 0 k 0 hkN hN e)
+  · intro hw b x y hx hy h
+    match Nat.lt_or_ge x y with
+    | Or.inl hxy => exact (reversible_of_le hN hw hy (Nat.le_of_lt hxy) h.symm).symm
+    | Or.inr hyx => exact reversible_of_le hN hw hx hyx h
+
+/-- 24:B4: a system of `N ≥ 3` states is coherent when the rescalings by the counts of the permutations of its parts
+are reversible: by `k!` on the system for every `k < N`, and by `K m / 2` on the system of `m` states for every
+`2 ≤ m ≤ N`. -/
+def CoherentRev (N : Nat) : Prop :=
+  3 ≤ N ∧ (∀ k, k < N → Reversible N (fact k)) ∧ (∀ m, 2 ≤ m → m ≤ N → Reversible m (half (K m)))
+
+theorem coherent_rev_iff_units (N : Nat) : CoherentRev N ↔ CoherentUnits N := by
+  constructor
+  · intro ⟨h3, hk, hm⟩
+    have hN : 0 < N := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 2) h3
+    exact ⟨h3, fun k hkN => (reversible_iff_unit hN).mp (hk k hkN),
+      fun m hm2 hmN => (reversible_iff_unit (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hm2)).mp (hm m hm2 hmN)⟩
+  · intro ⟨h3, hk, hm⟩
+    have hN : 0 < N := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 2) h3
+    exact ⟨h3, fun k hkN => (reversible_iff_unit hN).mpr (hk k hkN),
+      fun m hm2 hmN => (reversible_iff_unit (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hm2)).mpr (hm m hm2 hmN)⟩
+
+/-- **24:C11, coherence by reversibility.** A system of `N` states is coherent exactly when `N` is at least three and
+prime, and Kurepa's statement holds at `N`. -/
+theorem coherent_reversible_iff (N : Nat) : CoherentRev N ↔ Coherent N :=
+  (coherent_rev_iff_units N).trans (coherent_iff_units N)
+
 end Kurepa
 
 end FRC
@@ -57212,10 +57276,10 @@ end FRC
 /-! inlined: FrcCore/Theme/KurepaLaws.lean -/
 
 /-!
-# FrcCore.Theme.KurepaLaws — Kurepa's statement as two cycles on the laws (24-kurepa)
+# FrcCore.Theme.KurepaLaws — Kurepa's statement as two cycles on the permutations (24-kurepa)
 
 For `N ≥ 2`, Kurepa's statement at `N` holds exactly when every common divisor of `N!` and `K N` divides `2`, and
-exactly when the walk with the step `K N` on the `N!` laws falls into two cycles (24:C5, 24:C3). At a first failure
+exactly when the walk with the step `K N` on the `N!` permutations falls into two cycles (24:C5, 24:C3). At a first failure
 `ℓ` the common divisors of `ℓ!` and `K ℓ` are the divisors of `2 ℓ` (24:C4). No axioms.
 -/
 
@@ -57291,7 +57355,7 @@ theorem kurepa_iff_common_two {N : Nat} (hN : 2 ≤ N) :
      exact absurd h2 (by decide))⟩
 
 /-- 24:C5: for `N ≥ 2`, Kurepa's statement at `N` holds exactly when the walk with the step `K N` on the `N!`
-laws falls into two cycles: the least return time `k₀` satisfies `N! = 2 k₀`. -/
+permutations falls into two cycles: the least return time `k₀` satisfies `N! = 2 k₀`. -/
 theorem kurepa_iff_two_cycles {N : Nat} (hN : 2 ≤ N) :
     KurepaAt N ↔ ∃ k₀, fact N = k₀ * 2 ∧ 0 < k₀ ∧ ∀ k, (k * K N) % fact N = 0 ↔ k % k₀ = 0 := by
   constructor
@@ -59502,13 +59566,13 @@ end FRC
 /-! inlined: FrcCore/Theme/KurepaPerm.lean -/
 
 /-!
-# FrcCore.Theme.KurepaPerm — the laws on `n` states and their counts, first stage (24-kurepa)
+# FrcCore.Theme.KurepaPerm — the permutations on `n` states and their counts, first stage (24-kurepa)
 
-The count of the laws with no fixed state has the recurrence `der (n + 2) = (n + 1) (der (n + 1) + der n)`. On
+The count of the permutations with no fixed state has the recurrence `der (n + 2) = (n + 1) (der (n + 1) + der n)`. On
 every shell it is the residue `DS n` of the paper's alternating recurrence (`der_eq`), so the left factorial of an
-odd cardinality is the count `der (p - 1)` on the shell (24:D1). The laws on `n` states are enumerated by the
-insertion of the last state into a cycle. The enumeration is exact (second stage): every member is a law, every
-law is a member, no member occurs twice, and the laws number `n!` (`laws_exact`). The counts of the laws with no
+odd cardinality is the count `der (p - 1)` on the shell (24:D1). The permutations on `n` states are enumerated by the
+insertion of the last state into a cycle. The enumeration is exact (second stage): every member is a permutation, every
+permutation is a member, no member occurs twice, and the permutations number `n!` (`laws_exact`). The counts of the permutations with no
 fixed state and of the single cycles are in `KurepaPermFix.lean` and `KurepaPermCycle.lean`. No axioms.
 -/
 
@@ -59516,7 +59580,7 @@ namespace FRC
 
 namespace Kurepa
 
-/-- The number of laws on `n` states with no fixed state, by the recurrence of the count. -/
+/-- The number of permutations on `n` states with no fixed state, by the recurrence of the count. -/
 def der : Nat → Nat
   | 0 => 1
   | 1 => 0
@@ -59561,7 +59625,7 @@ end shell
 
 /-! ### Lists of values -/
 
-/-- The value of a law at the state `i`: the `i`-th entry of the list, and `0` beyond its end. Lean's own
+/-- The value of a permutation at the state `i`: the `i`-th entry of the list, and `0` beyond its end. Lean's own
 `List.getD` depends on `propext`, so the module reads a list by this recursion. -/
 def nth : List Nat → Nat → Nat
   | [], _ => 0
@@ -59630,16 +59694,16 @@ theorem nth_tab (f : Nat → Nat) : ∀ k i, i < k → nth (tab f k) i = f i
       rw [length_tab] at e
       rw [he]; exact e
 
-/-! ### Laws -/
+/-! ### Permutations -/
 
-/-- A law on `n` states: a list of `n` values below `n`, no value twice. -/
+/-- A permutation on `n` states: a list of `n` values below `n`, no value twice. -/
 @[reducible] def IsLaw (n : Nat) (σ : List Nat) : Prop :=
   σ.length = n ∧ (∀ i, i < n → nth σ i < n) ∧ (∀ i j, i < n → j < n → nth σ i = nth σ j → i = j)
 
 theorem isLaw_nil : IsLaw 0 [] :=
   ⟨rfl, fun i h => absurd h (Nat.not_lt_zero i), fun i _ h _ _ => absurd h (Nat.not_lt_zero i)⟩
 
-/-- A law takes every value: the pigeonhole of the core. -/
+/-- A permutation takes every value: the pigeonhole of the core. -/
 theorem law_surj {n : Nat} {τ : List Nat} (h : IsLaw n τ) {v : Nat} (hv : v < n) : ∃ j, j < n ∧ nth τ j = v :=
   Shell.mem_imageList (Pigeonhole.mem_of_nodup_of_length_lt n (Shell.imageList (nth τ) n)
     (Shell.imageList_nodup h.2.2 (Nat.le_refl n))
@@ -59647,8 +59711,8 @@ theorem law_surj {n : Nat} {τ : List Nat} (h : IsLaw n τ) {v : Nat} (hv : v < 
       | ⟨j, hj, ej⟩ => ej ▸ h.2.1 j hj)
     (Shell.imageList_length (nth τ) n) v hv)
 
-/-- The law on `n + 1` states that inserts the last state `n` after the state `j` in the cycle of `j`; at
-`j = n` the last state is a fixed state. A law is the list of its values. -/
+/-- The permutation on `n + 1` states that inserts the last state `n` after the state `j` in the cycle of `j`; at
+`j = n` the last state is a fixed state. A permutation is the list of its values. -/
 def insAt (σ : List Nat) (n j : Nat) : List Nat :=
   if j = n then σ ++ [n] else σ.set j n ++ [nth σ j]
 
@@ -59666,7 +59730,7 @@ theorem length_insAt {σ : List Nat} {n : Nat} (hl : σ.length = n) (j : Nat) : 
     rw [insAt_inner σ e]
     exact (length_app (σ.set j n) [nth σ j]).trans (congrArg (fun k => k + 1) ((length_set σ j n).trans hl))
 
-/-- The inserted law sends `j` to the last state. -/
+/-- The inserted permutation sends `j` to the last state. -/
 theorem nth_ins_self {σ : List Nat} {n : Nat} (hl : σ.length = n) {j : Nat} (hj : j ≤ n) :
     nth (insAt σ n j) j = n :=
   match Nat.decEq j n with
@@ -59679,7 +59743,7 @@ theorem nth_ins_self {σ : List Nat} {n : Nat} (hl : σ.length = n) {j : Nat} (h
     rw [insAt_inner σ e, nth_app_left (σ.set j n) [nth σ j] j (by rw [length_set, hl]; exact hlt)]
     exact nth_set_eq σ j n (by rw [hl]; exact hlt)
 
-/-- The inserted law keeps the value at every other state below `n`. -/
+/-- The inserted permutation keeps the value at every other state below `n`. -/
 theorem nth_ins_other {σ : List Nat} {n : Nat} (hl : σ.length = n) {j i : Nat} (hi : i < n) (hij : i ≠ j) :
     nth (insAt σ n j) i = nth σ i :=
   match Nat.decEq j n with
@@ -59690,14 +59754,14 @@ theorem nth_ins_other {σ : List Nat} {n : Nat} (hl : σ.length = n) {j i : Nat}
     rw [insAt_inner σ e, nth_app_left (σ.set j n) [nth σ j] i (by rw [length_set, hl]; exact hi)]
     exact nth_set_ne σ j n i hij
 
-/-- The inserted law sends the last state to the old value at `j`, for `j < n`. -/
+/-- The inserted permutation sends the last state to the old value at `j`, for `j < n`. -/
 theorem nth_ins_top {σ : List Nat} {n : Nat} (hl : σ.length = n) {j : Nat} (hj : j ≠ n) :
     nth (insAt σ n j) n = nth σ j := by
   rw [insAt_inner σ hj]
   have h := nth_app_right (σ.set j n) (nth σ j)
   rw [length_set, hl] at h; exact h
 
-/-- At a state `i ≠ j` the inserted law has a value of the old law, at the state `c`. -/
+/-- At a state `i ≠ j` the inserted permutation has a value of the old permutation, at the state `c`. -/
 theorem ins_other {σ : List Nat} {n j : Nat} (hl : σ.length = n) (hj : j ≤ n) {i : Nat} (hi : i < n + 1)
     (hij : i ≠ j) : ∃ c, c < n ∧ nth (insAt σ n j) i = nth σ c ∧ (i < n → c = i) ∧ (i = n → c = j) :=
   match Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hi) with
@@ -59707,7 +59771,7 @@ theorem ins_other {σ : List Nat} {n j : Nat} (hl : σ.length = n) (hj : j ≤ n
     refine ⟨j, Nat.lt_of_le_of_ne hj hjn, ?_, fun hlt => absurd he (Nat.ne_of_lt hlt), fun _ => rfl⟩
     rw [he]; exact nth_ins_top hl hjn
 
-/-- The insertion of the last state into a law on `n` states is a law on `n + 1` states. -/
+/-- The insertion of the last state into a permutation on `n` states is a permutation on `n + 1` states. -/
 theorem insAt_law {n j : Nat} {σ : List Nat} (h : IsLaw n σ) (hj : j ≤ n) : IsLaw (n + 1) (insAt σ n j) := by
   obtain ⟨hl, hv, hinj⟩ := h
   refine ⟨length_insAt hl j, fun i hi => ?_, fun i i' hi hi' e => ?_⟩
@@ -59744,7 +59808,7 @@ theorem insAt_law {n j : Nat} {σ : List Nat} (h : IsLaw n σ) (hj : j ≤ n) : 
           | inl hlt' => exact absurd ((c1' hlt').symm.trans (ecc.symm.trans (c2 he))) ei'
           | inr he' => exact he.trans he'.symm
 
-/-- The insertion determines the law and the place: it is one to one. -/
+/-- The insertion determines the permutation and the place: it is one to one. -/
 theorem insAt_inj {n j j' : Nat} {σ σ' : List Nat} (h : IsLaw n σ) (h' : IsLaw n σ') (hj : j ≤ n) (hj' : j' ≤ n)
     (e : insAt σ n j = insAt σ' n j') : σ = σ' ∧ j = j' := by
   have hτ := insAt_law h hj
@@ -59761,7 +59825,7 @@ theorem insAt_inj {n j j' : Nat} {σ σ' : List Nat} (h : IsLaw n σ) (h' : IsLa
   | isFalse ei =>
     rw [← nth_ins_other h.1 hi ei, e]; exact nth_ins_other h'.1 hi ei
 
-/-- The old law read from the new one: the value at `j` is the new value at the last state. -/
+/-- The old permutation read from the new one: the value at `j` is the new value at the last state. -/
 def splitFun (τ : List Nat) (n j i : Nat) : Nat := if i = j then nth τ n else nth τ i
 
 theorem splitFun_self (τ : List Nat) (n j : Nat) : splitFun τ n j j = nth τ n := ite_eq_left rfl
@@ -59769,7 +59833,7 @@ theorem splitFun_self (τ : List Nat) (n j : Nat) : splitFun τ n j j = nth τ n
 theorem splitFun_other (τ : List Nat) (n : Nat) {j i : Nat} (h : i ≠ j) : splitFun τ n j i = nth τ i :=
   ite_eq_right h
 
-/-- Every law on `n + 1` states is the insertion of the last state into a law on `n` states. -/
+/-- Every permutation on `n + 1` states is the insertion of the last state into a permutation on `n` states. -/
 theorem law_split {n : Nat} {τ : List Nat} (h : IsLaw (n + 1) τ) :
     ∃ σ j, IsLaw n σ ∧ j ≤ n ∧ τ = insAt σ n j := by
   obtain ⟨j, hj, hjn⟩ := law_surj h (Nat.lt_succ_self n)
@@ -59813,29 +59877,29 @@ theorem law_split {n : Nat} {τ : List Nat} (h : IsLaw (n + 1) τ) :
       | inl hlt' => rw [c1 hlt']; exact (splitFun_other τ n ei).symm
       | inr he => rw [c2 he, he]; exact (splitFun_self τ n j).symm
 
-/-! ### The laws on `n` states, enumerated -/
+/-! ### The permutations on `n` states, enumerated -/
 
 /-- The insertions of the last state into `σ` at the places below `m`. -/
 def insAll (σ : List Nat) (n : Nat) : Nat → List (List Nat)
   | 0 => []
   | k + 1 => insAt σ n k :: insAll σ n k
 
-/-- All the insertions of the last state into the laws of a list. -/
+/-- All the insertions of the last state into the permutations of a list. -/
 def lawsStep (n : Nat) : List (List Nat) → List (List Nat)
   | [] => []
   | σ :: L => insAll σ n (n + 1) ++ lawsStep n L
 
-/-- The laws on `n` states. -/
+/-- The permutations on `n` states. -/
 def laws : Nat → List (List Nat)
   | 0 => [[]]
   | n + 1 => lawsStep n (laws n)
 
-/-- Membership in a list of laws, by recursion. -/
+/-- Membership in a list of permutations, by recursion. -/
 def memL (x : List Nat) : List (List Nat) → Prop
   | [] => False
   | a :: L => a = x ∨ memL x L
 
-/-- No law twice, by recursion. -/
+/-- No permutation twice, by recursion. -/
 def NoDupL : List (List Nat) → Prop
   | [] => True
   | a :: L => ¬ memL a L ∧ NoDupL L
@@ -59870,13 +59934,13 @@ theorem memL_lawsStep (n : Nat) (τ : List Nat) : ∀ L, memL τ (lawsStep n L) 
         (hσ.elim (fun e => Or.inl ((memL_insAll τ a n (n + 1)).mpr (e ▸ r)))
           (fun m => Or.inr ((memL_lawsStep n τ L).mpr ⟨σ, m, r⟩)))⟩
 
-/-- Every member of the enumeration is a law. -/
+/-- Every member of the enumeration is a permutation. -/
 theorem laws_sound : ∀ n σ, memL σ (laws n) → IsLaw n σ
   | 0, _, h => h.elim (fun e => e ▸ isLaw_nil) False.elim
   | n + 1, _, h => match (memL_lawsStep n _ (laws n)).mp h with
     | ⟨σ', hσ', _, hj, e⟩ => e ▸ insAt_law (laws_sound n σ' hσ') (Nat.le_of_lt_succ hj)
 
-/-- Every law is a member of the enumeration. -/
+/-- Every permutation is a member of the enumeration. -/
 theorem laws_complete : ∀ n σ, IsLaw n σ → memL σ (laws n)
   | 0, [], _ => Or.inl rfl
   | 0, _ :: _, h => absurd h.1 (Nat.succ_ne_zero _)
@@ -59910,7 +59974,7 @@ theorem nodup_lawsStep (n : Nat) : ∀ L, (∀ σ, memL σ L → IsLaw n σ) →
           hnd.1 ((insAt_inj (hl a (Or.inl rfl)) (hl σ (Or.inr hσ)) (Nat.le_of_lt_succ hj)
             (Nat.le_of_lt_succ hj') (e.trans e'.symm)).1 ▸ hσ))
 
-/-- No law occurs twice in the enumeration. -/
+/-- No permutation occurs twice in the enumeration. -/
 theorem laws_nodup : ∀ n, NoDupL (laws n)
   | 0 => ⟨id, trivial⟩
   | n + 1 => nodup_lawsStep n (laws n) (laws_sound n) (laws_nodup n)
@@ -59926,25 +59990,25 @@ theorem length_lawsStep (n : Nat) : ∀ L : List (List Nat), (lawsStep n L).leng
     rw [length_app, length_insAll, length_lawsStep n L]
     exact (Nat.add_comm _ _).trans (Nat.mul_succ _ _).symm
 
-/-- The laws on `n` states number `n!`. -/
+/-- The permutations on `n` states number `n!`. -/
 theorem count_laws : ∀ n, (laws n).length = fact n
   | 0 => rfl
   | n + 1 => by
     show (lawsStep n (laws n)).length = (n + 1) * fact n
     rw [length_lawsStep, count_laws n]
 
-/-- 24:B1, the enumeration is exact: the members of `laws n` are the laws on `n` states, each once, and they
+/-- 24:B1, the enumeration is exact: the members of `permutations n` are the permutations on `n` states, each once, and they
 number `n!`. -/
 theorem laws_exact (n : Nat) :
     (∀ σ, memL σ (laws n) ↔ IsLaw n σ) ∧ NoDupL (laws n) ∧ (laws n).length = fact n :=
   ⟨fun σ => ⟨laws_sound n σ, laws_complete n σ⟩, laws_nodup n, count_laws n⟩
 
-/-- The number of laws of all the parts of a system of `n` states together. -/
+/-- The number of permutations of all the parts of a system of `n` states together. -/
 def lawsOfParts : Nat → Nat
   | 0 => 0
   | n + 1 => lawsOfParts n + (laws n).length
 
-/-- 24:B1: the left factorial `K n` is the number of laws of all the parts of a system of `n` states together. -/
+/-- 24:B1: the left factorial `K n` is the number of permutations of all the parts of a system of `n` states together. -/
 theorem K_counts_laws : ∀ n, lawsOfParts n = K n
   | 0 => rfl
   | n + 1 => by
@@ -59958,11 +60022,11 @@ end FRC
 /-! inlined: FrcCore/Theme/KurepaPermFix.lean -/
 
 /-!
-# FrcCore.Theme.KurepaPermFix — the fixed states of a law under insertion (24-kurepa)
+# FrcCore.Theme.KurepaPermFix — the fixed states of a permutation under insertion (24-kurepa)
 
 The insertion of the last state as a fixed state adds one fixed state. The insertion after a fixed state removes
-one, and the insertion after any other state changes none. Summed over the laws on `n` states this gives the
-recurrence of the table `A n f`, the number of laws on `n` states with `f` fixed states:
+one, and the insertion after any other state changes none. Summed over the permutations on `n` states this gives the
+recurrence of the table `A n f`, the number of permutations on `n` states with `f` fixed states:
 `A (n+1) f + f A n f = A n (f-1) + (f+1) A n (f+1) + n A n f`. No axioms.
 -/
 
@@ -60023,7 +60087,7 @@ theorem sumN_except {φ ψ : Nat → Nat} {j : Nat} (hφ : φ j = 0) : ∀ k, j 
         sumN_congr j (fun i hi => hc i (Nat.lt_succ_of_lt (he ▸ hi)) (Nat.ne_of_lt hi))
       rw [← he, hφ, Nat.add_zero, hcong]
 
-/-- The number of fixed states of a law. -/
+/-- The number of fixed states of a permutation. -/
 def fixes (σ : List Nat) : Nat := sumN (fun i => ind (nth σ i) i) σ.length
 
 theorem fixes_eq {n : Nat} {σ : List Nat} (hl : σ.length = n) :
@@ -60080,7 +60144,7 @@ theorem sum_two (φ u : Nat → Nat) (x y : Nat) : ∀ k, (∀ j, j < k → φ j
       FRC.Nat.add_add_add_comm (sumN φ k) (φ k) (sumN u k * y) (u k * y), ih, hk,
       FRC.Nat.add_add_add_comm (sumN u k * x) (k * y) (u k * x) y]
 
-/-- The insertions of the last state into one law, counted by their fixed states. -/
+/-- The insertions of the last state into one permutation, counted by their fixed states. -/
 theorem per_law {n : Nat} {σ : List Nat} (h : IsLaw n σ) (f : Nat) :
     sumN (fun j => ind (fixes (insAt σ n j)) f) (n + 1) + fixes σ * ind (fixes σ) f =
       ind (fixes σ + 1) f + (fixes σ * ind (fixes σ) (f + 1) + n * ind (fixes σ) f) := by
@@ -60093,7 +60157,7 @@ theorem per_law {n : Nat} {σ : List Nat} (h : IsLaw n σ) (f : Nat) :
   rw [fixes_ins_last h, Nat.add_right_comm _ (ind (fixes σ + 1) f) _, hs]
   exact Nat.add_comm _ _
 
-/-! ### Sums over a list of laws -/
+/-! ### Sums over a list of permutations -/
 
 def sumL (φ : List Nat → Nat) : List (List Nat) → Nat
   | [] => 0
@@ -60148,7 +60212,7 @@ theorem sumL_zero : ∀ L, sumL (fun _ => 0) L = 0
 
 /-! ### The table of the fixed states -/
 
-/-- The number of laws on `n` states with `f` fixed states. -/
+/-- The number of permutations on `n` states with `f` fixed states. -/
 def A (n f : Nat) : Nat := sumL (fun σ => ind (fixes σ) f) (laws n)
 
 /-- The recurrence of the table, from the insertion of the last state. -/
@@ -60179,7 +60243,7 @@ theorem prev_zero (n : Nat) : sumL (fun σ => ind (fixes σ + 1) 0) (laws n) = 0
 theorem prev_succ (n f : Nat) : sumL (fun σ => ind (fixes σ + 1) (f + 1)) (laws n) = A n f :=
   sumL_congr (laws n) (fun σ _ => ind_succ (fixes σ) f)
 
-/-- No law on `n` states has more than `n` fixed states. -/
+/-- No permutation on `n` states has more than `n` fixed states. -/
 theorem A_zero {n f : Nat} (h : n < f) : A n f = 0 :=
   (sumL_congr (laws n) (fun σ m =>
     ind_ne (Nat.ne_of_lt (Nat.lt_of_le_of_lt (fixes_le (laws_sound n σ m).1) h)))).trans (sumL_zero (laws n))
@@ -60191,11 +60255,11 @@ end FRC
 /-! inlined: FrcCore/Theme/KurepaPermDer.lean -/
 
 /-!
-# FrcCore.Theme.KurepaPermDer — the laws with no fixed state number `der n` (24-kurepa)
+# FrcCore.Theme.KurepaPermDer — the permutations with no fixed state number `der n` (24-kurepa)
 
 `L r k` is the number of ways to choose `k` states among `r + k`. The table of the fixed states has the closed
 form `A (m + f) f = L m f * der m`: choose the fixed states, and let the other `m` states have none. At `f = 0`
-the laws on `n` states with no fixed state number `der n` (`count_der`). No axioms.
+the permutations on `n` states with no fixed state number `der n` (`count_der`). No axioms.
 -/
 
 namespace FRC
@@ -60302,12 +60366,12 @@ theorem table_succ (n : Nat) (ih : ∀ m f, m + f = n → A n f = L m f * der m)
       rw [hA]
       exact (FRC.Nat.add_mul _ _ _).symm
 
-/-- The closed form of the table: the laws on `m + f` states with `f` fixed states number `L m f * der m`. -/
+/-- The closed form of the table: the permutations on `m + f` states with `f` fixed states number `L m f * der m`. -/
 theorem table : ∀ n m f, m + f = n → A n f = L m f * der m
   | 0 => table_zero
   | n + 1 => table_succ n (table n)
 
-/-- 24:D1, the count: the laws on `n` states with no fixed state number `der n`. -/
+/-- 24:D1, the count: the permutations on `n` states with no fixed state number `der n`. -/
 theorem count_der (n : Nat) : A n 0 = der n :=
   (table n n 0 (Nat.add_zero n)).trans ((congrArg (fun x => x * der n) (L_col n)).trans (Nat.one_mul _))
 
@@ -60320,7 +60384,7 @@ end FRC
 /-!
 # FrcCore.Theme.KurepaPermCycle — the single cycles on `n` states number `(n - 1)!` (24-kurepa)
 
-A law on `n ≥ 1` states is a single cycle when its walk from the state `0` does not return before `n` steps.
+A permutation on `n ≥ 1` states is a single cycle when its walk from the state `0` does not return before `n` steps.
 The insertion of the last state after a state `j < n` keeps a single cycle single, and no other insertion gives
 one (`single_ins`, `single_of_ins`). The single cycles on `n + 1` states therefore number `n!`
 (`count_single`), and a single cycle on at least two states has no fixed state (`single_no_fix`). No axioms.
@@ -60330,7 +60394,7 @@ namespace FRC
 
 namespace Kurepa
 
-/-- The state after `k` steps of the walk of the law from the state `x`. -/
+/-- The state after `k` steps of the walk of the permutation from the state `x`. -/
 def iter (σ : List Nat) : Nat → Nat → Nat
   | 0, x => x
   | k + 1, x => nth σ (iter σ k x)
@@ -60383,7 +60447,7 @@ theorem walk_bound {n : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) (m : 
     rw [show iter σ i 0 = e from ei] at h1
     exact h1
 
-/-- The walk of a law on `n` states returns to the state `0` within `n` steps. -/
+/-- The walk of a permutation on `n` states returns to the state `0` within `n` steps. -/
 theorem walk_returns {n : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) :
     ∃ r, 0 < r ∧ r ≤ n ∧ iter σ r 0 = 0 :=
   match least_or_none (fun d => 0 < d ∧ iter σ d 0 = 0) (fun _ => inferInstance) (n + 1) with
@@ -60403,7 +60467,7 @@ theorem single_surj {n : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) (hs 
   exact Shell.mem_imageList (Pigeonhole.mem_of_nodup_of_length_lt n _ hnd (walk_bound h hn n)
     (Shell.imageList_length _ n) x hx)
 
-/-- Before its first visit to `j`, the walk of the inserted law is the walk of the old law. -/
+/-- Before its first visit to `j`, the walk of the inserted permutation is the walk of the old permutation. -/
 theorem walk_prefix {n j : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) :
     ∀ k, (∀ i, i < k → iter σ i 0 ≠ j) → iter (insAt σ n j) k 0 = iter σ k 0
   | 0, _ => rfl
@@ -60412,8 +60476,8 @@ theorem walk_prefix {n j : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) :
     rw [walk_prefix h hn k (fun i hi => hk i (Nat.lt_succ_of_lt hi))]
     exact nth_ins_other h.1 (iter_lt h hn k) (hk k (Nat.lt_succ_self k))
 
-/-- After its first visit to `j`, at the step `t`, the walk of the inserted law is one step behind the walk of
-the old law, until the old walk visits `j` again. -/
+/-- After its first visit to `j`, at the step `t`, the walk of the inserted permutation is one step behind the walk of
+the old permutation, until the old walk visits `j` again. -/
 theorem walk_suffix {n j t : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) (hj : j < n)
     (ht : iter σ t 0 = j) (hpre : ∀ i, i < t → iter σ i 0 ≠ j) :
     ∀ k, t < k → (∀ i, t < i → i < k → iter σ i 0 ≠ j) → iter (insAt σ n j) (k + 1) 0 = iter σ k 0
@@ -60522,7 +60586,7 @@ theorem sumN_zero {φ : Nat → Nat} : ∀ k, (∀ i, i < k → φ i = 0) → su
     show sumN φ k + φ k = 0
     rw [sumN_zero k (fun i hi => h i (Nat.lt_succ_of_lt hi)), h k (Nat.lt_succ_self k)]
 
-/-- Of the `n + 1` insertions of the last state into a law on `n ≥ 1` states, `n` are single cycles if the law
+/-- Of the `n + 1` insertions of the last state into a permutation on `n ≥ 1` states, `n` are single cycles if the permutation
 is one, and none otherwise. -/
 theorem single_sum {n : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 0 < n) :
     sumN (fun j => sI (insAt σ n j)) (n + 1) = n * sI σ := by
@@ -60571,10 +60635,10 @@ end FRC
 /-!
 # FrcCore.Theme.KurepaPermRows — the counts of rows D1, D3, D5 and D7 (24-kurepa)
 
-The laws on `q + 1` states whose only fixed state is the last one number `der q` (24:D1). The laws on `n ≥ 2`
+The permutations on `q + 1` states whose only fixed state is the last one number `der q` (24:D1). The permutations on `n ≥ 2`
 states with no fixed state that are not a single cycle number `T n = der n - (n - 1)!`. On an odd prime shell
 `p = q + 2`, `K p = 1 + T (p - 1)` (24:D3), and `p` divides `T p` (24:D5). On the shell of `N²` states,
-`N K N = ((N - 1)! + 1) + T N` (24:D5). The laws on `n` states number `n` times the single cycles (24:D7).
+`N K N = ((N - 1)! + 1) + T N` (24:D5). The permutations on `n` states number `n` times the single cycles (24:D7).
 No axioms.
 -/
 
@@ -60582,7 +60646,7 @@ namespace FRC
 
 namespace Kurepa
 
-/-- The indicator of a law on `q + 1` states whose only fixed state is the last one. -/
+/-- The indicator of a permutation on `q + 1` states whose only fixed state is the last one. -/
 def onlyLast (q : Nat) (τ : List Nat) : Nat := ind (nth τ q) q * ind (fixes τ) 1
 
 theorem only_last_ins {q : Nat} {σ : List Nat} (h : IsLaw q σ) :
@@ -60596,12 +60660,12 @@ theorem only_last_ins {q : Nat} {σ : List Nat} (h : IsLaw q σ) :
   rw [nth_ins_self h.1 (Nat.le_refl q), ind_self, Nat.one_mul, fixes_ins_last h]
   exact ind_succ (fixes σ) 0
 
-/-- 24:D1, the count: the laws on `q + 1` states whose only fixed state is the last one number `der q`. -/
+/-- 24:D1, the count: the permutations on `q + 1` states whose only fixed state is the last one number `der q`. -/
 theorem count_only_last (q : Nat) : sumL (onlyLast q) (laws (q + 1)) = der q :=
   (sumL_lawsStep (onlyLast q) q (laws q)).trans
     ((sumL_congr (laws q) (fun σ m => only_last_ins (laws_sound q σ m))).trans (count_der q))
 
-/-- The number of laws on `n` states with no fixed state that are not a single cycle. -/
+/-- The number of permutations on `n` states with no fixed state that are not a single cycle. -/
 def T (n : Nat) : Nat := sumL (fun σ => ind (fixes σ) 0 * ind (sI σ) 0) (laws n)
 
 theorem single_alg : ind 0 0 * ind 1 0 + 1 = ind 0 0 := by decide
@@ -60619,12 +60683,12 @@ theorem der_split {n : Nat} {σ : List Nat} (h : IsLaw n σ) (hn : 2 ≤ n) :
     rw [sI_neg h.1 hs]
     exact nonsingle_alg _
 
-/-- The laws with no fixed state are the single cycles and the laws of `T`, for `n ≥ 2`. -/
+/-- The permutations with no fixed state are the single cycles and the permutations of `T`, for `n ≥ 2`. -/
 theorem T_add {n : Nat} (hn : 2 ≤ n) : T n + S n = der n :=
   ((sumL_add (fun σ => ind (fixes σ) 0 * ind (sI σ) 0) sI (laws n)).symm.trans
     (sumL_congr (laws n) (fun σ m => der_split (laws_sound n σ m) hn))).trans (count_der n)
 
-/-- 24:D7: the laws on `n + 1` states number `n + 1` times the single cycles. -/
+/-- 24:D7: the permutations on `n + 1` states number `n + 1` times the single cycles. -/
 theorem laws_per_single (n : Nat) : fact (n + 1) = (n + 1) * S (n + 1) :=
   congrArg (fun x => (n + 1) * x) (count_single n).symm
 
@@ -60632,7 +60696,7 @@ section shell
 
 variable {p : Nat} [Pos p]
 
-/-- 24:D1: on an odd cardinality `p = q + 1`, `K p` is congruent to the number of laws on `p` states whose only
+/-- 24:D1: on an odd cardinality `p = q + 1`, `K p` is congruent to the number of permutations on `p` states whose only
 fixed state is the last one. -/
 theorem left_factorial_counts_laws {q : Nat} (hq : q + 1 = p) (hodd : p % 2 = 1) :
     K p % p = sumL (onlyLast q) (laws (q + 1)) % p := by
@@ -60654,7 +60718,7 @@ theorem left_factorial_shorter_cycles {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.i
   rw [h1, ← der_eq (q + 1), ← hT, ← ofNat_add', ← factS_eq, factorial_sub_two hq hp hodd]
   exact Shell.add_comm _ _
 
-/-- 24:D5: on an odd prime shell `p = q + 2`, `p` divides the number `T p` of laws on `p` states with no fixed
+/-- 24:D5: on an odd prime shell `p = q + 2`, `p` divides the number `T p` of permutations on `p` states with no fixed
 state and a cycle shorter than `p`. -/
 theorem shorter_cycles_divisible {q : Nat} (hq : q + 2 = p) (hp : FRC.Nat.isPrime p) (hodd : p % 2 = 1) :
     (Shell.ofNat (T (q + 2)) : Shell p) = 0 := by
@@ -60691,20 +60755,20 @@ end FRC
 /-!
 # FrcCore.Theme.KurepaPermSym — the given state of row D1 is any state (24-kurepa)
 
-The laws on `q + 1` states whose only fixed state is a given state `s` number `der q`, for every state `s`
+The permutations on `q + 1` states whose only fixed state is a given state `s` number `der q`, for every state `s`
 (`count_only_at`), and so for the origin `s = 0` (`count_only_origin`). The count of `FrcCore.KurepaPermRows` is the
-case of the last state. Conjugation by the exchange of `s` with the last state maps the laws onto themselves, is
+case of the last state. Conjugation by the exchange of `s` with the last state maps the permutations onto themselves, is
 its own inverse, keeps the number of fixed states, and carries the fixed state `s` to the last state. A sum over
-the exact enumeration of the laws does not change under such a map (`sumL_invol`). No axioms.
+the exact enumeration of the permutations does not change under such a map (`sumL_invol`). No axioms.
 -/
 
 namespace FRC
 
 namespace Kurepa
 
-/-! ### Sums over a list of laws, under a map that is its own inverse -/
+/-! ### Sums over a list of permutations, under a map that is its own inverse -/
 
-/-- Remove the first occurrence of a law from a list. -/
+/-- Remove the first occurrence of a permutation from a list. -/
 def eraseL (a : List Nat) : List (List Nat) → List (List Nat)
   | [] => []
   | b :: M => if b = a then M else b :: eraseL a M
@@ -60736,7 +60800,7 @@ theorem memL_erase_of_ne {x a : List Nat} (hne : x ≠ a) : ∀ M, memL x M → 
       rw [ite_eq_right e]
       exact h.elim Or.inl (fun hm => Or.inr (memL_erase_of_ne hne M hm))
 
-/-- A list with no law twice, inside another list, has the smaller sum. -/
+/-- A list with no permutation twice, inside another list, has the smaller sum. -/
 theorem sumL_le_of_subset (f : List Nat → Nat) :
     ∀ L M, NoDupL L → (∀ x, memL x L → memL x M) → sumL f L ≤ sumL f M
   | [], _, _, _ => Nat.zero_le _
@@ -60748,7 +60812,7 @@ theorem sumL_le_of_subset (f : List Nat → Nat) :
     rw [sumL_erase f a M ha]
     exact Nat.add_le_add_left ih (f a)
 
-/-- The image of a list of laws under a map. -/
+/-- The image of a list of permutations under a map. -/
 def mapL (φ : List Nat → List Nat) : List (List Nat) → List (List Nat)
   | [] => []
   | a :: L => φ a :: mapL φ L
@@ -60782,7 +60846,7 @@ theorem sumL_invol_le (f : List Nat → Nat) (φ : List Nat → List Nat) (L : L
   exact sumL_le_of_subset f (mapL φ L) L (nodup_mapL φ L hnd hinj)
     (fun y hy => match memL_mapL φ y L hy with | ⟨x, hx, e⟩ => e ▸ hφ x hx)
 
-/-- A sum over a list with no law twice does not change under a map of the list onto itself that is its own
+/-- A sum over a list with no permutation twice does not change under a map of the list onto itself that is its own
 inverse. -/
 theorem sumL_invol (f : List Nat → Nat) (φ : List Nat → List Nat) (L : List (List Nat)) (hnd : NoDupL L)
     (hφ : ∀ σ, memL σ L → memL (φ σ) L) (hinv : ∀ σ, memL σ L → φ (φ σ) = σ) :
@@ -60858,7 +60922,7 @@ theorem sumN_sw (g : Nat → Nat) {s q : Nat} (hs : s < q) :
   show sumN (fun i => g (sw s q i)) q + g (sw s q q) = sumN g q + g q
   rw [sw_q hne, h1, sw_s]
 
-/-- The conjugate of a law by the exchange of `s` with the last state `q`. -/
+/-- The conjugate of a permutation by the exchange of `s` with the last state `q`. -/
 def conj (s q : Nat) (τ : List Nat) : List Nat := tab (fun i => sw s q (nth τ (sw s q i))) (q + 1)
 
 theorem nth_conj (s q : Nat) (τ : List Nat) {i : Nat} (hi : i < q + 1) :
@@ -60891,7 +60955,7 @@ theorem fixes_conj {s q : Nat} (hs : s < q) {τ : List Nat} (h : IsLaw (q + 1) �
 
 /-! ### The count -/
 
-/-- The indicator of a law whose only fixed state is `s`. -/
+/-- The indicator of a permutation whose only fixed state is `s`. -/
 def onlyAt (s : Nat) (τ : List Nat) : Nat := ind (nth τ s) s * ind (fixes τ) 1
 
 theorem only_at_conj {s q : Nat} (hs : s < q) {τ : List Nat} (h : IsLaw (q + 1) τ) :
@@ -60900,7 +60964,7 @@ theorem only_at_conj {s q : Nat} (hs : s < q) {τ : List Nat} (h : IsLaw (q + 1)
   show ind (nth (conj s q τ) q) q * ind (fixes (conj s q τ)) 1 = ind (nth τ s) s * ind (fixes τ) 1
   rw [nth_conj s q τ (Nat.lt_succ_self q), fixes_conj hs h, sw_q hne, ind_sw hne, sw_q hne]
 
-/-- 24:D1, for every state: the laws on `q + 1` states whose only fixed state is `s` number `der q`. -/
+/-- 24:D1, for every state: the permutations on `q + 1` states whose only fixed state is `s` number `der q`. -/
 theorem count_only_at (q s : Nat) (hs : s ≤ q) : sumL (onlyAt s) (laws (q + 1)) = der q := by
   cases Nat.lt_or_eq_of_le hs with
   | inr e => rw [e]; exact count_only_last q
@@ -60913,7 +60977,7 @@ theorem count_only_at (q s : Nat) (hs : s ≤ q) : sumL (onlyAt s) (laws (q + 1)
         (fun τ m => conj_conj hlt (laws_sound (q + 1) τ m))
     exact e1.trans (e2.trans (count_only_last q))
 
-/-- 24:D1: the laws on `q + 1` states whose only fixed state is the origin number `der q`. -/
+/-- 24:D1: the permutations on `q + 1` states whose only fixed state is the origin number `der q`. -/
 theorem count_only_origin (q : Nat) : sumL (onlyAt 0) (laws (q + 1)) = der q :=
   count_only_at q 0 (Nat.zero_le q)
 
@@ -60921,14 +60985,14 @@ section shell
 
 variable {p : Nat} [Pos p]
 
-/-- 24:D1: on an odd cardinality `p = q + 1`, `K p` is congruent to the number of laws on `p` states whose only
+/-- 24:D1: on an odd cardinality `p = q + 1`, `K p` is congruent to the number of permutations on `p` states whose only
 fixed state is a given state `s`. -/
 theorem left_factorial_counts_laws_at {q : Nat} (hq : q + 1 = p) (hodd : p % 2 = 1) (s : Nat) (hs : s ≤ q) :
     K p % p = sumL (onlyAt s) (laws (q + 1)) % p := by
   rw [count_only_at q s hs]
   exact left_factorial_count hq hodd
 
-/-- 24:D1: on an odd cardinality `p = q + 1`, `K p` is congruent to the number of laws on `p` states whose only
+/-- 24:D1: on an odd cardinality `p = q + 1`, `K p` is congruent to the number of permutations on `p` states whose only
 fixed state is the origin. -/
 theorem left_factorial_counts_origin {q : Nat} (hq : q + 1 = p) (hodd : p % 2 = 1) :
     K p % p = sumL (onlyAt 0) (laws (q + 1)) % p :=
@@ -61715,7 +61779,7 @@ namespace FRC.Ledger
 /-- p00216 — 00:A14. \textbf{Completeness on walks}: a count $N\ge2$ is prime iff the walk $x\mapsto x+k!$ is a single cycle on $N$ states for every $k<N$; on a prime $N$ the walk with step $\sum_{k<N}k!$ is a single cycle iff $N$ does not divide that sum --- the formal shadow of A3 for walks, beside A10 (24:C6). -/
 theorem p00216 : (∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Nat.isPrime N ↔ ∀ (k : Nat), k < N → ∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.fact k % N ≠ (0 : Nat))) ∧ ∀ {N : Nat}, FRC.Nat.isPrime N → ((∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.K N % N ≠ (0 : Nat)) ↔ FRC.Kurepa.K N % N ≠ (0 : Nat)) :=
   And.intro @FRC.Kurepa.prime_iff_single_cycles (@FRC.Kurepa.prime_walk_single_cycle)
-/-- p24008 — 24:B1. A system of $N$ states with its successor, which closes by return: it returns every state to itself after $N$ steps, not sooner; a count of $s$ is the cycle $C_s$; a law is a permutation of the states; the parts are the systems of $k<N$ states; $\Ku N=\sum_{k<N}k!$ is the number of laws of all the parts together. -/
+/-- p24008 — 24:B1. A system of $N$ states with its successor, which closes by return: it returns every state to itself after $N$ steps, not sooner; a count of $s$ is the cycle $C_s$; the system has $N!$ permutations of its states; the parts are the systems of $k<N$ states; $\Ku N=\sum_{k<N}k!$ is the number of permutations of all the parts together. -/
 theorem p24008 : (∀ (n : Nat), (∀ (σ : List Nat), FRC.Kurepa.memL σ (FRC.Kurepa.laws n) ↔ FRC.Kurepa.IsLaw n σ) ∧ FRC.Kurepa.NoDupL (FRC.Kurepa.laws n) ∧ (FRC.Kurepa.laws n).length = FRC.Kurepa.fact n) ∧ ∀ (n : Nat), FRC.Kurepa.lawsOfParts n = FRC.Kurepa.K n :=
   And.intro @FRC.Kurepa.laws_exact (@FRC.Kurepa.K_counts_laws)
 /-- p24012 — 24:C1. The walk with step $s$ on $N$ states has $\gcd(s,N)$ cycles of equal length. It is a single cycle exactly when $\gcd(s,N)=1$. -/
@@ -61730,37 +61794,37 @@ theorem p24014 : (∀ (n : Nat), FRC.Kurepa.K (n + (4 : Nat)) % (4 : Nat) = (2 :
 /-- p24015 — 24:C4. The range. An odd prime $q$ divides $\gcd(\Ku N,N!)$ exactly when $q\le N$ and $q\mid\Ku q$. Kurepa's statement at $N$ passes to every smaller cardinality. A first failure $\lst$ is an odd prime with divisor $2\lst$, and every $N\ge\lst$ inherits it. Rests on C2, C3. -/
 theorem p24015 : (∀ {q N : Nat}, FRC.Nat.isPrime q → (FRC.Kurepa.K N % q = (0 : Nat) ∧ FRC.Kurepa.fact N % q = (0 : Nat) ↔ q ≤ N ∧ FRC.Kurepa.K q % q = (0 : Nat))) ∧ (∀ {M N : Nat}, M ≤ N → FRC.Kurepa.KurepaAt N → FRC.Kurepa.KurepaAt M) ∧ (∀ {q N : Nat}, FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → q ≤ N → ¬FRC.Kurepa.KurepaAt N ∧ FRC.Kurepa.K N % q = (0 : Nat) ∧ FRC.Kurepa.fact N % q = (0 : Nat)) ∧ (∀ {ℓ : Nat}, ¬FRC.Kurepa.KurepaAt ℓ → (∀ (M : Nat), M < ℓ → FRC.Kurepa.KurepaAt M) → FRC.Nat.isPrime ℓ ∧ (3 : Nat) ≤ ℓ ∧ FRC.Kurepa.K ℓ % ℓ = (0 : Nat)) ∧ ∀ {ℓ : Nat}, FRC.Nat.isPrime ℓ → (3 : Nat) ≤ ℓ → FRC.Kurepa.K ℓ % ℓ = (0 : Nat) → (∀ (M : Nat), M < ℓ → FRC.Kurepa.KurepaAt M) → ∀ {d : Nat}, (0 : Nat) < d → (FRC.Kurepa.fact ℓ % d = (0 : Nat) ∧ FRC.Kurepa.K ℓ % d = (0 : Nat) ↔ (2 : Nat) * ℓ % d = (0 : Nat)) :=
   And.intro @FRC.Kurepa.common_cycle (And.intro @FRC.Kurepa.kurepa_mono (And.intro @FRC.Kurepa.failure_inherited (And.intro @FRC.Kurepa.first_failure_prime (@FRC.Kurepa.first_failure_divisor))))
-/-- p24016 — 24:C5. The cycles. Kurepa's statement at $N$ holds exactly when the walk with step $\Ku m/2$ is a single cycle on every system of $2\le m\le N$ states, and exactly when the walk with step $\Ku N$ on the $N!$ laws has two cycles. Rests on C1--C4. -/
+/-- p24016 — 24:C5. The cycles. Kurepa's statement at $N$ holds exactly when the walk with step $\Ku m/2$ is a single cycle on every system of $2\le m\le N$ states, and exactly when the walk with step $\Ku N$ on the $N!$ permutations has two cycles. Rests on C1--C4. -/
 theorem p24016 : (∀ (N : Nat), FRC.Kurepa.KurepaAt N ↔ ∀ (m : Nat), (2 : Nat) ≤ m → m ≤ N → ∀ (j : Nat), (0 : Nat) < j → j < m → j * FRC.Kurepa.half (FRC.Kurepa.K m) % m ≠ (0 : Nat)) ∧ (∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Kurepa.KurepaAt N ↔ ∃ k₀, FRC.Kurepa.fact N = k₀ * (2 : Nat) ∧ (0 : Nat) < k₀ ∧ ∀ (k : Nat), k * FRC.Kurepa.K N % FRC.Kurepa.fact N = (0 : Nat) ↔ k % k₀ = (0 : Nat))) ∧ (∀ (N : Nat), FRC.Kurepa.KurepaAt N ↔ ∀ (m : Nat), (0 : Nat) < m → m ≤ N → ∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → m % q = (0 : Nat) → FRC.Kurepa.K m % q ≠ (0 : Nat)) ∧ ∀ (N : Nat), FRC.Kurepa.KurepaAt N ↔ ∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → ¬(FRC.Kurepa.K N % q = (0 : Nat) ∧ FRC.Kurepa.fact N % q = (0 : Nat)) :=
   And.intro @FRC.Kurepa.kurepa_iff_half_walks (And.intro @FRC.Kurepa.kurepa_iff_two_cycles (And.intro @FRC.Kurepa.kurepa_iff_systems (@FRC.Kurepa.kurepa_iff_common)))
 /-- p24017 — 24:C6. The walks. On odd $N\ge3$: every walk generated by one part is a single cycle exactly when $N$ is prime; the walk generated by all the parts is a single cycle exactly when $\gcd(N,\Ku N)=1$; a proper subgroup exists exactly when a walk of one part splits. Rests on C1. -/
 theorem p24017 : (∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Nat.isPrime N ↔ ∀ (k : Nat), k < N → ∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.fact k % N ≠ (0 : Nat))) ∧ (∀ {N : Nat}, FRC.Nat.isPrime N → ((∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.K N % N ≠ (0 : Nat)) ↔ FRC.Kurepa.K N % N ≠ (0 : Nat))) ∧ (∀ {N : Nat}, (2 : Nat) ≤ N → ((∃ d, (2 : Nat) ≤ d ∧ d < N ∧ N % d = (0 : Nat)) ↔ ∃ k, k < N ∧ ¬∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.fact k % N ≠ (0 : Nat))) ∧ (∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Nat.isPrime N ↔ ∀ (k : Nat), k < N → ∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → FRC.Kurepa.fact k % d ≠ (0 : Nat))) ∧ ∀ {N : Nat}, FRC.Nat.isPrime N → ((∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → FRC.Kurepa.K N % d ≠ (0 : Nat)) ↔ FRC.Kurepa.K N % N ≠ (0 : Nat)) :=
   And.intro @FRC.Kurepa.prime_iff_single_cycles (And.intro @FRC.Kurepa.prime_walk_single_cycle (And.intro @FRC.Kurepa.subgroup_iff_split (And.intro @FRC.Kurepa.prime_iff_parts (@FRC.Kurepa.prime_walk))))
-/-- p24018 — 24:C7. The coherent cardinalities are every odd prime if Kurepa's hypothesis holds, and the odd primes below $\lst$ otherwise. Every $N\ge\lst$ contains a smaller cycle. Rests on B4, C1, C3--C6, C11. -/
+/-- p24018 — 24:C7. The coherent cardinalities are every prime $N\ge3$ if Kurepa's hypothesis holds, and the primes $3\le N<\lst$ otherwise. Every $N\ge\lst$ contains a smaller cycle. Rests on B4, C1, C3--C6, C11. -/
 theorem p24018 : (∀ {ℓ : Nat}, FRC.Nat.isPrime ℓ → (3 : Nat) ≤ ℓ → FRC.Kurepa.K ℓ % ℓ = (0 : Nat) → (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) → ∀ (N : Nat), FRC.Kurepa.Coherent N ↔ (3 : Nat) ≤ N ∧ FRC.Nat.isPrime N ∧ N < ℓ) ∧ ∀ {N : Nat}, FRC.Kurepa.Coherent N → (∀ (k : Nat), k < N → ∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.fact k % N ≠ (0 : Nat)) ∧ ∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.K N % N ≠ (0 : Nat) :=
   And.intro @FRC.Kurepa.coherent_iff_below (@FRC.Kurepa.coherent_single_cycles)
-/-- p24019 — 24:C8. Two cycles $C_a$ and $C_b$ that advance together fall into $\gcd(a,b)$ cycles. Kurepa's statement at $N$ holds exactly when the cycles of the $N!$ and of the $\Ku N$ laws share only $C_2$. Rests on B1. -/
+/-- p24019 — 24:C8. Two cycles $C_a$ and $C_b$ that advance together fall into $\gcd(a,b)$ cycles. Kurepa's statement at $N$ holds exactly when the cycles of the $N!$ and of the $\Ku N$ permutations share only $C_2$. Rests on B1. -/
 theorem p24019 : (∀ {a b : Nat}, (0 : Nat) < a → (0 : Nat) < b → ∃ L g, a * b = L * g ∧ (∀ (k : Nat), k % a = (0 : Nat) ∧ k % b = (0 : Nat) ↔ k % L = (0 : Nat)) ∧ a % g = (0 : Nat) ∧ b % g = (0 : Nat) ∧ ∀ (d : Nat), (0 : Nat) < d → a % d = (0 : Nat) → b % d = (0 : Nat) → g % d = (0 : Nat)) ∧ ∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Kurepa.KurepaAt N ↔ ∀ (d : Nat), (0 : Nat) < d → FRC.Kurepa.fact N % d = (0 : Nat) → FRC.Kurepa.K N % d = (0 : Nat) → (2 : Nat) % d = (0 : Nat)) :=
   And.intro @FRC.Kurepa.joint_cycles (@FRC.Kurepa.kurepa_iff_common_two)
 set_option linter.defProp false in
-/-- p24020 — 24:D1. $\Ku\ell\equiv\Dn{\ell-1}\pmod\ell$, the number of laws whose only fixed state is the origin, proved here from the alternating sum. -/
+/-- p24020 — 24:D1. $\Ku\ell\equiv\Dn{\ell-1}\pmod\ell$, the number of permutations of $\ell$ states whose only fixed state is the origin, proved here from the alternating sum. -/
 def p24020 := And.intro @FRC.Kurepa.left_factorial_is_derangement (And.intro @FRC.Kurepa.count_der (And.intro @FRC.Kurepa.count_only_last (And.intro @FRC.Kurepa.count_only_at (And.intro @FRC.Kurepa.count_only_origin (@FRC.Kurepa.left_factorial_counts_origin)))))
 /-- p24021 — 24:D2. $\Dn\ell\equiv-1\pmod\ell$. -/
 theorem p24021 : ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (1 : Nat) = p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.DS (q + (1 : Nat)) = (-1 : FRC.Shell p) :=
   @FRC.Kurepa.derangement_self
-/-- p24022 — 24:D3. $(\ell-2)!\equiv1$, so $\Ku\ell\equiv1+T_\ell\pmod\ell$, with $T_\ell$ the number of laws of D1 whose other $\ell-1$ states form more than one cycle. Rests on D1, D8. -/
+/-- p24022 — 24:D3. $(\ell-2)!\equiv1$, so $\Ku\ell\equiv1+T_\ell\pmod\ell$, with $T_\ell$ the number of permutations in D1 whose other $\ell-1$ states form more than one cycle. Rests on D1, D8. -/
 theorem p24022 : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.factS q = (1 : FRC.Shell p)) ∧ (∀ (n : Nat), FRC.Kurepa.S (n + (1 : Nat)) = FRC.Kurepa.fact n) ∧ ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Shell.ofNat (FRC.Kurepa.K p) = (1 : FRC.Shell p) + FRC.Shell.ofNat (FRC.Kurepa.T (q + (1 : Nat))) :=
   And.intro @FRC.Kurepa.factorial_sub_two (And.intro @FRC.Kurepa.count_single (@FRC.Kurepa.left_factorial_shorter_cycles))
 /-- p24023 — 24:D4. $\Dn\ell\equiv-1+\ell\,\Ku\ell\pmod{\ell^{2}}$. Rests on D1. -/
 theorem p24023 : ∀ {N q : Nat} [FRC.Pos (N * N)], q + (1 : Nat) = N → N % (2 : Nat) = (1 : Nat) → FRC.Kurepa.DS N = (-1 : FRC.Shell (N * N)) + FRC.Shell.ofNat N * FRC.Shell.ofNat (FRC.Kurepa.K N) :=
   @FRC.Kurepa.derangement_second_order
-/-- p24024 — 24:D5. $\Ku\ell\equiv W+M_\ell\pmod\ell$, with $W$ the Wilson quotient and $\ell M_\ell$ the number of laws with no fixed state and a cycle shorter than $\ell$. Rests on D4. -/
+/-- p24024 — 24:D5. $\Ku\ell\equiv W+M_\ell\pmod\ell$, with $W$ the Wilson quotient and $\ell M_\ell$ the number of permutations with no fixed state and a cycle shorter than $\ell$. Rests on D4. -/
 theorem p24024 : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.factS (q + (1 : Nat)) + (1 : FRC.Shell p) = (0 : FRC.Shell p) ∧ FRC.Kurepa.DS (q + (1 : Nat) + (1 : Nat)) + -FRC.Kurepa.factS (q + (1 : Nat)) = (0 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Shell.ofNat (FRC.Kurepa.T (q + (2 : Nat))) = (0 : FRC.Shell p)) ∧ ∀ {N q : Nat} [FRC.Pos (N * N)], q + (1 : Nat) = N → N % (2 : Nat) = (1 : Nat) → (2 : Nat) ≤ N → FRC.Shell.ofNat N * FRC.Shell.ofNat (FRC.Kurepa.K N) = FRC.Kurepa.factS q + (1 : FRC.Shell (N * N)) + FRC.Shell.ofNat (FRC.Kurepa.T N) :=
   And.intro @FRC.Kurepa.wilson_quotients (And.intro @FRC.Kurepa.shorter_cycles_divisible (@FRC.Kurepa.wilson_quotient_count))
 set_option linter.defProp false in
 /-- p24025 — 24:D6. $\Dn{n+\ell}\equiv-\Dn n\pmod\ell$: the residues of the counts have the period $2\ell$, and $\Ku\ell$ is their residue at the index $\ell-1$ (D1). -/
 def p24025 := @FRC.Kurepa.derangement_antiperiodic
-/-- p24026 — 24:D7. For $n\ge2$, $n!/\Dn n$ is $n$ times the share of single cycles among the laws on $n$ states with no fixed state. -/
+/-- p24026 — 24:D7. For $n\ge2$, $n!/\Dn n$ is $n$ times the share of single cycles among the permutations of $n$ states with no fixed state. -/
 theorem p24026 : (∀ (n : Nat), FRC.Kurepa.S (n + (1 : Nat)) = FRC.Kurepa.fact n) ∧ (∀ (n : Nat), FRC.Kurepa.fact (n + (1 : Nat)) = (n + (1 : Nat)) * FRC.Kurepa.S (n + (1 : Nat))) ∧ ∀ {n : Nat} {σ : List Nat}, FRC.Kurepa.IsLaw n σ → (2 : Nat) ≤ n → FRC.Kurepa.Single n σ → FRC.Kurepa.fixes σ = (0 : Nat) :=
   And.intro @FRC.Kurepa.count_single (And.intro @FRC.Kurepa.laws_per_single (@FRC.Kurepa.single_no_fix))
 /-- p24027 — 24:D8. Wilson's theorem $(\ell-1)!\equiv-1$ and its reflection $k!\,(\ell-1-k)!\equiv(-1)^{k+1}$ on an odd prime $\ell$, from Fermat's theorem and the bound on the roots of a polynomial. Agrees with \cite{akhtman2026epi}. -/
@@ -61790,10 +61854,10 @@ theorem p24034 : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC
 set_option linter.defProp false in
 /-- p24039 — 24:F4. On a prime $\ell=4m+3$: $W_3\equiv u+h-1\pmod4$, with $W_3$ the number of square factorials less the number of non-square ones and $u$ the integer $1$ or $-1$. Rests on D8. -/
 def p24039 := And.intro @FRC.Kurepa.character_count (And.intro @FRC.Kurepa.character_count_mod (And.intro @FRC.Kurepa.euler_criterion (@FRC.Kurepa.factorial_square_iff)))
-/-- p24041 — 24:G2. Under A6, A8, A10, B4, B7, B9: (1) the totality is coherent; (2) no structure has more than $\Om$ states; (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\lst$ exists, and $\Om$ is the largest prime cardinality below it. Rests on C1, C4--C6, C10--C11, G9. -/
+/-- p24041 — 24:G2. Under A6, A8, A10, B4, B7: (1) the totality is coherent; (2) no structure has more than $\Om$ states; (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\lst$ exists, and $\Om$ is the largest prime cardinality below it. Rests on C1, C4--C6, C10--C11, G9. -/
 theorem p24041 : (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∃ ℓ, FRC.Nat.isPrime ℓ ∧ (3 : Nat) ≤ ℓ ∧ FRC.Kurepa.K ℓ % ℓ = (0 : Nat) ∧ Ω < ℓ ∧ (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) ∧ ∀ (r : Nat), FRC.Nat.isPrime r → r < ℓ → r ≤ Ω) ∧ ∀ (N : Nat), ∃ p, FRC.Nat.isPrime p ∧ N < p ∧ p ≤ FRC.Kurepa.fact N + (1 : Nat) :=
   And.intro @FRC.Kurepa.largest_coherent (@FRC.Kurepa.prime_above)
-/-- p24042 — 24:G3. Under the same rows $\Om\nmid\Ku\Om$, and with B8, in classical arithmetic, extrapolated beyond the totality, an odd prime cardinality $q$ is $\Om$ exactly when Kurepa's statement holds at $q$ and the least prime $r>q$ divides $\Ku r$. At most one $q$ satisfies this condition. Rests on G2, C4. -/
+/-- p24042 — 24:G3. Under the same rows $\Om\nmid\Ku\Om$, and with B8, in classical arithmetic, extrapolated beyond the totality, a prime $q$ is $\Om$ exactly when Kurepa's statement holds at $q$ and the least prime $r>q$ divides $\Ku r$. At most one $q$ satisfies this condition. Rests on G2, C4. -/
 theorem p24042 : (∀ {N : Nat}, FRC.Kurepa.Coherent N → FRC.Kurepa.K N % N ≠ (0 : Nat)) ∧ (∀ {Ω q : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → (FRC.Kurepa.Passes q ↔ q = Ω)) ∧ ∀ {a b : Nat}, FRC.Kurepa.Passes a → FRC.Kurepa.Passes b → a = b :=
   And.intro @FRC.Kurepa.coherent_not_dvd (And.intro @FRC.Kurepa.passes_iff_eq (@FRC.Kurepa.passes_unique))
 /-- p24044 — 24:G5. For $\ell\ge2$ the condition $\ell\nmid\Ku\ell$ is a bounded sentence with every term below $\ell^2$. In every arithmetic frame of $N\ge\ell^2$ states the sentence holds exactly when $\ell\nmid\Ku\ell$. In a frame of $N<\ell$ states it is false whatever $\Ku\ell$ is: a frame holds the sentence of no cardinality above itself. -/
@@ -61805,22 +61869,22 @@ theorem p24045 : ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), N �
 /-- p24052 — 24:P3. In classical arithmetic, extrapolated beyond the totality, Kurepa's statement fails first at the next prime above $\Om$. Falsifier: Kurepa's statement at that prime, in particular a proof of the classical hypothesis, which refutes B8 or the entropy bound A8, A10. Confrontation: the classical hypothesis is open. Rests on G2. -/
 theorem p24052 : (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∃ ℓ, FRC.Nat.isPrime ℓ ∧ (3 : Nat) ≤ ℓ ∧ FRC.Kurepa.K ℓ % ℓ = (0 : Nat) ∧ Ω < ℓ ∧ (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) ∧ ∀ (r : Nat), FRC.Nat.isPrime r → r < ℓ → r ≤ Ω) ∧ ∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ¬∀ (N : Nat), FRC.Kurepa.KurepaAt N :=
   And.intro @FRC.Kurepa.largest_coherent (@FRC.Kurepa.kurepa_fails)
-/-- p24061 — 24:C9. The walk with step $s\ge1$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\gcd(N,s)$ cycles. With the laws of B1 counted as cycles, in pairs for all the parts, this gives the walks of B3. Rests on B1, C1, C8. -/
+/-- p24061 — 24:C9. The walk with step $s\ge1$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\gcd(N,s)$ cycles. With the counts of B1 as cycles, in pairs for all the parts, this gives the walks of B3. Rests on B1, C1, C8. -/
 theorem p24061 : ∀ {s : Nat}, (0 : Nat) < s → ∀ (y t : Nat), (y + t) % s = y % s ↔ t % s = (0 : Nat) :=
   @FRC.Kurepa.joint_return
 /-- p24065 — 24:G7, 00:A16. \textbf{Prime residues are prime cardinalities}: for $n\ge1$ and $N>n^2$ the bounded sentence ``$n$ is prime'' holds in the arithmetic frame of $N$ states (5:B6) iff a system of $n$ states has prime cardinality (A15). So a small of a Subject's window is a prime residue (B21) iff it is a prime cardinality (24:G7). -/
 theorem p24065 : ∀ (N : Nat) (env : Nat → Nat), (1 : Nat) ≤ env (0 : Nat) → env (0 : Nat) * env (0 : Nat) < N → (FRC.Logic.evalF? N env (FRC.Logic.prime (0 : Nat)) = true ↔ FRC.Nat.isPrime (env (0 : Nat))) :=
   @FRC.Kurepa.prime_frame
-/-- p24066 — 24:G8. Under B7 with B9, the sentence of every prime residue $q\ge3$ of a Subject of $\p$ states holds in the frame of $\p$ states: Kurepa's hypothesis holds at every odd prime residue. Falsifier: an odd prime residue $q$ with $q\mid\Ku q$. Rests on G5, G6, G7. -/
+/-- p24066 — 24:G8. Under A6 and B7, the sentence of every prime residue $q\ge3$ of a Subject of $\p$ states holds in the frame of $\p$ states: Kurepa's hypothesis holds at every odd prime residue. Falsifier: an odd prime residue $q$ with $q\mid\Ku q$. Rests on G5, G6, G7. -/
 theorem p24066 : ∀ {N : Nat}, FRC.Kurepa.KurepaAt N → ∀ (m : Nat), (2 : Nat) ≤ m → FRC.Nat.isPrime (m + (1 : Nat)) → m + (1 : Nat) ≤ N → ∀ (P : Nat), (m + (1 : Nat)) * (m + (1 : Nat)) ≤ P → ∀ (env : Nat → Nat), FRC.Logic.evalF? P env (FRC.Kurepa.sentenceAt m) = true :=
   @FRC.Kurepa.residue_kurepa
-/-- p24067 — 24:C10. The walks in another frame. For $a$ coprime to $N$ the change of frame $x\mapsto ax+b$ is a law of the system of $N$ states. It takes the walk with step $s$ to the walk with step $as$, and the two walks have the same cycles. Rests on C1. -/
+/-- p24067 — 24:C10. The walks in another frame. For $a$ coprime to $N$ the change of frame $x\mapsto ax+b$ is a permutation of the system of $N$ states. It takes the walk with step $s$ to the walk with step $as$, and the two walks have the same cycles. Rests on C1. -/
 theorem p24067 : (∀ {N : Nat} [FRC.Pos N] (a b s x : FRC.Shell N), a * (x + s) + b = a * x + b + a * s) ∧ (∀ {N c : Nat}, (0 : Nat) < N → (∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → c % d ≠ (0 : Nat)) → ∀ (k : Nat), (0 : Nat) < k → k < N → k * c % N ≠ (0 : Nat)) ∧ (∀ {N c : Nat}, (0 : Nat) < N → (∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → c % d ≠ (0 : Nat)) → ∃ c', c' < N ∧ c * c' % N = (1 : Nat) % N) ∧ (∀ {N : Nat} [FRC.Pos N] {a : FRC.Shell N}, (∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → a.val % d ≠ (0 : Nat)) → ∀ (s x y : FRC.Shell N), (∃ k, x + k * (a * s) = y) ↔ ∃ k, x + k * s = y) ∧ (∀ {N c : Nat}, (0 : Nat) < N → (∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → c % d ≠ (0 : Nat)) → ∀ (s : Nat), ∃ k₀ a, N = k₀ * a ∧ (0 : Nat) < k₀ ∧ (∀ (k : Nat), k * s % N = (0 : Nat) ↔ k % k₀ = (0 : Nat)) ∧ ∀ (k : Nat), k * (c * s) % N = (0 : Nat) ↔ k % k₀ = (0 : Nat)) ∧ (∀ {N c : Nat}, (0 : Nat) < N → (∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → c % d ≠ (0 : Nat)) → ∀ (s : Nat), (∀ (k : Nat), (0 : Nat) < k → k < N → k * (c * s) % N ≠ (0 : Nat)) ↔ ∀ (k : Nat), (0 : Nat) < k → k < N → k * s % N ≠ (0 : Nat)) ∧ ∀ {N c : Nat}, FRC.Nat.isPrime N → c % N ≠ (0 : Nat) → ∀ (s : Nat), (∀ (k : Nat), (0 : Nat) < k → k < N → k * (c * s) % N ≠ (0 : Nat)) ↔ s % N ≠ (0 : Nat) :=
   And.intro @FRC.Kurepa.reframe_walk (And.intro @FRC.Kurepa.reframe_successor (And.intro @FRC.Kurepa.coprime_unit (And.intro @FRC.Kurepa.coprime_same_cycle (And.intro @FRC.Kurepa.reframe_cycles (And.intro @FRC.Kurepa.reframe_single_cycle (@FRC.Kurepa.prime_reframe))))))
 /-- p24068 — 24:E9. The maps $\varphi_k:x\mapsto kx+1$: $\varphi_1\circ\dots\circ\varphi_n$ is $x\mapsto n!\,x+\Ku n$. On the shell $\varphi_1\circ\dots\circ\varphi_{\ell-1}$ is the reflection $x\mapsto\Ku\ell+1-x$, and after the exchange $x\mapsto1-x$ it is the walk with step $\Ku\ell$. With the ratios $a,2a,\dots$ the reflection is $x\mapsto f(a)+1-x$. Rests on C10, D8, E3. -/
 theorem p24068 : (∀ {p : Nat} [FRC.Pos p] (n : Nat) (x : FRC.Shell p), FRC.Kurepa.frameProduct (1 : FRC.Shell p) n x = FRC.Kurepa.factS n * x + FRC.Kurepa.KS n) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ {a : FRC.Shell p}, a ≠ (0 : FRC.Shell p) → ∀ (x : FRC.Shell p), FRC.Kurepa.frameProduct a (q + (1 : Nat)) x = FRC.Kurepa.fS a + (1 : FRC.Shell p) + -x) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ {a : FRC.Shell p}, a ≠ (0 : FRC.Shell p) → ((∀ (x : FRC.Shell p), FRC.Kurepa.frameProduct a (q + (1 : Nat)) x = (1 : FRC.Shell p) + -x) ↔ FRC.Kurepa.fS a = (0 : FRC.Shell p))) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ∀ (x : FRC.Shell p), FRC.Kurepa.frameProduct (1 : FRC.Shell p) (q + (1 : Nat)) ((1 : FRC.Shell p) + -x) = x + FRC.Shell.ofNat (FRC.Kurepa.K p)) ∧ ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → ((∀ (x : FRC.Shell p), FRC.Kurepa.frameProduct (1 : FRC.Shell p) (q + (1 : Nat)) x = (1 : FRC.Shell p) + -x) ↔ FRC.Shell.ofNat (FRC.Kurepa.K p) = (0 : FRC.Shell p)) :=
   And.intro @FRC.Kurepa.frameProduct_one (And.intro @FRC.Kurepa.frameProduct_reflection (And.intro @FRC.Kurepa.frameProduct_exchange_iff (And.intro @FRC.Kurepa.frameProduct_walk (@FRC.Kurepa.kurepa_iff_not_exchange))))
-/-- p24071 — 24:G9. No structure has more than $\Om$ states: the entropy bound A8, A10, and the totality has no outside (B9). A Subject of $\p$ states registers structures of fewer than $\sqrt\p<\Om^{1/4}$ states. The bound is the measured entropy, no count or registration of a larger structure. With Z2 the totality is the largest coherent structure. Rests on A6, A8, A10, B9. -/
+/-- p24071 — 24:G9. No structure has more than $\Om$ states: the entropy bound A8, A10, and the totality has no outside (A6). A Subject of $\p$ states registers structures of fewer than $\sqrt\p<\Om^{1/4}$ states. The bound is the measured entropy, no count or registration of a larger structure. With Z2 the totality is the largest coherent structure. Rests on A6, A8, A10. -/
 theorem p24071 : ∀ {n p Ω : Nat}, n * n < p → p * p < Ω → n * n * (n * n) < Ω :=
   @FRC.Kurepa.registered_below_fourth_root
 /-- p24074 — 24:P2. In the classical extrapolation, under B8, the largest prime cardinality below the first failure is $17$ modulo $24$. Falsifier: a first failure whose preceding prime lies in another class. Confrontation: none yet, since no failure is known. Rests on G2, A9. -/
@@ -61835,9 +61899,9 @@ def p24079 := And.intro @FRC.Kurepa.half_factorial_square (And.intro @FRC.Kurepa
 /-- p24081 — 24:F3. The bound on a short vector: for integer vectors with $\xi=c\,b+r$, $c$ a nonzero integer, and $\eta\cdot r=0$, $(\eta\cdot b)^{2}\le(\eta\cdot\eta)(\xi\cdot\xi)$. The inequality of Cauchy and Schwarz for integer vectors of every dimension is a part of the proof. -/
 theorem p24081 : (∀ (n k N : Nat) (wp wn zp zn bp bn rp rn : Nat → Nat), (1 : Nat) ≤ k → (∀ (i : Nat), i < n → zp i + k * bn i + rn i = zn i + k * bp i + rp i) → FRC.Kurepa.dotN n wp rp + FRC.Kurepa.dotN n wn rn = FRC.Kurepa.dotN n wp rn + FRC.Kurepa.dotN n wn rp → FRC.Kurepa.dotN n wp bp + FRC.Kurepa.dotN n wn bn = FRC.Kurepa.dotN n wp bn + FRC.Kurepa.dotN n wn bp + N ∨ FRC.Kurepa.dotN n wp bn + FRC.Kurepa.dotN n wn bp = FRC.Kurepa.dotN n wp bp + FRC.Kurepa.dotN n wn bn + N → N * N ≤ (FRC.Kurepa.dotN n (fun i => wp i + wn i) fun i => wp i + wn i) * FRC.Kurepa.dotN n (fun i => zp i + zn i) fun i => zp i + zn i) ∧ (∀ (f g : Nat → Nat) (n : Nat), FRC.Kurepa.dotN n f g * FRC.Kurepa.dotN n f g ≤ FRC.Kurepa.dotN n f f * FRC.Kurepa.dotN n g g) ∧ ∀ (wp wn : Nat → Nat) (n : Nat), (∀ (i : Nat), i < n → wp i = (0 : Nat) ∨ wn i = (0 : Nat)) → (FRC.Kurepa.dotN n (fun i => wp i + wn i) fun i => wp i + wn i) = FRC.Kurepa.dotN n wp wp + FRC.Kurepa.dotN n wn wn :=
   And.intro @FRC.Kurepa.short_vector_bound (And.intro @FRC.Kurepa.cauchy (@FRC.Kurepa.norm_of_parts))
-/-- p24089 — 24:C11. Coherence by frames: an odd system of $N\ge3$ states is coherent (B4) exactly when $N$ is prime and Kurepa's statement holds at $N$. Rests on B4, C1, C5, C6. -/
-theorem p24089 : ∀ (N : Nat), FRC.Kurepa.CoherentUnits N ↔ FRC.Kurepa.Coherent N :=
-  @FRC.Kurepa.coherent_iff_units
+/-- p24089 — 24:C11. Coherence by frames: a system of $N\ge3$ states is coherent (B4) exactly when $N$ is prime and Kurepa's statement holds at $N$. Rests on B4, C1, C5, C6. -/
+theorem p24089 : (∀ (N : Nat), FRC.Kurepa.CoherentRev N ↔ FRC.Kurepa.Coherent N) ∧ ∀ (N : Nat), FRC.Kurepa.CoherentUnits N ↔ FRC.Kurepa.Coherent N :=
+  And.intro @FRC.Kurepa.coherent_reversible_iff (@FRC.Kurepa.coherent_iff_units)
 -- end keys
 
 end FRC.Ledger
@@ -61858,7 +61922,7 @@ theorems live in the theme files.
 namespace FRC.Kurepa
 
 -- Ledger predicates of 24-kurepa (generated by make_predicates.py from docs/24-kurepa/24-kurepa-ledger.json; edit the ledger, not this section)
-/-- 24:B1 (p24008) — A system of $N$ states with its successor, which closes by return: it returns every state to itself after $N$ steps, not sooner; a count of $s$ is the cycle $C_s$; a law is a permutation of the states; the parts are the systems of $k<N$ states; $\Ku N=\sum_{k<N}k!$ is the number of laws of all the parts together. -/
+/-- 24:B1 (p24008) — A system of $N$ states with its successor, which closes by return: it returns every state to itself after $N$ steps, not sooner; a count of $s$ is the cycle $C_s$; the system has $N!$ permutations of its states; the parts are the systems of $k<N$ states; $\Ku N=\sum_{k<N}k!$ is the number of permutations of all the parts together. -/
 theorem laws_of_a_system : (∀ (n : Nat), (∀ (σ : List Nat), FRC.Kurepa.memL σ (FRC.Kurepa.laws n) ↔ FRC.Kurepa.IsLaw n σ) ∧ FRC.Kurepa.NoDupL (FRC.Kurepa.laws n) ∧ (FRC.Kurepa.laws n).length = FRC.Kurepa.fact n) ∧ ∀ (n : Nat), FRC.Kurepa.lawsOfParts n = FRC.Kurepa.K n :=
   @FRC.Ledger.p24008
 /-- 24:C1 (p24012) — The walk with step $s$ on $N$ states has $\gcd(s,N)$ cycles of equal length. It is a single cycle exactly when $\gcd(s,N)=1$. -/
@@ -61873,46 +61937,46 @@ theorem parity_of_left_factorial : (∀ (n : Nat), FRC.Kurepa.K (n + (4 : Nat)) 
 /-- 24:C4 (p24015) — The range. An odd prime $q$ divides $\gcd(\Ku N,N!)$ exactly when $q\le N$ and $q\mid\Ku q$. Kurepa's statement at $N$ passes to every smaller cardinality. A first failure $\lst$ is an odd prime with divisor $2\lst$, and every $N\ge\lst$ inherits it. Rests on C2, C3. -/
 theorem range_of_statement : (∀ {q N : Nat}, FRC.Nat.isPrime q → (FRC.Kurepa.K N % q = (0 : Nat) ∧ FRC.Kurepa.fact N % q = (0 : Nat) ↔ q ≤ N ∧ FRC.Kurepa.K q % q = (0 : Nat))) ∧ (∀ {M N : Nat}, M ≤ N → FRC.Kurepa.KurepaAt N → FRC.Kurepa.KurepaAt M) ∧ (∀ {q N : Nat}, FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → q ≤ N → ¬FRC.Kurepa.KurepaAt N ∧ FRC.Kurepa.K N % q = (0 : Nat) ∧ FRC.Kurepa.fact N % q = (0 : Nat)) ∧ (∀ {ℓ : Nat}, ¬FRC.Kurepa.KurepaAt ℓ → (∀ (M : Nat), M < ℓ → FRC.Kurepa.KurepaAt M) → FRC.Nat.isPrime ℓ ∧ (3 : Nat) ≤ ℓ ∧ FRC.Kurepa.K ℓ % ℓ = (0 : Nat)) ∧ ∀ {ℓ : Nat}, FRC.Nat.isPrime ℓ → (3 : Nat) ≤ ℓ → FRC.Kurepa.K ℓ % ℓ = (0 : Nat) → (∀ (M : Nat), M < ℓ → FRC.Kurepa.KurepaAt M) → ∀ {d : Nat}, (0 : Nat) < d → (FRC.Kurepa.fact ℓ % d = (0 : Nat) ∧ FRC.Kurepa.K ℓ % d = (0 : Nat) ↔ (2 : Nat) * ℓ % d = (0 : Nat)) :=
   @FRC.Ledger.p24015
-/-- 24:C5 (p24016) — The cycles. Kurepa's statement at $N$ holds exactly when the walk with step $\Ku m/2$ is a single cycle on every system of $2\le m\le N$ states, and exactly when the walk with step $\Ku N$ on the $N!$ laws has two cycles. Rests on C1--C4. -/
+/-- 24:C5 (p24016) — The cycles. Kurepa's statement at $N$ holds exactly when the walk with step $\Ku m/2$ is a single cycle on every system of $2\le m\le N$ states, and exactly when the walk with step $\Ku N$ on the $N!$ permutations has two cycles. Rests on C1--C4. -/
 theorem statement_as_cycles : (∀ (N : Nat), FRC.Kurepa.KurepaAt N ↔ ∀ (m : Nat), (2 : Nat) ≤ m → m ≤ N → ∀ (j : Nat), (0 : Nat) < j → j < m → j * FRC.Kurepa.half (FRC.Kurepa.K m) % m ≠ (0 : Nat)) ∧ (∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Kurepa.KurepaAt N ↔ ∃ k₀, FRC.Kurepa.fact N = k₀ * (2 : Nat) ∧ (0 : Nat) < k₀ ∧ ∀ (k : Nat), k * FRC.Kurepa.K N % FRC.Kurepa.fact N = (0 : Nat) ↔ k % k₀ = (0 : Nat))) ∧ (∀ (N : Nat), FRC.Kurepa.KurepaAt N ↔ ∀ (m : Nat), (0 : Nat) < m → m ≤ N → ∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → m % q = (0 : Nat) → FRC.Kurepa.K m % q ≠ (0 : Nat)) ∧ ∀ (N : Nat), FRC.Kurepa.KurepaAt N ↔ ∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → ¬(FRC.Kurepa.K N % q = (0 : Nat) ∧ FRC.Kurepa.fact N % q = (0 : Nat)) :=
   @FRC.Ledger.p24016
 /-- 24:C6 (p24017) — The walks. On odd $N\ge3$: every walk generated by one part is a single cycle exactly when $N$ is prime; the walk generated by all the parts is a single cycle exactly when $\gcd(N,\Ku N)=1$; a proper subgroup exists exactly when a walk of one part splits. Rests on C1. -/
 theorem statement_as_walks : (∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Nat.isPrime N ↔ ∀ (k : Nat), k < N → ∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.fact k % N ≠ (0 : Nat))) ∧ (∀ {N : Nat}, FRC.Nat.isPrime N → ((∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.K N % N ≠ (0 : Nat)) ↔ FRC.Kurepa.K N % N ≠ (0 : Nat))) ∧ (∀ {N : Nat}, (2 : Nat) ≤ N → ((∃ d, (2 : Nat) ≤ d ∧ d < N ∧ N % d = (0 : Nat)) ↔ ∃ k, k < N ∧ ¬∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.fact k % N ≠ (0 : Nat))) ∧ (∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Nat.isPrime N ↔ ∀ (k : Nat), k < N → ∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → FRC.Kurepa.fact k % d ≠ (0 : Nat))) ∧ ∀ {N : Nat}, FRC.Nat.isPrime N → ((∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → FRC.Kurepa.K N % d ≠ (0 : Nat)) ↔ FRC.Kurepa.K N % N ≠ (0 : Nat)) :=
   @FRC.Ledger.p24017
-/-- 24:C7 (p24018) — The coherent cardinalities are every odd prime if Kurepa's hypothesis holds, and the odd primes below $\lst$ otherwise. Every $N\ge\lst$ contains a smaller cycle. Rests on B4, C1, C3--C6, C11. -/
+/-- 24:C7 (p24018) — The coherent cardinalities are every prime $N\ge3$ if Kurepa's hypothesis holds, and the primes $3\le N<\lst$ otherwise. Every $N\ge\lst$ contains a smaller cycle. Rests on B4, C1, C3--C6, C11. -/
 theorem coherent_cardinalities : (∀ {ℓ : Nat}, FRC.Nat.isPrime ℓ → (3 : Nat) ≤ ℓ → FRC.Kurepa.K ℓ % ℓ = (0 : Nat) → (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) → ∀ (N : Nat), FRC.Kurepa.Coherent N ↔ (3 : Nat) ≤ N ∧ FRC.Nat.isPrime N ∧ N < ℓ) ∧ ∀ {N : Nat}, FRC.Kurepa.Coherent N → (∀ (k : Nat), k < N → ∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.fact k % N ≠ (0 : Nat)) ∧ ∀ (j : Nat), (0 : Nat) < j → j < N → j * FRC.Kurepa.K N % N ≠ (0 : Nat) :=
   @FRC.Ledger.p24018
-/-- 24:C8 (p24019) — Two cycles $C_a$ and $C_b$ that advance together fall into $\gcd(a,b)$ cycles. Kurepa's statement at $N$ holds exactly when the cycles of the $N!$ and of the $\Ku N$ laws share only $C_2$. Rests on B1. -/
+/-- 24:C8 (p24019) — Two cycles $C_a$ and $C_b$ that advance together fall into $\gcd(a,b)$ cycles. Kurepa's statement at $N$ holds exactly when the cycles of the $N!$ and of the $\Ku N$ permutations share only $C_2$. Rests on B1. -/
 theorem shared_core : (∀ {a b : Nat}, (0 : Nat) < a → (0 : Nat) < b → ∃ L g, a * b = L * g ∧ (∀ (k : Nat), k % a = (0 : Nat) ∧ k % b = (0 : Nat) ↔ k % L = (0 : Nat)) ∧ a % g = (0 : Nat) ∧ b % g = (0 : Nat) ∧ ∀ (d : Nat), (0 : Nat) < d → a % d = (0 : Nat) → b % d = (0 : Nat) → g % d = (0 : Nat)) ∧ ∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Kurepa.KurepaAt N ↔ ∀ (d : Nat), (0 : Nat) < d → FRC.Kurepa.fact N % d = (0 : Nat) → FRC.Kurepa.K N % d = (0 : Nat) → (2 : Nat) % d = (0 : Nat)) :=
   @FRC.Ledger.p24019
-/-- 24:C9 (p24061) — The walk with step $s\ge1$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\gcd(N,s)$ cycles. With the laws of B1 counted as cycles, in pairs for all the parts, this gives the walks of B3. Rests on B1, C1, C8. -/
+/-- 24:C9 (p24061) — The walk with step $s\ge1$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\gcd(N,s)$ cycles. With the counts of B1 as cycles, in pairs for all the parts, this gives the walks of B3. Rests on B1, C1, C8. -/
 theorem walk_as_return : ∀ {s : Nat}, (0 : Nat) < s → ∀ (y t : Nat), (y + t) % s = y % s ↔ t % s = (0 : Nat) :=
   @FRC.Ledger.p24061
-/-- 24:C10 (p24067) — The walks in another frame. For $a$ coprime to $N$ the change of frame $x\mapsto ax+b$ is a law of the system of $N$ states. It takes the walk with step $s$ to the walk with step $as$, and the two walks have the same cycles. Rests on C1. -/
+/-- 24:C10 (p24067) — The walks in another frame. For $a$ coprime to $N$ the change of frame $x\mapsto ax+b$ is a permutation of the system of $N$ states. It takes the walk with step $s$ to the walk with step $as$, and the two walks have the same cycles. Rests on C1. -/
 theorem walks_in_another_frame : (∀ {N : Nat} [FRC.Pos N] (a b s x : FRC.Shell N), a * (x + s) + b = a * x + b + a * s) ∧ (∀ {N c : Nat}, (0 : Nat) < N → (∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → c % d ≠ (0 : Nat)) → ∀ (k : Nat), (0 : Nat) < k → k < N → k * c % N ≠ (0 : Nat)) ∧ (∀ {N c : Nat}, (0 : Nat) < N → (∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → c % d ≠ (0 : Nat)) → ∃ c', c' < N ∧ c * c' % N = (1 : Nat) % N) ∧ (∀ {N : Nat} [FRC.Pos N] {a : FRC.Shell N}, (∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → a.val % d ≠ (0 : Nat)) → ∀ (s x y : FRC.Shell N), (∃ k, x + k * (a * s) = y) ↔ ∃ k, x + k * s = y) ∧ (∀ {N c : Nat}, (0 : Nat) < N → (∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → c % d ≠ (0 : Nat)) → ∀ (s : Nat), ∃ k₀ a, N = k₀ * a ∧ (0 : Nat) < k₀ ∧ (∀ (k : Nat), k * s % N = (0 : Nat) ↔ k % k₀ = (0 : Nat)) ∧ ∀ (k : Nat), k * (c * s) % N = (0 : Nat) ↔ k % k₀ = (0 : Nat)) ∧ (∀ {N c : Nat}, (0 : Nat) < N → (∀ (d : Nat), (2 : Nat) ≤ d → N % d = (0 : Nat) → c % d ≠ (0 : Nat)) → ∀ (s : Nat), (∀ (k : Nat), (0 : Nat) < k → k < N → k * (c * s) % N ≠ (0 : Nat)) ↔ ∀ (k : Nat), (0 : Nat) < k → k < N → k * s % N ≠ (0 : Nat)) ∧ ∀ {N c : Nat}, FRC.Nat.isPrime N → c % N ≠ (0 : Nat) → ∀ (s : Nat), (∀ (k : Nat), (0 : Nat) < k → k < N → k * (c * s) % N ≠ (0 : Nat)) ↔ s % N ≠ (0 : Nat) :=
   @FRC.Ledger.p24067
-/-- 24:C11 (p24089) — Coherence by frames: an odd system of $N\ge3$ states is coherent (B4) exactly when $N$ is prime and Kurepa's statement holds at $N$. Rests on B4, C1, C5, C6. -/
-theorem coherence_by_frames : ∀ (N : Nat), FRC.Kurepa.CoherentUnits N ↔ FRC.Kurepa.Coherent N :=
+/-- 24:C11 (p24089) — Coherence by frames: a system of $N\ge3$ states is coherent (B4) exactly when $N$ is prime and Kurepa's statement holds at $N$. Rests on B4, C1, C5, C6. -/
+theorem coherence_by_frames : (∀ (N : Nat), FRC.Kurepa.CoherentRev N ↔ FRC.Kurepa.Coherent N) ∧ ∀ (N : Nat), FRC.Kurepa.CoherentUnits N ↔ FRC.Kurepa.Coherent N :=
   @FRC.Ledger.p24089
 set_option linter.defProp false in
-/-- 24:D1 (p24020) — $\Ku\ell\equiv\Dn{\ell-1}\pmod\ell$, the number of laws whose only fixed state is the origin, proved here from the alternating sum. -/
+/-- 24:D1 (p24020) — $\Ku\ell\equiv\Dn{\ell-1}\pmod\ell$, the number of permutations of $\ell$ states whose only fixed state is the origin, proved here from the alternating sum. -/
 def left_factorial_counts_one_fixed := @FRC.Ledger.p24020
 /-- 24:D2 (p24021) — $\Dn\ell\equiv-1\pmod\ell$. -/
 theorem derangements_at_prime : ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (1 : Nat) = p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.DS (q + (1 : Nat)) = (-1 : FRC.Shell p) :=
   @FRC.Ledger.p24021
-/-- 24:D3 (p24022) — $(\ell-2)!\equiv1$, so $\Ku\ell\equiv1+T_\ell\pmod\ell$, with $T_\ell$ the number of laws of D1 whose other $\ell-1$ states form more than one cycle. Rests on D1, D8. -/
+/-- 24:D3 (p24022) — $(\ell-2)!\equiv1$, so $\Ku\ell\equiv1+T_\ell\pmod\ell$, with $T_\ell$ the number of permutations in D1 whose other $\ell-1$ states form more than one cycle. Rests on D1, D8. -/
 theorem single_cycles_at_prime : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.factS q = (1 : FRC.Shell p)) ∧ (∀ (n : Nat), FRC.Kurepa.S (n + (1 : Nat)) = FRC.Kurepa.fact n) ∧ ∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Shell.ofNat (FRC.Kurepa.K p) = (1 : FRC.Shell p) + FRC.Shell.ofNat (FRC.Kurepa.T (q + (1 : Nat))) :=
   @FRC.Ledger.p24022
 /-- 24:D4 (p24023) — $\Dn\ell\equiv-1+\ell\,\Ku\ell\pmod{\ell^{2}}$. Rests on D1. -/
 theorem second_order_count : ∀ {N q : Nat} [FRC.Pos (N * N)], q + (1 : Nat) = N → N % (2 : Nat) = (1 : Nat) → FRC.Kurepa.DS N = (-1 : FRC.Shell (N * N)) + FRC.Shell.ofNat N * FRC.Shell.ofNat (FRC.Kurepa.K N) :=
   @FRC.Ledger.p24023
-/-- 24:D5 (p24024) — $\Ku\ell\equiv W+M_\ell\pmod\ell$, with $W$ the Wilson quotient and $\ell M_\ell$ the number of laws with no fixed state and a cycle shorter than $\ell$. Rests on D4. -/
+/-- 24:D5 (p24024) — $\Ku\ell\equiv W+M_\ell\pmod\ell$, with $W$ the Wilson quotient and $\ell M_\ell$ the number of permutations with no fixed state and a cycle shorter than $\ell$. Rests on D4. -/
 theorem wilson_quotient_form : (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Kurepa.factS (q + (1 : Nat)) + (1 : FRC.Shell p) = (0 : FRC.Shell p) ∧ FRC.Kurepa.DS (q + (1 : Nat) + (1 : Nat)) + -FRC.Kurepa.factS (q + (1 : Nat)) = (0 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {q : Nat}, q + (2 : Nat) = p → FRC.Nat.isPrime p → p % (2 : Nat) = (1 : Nat) → FRC.Shell.ofNat (FRC.Kurepa.T (q + (2 : Nat))) = (0 : FRC.Shell p)) ∧ ∀ {N q : Nat} [FRC.Pos (N * N)], q + (1 : Nat) = N → N % (2 : Nat) = (1 : Nat) → (2 : Nat) ≤ N → FRC.Shell.ofNat N * FRC.Shell.ofNat (FRC.Kurepa.K N) = FRC.Kurepa.factS q + (1 : FRC.Shell (N * N)) + FRC.Shell.ofNat (FRC.Kurepa.T N) :=
   @FRC.Ledger.p24024
 set_option linter.defProp false in
 /-- 24:D6 (p24025) — $\Dn{n+\ell}\equiv-\Dn n\pmod\ell$: the residues of the counts have the period $2\ell$, and $\Ku\ell$ is their residue at the index $\ell-1$ (D1). -/
 def antiperiodic_counts := @FRC.Ledger.p24025
-/-- 24:D7 (p24026) — For $n\ge2$, $n!/\Dn n$ is $n$ times the share of single cycles among the laws on $n$ states with no fixed state. -/
+/-- 24:D7 (p24026) — For $n\ge2$, $n!/\Dn n$ is $n$ times the share of single cycles among the permutations of $n$ states with no fixed state. -/
 theorem share_of_single_cycles : (∀ (n : Nat), FRC.Kurepa.S (n + (1 : Nat)) = FRC.Kurepa.fact n) ∧ (∀ (n : Nat), FRC.Kurepa.fact (n + (1 : Nat)) = (n + (1 : Nat)) * FRC.Kurepa.S (n + (1 : Nat))) ∧ ∀ {n : Nat} {σ : List Nat}, FRC.Kurepa.IsLaw n σ → (2 : Nat) ≤ n → FRC.Kurepa.Single n σ → FRC.Kurepa.fixes σ = (0 : Nat) :=
   @FRC.Ledger.p24026
 /-- 24:D8 (p24027) — Wilson's theorem $(\ell-1)!\equiv-1$ and its reflection $k!\,(\ell-1-k)!\equiv(-1)^{k+1}$ on an odd prime $\ell$, from Fermat's theorem and the bound on the roots of a polynomial. Agrees with \cite{akhtman2026epi}. -/
@@ -61951,10 +62015,10 @@ theorem bound_on_short_vector : (∀ (n k N : Nat) (wp wn zp zn bp bn rp rn : Na
 set_option linter.defProp false in
 /-- 24:F4 (p24039) — On a prime $\ell=4m+3$: $W_3\equiv u+h-1\pmod4$, with $W_3$ the number of square factorials less the number of non-square ones and $u$ the integer $1$ or $-1$. Rests on D8. -/
 def quadratic_count := @FRC.Ledger.p24039
-/-- 24:G2 (p24041) — Under A6, A8, A10, B4, B7, B9: (1) the totality is coherent; (2) no structure has more than $\Om$ states; (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\lst$ exists, and $\Om$ is the largest prime cardinality below it. Rests on C1, C4--C6, C10--C11, G9. -/
+/-- 24:G2 (p24041) — Under A6, A8, A10, B4, B7: (1) the totality is coherent; (2) no structure has more than $\Om$ states; (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\lst$ exists, and $\Om$ is the largest prime cardinality below it. Rests on C1, C4--C6, C10--C11, G9. -/
 theorem largest_coherent_structure : (∀ {Ω : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → ∃ ℓ, FRC.Nat.isPrime ℓ ∧ (3 : Nat) ≤ ℓ ∧ FRC.Kurepa.K ℓ % ℓ = (0 : Nat) ∧ Ω < ℓ ∧ (∀ (q : Nat), FRC.Nat.isPrime q → (3 : Nat) ≤ q → FRC.Kurepa.K q % q = (0 : Nat) → ℓ ≤ q) ∧ ∀ (r : Nat), FRC.Nat.isPrime r → r < ℓ → r ≤ Ω) ∧ ∀ (N : Nat), ∃ p, FRC.Nat.isPrime p ∧ N < p ∧ p ≤ FRC.Kurepa.fact N + (1 : Nat) :=
   @FRC.Ledger.p24041
-/-- 24:G3 (p24042) — Under the same rows $\Om\nmid\Ku\Om$, and with B8, in classical arithmetic, extrapolated beyond the totality, an odd prime cardinality $q$ is $\Om$ exactly when Kurepa's statement holds at $q$ and the least prime $r>q$ divides $\Ku r$. At most one $q$ satisfies this condition. Rests on G2, C4. -/
+/-- 24:G3 (p24042) — Under the same rows $\Om\nmid\Ku\Om$, and with B8, in classical arithmetic, extrapolated beyond the totality, a prime $q$ is $\Om$ exactly when Kurepa's statement holds at $q$ and the least prime $r>q$ divides $\Ku r$. At most one $q$ satisfies this condition. Rests on G2, C4. -/
 theorem first_failure_above : (∀ {N : Nat}, FRC.Kurepa.Coherent N → FRC.Kurepa.K N % N ≠ (0 : Nat)) ∧ (∀ {Ω q : Nat}, FRC.Kurepa.Coherent Ω → (∀ (N : Nat), FRC.Kurepa.Coherent N → N ≤ Ω) → (FRC.Kurepa.Passes q ↔ q = Ω)) ∧ ∀ {a b : Nat}, FRC.Kurepa.Passes a → FRC.Kurepa.Passes b → a = b :=
   @FRC.Ledger.p24042
 /-- 24:G5 (p24044) — For $\ell\ge2$ the condition $\ell\nmid\Ku\ell$ is a bounded sentence with every term below $\ell^2$. In every arithmetic frame of $N\ge\ell^2$ states the sentence holds exactly when $\ell\nmid\Ku\ell$. In a frame of $N<\ell$ states it is false whatever $\Ku\ell$ is: a frame holds the sentence of no cardinality above itself. -/
@@ -61966,10 +62030,10 @@ theorem status_of_hypotheses : (∀ (C : Nat → Prop) (B : Nat → Nat), (∀ (
 /-- 24:G7 (p24065) — For $n\ge1$ and $N>n^2$ the bounded sentence ``$n$ is prime'' holds in the arithmetic frame of $N$ states exactly when a system of $n$ states has prime cardinality. A residue of a Subject's window is a prime residue exactly when it is a prime cardinality. Rests on B5, B6, A6. -/
 theorem prime_residue_is_prime_cardinality : ∀ (N : Nat) (env : Nat → Nat), (1 : Nat) ≤ env (0 : Nat) → env (0 : Nat) * env (0 : Nat) < N → (FRC.Logic.evalF? N env (FRC.Logic.prime (0 : Nat)) = true ↔ FRC.Nat.isPrime (env (0 : Nat))) :=
   @FRC.Ledger.p24065
-/-- 24:G8 (p24066) — Under B7 with B9, the sentence of every prime residue $q\ge3$ of a Subject of $\p$ states holds in the frame of $\p$ states: Kurepa's hypothesis holds at every odd prime residue. Falsifier: an odd prime residue $q$ with $q\mid\Ku q$. Rests on G5, G6, G7. -/
+/-- 24:G8 (p24066) — Under A6 and B7, the sentence of every prime residue $q\ge3$ of a Subject of $\p$ states holds in the frame of $\p$ states: Kurepa's hypothesis holds at every odd prime residue. Falsifier: an odd prime residue $q$ with $q\mid\Ku q$. Rests on G5, G6, G7. -/
 theorem kurepa_at_prime_residues : ∀ {N : Nat}, FRC.Kurepa.KurepaAt N → ∀ (m : Nat), (2 : Nat) ≤ m → FRC.Nat.isPrime (m + (1 : Nat)) → m + (1 : Nat) ≤ N → ∀ (P : Nat), (m + (1 : Nat)) * (m + (1 : Nat)) ≤ P → ∀ (env : Nat → Nat), FRC.Logic.evalF? P env (FRC.Kurepa.sentenceAt m) = true :=
   @FRC.Ledger.p24066
-/-- 24:G9 (p24071) — No structure has more than $\Om$ states: the entropy bound A8, A10, and the totality has no outside (B9). A Subject of $\p$ states registers structures of fewer than $\sqrt\p<\Om^{1/4}$ states. The bound is the measured entropy, no count or registration of a larger structure. With Z2 the totality is the largest coherent structure. Rests on A6, A8, A10, B9. -/
+/-- 24:G9 (p24071) — No structure has more than $\Om$ states: the entropy bound A8, A10, and the totality has no outside (A6). A Subject of $\p$ states registers structures of fewer than $\sqrt\p<\Om^{1/4}$ states. The bound is the measured entropy, no count or registration of a larger structure. With Z2 the totality is the largest coherent structure. Rests on A6, A8, A10. -/
 theorem no_structure_above_totality : ∀ {n p Ω : Nat}, n * n < p → p * p < Ω → n * n * (n * n) < Ω :=
   @FRC.Ledger.p24071
 /-- 24:P1 (p24045) — Under the rows of G2, Kurepa's statement holds at every cardinality up to $\Om$. Falsifier: an odd prime $q\le\Om$ with $q\mid\Ku q$. Confrontation: no failure below $2^{40}$ (A2). Rests on G2. -/

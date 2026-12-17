@@ -103,16 +103,18 @@ theorem kurepa_iff_half_walks (N : Nat) :
 /-! ### Coherence by frames (24:B4, 24:C11)
 
 The unit of a frame of a system of `N` states is a count that shares no divisor from `2` on with `N`. A system is
-coherent when the counts of the laws of its parts are units of frames: `k!` on the system for every `k < N`, and `K m / 2`
-on the system of `m` states for every `2 ≤ m ≤ N` (24:B4). Coherence is then primality with Kurepa's statement (24:C11). -/
+coherent when the rescalings by the counts of the permutations of its parts are reversible: `k!` on the system for every
+`k < N`, and `K m / 2` on the system of `m` states for every `2 ≤ m ≤ N` (24:B4). A rescaling is reversible exactly when
+its count is the unit of a frame (`reversible_iff_unit`), and coherence is then primality with Kurepa's statement
+(24:C11). -/
 
 /-- 24:B4: the count `c` is the unit of a frame of the system of `N` states, a count coprime to `N` (the frame of a system,
 Section 2 of the paper; 24:C10). -/
 def FrameUnit (N c : Nat) : Prop := ∀ d, 2 ≤ d → N % d = 0 → c % d ≠ 0
 
-/-- 24:B4: a system of `N ≥ 3` states is coherent when the counts of the laws of its parts are units of frames: `k!` on
-the system for every `k < N`, and `K m / 2` on the system of `m` states for every `2 ≤ m ≤ N`. The definition of the
-paper takes `N` odd; for even `N ≥ 4` both sides of `coherent_iff_units` fail, so the equivalence holds for every `N`. -/
+/-- 24:B4, by units: a system of `N ≥ 3` states whose counts of the permutations of its parts are units of frames:
+`k!` on the system for every `k < N`, and `K m / 2` on the system of `m` states for every `2 ≤ m ≤ N`. For even `N ≥ 4`
+both sides of `coherent_iff_units` fail, so the equivalence holds for every `N`. -/
 def CoherentUnits (N : Nat) : Prop :=
   3 ≤ N ∧ (∀ k, k < N → FrameUnit N (fact k)) ∧ (∀ m, 2 ≤ m → m ≤ N → FrameUnit m (half (K m)))
 
@@ -130,6 +132,68 @@ theorem coherent_iff_units (N : Nat) : CoherentUnits N ↔ Coherent N := by
     refine ⟨h3, (prime_iff_parts h2).mp hp, ?_⟩
     intro m hm2 hmN
     exact (walk_single_cycle (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hm2)).mp ((kurepa_iff_half_walks N).mp hK m hm2 hmN)
+
+/-! ### Coherence by reversibility (24:B4, 24:C11)
+
+The rescaling `x ↦ c x + b` takes the state `x` steps from the origin to the state that the walk with step `c` reaches
+from `b` after `x` steps. It sends no two states to the same state exactly when that walk visits every state, so exactly
+when `c` is the unit of a frame (Section 2 of the paper; 24:C1). -/
+
+/-- 24:B4: the rescaling `x ↦ c x + b` of the system of `N` states is reversible: for every residue `b` it sends no
+two states to the same state. -/
+def Reversible (N c : Nat) : Prop :=
+  ∀ b x y, x < N → y < N → (c * x + b) % N = (c * y + b) % N → x = y
+
+theorem reversible_of_le {N c b x y : Nat} (hN : 0 < N)
+    (hw : ∀ k, 0 < k → k < N → (k * c) % N ≠ 0) (hx : x < N) (hyx : y ≤ x)
+    (h : (c * x + b) % N = (c * y + b) % N) : x = y := by
+  have hj : y + (x - y) = x := FRC.Nat.add_sub_of_le hyx
+  have e : c * x + b = (c * y + b) + c * (x - y) := by
+    rw [Nat.add_right_comm, ← Nat.left_distrib, hj]
+  rw [e] at h
+  have h0 : (c * (x - y)) % N = 0 := mod_cancel_left hN h
+  cases Nat.eq_zero_or_pos (x - y) with
+  | inl hz => rw [hz, Nat.add_zero] at hj; exact hj.symm
+  | inr hpos =>
+    have hlt : x - y < N := Nat.lt_of_le_of_lt (Nat.sub_le x y) hx
+    have h1 : ((x - y) * c) % N = 0 := by rw [Nat.mul_comm]; exact h0
+    exact absurd h1 (hw (x - y) hpos hlt)
+
+/-- **24:B4, a reversible rescaling.** The rescaling `x ↦ c x + b` of the system of `N` states is reversible exactly
+when `c` is the unit of a frame. -/
+theorem reversible_iff_unit {N c : Nat} (hN : 0 < N) : Reversible N c ↔ FrameUnit N c := by
+  refine Iff.trans ?_ (walk_single_cycle hN)
+  constructor
+  · intro hr k hk0 hkN hks
+    have e : (c * k + 0) % N = (c * 0 + 0) % N := by
+      rw [Nat.add_zero, Nat.add_zero, Nat.mul_zero, Nat.mul_comm c k, hks, FRC.Nat.mod_eq_of_lt hN]
+    exact Nat.ne_of_gt hk0 (hr 0 k 0 hkN hN e)
+  · intro hw b x y hx hy h
+    match Nat.lt_or_ge x y with
+    | Or.inl hxy => exact (reversible_of_le hN hw hy (Nat.le_of_lt hxy) h.symm).symm
+    | Or.inr hyx => exact reversible_of_le hN hw hx hyx h
+
+/-- 24:B4: a system of `N ≥ 3` states is coherent when the rescalings by the counts of the permutations of its parts
+are reversible: by `k!` on the system for every `k < N`, and by `K m / 2` on the system of `m` states for every
+`2 ≤ m ≤ N`. -/
+def CoherentRev (N : Nat) : Prop :=
+  3 ≤ N ∧ (∀ k, k < N → Reversible N (fact k)) ∧ (∀ m, 2 ≤ m → m ≤ N → Reversible m (half (K m)))
+
+theorem coherent_rev_iff_units (N : Nat) : CoherentRev N ↔ CoherentUnits N := by
+  constructor
+  · intro ⟨h3, hk, hm⟩
+    have hN : 0 < N := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 2) h3
+    exact ⟨h3, fun k hkN => (reversible_iff_unit hN).mp (hk k hkN),
+      fun m hm2 hmN => (reversible_iff_unit (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hm2)).mp (hm m hm2 hmN)⟩
+  · intro ⟨h3, hk, hm⟩
+    have hN : 0 < N := Nat.lt_of_lt_of_le (Nat.zero_lt_succ 2) h3
+    exact ⟨h3, fun k hkN => (reversible_iff_unit hN).mpr (hk k hkN),
+      fun m hm2 hmN => (reversible_iff_unit (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hm2)).mpr (hm m hm2 hmN)⟩
+
+/-- **24:C11, coherence by reversibility.** A system of `N` states is coherent exactly when `N` is at least three and
+prime, and Kurepa's statement holds at `N`. -/
+theorem coherent_reversible_iff (N : Nat) : CoherentRev N ↔ Coherent N :=
+  (coherent_rev_iff_units N).trans (coherent_iff_units N)
 
 end Kurepa
 

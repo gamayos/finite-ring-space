@@ -1,15 +1,15 @@
 {
  "header": {
-  "generated": "16 December 2026",
+  "generated": "17 December 2026",
   "schema": "frc-register/2",
-  "rows": 1372,
-  "theorems": 1300,
+  "rows": 1371,
+  "theorems": 1299,
   "counts": {
-   "keys": 1300,
-   "rows": 1372,
+   "keys": 1299,
+   "rows": 1371,
    "shared": 62,
    "by_tag": {
-    "D": 249,
+    "D": 248,
     "G": 1,
     "I": 163,
     "N": 7,
@@ -973,11 +973,11 @@
      },
      {
       "letter": "D",
-      "title": "The counts on an odd prime cardinality $\\ell$"
+      "title": "The counts on a prime cardinality $\\ell\\ge3$"
      },
      {
       "letter": "E",
-      "title": "The hypothesis on a shell of odd prime cardinality $\\ell$"
+      "title": "The hypothesis on a shell of prime cardinality $\\ell\\ge3$"
      },
      {
       "letter": "F",
@@ -1023,7 +1023,7 @@
       "text": "A value in no embedded reader's window, or a condition on one that no relation certifies from the imports. A closed row."
      }
     ],
-    "rows": 66
+    "rows": 65
    },
    {
     "key": "25-göd",
@@ -1629,7 +1629,7 @@
    "theorems": "one entry per key (LM12): its canonical statement (the row of its ledger of origin, the key's prefix), the origin, the tag, the Lean tier, the deciding check and declarations, the aliases that resolve to it, the rows that write it, and for a theorem the realisations its statement names (Q21)",
    "superseded": "the keys that left the public ledgers (corrected, split, merged or returned home), each with its live successor keys and nothing else (decision Q19)"
   },
-  "superseded": 195
+  "superseded": 196
  },
  "theorems": [
   {
@@ -2044,7 +2044,7 @@
    "check": {
     "href": "py/kurepa.html#p24065",
     "script": "p24_kurepa.py",
-    "line": 607,
+    "line": 612,
     "verdict": "pass"
    },
    "declarations": [
@@ -2069,7 +2069,7 @@
   {
    "key": "p24069",
    "origin": "24",
-   "statement": "Closed substructure on the walks: on the totality and on each of its parts of $m\\ge2$ states, a cycle of the walk with step $\\Ku m/2$ shorter than its system is a proper closed substructure in the sense of B9. A naming (A6), imported by the master ledger as row A17. Falsifier, with B9: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$ (P1).",
+   "statement": "Closed substructure on the walks: on the totality and on each of its parts of $m\\ge2$ states, a cycle of the walk with step $\\Ku m/2$ shorter than its system is a proper closed substructure, which the completeness of the totality (A6) excludes. A naming (A6), adopted by the framework. Falsifier: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$ (P1).",
    "origin_row": "24:B7",
    "tag": "D",
    "name": null,
@@ -25378,7 +25378,7 @@
   {
    "key": "p24004",
    "origin": "24",
-   "statement": "Completeness as the cited Definition~1 states it: one complete totality, with no proper substrate beneath the prime field of a frame (its form here: B9). The realisation doctrine (the cited Appendix~A): consequences defend a statement of what a physical term denotes, and a falsifier refutes it. The statement on ideals: completeness is primality. The window: every Subject has $\\p^2<\\Om$.",
+   "statement": "Completeness as the cited Definition~1 states it: one complete, self-contained totality, with no proper substrate beneath the prime field of a frame. The realisation doctrine (the cited Appendix~A): consequences defend a statement of what a physical term denotes, and a falsifier refutes it. The statement on ideals: completeness is primality. The window: every Subject has $\\p^2<\\Om$.",
    "origin_row": "24:A6",
    "tag": "I",
    "name": null,
@@ -25438,7 +25438,7 @@
   {
    "key": "p24008",
    "origin": "24",
-   "statement": "A system of $N$ states with its successor, which closes by return: it returns every state to itself after $N$ steps, not sooner; a count of $s$ is the cycle $C_s$; a law is a permutation of the states; the parts are the systems of $k<N$ states; $\\Ku N=\\sum_{k<N}k!$ is the number of laws of all the parts together.",
+   "statement": "A system of $N$ states with its successor, which closes by return: it returns every state to itself after $N$ steps, not sooner; a count of $s$ is the cycle $C_s$; the system has $N!$ permutations of its states; the parts are the systems of $k<N$ states; $\\Ku N=\\sum_{k<N}k!$ is the number of permutations of all the parts together.",
    "origin_row": "24:B1",
    "tag": "D",
    "name": "laws_of_a_system",
@@ -25479,7 +25479,7 @@
   {
    "key": "p24010",
    "origin": "24",
-   "statement": "The walk with step $s$ on a system of $N$ states is the law $x\\mapsto x+s$. One part generates the steps $k!$, $k<N$. The parts together generate the step $\\Ku N/2$, a residue modulo $N$: their laws counted in pairs, the pairs of the relational cycle $C_{\\Ku N}$ (B1). The count in pairs is declared. C9 gives the walks as return maps.",
+   "statement": "The walk with step $s$ on a system of $N$ states is the permutation $x\\mapsto x+s$. One part generates the steps $k!$, $k<N$. The parts together generate the step $\\Ku N/2$, a residue modulo $N$: their permutations counted in pairs, the pairs of the relational cycle $C_{\\Ku N}$ (B1). The count in pairs is declared.",
    "origin_row": "24:B3",
    "tag": "D",
    "name": null,
@@ -25494,7 +25494,7 @@
   {
    "key": "p24011",
    "origin": "24",
-   "statement": "Arithmetic coherence: a system of $N\\ge3$ states, $N$ odd, is coherent when the counts of the laws of its parts are units of frames, coprime to the cardinalities of their systems: $k!$ on the system for every $k<N$, and $\\Ku m/2$ on $m$ states, $2\\le m\\le N$. The limit of arithmetic coherence is the first failure $\\lst$ of C4, when it exists.",
+   "statement": "Arithmetic coherence: a system of $N\\ge3$ states is coherent when the rescalings by the counts of the permutations of its parts are reversible, sending no two states to the same state: by $k!$ on the system, $k<N$, and by $\\Ku m/2$ on $m$ states, $2\\le m\\le N$. The limit of arithmetic coherence is the first failure $\\lst$ of C4, when it exists.",
    "origin_row": "24:B4",
    "tag": "D",
    "name": null,
@@ -25509,7 +25509,7 @@
   {
    "key": "p24063",
    "origin": "24",
-   "statement": "Prime residue: for a Subject of $\\p$ states, a residue $n\\ge2$ of its window, $n^2<\\p$, that is no product of two residues of the window greater than $1$. Not the prime residue classes of the standard usage, which are the units. Every prime residue is below $\\Om^{1/4}$ (A6).",
+   "statement": "Prime residue: for a Subject of $\\p$ states, a residue $n\\ge2$ of its window, $n^2<\\p$, that is no product of two residues of the window greater than $1$. Not the prime residue classes of the standard usage, which are the units.",
    "origin_row": "24:B5",
    "tag": "D",
    "name": null,
@@ -25549,21 +25549,6 @@
    "aliases": [],
    "rows": [
     "24:B8"
-   ]
-  },
-  {
-   "key": "p24088",
-   "origin": "24",
-   "statement": "Completeness, the paper's form: the complete totality of A6 has no outside and no proper closed substructure. The paper's own form of the cited Definition~1. Falsifier, with B7: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$ (P1).",
-   "origin_row": "24:B9",
-   "tag": "D",
-   "name": null,
-   "tier": null,
-   "check": null,
-   "declarations": [],
-   "aliases": [],
-   "rows": [
-    "24:B9"
    ]
   },
   {
@@ -25717,7 +25702,7 @@
   {
    "key": "p24016",
    "origin": "24",
-   "statement": "The cycles. Kurepa's statement at $N$ holds exactly when the walk with step $\\Ku m/2$ is a single cycle on every system of $2\\le m\\le N$ states, and exactly when the walk with step $\\Ku N$ on the $N!$ laws has two cycles. Rests on C1--C4.",
+   "statement": "The cycles. Kurepa's statement at $N$ holds exactly when the walk with step $\\Ku m/2$ is a single cycle on every system of $2\\le m\\le N$ states, and exactly when the walk with step $\\Ku N$ on the $N!$ permutations has two cycles. Rests on C1--C4.",
    "origin_row": "24:C5",
    "tag": "T",
    "name": "statement_as_cycles",
@@ -25806,7 +25791,7 @@
   {
    "key": "p24018",
    "origin": "24",
-   "statement": "The coherent cardinalities are every odd prime if Kurepa's hypothesis holds, and the odd primes below $\\lst$ otherwise. Every $N\\ge\\lst$ contains a smaller cycle. Rests on B4, C1, C3--C6, C11.",
+   "statement": "The coherent cardinalities are every prime $N\\ge3$ if Kurepa's hypothesis holds, and the primes $3\\le N<\\lst$ otherwise. Every $N\\ge\\lst$ contains a smaller cycle. Rests on B4, C1, C3--C6, C11.",
    "origin_row": "24:C7",
    "tag": "T",
    "name": "coherent_cardinalities",
@@ -25838,7 +25823,7 @@
   {
    "key": "p24019",
    "origin": "24",
-   "statement": "Two cycles $C_a$ and $C_b$ that advance together fall into $\\gcd(a,b)$ cycles. Kurepa's statement at $N$ holds exactly when the cycles of the $N!$ and of the $\\Ku N$ laws share only $C_2$. Rests on B1.",
+   "statement": "Two cycles $C_a$ and $C_b$ that advance together fall into $\\gcd(a,b)$ cycles. Kurepa's statement at $N$ holds exactly when the cycles of the $N!$ and of the $\\Ku N$ permutations share only $C_2$. Rests on B1.",
    "origin_row": "24:C8",
    "tag": "T",
    "name": "shared_core",
@@ -25870,7 +25855,7 @@
   {
    "key": "p24061",
    "origin": "24",
-   "statement": "The walk with step $s\\ge1$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\\gcd(N,s)$ cycles. With the laws of B1 counted as cycles, in pairs for all the parts, this gives the walks of B3. Rests on B1, C1, C8.",
+   "statement": "The walk with step $s\\ge1$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\\gcd(N,s)$ cycles. With the counts of B1 as cycles, in pairs for all the parts, this gives the walks of B3. Rests on B1, C1, C8.",
    "origin_row": "24:C9",
    "tag": "T",
    "name": "walk_as_return",
@@ -25897,7 +25882,7 @@
   {
    "key": "p24067",
    "origin": "24",
-   "statement": "The walks in another frame. For $a$ coprime to $N$ the change of frame $x\\mapsto ax+b$ is a law of the system of $N$ states. It takes the walk with step $s$ to the walk with step $as$, and the two walks have the same cycles. Rests on C1.",
+   "statement": "The walks in another frame. For $a$ coprime to $N$ the change of frame $x\\mapsto ax+b$ is a permutation of the system of $N$ states. It takes the walk with step $s$ to the walk with step $as$, and the two walks have the same cycles. Rests on C1.",
    "origin_row": "24:C10",
    "tag": "T",
    "name": "walks_in_another_frame",
@@ -25954,7 +25939,7 @@
   {
    "key": "p24089",
    "origin": "24",
-   "statement": "Coherence by frames: an odd system of $N\\ge3$ states is coherent (B4) exactly when $N$ is prime and Kurepa's statement holds at $N$. Rests on B4, C1, C5, C6.",
+   "statement": "Coherence by frames: a system of $N\\ge3$ states is coherent (B4) exactly when $N$ is prime and Kurepa's statement holds at $N$. Rests on B4, C1, C5, C6.",
    "origin_row": "24:C11",
    "tag": "T",
    "name": "coherence_by_frames",
@@ -25966,6 +25951,11 @@
     "verdict": "pass"
    },
    "declarations": [
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/KurepaHalf",
+     "name": "FRC.Kurepa.coherent_reversible_iff"
+    },
     {
      "lib": "FrcCore",
      "module": "FrcCore/Theme/KurepaHalf",
@@ -25981,7 +25971,7 @@
   {
    "key": "p24020",
    "origin": "24",
-   "statement": "$\\Ku\\ell\\equiv\\Dn{\\ell-1}\\pmod\\ell$, the number of laws whose only fixed state is the origin, proved here from the alternating sum.",
+   "statement": "$\\Ku\\ell\\equiv\\Dn{\\ell-1}\\pmod\\ell$, the number of permutations of $\\ell$ states whose only fixed state is the origin, proved here from the alternating sum.",
    "origin_row": "24:D1",
    "tag": "T",
    "name": "left_factorial_counts_one_fixed",
@@ -25989,7 +25979,7 @@
    "check": {
     "href": "py/kurepa.html#p24020",
     "script": "p24_kurepa.py",
-    "line": 276,
+    "line": 281,
     "verdict": "pass"
    },
    "declarations": [
@@ -26041,7 +26031,7 @@
    "check": {
     "href": "py/kurepa.html#p24021",
     "script": "p24_kurepa.py",
-    "line": 280,
+    "line": 285,
     "verdict": "pass"
    },
    "declarations": [
@@ -26060,7 +26050,7 @@
   {
    "key": "p24022",
    "origin": "24",
-   "statement": "$(\\ell-2)!\\equiv1$, so $\\Ku\\ell\\equiv1+T_\\ell\\pmod\\ell$, with $T_\\ell$ the number of laws of D1 whose other $\\ell-1$ states form more than one cycle. Rests on D1, D8.",
+   "statement": "$(\\ell-2)!\\equiv1$, so $\\Ku\\ell\\equiv1+T_\\ell\\pmod\\ell$, with $T_\\ell$ the number of permutations in D1 whose other $\\ell-1$ states form more than one cycle. Rests on D1, D8.",
    "origin_row": "24:D3",
    "tag": "T",
    "name": "single_cycles_at_prime",
@@ -26068,7 +26058,7 @@
    "check": {
     "href": "py/kurepa.html#p24022",
     "script": "p24_kurepa.py",
-    "line": 284,
+    "line": 289,
     "verdict": "pass"
    },
    "declarations": [
@@ -26105,7 +26095,7 @@
    "check": {
     "href": "py/kurepa.html#p24023",
     "script": "p24_kurepa.py",
-    "line": 291,
+    "line": 296,
     "verdict": "pass"
    },
    "declarations": [
@@ -26124,7 +26114,7 @@
   {
    "key": "p24024",
    "origin": "24",
-   "statement": "$\\Ku\\ell\\equiv W+M_\\ell\\pmod\\ell$, with $W$ the Wilson quotient and $\\ell M_\\ell$ the number of laws with no fixed state and a cycle shorter than $\\ell$. Rests on D4.",
+   "statement": "$\\Ku\\ell\\equiv W+M_\\ell\\pmod\\ell$, with $W$ the Wilson quotient and $\\ell M_\\ell$ the number of permutations with no fixed state and a cycle shorter than $\\ell$. Rests on D4.",
    "origin_row": "24:D5",
    "tag": "T",
    "name": "wilson_quotient_form",
@@ -26132,7 +26122,7 @@
    "check": {
     "href": "py/kurepa.html#p24024",
     "script": "p24_kurepa.py",
-    "line": 295,
+    "line": 300,
     "verdict": "pass"
    },
    "declarations": [
@@ -26169,7 +26159,7 @@
    "check": {
     "href": "py/kurepa.html#p24025",
     "script": "p24_kurepa.py",
-    "line": 301,
+    "line": 306,
     "verdict": "pass"
    },
    "declarations": [
@@ -26188,7 +26178,7 @@
   {
    "key": "p24026",
    "origin": "24",
-   "statement": "For $n\\ge2$, $n!/\\Dn n$ is $n$ times the share of single cycles among the laws on $n$ states with no fixed state.",
+   "statement": "For $n\\ge2$, $n!/\\Dn n$ is $n$ times the share of single cycles among the permutations of $n$ states with no fixed state.",
    "origin_row": "24:D7",
    "tag": "T",
    "name": "share_of_single_cycles",
@@ -26196,7 +26186,7 @@
    "check": {
     "href": "py/kurepa.html#p24026",
     "script": "p24_kurepa.py",
-    "line": 305,
+    "line": 310,
     "verdict": "pass"
    },
    "declarations": [
@@ -26233,7 +26223,7 @@
    "check": {
     "href": "py/kurepa.html#p24027",
     "script": "p24_kurepa.py",
-    "line": 310,
+    "line": 315,
     "verdict": "pass"
    },
    "declarations": [
@@ -26265,7 +26255,7 @@
    "check": {
     "href": "py/kurepa.html#p24028",
     "script": "p24_kurepa.py",
-    "line": 379,
+    "line": 384,
     "verdict": "pass"
    },
    "declarations": [
@@ -26307,7 +26297,7 @@
    "check": {
     "href": "py/kurepa.html#p24029",
     "script": "p24_kurepa.py",
-    "line": 384,
+    "line": 389,
     "verdict": "pass"
    },
    "declarations": [
@@ -26349,7 +26339,7 @@
    "check": {
     "href": "py/kurepa.html#p24030",
     "script": "p24_kurepa.py",
-    "line": 388,
+    "line": 393,
     "verdict": "pass"
    },
    "declarations": [
@@ -26401,7 +26391,7 @@
    "check": {
     "href": "py/kurepa.html#p24031",
     "script": "p24_kurepa.py",
-    "line": 393,
+    "line": 398,
     "verdict": "pass"
    },
    "declarations": [
@@ -26428,7 +26418,7 @@
    "check": {
     "href": "py/kurepa.html#p24032",
     "script": "p24_kurepa.py",
-    "line": 397,
+    "line": 402,
     "verdict": "pass"
    },
    "declarations": [
@@ -26460,7 +26450,7 @@
    "check": {
     "href": "py/kurepa.html#p24033",
     "script": "p24_kurepa.py",
-    "line": 402,
+    "line": 407,
     "verdict": "pass"
    },
    "declarations": [
@@ -26497,7 +26487,7 @@
    "check": {
     "href": "py/kurepa.html#p24034",
     "script": "p24_kurepa.py",
-    "line": 407,
+    "line": 412,
     "verdict": "pass"
    },
    "declarations": [
@@ -26529,7 +26519,7 @@
    "check": {
     "href": "py/kurepa.html#p24078",
     "script": "p24_kurepa.py",
-    "line": 411,
+    "line": 416,
     "verdict": "pass"
    },
    "declarations": [],
@@ -26549,7 +26539,7 @@
    "check": {
     "href": "py/kurepa.html#p24068",
     "script": "p24_kurepa.py",
-    "line": 426,
+    "line": 431,
     "verdict": "pass"
    },
    "declarations": [
@@ -26596,7 +26586,7 @@
    "check": {
     "href": "py/kurepa.html#p24036",
     "script": "p24_kurepa.py",
-    "line": 482,
+    "line": 487,
     "verdict": "pass"
    },
    "declarations": [],
@@ -26616,7 +26606,7 @@
    "check": {
     "href": "py/kurepa.html#p24079",
     "script": "p24_kurepa.py",
-    "line": 486,
+    "line": 491,
     "verdict": "pass"
    },
    "declarations": [
@@ -26658,7 +26648,7 @@
    "check": {
     "href": "py/kurepa.html#p24081",
     "script": "p24_kurepa.py",
-    "line": 490,
+    "line": 495,
     "verdict": "pass"
    },
    "declarations": [
@@ -26695,7 +26685,7 @@
    "check": {
     "href": "py/kurepa.html#p24039",
     "script": "p24_kurepa.py",
-    "line": 509,
+    "line": 514,
     "verdict": "pass"
    },
    "declarations": [
@@ -26737,7 +26727,7 @@
    "check": {
     "href": "py/kurepa.html#p24080",
     "script": "p24_kurepa.py",
-    "line": 505,
+    "line": 510,
     "verdict": "pass"
    },
    "declarations": [],
@@ -26757,7 +26747,7 @@
    "check": {
     "href": "py/kurepa.html#p24082",
     "script": "p24_kurepa.py",
-    "line": 653,
+    "line": 658,
     "verdict": "pass"
    },
    "declarations": [],
@@ -26777,7 +26767,7 @@
    "check": {
     "href": "py/kurepa.html#p24086",
     "script": "p24_kurepa.py",
-    "line": 667,
+    "line": 672,
     "verdict": "pass"
    },
    "declarations": [],
@@ -26789,7 +26779,7 @@
   {
    "key": "p24041",
    "origin": "24",
-   "statement": "Under A6, A8, A10, B4, B7, B9: (1) the totality is coherent; (2) no structure has more than $\\Om$ states; (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\\lst$ exists, and $\\Om$ is the largest prime cardinality below it. Rests on C1, C4--C6, C10--C11, G9.",
+   "statement": "Under A6, A8, A10, B4, B7: (1) the totality is coherent; (2) no structure has more than $\\Om$ states; (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\\lst$ exists, and $\\Om$ is the largest prime cardinality below it. Rests on C1, C4--C6, C10--C11, G9.",
    "origin_row": "24:G2",
    "tag": "T",
    "name": "largest_coherent_structure",
@@ -26797,7 +26787,7 @@
    "check": {
     "href": "py/kurepa.html#p24041",
     "script": "p24_kurepa.py",
-    "line": 529,
+    "line": 534,
     "verdict": "pass"
    },
    "declarations": [
@@ -26821,7 +26811,7 @@
   {
    "key": "p24042",
    "origin": "24",
-   "statement": "Under the same rows $\\Om\\nmid\\Ku\\Om$, and with B8, in classical arithmetic, extrapolated beyond the totality, an odd prime cardinality $q$ is $\\Om$ exactly when Kurepa's statement holds at $q$ and the least prime $r>q$ divides $\\Ku r$. At most one $q$ satisfies this condition. Rests on G2, C4.",
+   "statement": "Under the same rows $\\Om\\nmid\\Ku\\Om$, and with B8, in classical arithmetic, extrapolated beyond the totality, a prime $q$ is $\\Om$ exactly when Kurepa's statement holds at $q$ and the least prime $r>q$ divides $\\Ku r$. At most one $q$ satisfies this condition. Rests on G2, C4.",
    "origin_row": "24:G3",
    "tag": "T",
    "name": "first_failure_above",
@@ -26829,7 +26819,7 @@
    "check": {
     "href": "py/kurepa.html#p24042",
     "script": "p24_kurepa.py",
-    "line": 534,
+    "line": 539,
     "verdict": "pass"
    },
    "declarations": [
@@ -26866,7 +26856,7 @@
    "check": {
     "href": "py/kurepa.html#p24043",
     "script": "p24_kurepa.py",
-    "line": 553,
+    "line": 558,
     "verdict": "pass"
    },
    "declarations": [],
@@ -26886,7 +26876,7 @@
    "check": {
     "href": "py/kurepa.html#p24044",
     "script": "p24_kurepa.py",
-    "line": 568,
+    "line": 573,
     "verdict": "pass"
    },
    "declarations": [
@@ -26933,7 +26923,7 @@
    "check": {
     "href": "py/kurepa.html#p24077",
     "script": "p24_kurepa.py",
-    "line": 583,
+    "line": 588,
     "verdict": "pass"
    },
    "declarations": [
@@ -26962,7 +26952,7 @@
   {
    "key": "p24066",
    "origin": "24",
-   "statement": "Under B7 with B9, the sentence of every prime residue $q\\ge3$ of a Subject of $\\p$ states holds in the frame of $\\p$ states: Kurepa's hypothesis holds at every odd prime residue. Falsifier: an odd prime residue $q$ with $q\\mid\\Ku q$. Rests on G5, G6, G7.",
+   "statement": "Under A6 and B7, the sentence of every prime residue $q\\ge3$ of a Subject of $\\p$ states holds in the frame of $\\p$ states: Kurepa's hypothesis holds at every odd prime residue. Falsifier: an odd prime residue $q$ with $q\\mid\\Ku q$. Rests on G5, G6, G7.",
    "origin_row": "24:G8",
    "tag": "T",
    "name": "kurepa_at_prime_residues",
@@ -26970,7 +26960,7 @@
    "check": {
     "href": "py/kurepa.html#p24066",
     "script": "p24_kurepa.py",
-    "line": 620,
+    "line": 625,
     "verdict": "pass"
    },
    "declarations": [
@@ -26989,7 +26979,7 @@
   {
    "key": "p24071",
    "origin": "24",
-   "statement": "No structure has more than $\\Om$ states: the entropy bound A8, A10, and the totality has no outside (B9). A Subject of $\\p$ states registers structures of fewer than $\\sqrt\\p<\\Om^{1/4}$ states. The bound is the measured entropy, no count or registration of a larger structure. With Z2 the totality is the largest coherent structure. Rests on A6, A8, A10, B9.",
+   "statement": "No structure has more than $\\Om$ states: the entropy bound A8, A10, and the totality has no outside (A6). A Subject of $\\p$ states registers structures of fewer than $\\sqrt\\p<\\Om^{1/4}$ states. The bound is the measured entropy, no count or registration of a larger structure. With Z2 the totality is the largest coherent structure. Rests on A6, A8, A10.",
    "origin_row": "24:G9",
    "tag": "T",
    "name": "no_structure_above_totality",
@@ -26997,7 +26987,7 @@
    "check": {
     "href": "py/kurepa.html#p24071",
     "script": "p24_kurepa.py",
-    "line": 633,
+    "line": 638,
     "verdict": "pass"
    },
    "declarations": [
@@ -27024,7 +27014,7 @@
    "check": {
     "href": "py/kurepa.html#p24085",
     "script": "p24_kurepa.py",
-    "line": 640,
+    "line": 645,
     "verdict": "pass"
    },
    "declarations": [],
@@ -27044,7 +27034,7 @@
    "check": {
     "href": "py/kurepa.html#p24045",
     "script": "p24_kurepa.py",
-    "line": 684,
+    "line": 689,
     "verdict": "pass"
    },
    "declarations": [
@@ -27071,7 +27061,7 @@
    "check": {
     "href": "py/kurepa.html#p24074",
     "script": "p24_kurepa.py",
-    "line": 693,
+    "line": 698,
     "verdict": "pass"
    },
    "declarations": [
@@ -27103,7 +27093,7 @@
    "check": {
     "href": "py/kurepa.html#p24052",
     "script": "p24_kurepa.py",
-    "line": 700,
+    "line": 705,
     "verdict": "pass"
    },
    "declarations": [
@@ -27142,7 +27132,7 @@
   {
    "key": "p24070",
    "origin": "24",
-   "statement": "Kurepa's statement at $\\Om$, the coherence of the totality under B7 and B9. In classical arithmetic a statement at every prime $q\\equiv17\\pmod{24}$ that implies it there proves Kurepa's hypothesis (G6). If the hypothesis fails, it is the condition $\\Om<\\lst$ on the value of $\\Om$. A Subject's frame of $\\p$ states decides Kurepa's condition at each $\\ell$ with $\\ell^{2}<\\p$ (G5, G8).",
+   "statement": "Kurepa's statement at $\\Om$, the coherence of the totality under A6 and B7. In classical arithmetic a statement at every prime $q\\equiv17\\pmod{24}$ that implies it there proves Kurepa's hypothesis (G6). If the hypothesis fails, it is the condition $\\Om<\\lst$ on the value of $\\Om$. A Subject's frame of $\\p$ states decides Kurepa's condition at each $\\ell$ with $\\ell^{2}<\\p$ (G5, G8).",
    "origin_row": "24:Z2",
    "tag": "Ω",
    "name": null,
@@ -41334,6 +41324,13 @@
   {
    "key": "p24084",
    "successors": []
+  },
+  {
+   "key": "p24088",
+   "successors": [
+    "p24004",
+    "p24069"
+   ]
   },
   {
    "key": "p27007",
@@ -76660,17 +76657,15 @@
    "tag": "I",
    "name": null,
    "lean_name": null,
-   "statement": "Completeness as the cited Definition~1 states it: one complete totality, with no proper substrate beneath the prime field of a frame (its form here: B9). The realisation doctrine (the cited Appendix~A): consequences defend a statement of what a physical term denotes, and a falsifier refutes it. The statement on ideals: completeness is primality. The window: every Subject has $\\p^2<\\Om$.",
+   "statement": "Completeness as the cited Definition~1 states it: one complete, self-contained totality, with no proper substrate beneath the prime field of a frame. The realisation doctrine (the cited Appendix~A): consequences defend a statement of what a physical term denotes, and a falsifier refutes it. The statement on ideals: completeness is primality. The window: every Subject has $\\p^2<\\Om$.",
    "source": "\\cite[Definitions~1 and~2, Appendix~A]{akhtman2026dimensions}",
    "page": "24-kurepa/index.html#A6",
    "witness": {
     "py": null,
     "lean": []
    },
-   "refs": [
-    "p24088"
-   ],
-   "text": "Completeness as the cited Definition 1 states it: one complete totality, with no proper substrate beneath the prime field of a frame (its form here: B9). The realisation doctrine (the cited Appendix A): consequences defend a statement of what a physical term denotes, and a falsifier refutes it. The statement on ideals: completeness is primality. The window: every Subject has $\\p^2<\\Om$. \\cite[Definitions 1 and 2, Appendix A]{akhtman2026dimensions}"
+   "refs": [],
+   "text": "Completeness as the cited Definition 1 states it: one complete, self-contained totality, with no proper substrate beneath the prime field of a frame. The realisation doctrine (the cited Appendix A): consequences defend a statement of what a physical term denotes, and a falsifier refutes it. The statement on ideals: completeness is primality. The window: every Subject has $\\p^2<\\Om$. \\cite[Definitions 1 and 2, Appendix A]{akhtman2026dimensions}"
   },
   {
    "paper": "24-kur",
@@ -76744,7 +76739,7 @@
    "tag": "D",
    "name": null,
    "lean_name": "laws_of_a_system",
-   "statement": "A system of $N$ states with its successor, which closes by return: it returns every state to itself after $N$ steps, not sooner; a count of $s$ is the cycle $C_s$; a law is a permutation of the states; the parts are the systems of $k<N$ states; $\\Ku N=\\sum_{k<N}k!$ is the number of laws of all the parts together.",
+   "statement": "A system of $N$ states with its successor, which closes by return: it returns every state to itself after $N$ steps, not sooner; a count of $s$ is the cycle $C_s$; the system has $N!$ permutations of its states; the parts are the systems of $k<N$ states; $\\Ku N=\\sum_{k<N}k!$ is the number of permutations of all the parts together.",
    "source": "Def.~\\ref{def:system}\\newline \\leanwit{FrcCore}{p24008}{B1} \\lean{FRC.Kurepa.laws\\_exact, FRC.Kurepa.K\\_counts\\_laws}",
    "page": "24-kurepa/index.html#B1",
    "witness": {
@@ -76769,7 +76764,7 @@
     ]
    },
    "refs": [],
-   "text": "A system of $N$ states with its successor, which closes by return: it returns every state to itself after $N$ steps, not sooner; a count of $s$ is the cycle $C_s$; a law is a permutation of the states; the parts are the systems of $k<N$ states; $\\Ku N=\\sum_{k<N}k!$ is the number of laws of all the parts together. Def. def:system FrcCore{B1} FRC.Kurepa.laws_exact, FRC.Kurepa.K_counts_laws"
+   "text": "A system of $N$ states with its successor, which closes by return: it returns every state to itself after $N$ steps, not sooner; a count of $s$ is the cycle $C_s$; the system has $N!$ permutations of its states; the parts are the systems of $k<N$ states; $\\Ku N=\\sum_{k<N}k!$ is the number of permutations of all the parts together. Def. def:system FrcCore{B1} FRC.Kurepa.laws_exact, FRC.Kurepa.K_counts_laws"
   },
   {
    "paper": "24-kur",
@@ -76801,7 +76796,7 @@
    "tag": "D",
    "name": null,
    "lean_name": null,
-   "statement": "The walk with step $s$ on a system of $N$ states is the law $x\\mapsto x+s$. One part generates the steps $k!$, $k<N$. The parts together generate the step $\\Ku N/2$, a residue modulo $N$: their laws counted in pairs, the pairs of the relational cycle $C_{\\Ku N}$ (B1). The count in pairs is declared. C9 gives the walks as return maps.",
+   "statement": "The walk with step $s$ on a system of $N$ states is the permutation $x\\mapsto x+s$. One part generates the steps $k!$, $k<N$. The parts together generate the step $\\Ku N/2$, a residue modulo $N$: their permutations counted in pairs, the pairs of the relational cycle $C_{\\Ku N}$ (B1). The count in pairs is declared.",
    "source": "Def.~\\ref{def:walk}",
    "page": "24-kurepa/index.html#B3",
    "witness": {
@@ -76809,10 +76804,9 @@
     "lean": []
    },
    "refs": [
-    "p24008",
-    "p24061"
+    "p24008"
    ],
-   "text": "The walk with step $s$ on a system of $N$ states is the law $x\\mapsto x+s$. One part generates the steps $k!$, $k<N$. The parts together generate the step $\\Ku N/2$, a residue modulo $N$: their laws counted in pairs, the pairs of the relational cycle $C_{\\Ku N}$ (B1). The count in pairs is declared. C9 gives the walks as return maps. Def. def:walk"
+   "text": "The walk with step $s$ on a system of $N$ states is the permutation $x\\mapsto x+s$. One part generates the steps $k!$, $k<N$. The parts together generate the step $\\Ku N/2$, a residue modulo $N$: their permutations counted in pairs, the pairs of the relational cycle $C_{\\Ku N}$ (B1). The count in pairs is declared. Def. def:walk"
   },
   {
    "paper": "24-kur",
@@ -76824,7 +76818,7 @@
    "tag": "D",
    "name": null,
    "lean_name": null,
-   "statement": "Arithmetic coherence: a system of $N\\ge3$ states, $N$ odd, is coherent when the counts of the laws of its parts are units of frames, coprime to the cardinalities of their systems: $k!$ on the system for every $k<N$, and $\\Ku m/2$ on $m$ states, $2\\le m\\le N$. The limit of arithmetic coherence is the first failure $\\lst$ of C4, when it exists.",
+   "statement": "Arithmetic coherence: a system of $N\\ge3$ states is coherent when the rescalings by the counts of the permutations of its parts are reversible, sending no two states to the same state: by $k!$ on the system, $k<N$, and by $\\Ku m/2$ on $m$ states, $2\\le m\\le N$. The limit of arithmetic coherence is the first failure $\\lst$ of C4, when it exists.",
    "source": "Def.~\\ref{def:coherent}",
    "page": "24-kurepa/index.html#B4",
    "witness": {
@@ -76834,7 +76828,7 @@
    "refs": [
     "p24015"
    ],
-   "text": "Arithmetic coherence: a system of $N\\ge3$ states, $N$ odd, is coherent when the counts of the laws of its parts are units of frames, coprime to the cardinalities of their systems: $k!$ on the system for every $k<N$, and $\\Ku m/2$ on $m$ states, $2\\le m\\le N$. The limit of arithmetic coherence is the first failure $\\lst$ of C4, when it exists. Def. def:coherent"
+   "text": "Arithmetic coherence: a system of $N\\ge3$ states is coherent when the rescalings by the counts of the permutations of its parts are reversible, sending no two states to the same state: by $k!$ on the system, $k<N$, and by $\\Ku m/2$ on $m$ states, $2\\le m\\le N$. The limit of arithmetic coherence is the first failure $\\lst$ of C4, when it exists. Def. def:coherent"
   },
   {
    "paper": "24-kur",
@@ -76846,7 +76840,7 @@
    "tag": "D",
    "name": null,
    "lean_name": null,
-   "statement": "Prime residue: for a Subject of $\\p$ states, a residue $n\\ge2$ of its window, $n^2<\\p$, that is no product of two residues of the window greater than $1$. Not the prime residue classes of the standard usage, which are the units. Every prime residue is below $\\Om^{1/4}$ (A6).",
+   "statement": "Prime residue: for a Subject of $\\p$ states, a residue $n\\ge2$ of its window, $n^2<\\p$, that is no product of two residues of the window greater than $1$. Not the prime residue classes of the standard usage, which are the units.",
    "source": "Section~\\ref{sec:systems}",
    "page": "24-kurepa/index.html#B5",
    "witness": {
@@ -76854,10 +76848,9 @@
     "lean": []
    },
    "refs": [
-    "p00218",
-    "p24004"
+    "p00218"
    ],
-   "text": "Prime residue: for a Subject of $\\p$ states, a residue $n\\ge2$ of its window, $n^2<\\p$, that is no product of two residues of the window greater than $1$. Not the prime residue classes of the standard usage, which are the units. Every prime residue is below $\\Om^{1/4}$ (A6). Section sec:systems"
+   "text": "Prime residue: for a Subject of $\\p$ states, a residue $n\\ge2$ of its window, $n^2<\\p$, that is no product of two residues of the window greater than $1$. Not the prime residue classes of the standard usage, which are the units. Section sec:systems"
   },
   {
    "paper": "24-kur",
@@ -76891,7 +76884,7 @@
    "tag": "D",
    "name": null,
    "lean_name": null,
-   "statement": "Closed substructure on the walks: on the totality and on each of its parts of $m\\ge2$ states, a cycle of the walk with step $\\Ku m/2$ shorter than its system is a proper closed substructure in the sense of B9. A naming (A6), imported by the master ledger as row A17. Falsifier, with B9: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$ (P1).",
+   "statement": "Closed substructure on the walks: on the totality and on each of its parts of $m\\ge2$ states, a cycle of the walk with step $\\Ku m/2$ shorter than its system is a proper closed substructure, which the completeness of the totality (A6) excludes. A naming (A6), adopted by the framework. Falsifier: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$ (P1).",
    "source": "Def.~\\ref{def:closed}",
    "page": "24-kurepa/index.html#B7",
    "witness": {
@@ -76901,10 +76894,9 @@
    "refs": [
     "p24004",
     "p24045",
-    "p24069",
-    "p24088"
+    "p24069"
    ],
-   "text": "Closed substructure on the walks: on the totality and on each of its parts of $m\\ge2$ states, a cycle of the walk with step $\\Ku m/2$ shorter than its system is a proper closed substructure in the sense of B9. A naming (A6), imported by the master ledger as row A17. Falsifier, with B9: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$ (P1). Def. def:closed"
+   "text": "Closed substructure on the walks: on the totality and on each of its parts of $m\\ge2$ states, a cycle of the walk with step $\\Ku m/2$ shorter than its system is a proper closed substructure, which the completeness of the totality (A6) excludes. A naming (A6), adopted by the framework. Falsifier: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$ (P1). Def. def:closed"
   },
   {
    "paper": "24-kur",
@@ -76929,30 +76921,6 @@
     "p24076"
    ],
    "text": "The reading of the classical extrapolation: a coherent cardinality of classical arithmetic is taken as the cardinality of a structure, so the entropy bound A8, A10 applies to it, also above $\\Om$. A naming (A6), the paper's own, and no consequence of A6. Falsifier: Kurepa's statement at the next prime above $\\Om$, in particular a proof of the classical hypothesis. Def. def:reading"
-  },
-  {
-   "paper": "24-kur",
-   "no": 24,
-   "rid": "24:B9",
-   "key": "p24088",
-   "label": "B9",
-   "block": "B",
-   "tag": "D",
-   "name": null,
-   "lean_name": null,
-   "statement": "Completeness, the paper's form: the complete totality of A6 has no outside and no proper closed substructure. The paper's own form of the cited Definition~1. Falsifier, with B7: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$ (P1).",
-   "source": "Section~\\ref{sec:totality}\\newline \\cite[Definition~1]{akhtman2026dimensions}",
-   "page": "24-kurepa/index.html#B9",
-   "witness": {
-    "py": null,
-    "lean": []
-   },
-   "refs": [
-    "p24004",
-    "p24045",
-    "p24069"
-   ],
-   "text": "Completeness, the paper's form: the complete totality of A6 has no outside and no proper closed substructure. The paper's own form of the cited Definition 1. Falsifier, with B7: an odd prime $q\\le\\Om$ with $q\\mid\\Ku q$ (P1). Section sec:totality \\cite[Definition 1]{akhtman2026dimensions}"
   },
   {
    "paper": "24-kur",
@@ -77167,7 +77135,7 @@
    "tag": "T",
    "name": null,
    "lean_name": "statement_as_cycles",
-   "statement": "The cycles. Kurepa's statement at $N$ holds exactly when the walk with step $\\Ku m/2$ is a single cycle on every system of $2\\le m\\le N$ states, and exactly when the walk with step $\\Ku N$ on the $N!$ laws has two cycles. Rests on C1--C4.",
+   "statement": "The cycles. Kurepa's statement at $N$ holds exactly when the walk with step $\\Ku m/2$ is a single cycle on every system of $2\\le m\\le N$ states, and exactly when the walk with step $\\Ku N$ on the $N!$ permutations has two cycles. Rests on C1--C4.",
    "source": "Thm.~\\ref{thm:cycle}\\newline \\pywit{kurepa}{p24016}{C5}, \\leanwit{FrcCore}{p24016}{C5} \\lean{FRC.Kurepa.kurepa\\_iff\\_half\\_walks, FRC.Kurepa.kurepa\\_iff\\_two\\_cycles, FRC.Kurepa.kurepa\\_iff\\_systems, FRC.Kurepa.kurepa\\_iff\\_common}",
    "page": "24-kurepa/index.html#C5",
    "witness": {
@@ -77216,7 +77184,7 @@
     "p24012",
     "p24015"
    ],
-   "text": "The cycles. Kurepa's statement at $N$ holds exactly when the walk with step $\\Ku m/2$ is a single cycle on every system of $2\\le m\\le N$ states, and exactly when the walk with step $\\Ku N$ on the $N!$ laws has two cycles. Rests on C1–C4. Thm. thm:cycle p24016, FrcCore{C5} FRC.Kurepa.kurepa_iff_half_walks, FRC.Kurepa.kurepa_iff_two_cycles, FRC.Kurepa.kurepa_iff_systems, FRC.Kurepa.kurepa_iff_common"
+   "text": "The cycles. Kurepa's statement at $N$ holds exactly when the walk with step $\\Ku m/2$ is a single cycle on every system of $2\\le m\\le N$ states, and exactly when the walk with step $\\Ku N$ on the $N!$ permutations has two cycles. Rests on C1–C4. Thm. thm:cycle p24016, FrcCore{C5} FRC.Kurepa.kurepa_iff_half_walks, FRC.Kurepa.kurepa_iff_two_cycles, FRC.Kurepa.kurepa_iff_systems, FRC.Kurepa.kurepa_iff_common"
   },
   {
    "paper": "24-kur",
@@ -77298,7 +77266,7 @@
    "tag": "T",
    "name": null,
    "lean_name": "coherent_cardinalities",
-   "statement": "The coherent cardinalities are every odd prime if Kurepa's hypothesis holds, and the odd primes below $\\lst$ otherwise. Every $N\\ge\\lst$ contains a smaller cycle. Rests on B4, C1, C3--C6, C11.",
+   "statement": "The coherent cardinalities are every prime $N\\ge3$ if Kurepa's hypothesis holds, and the primes $3\\le N<\\lst$ otherwise. Every $N\\ge\\lst$ contains a smaller cycle. Rests on B4, C1, C3--C6, C11.",
    "source": "Cor.~\\ref{cor:coherent}\\newline \\pywit{kurepa}{p24018}{C7}, \\leanwit{FrcCore}{p24018}{C7} \\lean{FRC.Kurepa.coherent\\_iff\\_below, FRC.Kurepa.coherent\\_single\\_cycles}",
    "page": "24-kurepa/index.html#C7",
    "witness": {
@@ -77334,7 +77302,7 @@
     "p24017",
     "p24089"
    ],
-   "text": "The coherent cardinalities are every odd prime if Kurepa's hypothesis holds, and the odd primes below $\\lst$ otherwise. Every $N\\ge\\lst$ contains a smaller cycle. Rests on B4, C1, C3–C6, C11. Cor. cor:coherent p24018, FrcCore{C7} FRC.Kurepa.coherent_iff_below, FRC.Kurepa.coherent_single_cycles"
+   "text": "The coherent cardinalities are every prime $N\\ge3$ if Kurepa's hypothesis holds, and the primes $3\\le N<\\lst$ otherwise. Every $N\\ge\\lst$ contains a smaller cycle. Rests on B4, C1, C3–C6, C11. Cor. cor:coherent p24018, FrcCore{C7} FRC.Kurepa.coherent_iff_below, FRC.Kurepa.coherent_single_cycles"
   },
   {
    "paper": "24-kur",
@@ -77346,7 +77314,7 @@
    "tag": "T",
    "name": null,
    "lean_name": "shared_core",
-   "statement": "Two cycles $C_a$ and $C_b$ that advance together fall into $\\gcd(a,b)$ cycles. Kurepa's statement at $N$ holds exactly when the cycles of the $N!$ and of the $\\Ku N$ laws share only $C_2$. Rests on B1.",
+   "statement": "Two cycles $C_a$ and $C_b$ that advance together fall into $\\gcd(a,b)$ cycles. Kurepa's statement at $N$ holds exactly when the cycles of the $N!$ and of the $\\Ku N$ permutations share only $C_2$. Rests on B1.",
    "source": "Prop.~\\ref{prop:core}\\newline \\pywit{kurepa}{p24019}{C8}, \\leanwit{FrcCore}{p24019}{C8} \\lean{FRC.Kurepa.joint\\_cycles, FRC.Kurepa.kurepa\\_iff\\_common\\_two}",
    "page": "24-kurepa/index.html#C8",
    "witness": {
@@ -77378,7 +77346,7 @@
    "refs": [
     "p24008"
    ],
-   "text": "Two cycles $C_a$ and $C_b$ that advance together fall into $\\gcd(a,b)$ cycles. Kurepa's statement at $N$ holds exactly when the cycles of the $N!$ and of the $\\Ku N$ laws share only $C_2$. Rests on B1. Prop. prop:core p24019, FrcCore{C8} FRC.Kurepa.joint_cycles, FRC.Kurepa.kurepa_iff_common_two"
+   "text": "Two cycles $C_a$ and $C_b$ that advance together fall into $\\gcd(a,b)$ cycles. Kurepa's statement at $N$ holds exactly when the cycles of the $N!$ and of the $\\Ku N$ permutations share only $C_2$. Rests on B1. Prop. prop:core p24019, FrcCore{C8} FRC.Kurepa.joint_cycles, FRC.Kurepa.kurepa_iff_common_two"
   },
   {
    "paper": "24-kur",
@@ -77390,7 +77358,7 @@
    "tag": "T",
    "name": null,
    "lean_name": "walk_as_return",
-   "statement": "The walk with step $s\\ge1$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\\gcd(N,s)$ cycles. With the laws of B1 counted as cycles, in pairs for all the parts, this gives the walks of B3. Rests on B1, C1, C8.",
+   "statement": "The walk with step $s\\ge1$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\\gcd(N,s)$ cycles. With the counts of B1 as cycles, in pairs for all the parts, this gives the walks of B3. Rests on B1, C1, C8.",
    "source": "Prop.~\\ref{prop:return}\\newline \\pywit{kurepa}{p24061}{C9}, \\leanwit{FrcCore}{p24061}{C9} \\lean{FRC.Kurepa.joint\\_return}",
    "page": "24-kurepa/index.html#C9",
    "witness": {
@@ -77417,7 +77385,7 @@
     "p24012",
     "p24019"
    ],
-   "text": "The walk with step $s\\ge1$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\\gcd(N,s)$ cycles. With the laws of B1 counted as cycles, in pairs for all the parts, this gives the walks of B3. Rests on B1, C1, C8. Prop. prop:return p24061, FrcCore{C9} FRC.Kurepa.joint_return"
+   "text": "The walk with step $s\\ge1$ on $N$ states is the return map of the joint advance of $C_N$ and $C_s$: $C_s$ returns exactly at the multiples of $s$, and the two have $\\gcd(N,s)$ cycles. With the counts of B1 as cycles, in pairs for all the parts, this gives the walks of B3. Rests on B1, C1, C8. Prop. prop:return p24061, FrcCore{C9} FRC.Kurepa.joint_return"
   },
   {
    "paper": "24-kur",
@@ -77429,7 +77397,7 @@
    "tag": "T",
    "name": null,
    "lean_name": "walks_in_another_frame",
-   "statement": "The walks in another frame. For $a$ coprime to $N$ the change of frame $x\\mapsto ax+b$ is a law of the system of $N$ states. It takes the walk with step $s$ to the walk with step $as$, and the two walks have the same cycles. Rests on C1.",
+   "statement": "The walks in another frame. For $a$ coprime to $N$ the change of frame $x\\mapsto ax+b$ is a permutation of the system of $N$ states. It takes the walk with step $s$ to the walk with step $as$, and the two walks have the same cycles. Rests on C1.",
    "source": "Prop.~\\ref{prop:reframe}\\newline \\pywit{kurepa}{p24067}{C10}, \\leanwit{FrcCore}{p24067}{C10} \\lean{FRC.Kurepa.reframe\\_walk, FRC.Kurepa.reframe\\_successor, FRC.Kurepa.coprime\\_unit, FRC.Kurepa.coprime\\_same\\_cycle, FRC.Kurepa.reframe\\_cycles, FRC.Kurepa.reframe\\_single\\_cycle, FRC.Kurepa.prime\\_reframe}",
    "page": "24-kurepa/index.html#C10",
    "witness": {
@@ -77501,7 +77469,7 @@
    "refs": [
     "p24012"
    ],
-   "text": "The walks in another frame. For $a$ coprime to $N$ the change of frame $x\\mapsto ax+b$ is a law of the system of $N$ states. It takes the walk with step $s$ to the walk with step $as$, and the two walks have the same cycles. Rests on C1. Prop. prop:reframe p24067, FrcCore{C10} FRC.Kurepa.reframe_walk, FRC.Kurepa.reframe_successor, FRC.Kurepa.coprime_unit, FRC.Kurepa.coprime_same_cycle, FRC.Kurepa.reframe_cycles, FRC.Kurepa.reframe_single_cycle, FRC.Kurepa.prime_reframe"
+   "text": "The walks in another frame. For $a$ coprime to $N$ the change of frame $x\\mapsto ax+b$ is a permutation of the system of $N$ states. It takes the walk with step $s$ to the walk with step $as$, and the two walks have the same cycles. Rests on C1. Prop. prop:reframe p24067, FrcCore{C10} FRC.Kurepa.reframe_walk, FRC.Kurepa.reframe_successor, FRC.Kurepa.coprime_unit, FRC.Kurepa.coprime_same_cycle, FRC.Kurepa.reframe_cycles, FRC.Kurepa.reframe_single_cycle, FRC.Kurepa.prime_reframe"
   },
   {
    "paper": "24-kur",
@@ -77513,8 +77481,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "coherence_by_frames",
-   "statement": "Coherence by frames: an odd system of $N\\ge3$ states is coherent (B4) exactly when $N$ is prime and Kurepa's statement holds at $N$. Rests on B4, C1, C5, C6.",
-   "source": "Cor.~\\ref{cor:coherent}\\newline \\pywit{kurepa}{p24089}{C11}, \\leanwit{FrcCore}{p24089}{C11} \\lean{FRC.Kurepa.coherent\\_iff\\_units}",
+   "statement": "Coherence by frames: a system of $N\\ge3$ states is coherent (B4) exactly when $N$ is prime and Kurepa's statement holds at $N$. Rests on B4, C1, C5, C6.",
+   "source": "Cor.~\\ref{cor:coherent}\\newline \\pywit{kurepa}{p24089}{C11}, \\leanwit{FrcCore}{p24089}{C11} \\lean{FRC.Kurepa.coherent\\_reversible\\_iff, FRC.Kurepa.coherent\\_iff\\_units}",
    "page": "24-kurepa/index.html#C11",
    "witness": {
     "py": {
@@ -77524,6 +77492,14 @@
      "verdict": "pass"
     },
     "lean": [
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/KurepaHalf",
+      "name": "FRC.Kurepa.coherent_reversible_iff",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Kurepa.coherent_reversible_iff"
+     },
      {
       "lib": "FrcCore",
       "module": "FrcCore/Theme/KurepaHalf",
@@ -77540,7 +77516,7 @@
     "p24016",
     "p24017"
    ],
-   "text": "Coherence by frames: an odd system of $N\\ge3$ states is coherent (B4) exactly when $N$ is prime and Kurepa's statement holds at $N$. Rests on B4, C1, C5, C6. Cor. cor:coherent p24089, FrcCore{C11} FRC.Kurepa.coherent_iff_units"
+   "text": "Coherence by frames: a system of $N\\ge3$ states is coherent (B4) exactly when $N$ is prime and Kurepa's statement holds at $N$. Rests on B4, C1, C5, C6. Cor. cor:coherent p24089, FrcCore{C11} FRC.Kurepa.coherent_reversible_iff, FRC.Kurepa.coherent_iff_units"
   },
   {
    "paper": "24-kur",
@@ -77552,14 +77528,14 @@
    "tag": "T",
    "name": null,
    "lean_name": "left_factorial_counts_one_fixed",
-   "statement": "$\\Ku\\ell\\equiv\\Dn{\\ell-1}\\pmod\\ell$, the number of laws whose only fixed state is the origin, proved here from the alternating sum.",
+   "statement": "$\\Ku\\ell\\equiv\\Dn{\\ell-1}\\pmod\\ell$, the number of permutations of $\\ell$ states whose only fixed state is the origin, proved here from the alternating sum.",
    "source": "Prop.~\\ref{prop:counts} (i)\\newline \\cite{ivic1995kurepa,kellner2004kurepa,akhtman2026epi}\\newline \\pywit{kurepa}{p24020}{D1}, \\leanwit{FrcCore}{p24020}{D1} \\lean{FRC.Kurepa.left\\_factorial\\_is\\_derangement, FRC.Kurepa.count\\_der, FRC.Kurepa.count\\_only\\_last, FRC.Kurepa.count\\_only\\_at, FRC.Kurepa.count\\_only\\_origin, FRC.Kurepa.left\\_factorial\\_counts\\_origin}",
    "page": "24-kurepa/index.html#D1",
    "witness": {
     "py": {
      "href": "py/kurepa.html#p24020",
      "script": "p24_kurepa.py",
-     "line": 276,
+     "line": 281,
      "verdict": "pass"
     },
     "lean": [
@@ -77614,7 +77590,7 @@
     ]
    },
    "refs": [],
-   "text": "$\\Ku\\ell\\equiv\\Dn{\\ell-1}\\pmod\\ell$, the number of laws whose only fixed state is the origin, proved here from the alternating sum. Prop. prop:counts (i) [ivic1995kurepa,kellner2004kurepa,akhtman2026epi] p24020, FrcCore{D1} FRC.Kurepa.left_factorial_is_derangement, FRC.Kurepa.count_der, FRC.Kurepa.count_only_last, FRC.Kurepa.count_only_at, FRC.Kurepa.count_only_origin, FRC.Kurepa.left_factorial_counts_origin"
+   "text": "$\\Ku\\ell\\equiv\\Dn{\\ell-1}\\pmod\\ell$, the number of permutations of $\\ell$ states whose only fixed state is the origin, proved here from the alternating sum. Prop. prop:counts (i) [ivic1995kurepa,kellner2004kurepa,akhtman2026epi] p24020, FrcCore{D1} FRC.Kurepa.left_factorial_is_derangement, FRC.Kurepa.count_der, FRC.Kurepa.count_only_last, FRC.Kurepa.count_only_at, FRC.Kurepa.count_only_origin, FRC.Kurepa.left_factorial_counts_origin"
   },
   {
    "paper": "24-kur",
@@ -77633,7 +77609,7 @@
     "py": {
      "href": "py/kurepa.html#p24021",
      "script": "p24_kurepa.py",
-     "line": 280,
+     "line": 285,
      "verdict": "pass"
     },
     "lean": [
@@ -77660,14 +77636,14 @@
    "tag": "T",
    "name": null,
    "lean_name": "single_cycles_at_prime",
-   "statement": "$(\\ell-2)!\\equiv1$, so $\\Ku\\ell\\equiv1+T_\\ell\\pmod\\ell$, with $T_\\ell$ the number of laws of D1 whose other $\\ell-1$ states form more than one cycle. Rests on D1, D8.",
+   "statement": "$(\\ell-2)!\\equiv1$, so $\\Ku\\ell\\equiv1+T_\\ell\\pmod\\ell$, with $T_\\ell$ the number of permutations in D1 whose other $\\ell-1$ states form more than one cycle. Rests on D1, D8.",
    "source": "Prop.~\\ref{prop:counts} (iii)\\newline \\cite[(2.2)]{andrejic2016searching}\\newline \\pywit{kurepa}{p24022}{D3}, \\leanwit{FrcCore}{p24022}{D3} \\lean{FRC.Kurepa.factorial\\_sub\\_two, FRC.Kurepa.count\\_single, FRC.Kurepa.left\\_factorial\\_shorter\\_cycles}",
    "page": "24-kurepa/index.html#D3",
    "witness": {
     "py": {
      "href": "py/kurepa.html#p24022",
      "script": "p24_kurepa.py",
-     "line": 284,
+     "line": 289,
      "verdict": "pass"
     },
     "lean": [
@@ -77701,7 +77677,7 @@
     "p24020",
     "p24027"
    ],
-   "text": "$(\\ell-2)!\\equiv1$, so $\\Ku\\ell\\equiv1+T_\\ell\\pmod\\ell$, with $T_\\ell$ the number of laws of D1 whose other $\\ell-1$ states form more than one cycle. Rests on D1, D8. Prop. prop:counts (iii) \\cite[(2.2)]{andrejic2016searching} p24022, FrcCore{D3} FRC.Kurepa.factorial_sub_two, FRC.Kurepa.count_single, FRC.Kurepa.left_factorial_shorter_cycles"
+   "text": "$(\\ell-2)!\\equiv1$, so $\\Ku\\ell\\equiv1+T_\\ell\\pmod\\ell$, with $T_\\ell$ the number of permutations in D1 whose other $\\ell-1$ states form more than one cycle. Rests on D1, D8. Prop. prop:counts (iii) \\cite[(2.2)]{andrejic2016searching} p24022, FrcCore{D3} FRC.Kurepa.factorial_sub_two, FRC.Kurepa.count_single, FRC.Kurepa.left_factorial_shorter_cycles"
   },
   {
    "paper": "24-kur",
@@ -77720,7 +77696,7 @@
     "py": {
      "href": "py/kurepa.html#p24023",
      "script": "p24_kurepa.py",
-     "line": 291,
+     "line": 296,
      "verdict": "pass"
     },
     "lean": [
@@ -77749,14 +77725,14 @@
    "tag": "T",
    "name": null,
    "lean_name": "wilson_quotient_form",
-   "statement": "$\\Ku\\ell\\equiv W+M_\\ell\\pmod\\ell$, with $W$ the Wilson quotient and $\\ell M_\\ell$ the number of laws with no fixed state and a cycle shorter than $\\ell$. Rests on D4.",
+   "statement": "$\\Ku\\ell\\equiv W+M_\\ell\\pmod\\ell$, with $W$ the Wilson quotient and $\\ell M_\\ell$ the number of permutations with no fixed state and a cycle shorter than $\\ell$. Rests on D4.",
    "source": "Prop.~\\ref{prop:counts} (v)\\newline \\pywit{kurepa}{p24024}{D5}, \\leanwit{FrcCore}{p24024}{D5} \\lean{FRC.Kurepa.wilson\\_quotients, FRC.Kurepa.shorter\\_cycles\\_divisible, FRC.Kurepa.wilson\\_quotient\\_count}",
    "page": "24-kurepa/index.html#D5",
    "witness": {
     "py": {
      "href": "py/kurepa.html#p24024",
      "script": "p24_kurepa.py",
-     "line": 295,
+     "line": 300,
      "verdict": "pass"
     },
     "lean": [
@@ -77789,7 +77765,7 @@
    "refs": [
     "p24023"
    ],
-   "text": "$\\Ku\\ell\\equiv W+M_\\ell\\pmod\\ell$, with $W$ the Wilson quotient and $\\ell M_\\ell$ the number of laws with no fixed state and a cycle shorter than $\\ell$. Rests on D4. Prop. prop:counts (v) p24024, FrcCore{D5} FRC.Kurepa.wilson_quotients, FRC.Kurepa.shorter_cycles_divisible, FRC.Kurepa.wilson_quotient_count"
+   "text": "$\\Ku\\ell\\equiv W+M_\\ell\\pmod\\ell$, with $W$ the Wilson quotient and $\\ell M_\\ell$ the number of permutations with no fixed state and a cycle shorter than $\\ell$. Rests on D4. Prop. prop:counts (v) p24024, FrcCore{D5} FRC.Kurepa.wilson_quotients, FRC.Kurepa.shorter_cycles_divisible, FRC.Kurepa.wilson_quotient_count"
   },
   {
    "paper": "24-kur",
@@ -77808,7 +77784,7 @@
     "py": {
      "href": "py/kurepa.html#p24025",
      "script": "p24_kurepa.py",
-     "line": 301,
+     "line": 306,
      "verdict": "pass"
     },
     "lean": [
@@ -77837,14 +77813,14 @@
    "tag": "T",
    "name": null,
    "lean_name": "share_of_single_cycles",
-   "statement": "For $n\\ge2$, $n!/\\Dn n$ is $n$ times the share of single cycles among the laws on $n$ states with no fixed state.",
+   "statement": "For $n\\ge2$, $n!/\\Dn n$ is $n$ times the share of single cycles among the permutations of $n$ states with no fixed state.",
    "source": "Prop.~\\ref{prop:counts} (vii)\\newline \\pywit{kurepa}{p24026}{D7}, \\leanwit{FrcCore}{p24026}{D7} \\lean{FRC.Kurepa.count\\_single, FRC.Kurepa.laws\\_per\\_single, FRC.Kurepa.single\\_no\\_fix}",
    "page": "24-kurepa/index.html#D7",
    "witness": {
     "py": {
      "href": "py/kurepa.html#p24026",
      "script": "p24_kurepa.py",
-     "line": 305,
+     "line": 310,
      "verdict": "pass"
     },
     "lean": [
@@ -77875,7 +77851,7 @@
     ]
    },
    "refs": [],
-   "text": "For $n\\ge2$, $n!/\\Dn n$ is $n$ times the share of single cycles among the laws on $n$ states with no fixed state. Prop. prop:counts (vii) p24026, FrcCore{D7} FRC.Kurepa.count_single, FRC.Kurepa.laws_per_single, FRC.Kurepa.single_no_fix"
+   "text": "For $n\\ge2$, $n!/\\Dn n$ is $n$ times the share of single cycles among the permutations of $n$ states with no fixed state. Prop. prop:counts (vii) p24026, FrcCore{D7} FRC.Kurepa.count_single, FRC.Kurepa.laws_per_single, FRC.Kurepa.single_no_fix"
   },
   {
    "paper": "24-kur",
@@ -77894,7 +77870,7 @@
     "py": {
      "href": "py/kurepa.html#p24027",
      "script": "p24_kurepa.py",
-     "line": 310,
+     "line": 315,
      "verdict": "pass"
     },
     "lean": [
@@ -77936,7 +77912,7 @@
     "py": {
      "href": "py/kurepa.html#p24028",
      "script": "p24_kurepa.py",
-     "line": 379,
+     "line": 384,
      "verdict": "pass"
     },
     "lean": [
@@ -77996,7 +77972,7 @@
     "py": {
      "href": "py/kurepa.html#p24029",
      "script": "p24_kurepa.py",
-     "line": 384,
+     "line": 389,
      "verdict": "pass"
     },
     "lean": [
@@ -78056,7 +78032,7 @@
     "py": {
      "href": "py/kurepa.html#p24030",
      "script": "p24_kurepa.py",
-     "line": 388,
+     "line": 393,
      "verdict": "pass"
     },
     "lean": [
@@ -78132,7 +78108,7 @@
     "py": {
      "href": "py/kurepa.html#p24031",
      "script": "p24_kurepa.py",
-     "line": 393,
+     "line": 398,
      "verdict": "pass"
     },
     "lean": [
@@ -78168,7 +78144,7 @@
     "py": {
      "href": "py/kurepa.html#p24032",
      "script": "p24_kurepa.py",
-     "line": 397,
+     "line": 402,
      "verdict": "pass"
     },
     "lean": [
@@ -78213,7 +78189,7 @@
     "py": {
      "href": "py/kurepa.html#p24033",
      "script": "p24_kurepa.py",
-     "line": 402,
+     "line": 407,
      "verdict": "pass"
     },
     "lean": [
@@ -78266,7 +78242,7 @@
     "py": {
      "href": "py/kurepa.html#p24034",
      "script": "p24_kurepa.py",
-     "line": 407,
+     "line": 412,
      "verdict": "pass"
     },
     "lean": [
@@ -78312,7 +78288,7 @@
     "py": {
      "href": "py/kurepa.html#p24078",
      "script": "p24_kurepa.py",
-     "line": 411,
+     "line": 416,
      "verdict": "pass"
     },
     "lean": []
@@ -78337,7 +78313,7 @@
     "py": {
      "href": "py/kurepa.html#p24068",
      "script": "p24_kurepa.py",
-     "line": 426,
+     "line": 431,
      "verdict": "pass"
     },
     "lean": [
@@ -78407,7 +78383,7 @@
     "py": {
      "href": "py/kurepa.html#p24036",
      "script": "p24_kurepa.py",
-     "line": 482,
+     "line": 487,
      "verdict": "pass"
     },
     "lean": []
@@ -78432,7 +78408,7 @@
     "py": {
      "href": "py/kurepa.html#p24079",
      "script": "p24_kurepa.py",
-     "line": 486,
+     "line": 491,
      "verdict": "pass"
     },
     "lean": [
@@ -78492,7 +78468,7 @@
     "py": {
      "href": "py/kurepa.html#p24081",
      "script": "p24_kurepa.py",
-     "line": 490,
+     "line": 495,
      "verdict": "pass"
     },
     "lean": [
@@ -78542,7 +78518,7 @@
     "py": {
      "href": "py/kurepa.html#p24039",
      "script": "p24_kurepa.py",
-     "line": 509,
+     "line": 514,
      "verdict": "pass"
     },
     "lean": [
@@ -78602,7 +78578,7 @@
     "py": {
      "href": "py/kurepa.html#p24080",
      "script": "p24_kurepa.py",
-     "line": 505,
+     "line": 510,
      "verdict": "pass"
     },
     "lean": []
@@ -78629,7 +78605,7 @@
     "py": {
      "href": "py/kurepa.html#p24082",
      "script": "p24_kurepa.py",
-     "line": 653,
+     "line": 658,
      "verdict": "pass"
     },
     "lean": []
@@ -78658,7 +78634,7 @@
     "py": {
      "href": "py/kurepa.html#p24086",
      "script": "p24_kurepa.py",
-     "line": 667,
+     "line": 672,
      "verdict": "pass"
     },
     "lean": []
@@ -78678,14 +78654,14 @@
    "tag": "T",
    "name": null,
    "lean_name": "largest_coherent_structure",
-   "statement": "Under A6, A8, A10, B4, B7, B9: (1) the totality is coherent; (2) no structure has more than $\\Om$ states; (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\\lst$ exists, and $\\Om$ is the largest prime cardinality below it. Rests on C1, C4--C6, C10--C11, G9.",
+   "statement": "Under A6, A8, A10, B4, B7: (1) the totality is coherent; (2) no structure has more than $\\Om$ states; (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\\lst$ exists, and $\\Om$ is the largest prime cardinality below it. Rests on C1, C4--C6, C10--C11, G9.",
    "source": "Thm.~\\ref{thm:largest}\\newline \\pywit{kurepa}{p24041}{G2}, \\leanwit{FrcCore}{p24041}{G2} \\lean{FRC.Kurepa.largest\\_coherent, FRC.Kurepa.prime\\_above}",
    "page": "24-kurepa/index.html#G2",
    "witness": {
     "py": {
      "href": "py/kurepa.html#p24041",
      "script": "p24_kurepa.py",
-     "line": 529,
+     "line": 534,
      "verdict": "pass"
     },
     "lean": [
@@ -78720,10 +78696,9 @@
     "p24071",
     "p24072",
     "p24076",
-    "p24088",
     "p24089"
    ],
-   "text": "Under A6, A8, A10, B4, B7, B9: (1) the totality is coherent; (2) no structure has more than $\\Om$ states; (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\\lst$ exists, and $\\Om$ is the largest prime cardinality below it. Rests on C1, C4–C6, C10–C11, G9. Thm. thm:largest p24041, FrcCore{G2} FRC.Kurepa.largest_coherent, FRC.Kurepa.prime_above"
+   "text": "Under A6, A8, A10, B4, B7: (1) the totality is coherent; (2) no structure has more than $\\Om$ states; (3) Kurepa's statement holds at every cardinality of the totality; (4) under B8, in classical arithmetic, extrapolated beyond the totality, a first failure $\\lst$ exists, and $\\Om$ is the largest prime cardinality below it. Rests on C1, C4–C6, C10–C11, G9. Thm. thm:largest p24041, FrcCore{G2} FRC.Kurepa.largest_coherent, FRC.Kurepa.prime_above"
   },
   {
    "paper": "24-kur",
@@ -78735,14 +78710,14 @@
    "tag": "T",
    "name": null,
    "lean_name": "first_failure_above",
-   "statement": "Under the same rows $\\Om\\nmid\\Ku\\Om$, and with B8, in classical arithmetic, extrapolated beyond the totality, an odd prime cardinality $q$ is $\\Om$ exactly when Kurepa's statement holds at $q$ and the least prime $r>q$ divides $\\Ku r$. At most one $q$ satisfies this condition. Rests on G2, C4.",
+   "statement": "Under the same rows $\\Om\\nmid\\Ku\\Om$, and with B8, in classical arithmetic, extrapolated beyond the totality, a prime $q$ is $\\Om$ exactly when Kurepa's statement holds at $q$ and the least prime $r>q$ divides $\\Ku r$. At most one $q$ satisfies this condition. Rests on G2, C4.",
    "source": "Cor.~\\ref{cor:fails}\\newline \\pywit{kurepa}{p24042}{G3}, \\leanwit{FrcCore}{p24042}{G3} \\lean{FRC.Kurepa.coherent\\_not\\_dvd, FRC.Kurepa.passes\\_iff\\_eq, FRC.Kurepa.passes\\_unique}",
    "page": "24-kurepa/index.html#G3",
    "witness": {
     "py": {
      "href": "py/kurepa.html#p24042",
      "script": "p24_kurepa.py",
-     "line": 534,
+     "line": 539,
      "verdict": "pass"
     },
     "lean": [
@@ -78777,7 +78752,7 @@
     "p24041",
     "p24072"
    ],
-   "text": "Under the same rows $\\Om\\nmid\\Ku\\Om$, and with B8, in classical arithmetic, extrapolated beyond the totality, an odd prime cardinality $q$ is $\\Om$ exactly when Kurepa's statement holds at $q$ and the least prime $r>q$ divides $\\Ku r$. At most one $q$ satisfies this condition. Rests on G2, C4. Cor. cor:fails p24042, FrcCore{G3} FRC.Kurepa.coherent_not_dvd, FRC.Kurepa.passes_iff_eq, FRC.Kurepa.passes_unique"
+   "text": "Under the same rows $\\Om\\nmid\\Ku\\Om$, and with B8, in classical arithmetic, extrapolated beyond the totality, a prime $q$ is $\\Om$ exactly when Kurepa's statement holds at $q$ and the least prime $r>q$ divides $\\Ku r$. At most one $q$ satisfies this condition. Rests on G2, C4. Cor. cor:fails p24042, FrcCore{G3} FRC.Kurepa.coherent_not_dvd, FRC.Kurepa.passes_iff_eq, FRC.Kurepa.passes_unique"
   },
   {
    "paper": "24-kur",
@@ -78796,7 +78771,7 @@
     "py": {
      "href": "py/kurepa.html#p24043",
      "script": "p24_kurepa.py",
-     "line": 553,
+     "line": 558,
      "verdict": "pass"
     },
     "lean": []
@@ -78824,7 +78799,7 @@
     "py": {
      "href": "py/kurepa.html#p24044",
      "script": "p24_kurepa.py",
-     "line": 568,
+     "line": 573,
      "verdict": "pass"
     },
     "lean": [
@@ -78890,7 +78865,7 @@
     "py": {
      "href": "py/kurepa.html#p24077",
      "script": "p24_kurepa.py",
-     "line": 583,
+     "line": 588,
      "verdict": "pass"
     },
     "lean": [
@@ -78947,7 +78922,7 @@
     "py": {
      "href": "py/kurepa.html#p24065",
      "script": "p24_kurepa.py",
-     "line": 607,
+     "line": 612,
      "verdict": "pass"
     },
     "lean": [
@@ -78979,14 +78954,14 @@
    "tag": "T",
    "name": null,
    "lean_name": "kurepa_at_prime_residues",
-   "statement": "Under B7 with B9, the sentence of every prime residue $q\\ge3$ of a Subject of $\\p$ states holds in the frame of $\\p$ states: Kurepa's hypothesis holds at every odd prime residue. Falsifier: an odd prime residue $q$ with $q\\mid\\Ku q$. Rests on G5, G6, G7.",
+   "statement": "Under A6 and B7, the sentence of every prime residue $q\\ge3$ of a Subject of $\\p$ states holds in the frame of $\\p$ states: Kurepa's hypothesis holds at every odd prime residue. Falsifier: an odd prime residue $q$ with $q\\mid\\Ku q$. Rests on G5, G6, G7.",
    "source": "Cor.~\\ref{cor:residues}\\newline \\pywit{kurepa}{p24066}{G8}, \\leanwit{FrcCore}{p24066}{G8} \\lean{FRC.Kurepa.residue\\_kurepa}",
    "page": "24-kurepa/index.html#G8",
    "witness": {
     "py": {
      "href": "py/kurepa.html#p24066",
      "script": "p24_kurepa.py",
-     "line": 620,
+     "line": 625,
      "verdict": "pass"
     },
     "lean": [
@@ -79001,13 +78976,13 @@
     ]
    },
    "refs": [
+    "p24004",
     "p24044",
     "p24065",
     "p24069",
-    "p24077",
-    "p24088"
+    "p24077"
    ],
-   "text": "Under B7 with B9, the sentence of every prime residue $q\\ge3$ of a Subject of $\\p$ states holds in the frame of $\\p$ states: Kurepa's hypothesis holds at every odd prime residue. Falsifier: an odd prime residue $q$ with $q\\mid\\Ku q$. Rests on G5, G6, G7. Cor. cor:residues p24066, FrcCore{G8} FRC.Kurepa.residue_kurepa"
+   "text": "Under A6 and B7, the sentence of every prime residue $q\\ge3$ of a Subject of $\\p$ states holds in the frame of $\\p$ states: Kurepa's hypothesis holds at every odd prime residue. Falsifier: an odd prime residue $q$ with $q\\mid\\Ku q$. Rests on G5, G6, G7. Cor. cor:residues p24066, FrcCore{G8} FRC.Kurepa.residue_kurepa"
   },
   {
    "paper": "24-kur",
@@ -79019,14 +78994,14 @@
    "tag": "T",
    "name": null,
    "lean_name": "no_structure_above_totality",
-   "statement": "No structure has more than $\\Om$ states: the entropy bound A8, A10, and the totality has no outside (B9). A Subject of $\\p$ states registers structures of fewer than $\\sqrt\\p<\\Om^{1/4}$ states. The bound is the measured entropy, no count or registration of a larger structure. With Z2 the totality is the largest coherent structure. Rests on A6, A8, A10, B9.",
+   "statement": "No structure has more than $\\Om$ states: the entropy bound A8, A10, and the totality has no outside (A6). A Subject of $\\p$ states registers structures of fewer than $\\sqrt\\p<\\Om^{1/4}$ states. The bound is the measured entropy, no count or registration of a larger structure. With Z2 the totality is the largest coherent structure. Rests on A6, A8, A10.",
    "source": "Prop.~\\ref{prop:bound}\\newline \\pywit{kurepa}{p24071}{G9}, \\leanwit{FrcCore}{p24071}{G9} \\lean{FRC.Kurepa.registered\\_below\\_fourth\\_root}",
    "page": "24-kurepa/index.html#G9",
    "witness": {
     "py": {
      "href": "py/kurepa.html#p24071",
      "script": "p24_kurepa.py",
-     "line": 633,
+     "line": 638,
      "verdict": "pass"
     },
     "lean": [
@@ -79044,10 +79019,9 @@
     "p24004",
     "p24051",
     "p24070",
-    "p24076",
-    "p24088"
+    "p24076"
    ],
-   "text": "No structure has more than $\\Om$ states: the entropy bound A8, A10, and the totality has no outside (B9). A Subject of $\\p$ states registers structures of fewer than $\\sqrt\\p<\\Om^{1/4}$ states. The bound is the measured entropy, no count or registration of a larger structure. With Z2 the totality is the largest coherent structure. Rests on A6, A8, A10, B9. Prop. prop:bound p24071, FrcCore{G9} FRC.Kurepa.registered_below_fourth_root"
+   "text": "No structure has more than $\\Om$ states: the entropy bound A8, A10, and the totality has no outside (A6). A Subject of $\\p$ states registers structures of fewer than $\\sqrt\\p<\\Om^{1/4}$ states. The bound is the measured entropy, no count or registration of a larger structure. With Z2 the totality is the largest coherent structure. Rests on A6, A8, A10. Prop. prop:bound p24071, FrcCore{G9} FRC.Kurepa.registered_below_fourth_root"
   },
   {
    "paper": "24-kur",
@@ -79066,7 +79040,7 @@
     "py": {
      "href": "py/kurepa.html#p24085",
      "script": "p24_kurepa.py",
-     "line": 640,
+     "line": 645,
      "verdict": "pass"
     },
     "lean": []
@@ -79091,7 +79065,7 @@
     "py": {
      "href": "py/kurepa.html#p24045",
      "script": "p24_kurepa.py",
-     "line": 684,
+     "line": 689,
      "verdict": "pass"
     },
     "lean": [
@@ -79128,7 +79102,7 @@
     "py": {
      "href": "py/kurepa.html#p24074",
      "script": "p24_kurepa.py",
-     "line": 693,
+     "line": 698,
      "verdict": "pass"
     },
     "lean": [
@@ -79174,7 +79148,7 @@
     "py": {
      "href": "py/kurepa.html#p24052",
      "script": "p24_kurepa.py",
-     "line": 700,
+     "line": 705,
      "verdict": "pass"
     },
     "lean": [
@@ -79236,7 +79210,7 @@
    "tag": "Ω",
    "name": null,
    "lean_name": null,
-   "statement": "Kurepa's statement at $\\Om$, the coherence of the totality under B7 and B9. In classical arithmetic a statement at every prime $q\\equiv17\\pmod{24}$ that implies it there proves Kurepa's hypothesis (G6). If the hypothesis fails, it is the condition $\\Om<\\lst$ on the value of $\\Om$. A Subject's frame of $\\p$ states decides Kurepa's condition at each $\\ell$ with $\\ell^{2}<\\p$ (G5, G8).",
+   "statement": "Kurepa's statement at $\\Om$, the coherence of the totality under A6 and B7. In classical arithmetic a statement at every prime $q\\equiv17\\pmod{24}$ that implies it there proves Kurepa's hypothesis (G6). If the hypothesis fails, it is the condition $\\Om<\\lst$ on the value of $\\Om$. A Subject's frame of $\\p$ states decides Kurepa's condition at each $\\ell$ with $\\ell^{2}<\\p$ (G5, G8).",
    "source": "Sect.~\\ref{sec:totality}",
    "page": "24-kurepa/index.html#Z2",
    "witness": {
@@ -79244,13 +79218,13 @@
     "lean": []
    },
    "refs": [
+    "p24004",
     "p24044",
     "p24066",
     "p24069",
-    "p24077",
-    "p24088"
+    "p24077"
    ],
-   "text": "Kurepa's statement at $\\Om$, the coherence of the totality under B7 and B9. In classical arithmetic a statement at every prime $q\\equiv17\\pmod{24}$ that implies it there proves Kurepa's hypothesis (G6). If the hypothesis fails, it is the condition $\\Om<\\lst$ on the value of $\\Om$. A Subject's frame of $\\p$ states decides Kurepa's condition at each $\\ell$ with $\\ell^{2}<\\p$ (G5, G8). Sect. sec:totality"
+   "text": "Kurepa's statement at $\\Om$, the coherence of the totality under A6 and B7. In classical arithmetic a statement at every prime $q\\equiv17\\pmod{24}$ that implies it there proves Kurepa's hypothesis (G6). If the hypothesis fails, it is the condition $\\Om<\\lst$ on the value of $\\Om$. A Subject's frame of $\\p$ states decides Kurepa's condition at each $\\ell$ with $\\ell^{2}<\\p$ (G5, G8). Sect. sec:totality"
   },
   {
    "paper": "24-kur",

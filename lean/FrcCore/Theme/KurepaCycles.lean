@@ -112,7 +112,7 @@ the walk with step `a s`. -/
 theorem reframe_walk {N : Nat} [Pos N] (a b s x : Shell N) : a * (x + s) + b = (a * x + b) + a * s := by
   rw [Shell.left_distrib, Shell.add_assoc, Shell.add_comm (a * s) b, ← Shell.add_assoc]
 
-/-- 24:C10: a change of frame whose unit `a` has the inverse `a'` is a law of the system. Its inverse is the change
+/-- 24:C10: a change of frame whose unit `a` has the inverse `a'` is a permutation of the system. Its inverse is the change
 of frame `y ↦ a' y - a' b`. -/
 theorem reframe_inverse {N : Nat} [Pos N] {a a' : Shell N} (h : a * a' = 1) (b x : Shell N) :
     a' * (a * x + b) + -(a' * b) = x ∧ a * (a' * x + -(a' * b)) + b = x := by

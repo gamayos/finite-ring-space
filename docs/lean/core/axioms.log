@@ -4781,6 +4781,12 @@
 'FRC.Kurepa.FrameUnit' does not depend on any axioms
 'FRC.Kurepa.CoherentUnits' does not depend on any axioms
 'FRC.Kurepa.coherent_iff_units' does not depend on any axioms
+'FRC.Kurepa.Reversible' does not depend on any axioms
+'FRC.Kurepa.reversible_of_le' does not depend on any axioms
+'FRC.Kurepa.reversible_iff_unit' does not depend on any axioms
+'FRC.Kurepa.CoherentRev' does not depend on any axioms
+'FRC.Kurepa.coherent_rev_iff_units' does not depend on any axioms
+'FRC.Kurepa.coherent_reversible_iff' does not depend on any axioms
 'FRC.Kurepa.no_common_four' does not depend on any axioms
 'FRC.Kurepa.common_divides_two' does not depend on any axioms
 'FRC.Kurepa.kurepa_iff_common_two' does not depend on any axioms

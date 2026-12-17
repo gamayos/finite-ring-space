@@ -1,9 +1,9 @@
 """frc.kurepa — the left factorial on a finite system (programme tier; 24-kurepa, 9 December 2026).
 
-Kurepa's left factorial K(N) = 0! + 1! + ... + (N-1)! counts the laws of the parts of a system of N states, where a law
-is a permutation of the states. The theme holds the exact arithmetic of "Kurepa's Hypothesis and the Limit of Arithmetic
+Kurepa's left factorial K(N) = 0! + 1! + ... + (N-1)! counts the permutations of the parts of a system of N
+states. The theme holds the exact arithmetic of "Kurepa's Hypothesis and the Limit of Arithmetic
 Coherence": the residues of K(N), of N! and of the derangement numbers D_n; the cycles of a walk x -> x + s; the counts
-of laws by enumeration; the vectors P and f on a prime shell, the Bell numbers and the truncated exponential; and the
+of permutations by enumeration; the vectors P and f on a prime shell, the Bell numbers and the truncated exponential; and the
 bounded sentence that states "l does not divide K(l)" in an arithmetic frame; and the replay of the certificate of
 the congruences of bounded degree (Theorem 6.3).
 
@@ -79,7 +79,7 @@ def residues_K_A(p):
     return K, A
 
 
-# ---- walks and laws --------------------------------------------------------------------------------------------------
+# ---- walks and permutations ------------------------------------------------------------------------------------------
 def walk_cycles(step, n):
     """The number of cycles of the walk x -> x + step on n states, by following every state."""
     seen = bytearray(n); c = 0
@@ -102,23 +102,23 @@ def joint_cycles(a, b):
 
 
 def cycle_through_origin(s):
-    """The length of the cycle of the law s through the state 0."""
+    """The length of the cycle of the permutation s through the state 0."""
     x, L = s[0], 1
     while x != 0: x = s[x]; L += 1
     return L
 
 
 def short_cycle_derangements(n):
-    """The number of laws on n states with no fixed state that are not single cycles, by enumeration."""
+    """The number of permutations on n states with no fixed state that are not single cycles, by enumeration."""
     return sum(1 for s in permutations(range(n)) if all(s[i] != i for i in range(n)) and cycle_through_origin(s) < n)
 
 
 def single_cycles(n):
-    """The number of laws on n states that are single cycles, by enumeration."""
+    """The number of permutations on n states that are single cycles, by enumeration."""
     return sum(1 for s in permutations(range(n)) if cycle_through_origin(s) == n)
 
 
-# ---- a shell of odd prime cardinality --------------------------------------------------------------------------------
+# ---- a shell of prime cardinality l >= 3 -----------------------------------------------------------------------------
 class Shell:
     """The residues of an odd prime l with the counts of the paper: fa[k] = k!, Kn[n] = K(n), D[n] = D_n, K = K(l)."""
     def __init__(self, l):

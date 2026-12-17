@@ -3,20 +3,20 @@ import FrcCore.Theme.KurepaPermRows
 /-!
 # FrcCore.Theme.KurepaPermSym — the given state of row D1 is any state (24-kurepa)
 
-The laws on `q + 1` states whose only fixed state is a given state `s` number `der q`, for every state `s`
+The permutations on `q + 1` states whose only fixed state is a given state `s` number `der q`, for every state `s`
 (`count_only_at`), and so for the origin `s = 0` (`count_only_origin`). The count of `FrcCore.KurepaPermRows` is the
-case of the last state. Conjugation by the exchange of `s` with the last state maps the laws onto themselves, is
+case of the last state. Conjugation by the exchange of `s` with the last state maps the permutations onto themselves, is
 its own inverse, keeps the number of fixed states, and carries the fixed state `s` to the last state. A sum over
-the exact enumeration of the laws does not change under such a map (`sumL_invol`). No axioms.
+the exact enumeration of the permutations does not change under such a map (`sumL_invol`). No axioms.
 -/
 
 namespace FRC
 
 namespace Kurepa
 
-/-! ### Sums over a list of laws, under a map that is its own inverse -/
+/-! ### Sums over a list of permutations, under a map that is its own inverse -/
 
-/-- Remove the first occurrence of a law from a list. -/
+/-- Remove the first occurrence of a permutation from a list. -/
 def eraseL (a : List Nat) : List (List Nat) → List (List Nat)
   | [] => []
   | b :: M => if b = a then M else b :: eraseL a M
@@ -48,7 +48,7 @@ theorem memL_erase_of_ne {x a : List Nat} (hne : x ≠ a) : ∀ M, memL x M → 
       rw [ite_eq_right e]
       exact h.elim Or.inl (fun hm => Or.inr (memL_erase_of_ne hne M hm))
 
-/-- A list with no law twice, inside another list, has the smaller sum. -/
+/-- A list with no permutation twice, inside another list, has the smaller sum. -/
 theorem sumL_le_of_subset (f : List Nat → Nat) :
     ∀ L M, NoDupL L → (∀ x, memL x L → memL x M) → sumL f L ≤ sumL f M
   | [], _, _, _ => Nat.zero_le _
@@ -60,7 +60,7 @@ theorem sumL_le_of_subset (f : List Nat → Nat) :
     rw [sumL_erase f a M ha]
     exact Nat.add_le_add_left ih (f a)
 
-/-- The image of a list of laws under a map. -/
+/-- The image of a list of permutations under a map. -/
 def mapL (φ : List Nat → List Nat) : List (List Nat) → List (List Nat)
   | [] => []
   | a :: L => φ a :: mapL φ L
@@ -94,7 +94,7 @@ theorem sumL_invol_le (f : List Nat → Nat) (φ : List Nat → List Nat) (L : L
   exact sumL_le_of_subset f (mapL φ L) L (nodup_mapL φ L hnd hinj)
     (fun y hy => match memL_mapL φ y L hy with | ⟨x, hx, e⟩ => e ▸ hφ x hx)
 
-/-- A sum over a list with no law twice does not change under a map of the list onto itself that is its own
+/-- A sum over a list with no permutation twice does not change under a map of the list onto itself that is its own
 inverse. -/
 theorem sumL_invol (f : List Nat → Nat) (φ : List Nat → List Nat) (L : List (List Nat)) (hnd : NoDupL L)
     (hφ : ∀ σ, memL σ L → memL (φ σ) L) (hinv : ∀ σ, memL σ L → φ (φ σ) = σ) :
@@ -170,7 +170,7 @@ theorem sumN_sw (g : Nat → Nat) {s q : Nat} (hs : s < q) :
   show sumN (fun i => g (sw s q i)) q + g (sw s q q) = sumN g q + g q
   rw [sw_q hne, h1, sw_s]
 
-/-- The conjugate of a law by the exchange of `s` with the last state `q`. -/
+/-- The conjugate of a permutation by the exchange of `s` with the last state `q`. -/
 def conj (s q : Nat) (τ : List Nat) : List Nat := tab (fun i => sw s q (nth τ (sw s q i))) (q + 1)
 
 theorem nth_conj (s q : Nat) (τ : List Nat) {i : Nat} (hi : i < q + 1) :
@@ -203,7 +203,7 @@ theorem fixes_conj {s q : Nat} (hs : s < q) {τ : List Nat} (h : IsLaw (q + 1) �
 
 /-! ### The count -/
 
-/-- The indicator of a law whose only fixed state is `s`. -/
+/-- The indicator of a permutation whose only fixed state is `s`. -/
 def onlyAt (s : Nat) (τ : List Nat) : Nat := ind (nth τ s) s * ind (fixes τ) 1
 
 theorem only_at_conj {s q : Nat} (hs : s < q) {τ : List Nat} (h : IsLaw (q + 1) τ) :
@@ -212,7 +212,7 @@ theorem only_at_conj {s q : Nat} (hs : s < q) {τ : List Nat} (h : IsLaw (q + 1)
   show ind (nth (conj s q τ) q) q * ind (fixes (conj s q τ)) 1 = ind (nth τ s) s * ind (fixes τ) 1
   rw [nth_conj s q τ (Nat.lt_succ_self q), fixes_conj hs h, sw_q hne, ind_sw hne, sw_q hne]
 
-/-- 24:D1, for every state: the laws on `q + 1` states whose only fixed state is `s` number `der q`. -/
+/-- 24:D1, for every state: the permutations on `q + 1` states whose only fixed state is `s` number `der q`. -/
 theorem count_only_at (q s : Nat) (hs : s ≤ q) : sumL (onlyAt s) (laws (q + 1)) = der q := by
   cases Nat.lt_or_eq_of_le hs with
   | inr e => rw [e]; exact count_only_last q
@@ -225,7 +225,7 @@ theorem count_only_at (q s : Nat) (hs : s ≤ q) : sumL (onlyAt s) (laws (q + 1)
         (fun τ m => conj_conj hlt (laws_sound (q + 1) τ m))
     exact e1.trans (e2.trans (count_only_last q))
 
-/-- 24:D1: the laws on `q + 1` states whose only fixed state is the origin number `der q`. -/
+/-- 24:D1: the permutations on `q + 1` states whose only fixed state is the origin number `der q`. -/
 theorem count_only_origin (q : Nat) : sumL (onlyAt 0) (laws (q + 1)) = der q :=
   count_only_at q 0 (Nat.zero_le q)
 
@@ -233,14 +233,14 @@ section shell
 
 variable {p : Nat} [Pos p]
 
-/-- 24:D1: on an odd cardinality `p = q + 1`, `K p` is congruent to the number of laws on `p` states whose only
+/-- 24:D1: on an odd cardinality `p = q + 1`, `K p` is congruent to the number of permutations on `p` states whose only
 fixed state is a given state `s`. -/
 theorem left_factorial_counts_laws_at {q : Nat} (hq : q + 1 = p) (hodd : p % 2 = 1) (s : Nat) (hs : s ≤ q) :
     K p % p = sumL (onlyAt s) (laws (q + 1)) % p := by
   rw [count_only_at q s hs]
   exact left_factorial_count hq hodd
 
-/-- 24:D1: on an odd cardinality `p = q + 1`, `K p` is congruent to the number of laws on `p` states whose only
+/-- 24:D1: on an odd cardinality `p = q + 1`, `K p` is congruent to the number of permutations on `p` states whose only
 fixed state is the origin. -/
 theorem left_factorial_counts_origin {q : Nat} (hq : q + 1 = p) (hodd : p % 2 = 1) :
     K p % p = sumL (onlyAt 0) (laws (q + 1)) % p :=

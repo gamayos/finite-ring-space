@@ -1,10 +1,10 @@
 import FrcCore.Theme.KurepaHalf
 
 /-!
-# FrcCore.Theme.KurepaLaws — Kurepa's statement as two cycles on the laws (24-kurepa)
+# FrcCore.Theme.KurepaLaws — Kurepa's statement as two cycles on the permutations (24-kurepa)
 
 For `N ≥ 2`, Kurepa's statement at `N` holds exactly when every common divisor of `N!` and `K N` divides `2`, and
-exactly when the walk with the step `K N` on the `N!` laws falls into two cycles (24:C5, 24:C3). At a first failure
+exactly when the walk with the step `K N` on the `N!` permutations falls into two cycles (24:C5, 24:C3). At a first failure
 `ℓ` the common divisors of `ℓ!` and `K ℓ` are the divisors of `2 ℓ` (24:C4). No axioms.
 -/
 
@@ -80,7 +80,7 @@ theorem kurepa_iff_common_two {N : Nat} (hN : 2 ≤ N) :
      exact absurd h2 (by decide))⟩
 
 /-- 24:C5: for `N ≥ 2`, Kurepa's statement at `N` holds exactly when the walk with the step `K N` on the `N!`
-laws falls into two cycles: the least return time `k₀` satisfies `N! = 2 k₀`. -/
+permutations falls into two cycles: the least return time `k₀` satisfies `N! = 2 k₀`. -/
 theorem kurepa_iff_two_cycles {N : Nat} (hN : 2 ≤ N) :
     KurepaAt N ↔ ∃ k₀, fact N = k₀ * 2 ∧ 0 < k₀ ∧ ∀ k, (k * K N) % fact N = 0 ↔ k % k₀ = 0 := by
   constructor
