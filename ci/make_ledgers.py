@@ -263,7 +263,9 @@ def run(check):
         else:
             m = re.search(r'^PAPER = "([^"]+)"', text, re.M)
             if not m: problems.append(f"{f.name}: no PAPER"); continue
-            paper = m.group(1); data = json.loads((ROOT / "docs" / paper / f"{paper}-ledger.json").read_text(encoding="utf-8"))
+            paper = m.group(1); jf = ROOT / "docs" / paper / f"{paper}-ledger.json"
+            if not jf.exists(): jf = ROOT / "frc" / "ledgers" / "unpublished" / f"{paper}-ledger.json"   # an unpublished paper's ledger, off the site (Q04; 48-monster since 15 December 2026)
+            data = json.loads(jf.read_text(encoding="utf-8"))
         lean, missing = bindings(MP, data, paper)
         if missing: problems.append(f"{stem}: Lean declarations that no key file proves, so the ledger cannot migrate: {', '.join(missing)}"); continue
         new = text[:t.start(2)] + table(paper, data, lean) + text[t.end(2):]
