@@ -1,15 +1,17 @@
 import FrcCore.Theme.Formation
 
 /-!
-# One universe for a history, fixed readings, the count of stages, the least size, and the certificate that
-stands alone (29-finitism, 10 and 11 December 2026)
+# One universe for a history, fixed readings, the count of stages, the least size, the certificate that stands
+alone, and the license up to a length (29-finitism, 10, 11 and 15 December 2026)
 
 Five statements on the formation universes of `Theme/Formation.lean`. The checks of a whole history of an agent have,
 in one universe with one object per record, the outcomes that they have in the frame. For fixed readings in two
 universes, every formation table has one outcome in both exactly when the arrows between the named objects agree. In a
 universe of `M` objects, `M` successive acts yield two stages that are one object. A check on `t` names passes in
 no universe of fewer than `t` objects. The table of a check together with one reference for each named object has
-`t² + tℓ` symbols and determines the table and the references. No imports beyond the formation theme; no axioms.
+`t² + tℓ` symbols and determines the table and the references. A sixth statement holds of a partial formation on any
+type: under the license up to a length `n`, the first `n + 1` stages from a seed are pairwise distinct, the seed is the
+image of none of them, and the formation is injective on them. No imports beyond the formation theme; no axioms.
 -/
 
 namespace FRC.Formation
@@ -253,5 +255,124 @@ theorem certificate_names (t t' : Nat) (a a' : Nat → Nat → Bool) (ref ref' :
   exact (Nat.lt_or_ge t t').elim (fun hlt => (Nat.lt_irrefl _ (hl ▸ certificate_length_strict ℓ hlt)).elim)
     (fun hge => (Nat.lt_or_ge t' t).elim
       (fun hlt => (Nat.lt_irrefl _ (hl ▸ certificate_length_strict ℓ hlt)).elim) (fun hle => Nat.le_antisymm hle hge))
+
+/-! ### The license up to a length (29:D5, 29:D6)
+
+A formation is partial: `f x = none` when the act on `x` fails. The license up to a length `n` asks that each run of at
+most `n` pairwise distinct stages from a seed admit a further stage, distinct from each of them. Under it the first
+`n + 1` stages exist and are pairwise distinct, the seed is the image of none of the first `n`, and the formation is
+injective on them: the successor structure of the natural numbers up to `n`. -/
+
+/-- The stage that `k` successive acts reach from the seed `z`, when every act succeeds. -/
+def stage {U : Type} (f : U → Option U) (z : U) : Nat → Option U
+  | 0 => some z
+  | n+1 => (stage f z n).bind f
+
+/-- The stages `0, …, m` exist and are pairwise distinct. -/
+def Good {U : Type} (f : U → Option U) (z : U) (m : Nat) : Prop :=
+  (∀ i, i ≤ m → stage f z i ≠ none) ∧
+  (∀ i j, i ≤ m → j ≤ m → stage f z i = stage f z j → i = j)
+
+/-- The license up to the length `n`: each run of at most `n` pairwise distinct stages admits a further stage, distinct
+from each of them. -/
+def LicenseUpTo {U : Type} (f : U → Option U) (z : U) (n : Nat) : Prop :=
+  ∀ m, m < n → Good f z m →
+    stage f z (m+1) ≠ none ∧ ∀ i, i ≤ m → stage f z (m+1) ≠ stage f z i
+
+/-- The seed alone is a run of pairwise distinct stages. -/
+theorem good_zero {U : Type} (f : U → Option U) (z : U) : Good f z 0 := by
+  refine ⟨?_, ?_⟩
+  · intro i hi h
+    have hi0 : i = 0 := Nat.eq_zero_of_le_zero hi
+    subst hi0
+    have h' : some z = (none : Option U) := h
+    cases h'
+  · intro i j hi hj _
+    have hi0 : i = 0 := Nat.eq_zero_of_le_zero hi
+    have hj0 : j = 0 := Nat.eq_zero_of_le_zero hj
+    rw [hi0, hj0]
+
+/-- A run of pairwise distinct stages, extended by a stage distinct from each of them, is again such a run. -/
+theorem good_step {U : Type} (f : U → Option U) (z : U) (m : Nat)
+    (g : Good f z m)
+    (h : stage f z (m+1) ≠ none ∧ ∀ i, i ≤ m → stage f z (m+1) ≠ stage f z i) :
+    Good f z (m+1) := by
+  refine ⟨?_, ?_⟩
+  · intro i hi
+    cases Nat.lt_or_ge i (m+1) with
+    | inl hlt => exact g.1 i (Nat.le_of_lt_succ hlt)
+    | inr hge =>
+      have e : i = m+1 := Nat.le_antisymm hi hge
+      subst e
+      exact h.1
+  · intro i j hi hj e
+    cases Nat.lt_or_ge i (m+1) with
+    | inl hi' =>
+      cases Nat.lt_or_ge j (m+1) with
+      | inl hj' => exact g.2 i j (Nat.le_of_lt_succ hi') (Nat.le_of_lt_succ hj') e
+      | inr hj' =>
+        have hj1 : j = m+1 := Nat.le_antisymm hj hj'
+        subst hj1
+        exact absurd e.symm (h.2 i (Nat.le_of_lt_succ hi'))
+    | inr hi' =>
+      have hi1 : i = m+1 := Nat.le_antisymm hi hi'
+      subst hi1
+      cases Nat.lt_or_ge j (m+1) with
+      | inl hj' => exact absurd e (h.2 j (Nat.le_of_lt_succ hj'))
+      | inr hj' => exact (Nat.le_antisymm hj hj').symm
+
+/-- 29:D5, 29:D6 — the license up to a length, first clause: under the license up to `n`, the stages `0, …, n` exist and
+are pairwise distinct. -/
+theorem license_distinct {U : Type} (f : U → Option U) (z : U) (n : Nat)
+    (h : LicenseUpTo f z n) : Good f z n := by
+  have key : ∀ k, k ≤ n → Good f z k := by
+    intro k
+    induction k with
+    | zero => intro _; exact good_zero f z
+    | succ k ih =>
+      intro hk
+      have hlt : k < n := Nat.lt_of_succ_le hk
+      have gk : Good f z k := ih (Nat.le_of_lt hlt)
+      exact good_step f z k gk (h k hlt gk)
+  exact key n (Nat.le_refl n)
+
+/-- 29:D5, 29:D6 — the license up to a length, second clause: the seed is the image of none of the first `n` stages, and
+the formation is injective on them. -/
+theorem license_peano {U : Type} (f : U → Option U) (z : U) (n : Nat)
+    (h : LicenseUpTo f z n) :
+    (∀ k, k < n → stage f z (k+1) ≠ some z) ∧
+    (∀ i j, i < n → j < n → stage f z (i+1) = stage f z (j+1) → i = j) := by
+  have g := license_distinct f z n h
+  refine ⟨?_, ?_⟩
+  · intro k hk e
+    have : k + 1 = 0 := g.2 (k+1) 0 (Nat.succ_le_of_lt hk) (Nat.zero_le n) e
+    exact Nat.noConfusion this
+  · intro i j hi hj e
+    have : i + 1 = j + 1 := g.2 (i+1) (j+1) (Nat.succ_le_of_lt hi) (Nat.succ_le_of_lt hj) e
+    exact Nat.succ.inj this
+
+/-- Induction over the stages from a seed, in every universe: a property of the seed that the formation preserves holds
+of every stage that exists. -/
+theorem stage_induction {U : Type} (f : U → Option U) (z : U) (P : U → Prop) (h0 : P z)
+    (hs : ∀ x y, P x → f x = some y → P y) :
+    ∀ n x, stage f z n = some x → P x := by
+  intro n
+  induction n with
+  | zero =>
+    intro x e
+    have : z = x := Option.some.inj e
+    exact this ▸ h0
+  | succ n ih =>
+    intro x e
+    cases hst : stage f z n with
+    | none =>
+      have e' : (stage f z n).bind f = some x := e
+      rw [hst] at e'
+      have e'' : (none : Option U) = some x := e'
+      cases e''
+    | some y =>
+      have e' : (stage f z n).bind f = some x := e
+      rw [hst] at e'
+      exact hs y x (ih y hst) e'
 
 end FRC.Formation

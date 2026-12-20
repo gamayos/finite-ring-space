@@ -231,6 +231,7 @@ import FrcMathlib
 #print axioms FRC.Dimensions.chart_duality
 #print axioms FRC.Dimensions.internal_flag
 #print axioms FRC.Dimensions.lift_records_quarter
+#print axioms FRC.Dimensions.crossing_has_order_four
 #print axioms FRC.Dimensions.flagged_readings_counts
 #print axioms FRC.Dimensions.one_crossing_one_action
 #print axioms FRC.Dimensions.cancellation_identity_unit_face
@@ -984,6 +985,7 @@ import FrcMathlib
 #print axioms FRC.LedgerML.p14038
 #print axioms FRC.LedgerML.p20043
 #print axioms FRC.LedgerML.p20044
+#print axioms FRC.LedgerML.p20110
 #print axioms FRC.LedgerML.p20113
 #print axioms FRC.LedgerML.p20114
 #print axioms FRC.LedgerML.p20117
@@ -1376,6 +1378,9 @@ import FrcMathlib
 #print axioms FRC.Rh.step_bound
 #print axioms FRC.Rh.count_bound
 #print axioms FRC.Rh.mode_near_height
+#print axioms FRC.Rh.mode_near_height_nonconst
+#print axioms FRC.Rh.power_bound
+#print axioms FRC.Rh.chart_generator_eigen
 #print axioms FRC.Rh.vonMangoldt_moebius
 #print axioms FRC.Rh.zeros_in_strip
 #print axioms FRC.Rh.zero_of_sign_change
@@ -1394,6 +1399,7 @@ import FrcMathlib
 #print axioms FRC.Rh.heights_near_modes
 #print axioms FRC.Rh.shell_theorem
 #print axioms FRC.Rh.parseval_identity
+#print axioms FRC.Rh.half_of_dilation_generator
 #print axioms FRC.S13.ppn_faces
 #print axioms FRC.S13.registration_dictionary
 #print axioms FRC.S13.floor_value
@@ -2021,6 +2027,7 @@ import FrcMathlib
 #print axioms FRC.YangMillsML.plaquette_cells_values
 #print axioms FRC.YangMillsML.gap_at_classical_pi
 #print axioms FRC.YangMillsML.wrap_family_values
+#print axioms FRC.Chart.Generator.chart_generator_eigen
 #print axioms FRC.GeometryML.half_period
 #print axioms FRC.GeometryML.quarter_turn_order
 #print axioms FRC.GeometryML.orientation_class
@@ -2109,6 +2116,10 @@ import FrcMathlib
 #print axioms FRC.Chart.Heights.mode_near_height
 #print axioms FRC.Chart.Heights.chart_exists
 #print axioms FRC.Chart.Heights.label_nonzero
+#print axioms FRC.Chart.Heights.sq_bound_aux_nonconst
+#print axioms FRC.Chart.Heights.sq_bound_roots_nonconst
+#print axioms FRC.Chart.Heights.mode_near_height_nonconst
+#print axioms FRC.Chart.Heights.power_bound
 #print axioms FRC.HorizonML.zero_slot
 #print axioms FRC.HorizonML.slot_complementarity
 #print axioms FRC.HorizonML.ramanujan_sum

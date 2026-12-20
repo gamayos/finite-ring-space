@@ -54,7 +54,7 @@ LEAN = {"A2": "core", "A3": "core", "A4": "core", "A5": "core", "A10": "core", "
 PROOFS = {
     "A2": ["FRC.Foundation.registered_finite", "FRC.Foundation.no_unlimited_supply", "FRC.Foundation.agent_bound"],
     "A3": ["FRC.Foundation.registration_onto", "FRC.Foundation.mutual_registration_count"],
-    "A4": ["FRC.Foundation.observer_part", "FRC.Foundation.complete_needs_whole", "FRC.Foundation.translation_torsor"],
+    "A4": ["FRC.Foundation.registered_finite", "FRC.Foundation.no_unlimited_supply", "FRC.Foundation.observer_part", "FRC.Foundation.complete_needs_whole", "FRC.Foundation.translation_torsor"],   # the pigeonhole clause first since 19 December 2026, as 20-rh's A4 cites it (one binding per key); the master's A4 text takes it at its next release
     "A5": ["FRC.Foundation.successor_cycle"],
     "A10": ["FRC.Shell.Prime.isPrime_iff_complete"],
     "A11": ["FRC.Shell.Prime.quarter_turn_iff"],

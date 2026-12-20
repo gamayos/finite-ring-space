@@ -1,5 +1,5 @@
 {
- "generated": "17 December 2026",
+ "generated": "19 December 2026",
  "rows": [
   {
    "id": "00:X1",
@@ -347,7 +347,7 @@
    "tag": "T",
    "lean_name": "pole_and_functional_equation",
    "predicate": "The pole and the functional equation: the constant mode stands at $1$ and is no zero, the shell's form of the pole at $1$. The symmetry $s\\mapsto1-s$ is the exchange of a mode with its conjugate, the symmetry of origin and unit. Rests on B4, G6; compared with A6.",
-   "source": "Prop.~\\ref{prop:xpole}\\newline \\pywit{rh}{p20109}{X2}, \\leanwit{FrcCore}{p20109}{X2} \\lean{FRC.Rh.zero\\_slot, FRC.Horizon.zero\\_conjugate, FRC.Horizon.origin\\_unit\\_symmetry}",
+   "source": "Prop.~\\ref{prop:xpole}\\newline \\pywit{rh}{p20109}{X2}, \\leanwit{FrcCore}{p20109}{X2} \\lean{FRC.Rh.zero\\_slot, FRC.Horizon.zero\\_conjugate, FRC.Horizon.origin\\_unit\\_symmetry, FRC.Horizon.zeros\\_fill}",
    "master": [],
    "restated": [],
    "witnessed": false,
@@ -360,8 +360,8 @@
    "key": "p20110",
    "tag": "T",
    "lean_name": "half_of_dilation_generator",
-   "predicate": "The $\\half$ of the dilation generator: the shift that makes the count operator skew on the nonconstant modes is forced, $2c\\equiv1$, and the generator is $H=-\\im\\,(N+2^{-1})$. In the continuum chart it takes the form $-i(x\\partial_x+\\half)$. Rests on G3, G5; compared with A6.",
-   "source": "Prop.~\\ref{prop:xgenerator}\\newline \\pywit{rh}{p20110}{X3}, \\leanwit{FrcCore}{p20110}{X3} \\lean{FRC.Horizon.half\\_forced, FRC.Horizon.generator\\_skew}",
+   "predicate": "The $\\half$ of the dilation generator: the shift that makes the count operator skew on the nonconstant modes is forced, $2c\\equiv1$, and the generator is $H=-\\im\\,(N+2^{-1})$. In the continuum chart it takes the form $-i(x\\partial_x+\\half)$ [chart]. Rests on G3, G5; compared with A6.",
+   "source": "Prop.~\\ref{prop:xgenerator}\\newline \\pywit{rh}{p20110}{X3}, \\leanwit{FrcCore}{p20110}{X3}, \\leanwit{FrcMathlib}{p20110}{X3} \\lean{FRC.Horizon.half\\_forced, FRC.Horizon.generator\\_skew, Rh.chart\\_generator\\_eigen}",
    "master": [],
    "restated": [],
    "witnessed": false,
@@ -788,8 +788,8 @@
    "key": "p28028",
    "tag": "T",
    "lean_name": "cabibbo_angle_gatto",
-   "predicate": "\\textbf{The Cabibbo angle} is the Gatto relation $V_{us}=|\\sqrt{m_d/m_s}-e^{i\\varphi}\\sqrt{m_u/m_c}|$ following from the role-depth texture, the leading term at $0.3\\%$ and the phase $\\varphi$ a kernel datum, so two otherwise-independent observables are tied rather than measured apart.",
-   "source": "Proposition~\\ref{prop:gatto}\\newline \\pywit{flavour}{p28028}{X4}, \\leanwit{FrcCore}{p28028}{X4}, \\leanwit{FrcMathlib}{p28028}{X4} \\lean{FRC.Flavour.gst\\_relation, FRC.Flavour.cabibbo\\_modulus, Flavour.gatto\\_leading}",
+   "predicate": "\\textbf{The Cabibbo angle} is the Gatto relation $V_{us}=|\\sqrt{m_d/m_s}-e^{i\\varphi}\\sqrt{m_u/m_c}|$ following from the role-depth texture with the Gatto texture zero, the leading term at $0.3\\%$ and the phase $\\varphi$ a kernel datum, so two otherwise-independent observables are tied rather than measured apart.",
+   "source": "Proposition~\\ref{prop:gatto}\\newline \\pywit{flavour}{p28028}{X4}, \\leanwit{FrcCore}{p28028}{X4}, \\leanwit{FrcMathlib}{p28028}{X4}; rests on A4 \\lean{FRC.Flavour.gst\\_relation, FRC.Flavour.cabibbo\\_modulus, Flavour.gatto\\_leading}",
    "master": [],
    "restated": [],
    "witnessed": false,

@@ -1529,7 +1529,7 @@ theorem generates (F : Frame p κ g) : Generates g (p - 1) := by
   exact mem_powList (Pigeonhole.mem_of_nodup_of_length (p - 1) (powList g (p - 1)) (F.powList_nodup (Nat.le_refl _))
     hb (powList_length g (p - 1)) v hv0 (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le hv (Nat.le_of_eq (FRC.Nat.sub_add_cancel Pos.pos).symm))))
 
-/-- Every nonzero residue is a power of the drive, on residues. -/
+/-- 20:E15 — every nonzero residue is a power of the drive, on residues. -/
 theorem eq_pow_of_ne_zero (F : Frame p κ g) {x : Shell p} (hx : x ≠ 0) :
     ∃ m, m < p - 1 ∧ g ^ m = x := by
   have hv : 0 < x.val := Nat.pos_of_ne_zero (fun h => hx (ext h))
@@ -2291,7 +2291,7 @@ theorem J_eq {n k l : Nat} (hk : k < n) (hl : l < n) :
 theorem W_sq' (F : Frame p κ g) (k j : Nat) :
     sumRange (fun l => W g k l * W g l j) (p - 1) = -(J (p - 1) k j) := F.W_sq k j
 
-/-- 6:B5, 6:B7 (`J² = 1`, entrywise): the reversal is an involution, so `F⁴ = J² = 1`. -/
+/-- 6:B5, 6:B7, 20:E14 (`J² = 1`, entrywise): the reversal is an involution, so `F⁴ = J² = 1`. -/
 theorem J_sq (F : Frame p κ g) {k j : Nat} (hk : k < p - 1) (hj : j < p - 1) :
     sumRange (fun l => (J (p - 1) k l : Shell p) * J (p - 1) l j) (p - 1) = (if k = j then (1 : Shell p) else 0) := by
   have hn := F.n_pos
@@ -2302,7 +2302,7 @@ theorem J_sq (F : Frame p κ g) {k j : Nat} (hk : k < p - 1) (hj : j < p - 1) :
     | isTrue e => by rw [ite_eq_left e, ite_eq_left e.symm]
     | isFalse e => by rw [ite_eq_right e, ite_eq_right (fun h => e h.symm)]
 
-/-- 6:B5, 6:B7 (`F² = J`, entrywise): the quarter-turn transform squares to the reversal. -/
+/-- 6:B5, 6:B7, 20:E14 (`F² = J`, entrywise): the quarter-turn transform squares to the reversal. -/
 theorem F_sq (F : Frame p κ g) (k j : Nat) :
     sumRange (fun l => Fmat g κ k l * Fmat g κ l j) (p - 1) = J (p - 1) k j := by
   have e : ∀ l, Fmat g κ k l * Fmat g κ l j = (quarterTurn g κ * quarterTurn g κ) * (W g k l * W g l j) := by
@@ -9864,7 +9864,7 @@ def sval2 (M : FinStr) : (Nat → Nat) → (Nat → Nat) → (Nat → Nat) → S
   | env, senv, renv, .allSet φ => allBelow (fun S => sval2 M env (cons S senv) renv φ) (2 ^ M.m)
   | env, senv, renv, .allRel a φ => allBelow (fun R => sval2 M env senv (cons R renv) φ) (2 ^ (M.m ^ a))
 
-/-- 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction (5:D8): the full second-order theory of a finite structure is
+/-- 29:D6, 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction (5:D8): the full second-order theory of a finite structure is
 decided by exhaustive evaluation, a formula holds exactly when its evaluation is `true`. -/
 theorem so_theory_decidable (M : FinStr) : ∀ (φ : SForm) (env senv renv : Nat → Nat),
     sval2 M env senv renv φ = true ↔ Sat2 M env senv renv φ
@@ -9901,7 +9901,7 @@ theorem so_theory_decidable (M : FinStr) : ∀ (φ : SForm) (env senv renv : Nat
     exact (allBelow_iff _ (2 ^ (M.m ^ a))).trans ⟨fun h R hR => (so_theory_decidable M φ env senv (cons R renv)).1 (h R hR),
       fun h R hR => (so_theory_decidable M φ env senv (cons R renv)).2 (h R hR)⟩
 
-/-- 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction: the full second-order theory is complete, every formula or its
+/-- 29:D6, 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction: the full second-order theory is complete, every formula or its
 negation holds, decided by the evaluation. -/
 theorem so_theory_complete (M : FinStr) (φ : SForm) (env senv renv : Nat → Nat) :
     Sat2 M env senv renv φ ∨ Sat2 M env senv renv (.neg φ) :=
@@ -10719,15 +10719,17 @@ end FRC.Formation
 /-! inlined: FrcCore/Theme/History.lean -/
 
 /-!
-# One universe for a history, fixed readings, the count of stages, the least size, and the certificate that
-stands alone (29-finitism, 10 and 11 December 2026)
+# One universe for a history, fixed readings, the count of stages, the least size, the certificate that stands
+alone, and the license up to a length (29-finitism, 10, 11 and 15 December 2026)
 
 Five statements on the formation universes of `Theme/Formation.lean`. The checks of a whole history of an agent have,
 in one universe with one object per record, the outcomes that they have in the frame. For fixed readings in two
 universes, every formation table has one outcome in both exactly when the arrows between the named objects agree. In a
 universe of `M` objects, `M` successive acts yield two stages that are one object. A check on `t` names passes in
 no universe of fewer than `t` objects. The table of a check together with one reference for each named object has
-`t² + tℓ` symbols and determines the table and the references. No imports beyond the formation theme; no axioms.
+`t² + tℓ` symbols and determines the table and the references. A sixth statement holds of a partial formation on any
+type: under the license up to a length `n`, the first `n + 1` stages from a seed are pairwise distinct, the seed is the
+image of none of them, and the formation is injective on them. No imports beyond the formation theme; no axioms.
 -/
 
 namespace FRC.Formation
@@ -10971,6 +10973,125 @@ theorem certificate_names (t t' : Nat) (a a' : Nat → Nat → Bool) (ref ref' :
   exact (Nat.lt_or_ge t t').elim (fun hlt => (Nat.lt_irrefl _ (hl ▸ certificate_length_strict ℓ hlt)).elim)
     (fun hge => (Nat.lt_or_ge t' t).elim
       (fun hlt => (Nat.lt_irrefl _ (hl ▸ certificate_length_strict ℓ hlt)).elim) (fun hle => Nat.le_antisymm hle hge))
+
+/-! ### The license up to a length (29:D5, 29:D6)
+
+A formation is partial: `f x = none` when the act on `x` fails. The license up to a length `n` asks that each run of at
+most `n` pairwise distinct stages from a seed admit a further stage, distinct from each of them. Under it the first
+`n + 1` stages exist and are pairwise distinct, the seed is the image of none of the first `n`, and the formation is
+injective on them: the successor structure of the natural numbers up to `n`. -/
+
+/-- The stage that `k` successive acts reach from the seed `z`, when every act succeeds. -/
+def stage {U : Type} (f : U → Option U) (z : U) : Nat → Option U
+  | 0 => some z
+  | n+1 => (stage f z n).bind f
+
+/-- The stages `0, …, m` exist and are pairwise distinct. -/
+def Good {U : Type} (f : U → Option U) (z : U) (m : Nat) : Prop :=
+  (∀ i, i ≤ m → stage f z i ≠ none) ∧
+  (∀ i j, i ≤ m → j ≤ m → stage f z i = stage f z j → i = j)
+
+/-- The license up to the length `n`: each run of at most `n` pairwise distinct stages admits a further stage, distinct
+from each of them. -/
+def LicenseUpTo {U : Type} (f : U → Option U) (z : U) (n : Nat) : Prop :=
+  ∀ m, m < n → Good f z m →
+    stage f z (m+1) ≠ none ∧ ∀ i, i ≤ m → stage f z (m+1) ≠ stage f z i
+
+/-- The seed alone is a run of pairwise distinct stages. -/
+theorem good_zero {U : Type} (f : U → Option U) (z : U) : Good f z 0 := by
+  refine ⟨?_, ?_⟩
+  · intro i hi h
+    have hi0 : i = 0 := Nat.eq_zero_of_le_zero hi
+    subst hi0
+    have h' : some z = (none : Option U) := h
+    cases h'
+  · intro i j hi hj _
+    have hi0 : i = 0 := Nat.eq_zero_of_le_zero hi
+    have hj0 : j = 0 := Nat.eq_zero_of_le_zero hj
+    rw [hi0, hj0]
+
+/-- A run of pairwise distinct stages, extended by a stage distinct from each of them, is again such a run. -/
+theorem good_step {U : Type} (f : U → Option U) (z : U) (m : Nat)
+    (g : Good f z m)
+    (h : stage f z (m+1) ≠ none ∧ ∀ i, i ≤ m → stage f z (m+1) ≠ stage f z i) :
+    Good f z (m+1) := by
+  refine ⟨?_, ?_⟩
+  · intro i hi
+    cases Nat.lt_or_ge i (m+1) with
+    | inl hlt => exact g.1 i (Nat.le_of_lt_succ hlt)
+    | inr hge =>
+      have e : i = m+1 := Nat.le_antisymm hi hge
+      subst e
+      exact h.1
+  · intro i j hi hj e
+    cases Nat.lt_or_ge i (m+1) with
+    | inl hi' =>
+      cases Nat.lt_or_ge j (m+1) with
+      | inl hj' => exact g.2 i j (Nat.le_of_lt_succ hi') (Nat.le_of_lt_succ hj') e
+      | inr hj' =>
+        have hj1 : j = m+1 := Nat.le_antisymm hj hj'
+        subst hj1
+        exact absurd e.symm (h.2 i (Nat.le_of_lt_succ hi'))
+    | inr hi' =>
+      have hi1 : i = m+1 := Nat.le_antisymm hi hi'
+      subst hi1
+      cases Nat.lt_or_ge j (m+1) with
+      | inl hj' => exact absurd e (h.2 j (Nat.le_of_lt_succ hj'))
+      | inr hj' => exact (Nat.le_antisymm hj hj').symm
+
+/-- 29:D5, 29:D6 — the license up to a length, first clause: under the license up to `n`, the stages `0, …, n` exist and
+are pairwise distinct. -/
+theorem license_distinct {U : Type} (f : U → Option U) (z : U) (n : Nat)
+    (h : LicenseUpTo f z n) : Good f z n := by
+  have key : ∀ k, k ≤ n → Good f z k := by
+    intro k
+    induction k with
+    | zero => intro _; exact good_zero f z
+    | succ k ih =>
+      intro hk
+      have hlt : k < n := Nat.lt_of_succ_le hk
+      have gk : Good f z k := ih (Nat.le_of_lt hlt)
+      exact good_step f z k gk (h k hlt gk)
+  exact key n (Nat.le_refl n)
+
+/-- 29:D5, 29:D6 — the license up to a length, second clause: the seed is the image of none of the first `n` stages, and
+the formation is injective on them. -/
+theorem license_peano {U : Type} (f : U → Option U) (z : U) (n : Nat)
+    (h : LicenseUpTo f z n) :
+    (∀ k, k < n → stage f z (k+1) ≠ some z) ∧
+    (∀ i j, i < n → j < n → stage f z (i+1) = stage f z (j+1) → i = j) := by
+  have g := license_distinct f z n h
+  refine ⟨?_, ?_⟩
+  · intro k hk e
+    have : k + 1 = 0 := g.2 (k+1) 0 (Nat.succ_le_of_lt hk) (Nat.zero_le n) e
+    exact Nat.noConfusion this
+  · intro i j hi hj e
+    have : i + 1 = j + 1 := g.2 (i+1) (j+1) (Nat.succ_le_of_lt hi) (Nat.succ_le_of_lt hj) e
+    exact Nat.succ.inj this
+
+/-- Induction over the stages from a seed, in every universe: a property of the seed that the formation preserves holds
+of every stage that exists. -/
+theorem stage_induction {U : Type} (f : U → Option U) (z : U) (P : U → Prop) (h0 : P z)
+    (hs : ∀ x y, P x → f x = some y → P y) :
+    ∀ n x, stage f z n = some x → P x := by
+  intro n
+  induction n with
+  | zero =>
+    intro x e
+    have : z = x := Option.some.inj e
+    exact this ▸ h0
+  | succ n ih =>
+    intro x e
+    cases hst : stage f z n with
+    | none =>
+      have e' : (stage f z n).bind f = some x := e
+      rw [hst] at e'
+      have e'' : (none : Option U) = some x := e'
+      cases e''
+    | some y =>
+      have e' : (stage f z n).bind f = some x := e
+      rw [hst] at e'
+      exact hs y x (ih y hst) e'
 
 end FRC.Formation
 
@@ -15523,14 +15644,14 @@ theorem Registered.lt {U : Type} {R : Nat} {ρ : U → Nat} (hρ : ∀ u, ρ u <
 /-- The registration of the totality: each member to its residue. -/
 def register {U : Type} (ρ : U → Nat) (u : U) : Registered ρ := ⟨ρ u, u, rfl⟩
 
-/-- 20:A2, A2 — the registered Universe is finite: whatever the totality `U`, what a reading of capacity `R` registers of it
+/-- 20:A2, 20:A4, A2 — the registered Universe is finite: whatever the totality `U`, what a reading of capacity `R` registers of it
 embeds in the shell of `R` members. No finiteness of `U` is assumed; the bound is the reading's, a record being finite
 (29:C1). -/
 theorem registered_finite {U : Type} (R : Nat) [Pos R] (ρ : U → Nat) (hρ : ∀ u, ρ u < R) :
     ∃ ι : Registered ρ → Shell R, ∀ a b, ι a = ι b → a = b :=
   ⟨fun a => ofNat a.val, fun a b e => Subtype.ext (Poly.Frame.ofNat_inj_lt (Registered.lt hρ a) (Registered.lt hρ b) e)⟩
 
-/-- 20:A2, A2 — no reading registers an unlimited supply: among any `R + 1` members of the totality, a reading of capacity
+/-- 20:A2, 20:A4, A2 — no reading registers an unlimited supply: among any `R + 1` members of the totality, a reading of capacity
 `R` gives two the same residue, found by search (the pigeonhole `FRC.Logic.no_mirror`, 5:C2; the idleness of the
 unbounded supply, 29:C2). -/
 theorem no_unlimited_supply {U : Type} (R : Nat) (ρ : U → Nat) (hρ : ∀ u, ρ u < R) (f : Nat → U) :
@@ -15545,7 +15666,7 @@ theorem no_unlimited_supply {U : Type} (R : Nat) (ρ : U → Nat) (hρ : ∀ u, 
           | .inl hlt => absurd ⟨i, hi, j, hlt, e.symm⟩ hno
           | .inr hge' => Nat.le_antisymm hge' hge)).elim
 
-/-- 20:A3, A3 — whatever exists is registered within: the registration of any totality is onto its registered Universe (the
+/-- 20:A3, 20:A14, A3 — whatever exists is registered within: the registration of any totality is onto its registered Universe (the
 definition of `Registered` read back: every residue has a member). The row's "no outside, no host" is A8's and A1's,
 consumed by reference, not this theorem's: the conjunct holds on a shell read inside a larger host. -/
 theorem registration_onto {U : Type} (ρ : U → Nat) : ∀ a : Registered ρ, ∃ u, register ρ u = a
@@ -15569,7 +15690,7 @@ theorem agent_bound (s K : Nat) (hs : 2 ≤ s) {N : Nat} [Pos N] (ρ : Shell N �
     N ≤ FRC.Logic.records s K ∧ FRC.Logic.records s K < s ^ (K + 1) :=
   ⟨complete_needs_whole ρ hρ hinj, FRC.Logic.records_lt s hs K⟩
 
-/-- 20:A3, A3 — two totalities each registered whole within the other have one count: injections both ways between shells
+/-- 20:A3, 20:A14, A3 — two totalities each registered whole within the other have one count: injections both ways between shells
 force `m = n` (the pigeonhole `FRC.Logic.no_mirror`, 5:C2, both ways). With A6, one count is one Carrier. Silent
 on a host: a shell with more points registers a shell with fewer. -/
 theorem mutual_registration_count (m n : Nat) [Pos m] [Pos n]
@@ -15847,7 +15968,7 @@ theorem exists_order_of_dvd (hp : FRC.Nat.isPrime p) :
 
 /-! ## The drive: a primitive root, and its powers exhaust the nonzero residues -/
 
-/-- A primitive root: `g^{p−1} = 1` and no positive power below `p − 1` is `1`. -/
+/-- 20:B4, 20:G12 — a primitive root: `g^{p−1} = 1` and no positive power below `p − 1` is `1`. -/
 theorem exists_primitive (hp : FRC.Nat.isPrime p) :
     ∃ g : Shell p, g ≠ 0 ∧ g ^ (p - 1) = 1 ∧ ∀ l, l < p - 1 → 0 < l → g ^ l ≠ 1 := by
   have hp1 : 0 < p - 1 := by
@@ -21176,7 +21297,7 @@ theorem wrap_quantised (a : Nat) : (ofNat a : Shell q) = 0 ↔ ∃ k, a = q * k 
 
 /-! ## 22:C13 — the forced complex sector -/
 
-/-- 00:F4, 22:C13, 22:X2 — the shared core of two framed shells: an element of both cycles `C_{4κ}` and `C_{4κ'}` lies in `Q₄` when
+/-- 00:F4, 10:D8, 22:C13, 22:X2 — the shared core of two framed shells: an element of both cycles `C_{4κ}` and `C_{4κ'}` lies in `Q₄` when
 the capacities are coprime (`κ a = κ' b + 1` the Bezout witness), and `Q₄` lies in every such cycle. -/
 theorem shared_core {κ κ' a b : Nat} (hbez : κ * a = κ' * b + 1) (x : Shell q) (hx : x ^ (4 * κ) = 1)
     (hx' : x ^ (4 * κ') = 1) :
@@ -24904,7 +25025,7 @@ theorem inversion_res (F : Frame p κ g) (w : Nat → Shell p) {y : Nat} (hy0 : 
 def meridianRead (k x : Nat) : Shell p :=
   sumRange (fun l => ((ofNat (l + 1) : Shell p) ^ (p - 2)) ^ k) x
 
-/-- 20:E14 — the explicit formula along the meridian: for `x ≤ p − 1` the count of `w` over the positions `1, …, x` is
+/-- 20:E12, 20:E14 — the explicit formula along the meridian: for `x ≤ p − 1` the count of `w` over the positions `1, …, x` is
 the mode sum, `Σ_{y≤x} w(y) = −Σ_{k<p−1} ŵ(k) S_k(x)`, and the constant mode's read is the main term, `S_0(x) = x`. -/
 theorem explicit_formula_meridian (F : Frame p κ g) (w : Nat → Shell p) {x : Nat} (hx : x ≤ p - 1) :
     sumRange (fun l => w (l + 1)) x = -(sumRange (fun k => dualRes w k * (meridianRead k x : Shell p)) (p - 1)) ∧
@@ -28302,9 +28423,12 @@ theorem p00164 : ∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → ∃ g, (g ^ (p
 /-- p00188 — 00:A5. Counting closes by return: the successor $C_q:x\mapsto x{+}1\ (\mathrm{mod}\ q)$ on $q\ge2$ points is one $q$-cycle with no fixed point, so iteration is bounded and cyclic; its interpretation is A2's. -/
 theorem p00188 : ∀ {q : Nat} [FRC.Pos q], (2 : Nat) ≤ q → (∀ (x : FRC.Shell q), x + (1 : FRC.Shell q) ≠ x) ∧ (∀ (x : FRC.Shell q) (k : Nat), FRC.Foundation.succIter x k = x ↔ k % q = (0 : Nat)) ∧ ∀ (x y : FRC.Shell q), ∃ k, k < q ∧ FRC.Foundation.succIter x k = y :=
   @FRC.Foundation.successor_cycle
+set_option linter.defProp false in
 /-- p00197 — 20:A4, 00:A4. \textbf{Incompleteness of observation}: every observation is a registration by an embedded part (C4, A13) of cardinality $\p<\sqrt\Om$ (A6, B8): every reading identifies two states (25:D1, 5:C2) --- an incomplete projection, complete only at the whole count. No frame sees more: one translation carries each state to each, one affine map each frame to each (A6, 1:C2). Horizon: Z1, Z9. -/
-theorem p00197 : (∀ {Ω o : Nat} [FRC.Pos Ω], o < Ω → ∀ (ρ : FRC.Shell Ω → Nat), (∀ (x : FRC.Shell Ω), ρ x < o) → ∃ x y, x ≠ y ∧ ρ x = ρ y) ∧ (∀ {Ω o : Nat} [FRC.Pos Ω] (ρ : FRC.Shell Ω → Nat), (∀ (x : FRC.Shell Ω), ρ x < o) → (∀ (x y : FRC.Shell Ω), ρ x = ρ y → x = y) → Ω ≤ o) ∧ ∀ {Ω : Nat} [FRC.Pos Ω] (x y : FRC.Shell Ω), ∃ t, x + t = y ∧ ∀ (t' : FRC.Shell Ω), x + t' = y → t' = t :=
-  And.intro @FRC.Foundation.observer_part (And.intro @FRC.Foundation.complete_needs_whole (@FRC.Foundation.translation_torsor))
+def p00197 := And.intro @FRC.Foundation.registered_finite (And.intro @FRC.Foundation.no_unlimited_supply (And.intro @FRC.Foundation.observer_part (And.intro @FRC.Foundation.complete_needs_whole (@FRC.Foundation.translation_torsor))))
+/-- p20129 — 20:A14. Registration: a labelling of any totality is onto its registered Universe, each of whose residues has a member; two shells each registered whole within the other have one count. -/
+theorem p20129 : (∀ {U : Type} (ρ : U → Nat) (a : FRC.Foundation.Registered ρ), ∃ u, FRC.Foundation.register ρ u = a) ∧ ∀ (m n : Nat) [FRC.Pos m] [FRC.Pos n] (f : FRC.Shell m → FRC.Shell n), (∀ (x y : FRC.Shell m), f x = f y → x = y) → ∀ (g : FRC.Shell n → FRC.Shell m), (∀ (x y : FRC.Shell n), g x = g y → x = y) → m = n :=
+  And.intro @FRC.Foundation.registration_onto (@FRC.Foundation.mutual_registration_count)
 /-- p21011 — 21:B2, 32:B2, 00:D2. \textbf{Mass is winding rate} ($E=hf$ an identity, by D7 and 10:D6); masslessness $\Leftrightarrow$ drive-invariance (27:C2). -/
 theorem p21011 : (FRC.Domain.Lift.energy = FRC.Domain.Lift.hbar * FRC.Domain.Lift.T⁻¹ ∧ FRC.Domain.Lift.energy * FRC.Domain.Lift.T * FRC.Domain.Lift.hbar⁻¹ = (1 : FRC.Domain.Lift) ∧ FRC.Domain.Lift.mass = FRC.Domain.Lift.energy * FRC.Domain.Lift.speed⁻¹ * FRC.Domain.Lift.speed⁻¹ ∧ FRC.Domain.Lift.mass = FRC.Domain.Lift.hbar * FRC.Domain.Lift.T⁻¹ * FRC.Domain.Lift.speed⁻¹ * FRC.Domain.Lift.speed⁻¹) ∧ (∀ {p : Nat} [FRC.Pos p] {x : FRC.Shell p} {n k : Nat}, FRC.Shell.Prime.HasOrder x n → n ∣ k → x ^ k = (1 : FRC.Shell p)) ∧ ∀ {p : Nat} [FRC.Pos p] {x : FRC.Shell p} {n k : Nat}, FRC.Shell.Prime.HasOrder x n → x ^ k = (1 : FRC.Shell p) → n ∣ k :=
   And.intro @FRC.Domain.Lift.mass_energy_frequency (And.intro @FRC.Shell.Prime.pow_eq_one_of_dvd (@FRC.Shell.Prime.dvd_of_pow_eq_one))
@@ -28749,6 +28873,12 @@ theorem p29069 : (∀ (S : FRC.Derivation.Sig) (Ax : List FRC.Derivation.Pat), (
 /-- p29070 — 29:C26. Proposition derivations (v), the record fixes the formulas: let a table pass in two universes, in each as in C22. A name that names an individual term or a formula names the same expression in both. The hypothesis names and the line names of a certificate on this table that is valid for first-order logic therefore name the same formulas in both. Rests on C22, C24, C25. -/
 theorem p29070 : (∀ (S : FRC.Derivation.Sig) (T : FRC.Derivation.Trace) (U V : FRC.Derivation.Universe) (e f : Nat → Nat), FRC.Derivation.Passes T U e → FRC.Derivation.Passes T V f → ∀ (u v : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U u → FRC.Derivation.Reads V v → ∀ (d : Nat), u (e d) = FRC.Derivation.Tm.var (0 : Nat) → v (f d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (n : Nat), FRC.Derivation.TmT S T.arrows d n → u (e n) = v (f n)) ∧ (∀ (S : FRC.Derivation.Sig) (T : FRC.Derivation.Trace) (U V : FRC.Derivation.Universe) (e f : Nat → Nat), FRC.Derivation.Passes T U e → FRC.Derivation.Passes T V f → ∀ (u v : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U u → FRC.Derivation.Reads V v → ∀ (d : Nat), u (e d) = FRC.Derivation.Tm.var (0 : Nat) → v (f d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (n : Nat), FRC.Derivation.FmT S T.arrows d n → u (e n) = v (f n)) ∧ ∀ (S : FRC.Derivation.Sig) (Ax : List FRC.Derivation.Pat) (T : FRC.Derivation.Trace) (U V : FRC.Derivation.Universe) (e f : Nat → Nat), FRC.Derivation.Passes T U e → FRC.Derivation.Passes T V f → ∀ (u v : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U u → FRC.Derivation.Reads V v → ∀ (d : Nat), u (e d) = FRC.Derivation.Tm.var (0 : Nat) → v (f d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (H : List Nat) (ls : List (Nat × FRC.Derivation.Just)), FRC.Derivation.ValidF S Ax H T.arrows d T.t ls → (∀ (n : Nat), n ∈ H → u (e n) = v (f n)) ∧ ∀ (p : Nat × FRC.Derivation.Just), p ∈ ls → u (e p.fst) = v (f p.fst) :=
   And.intro @FRC.Derivation.tmT_fixed (And.intro @FRC.Derivation.fmT_fixed (@FRC.Derivation.validF_fixed))
+set_option linter.defProp false in
+/-- p29071 — 29:D5. The license up to a length: if each run of at most $n$ pairwise distinct stages from a seed admits a further distinct stage, the first $n+1$ stages are pairwise distinct, the seed is the image of none of the first $n$, and the formation is injective on them. -/
+def p29071 := And.intro @FRC.Formation.license_distinct (@FRC.Formation.license_peano)
+set_option linter.defProp false in
+/-- p29072 — 29:D6. Finitude: a consistent universe of formations is effectively determinate (E3) exactly when it is finite, and the stock of formations is therefore finite. The core proves the finite direction (E4) and the successor structure of the license (D5). The classical theorem on second-order truth is cited (A1), and the two hypotheses hold of whatever exists (A2). -/
+def p29072 := And.intro @FRC.Logic.so_theory_decidable (And.intro @FRC.Logic.so_theory_complete (And.intro @FRC.Formation.license_distinct (@FRC.Formation.license_peano)))
 -- end keys
 
 end FRC.Ledger
@@ -31118,21 +31248,15 @@ theorem p20008 : (13 : Nat) * (13 : Nat) < (233 : Nat) ∧ (12 : Nat) % (4 : Nat
 set_option linter.defProp false in
 /-- p20009 — 20:B2. Frame coincidence within the observational horizon $\q$, the largest label with $\q^{2}<\p$: for $n\le\q$ the residue $n$ is the same integer in $\Fp$ and $\F_\Omega$, and primality of $n$ equals irreducibility in the Subject chart; the Subject-realised primes $\Pi_\p$ are the primes to $\q$. A prime is a label on the prime meridian within the horizon. -/
 def p20009 := And.intro @FRC.Horizon.window_readback (And.intro @FRC.Horizon.factorisation_iff (@FRC.Horizon.frame_coincidence))
-/-- p20011 — 20:B4. Zero-slot: on every shell $Z_\p(k)=\sum_{x\in\Fx{\p}}x^{k}$ vanishes at every nonconstant mode, $1\le k\le\p-2$, and equals $-1$ at the constant mode; it uses no generator and holds on the chart of the Carrier. -/
-theorem p20011 : ∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → (∀ (k : Nat), (0 : Nat) < k → k < p - (1 : Nat) → FRC.Shell.sumRange (fun l => FRC.Shell.ofNat (l + (1 : Nat)) ^ k) (p - (1 : Nat)) = (0 : FRC.Shell p)) ∧ FRC.Shell.sumRange (fun l => FRC.Shell.ofNat (l + (1 : Nat)) ^ (p - (1 : Nat))) (p - (1 : Nat)) = (-1 : FRC.Shell p) :=
-  @FRC.Horizon.zero_slot
 /-- p20017 — 20:B10. The Subject constants on the shell: $\pi=2\kp$, $2\pi\equiv-1$, $\im=\gen^{-\kp}$, $\im^{2}\equiv-1$, $\E=\gen^{\,\im}$ on the odd lift, $\gen^{\,\pi}\equiv-1$, $\E^{\,\im\pi}\equiv-1$; on $\F_{13}$: $\gen=2$, $\im=5$, $\E=6$, $\pi=6$. -/
 theorem p20017 : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → FRC.Shell.ofNat ((2 : Nat) * FRC.Shell.Frame.halfPeriod κ) = (-1 : FRC.Shell p) ∧ g ^ ((3 : Nat) * κ) = FRC.Shell.Frame.quarterTurn g κ ∧ FRC.Shell.Frame.quarterTurn g κ * FRC.Shell.Frame.quarterTurn g κ = (-1 : FRC.Shell p) ∧ g ^ ((2 : Nat) * κ) = (-1 : FRC.Shell p) ∧ ∀ (m : Nat), m % (2 : Nat) = (1 : Nat) → (g ^ m) ^ (m * ((2 : Nat) * κ)) = (-1 : FRC.Shell p)) ∧ ((2 : FRC.Shell (13 : Nat)) * (6 : FRC.Shell (13 : Nat)) = (-1 : FRC.Shell (13 : Nat)) ∧ (2 : FRC.Shell (13 : Nat)) ^ (9 : Nat) = (5 : FRC.Shell (13 : Nat)) ∧ FRC.Shell.Frame.quarterTurn (2 : FRC.Shell (13 : Nat)) (3 : Nat) = (5 : FRC.Shell (13 : Nat)) ∧ (5 : FRC.Shell (13 : Nat)) * (5 : FRC.Shell (13 : Nat)) = (-1 : FRC.Shell (13 : Nat)) ∧ (2 : FRC.Shell (13 : Nat)) ^ (5 : Nat) = (6 : FRC.Shell (13 : Nat)) ∧ (2 : FRC.Shell (13 : Nat)) ^ (6 : Nat) = (-1 : FRC.Shell (13 : Nat)) ∧ (6 : FRC.Shell (13 : Nat)) ^ ((5 : Nat) * (6 : Nat)) = (-1 : FRC.Shell (13 : Nat))) ∧ FRC.Shell.Frame (13 : Nat) (3 : Nat) (2 : FRC.Shell (13 : Nat)) :=
   And.intro @FRC.Horizon.subject_constants (And.intro @FRC.Horizon.constants13 (@FRC.Shell.frame13))
 /-- p20043 — 20:E12, 00:Z10. On every shell $\F_\p\subset\F_{\p^2}$, with no hypothesis, the prime vector's spectral content is the constant mode and the nonterminal quarter-turn modes, the finite zeta vanishing on each (20:E12, 20:B4). Every mode of every vector lies on the self-dual line $\Tr=1$, an eigenvector of the scale-shift with a $(\p-1)$-th root of unity as eigenvalue: no off-line mode, $\Om$-blind. -/
 theorem p20043 : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → (∀ (k : Nat), (0 : Nat) < k → k < p - (1 : Nat) → FRC.Shell.sumRange (fun l => FRC.Shell.ofNat (l + (1 : Nat)) ^ k) (p - (1 : Nat)) = (0 : FRC.Shell p)) ∧ FRC.Shell.sumRange (fun l => FRC.Shell.ofNat (l + (1 : Nat)) ^ (p - (1 : Nat))) (p - (1 : Nat)) = (-1 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (v : Nat → FRC.Shell p) {j : Nat}, j < p - (1 : Nat) → v j = FRC.Shell.sumRange (fun k => FRC.Horizon.modeCoeff g v k * (g ^ j) ^ k) (p - (1 : Nat))) ∧ (∀ {p : Nat} [FRC.Pos p] {g : FRC.Shell p} (r k : Nat) (x : FRC.Shell p), (g ^ r * x) ^ k = (g ^ r) ^ k * x ^ k) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (r k : Nat), ((g ^ r) ^ k) ^ (p - (1 : Nat)) = (1 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (r : Nat), FRC.Shell.Frame.natCount (fun x => x ≠ (0 : Nat) ∧ g ^ r * FRC.Shell.ofNat x = FRC.Shell.ofNat x) p = if r % (p - (1 : Nat)) = (0 : Nat) then p - (1 : Nat) else (0 : Nat)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (ν θ : FRC.Shell p), (FRC.Horizon.readout ν κ θ).trace = (1 : FRC.Shell p) ∧ (FRC.Horizon.readout ν κ θ).re = FRC.Shell.ofNat ((2 : Nat) * κ + (1 : Nat)) ∧ ∀ (θ' : FRC.Shell p), FRC.Horizon.readout ν κ θ = FRC.Horizon.readout ν κ θ' → θ = θ') ∧ ∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (k : Nat), (1 : Nat) ≤ k → k ≤ p - (2 : Nat) → -g ^ k ≠ (0 : FRC.Shell p) ∧ -g ^ k ≠ (-1 : FRC.Shell p) :=
   And.intro @FRC.Horizon.zero_slot (And.intro @FRC.Horizon.mode_expansion (And.intro @FRC.Horizon.shift_power_character (And.intro @FRC.Horizon.eigenphase (And.intro @FRC.Horizon.shift_trace (And.intro @FRC.Horizon.readout_on_line (@FRC.Horizon.readout_slot_index))))))
-/-- p20044 — 20:E13. The Parseval identity: $\sum_k\hat v(k)\hat v(-k)=-\sum_x v(x)^{2}$ on every shell, the finite Parseval identity of the cycle with the self-pairing $-1$ instead of the complex norm; in the chart of the cycle the $\p-1$ complex characters are an orthogonal basis with $\lVert\chi_j\rVert^{2}=\p-1$ and the same identity becomes $\sum_j|\hat v_{\mathbb C}(j)|^{2}=(\p-1)\sum|v|^{2}$. -/
-theorem p20044 : ∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (v : Nat → FRC.Shell p), FRC.Shell.sumRange (fun k => FRC.Horizon.dual g v k * FRC.Horizon.modeCoeff g v k) (p - (1 : Nat)) = FRC.Shell.sumRange (fun l => v l * v l) (p - (1 : Nat)) :=
-  @FRC.Horizon.parseval_cycle
 set_option linter.defProp false in
 /-- p20092 — 20:E14. The parity and the explicit formula: (iv) $W^{2}=-J$, $F^{2}=J$, $F^{4}=1$; (v) for every vector and every $x\le\p-1$, $\sum_{y\le x}v(y)=-\sum_k\hat v(k)S_k(x)$ with $S_k(x)=\sum_{y\le x}y^{-k}$ and $S_0(x)=x$, along the meridian, from the inversion on the residues with the self-pairing $-1$. -/
-def p20092 := And.intro @FRC.Horizon.transform_square (And.intro @FRC.Horizon.geom_sum_unit (And.intro @FRC.Horizon.inversion_res (And.intro @FRC.Horizon.explicit_formula_meridian (@FRC.Horizon.explicit_formula_cycle))))
+def p20092 := And.intro @FRC.Horizon.transform_square (And.intro @FRC.Horizon.geom_sum_unit (And.intro @FRC.Horizon.inversion_res (And.intro @FRC.Horizon.explicit_formula_meridian (And.intro @FRC.Horizon.explicit_formula_cycle (And.intro @FRC.Shell.Frame.F_sq (@FRC.Shell.Frame.J_sq))))))
 /-- p26009 — 26:B3. The longitudinal turn on the shell: the multiplicative characters $\chi_\nu(g^t)=g^{\nu t}$ are eigenvectors of the scale shift $x\mapsto gx$, with the $(P-1)$-th roots of unity $g^{\nu}$ as distinct eigenvalues; the shift $x\mapsto g^{r}x$ fixes every unit when $(P-1)\mid r$ and none otherwise. -/
 theorem p26009 : (∀ {p : Nat} [FRC.Pos p] {g : FRC.Shell p} (r k : Nat) (x : FRC.Shell p), (g ^ r * x) ^ k = (g ^ r) ^ k * x ^ k) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (r k : Nat), ((g ^ r) ^ k) ^ (p - (1 : Nat)) = (1 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {i j : Nat}, i < p - (1 : Nat) → j < p - (1 : Nat) → g ^ i = g ^ j → i = j) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (r : Nat), FRC.Shell.Frame.natCount (fun x => x ≠ (0 : Nat) ∧ g ^ r * FRC.Shell.ofNat x = FRC.Shell.ofNat x) p = if r % (p - (1 : Nat)) = (0 : Nat) then p - (1 : Nat) else (0 : Nat)) ∧ ∀ (i : Nat), i < (12 : Nat) → ∀ (j : Nat), j < (12 : Nat) → (2 : FRC.Shell (13 : Nat)) ^ i = (2 : FRC.Shell (13 : Nat)) ^ j → i = j :=
   And.intro @FRC.Horizon.shift_power_character (And.intro @FRC.Horizon.eigenphase (And.intro @FRC.Shell.Frame.pow_inj (And.intro @FRC.Horizon.shift_trace (@FRC.Ladder.eigenvalues13))))
@@ -38711,9 +38835,9 @@ theorem finitude : And (∀ {U : Type} (R : Nat) [FRC.Pos R] (ρ : U → Nat), (
 /-- 00:A3 (p00003) — \textbf{Completeness of the totality}: whatever exists is registered within --- the registration of any totality is onto its registered Universe (A8) --- so no outside (A8), no host (A1). Unique: two totalities each registered whole within the other have one count (5:C2 both ways), one count one Carrier (A6). No proper closed substructure (A10). Observers are parts within (A4). -/
 theorem completeness_of_totality : (∀ {U : Type} (ρ : U → Nat) (a : FRC.Foundation.Registered ρ), ∃ u, FRC.Foundation.register ρ u = a) ∧ ∀ (m n : Nat) [FRC.Pos m] [FRC.Pos n] (f : FRC.Shell m → FRC.Shell n), (∀ (x y : FRC.Shell m), f x = f y → x = y) → ∀ (g : FRC.Shell n → FRC.Shell m), (∀ (x y : FRC.Shell n), g x = g y → x = y) → m = n :=
   @FRC.Ledger.p00003
+set_option linter.defProp false in
 /-- 00:A4 (p00197) — \textbf{Incompleteness of observation}: every observation is a registration by an embedded part (C4, A13) of cardinality $\p<\sqrt\Om$ (A6, B8): every reading identifies two states (25:D1, 5:C2) --- an incomplete projection, complete only at the whole count. No frame sees more: one translation carries each state to each, one affine map each frame to each (A6, 1:C2). Horizon: Z1, Z9. -/
-theorem incompleteness_of_observation : (∀ {Ω o : Nat} [FRC.Pos Ω], o < Ω → ∀ (ρ : FRC.Shell Ω → Nat), (∀ (x : FRC.Shell Ω), ρ x < o) → ∃ x y, x ≠ y ∧ ρ x = ρ y) ∧ (∀ {Ω o : Nat} [FRC.Pos Ω] (ρ : FRC.Shell Ω → Nat), (∀ (x : FRC.Shell Ω), ρ x < o) → (∀ (x y : FRC.Shell Ω), ρ x = ρ y → x = y) → Ω ≤ o) ∧ ∀ {Ω : Nat} [FRC.Pos Ω] (x y : FRC.Shell Ω), ∃ t, x + t = y ∧ ∀ (t' : FRC.Shell Ω), x + t' = y → t' = t :=
-  @FRC.Ledger.p00197
+def incompleteness_of_observation := @FRC.Ledger.p00197
 /-- 00:A5 (p00188) — Counting closes by return: the successor $C_q:x\mapsto x{+}1\ (\mathrm{mod}\ q)$ on $q\ge2$ points is one $q$-cycle with no fixed point, so iteration is bounded and cyclic; its interpretation is A2's. -/
 theorem counting_closes_by_return : ∀ {q : Nat} [FRC.Pos q], (2 : Nat) ≤ q → (∀ (x : FRC.Shell q), x + (1 : FRC.Shell q) ≠ x) ∧ (∀ (x : FRC.Shell q) (k : Nat), FRC.Foundation.succIter x k = x ↔ k % q = (0 : Nat)) ∧ ∀ (x y : FRC.Shell q), ∃ k, k < q ∧ FRC.Foundation.succIter x k = y :=
   @FRC.Ledger.p00188

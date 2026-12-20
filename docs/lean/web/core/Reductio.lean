@@ -1219,7 +1219,7 @@ theorem generates (F : Frame p κ g) : Generates g (p - 1) := by
   exact mem_powList (Pigeonhole.mem_of_nodup_of_length (p - 1) (powList g (p - 1)) (F.powList_nodup (Nat.le_refl _))
     hb (powList_length g (p - 1)) v hv0 (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le hv (Nat.le_of_eq (FRC.Nat.sub_add_cancel Pos.pos).symm))))
 
-/-- Every nonzero residue is a power of the drive, on residues. -/
+/-- 20:E15 — every nonzero residue is a power of the drive, on residues. -/
 theorem eq_pow_of_ne_zero (F : Frame p κ g) {x : Shell p} (hx : x ≠ 0) :
     ∃ m, m < p - 1 ∧ g ^ m = x := by
   have hv : 0 < x.val := Nat.pos_of_ne_zero (fun h => hx (ext h))
@@ -1981,7 +1981,7 @@ theorem J_eq {n k l : Nat} (hk : k < n) (hl : l < n) :
 theorem W_sq' (F : Frame p κ g) (k j : Nat) :
     sumRange (fun l => W g k l * W g l j) (p - 1) = -(J (p - 1) k j) := F.W_sq k j
 
-/-- 6:B5, 6:B7 (`J² = 1`, entrywise): the reversal is an involution, so `F⁴ = J² = 1`. -/
+/-- 6:B5, 6:B7, 20:E14 (`J² = 1`, entrywise): the reversal is an involution, so `F⁴ = J² = 1`. -/
 theorem J_sq (F : Frame p κ g) {k j : Nat} (hk : k < p - 1) (hj : j < p - 1) :
     sumRange (fun l => (J (p - 1) k l : Shell p) * J (p - 1) l j) (p - 1) = (if k = j then (1 : Shell p) else 0) := by
   have hn := F.n_pos
@@ -1992,7 +1992,7 @@ theorem J_sq (F : Frame p κ g) {k j : Nat} (hk : k < p - 1) (hj : j < p - 1) :
     | isTrue e => by rw [ite_eq_left e, ite_eq_left e.symm]
     | isFalse e => by rw [ite_eq_right e, ite_eq_right (fun h => e h.symm)]
 
-/-- 6:B5, 6:B7 (`F² = J`, entrywise): the quarter-turn transform squares to the reversal. -/
+/-- 6:B5, 6:B7, 20:E14 (`F² = J`, entrywise): the quarter-turn transform squares to the reversal. -/
 theorem F_sq (F : Frame p κ g) (k j : Nat) :
     sumRange (fun l => Fmat g κ k l * Fmat g κ l j) (p - 1) = J (p - 1) k j := by
   have e : ∀ l, Fmat g κ k l * Fmat g κ l j = (quarterTurn g κ * quarterTurn g κ) * (W g k l * W g l j) := by
@@ -3627,7 +3627,7 @@ def sval2 (M : FinStr) : (Nat → Nat) → (Nat → Nat) → (Nat → Nat) → S
   | env, senv, renv, .allSet φ => allBelow (fun S => sval2 M env (cons S senv) renv φ) (2 ^ M.m)
   | env, senv, renv, .allRel a φ => allBelow (fun R => sval2 M env senv (cons R renv) φ) (2 ^ (M.m ^ a))
 
-/-- 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction (5:D8): the full second-order theory of a finite structure is
+/-- 29:D6, 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction (5:D8): the full second-order theory of a finite structure is
 decided by exhaustive evaluation, a formula holds exactly when its evaluation is `true`. -/
 theorem so_theory_decidable (M : FinStr) : ∀ (φ : SForm) (env senv renv : Nat → Nat),
     sval2 M env senv renv φ = true ↔ Sat2 M env senv renv φ
@@ -3664,7 +3664,7 @@ theorem so_theory_decidable (M : FinStr) : ∀ (φ : SForm) (env senv renv : Nat
     exact (allBelow_iff _ (2 ^ (M.m ^ a))).trans ⟨fun h R hR => (so_theory_decidable M φ env senv (cons R renv)).1 (h R hR),
       fun h R hR => (so_theory_decidable M φ env senv (cons R renv)).2 (h R hR)⟩
 
-/-- 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction: the full second-order theory is complete, every formula or its
+/-- 29:D6, 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction: the full second-order theory is complete, every formula or its
 negation holds, decided by the evaluation. -/
 theorem so_theory_complete (M : FinStr) (φ : SForm) (env senv renv : Nat → Nat) :
     Sat2 M env senv renv φ ∨ Sat2 M env senv renv (.neg φ) :=
@@ -4482,15 +4482,17 @@ end FRC.Formation
 /-! inlined: FrcCore/Theme/History.lean -/
 
 /-!
-# One universe for a history, fixed readings, the count of stages, the least size, and the certificate that
-stands alone (29-finitism, 10 and 11 December 2026)
+# One universe for a history, fixed readings, the count of stages, the least size, the certificate that stands
+alone, and the license up to a length (29-finitism, 10, 11 and 15 December 2026)
 
 Five statements on the formation universes of `Theme/Formation.lean`. The checks of a whole history of an agent have,
 in one universe with one object per record, the outcomes that they have in the frame. For fixed readings in two
 universes, every formation table has one outcome in both exactly when the arrows between the named objects agree. In a
 universe of `M` objects, `M` successive acts yield two stages that are one object. A check on `t` names passes in
 no universe of fewer than `t` objects. The table of a check together with one reference for each named object has
-`t² + tℓ` symbols and determines the table and the references. No imports beyond the formation theme; no axioms.
+`t² + tℓ` symbols and determines the table and the references. A sixth statement holds of a partial formation on any
+type: under the license up to a length `n`, the first `n + 1` stages from a seed are pairwise distinct, the seed is the
+image of none of them, and the formation is injective on them. No imports beyond the formation theme; no axioms.
 -/
 
 namespace FRC.Formation
@@ -4734,6 +4736,125 @@ theorem certificate_names (t t' : Nat) (a a' : Nat → Nat → Bool) (ref ref' :
   exact (Nat.lt_or_ge t t').elim (fun hlt => (Nat.lt_irrefl _ (hl ▸ certificate_length_strict ℓ hlt)).elim)
     (fun hge => (Nat.lt_or_ge t' t).elim
       (fun hlt => (Nat.lt_irrefl _ (hl ▸ certificate_length_strict ℓ hlt)).elim) (fun hle => Nat.le_antisymm hle hge))
+
+/-! ### The license up to a length (29:D5, 29:D6)
+
+A formation is partial: `f x = none` when the act on `x` fails. The license up to a length `n` asks that each run of at
+most `n` pairwise distinct stages from a seed admit a further stage, distinct from each of them. Under it the first
+`n + 1` stages exist and are pairwise distinct, the seed is the image of none of the first `n`, and the formation is
+injective on them: the successor structure of the natural numbers up to `n`. -/
+
+/-- The stage that `k` successive acts reach from the seed `z`, when every act succeeds. -/
+def stage {U : Type} (f : U → Option U) (z : U) : Nat → Option U
+  | 0 => some z
+  | n+1 => (stage f z n).bind f
+
+/-- The stages `0, …, m` exist and are pairwise distinct. -/
+def Good {U : Type} (f : U → Option U) (z : U) (m : Nat) : Prop :=
+  (∀ i, i ≤ m → stage f z i ≠ none) ∧
+  (∀ i j, i ≤ m → j ≤ m → stage f z i = stage f z j → i = j)
+
+/-- The license up to the length `n`: each run of at most `n` pairwise distinct stages admits a further stage, distinct
+from each of them. -/
+def LicenseUpTo {U : Type} (f : U → Option U) (z : U) (n : Nat) : Prop :=
+  ∀ m, m < n → Good f z m →
+    stage f z (m+1) ≠ none ∧ ∀ i, i ≤ m → stage f z (m+1) ≠ stage f z i
+
+/-- The seed alone is a run of pairwise distinct stages. -/
+theorem good_zero {U : Type} (f : U → Option U) (z : U) : Good f z 0 := by
+  refine ⟨?_, ?_⟩
+  · intro i hi h
+    have hi0 : i = 0 := Nat.eq_zero_of_le_zero hi
+    subst hi0
+    have h' : some z = (none : Option U) := h
+    cases h'
+  · intro i j hi hj _
+    have hi0 : i = 0 := Nat.eq_zero_of_le_zero hi
+    have hj0 : j = 0 := Nat.eq_zero_of_le_zero hj
+    rw [hi0, hj0]
+
+/-- A run of pairwise distinct stages, extended by a stage distinct from each of them, is again such a run. -/
+theorem good_step {U : Type} (f : U → Option U) (z : U) (m : Nat)
+    (g : Good f z m)
+    (h : stage f z (m+1) ≠ none ∧ ∀ i, i ≤ m → stage f z (m+1) ≠ stage f z i) :
+    Good f z (m+1) := by
+  refine ⟨?_, ?_⟩
+  · intro i hi
+    cases Nat.lt_or_ge i (m+1) with
+    | inl hlt => exact g.1 i (Nat.le_of_lt_succ hlt)
+    | inr hge =>
+      have e : i = m+1 := Nat.le_antisymm hi hge
+      subst e
+      exact h.1
+  · intro i j hi hj e
+    cases Nat.lt_or_ge i (m+1) with
+    | inl hi' =>
+      cases Nat.lt_or_ge j (m+1) with
+      | inl hj' => exact g.2 i j (Nat.le_of_lt_succ hi') (Nat.le_of_lt_succ hj') e
+      | inr hj' =>
+        have hj1 : j = m+1 := Nat.le_antisymm hj hj'
+        subst hj1
+        exact absurd e.symm (h.2 i (Nat.le_of_lt_succ hi'))
+    | inr hi' =>
+      have hi1 : i = m+1 := Nat.le_antisymm hi hi'
+      subst hi1
+      cases Nat.lt_or_ge j (m+1) with
+      | inl hj' => exact absurd e (h.2 j (Nat.le_of_lt_succ hj'))
+      | inr hj' => exact (Nat.le_antisymm hj hj').symm
+
+/-- 29:D5, 29:D6 — the license up to a length, first clause: under the license up to `n`, the stages `0, …, n` exist and
+are pairwise distinct. -/
+theorem license_distinct {U : Type} (f : U → Option U) (z : U) (n : Nat)
+    (h : LicenseUpTo f z n) : Good f z n := by
+  have key : ∀ k, k ≤ n → Good f z k := by
+    intro k
+    induction k with
+    | zero => intro _; exact good_zero f z
+    | succ k ih =>
+      intro hk
+      have hlt : k < n := Nat.lt_of_succ_le hk
+      have gk : Good f z k := ih (Nat.le_of_lt hlt)
+      exact good_step f z k gk (h k hlt gk)
+  exact key n (Nat.le_refl n)
+
+/-- 29:D5, 29:D6 — the license up to a length, second clause: the seed is the image of none of the first `n` stages, and
+the formation is injective on them. -/
+theorem license_peano {U : Type} (f : U → Option U) (z : U) (n : Nat)
+    (h : LicenseUpTo f z n) :
+    (∀ k, k < n → stage f z (k+1) ≠ some z) ∧
+    (∀ i j, i < n → j < n → stage f z (i+1) = stage f z (j+1) → i = j) := by
+  have g := license_distinct f z n h
+  refine ⟨?_, ?_⟩
+  · intro k hk e
+    have : k + 1 = 0 := g.2 (k+1) 0 (Nat.succ_le_of_lt hk) (Nat.zero_le n) e
+    exact Nat.noConfusion this
+  · intro i j hi hj e
+    have : i + 1 = j + 1 := g.2 (i+1) (j+1) (Nat.succ_le_of_lt hi) (Nat.succ_le_of_lt hj) e
+    exact Nat.succ.inj this
+
+/-- Induction over the stages from a seed, in every universe: a property of the seed that the formation preserves holds
+of every stage that exists. -/
+theorem stage_induction {U : Type} (f : U → Option U) (z : U) (P : U → Prop) (h0 : P z)
+    (hs : ∀ x y, P x → f x = some y → P y) :
+    ∀ n x, stage f z n = some x → P x := by
+  intro n
+  induction n with
+  | zero =>
+    intro x e
+    have : z = x := Option.some.inj e
+    exact this ▸ h0
+  | succ n ih =>
+    intro x e
+    cases hst : stage f z n with
+    | none =>
+      have e' : (stage f z n).bind f = some x := e
+      rw [hst] at e'
+      have e'' : (none : Option U) = some x := e'
+      cases e''
+    | some y =>
+      have e' : (stage f z n).bind f = some x := e
+      rw [hst] at e'
+      exact hs y x (ih y hst) e'
 
 end FRC.Formation
 
@@ -8906,6 +9027,12 @@ theorem p29069 : (∀ (S : FRC.Derivation.Sig) (Ax : List FRC.Derivation.Pat), (
 /-- p29070 — 29:C26. Proposition derivations (v), the record fixes the formulas: let a table pass in two universes, in each as in C22. A name that names an individual term or a formula names the same expression in both. The hypothesis names and the line names of a certificate on this table that is valid for first-order logic therefore name the same formulas in both. Rests on C22, C24, C25. -/
 theorem p29070 : (∀ (S : FRC.Derivation.Sig) (T : FRC.Derivation.Trace) (U V : FRC.Derivation.Universe) (e f : Nat → Nat), FRC.Derivation.Passes T U e → FRC.Derivation.Passes T V f → ∀ (u v : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U u → FRC.Derivation.Reads V v → ∀ (d : Nat), u (e d) = FRC.Derivation.Tm.var (0 : Nat) → v (f d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (n : Nat), FRC.Derivation.TmT S T.arrows d n → u (e n) = v (f n)) ∧ (∀ (S : FRC.Derivation.Sig) (T : FRC.Derivation.Trace) (U V : FRC.Derivation.Universe) (e f : Nat → Nat), FRC.Derivation.Passes T U e → FRC.Derivation.Passes T V f → ∀ (u v : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U u → FRC.Derivation.Reads V v → ∀ (d : Nat), u (e d) = FRC.Derivation.Tm.var (0 : Nat) → v (f d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (n : Nat), FRC.Derivation.FmT S T.arrows d n → u (e n) = v (f n)) ∧ ∀ (S : FRC.Derivation.Sig) (Ax : List FRC.Derivation.Pat) (T : FRC.Derivation.Trace) (U V : FRC.Derivation.Universe) (e f : Nat → Nat), FRC.Derivation.Passes T U e → FRC.Derivation.Passes T V f → ∀ (u v : Nat → FRC.Derivation.Tm), FRC.Derivation.Reads U u → FRC.Derivation.Reads V v → ∀ (d : Nat), u (e d) = FRC.Derivation.Tm.var (0 : Nat) → v (f d) = FRC.Derivation.Tm.var (0 : Nat) → ∀ (H : List Nat) (ls : List (Nat × FRC.Derivation.Just)), FRC.Derivation.ValidF S Ax H T.arrows d T.t ls → (∀ (n : Nat), n ∈ H → u (e n) = v (f n)) ∧ ∀ (p : Nat × FRC.Derivation.Just), p ∈ ls → u (e p.fst) = v (f p.fst) :=
   And.intro @FRC.Derivation.tmT_fixed (And.intro @FRC.Derivation.fmT_fixed (@FRC.Derivation.validF_fixed))
+set_option linter.defProp false in
+/-- p29071 — 29:D5. The license up to a length: if each run of at most $n$ pairwise distinct stages from a seed admits a further distinct stage, the first $n+1$ stages are pairwise distinct, the seed is the image of none of the first $n$, and the formation is injective on them. -/
+def p29071 := And.intro @FRC.Formation.license_distinct (@FRC.Formation.license_peano)
+set_option linter.defProp false in
+/-- p29072 — 29:D6. Finitude: a consistent universe of formations is effectively determinate (E3) exactly when it is finite, and the stock of formations is therefore finite. The core proves the finite direction (E4) and the successor structure of the license (D5). The classical theorem on second-order truth is cited (A1), and the two hypotheses hold of whatever exists (A2). -/
+def p29072 := And.intro @FRC.Logic.so_theory_decidable (And.intro @FRC.Logic.so_theory_complete (And.intro @FRC.Formation.license_distinct (@FRC.Formation.license_peano)))
 -- end keys
 
 end FRC.Ledger

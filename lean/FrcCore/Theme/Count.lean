@@ -185,7 +185,7 @@ theorem zero_count (F : Frame p κ g) (k : Nat) :
   rw [mul_neg, ← mul_assoc, F.quarter_turn_sq, neg_one_mul, neg_neg, add_comm (ofNat k), ← add_assoc,
     half_add_half F, add_comm, count_succ]
 
-/-- 20:G6, 20:F7 — the zeros `ρ_k = k + 1`, `1 ≤ k ≤ p − 2`, are the residues other than `0` and `1`. No generator. -/
+/-- 20:G6, 20:F7, 20:X2 — the zeros `ρ_k = k + 1`, `1 ≤ k ≤ p − 2`, are the residues other than `0` and `1`. No generator. -/
 theorem zeros_fill (h1 : 1 < p) (r : Shell p) :
     (r ≠ 0 ∧ r ≠ 1) ↔ ∃ k, 0 < k ∧ k < p - 1 ∧ r = ofNat (k + 1) := by
   constructor
@@ -210,7 +210,7 @@ theorem zeros_fill (h1 : 1 < p) (r : Shell p) :
       rw [val_ofNat, val_one, FRC.Nat.mod_eq_of_lt hlt, FRC.Nat.mod_eq_of_lt h1] at hv
       exact absurd (Nat.succ.inj hv) (Nat.ne_of_gt hk0)
 
-/-- 20:G5, 20:G6, 20:X2 — for every `k ≤ p − 1`, `(p − 1 − k) + 1 = 1 − (k + 1)` and `γ_{p−1−k} = −γ_k` as residues; for
+/-- 20:G5, 20:G6, 20:G22, 20:X2 — for every `k ≤ p − 1`, `(p − 1 − k) + 1 = 1 − (k + 1)` and `γ_{p−1−k} = −γ_k` as residues; for
 `1 ≤ k ≤ p − 2` these are the zero and the frequency of the conjugate mode. -/
 theorem zero_conjugate (F : Frame p κ g) {k : Nat} (hk : k ≤ p - 1) :
     (ofNat (p - 1 - k + 1) : Shell p) = 1 + -(ofNat (k + 1)) ∧
@@ -575,7 +575,7 @@ theorem count_run_only (F : Frame p κ g) (m : Nat) {r : Nat} (hr : 2 ≤ r) (hr
 
 /-! ## The symmetry of origin and unit, and the shared zeros -/
 
-/-- 20:G6, 20:G7, 20:X2 — the symmetry of origin and unit. An affine map `x ↦ a·x + b` of the shell keeps the pair `{0, 1}`
+/-- 20:G6, 20:G7, 20:G12, 20:X2 — the symmetry of origin and unit. An affine map `x ↦ a·x + b` of the shell keeps the pair `{0, 1}`
 exactly when it is the identity or `x ↦ 1 − x`, and `x ↦ 1 − x` fixes `x` exactly when `2x = 1`. No generator. -/
 theorem origin_unit_symmetry (a b : Shell p) :
     (((a * 0 + b = 0 ∧ a * 1 + b = 1) ∨ (a * 0 + b = 1 ∧ a * 1 + b = 0)) ↔

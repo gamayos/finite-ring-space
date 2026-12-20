@@ -3,7 +3,7 @@
  "tree": "3-causality-20260510",
  "title": "Euclidean–Lorentzian Dichotomy and Algebraic Causality in Finite Ring Continuum",
  "doi": "https://doi.org/10.3390/e27111098",
- "generated": "21 November 2026",
+ "generated": "19 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -344,7 +344,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "3:B4, 3:B7, 3:E1 — the null cone of `Q_ν` for a nonsquare `ν`: `p³ − p² + p` points, the elliptic count (written `N + p² = p³ + p`)."
+    "doc": "3:B4, 3:B7, 3:E1, 7:A8, 7:A9 — the null cone of `Q_ν` for a nonsquare `ν`: `p³ − p² + p` points, the elliptic count (written `N + p² = p³ + p`)."
    },
    {
     "name": "FRC.Causal.null_hyperbolic",
@@ -353,7 +353,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "3:B4, 3:B2 — the null cone of `Q_ν` for a square `ν = w²`, `w ≠ 0`: `p³ + p² − p` points, the hyperbolic count (written `N + p = p³ + p²`)."
+    "doc": "3:B4, 3:B2, 7:A8 — the null cone of `Q_ν` for a square `ν = w²`, `w ≠ 0`: `p³ + p² − p` points, the hyperbolic count (written `N + p = p³ + p²`)."
    },
    {
     "name": "FRC.Causal.plane_zero_aniso",
@@ -362,7 +362,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "3:B4 — for a nonsquare `ν` the plane `x² − ν t²` vanishes only at the origin: one point."
+    "doc": "3:B4, 7:A8 — for a nonsquare `ν` the plane `x² − ν t²` vanishes only at the origin: one point."
    },
    {
     "name": "FRC.Causal.plane_zero_split",
@@ -371,7 +371,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "3:B4 — for a square `ν = w²`, `w ≠ 0`, the plane `x² − w² t²` vanishes on `2p − 1` points: the two lines `x = ±wt`."
+    "doc": "3:B4, 7:A8 — for a square `ν = w²`, `w ≠ 0`, the plane `x² − w² t²` vanishes on `2p − 1` points: the two lines `x = ±wt`."
    }
   ],
   "B5": [
@@ -442,7 +442,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "3:C2, 3:B6, 3:E1 — for the drive `g` the plane `x² − g t²` takes every nonzero value `p + 1` times: the norm-one cycle of `𝔽_p(√g)` (the boosts, `γ² − g b² = 1`) has `p + 1` elements."
+    "doc": "3:C2, 3:B6, 3:E1, 7:A10 — for the drive `g` the plane `x² − g t²` takes every nonzero value `p + 1` times: the norm-one cycle of `𝔽_p(√g)` (the boosts, `γ² − g b² = 1`) has `p + 1` elements."
    }
   ],
   "B7": [
@@ -453,7 +453,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "3:B7, 3:E1 — the similitude `(t, x, y, z) ↦ (cz, ax − by, bx + ay, cνt)` with `a² + b² = ν` and `c² = −1` multiplies `Q_ν = −ν t² + x² + y² + z²` by `ν`."
+    "doc": "3:B7, 3:E1, 7:A9 — the similitude `(t, x, y, z) ↦ (cz, ax − by, bx + ay, cνt)` with `a² + b² = ν` and `c² = −1` multiplies `Q_ν = −ν t² + x² + y² + z²` by `ν`."
    },
    {
     "name": "FRC.Causal.class_flip",
@@ -462,7 +462,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "3:B7, 3:E1 — multiplication by the drive exchanges the two square classes of the nonzero residues."
+    "doc": "3:B7, 3:E1, 7:A9 — multiplication by the drive exchanges the two square classes of the nonzero residues."
    },
    {
     "name": "FRC.Causal.null_elliptic",
@@ -471,7 +471,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "3:B4, 3:B7, 3:E1 — the null cone of `Q_ν` for a nonsquare `ν`: `p³ − p² + p` points, the elliptic count (written `N + p² = p³ + p`)."
+    "doc": "3:B4, 3:B7, 3:E1, 7:A8, 7:A9 — the null cone of `Q_ν` for a nonsquare `ν`: `p³ − p² + p` points, the elliptic count (written `N + p² = p³ + p`)."
    }
   ],
   "B8": [
@@ -576,7 +576,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "3:C2, 3:B6, 3:E1 — for the drive `g` the plane `x² − g t²` takes every nonzero value `p + 1` times: the norm-one cycle of `𝔽_p(√g)` (the boosts, `γ² − g b² = 1`) has `p + 1` elements."
+    "doc": "3:C2, 3:B6, 3:E1, 7:A10 — for the drive `g` the plane `x² − g t²` takes every nonzero value `p + 1` times: the norm-one cycle of `𝔽_p(√g)` (the boosts, `γ² − g b² = 1`) has `p + 1` elements."
    }
   ],
   "C3": [
@@ -692,7 +692,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A8, 3:B4, 3:D1 [value] — the null cone of `Q_2` on `𝔽₁₃` has `2041 = 13³ − 13² + 13` points: the elliptic type."
+    "doc": "3:B4, 3:D1 [value] — the null cone of `Q_2` on `𝔽₁₃` has `2041 = 13³ − 13² + 13` points: the elliptic type."
    },
    {
     "name": "FRC.Shell.Frame.euclid13",
@@ -701,7 +701,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A8, 3:B4, 3:D1 [value] — the Euclidean form (`ν = 1`) on `𝔽₁₃` has `2353 = 13³ + 13² − 13` zeros: the hyperbolic type."
+    "doc": "3:B4, 3:D1 [value] — the Euclidean form (`ν = 1`) on `𝔽₁₃` has `2353 = 13³ + 13² − 13` zeros: the hyperbolic type."
    },
    {
     "name": "FRC.Causal.normOne13",
@@ -748,7 +748,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "3:B7, 3:E1 — the similitude `(t, x, y, z) ↦ (cz, ax − by, bx + ay, cνt)` with `a² + b² = ν` and `c² = −1` multiplies `Q_ν = −ν t² + x² + y² + z²` by `ν`."
+    "doc": "3:B7, 3:E1, 7:A9 — the similitude `(t, x, y, z) ↦ (cz, ax − by, bx + ay, cνt)` with `a² + b² = ν` and `c² = −1` multiplies `Q_ν = −ν t² + x² + y² + z²` by `ν`."
    },
    {
     "name": "FRC.Causal.class_flip",
@@ -757,7 +757,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "3:B7, 3:E1 — multiplication by the drive exchanges the two square classes of the nonzero residues."
+    "doc": "3:B7, 3:E1, 7:A9 — multiplication by the drive exchanges the two square classes of the nonzero residues."
    },
    {
     "name": "FRC.Causal.null_elliptic",
@@ -766,7 +766,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "3:B4, 3:B7, 3:E1 — the null cone of `Q_ν` for a nonsquare `ν`: `p³ − p² + p` points, the elliptic count (written `N + p² = p³ + p`)."
+    "doc": "3:B4, 3:B7, 3:E1, 7:A8, 7:A9 — the null cone of `Q_ν` for a nonsquare `ν`: `p³ − p² + p` points, the elliptic count (written `N + p² = p³ + p`)."
    },
    {
     "name": "FRC.Shell.Frame.norm_one_mul",
@@ -784,7 +784,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "3:C2, 3:B6, 3:E1 — for the drive `g` the plane `x² − g t²` takes every nonzero value `p + 1` times: the norm-one cycle of `𝔽_p(√g)` (the boosts, `γ² − g b² = 1`) has `p + 1` elements."
+    "doc": "3:C2, 3:B6, 3:E1, 7:A10 — for the drive `g` the plane `x² − g t²` takes every nonzero value `p + 1` times: the norm-one cycle of `𝔽_p(√g)` (the boosts, `γ² − g b² = 1`) has `p + 1` elements."
    },
    {
     "name": "FRC.Extension.Ext.w_sq",

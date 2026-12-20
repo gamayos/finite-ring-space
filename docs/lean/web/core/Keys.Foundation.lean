@@ -1219,7 +1219,7 @@ theorem generates (F : Frame p κ g) : Generates g (p - 1) := by
   exact mem_powList (Pigeonhole.mem_of_nodup_of_length (p - 1) (powList g (p - 1)) (F.powList_nodup (Nat.le_refl _))
     hb (powList_length g (p - 1)) v hv0 (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le hv (Nat.le_of_eq (FRC.Nat.sub_add_cancel Pos.pos).symm))))
 
-/-- Every nonzero residue is a power of the drive, on residues. -/
+/-- 20:E15 — every nonzero residue is a power of the drive, on residues. -/
 theorem eq_pow_of_ne_zero (F : Frame p κ g) {x : Shell p} (hx : x ≠ 0) :
     ∃ m, m < p - 1 ∧ g ^ m = x := by
   have hv : 0 < x.val := Nat.pos_of_ne_zero (fun h => hx (ext h))
@@ -3275,14 +3275,14 @@ theorem Registered.lt {U : Type} {R : Nat} {ρ : U → Nat} (hρ : ∀ u, ρ u <
 /-- The registration of the totality: each member to its residue. -/
 def register {U : Type} (ρ : U → Nat) (u : U) : Registered ρ := ⟨ρ u, u, rfl⟩
 
-/-- 20:A2, A2 — the registered Universe is finite: whatever the totality `U`, what a reading of capacity `R` registers of it
+/-- 20:A2, 20:A4, A2 — the registered Universe is finite: whatever the totality `U`, what a reading of capacity `R` registers of it
 embeds in the shell of `R` members. No finiteness of `U` is assumed; the bound is the reading's, a record being finite
 (29:C1). -/
 theorem registered_finite {U : Type} (R : Nat) [Pos R] (ρ : U → Nat) (hρ : ∀ u, ρ u < R) :
     ∃ ι : Registered ρ → Shell R, ∀ a b, ι a = ι b → a = b :=
   ⟨fun a => ofNat a.val, fun a b e => Subtype.ext (Poly.Frame.ofNat_inj_lt (Registered.lt hρ a) (Registered.lt hρ b) e)⟩
 
-/-- 20:A2, A2 — no reading registers an unlimited supply: among any `R + 1` members of the totality, a reading of capacity
+/-- 20:A2, 20:A4, A2 — no reading registers an unlimited supply: among any `R + 1` members of the totality, a reading of capacity
 `R` gives two the same residue, found by search (the pigeonhole `FRC.Logic.no_mirror`, 5:C2; the idleness of the
 unbounded supply, 29:C2). -/
 theorem no_unlimited_supply {U : Type} (R : Nat) (ρ : U → Nat) (hρ : ∀ u, ρ u < R) (f : Nat → U) :
@@ -3297,7 +3297,7 @@ theorem no_unlimited_supply {U : Type} (R : Nat) (ρ : U → Nat) (hρ : ∀ u, 
           | .inl hlt => absurd ⟨i, hi, j, hlt, e.symm⟩ hno
           | .inr hge' => Nat.le_antisymm hge' hge)).elim
 
-/-- 20:A3, A3 — whatever exists is registered within: the registration of any totality is onto its registered Universe (the
+/-- 20:A3, 20:A14, A3 — whatever exists is registered within: the registration of any totality is onto its registered Universe (the
 definition of `Registered` read back: every residue has a member). The row's "no outside, no host" is A8's and A1's,
 consumed by reference, not this theorem's: the conjunct holds on a shell read inside a larger host. -/
 theorem registration_onto {U : Type} (ρ : U → Nat) : ∀ a : Registered ρ, ∃ u, register ρ u = a
@@ -3321,7 +3321,7 @@ theorem agent_bound (s K : Nat) (hs : 2 ≤ s) {N : Nat} [Pos N] (ρ : Shell N �
     N ≤ FRC.Logic.records s K ∧ FRC.Logic.records s K < s ^ (K + 1) :=
   ⟨complete_needs_whole ρ hρ hinj, FRC.Logic.records_lt s hs K⟩
 
-/-- 20:A3, A3 — two totalities each registered whole within the other have one count: injections both ways between shells
+/-- 20:A3, 20:A14, A3 — two totalities each registered whole within the other have one count: injections both ways between shells
 force `m = n` (the pigeonhole `FRC.Logic.no_mirror`, 5:C2, both ways). With A6, one count is one Carrier. Silent
 on a host: a shell with more points registers a shell with fewer. -/
 theorem mutual_registration_count (m n : Nat) [Pos m] [Pos n]
@@ -3599,7 +3599,7 @@ theorem exists_order_of_dvd (hp : FRC.Nat.isPrime p) :
 
 /-! ## The drive: a primitive root, and its powers exhaust the nonzero residues -/
 
-/-- A primitive root: `g^{p−1} = 1` and no positive power below `p − 1` is `1`. -/
+/-- 20:B4, 20:G12 — a primitive root: `g^{p−1} = 1` and no positive power below `p − 1` is `1`. -/
 theorem exists_primitive (hp : FRC.Nat.isPrime p) :
     ∃ g : Shell p, g ≠ 0 ∧ g ^ (p - 1) = 1 ∧ ∀ l, l < p - 1 → 0 < l → g ^ l ≠ 1 := by
   have hp1 : 0 < p - 1 := by
@@ -3683,9 +3683,12 @@ theorem p00164 : ∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → ∃ g, (g ^ (p
 /-- p00188 — 00:A5. Counting closes by return: the successor $C_q:x\mapsto x{+}1\ (\mathrm{mod}\ q)$ on $q\ge2$ points is one $q$-cycle with no fixed point, so iteration is bounded and cyclic; its interpretation is A2's. -/
 theorem p00188 : ∀ {q : Nat} [FRC.Pos q], (2 : Nat) ≤ q → (∀ (x : FRC.Shell q), x + (1 : FRC.Shell q) ≠ x) ∧ (∀ (x : FRC.Shell q) (k : Nat), FRC.Foundation.succIter x k = x ↔ k % q = (0 : Nat)) ∧ ∀ (x y : FRC.Shell q), ∃ k, k < q ∧ FRC.Foundation.succIter x k = y :=
   @FRC.Foundation.successor_cycle
+set_option linter.defProp false in
 /-- p00197 — 20:A4, 00:A4. \textbf{Incompleteness of observation}: every observation is a registration by an embedded part (C4, A13) of cardinality $\p<\sqrt\Om$ (A6, B8): every reading identifies two states (25:D1, 5:C2) --- an incomplete projection, complete only at the whole count. No frame sees more: one translation carries each state to each, one affine map each frame to each (A6, 1:C2). Horizon: Z1, Z9. -/
-theorem p00197 : (∀ {Ω o : Nat} [FRC.Pos Ω], o < Ω → ∀ (ρ : FRC.Shell Ω → Nat), (∀ (x : FRC.Shell Ω), ρ x < o) → ∃ x y, x ≠ y ∧ ρ x = ρ y) ∧ (∀ {Ω o : Nat} [FRC.Pos Ω] (ρ : FRC.Shell Ω → Nat), (∀ (x : FRC.Shell Ω), ρ x < o) → (∀ (x y : FRC.Shell Ω), ρ x = ρ y → x = y) → Ω ≤ o) ∧ ∀ {Ω : Nat} [FRC.Pos Ω] (x y : FRC.Shell Ω), ∃ t, x + t = y ∧ ∀ (t' : FRC.Shell Ω), x + t' = y → t' = t :=
-  And.intro @FRC.Foundation.observer_part (And.intro @FRC.Foundation.complete_needs_whole (@FRC.Foundation.translation_torsor))
+def p00197 := And.intro @FRC.Foundation.registered_finite (And.intro @FRC.Foundation.no_unlimited_supply (And.intro @FRC.Foundation.observer_part (And.intro @FRC.Foundation.complete_needs_whole (@FRC.Foundation.translation_torsor))))
+/-- p20129 — 20:A14. Registration: a labelling of any totality is onto its registered Universe, each of whose residues has a member; two shells each registered whole within the other have one count. -/
+theorem p20129 : (∀ {U : Type} (ρ : U → Nat) (a : FRC.Foundation.Registered ρ), ∃ u, FRC.Foundation.register ρ u = a) ∧ ∀ (m n : Nat) [FRC.Pos m] [FRC.Pos n] (f : FRC.Shell m → FRC.Shell n), (∀ (x y : FRC.Shell m), f x = f y → x = y) → ∀ (g : FRC.Shell n → FRC.Shell m), (∀ (x y : FRC.Shell n), g x = g y → x = y) → m = n :=
+  And.intro @FRC.Foundation.registration_onto (@FRC.Foundation.mutual_registration_count)
 /-- p21011 — 21:B2, 32:B2, 00:D2. \textbf{Mass is winding rate} ($E=hf$ an identity, by D7 and 10:D6); masslessness $\Leftrightarrow$ drive-invariance (27:C2). -/
 theorem p21011 : (FRC.Domain.Lift.energy = FRC.Domain.Lift.hbar * FRC.Domain.Lift.T⁻¹ ∧ FRC.Domain.Lift.energy * FRC.Domain.Lift.T * FRC.Domain.Lift.hbar⁻¹ = (1 : FRC.Domain.Lift) ∧ FRC.Domain.Lift.mass = FRC.Domain.Lift.energy * FRC.Domain.Lift.speed⁻¹ * FRC.Domain.Lift.speed⁻¹ ∧ FRC.Domain.Lift.mass = FRC.Domain.Lift.hbar * FRC.Domain.Lift.T⁻¹ * FRC.Domain.Lift.speed⁻¹ * FRC.Domain.Lift.speed⁻¹) ∧ (∀ {p : Nat} [FRC.Pos p] {x : FRC.Shell p} {n k : Nat}, FRC.Shell.Prime.HasOrder x n → n ∣ k → x ^ k = (1 : FRC.Shell p)) ∧ ∀ {p : Nat} [FRC.Pos p] {x : FRC.Shell p} {n k : Nat}, FRC.Shell.Prime.HasOrder x n → x ^ k = (1 : FRC.Shell p) → n ∣ k :=
   And.intro @FRC.Domain.Lift.mass_energy_frequency (And.intro @FRC.Shell.Prime.pow_eq_one_of_dvd (@FRC.Shell.Prime.dvd_of_pow_eq_one))
@@ -3704,5 +3707,6 @@ end FRC.Ledger
 #print axioms FRC.Ledger.p00164
 #print axioms FRC.Ledger.p00188
 #print axioms FRC.Ledger.p00197
+#print axioms FRC.Ledger.p20129
 #print axioms FRC.Ledger.p21011
 #print axioms FRC.Ledger.p26038

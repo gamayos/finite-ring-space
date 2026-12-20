@@ -1,5 +1,5 @@
 {
- "generated": "17 December 2026",
+ "generated": "19 December 2026",
  "rows": [
   {
    "id": "00:P1",
@@ -609,7 +609,7 @@
    "tag": "T",
    "lean_name": "cabibbo",
    "predicate": "Cabibbo $V_{us}=|\\sqrt{m_d/m_s}-e^{i\\varphi}\\sqrt{m_u/m_c}|$: leading term $0.224^{+0.011}_{-0.004}$ vs $0.2243$ ($0.3\\%$), the up term $\\pm0.04$ with $\\varphi$ open. Falsifier: no $\\varphi$ satisfying the relation within the input band.",
-   "source": "C6\\newline \\pywit{flavour}{p28038}{P3}, \\leanwit{FrcCore}{p28038}{P3}, \\leanwit{FrcMathlib}{p28038}{P3}; rests on B3 \\lean{FRC.Flavour.cabibbo\\_modulus, FRC.Flavour.gst\\_relation, Flavour.gatto\\_leading}",
+   "source": "C6\\newline \\pywit{flavour}{p28038}{P3}, \\leanwit{FrcCore}{p28038}{P3}, \\leanwit{FrcMathlib}{p28038}{P3}; rests on A4, B3 \\lean{FRC.Flavour.cabibbo\\_modulus, FRC.Flavour.gst\\_relation, Flavour.gatto\\_leading}",
    "master": [],
    "restated": [],
    "witnessed": false,

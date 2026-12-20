@@ -778,3 +778,232 @@ def label_steps(p, g, l, table=None):
     """20:D19 at the label l, 2 ≤ l < p: every nonzero residue is l^k·g^r with r < W, at the largest N and the least W."""
     N, W = label_pair(p, l)
     return N >= 1 and power_steps(p, g, l, N, table) and step_width(p, g, l, table) <= W
+
+
+# ---- the observed values, the zero from the values and the registered domains (20-rh, revision r10, 19 December 2026) ----
+
+def observed_set(p, n):
+    """The values the Subject observes at the label n: ±a and ±a⁻¹ for a = n^j with the integer n^j < p (Definition 7.5)."""
+    out, a = set(), 1
+    while a < p:
+        inv = pow(a, p - 2, p)
+        out.update((a % p, (-a) % p, inv, (-inv) % p))
+        if n < 2:
+            break
+        a *= n
+    return out
+
+
+def observed_signature(p, k, labels=None, sets=None):
+    """The observed values of the mode of count k: per label n = 2 … q of the window, n^k if the Subject observes it, else None."""
+    labels = list(range(2, window(p)[0] + 1)) if labels is None else labels
+    sets = {n: observed_set(p, n) for n in labels} if sets is None else sets
+    return tuple((pow(n, k, p) if pow(n, k, p) in sets[n] else None) for n in labels)
+
+
+def label_order(p, n):
+    """The order of the label n in the cycle of the shell."""
+    x, d = n % p, 1
+    while x != 1:
+        x, d = x * n % p, d + 1
+    return d
+
+
+def lcm_list(ds):
+    out = 1
+    for d in ds:
+        out = out * d // math.gcd(out, d)
+    return out
+
+
+def same_observed_iff(p, pairs):
+    """20:G17 (vi): two modes have the same observed values exactly when the Subject observes them at the same labels and every
+    such label n has n^(k' − k) = 1."""
+    labels = list(range(2, window(p)[0] + 1)); sets = {n: observed_set(p, n) for n in labels}
+    for k, k2 in pairs:
+        a, b = observed_signature(p, k, labels, sets), observed_signature(p, k2, labels, sets)
+        crit = all((x is None) == (y is None) for x, y in zip(a, b)) and all(pow(n, abs(k2 - k), p) == 1 for n, x in zip(labels, a) if x is not None)
+        if (a == b) != crit:
+            return False
+    return True
+
+
+def conjugate_same_iff(p, ks):
+    """20:G17 (vi): a mode and its conjugate have the same observed values exactly when every observed value is ±1."""
+    labels = list(range(2, window(p)[0] + 1)); sets = {n: observed_set(p, n) for n in labels}
+    for k in ks:
+        a, b = observed_signature(p, k, labels, sets), observed_signature(p, p - 1 - k, labels, sets)
+        if (a == b) != all(x in (None, 1, p - 1) for x in a):
+            return False
+    return True
+
+
+def cardinal_differ_iff(p):
+    """20:G17 (vii): the cardinal modes of counts κ and 3κ differ exactly when a label n of the window has n^π = −1 and a power
+    n^j < p of it is a root of −1; the search runs over the labels n ≤ q and the exponents j ≤ q, and the powers stop at p: they stay
+    below q·p, and the products of two residues below p²."""
+    q = window(p)[0]; kap = (p - 1) // 4
+    labels = list(range(2, q + 1)); sets = {n: observed_set(p, n) for n in labels}
+    differ = observed_signature(p, kap, labels, sets) != observed_signature(p, 3 * kap, labels, sets)
+    def root_below(n):                                   # a power n^j < p, 1 ≤ j ≤ q, that squares to −1; the powers stop at p
+        a = 1
+        for _ in range(q):
+            a *= n
+            if a >= p: return False
+            if a * a % p == p - 1: return True
+        return False
+    witness = any(pow(n, 2 * kap, p) == p - 1 and root_below(n) for n in labels)
+    return differ == witness
+
+
+def classes(p):
+    """The counts 1 … p − 2 of the nonconstant modes grouped by their observed values."""
+    labels = list(range(2, window(p)[0] + 1)); sets = {n: observed_set(p, n) for n in labels}
+    out = {}
+    for k in range(1, p - 1):
+        out.setdefault(observed_signature(p, k, labels, sets), []).append(k)
+    return labels, out
+
+
+def energy(p, k):
+    """The energy of the count k: the smaller of k and p − 1 − k."""
+    return min(k, p - 1 - k)
+
+
+def error(vals):
+    """The error of a set of integers: the worst-case distance of the best integer estimate, ⌈(max − min)/2⌉."""
+    return (max(vals) - min(vals) + 1) // 2
+
+
+def determine_facts(p):
+    """20:G23 on the shell p: the sets of observed values against the statements of Theorem 7.11. The period L_W of the window
+    is p − 1 (the labels 2 … q generate the cycle), and a mode with an observed value at every label is determined. Below π the
+    modes with no observed value are symmetric about κ, so their largest count below π is k₁ = π − k₀, and their errors are
+    π − k₀ for the zero label and κ − k₀ for the energy (revision r12). The census of Table 2 (revision r13): the sets, the modes
+    observed at every label, the modes determined, k₀, and the largest errors over all sets against those over all nonconstant
+    modes; the set of the count κ, the counts k with 4^k = −1, and the midpoint of the set's zero labels."""
+    kap = (p - 1) // 4; q = window(p)[0]
+    M = 0
+    while 2 ** (M + 1) < p:
+        M += 1
+    labels, cls = classes(p)
+    LW = lcm_list(label_order(p, n) for n in labels)
+    agree, bound_i, energy_ok = True, True, True
+    for sig, ks in cls.items():
+        LS = lcm_list(label_order(p, n) for n, x in zip(labels, sig) if x is not None)
+        agree &= all((k - ks[0]) % LS == 0 for k in ks)
+        bound_i &= error(ks) <= (LS * ((p - 3) // LS) + 1) // 2
+        energy_ok &= error([energy(p, k) for k in ks]) <= error(ks)
+    sig_of = {k: sig for sig, ks in cls.items() for k in ks}
+    period = LW == p - 1                                 # the labels of the window generate the cycle (Thue, and −1 a square), so the period is the cycle
+    full_single = all(len(ks) == 1 for sig, ks in cls.items() if all(x is not None for x in sig))   # observed at every label: determined
+    blank = cls.get(tuple([None] * len(labels)), [])
+    confined = all(M < k and M < p - 1 - k and (k + M < 2 * kap or 2 * kap + M < k) for k in blank)
+    paired = set(blank) == {p - 1 - k for k in blank}
+    if blank:
+        k0 = min(blank); k1 = max(k for k in blank if k < 2 * kap); bset = set(blank)
+        reflect = all(2 * kap - k in bset for k in blank if k <= 2 * kap) and k1 == 2 * kap - k0      # n^(π−k) = ±(n^k)⁻¹
+        zero_err = error(blank) == 2 * kap - k0 and 2 * kap - k0 <= 2 * kap - 1 - M and ((2 * kap - k0 == 2 * kap - 1 - M) == (k0 == M + 1))
+        energy_err = error([energy(p, k) for k in blank]) == kap - k0 <= kap - 1 - M and ((kap - k0 == kap - 1 - M) == (k0 == M + 1))
+    else:
+        k0 = None; reflect = zero_err = energy_err = True
+    two_primitive = label_order(p, 2) == p - 1
+    near = [k for k in range(1, p - 1) if min(k, abs(k - 2 * kap), p - 1 - k) <= M]
+    determined = (not two_primitive) or all(len(cls[sig_of[k]]) == 1 for k in near)
+    full_modes = sum(len(ks) for sig, ks in cls.items() if all(x is not None for x in sig))
+    single = sorted(ks[0] for ks in cls.values() if len(ks) == 1)
+    zmax, zall = max(error([k + 1 for k in ks]) for ks in cls.values()), error(list(range(2, p)))
+    emax, eall = max(error([energy(p, k) for k in ks]) for ks in cls.values()), error([energy(p, k) for k in range(1, p - 1)])
+    pair = cls[sig_of[kap]]
+    return {"agree": agree, "bound_i": bound_i, "energy_le_count": energy_ok, "period": period, "full_single": full_single, "confined": confined, "paired": paired,
+            "reflect": reflect, "zero_error": zero_err, "energy_error": energy_err, "determined": determined, "two_primitive": two_primitive,
+            "M": M, "LW": LW, "classes": len(cls), "blank": len(blank), "near": len(near),
+            "full_modes": full_modes, "single": len(single), "single_is_near": single == near, "k0": k0, "zmax": zmax, "zall": zall, "emax": emax, "eall": eall,
+            "pair": pair, "pair_energies": sorted({energy(p, k) for k in pair}), "pair_mid": (min(pair) + max(pair)) // 2 + 1,
+            "pair_zero_error": error([k + 1 for k in pair]), "order4": label_order(p, 4), "four_neg": [k for k in range(1, p - 1) if pow(4, k, p) == p - 1]}
+
+
+def zero_from_values(p, ks):
+    """20:G21: R(k, p − 2) = k for a nonconstant mode of count k, so the zero k + 1 is 1 + Σ_{x ≠ 0, 1} x^k/(1 − x); the sums of a mode
+    and of its conjugate add to −1."""
+    inv1 = {x: pow(1 - x, p - 2, p) for x in range(2, p)}
+    S = lambda k: sum(pow(x, k, p) * inv1[x] for x in range(2, p)) % p
+    for k in ks:
+        r, rc = S(k), S(p - 1 - k)
+        if r != k % p or (1 + r) % p != (k + 1) % p or (r + rc + 1) % p != 0:
+            return False
+    return True
+
+
+def dilation_sum(p, coeffs, xs):
+    """20:G21 (iii): Σ_{a ≠ 0, 1} (1 − a)⁻¹ D_a on the vector v(x) = Σ c_k x^k gives Σ k·c_k·x^k − c_0 at the residues xs; coeffs maps
+    counts to coefficients."""
+    inv1 = {a: pow(1 - a, p - 2, p) for a in range(2, p)}
+    v = lambda y: sum(c * pow(y, k, p) for k, c in coeffs.items()) % p
+    for x in xs:
+        lhs = sum(inv1[a] * v(a * x % p) for a in range(2, p)) % p
+        rhs = (sum(k * c * pow(x, k, p) for k, c in coeffs.items()) - coeffs.get(0, 0)) % p
+        if lhs != rhs:
+            return False
+    return True
+
+
+def registered_domains(p, gs, ks, vecs):
+    """20:G22 on the shell p over the frames gs, for the vectors vecs (indexed by the residue 0 … p − 1) and the counts ks:
+    every frame assigns the vector one value on the energy domain, Σ_m v(g^m) g^(mk) = Σ_{x≠0} v(x) x^k; two frames assign the
+    vector v(x) = x different values on the time domain, m ↦ v(g^m); the quarter-turns i = g^(−κ) are ±i, g⁻¹ has the opposite
+    one, and opposite ones assign v(x) = x different values n ↦ v(i·n) at every position of the momentum meridian but the origin; iγ_k = k + 2⁻¹ and the zero k + 1 in every frame, γ_k flips
+    with the quarter-turn, γ_π = 0; the centre is forced, 2c = 1 for the conjugate frequency, and the centre lies beyond the horizon."""
+    kap = (p - 1) // 4; half = 2 * kap + 1; n1 = p - 1; q = window(p)[0]
+    ok = True
+    for v in vecs:
+        direct = [sum(v[x] * pow(x, k, p) for x in range(1, p)) % p for k in ks]
+        for g in gs:
+            pw = [1] * n1
+            for m in range(1, n1):
+                pw[m] = pw[m - 1] * g % p
+            ok &= [sum(v[pw[m]] * pw[m * k % n1] for m in range(n1)) % p for k in ks] == direct
+    ident = list(range(p))
+    times = {tuple(pow(g, m, p) for m in range(n1)) for g in gs}
+    ok &= len(times) == len(gs)
+    turns = {}
+    for g in gs:
+        i = quarter_turn(p, kap, g)
+        ok &= i * i % p == p - 1 and quarter_turn(p, kap, pow(g, p - 2, p)) == (-i) % p
+        ok &= frequency(p, kap, i, 2 * kap) == 0
+        for k in ks:
+            gam = frequency(p, kap, i, k)
+            ok &= i * gam % p == (k + half) % p and (half + i * gam) % p == (k + 1) % p
+            ok &= frequency(p, kap, (-i) % p, k) == (-gam) % p
+        turns.setdefault(i, []).append(g)
+    if len(turns) == 2:
+        i1, i2 = sorted(turns)
+        ok &= len(gs) != len(generators(p)) or len(turns[i1]) == len(turns[i2])
+        ok &= (i1 + i2) % p == 0 and all(ident[i1 * n % p] != ident[i2 * n % p] for n in range(1, p))
+    i0 = quarter_turn(p, kap, gs[0])
+    forced = [c for c in range(p) if all((-i0 * (n1 - k + c)) % p == (i0 * (k + c)) % p for k in ks if 0 < k < n1)]
+    ok &= forced == [half] and (1 - half) % p == half and q < 2 * kap + 1
+    return ok and len(turns) in (1, 2)
+
+
+def time_place_all_frames(p):
+    """20:G22: all the frames of the shell assign every vector the same value at the place m of the time domain exactly at m = 0
+    and m = π, and the point a·g^m of the orbital sphere (a = 1, 2, −1, κ) stands for one residue in every frame exactly on the
+    prime meridian, m = 0 or π."""
+    kap = (p - 1) // 4; gs = generators(p)
+    rows = [[1] * (p - 1) for _ in gs]
+    for r, g in zip(rows, gs):
+        for m in range(1, p - 1):
+            r[m] = r[m - 1] * g % p
+    same = [m for m in range(p - 1) if len({r[m] for r in rows}) == 1]
+    sphere = all([m for m in range(p - 1) if len({a * r[m] % p for r in rows}) == 1] == [0, 2 * kap] for a in (1, 2, p - 1, kap))
+    return same == [0, 2 * kap] and sphere
+
+
+def mutual_registration(nmax=5):
+    """20:A14: two shells each registered whole within the other have one count: on the shells of 1 … nmax members, an
+    injection exists from m members into n members exactly when m ≤ n (every map tried), so injections both ways exist exactly
+    when m = n."""
+    import itertools
+    inj = {(m, n): any(len(set(f)) == m for f in itertools.product(range(n), repeat=m)) for m in range(1, nmax + 1) for n in range(1, nmax + 1)}
+    return all(inj[m, n] == (m <= n) for m, n in inj) and all((inj[m, n] and inj[n, m]) == (m == n) for m, n in inj)

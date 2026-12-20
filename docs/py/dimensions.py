@@ -41,6 +41,7 @@ LEDGER = {
     "dom.G": "10:C5, 10:D2, 10:F5, 10:G2, 10:G4, 10:G5, 10:P1, 10:X4",
     "dom.H": "10:E4, 10:E5",
     "lift.L1": "10:D3", "lift.L2": "10:D3", "lift.L3": "10:D3", "lift.L4": "10:D3", "lift.L5": "10:C5, 10:D3",
+    "lift.L6": "10:D8",
 }
 
 LABELS = {
@@ -56,16 +57,17 @@ LABELS = {
     "lift.L2": "chart shadow of order two: F exchanges the two dual charts, J exchanges none; the cardinal skeleton acts on charts as s mod 2",
     "lift.L3": "record map s ↦ I_q^s an isomorphism Z_4 → the flag subgroup {0, κ, 2κ, 3κ}; the quotient by {0, 2κ} returns s mod 2",
     "lift.L4": "Carrier face: ħ² = −1 (mod Ω), ħ⁴ = 1, ħ² ≠ 1 — the crossing quantum has order four, never two (Ω = 233, 2 408 561)",
+    "lift.L6": "the record of the Carrier's core: the Carrier residues whose order divides p − 1 are 4·gcd(κ, S) and contain {1, ħ, −1, −ħ}; the labels with fourth power neutral are the flag subgroup; of the four homomorphisms of the core into the lattice two are injective, sending ħ to T^κ or T^{3κ} and −1 to T^π; a re-presentation exchanges them exactly when ε ≡ 3 (mod 4); (p, Ω) = (13, 233), (173, 30 089), (1549, 2 408 561)",
     "lift.L5": "invariance on the realized lattice: {u : εu = u for every admissible ε} = {0, 2κ}; witnesses (κ,1) ↦ 2κ and (−κ,1) ↦ 0 invariant, (0,1) ↦ κ not, (0,2) ↦ 2κ invariant",
 }
 
 BLOCK = {"dom": "the eight layers A–H of exact micro-checks (verify_domains until 24 September 2026)",      # check-id prefix -> the block (the function block_<name> below)
-         "lift": "Proposition `lift`, L1–L5 on two shells and two Carriers (check_lift)"}
+         "lift": "Proposition `lift`, L1–L5 on two shells and two Carriers (check_lift), and Theorem `crossing-order`, L6 on three pairs"}
 
 # the deciding family of each witnessed predicate: the one whose checks decide the predicate's statement (the other families
 # that touch it are corroboration, listed by predicate() from the records)
 PREDICATES = {
-    "10:C2": "dom.A", "10:C3": "dom.A", "10:C5": "dom.E", "10:D1": "dom.F", "10:D2": "dom.A", "10:D3": "lift.L1",
+    "10:C2": "dom.A", "10:C3": "dom.A", "10:C5": "dom.E", "10:D1": "dom.F", "10:D2": "dom.A", "10:D3": "lift.L1", "10:D8": "lift.L6",
     "10:D6": "dom.A", "10:E2": "dom.B", "10:E3": "dom.B", "10:E4": "dom.C", "10:E5": "dom.H", "10:E9": "dom.D",
     "10:F2": "dom.A", "10:F3": "dom.D", "10:F4": "dom.A", "10:G1": "dom.A", "10:G2": "dom.G", "10:G3": "dom.A",
     "10:F5": "dom.G", "10:G4": "dom.G", "10:G5": "dom.G", "10:P1": "dom.G", "10:P2": "dom.D",
@@ -862,6 +864,23 @@ def check_carrier(Om):
          and (pow(hbar, 2, Om) != 1)
     return l4
 
+def check_record(p, Om):
+    """Theorem `crossing-order` on the pair (p, Omega): the Carrier's core and its records in the lattice C_p x C_(p-1)."""
+    n, k, S = p - 1, (p - 1) // 4, (Om - 1) // 4
+    # 10:D8 (p10057)
+    hbar = next(x for x in range(2, Om) if (x * x) % Om == Om - 1)          # a root of -1 on the Carrier
+    core = [1, hbar, Om - 1, Om - hbar]
+    m = gcd(n, Om - 1)
+    shared = m == 4 * gcd(k, S) and all(pow(x, n, Om) == 1 for x in core) and len(set(core)) == 4
+    orders = pow(hbar, 2, Om) == Om - 1 and pow(hbar, 4, Om) == 1 and hbar * (Om - hbar) % Om == 1
+    tors = [(a, b) for a in range(p) if (4 * a) % p == 0 for b in range(n) if (4 * b) % n == 0]   # the labels y with 4y = 0
+    flag = tors == [(0, 0), (0, k), (0, 2 * k), (0, 3 * k)]
+    inj = [y for y in tors if (2 * y[1]) % n != 0]                           # the image of -1 is 2y: injective iff 2y != 0
+    records = inj == [(0, k), (0, 3 * k)] and all((2 * y[1]) % n == 2 * k for y in inj)
+    units = [e for e in range(1, n) if gcd(e, n) == 1]
+    swap = all((e * k) % n == (k if e % 4 == 1 else 3 * k) for e in units) and all((e * 2 * k) % n == 2 * k for e in units)
+    return shared and orders and flag and records and swap
+
 def block_lift():
     """Block lift — check_lift: Proposition `lift`, the five claims L1–L5 on two shells and two Carriers (lift.L1 … lift.L5)."""
     for (p, g) in [(13, 2), (173, 3)]:
@@ -870,7 +889,9 @@ def block_lift():
         chk("L3(p=%d)" % p, l3, "lift", "L3"); chk("L5(p=%d)" % p, check_invariance(p), "lift", "L5")
     for Om in [233, 2408561]:
         chk("L4(Om=%d)" % Om, check_carrier(Om), "lift", "L4")
-    flush("lift", order=["L1", "L2", "L3", "L4", "L5"])
+    for (p, Om) in [(13, 233), (173, 30089), (1549, 2408561)]:
+        chk("L6(p=%d, Om=%d)" % (p, Om), check_record(p, Om), "lift", "L6")
+    flush("lift", order=["L1", "L2", "L3", "L4", "L5", "L6"])
 
 if __name__ == "__main__":
     import time

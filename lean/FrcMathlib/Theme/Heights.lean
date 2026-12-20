@@ -403,4 +403,281 @@ theorem label_nonzero {p : ℕ} [Fact p.Prime] {ι : Type*} [Fintype ι] [Decida
     exact Nat.not_dvd_of_pos_of_lt (hℓ i).pos hlt
   exact ⟨Units.mk0 _ hne, rfl⟩
 
+/-! ## A nonconstant mode near every height (20:D18, second bound) -/
+
+/-- The bound at a nonconstant exponent. If `|∑_{s∈S} a s x^s|² ≤ N A` for every `x` of modulus one and `N ^ m < n`, some
+exponent `0 < k < n` has the sum of the squared distances `‖z i ^ k - u i‖²` times `A (n − N^m)` at most `m A' n`. -/
+theorem sq_bound_aux_nonconst {ι : Type*} [Fintype ι] [DecidableEq ι] (n : ℕ) (hn : 0 < n)
+    (z u : ι → ℂ) (hz : ∀ i, z i ^ n = 1) (hu : ∀ i, ‖u i‖ = 1)
+    (S S' : Finset ℕ) (a a' : ℕ → ℂ)
+    (hker : ∀ x : ℂ, (1 - x) * ∑ s ∈ S, a s * x ^ s = ∑ s ∈ S', a' s * x ^ s)
+    (hind : ∀ r r' : ι → ℕ, (∀ i, r i ∈ S ∪ S') → (∀ i, r' i ∈ S ∪ S') →
+      ∏ i, z i ^ r i = ∏ i, z i ^ r' i → r = r')
+    (A A' : ℝ) (hA : ∑ s ∈ S, ‖a s‖ ^ 2 = A) (hA' : ∑ s ∈ S', ‖a' s‖ ^ 2 = A') (hApos : 0 < A)
+    (N : ℕ) (hCS : ∀ x : ℂ, ‖x‖ = 1 → ‖∑ s ∈ S, a s * x ^ s‖ ^ 2 ≤ N * A)
+    (hNn : N ^ Fintype.card ι < n) :
+    ∃ k, 0 < k ∧ k < n ∧ (∑ i, ‖z i ^ k - u i‖ ^ 2) * A * ((n : ℝ) - (N : ℝ) ^ Fintype.card ι)
+      ≤ Fintype.card ι * A' * n := by
+  have hA'0 : 0 ≤ A' := hA' ▸ Finset.sum_nonneg fun s _ => sq_nonneg _
+  let w : ι → ℂ := fun i => conj (u i)
+  have hw : ∀ i, ‖w i‖ = 1 := fun i => by simp [w, hu i]
+  let F : ι → ℕ → ℂ := fun i k => ∑ s ∈ S, a s * (z i ^ k * w i) ^ s
+  let Q : ℕ → ℝ := fun k => ∏ i, ‖F i k‖ ^ 2
+  have hQ0 : ∀ k, 0 ≤ Q k := fun k => Finset.prod_nonneg fun i _ => sq_nonneg _
+  have hdist : ∀ i k, ‖z i ^ k - u i‖ = ‖1 - z i ^ k * w i‖ := by
+    intro i k
+    have h1 : u i * conj (u i) = 1 := by rw [Complex.mul_conj', hu i]; simp
+    have h2 : z i ^ k - u i = -(u i * (1 - z i ^ k * w i)) := by
+      simp only [w]
+      linear_combination (-(z i ^ k)) * h1
+    rw [h2, norm_neg, norm_mul, hu i, one_mul]
+  have hE1 : ∑ k ∈ range n, Q k = n * ∏ _i : ι, A := by
+    have hP := parseval_prod n hn z w hz hw (fun _ => S) (fun _ => a) (by
+      intro r hr r' hr' h
+      rw [Fintype.mem_piFinset] at hr hr'
+      exact hind r r' (fun i => Finset.mem_union_left _ (hr i))
+        (fun i => Finset.mem_union_left _ (hr' i)) h)
+    rw [hA] at hP
+    exact hP
+  have hE2 : ∀ i0, ∑ k ∈ range n, ‖1 - z i0 ^ k * w i0‖ ^ 2 * Q k
+      = n * ∏ i, (if i = i0 then A' else A) := by
+    intro i0
+    have hP := parseval_prod n hn z w hz hw (fun i => if i = i0 then S' else S)
+      (fun i => if i = i0 then a' else a) (by
+        intro r hr r' hr' h
+        rw [Fintype.mem_piFinset] at hr hr'
+        refine hind r r' (fun i => ?_) (fun i => ?_) h
+        · have h0 := hr i
+          by_cases hi : i = i0
+          · rw [ite_eq_left hi] at h0; exact Finset.mem_union_right _ h0
+          · rw [ite_eq_right hi] at h0; exact Finset.mem_union_left _ h0
+        · have h0 := hr' i
+          by_cases hi : i = i0
+          · rw [ite_eq_left hi] at h0; exact Finset.mem_union_right _ h0
+          · rw [ite_eq_right hi] at h0; exact Finset.mem_union_left _ h0)
+    have hR : (∏ i, ∑ s ∈ (if i = i0 then S' else S), ‖(if i = i0 then a' else a) s‖ ^ 2)
+        = ∏ i, (if i = i0 then A' else A) := by
+      refine Finset.prod_congr rfl fun i _ => ?_
+      by_cases hi : i = i0
+      · simp only [ite_eq_left hi]; exact hA'
+      · simp only [ite_eq_right hi]; exact hA
+    rw [← hR, ← hP]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    have hL : ∀ i, ‖∑ s ∈ (if i = i0 then S' else S),
+          (if i = i0 then a' else a) s * (z i ^ k * w i) ^ s‖ ^ 2
+        = if i = i0 then ‖1 - z i ^ k * w i‖ ^ 2 * ‖F i k‖ ^ 2 else ‖F i k‖ ^ 2 := by
+      intro i
+      by_cases hi : i = i0
+      · simp only [ite_eq_left hi]
+        rw [← hker, norm_mul, mul_pow]
+      · simp only [ite_eq_right hi]
+        rfl
+    rw [Finset.prod_congr rfl (fun i _ => hL i),
+      prod_ite_single i0 (fun i => ‖F i k‖ ^ 2) (fun i => ‖1 - z i ^ k * w i‖ ^ 2 * ‖F i k‖ ^ 2),
+      mul_assoc, Finset.mul_prod_erase univ (fun i => ‖F i k‖ ^ 2) (mem_univ i0)]
+  have hE3 : ∀ i0 : ι, (∏ i, (if i = i0 then A' else A)) * A = A' * ∏ _i : ι, A := by
+    intro i0
+    rw [prod_ite_single i0 (fun _ => A) (fun _ => A'), mul_assoc, mul_comm _ A,
+      Finset.mul_prod_erase univ (fun _ => A) (mem_univ i0)]
+  have hQD : ∑ k ∈ range n, Q k * (∑ i, ‖z i ^ k - u i‖ ^ 2) * A
+      = Fintype.card ι * A' * (n * ∏ _i : ι, A) := by
+    have h1 : ∑ k ∈ range n, Q k * (∑ i, ‖z i ^ k - u i‖ ^ 2)
+        = ∑ i0 : ι, n * ∏ i, (if i = i0 then A' else A) := by
+      have h11 : ∀ k ∈ range n, Q k * (∑ i, ‖z i ^ k - u i‖ ^ 2)
+          = ∑ i0, ‖1 - z i0 ^ k * w i0‖ ^ 2 * Q k := by
+        intro k _
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [hdist i k, mul_comm]
+      rw [Finset.sum_congr rfl h11, Finset.sum_comm]
+      exact Finset.sum_congr rfl fun i0 _ => hE2 i0
+    rw [← Finset.sum_mul, h1, Finset.sum_mul]
+    have h3 : ∀ i0 ∈ (univ : Finset ι), (n * ∏ i, (if i = i0 then A' else A)) * A
+        = n * (A' * ∏ _i : ι, A) := by
+      intro i0 _
+      rw [mul_assoc, hE3 i0]
+    rw [Finset.sum_congr rfl h3, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    ring
+  have hPA : ∏ _i : ι, A = A ^ Fintype.card ι := by rw [Finset.prod_const, Finset.card_univ]
+  have hQzero : Q 0 ≤ ((N : ℝ) * A) ^ Fintype.card ι := by
+    have hq : Q 0 = ∏ i, ‖F i 0‖ ^ 2 := rfl
+    rw [hq, ← Finset.card_univ, ← Finset.prod_const]
+    refine Finset.prod_le_prod₀ (fun i _ => sq_nonneg _) (fun i _ => ?_)
+    have h0 : F i 0 = ∑ s ∈ S, a s * (w i) ^ s := by simp [F]
+    rw [h0]
+    exact hCS (w i) (hw i)
+  have hNn' : ((N : ℝ) ^ Fintype.card ι) < n := by exact_mod_cast hNn
+  by_contra hcon0
+  have hcon : ∀ k, 0 < k → k < n → (Fintype.card ι : ℝ) * A' * n
+      < (∑ i, ‖z i ^ k - u i‖ ^ 2) * A * ((n : ℝ) - (N : ℝ) ^ Fintype.card ι) :=
+    fun k hk0 hk => not_le.mp fun h => hcon0 ⟨k, hk0, hk, h⟩
+  let T : ℕ → ℝ := fun k => Q k * ((∑ i, ‖z i ^ k - u i‖ ^ 2) * A * ((n : ℝ) - (N : ℝ) ^ Fintype.card ι)
+    - Fintype.card ι * A' * n)
+  have hT : ∑ k ∈ range n, T k
+      = -(Fintype.card ι * A' * n * (N : ℝ) ^ Fintype.card ι * A ^ Fintype.card ι) := by
+    have h1 : ∑ k ∈ range n, T k
+        = (∑ k ∈ range n, Q k * (∑ i, ‖z i ^ k - u i‖ ^ 2) * A) * ((n : ℝ) - (N : ℝ) ^ Fintype.card ι)
+          - (∑ k ∈ range n, Q k) * (Fintype.card ι * A' * n) := by
+      simp only [T]
+      rw [Finset.sum_mul, Finset.sum_mul, ← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun k _ => by ring
+    rw [h1, hQD, hE1, hPA]
+    ring
+  have h0mem : 0 ∈ range n := Finset.mem_range.mpr hn
+  have hsplit := Finset.add_sum_erase (range n) T h0mem
+  have hT0 : -(Fintype.card ι * A' * n * (N : ℝ) ^ Fintype.card ι * A ^ Fintype.card ι) ≤ T 0 := by
+    have hD0 : 0 ≤ (∑ i, ‖z i ^ 0 - u i‖ ^ 2) * A * ((n : ℝ) - (N : ℝ) ^ Fintype.card ι) :=
+      mul_nonneg (mul_nonneg (Finset.sum_nonneg fun i _ => sq_nonneg _) hApos.le) (by linarith)
+    have hc : 0 ≤ (Fintype.card ι : ℝ) * A' * n := by positivity
+    have h1 : Q 0 * (Fintype.card ι * A' * n) ≤ ((N : ℝ) * A) ^ Fintype.card ι * (Fintype.card ι * A' * n) :=
+      mul_le_mul_of_nonneg_right hQzero hc
+    rw [mul_pow] at h1
+    have h2 := mul_nonneg (hQ0 0) hD0
+    simp only [T]
+    nlinarith [h1, h2]
+  have hrest : ∑ k ∈ (range n).erase 0, T k ≤ 0 := by linarith
+  have hnonneg : ∀ k ∈ (range n).erase 0, 0 ≤ T k := fun k hk => by
+    have hk0 := Finset.ne_of_mem_erase hk
+    have hkn := Finset.mem_range.mp (Finset.mem_of_mem_erase hk)
+    exact mul_nonneg (hQ0 k) (sub_nonneg.mpr (hcon k (Nat.pos_of_ne_zero hk0) hkn).le)
+  have hzero := (Finset.sum_eq_zero_iff_of_nonneg hnonneg).mp
+    (le_antisymm hrest (Finset.sum_nonneg hnonneg))
+  have hQz : ∀ k ∈ (range n).erase 0, Q k = 0 := by
+    intro k hk
+    rcases mul_eq_zero.mp (hzero k hk) with h | h
+    · exact h
+    · have h5 := hcon k (Nat.pos_of_ne_zero (Finset.ne_of_mem_erase hk))
+        (Finset.mem_range.mp (Finset.mem_of_mem_erase hk))
+      linarith
+  have hsumQ := Finset.add_sum_erase (range n) Q h0mem
+  rw [Finset.sum_eq_zero hQz, add_zero, hE1, hPA] at hsumQ
+  have hAm : 0 < A ^ Fintype.card ι := pow_pos hApos _
+  have h6 : ((N : ℝ) * A) ^ Fintype.card ι < n * A ^ Fintype.card ι := by
+    rw [mul_pow]; exact mul_lt_mul_of_pos_right hNn' hAm
+  linarith
+
+/-- The bound at a nonconstant exponent with the polynomial `∑_{s<B} (s+1)(B-s) x^s`: if `B ^ m < n`, some exponent
+`0 < k < n` has the sum of the squared distances times `((B + 1)² + 1)(n − B^m)` at most `10 m n`. -/
+theorem sq_bound_roots_nonconst {ι : Type*} [Fintype ι] [DecidableEq ι] (n : ℕ) (hn : 0 < n)
+    (z u : ι → ℂ) (hz : ∀ i, z i ^ n = 1) (hu : ∀ i, ‖u i‖ = 1) (B : ℕ) (hB : 0 < B)
+    (hind : ∀ r r' : ι → ℕ, (∀ i, r i ≤ B) → (∀ i, r' i ≤ B) →
+      ∏ i, z i ^ r i = ∏ i, z i ^ r' i → r = r')
+    (hBn : B ^ Fintype.card ι < n) :
+    ∃ k, 0 < k ∧ k < n ∧ (∑ i, ‖z i ^ k - u i‖ ^ 2) * ((B + 1 : ℝ) ^ 2 + 1)
+      * ((n : ℝ) - (B : ℝ) ^ Fintype.card ι) ≤ 10 * Fintype.card ι * n := by
+  let a : ℕ → ℂ := fun s => ((((s : ℝ) + 1) * ((B : ℝ) - s) : ℝ) : ℂ)
+  let a' : ℕ → ℂ := fun s => ((((B : ℝ) - 2 * s : ℝ)) : ℂ)
+  have hker : ∀ x : ℂ, (1 - x) * ∑ s ∈ range B, a s * x ^ s
+      = ∑ s ∈ range (B + 1), a' s * x ^ s := by
+    intro x
+    have h := poly_identity (B : ℂ) x B
+    simp only [a, a']
+    push_cast
+    rw [h, Finset.sum_range_succ]
+    ring
+  have hle : ∀ (r : ι → ℕ), (∀ i, r i ∈ range B ∪ range (B + 1)) → ∀ i, r i ≤ B := by
+    intro r hr i
+    have h0 := hr i
+    rw [Finset.mem_union, Finset.mem_range, Finset.mem_range] at h0
+    omega
+  have hA : ∑ s ∈ range B, ‖a s‖ ^ 2
+      = (B : ℝ) * (B + 1) * (B + 2) * ((B + 1) ^ 2 + 1) / 30 := by
+    rw [Finset.sum_congr rfl (fun s _ => norm_sq_ofReal _), poly_sq]; ring
+  have hA' : ∑ s ∈ range (B + 1), ‖a' s‖ ^ 2 = (B : ℝ) * (B + 1) * (B + 2) / 3 := by
+    rw [Finset.sum_congr rfl (fun s _ => norm_sq_ofReal _), diff_sq]; push_cast; ring
+  have hB' : (0 : ℝ) < B := by exact_mod_cast hB
+  have hpos : (0 : ℝ) < (B : ℝ) * (B + 1) * (B + 2) :=
+    mul_pos (mul_pos hB' (by linarith)) (by linarith)
+  have hApos : (0 : ℝ) < (B : ℝ) * (B + 1) * (B + 2) * ((B + 1) ^ 2 + 1) / 30 := by positivity
+  have hCS : ∀ x : ℂ, ‖x‖ = 1 → ‖∑ s ∈ range B, a s * x ^ s‖ ^ 2
+      ≤ B * ((B : ℝ) * (B + 1) * (B + 2) * ((B + 1) ^ 2 + 1) / 30) := by
+    intro x hx
+    have h1 : ‖∑ s ∈ range B, a s * x ^ s‖ ≤ ∑ s ∈ range B, ‖a s‖ := by
+      refine (norm_sum_le _ _).trans (le_of_eq (Finset.sum_congr rfl fun s _ => ?_))
+      rw [norm_mul, norm_pow, hx, one_pow, mul_one]
+    have h2 := sq_sum_le_card_mul_sum_sq (s := range B) (f := fun s => ‖a s‖)
+    rw [Finset.card_range, hA] at h2
+    calc ‖∑ s ∈ range B, a s * x ^ s‖ ^ 2 ≤ (∑ s ∈ range B, ‖a s‖) ^ 2 :=
+          pow_le_pow_left₀ (norm_nonneg _) h1 2
+      _ ≤ _ := h2
+  obtain ⟨k, hk0, hk, hkl⟩ := sq_bound_aux_nonconst n hn z u hz hu (range B) (range (B + 1)) a a' hker
+    (fun r r' hr hr' h => hind r r' (hle r hr) (hle r' hr') h) _ _ hA hA' hApos B hCS hBn
+  refine ⟨k, hk0, hk, ?_⟩
+  have hnB : (0 : ℝ) < (n : ℝ) - (B : ℝ) ^ Fintype.card ι := by
+    have : ((B : ℝ) ^ Fintype.card ι) < n := by exact_mod_cast hBn
+    linarith
+  by_contra hc
+  have hc' : 0 < (∑ i, ‖z i ^ k - u i‖ ^ 2) * ((B + 1 : ℝ) ^ 2 + 1)
+      * ((n : ℝ) - (B : ℝ) ^ Fintype.card ι) - 10 * Fintype.card ι * n := by
+    linarith [not_le.mp hc]
+  have h1 := mul_pos hc' hpos
+  have h2 : ((∑ i, ‖z i ^ k - u i‖ ^ 2) * ((B + 1 : ℝ) ^ 2 + 1)
+      * ((n : ℝ) - (B : ℝ) ^ Fintype.card ι) - 10 * Fintype.card ι * n) * ((B : ℝ) * (B + 1) * (B + 2))
+      = 30 * ((∑ i, ‖z i ^ k - u i‖ ^ 2) * ((B : ℝ) * (B + 1) * (B + 2) * ((B + 1) ^ 2 + 1) / 30)
+          * ((n : ℝ) - (B : ℝ) ^ Fintype.card ι)
+        - Fintype.card ι * ((B : ℝ) * (B + 1) * (B + 2) / 3) * n) := by ring
+  rw [h2] at h1
+  linarith
+
+/-- 20:D18 [chart], the second bound — a nonconstant mode near every height. Under the hypotheses of `mode_near_height`, with at
+least one prime, some mode `0 < k < p - 1` has `(∑ ‖ψ(ℓ i)^k - u i‖²) * ((B + 1)² + 1) * (p - 1 - B^m) ≤ 10 m (p - 1)`:
+the paper's bound `c (p − 1)/(p − 1 − B^m)`, with `B^m < p − 1` from `B^m < 2^{mB} ≤ (∏ ℓ i)^B < p`. -/
+theorem mode_near_height_nonconst {p : ℕ} [Fact p.Prime] {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (ψ : (ZMod p)ˣ →* ℂˣ) (hψ : Function.Injective ψ)
+    (ℓ : ι → ℕ) (hℓ : ∀ i, (ℓ i).Prime) (hinj : Function.Injective ℓ)
+    (x : ι → (ZMod p)ˣ) (hx : ∀ i, ((x i : (ZMod p)ˣ) : ZMod p) = (ℓ i : ZMod p))
+    (B : ℕ) (hB : 0 < B) (hpow : (∏ i, ℓ i) ^ B < p) (hm : 0 < Fintype.card ι)
+    (u : ι → ℂ) (hu : ∀ i, ‖u i‖ = 1) :
+    ∃ k, 0 < k ∧ k < p - 1 ∧ (∑ i, ‖((ψ (x i) : ℂˣ) : ℂ) ^ k - u i‖ ^ 2) * ((B + 1 : ℝ) ^ 2 + 1)
+      * (((p - 1 : ℕ) : ℝ) - (B : ℝ) ^ Fintype.card ι) ≤ 10 * Fintype.card ι * (p - 1 : ℕ) := by
+  have hp1 : 0 < p - 1 := Nat.sub_pos_of_lt (Fact.out : p.Prime).one_lt
+  have hBm : B ^ Fintype.card ι < p - 1 := by
+    have h1 : B ^ Fintype.card ι < (2 ^ B) ^ Fintype.card ι :=
+      Nat.pow_lt_pow_left Nat.lt_two_pow_self hm.ne'
+    have h2 : (2 : ℕ) ^ Fintype.card ι ≤ ∏ i, ℓ i := by
+      have h := Finset.pow_card_le_prod (univ : Finset ι) ℓ 2 (fun i _ => (hℓ i).two_le)
+      rwa [Finset.card_univ] at h
+    have h3 : (2 ^ B) ^ Fintype.card ι ≤ (∏ i, ℓ i) ^ B := by
+      rw [← pow_mul, mul_comm, pow_mul]
+      exact Nat.pow_le_pow_left h2 B
+    omega
+  refine sq_bound_roots_nonconst (p - 1) hp1 (fun i => ((ψ (x i) : ℂˣ) : ℂ)) u ?_ hu B hB ?_ hBm
+  · intro i
+    rw [← Units.val_pow_eq_pow_val, ← map_pow, ZMod.units_pow_card_sub_one_eq_one, map_one,
+      Units.val_one]
+  · intro r r' hr hr' h
+    have h1 : ∏ i, x i ^ r i = ∏ i, x i ^ r' i := by
+      apply hψ
+      apply Units.ext
+      simp only [map_prod, map_pow, Units.coe_prod, Units.val_pow_eq_pow_val]
+      exact h
+    have h2 : ((∏ i, ℓ i ^ r i : ℕ) : ZMod p) = ((∏ i, ℓ i ^ r' i : ℕ) : ZMod p) := by
+      have h0 := congrArg (fun y : (ZMod p)ˣ => (y : ZMod p)) h1
+      simp only [Units.coe_prod, Units.val_pow_eq_pow_val, hx] at h0
+      push_cast
+      exact h0
+    have hlt : ∀ e : ι → ℕ, (∀ i, e i ≤ B) → ∏ i, ℓ i ^ e i < p := by
+      intro e he
+      refine lt_of_le_of_lt ?_ hpow
+      rw [← Finset.prod_pow]
+      exact Finset.prod_le_prod (fun i _ => Nat.pow_le_pow_right (hℓ i).pos (he i))
+    have h3 : ∏ i, ℓ i ^ r i = ∏ i, ℓ i ^ r' i := by
+      have h0 := (ZMod.natCast_eq_natCast_iff' _ _ p).mp h2
+      rwa [Nat.mod_eq_of_lt (hlt r hr), Nat.mod_eq_of_lt (hlt r' hr')] at h0
+    exact prime_exponents ℓ hℓ hinj r r' h3
+
+/-- 20:D18 — the condition of the nonconstant bound: for distinct primes `ℓ i`, at least one, with `(∏ ℓ i)^B < p`, also
+`B^m < p − 1`, since `B^m < 2^{mB} ≤ (∏ ℓ i)^B < p`. So `p − 1 − B^m > 0` and the bound `c(p − 1)/(p − 1 − B^m)` is defined. -/
+theorem power_bound {p : ℕ} {ι : Type*} [Fintype ι] (ℓ : ι → ℕ) (hℓ : ∀ i, (ℓ i).Prime)
+    (B : ℕ) (hpow : (∏ i, ℓ i) ^ B < p) (hm : 0 < Fintype.card ι) : B ^ Fintype.card ι < p - 1 := by
+  have h1 : B ^ Fintype.card ι < (2 ^ B) ^ Fintype.card ι :=
+    Nat.pow_lt_pow_left Nat.lt_two_pow_self hm.ne'
+  have h2 : (2 : ℕ) ^ Fintype.card ι ≤ ∏ i, ℓ i := by
+    have h := Finset.pow_card_le_prod (univ : Finset ι) ℓ 2 (fun i _ => (hℓ i).two_le)
+    rwa [Finset.card_univ] at h
+  have h3 : (2 ^ B) ^ Fintype.card ι ≤ (∏ i, ℓ i) ^ B := by
+    rw [← pow_mul, mul_comm, pow_mul]
+    exact Nat.pow_le_pow_left h2 B
+  omega
+
 end FRC.Chart.Heights

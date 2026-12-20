@@ -3,7 +3,7 @@
  "tree": "20-rh-20260608",
  "title": "Riemann Hypothesis over Finite Holographic Substrate",
  "doi": "https://www.alphaxiv.org/abs/2611.riemann-hypothesis-finite-substrate",
- "generated": "26 November 2026",
+ "generated": "19 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -11,7 +11,7 @@
    "rows": [
     {
      "label": "A1",
-     "predicate": "The framed substrate: the Carrier's chart $\\F_\\Omega$, $\\Omega=4\\dS+1$, the Subject $\\Fp(\\chron;0,1,\\gen)$, $\\p=4\\kp+1$, with $\\pi=2\\kp$, $\\im=\\gen^{-\\kp}$, $\\E=\\gen^{\\,\\im}$; the four cardinal domains, labelled in the Carrier register and read by the Subject as counts; the orbital sphere with its latitudes; the shell Fourier transform on the phase cycle; time as the drive.",
+     "predicate": "The framed substrate: the Carrier's chart $\\F_\\Omega$, $\\Omega=4\\dS+1$, the Subject $\\Fp(\\chron;0,1,\\gen)$, $\\p=4\\kp+1$, with $\\pi=2\\kp$, $\\im=\\gen^{-\\kp}$, $\\E=\\gen^{\\,\\im}$; the four cardinal domains, labelled in the Carrier register and named by the Subject by its counts; the orbital sphere with its latitudes; the shell Fourier transform on the phase cycle; time as the drive.",
      "tag": "I",
      "source": "\\citep{akhtman2025algebra,akhtman2026fourier,akhtman2026spacetime,akhtman2026dimensions}",
      "key": "p20001",
@@ -19,25 +19,25 @@
     },
     {
      "label": "A2",
-     "predicate": "Finitude: for any reading of capacity $R$ the registered Universe embeds in the shell of $R$ members, and among $R+1$ members two share a residue; the totality is finite, its cardinality $\\Omega$.",
-     "tag": "T",
-     "source": "Prop.~\\ref{prop:registration} (i)\\newline \\pywit{rh}{p00004}{A2}, \\leanwit{FrcCore}{p00004}{A2} \\lean{FRC.Foundation.registered\\_finite, FRC.Foundation.no\\_unlimited\\_supply, FRC.Foundation.agent\\_bound}",
+     "predicate": "Finitude: the totality is finite: whatever exists is consistent and effectively determinate, and a consistent totality is effectively determinate exactly when it is finite, the theorem \\emph{Finitude}.",
+     "tag": "I",
+     "source": "\\citep{akhtman2026finitism}; Prop.~\\ref{prop:registration} (i)",
      "key": "p00004",
      "name": "finitude"
     },
     {
      "label": "A3",
-     "predicate": "Completeness: whatever exists is registered within, the registration of any totality being onto its registered Universe, so there is no outside and no host; two shells each registered whole within the other have one count.",
-     "tag": "T",
-     "source": "Prop.~\\ref{prop:registration} (ii)\\newline \\pywit{rh}{p00003}{A3}, \\leanwit{FrcCore}{p00003}{A3} \\lean{FRC.Foundation.registration\\_onto, FRC.Foundation.mutual\\_registration\\_count}",
+     "predicate": "Completeness: the totality is complete, that is, whatever exists is registered within it, and it has no outside and no host.",
+     "tag": "I",
+     "source": "\\citep{akhtman2026dimensions}; Prop.~\\ref{prop:registration} (ii)",
      "key": "p00003",
      "name": "completeness_of_totality"
     },
     {
      "label": "A4",
-     "predicate": "Observation: every observation is a registration by an embedded part of $o<\\Omega$ states; every reading identifies two members, and a complete reading needs the whole count; one translation carries each member to each.",
+     "predicate": "Observation: for any labelling of capacity $R$ the registered Universe embeds in the shell of $R$ members, and among $R+1$ members two share a residue; every observation is a registration by an embedded part of $o<\\Omega$ states; every labelling identifies two members, and a complete labelling needs the whole count; one translation carries each member to each.",
      "tag": "T",
-     "source": "Prop.~\\ref{prop:registration} (iii)\\newline \\pywit{rh}{p00197}{A4}, \\leanwit{FrcCore}{p00197}{A4} \\lean{FRC.Foundation.observer\\_part, FRC.Foundation.complete\\_needs\\_whole, FRC.Foundation.translation\\_torsor}",
+     "source": "Prop.~\\ref{prop:registration} (iii)\\newline \\pywit{rh}{p00197}{A4}, \\leanwit{FrcCore}{p00197}{A4} \\lean{FRC.Foundation.registered\\_finite, FRC.Foundation.no\\_unlimited\\_supply, FRC.Foundation.observer\\_part, FRC.Foundation.complete\\_needs\\_whole, FRC.Foundation.translation\\_torsor}",
      "key": "p00197",
      "name": "incompleteness_of_observation"
     },
@@ -67,11 +67,19 @@
     },
     {
      "label": "A13",
-     "predicate": "The bounded forms [chart]: Lagarias's inequality $\\sigma(n)\\le H_n+\\exp(H_n)\\log H_n$ holds at every $n\\le\\Omega$, by the verified range of Robin's inequality with Lagarias's lemma. Schoenfeld's inequality $|\\pi(x)-\\mathrm{li}(x)|<\\sqrt{x}\\log x/8\\pi$ holds for $2657\\le x\\le1.101\\cdot10^{26}$. With no bound Lagarias's form is equivalent to the classical formulation.",
+     "predicate": "The bounded forms [chart]: Lagarias's inequality $\\sigma(n)\\le H_n+\\exp(H_n)\\log H_n$ holds at every $n\\le\\Omega$, by the verified range of Robin's inequality with Lagarias's lemma. Schoenfeld's inequality $|\\pi(x)-\\mathrm{li}(x)|<\\sqrt{x}\\log x/8\\pi$ holds for $2657\\le x\\le1.101\\cdot10^{26}$, and with the constant $10$ for $2\\le x\\le2.738\\cdot10^{32}$, so on the window of every Subject. With no bound Lagarias's form is equivalent to the classical formulation.",
      "tag": "I",
      "source": "\\citep{robin1984,morrill2021,lagarias2002,schoenfeld1976,johnston2022}; Prop.~\\ref{prop:bounded}",
      "key": "p20124",
      "name": null
+    },
+    {
+     "label": "A14",
+     "predicate": "Registration: a labelling of any totality is onto its registered Universe, each of whose residues has a member; two shells each registered whole within the other have one count.",
+     "tag": "T",
+     "source": "Prop.~\\ref{prop:registration} (ii)\\newline \\pywit{rh}{p20129}{A14}, \\leanwit{FrcCore}{p20129}{A14} \\lean{FRC.Foundation.registration\\_onto, FRC.Foundation.mutual\\_registration\\_count}",
+     "key": "p20129",
+     "name": "registration_onto_universe"
     }
    ]
   },
@@ -97,7 +105,7 @@
     },
     {
      "label": "B3",
-     "predicate": "The prime vector: the $\\Fp$-valued indicator of the primes in the window, one residue per nonzero residue; the chart weights the prime powers of a deep window by $\\log\\ell$, the von Mangoldt function; the horizon is a property of the reading, not of the vector.",
+     "predicate": "The prime vector: the $\\Fp$-valued indicator of the primes in the window, one residue per nonzero residue; the chart weights the prime powers of a deep window by $\\log\\ell$, the von Mangoldt function; the horizon is a property of the registration, not of the vector.",
      "tag": "D",
      "source": "Def.~\\ref{def:vector}",
      "key": "p20010",
@@ -107,7 +115,7 @@
      "label": "B4",
      "predicate": "Zero-slot: on every shell $Z_\\p(k)=\\sum_{x\\in\\Fx{\\p}}x^{k}$ vanishes at every nonconstant mode, $1\\le k\\le\\p-2$, and equals $-1$ at the constant mode; it uses no generator and holds on the chart of the Carrier.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:zeroslot}\\newline \\pywit{rh}{p20011}{B4}, \\leanwit{FrcCore}{p20011}{B4}, \\leanwit{FrcMathlib}{p20011}{B4} \\lean{Rh.zero\\_slot, FRC.Rh.zero\\_slot}",
+     "source": "Thm.~\\ref{thm:zeroslot}\\newline \\pywit{rh}{p20011}{B4}, \\leanwit{FrcCore}{p20011}{B4}, \\leanwit{FrcMathlib}{p20011}{B4} \\lean{Rh.zero\\_slot, FRC.Rh.zero\\_slot, FRC.Horizon.zero\\_slot\\_multiple, FRC.Shell.Prime.exists\\_primitive}",
      "key": "p20011",
      "name": "zero_slot_vanishing"
     },
@@ -175,17 +183,17 @@
     },
     {
      "label": "D18",
-     "predicate": "A mode near every height [chart]: on every framed shell, for distinct primes $\\ell_1,\\dots,\\ell_m$ of the window with $(\\ell_1\\cdots\\ell_m)^{B}<\\p$, $B\\ge1$, and every height $t$ (D1), a mode $k$ has $\\sum_j|\\chi_k(\\ell_j)-\\ell_j^{\\,it}|^{2}\\le10m/((B+1)^{2}+1)$ (E13). Evaluation [approx], primes $2$ and $3$, Subject $\\F_{1549}$: $B=4$, bound $10/13$; at the heights $0.5,1,\\dots,100$ the smallest sum is at most $0.01$.",
+     "predicate": "A mode near every height [chart]: on every framed shell, for distinct primes $\\ell_1,\\dots,\\ell_m$ of the window with $(\\ell_1\\cdots\\ell_m)^{B}<\\p$, $B\\ge1$, and every height $t$ (D1), a mode $k$ has $\\sum_j|\\chi_k(\\ell_j)-\\ell_j^{\\,it}|^{2}\\le10m/((B+1)^{2}+1)$ (E13), and a nonconstant mode has the bound times $(\\p-1)/(\\p-1-B^{m})$. The proof uses only that each $\\ell_j^{\\,it}$ has modulus one. Primes $2$ and $3$, Subject $\\F_{1549}$: $B=4$, bound $10/13$; the smallest sum over the modes, the constant mode included, is below $0.0105$ at every height, by the covering argument after Theorem~\\ref{thm:pointwise}. The python check samples the heights $0.5$ to $100$.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:pointwise}\\newline \\pywit{rh}{p20118}{D18}, \\leanwit{FrcMathlib}{p20118}{D18} \\lean{Rh.mode\\_near\\_height}",
+     "source": "Thm.~\\ref{thm:pointwise}\\newline \\pywit{rh}{p20118}{D18}, \\leanwit{FrcMathlib}{p20118}{D18} \\lean{Rh.mode\\_near\\_height, Rh.mode\\_near\\_height\\_nonconst, Rh.power\\_bound}",
      "key": "p20118",
      "name": "heights_near_modes"
     },
     {
      "label": "D19",
-     "predicate": "The value of a mode at one label: on every framed shell, for a label $\\ell\\ge2$ and integers $M\\ge1$ with $\\ell^{M}<\\p$ and $V\\ge1$ with $MV\\ge\\p-1$, every nonzero residue is $\\ell^{k}\\gen^{\\,r}$ with a count $k$ (G1) and $r<V$ (E15): $r$ steps of the drive after the mode's value. For the label $3$ on the Subject $\\F_{1549}$: largest $M=6$, least $V=258$.",
+     "predicate": "The value of a mode at one label: on every framed shell, for a label $\\ell\\ge2$ of order $d$, every nonzero residue is $\\ell^{k}\\gen^{\\,r}$ with a count $k$ (G1) and $r<(\\p-1)/d$, the least such bound (E15): $r$ steps of the drive after the mode's value. For integers $J\\ge1$ with $\\ell^{J}<\\p$ and $V\\ge1$ with $JV\\ge\\p-1$, $r<V$. For the label $3$ on the Subject $\\F_{1549}$: order $258$, bound $6$.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:label}\\newline \\pywit{rh}{p20119}{D19}, \\leanwit{FrcCore}{p20119}{D19} \\lean{FRC.Horizon.label\\_steps}",
+     "source": "Thm.~\\ref{thm:label}\\newline \\pywit{rh}{p20119}{D19}, \\leanwit{FrcCore}{p20119}{D19} \\lean{FRC.Horizon.label\\_steps, FRC.Horizon.label\\_place\\_steps, FRC.Horizon.label\\_place\\_steps\\_count, FRC.Horizon.order\\_dvd\\_cycle, FRC.Horizon.powPlace\\_gcd, FRC.Horizon.order\\_gt\\_exponent}",
      "key": "p20119",
      "name": "steps_after_mode"
     }
@@ -199,7 +207,7 @@
      "label": "E12",
      "predicate": "\\textbf{The shell theorem.} On every shell, for every vector, in $\\Fp$: (i) the dual $\\hat v(k)=\\sum v(x)x^{k}$ inverts exactly, $v(y)=-\\sum\\hat v(k)y^{-k}$, the constant mode the mean term; (ii) the Parseval identity (E13); (iii) every mode is an eigenvector of the drive (E15), each nonconstant one with its zero at $k+1$ (G1); (iv) the parity and (v) the explicit formula along the meridian (E14).",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:hp}\\newline \\pywit{rh}{p20043}{E12}, \\leanwit{FrcCore}{p20043}{E12}, \\leanwit{FrcMathlib}{p20043}{E12} \\lean{Rh.chi\\_inversion, Rh.chi\\_shift, Rh.scale\\_shift, FRC.Rh.shift\\_power\\_character, FRC.Rh.shift\\_trace, FRC.Horizon.mode\\_expansion, FRC.Horizon.inversion\\_res}",
+     "source": "Thm.~\\ref{thm:hp}\\newline \\pywit{rh}{p20043}{E12}, \\leanwit{FrcCore}{p20043}{E12}, \\leanwit{FrcMathlib}{p20043}{E12} \\lean{Rh.chi\\_inversion, Rh.chi\\_shift, Rh.scale\\_shift, FRC.Rh.shift\\_power\\_character, FRC.Rh.shift\\_trace, FRC.Horizon.mode\\_expansion, FRC.Horizon.inversion\\_res, FRC.Horizon.parseval\\_residues, FRC.Horizon.parseval\\_cycle, FRC.Horizon.transform\\_square, FRC.Horizon.explicit\\_formula\\_meridian}",
      "key": "p20043",
      "name": "shell_theorem"
     },
@@ -207,7 +215,7 @@
      "label": "E13",
      "predicate": "The Parseval identity: $\\sum_k\\hat v(k)\\hat v(-k)=-\\sum_x v(x)^{2}$ on every shell, the finite Parseval identity of the cycle with the self-pairing $-1$ instead of the complex norm; in the chart of the cycle the $\\p-1$ complex characters are an orthogonal basis with $\\lVert\\chi_j\\rVert^{2}=\\p-1$ and the same identity becomes $\\sum_j|\\hat v_{\\mathbb C}(j)|^{2}=(\\p-1)\\sum|v|^{2}$.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:hp} (ii), Rem.~\\ref{rem:parseval}\\newline \\pywit{rh}{p20044}{E13}, \\leanwit{FrcCore}{p20044}{E13}, \\leanwit{FrcMathlib}{p20044}{E13} \\lean{FRC.Horizon.parseval\\_cycle, Rh.chi\\_orthogonal, Rh.chi\\_parseval, Rh.chi\\_inversion}",
+     "source": "Thm.~\\ref{thm:hp} (ii), Rem.~\\ref{rem:parseval}\\newline \\pywit{rh}{p20044}{E13}, \\leanwit{FrcCore}{p20044}{E13}, \\leanwit{FrcMathlib}{p20044}{E13} \\lean{FRC.Horizon.parseval\\_cycle, Rh.chi\\_orthogonal, Rh.chi\\_parseval, Rh.chi\\_inversion, FRC.Horizon.parseval\\_residues}",
      "key": "p20044",
      "name": "parseval_identity"
     },
@@ -215,7 +223,7 @@
      "label": "E14",
      "predicate": "The parity and the explicit formula: (iv) $W^{2}=-J$, $F^{2}=J$, $F^{4}=1$; (v) for every vector and every $x\\le\\p-1$, $\\sum_{y\\le x}v(y)=-\\sum_k\\hat v(k)S_k(x)$ with $S_k(x)=\\sum_{y\\le x}y^{-k}$ and $S_0(x)=x$, along the meridian, from the inversion on the residues with the self-pairing $-1$.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:hp} (iv), (v)\\newline \\pywit{rh}{p20092}{E14}, \\leanwit{FrcCore}{p20092}{E14} \\lean{FRC.Horizon.transform\\_square, FRC.Horizon.geom\\_sum\\_unit, FRC.Horizon.inversion\\_res, FRC.Horizon.explicit\\_formula\\_meridian, FRC.Horizon.explicit\\_formula\\_cycle}",
+     "source": "Thm.~\\ref{thm:hp} (iv), (v)\\newline \\pywit{rh}{p20092}{E14}, \\leanwit{FrcCore}{p20092}{E14} \\lean{FRC.Horizon.transform\\_square, FRC.Horizon.geom\\_sum\\_unit, FRC.Horizon.inversion\\_res, FRC.Horizon.explicit\\_formula\\_meridian, FRC.Horizon.explicit\\_formula\\_cycle, FRC.Shell.Frame.F\\_sq, FRC.Shell.Frame.J\\_sq}",
      "key": "p20092",
      "name": "parity_explicit_formula"
     },
@@ -223,7 +231,7 @@
      "label": "E15",
      "predicate": "\\textbf{The drive theorem.} The drive $(Dv)(x)=v(\\gen x)$ permutes the residues and is orthogonal for the pairing of E12 (i); its eigenvectors are the modes $x^{k}$ and their nonzero multiples, eigenvalue $\\gen^{k}$, the spectrum $\\Fx{\\p}$, simple; the modes are isotropic for $k\\ne0,\\pi$; at $x=\\gen^{m}$ the mode $k$ has the value $\\gen^{km}$.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:drive}\\newline \\pywit{rh}{p20094}{E15}, \\leanwit{FrcCore}{p20094}{E15} \\lean{FRC.Rh.shift\\_power\\_character, FRC.Horizon.drive\\_orthogonal, FRC.Horizon.spectrum\\_simple, FRC.Horizon.modes\\_isotropic, FRC.Horizon.mode\\_stride}",
+     "source": "Thm.~\\ref{thm:drive}\\newline \\pywit{rh}{p20094}{E15}, \\leanwit{FrcCore}{p20094}{E15} \\lean{FRC.Rh.shift\\_power\\_character, FRC.Horizon.drive\\_orthogonal, FRC.Horizon.spectrum\\_simple, FRC.Horizon.modes\\_isotropic, FRC.Horizon.mode\\_stride, FRC.Horizon.drive\\_eigen\\_mode, FRC.Horizon.drive\\_sum\\_symmetric, FRC.Horizon.drive\\_not\\_symmetric, FRC.Horizon.drive\\_isometry, FRC.Shell.Frame.eq\\_pow\\_of\\_ne\\_zero}",
      "key": "p20094",
      "name": "drive_theorem"
     }
@@ -235,9 +243,9 @@
    "rows": [
     {
      "label": "F7",
-     "predicate": "\\textbf{The closure.} The zeros of a shell are its residues other than $0$ and $1$, and there are no others (G6). ``All the zeros'' of the Carrier is one complete list, the $\\Omega-2$ residues of its chart other than $0$ and $1$ (A2, A3). No embedded Subject holds it whole (A4): every reading into its $\\p<\\Omega-2$ states identifies two zeros.",
+     "predicate": "\\textbf{The closure.} The zeros of a shell are its residues other than $0$ and $1$, and there are no others (G6). ``All the zeros'' of the Carrier is one complete list, the $\\Omega-2$ residues of its chart other than $0$ and $1$ (A2, A3). No embedded Subject holds it whole (A4): every labelling by its $\\p<\\Omega-2$ states identifies two zeros.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:closure}\\newline \\pywit{rh}{p20079}{F7}, \\leanwit{FrcCore}{p20079}{F7} \\lean{FRC.Horizon.closure, FRC.Horizon.closure\\_lab, FRC.Horizon.zeros\\_fill, FRC.Horizon.zeros\\_not\\_held}",
+     "source": "Thm.~\\ref{thm:closure}\\newline \\pywit{rh}{p20079}{F7}, \\leanwit{FrcCore}{p20079}{F7} \\lean{FRC.Horizon.closure, FRC.Horizon.closure\\_lab, FRC.Horizon.zeros\\_fill, FRC.Horizon.zeros\\_not\\_held, FRC.Horizon.zero\\_injective}",
      "key": "p20079",
      "name": "zeros_closure"
     }
@@ -259,15 +267,15 @@
      "label": "G2",
      "predicate": "The count operator: $N$ multiplies the mode of count $k$ by $k$. A count $k\\ge1$ and its conjugate add to $-1$. For all vectors $\\langle Nv,w\\rangle+\\langle v,Nw\\rangle+\\langle v,w\\rangle=-c_0d_0$, with $c_0$, $d_0$ the constant parts. So the adjoint of $N$ is $-1-N$ on the vectors with no constant part. Rests on B4, G1.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:count}\\newline \\pywit{rh}{p20097}{G2}, \\leanwit{FrcCore}{p20097}{G2} \\lean{FRC.Horizon.count\\_conjugate, FRC.Horizon.count\\_adjoint, FRC.Horizon.count\\_adjoint\\_vector}",
+     "source": "Thm.~\\ref{thm:count}\\newline \\pywit{rh}{p20097}{G2}, \\leanwit{FrcCore}{p20097}{G2} \\lean{FRC.Horizon.count\\_conjugate, FRC.Horizon.count\\_adjoint, FRC.Horizon.count\\_adjoint\\_vector, FRC.Horizon.count\\_is\\_x\\_ddx}",
      "key": "p20097",
      "name": "count_operator"
     },
     {
      "label": "G3",
-     "predicate": "The half is forced: $N+c$ is skew on the nonconstant modes exactly when $2c\\equiv1$. In a run of $\\p-1$ consecutive counts that starts at $m(\\p-1)$ or one above, the condition holds exactly for $c=2^{-1}+m$; in every other run it holds for no $c$. Rests on G2.",
+     "predicate": "The half is forced: $N+c$ is skew on the nonconstant modes exactly when $2c\\equiv1$. In a run of $\\p-1$ consecutive counts that starts at $m(\\p-1)$ or one above, $0\\le m<\\p$, the condition holds exactly for $c=2^{-1}+m$; in every other run it holds for no $c$. Rests on G2.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:half}\\newline \\pywit{rh}{p20098}{G3}, \\leanwit{FrcCore}{p20098}{G3} \\lean{FRC.Horizon.half\\_forced, FRC.Horizon.count\\_run, FRC.Horizon.count\\_run\\_only, FRC.Horizon.run\\_eigenvalue}",
+     "source": "Thm.~\\ref{thm:half}\\newline \\pywit{rh}{p20098}{G3}, \\leanwit{FrcCore}{p20098}{G3} \\lean{FRC.Horizon.half\\_forced, FRC.Horizon.count\\_run, FRC.Horizon.count\\_run\\_only, FRC.Horizon.run\\_eigenvalue, FRC.Horizon.run\\_half\\_exact}",
      "key": "p20098",
      "name": "forced_half"
     },
@@ -283,7 +291,7 @@
      "label": "G5",
      "predicate": "The generator: $H$ and $\\im H=N+2^{-1}$ are skew for the pairing on the vectors with no constant part, $(\\gamma_k+\\gamma_m)\\langle x^{k},x^{m}\\rangle=0$ unless both modes are constant, and the conjugate of a nonconstant mode has the frequency $-\\gamma_k$. Rests on G2, G3, G4.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:generator}\\newline \\pywit{rh}{p20100}{G5}, \\leanwit{FrcCore}{p20100}{G5} \\lean{FRC.Horizon.generator\\_skew, FRC.Horizon.zero\\_conjugate}",
+     "source": "Thm.~\\ref{thm:generator}\\newline \\pywit{rh}{p20100}{G5}, \\leanwit{FrcCore}{p20100}{G5} \\lean{FRC.Horizon.generator\\_skew, FRC.Horizon.zero\\_conjugate, FRC.Horizon.generator\\_skew\\_vector, FRC.Horizon.generator\\_skew\\_vector\\_const, FRC.Horizon.constant\\_frequency\\_no\\_opposite}",
      "key": "p20100",
      "name": "skew_generator"
     },
@@ -291,7 +299,7 @@
      "label": "G6",
      "predicate": "The zeros: the zero of the nonconstant mode $k$ is $2^{-1}+\\im\\gamma_k=k+1$. The zeros of the nonconstant modes are the residues other than $0$ and $1$, one each. The conjugate mode has the zero $1-\\rho_k$, and $\\rho\\mapsto1-\\rho$ is the one affine map besides the identity that keeps the pair of origin and unit. Rests on B4, G1, G4, G5.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:zeros}\\newline \\pywit{rh}{p20101}{G6}, \\leanwit{FrcCore}{p20101}{G6} \\lean{FRC.Horizon.zero\\_count, FRC.Horizon.zeros\\_fill, FRC.Horizon.zero\\_conjugate, FRC.Horizon.origin\\_unit\\_symmetry}",
+     "source": "Thm.~\\ref{thm:zeros}\\newline \\pywit{rh}{p20101}{G6}, \\leanwit{FrcCore}{p20101}{G6} \\lean{FRC.Horizon.zero\\_count, FRC.Horizon.zeros\\_fill, FRC.Horizon.zero\\_conjugate, FRC.Horizon.origin\\_unit\\_symmetry, FRC.Horizon.zero\\_injective}",
      "key": "p20101",
      "name": "zeros_critical_line"
     },
@@ -299,7 +307,7 @@
      "label": "G7",
      "predicate": "The centre: the mode of count $\\pi$ is its own conjugate. Its zero is $2^{-1}=2\\kp+1=-\\pi$, the one fixed point of $\\rho\\mapsto1-\\rho$. Its frequency is $0$, alone among the modes. For a conjugate pair $\\rho(1-\\rho)=2^{-2}+\\gamma^{2}=-k(k+1)$. Rests on G6.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:centre}\\newline \\pywit{rh}{p20102}{G7}, \\leanwit{FrcCore}{p20102}{G7} \\lean{FRC.Horizon.centre\\_mode, FRC.Horizon.pair\\_invariant, FRC.Rh.half\\_inverse, FRC.Horizon.half\\_unique, FRC.Horizon.origin\\_unit\\_symmetry}",
+     "source": "Thm.~\\ref{thm:centre}\\newline \\pywit{rh}{p20102}{G7}, \\leanwit{FrcCore}{p20102}{G7} \\lean{FRC.Horizon.centre\\_mode, FRC.Horizon.pair\\_invariant, FRC.Rh.half\\_inverse, FRC.Horizon.half\\_unique, FRC.Horizon.origin\\_unit\\_symmetry, FRC.Horizon.self\\_conjugate\\_centre}",
      "key": "p20102",
      "name": "centre_of_zeros"
     },
@@ -321,15 +329,15 @@
     },
     {
      "label": "G10",
-     "predicate": "The cardinal domains: a mode takes all its values in $\\{1,\\im,-1,-\\im\\}$ exactly when its count is $0$, $\\kp$, $2\\kp$ or $3\\kp$. These modes stand at $1$, $3\\cdot4^{-1}$, $2^{-1}$ and $4^{-1}$. So the energy latitude $L_{\\kp+1}$ is the time latitude $L_1$ one quarter-turn of the count on. Rests on G1.",
+     "predicate": "The cardinal domains: a mode takes all its values in $\\{1,\\im,-1,-\\im\\}$ exactly when its count is $0$, $\\kp$, $2\\kp$ or $3\\kp$. These modes stand at $1$, $3\\cdot4^{-1}$, $2^{-1}$ and $4^{-1}$. So the energy latitude $L_{\\kp+1}$, the drawing of the energy domain in the frame of $\\gen$, is the time latitude $L_1$ one quarter-turn of the count on. $\\p$ is not divisible by $4$, and $4(\\kp+1)=\\p+3$, $2(2\\kp+1)=\\p+1$, $4(3\\kp+1)=3\\p+1$; for $\\kp\\ge2$ the zero $\\kp+1$ lies beyond the horizon. Rests on G1.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:cardinal}\\newline \\pywit{rh}{p20105}{G10}, \\leanwit{FrcCore}{p20105}{G10} \\lean{FRC.Horizon.cardinal\\_modes, FRC.Horizon.cardinal\\_zeros}",
+     "source": "Thm.~\\ref{thm:cardinal}\\newline \\pywit{rh}{p20105}{G10}, \\leanwit{FrcCore}{p20105}{G10} \\lean{FRC.Horizon.cardinal\\_modes, FRC.Horizon.cardinal\\_zeros, FRC.Horizon.equator\\_offsets, FRC.Horizon.energy\\_base\\_beyond\\_horizon}",
      "key": "p20105",
      "name": "cardinal_domains"
     },
     {
      "label": "G11",
-     "predicate": "The registered domain: a domain of a shell is registered between Subject and Carrier when it is defined from the origin and the unit alone. The positions on the prime meridian and the counts with their zeros are registered. The scales and the phases need the drive and are the Subject's own.",
+     "predicate": "The registered domain: a domain of a shell is registered between Subject and Carrier when it is defined from the origin and the unit alone, tested by the values it assigns to every vector at the indices that define it: the values are the same in every frame of the shell. On the prime meridian the Subject registers the labels of its window, exactly; a residue beyond its horizon is a framed transcendental of the Subject. The prime meridian, with the positions as its labels, and the energy domain, with the counts and their zeros as its labels, are registered. The scales and the phases need the drive and are the Subject's own.",
      "tag": "D",
      "source": "Def.~\\ref{def:registered}",
      "key": "p20106",
@@ -339,7 +347,7 @@
      "label": "G12",
      "predicate": "The Carrier's chart, with $\\Omega$, $\\dS$, $G=2\\dS$ for $\\p$, $\\kp$, $\\pi$: the conjugate of a count $1\\le k\\le\\Omega-2$ is $\\Omega-1-k$, the centre of the zeros is $2^{-1}=2\\dS+1=-G$, and the counts $0$, $\\dS$, $2\\dS$, $3\\dS$ stand at $1$, $3\\cdot4^{-1}$, $2^{-1}$, $4^{-1}$. A Subject's nonconstant mode has the same count and zero there. Rests on G2, G6, G10, G11.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:carrier}\\newline \\pywit{rh}{p20107}{G12}, \\leanwit{FrcCore}{p20107}{G12} \\lean{FRC.Horizon.carrier\\_centre, FRC.Horizon.cardinal\\_zeros, FRC.Horizon.count\\_conjugate, FRC.Horizon.zero\\_shared}",
+     "source": "Thm.~\\ref{thm:carrier}\\newline \\pywit{rh}{p20107}{G12}, \\leanwit{FrcCore}{p20107}{G12} \\lean{FRC.Horizon.carrier\\_centre, FRC.Horizon.cardinal\\_zeros, FRC.Horizon.count\\_conjugate, FRC.Horizon.zero\\_shared, FRC.Horizon.zero\\_reflection, FRC.Horizon.origin\\_unit\\_symmetry, FRC.Shell.Prime.exists\\_primitive}",
      "key": "p20107",
      "name": "carrier_chart"
     },
@@ -347,7 +355,7 @@
      "label": "G13",
      "predicate": "The critical circle $\\mathcal C$, the points $(a,m)$ of the orbital sphere with $a\\,(\\gen^{m}+\\gen^{-m})=1$: a point and its mirror represent a zero and its conjugate exactly there, with $a^{2}=\\rho(1-\\rho)$. $\\mathcal C$ has one point at each phase $m<\\pi$ but $\\kp$, and the centre alone on the prime meridian. Its half-turn, the points with $a\\,(\\gen^{m}+\\gen^{-m})=-1$, represents the counts, disjoint from it.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:circle}\\newline \\pywit{rh}{p20111}{G13}, \\leanwit{FrcCore}{p20111}{G13} \\lean{FRC.Horizon.circle\\_pair, FRC.Horizon.circle\\_frequency, FRC.Horizon.circle\\_meridians, FRC.Horizon.circle\\_point, FRC.Horizon.circle\\_count, FRC.Horizon.circle\\_counts, FRC.Horizon.circle\\_phase, FRC.Horizon.circle\\_parallels}",
+     "source": "Thm.~\\ref{thm:circle}\\newline \\pywit{rh}{p20111}{G13}, \\leanwit{FrcCore}{p20111}{G13} \\lean{FRC.Horizon.circle\\_pair, FRC.Horizon.circle\\_frequency, FRC.Horizon.circle\\_meridians, FRC.Horizon.circle\\_point, FRC.Horizon.circle\\_count, FRC.Horizon.circle\\_counts, FRC.Horizon.circle\\_phase, FRC.Horizon.circle\\_parallels, FRC.Horizon.circle\\_point\\_count, FRC.Horizon.circle\\_order\\_four, FRC.Horizon.circle\\_quarter\\_closes}",
      "key": "p20111",
      "name": "critical_circle"
     },
@@ -363,13 +371,13 @@
      "label": "G15",
      "predicate": "The Hilbert--P\\'olya operator: on every framed shell let $[v,w]=\\sum_{x\\ne0}v(x)\\,w(x^{-1})$. The modes are orthogonal for it, $[x^{k},x^{m}]=-1$ for $k=m$ and $0$ otherwise. So $\\gamma_k[x^{k},x^{m}]=\\gamma_m[x^{k},x^{m}]$ for every two modes, and the generator is self-adjoint for it on every vector, with the frequencies as its spectrum. Rests on B4, E12, G4.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:generator} (iii)\\newline \\pywit{rh}{p20120}{G15}, \\leanwit{FrcCore}{p20120}{G15} \\lean{FRC.Horizon.gram\\_conj\\_self, FRC.Horizon.gram\\_conj\\_ne, FRC.Horizon.generator\\_selfadjoint}",
+     "source": "Thm.~\\ref{thm:generator} (iii)\\newline \\pywit{rh}{p20120}{G15}, \\leanwit{FrcCore}{p20120}{G15} \\lean{FRC.Horizon.gram\\_conj\\_self, FRC.Horizon.gram\\_conj\\_ne, FRC.Horizon.generator\\_selfadjoint, FRC.Horizon.generator\\_selfadjoint\\_vector, FRC.Horizon.eigen\\_selfadjoint\\_vector, FRC.Horizon.generator\\_spectrum}",
      "key": "p20120",
      "name": "hilbert_polya_operator"
     },
     {
      "label": "G16",
-     "predicate": "The observed label and value: the Subject observes the labels of its window. At a label $n$ of the window it observes the value of a mode that is $\\pm n^{j}$ or $\\pm n^{-j}$ with $j\\ge0$ and $n^{j}<\\p$, a power that neither frame reduces.",
+     "predicate": "The observed label and value: the Subject observes the labels of its window. At a label $n$ of the window it observes the value of a mode that is $\\pm n^{j}$ or $\\pm n^{-j}$ with $j\\ge0$ and $n^{j}<\\p$, the integer power being the same label on the Carrier's chart, and each frame taking the sign and the inverse in its own field.",
      "tag": "D",
      "source": "Def.~\\ref{def:observed}",
      "key": "p20121",
@@ -377,17 +385,17 @@
     },
     {
      "label": "G17",
-     "predicate": "The modes on the window: every nonzero residue is $\\pm ab^{-1}$ for two labels of the window. The values at the primes of the window fix a mode. They are all $\\pm1$ exactly for the counts $0$ and $\\pi$, and $\\pm n^{j}$ exactly for the counts $j$ and $\\pi+j$. Rests on B2, G7, G9, G10, G16.",
+     "predicate": "The modes on the window: every nonzero residue is $\\pm ab^{-1}$ for two labels of the window. The values at the primes of the window fix a mode. They are all $\\pm1$ exactly for the counts $0$ and $\\pi$, and $\\pm n^{j}$ exactly for the counts $j$ and $\\pi+j$. Two modes have the same observed values exactly when they are observed at the same labels and their counts agree modulo the order of every such label. A mode and its conjugate have them exactly when every observed value is $\\pm1$. The two cardinal modes differ exactly when a label $n$ of the window has $n^{\\pi}=-1$ and a power of $n$ below $\\p$ is a root of $-1$. Rests on B2, G7, G9, G10, G16.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:window}\\newline \\pywit{rh}{p20122}{G17}, \\leanwit{FrcCore}{p20122}{G17} \\lean{FRC.Horizon.thue\\_ne\\_zero, FRC.Horizon.mode\\_fixed, FRC.Horizon.mode\\_sign, FRC.Horizon.mode\\_signed\\_power}",
+     "source": "Thm.~\\ref{thm:window}\\newline \\pywit{rh}{p20122}{G17}, \\leanwit{FrcCore}{p20122}{G17} \\lean{FRC.Horizon.thue\\_ne\\_zero, FRC.Horizon.mode\\_fixed, FRC.Horizon.mode\\_sign, FRC.Horizon.mode\\_signed\\_power, FRC.Horizon.conjugate\\_values\\_agree, FRC.Horizon.cardinal\\_pair\\_values, FRC.Horizon.cardinal\\_pair\\_distinct, FRC.Horizon.observed\\_values\\_agree, FRC.Horizon.observed\\_conjugate, FRC.Horizon.same\\_observed\\_iff, FRC.Horizon.same\\_observed\\_mod, FRC.Horizon.pow\\_eq\\_one\\_iff\\_mod, FRC.Horizon.conjugate\\_same\\_iff, FRC.Horizon.cardinal\\_observed\\_iff, FRC.Horizon.cardinal\\_same\\_iff, FRC.Horizon.cardinal\\_differ\\_iff, FRC.Horizon.cardinal\\_at\\_primes, FRC.Horizon.window\\_zero\\_energy, FRC.Horizon.observed\\_pow, FRC.Horizon.observed\\_inv, FRC.Horizon.observed\\_neg}",
      "key": "p20122",
      "name": "modes_on_the_window"
     },
     {
      "label": "G18",
-     "predicate": "The primes and the modes: products of primes of the window below $\\p$ with different exponents are different residues, so every relation $\\prod\\ell_i^{e_i}=1$ has wrapped. The primes are the one generating set of labels with this property. Residues $X_i$ are a mode's values at the primes exactly when they satisfy the relations. Rests on B2, G17.",
+     "predicate": "The primes and the modes: products of primes of the window below $\\p$ with different exponents are different residues, so every relation $\\prod\\ell_i^{e_i}=1$ has wrapped. The primes are the one set of labels of the window that generates the window by integer products and has this property. Residues $X_i$ are a mode's values at the primes exactly when they satisfy the relations. Rests on B2, G17.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:coordinates}\\newline \\pywit{rh}{p20123}{G18}, \\leanwit{FrcCore}{p20123}{G18} \\lean{FRC.Horizon.prime\\_products\\_distinct, FRC.Horizon.relation\\_wrapped, FRC.Horizon.primes\\_unique\\_generators, FRC.Horizon.mode\\_iff\\_relations}",
+     "source": "Thm.~\\ref{thm:coordinates}\\newline \\pywit{rh}{p20123}{G18}, \\leanwit{FrcCore}{p20123}{G18} \\lean{FRC.Horizon.prime\\_products\\_distinct, FRC.Horizon.relation\\_wrapped, FRC.Horizon.primes\\_unique\\_generators, FRC.Horizon.mode\\_iff\\_relations, FRC.Horizon.mode\\_iff\\_relations\\_one, FRC.Horizon.prodList\\_pow, FRC.Horizon.ofNat\\_listProd, FRC.Horizon.exists\\_prime\\_list}",
      "key": "p20123",
      "name": "primes_and_modes"
     },
@@ -395,7 +403,7 @@
      "label": "G19",
      "predicate": "The two squares: the cardinality is $\\p=a^{2}+b^{2}$ for two labels $a$, $b$ of the window, in one way up to their order, and the square roots of $-1$ on the shell are $\\pm a\\,b^{-1}$. Rests on G17.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:squares}\\newline \\pywit{rh}{p20125}{G19}, \\leanwit{FrcCore}{p20125}{G19} \\lean{FRC.Horizon.two\\_squares, FRC.Horizon.two\\_squares\\_unique}",
+     "source": "Thm.~\\ref{thm:squares}\\newline \\pywit{rh}{p20125}{G19}, \\leanwit{FrcCore}{p20125}{G19} \\lean{FRC.Horizon.two\\_squares, FRC.Horizon.two\\_squares\\_unique, FRC.Horizon.roots\\_neg\\_one}",
      "key": "p20125",
      "name": "two_squares"
     },
@@ -403,9 +411,33 @@
      "label": "G20",
      "predicate": "The reflected pairing $R(k,m)=\\sum_{x\\ne0,1}x^{k}(1-x)^{m}$ of two nonconstant modes is $0$ when $k+m<\\p-1$ and $-(-1)^{k}\\binom{m}{\\p-1-k}\\ne0$ otherwise. A mode and its conjugate have $-(-1)^{k}$. For $k+m\\ne\\p-1$ exactly one of $R(k,m)$ and the pairing of the conjugates is $0$. Rests on B4.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:pairing}\\newline \\pywit{rh}{p20126}{G20}, \\leanwit{FrcCore}{p20126}{G20} \\lean{FRC.Horizon.reflected\\_value, FRC.Horizon.reflected\\_zero, FRC.Horizon.reflected\\_ne\\_zero, FRC.Horizon.reflected\\_conjugate, FRC.Horizon.reflected\\_exclusive}",
+     "source": "Thm.~\\ref{thm:pairing}\\newline \\pywit{rh}{p20126}{G20}, \\leanwit{FrcCore}{p20126}{G20} \\lean{FRC.Horizon.reflected\\_value, FRC.Horizon.reflected\\_zero, FRC.Horizon.reflected\\_ne\\_zero, FRC.Horizon.reflected\\_conjugate, FRC.Horizon.reflected\\_exclusive, FRC.Horizon.sum\\_pairing\\_expand, FRC.Horizon.reflected\\_symm, FRC.Horizon.reflected\\_zero\\_iff}",
      "key": "p20126",
      "name": "reflected_pairing"
+    },
+    {
+     "label": "G21",
+     "predicate": "The zero from the values: $R(k,\\p-2)=k$ for a nonconstant mode of count $k$, so $\\rho_k=1+\\sum_{x\\ne0,1}x^{k}/(1-x)$. The sums of a mode and of its conjugate add to $-1$. With $D_a$ the dilation by $a$, $\\sum_{a\\ne0,1}(1-a)^{-1}D_a$ is the count operator on the vectors with no constant part. Rests on B4, G20.",
+     "tag": "T",
+     "source": "Cor.~\\ref{cor:values}\\newline \\pywit{rh}{p20127}{G21}, \\leanwit{FrcCore}{p20127}{G21} \\lean{FRC.Horizon.zero\\_from\\_values, FRC.Horizon.zero\\_from\\_values\\_conjugate, FRC.Horizon.dilation\\_sum\\_mode, FRC.Horizon.dilation\\_sum\\_vector, FRC.Horizon.dilation\\_sum\\_constant, FRC.Horizon.dilation\\_sum\\_all}",
+     "key": "p20127",
+     "name": "zero_from_values"
+    },
+    {
+     "label": "G22",
+     "predicate": "The registered domains: two frames of one shell assign every vector the same values on the prime meridian and on the energy domain, and two distinct primitive roots assign different values on the time domain. The quarter-turns of two frames are equal or opposite, the primitive root $\\gen^{-1}$ has the opposite one, and opposite ones assign different values on the momentum meridian. $\\im\\gamma_k=k+2^{-1}$ and the zero $2^{-1}+\\im\\gamma_k$ are the same in every frame of the shell, and $\\gamma_k$ changes sign with the quarter-turn for every mode but the centre mode. If every zero is $a+\\im\\gamma^{c}_k$ with $\\gamma^{c}_k=-\\im(k+c)$ and the conjugate mode has the frequency $-\\gamma^{c}_k$, then $a=c=2^{-1}$. The centre lies beyond the horizon, $\\q<2\\kp+1$. All the frames of the shell assign every vector the same value at a place of the time domain exactly at the places $0$ and $\\pi$, and two frames with opposite quarter-turns differ at every position of the momentum meridian but the origin. A point of the orbital sphere stands for the same residue in every frame exactly when it lies on the prime meridian. Rests on B4, E12, G1, G3, G4, G6, G7, G11.",
+     "tag": "T",
+     "source": "Thm.~\\ref{thm:registered}\\newline \\pywit{rh}{p20128}{G22}, \\leanwit{FrcCore}{p20128}{G22} \\lean{FRC.Horizon.energy\\_reading\\_registered, FRC.Horizon.time\\_reading\\_differs, FRC.Horizon.quarter\\_turn\\_pm, FRC.Horizon.quarter\\_turn\\_inverse, FRC.Horizon.quarter\\_turns\\_distinct, FRC.Horizon.momentum\\_reading\\_differs, FRC.Horizon.frequency\\_flip, FRC.Horizon.zero\\_registered, FRC.Horizon.centre\\_forced, FRC.Horizon.centre\\_beyond\\_horizon, FRC.Horizon.time\\_place\\_fixed, FRC.Horizon.momentum\\_place\\_fixed, FRC.Horizon.sphere\\_point\\_fixed, FRC.Horizon.inverse\\_frame, FRC.Horizon.time\\_place\\_all\\_frames, FRC.Horizon.sphere\\_point\\_all\\_frames, FRC.Horizon.momentum\\_place\\_iff, FRC.Horizon.zero\\_hypothesis\\_centre, FRC.Horizon.zero\\_conjugate, FRC.Horizon.drive\\_power\\_permutes, FRC.Horizon.meridians\\_meet\\_origin}",
+     "key": "p20128",
+     "name": "registered_domains"
+    },
+    {
+     "label": "G23",
+     "predicate": "What the observed values determine: the counts with one set of observed values agree modulo the orders of its labels. The labels $2,\\dots,\\q$ generate the cycle, $L_W=\\p-1$, so a mode with an observed value at every label of the window is determined. The modes with no observed value at a label $n>1$ come in conjugate pairs, with counts more than $M$ from $0$, $\\pi$ and $\\p-1$, where $M$ is the largest integer with $2^{M}<\\p$. Below $\\pi$ their counts are symmetric under $k\\mapsto\\pi-k$. If such modes exist, with $k_0$ the least count, the errors (Theorem~\\ref{thm:determine}) of their zero label and their energy are $\\pi-k_0\\le2\\kp-1-M$ and $\\kp-k_0\\le\\kp-1-M$, both with equality exactly when $k_0=M+1$. When $2$ is a primitive root the observed values determine each mode within $M$ of $0$, $\\pi$ or $\\p-1$. Rests on G1, G8, G9, G16, G17.",
+     "tag": "T",
+     "source": "Thm.~\\ref{thm:determine}\\newline \\pywit{rh}{p20130}{G23}, \\leanwit{FrcCore}{p20130}{G23} \\lean{FRC.Horizon.same\\_observed\\_iff, FRC.Horizon.class\\_agree\\_period, FRC.Horizon.class\\_error, FRC.Horizon.class\\_single, FRC.Horizon.class\\_energy\\_error, FRC.Horizon.window\\_lcm\\_cycle, FRC.Horizon.class\\_window\\_single, FRC.Horizon.error\\_closed\\_form, FRC.Horizon.observed\\_centre, FRC.Horizon.observed\\_two\\_near, FRC.Horizon.unobserved\\_confined, FRC.Horizon.unobserved\\_conjugate, FRC.Horizon.unobserved\\_zero\\_error, FRC.Horizon.unobserved\\_energy\\_error, FRC.Horizon.unobserved\\_reflect, FRC.Horizon.unobserved\\_energy\\_exact, FRC.Horizon.primitive\\_two\\_near\\_determined, FRC.Horizon.near\\_energy\\_zero, FRC.Horizon.energy\\_error\\_le\\_count\\_error}",
+     "key": "p20130",
+     "name": "observed_values_determine"
     }
    ]
   },
@@ -425,15 +457,15 @@
      "label": "X2",
      "predicate": "The pole and the functional equation: the constant mode stands at $1$ and is no zero, the shell's form of the pole at $1$. The symmetry $s\\mapsto1-s$ is the exchange of a mode with its conjugate, the symmetry of origin and unit. Rests on B4, G6; compared with A6.",
      "tag": "T",
-     "source": "Prop.~\\ref{prop:xpole}\\newline \\pywit{rh}{p20109}{X2}, \\leanwit{FrcCore}{p20109}{X2} \\lean{FRC.Rh.zero\\_slot, FRC.Horizon.zero\\_conjugate, FRC.Horizon.origin\\_unit\\_symmetry}",
+     "source": "Prop.~\\ref{prop:xpole}\\newline \\pywit{rh}{p20109}{X2}, \\leanwit{FrcCore}{p20109}{X2} \\lean{FRC.Rh.zero\\_slot, FRC.Horizon.zero\\_conjugate, FRC.Horizon.origin\\_unit\\_symmetry, FRC.Horizon.zeros\\_fill}",
      "key": "p20109",
      "name": "pole_and_functional_equation"
     },
     {
      "label": "X3",
-     "predicate": "The $\\half$ of the dilation generator: the shift that makes the count operator skew on the nonconstant modes is forced, $2c\\equiv1$, and the generator is $H=-\\im\\,(N+2^{-1})$. In the continuum chart it takes the form $-i(x\\partial_x+\\half)$. Rests on G3, G5; compared with A6.",
+     "predicate": "The $\\half$ of the dilation generator: the shift that makes the count operator skew on the nonconstant modes is forced, $2c\\equiv1$, and the generator is $H=-\\im\\,(N+2^{-1})$. In the continuum chart it takes the form $-i(x\\partial_x+\\half)$ [chart]. Rests on G3, G5; compared with A6.",
      "tag": "T",
-     "source": "Prop.~\\ref{prop:xgenerator}\\newline \\pywit{rh}{p20110}{X3}, \\leanwit{FrcCore}{p20110}{X3} \\lean{FRC.Horizon.half\\_forced, FRC.Horizon.generator\\_skew}",
+     "source": "Prop.~\\ref{prop:xgenerator}\\newline \\pywit{rh}{p20110}{X3}, \\leanwit{FrcCore}{p20110}{X3}, \\leanwit{FrcMathlib}{p20110}{X3} \\lean{FRC.Horizon.half\\_forced, FRC.Horizon.generator\\_skew, Rh.chart\\_generator\\_eigen}",
      "key": "p20110",
      "name": "half_of_dilation_generator"
     }
@@ -454,7 +486,7 @@
   {
    "tag": "T",
    "name": "Theorem",
-   "text": "Derived within the framework from the rows it cites, with a python check and a Lean proof of the general statement: in the core, without axioms, or on Mathlib for the four chart rows D14, D15, D17 and D18."
+   "text": "Derived within the framework from the rows it cites, with a python check and a Lean proof of its general statement: in the core, without axioms, or on Mathlib for the four chart rows D14, D15, D17 and D18 and the chart clause of X3."
   }
  ],
  "master": {
@@ -475,7 +507,7 @@
   ]
  },
  "lean": {
-  "A2": [
+  "A4": [
    {
     "name": "FRC.Foundation.registered_finite",
     "module": "FrcCore/Theme/Foundation",
@@ -483,7 +515,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:A2, A2 — the registered Universe is finite: whatever the totality `U`, what a reading of capacity `R` registers of it embeds in the shell of `R` members. No finiteness of `U` is assumed; the bound is the reading's, a record being finite (29:C1)."
+    "doc": "20:A2, 20:A4, A2 — the registered Universe is finite: whatever the totality `U`, what a reading of capacity `R` registers of it embeds in the shell of `R` members. No finiteness of `U` is assumed; the bound is the reading's, a record being finite (29:C1)."
    },
    {
     "name": "FRC.Foundation.no_unlimited_supply",
@@ -492,39 +524,8 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:A2, A2 — no reading registers an unlimited supply: among any `R + 1` members of the totality, a reading of capacity `R` gives two the same residue, found by search (the pigeonhole `FRC.Logic.no_mirror`, 5:C2; the idleness of the unbounded supply, 29:C2)."
+    "doc": "20:A2, 20:A4, A2 — no reading registers an unlimited supply: among any `R + 1` members of the totality, a reading of capacity `R` gives two the same residue, found by search (the pigeonhole `FRC.Logic.no_mirror`, 5:C2; the idleness of the unbounded supply, 29:C2)."
    },
-   {
-    "name": "FRC.Foundation.agent_bound",
-    "module": "FrcCore/Theme/Foundation",
-    "line": 217,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "20:A2, A2 — the agent's bound, the row's instance at capacity `R = records s K` (29:C1): a shell read whole — injectively — into the records of an agent of capacity `K` over `s ≥ 2` symbols has at most `records s K` members, fewer than `s^(K+1)` (`complete_needs_whole` at `o = records s K`, `records_lt`; 5:C2). The row's finitude clauses are `registered_finite` and `no_unlimited_supply` above; the structural cardinality Ω is A7's, consumed."
-   }
-  ],
-  "A3": [
-   {
-    "name": "FRC.Foundation.registration_onto",
-    "module": "FrcCore/Theme/Foundation",
-    "line": 201,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "20:A3, A3 — whatever exists is registered within: the registration of any totality is onto its registered Universe (the definition of `Registered` read back: every residue has a member). The row's \"no outside, no host\" is A8's and A1's, consumed by reference, not this theorem's: the conjunct holds on a shell read inside a larger host."
-   },
-   {
-    "name": "FRC.Foundation.mutual_registration_count",
-    "module": "FrcCore/Theme/Foundation",
-    "line": 225,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "20:A3, A3 — two totalities each registered whole within the other have one count: injections both ways between shells force `m = n` (the pigeonhole `FRC.Logic.no_mirror`, 5:C2, both ways). With A6, one count is one Carrier. Silent on a host: a shell with more points registers a shell with fewer."
-   }
-  ],
-  "A4": [
    {
     "name": "FRC.Foundation.observer_part",
     "module": "FrcCore/Theme/Foundation",
@@ -553,11 +554,31 @@
     "doc": "20:A4, A4 (Observation, third clause) — the Carrier is a translation torsor (A6): exactly one translation carries each member to each. The origin is frame data: the shell's `0` is the chart's, and the translation carrying `0` to `x` makes `x` an origin as good; the affine frames are a torsor under the frame group (1:C2, `simply_transitive`)."
    }
   ],
+  "A14": [
+   {
+    "name": "FRC.Foundation.registration_onto",
+    "module": "FrcCore/Theme/Foundation",
+    "line": 201,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:A3, 20:A14, A3 — whatever exists is registered within: the registration of any totality is onto its registered Universe (the definition of `Registered` read back: every residue has a member). The row's \"no outside, no host\" is A8's and A1's, consumed by reference, not this theorem's: the conjunct holds on a shell read inside a larger host."
+   },
+   {
+    "name": "FRC.Foundation.mutual_registration_count",
+    "module": "FrcCore/Theme/Foundation",
+    "line": 225,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:A3, 20:A14, A3 — two totalities each registered whole within the other have one count: injections both ways between shells force `m = n` (the pigeonhole `FRC.Logic.no_mirror`, 5:C2, both ways). With A6, one count is one Carrier. Silent on a host: a shell with more points registers a shell with fewer."
+   }
+  ],
   "B1": [
    {
     "name": "FRC.Rh.lab_pair",
     "module": "FrcMathlib/Rh",
-    "line": 337,
+    "line": 365,
     "axioms": [
      "Quot.sound",
      "propext"
@@ -569,7 +590,7 @@
    {
     "name": "FRC.Rh.no_cycle_projection",
     "module": "FrcMathlib/Rh",
-    "line": 342,
+    "line": 370,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -593,7 +614,7 @@
    {
     "name": "FRC.Rh.window_readback",
     "module": "FrcMathlib/Rh",
-    "line": 317,
+    "line": 345,
     "axioms": [
      "Quot.sound",
      "propext"
@@ -605,7 +626,7 @@
    {
     "name": "FRC.Rh.prime_iff_window_irreducible",
     "module": "FrcMathlib/Rh",
-    "line": 323,
+    "line": 351,
     "axioms": [
      "Quot.sound",
      "propext"
@@ -646,7 +667,7 @@
    {
     "name": "FRC.Rh.zero_slot",
     "module": "FrcMathlib/Rh",
-    "line": 36,
+    "line": 37,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -664,13 +685,31 @@
     "tier": 0,
     "ok": true,
     "doc": "20:B4, 20:X2 — the zero-slot (20-rh's name; the theorem is `FRC.Horizon.zero_slot`, LM26)."
+   },
+   {
+    "name": "FRC.Horizon.zero_slot_multiple",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 28,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:B4 — the zero slot at every multiple of `p − 1`: `Z_p(m(p − 1)) = Σ_{x≠0} x^(m(p−1)) = −1` for `m < p`, the count `0` included."
+   },
+   {
+    "name": "FRC.Shell.Prime.exists_primitive",
+    "module": "FrcCore/Theme/Drive",
+    "line": 256,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:B4, 20:G12 — a primitive root: `g^{p−1} = 1` and no positive power below `p − 1` is `1`."
    }
   ],
   "B10": [
    {
     "name": "FRC.Rh.subject_constants",
     "module": "FrcMathlib/Rh",
-    "line": 73,
+    "line": 74,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -683,7 +722,7 @@
    {
     "name": "FRC.Rh.constants13",
     "module": "FrcMathlib/Rh",
-    "line": 80,
+    "line": 81,
     "axioms": [
      "Quot.sound",
      "propext"
@@ -724,7 +763,7 @@
    {
     "name": "FRC.Rh.mean_free",
     "module": "FrcMathlib/Rh",
-    "line": 239,
+    "line": 240,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -737,7 +776,7 @@
    {
     "name": "FRC.Rh.spectrum_even",
     "module": "FrcMathlib/Rh",
-    "line": 244,
+    "line": 245,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -752,7 +791,7 @@
    {
     "name": "FRC.Rh.mode_norm",
     "module": "FrcMathlib/Rh",
-    "line": 249,
+    "line": 250,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -765,7 +804,7 @@
    {
     "name": "FRC.Rh.spectrum_le",
     "module": "FrcMathlib/Rh",
-    "line": 254,
+    "line": 255,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -780,7 +819,7 @@
    {
     "name": "FRC.Rh.step_bound",
     "module": "FrcMathlib/Rh",
-    "line": 259,
+    "line": 260,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -793,7 +832,7 @@
    {
     "name": "FRC.Rh.count_bound",
     "module": "FrcMathlib/Rh",
-    "line": 264,
+    "line": 265,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -808,7 +847,7 @@
    {
     "name": "FRC.Rh.mode_near_height",
     "module": "FrcMathlib/Rh",
-    "line": 271,
+    "line": 272,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -817,6 +856,32 @@
     "tier": 2,
     "ok": true,
     "doc": "20:D18 — 20-rh's name; the theorem is `FRC.Chart.Heights.mode_near_height` (23 November 2026)."
+   },
+   {
+    "name": "FRC.Rh.mode_near_height_nonconst",
+    "module": "FrcMathlib/Rh",
+    "line": 283,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "tier": 2,
+    "ok": true,
+    "doc": "20:D18 (second bound) [chart] — 20-rh's name; the theorem is `FRC.Chart.Heights.mode_near_height_nonconst` (19 December 2026)."
+   },
+   {
+    "name": "FRC.Rh.power_bound",
+    "module": "FrcMathlib/Rh",
+    "line": 294,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "tier": 2,
+    "ok": true,
+    "doc": "20:D18 — 20-rh's name; the theorem is `FRC.Chart.Heights.power_bound` (19 December 2026)."
    }
   ],
   "D19": [
@@ -828,13 +893,58 @@
     "tier": 0,
     "ok": true,
     "doc": "20:D19 — the value of a mode at one label. Let `ℓ ≥ 2` be a label with `ℓ^N < p`, and let `p − 1 ≤ N · W`. Then every nonzero residue is `ℓ^k · g^r` with a count `k < p − 1` and `r < W`: the mode of count `k` has the value `ℓ^k` at the label `ℓ`, and the residue is `r` steps of the drive after that value."
+   },
+   {
+    "name": "FRC.Horizon.label_place_steps",
+    "module": "FrcCore/Theme/Determine",
+    "line": 84,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:D19 (i) — the value of a mode at one label. Let `ℓ` be a nonzero residue of order `d`, and `d·f = p − 1`. Then `g^f` is a power of `ℓ`; every nonzero residue `y` is `ℓ^k·g^r` with `r < f`; and the residue `g^(f − 1)` needs `r = f − 1`, so no smaller bound holds for every `y`. The proof runs the Euclidean algorithm on the place `c` of `ℓ = g^c` and on `p − 1`: their gcd `gcd(c, p − 1)` is a place of a power of `ℓ`, `ℓ^((p − 1)/gcd(c, p − 1)) = 1` gives `gcd(c, p − 1) ≤ f`, and no place `0 < m < f` gives a power of `ℓ`."
+   },
+   {
+    "name": "FRC.Horizon.label_place_steps_count",
+    "module": "FrcCore/Theme/Determine",
+    "line": 312,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:D19 (i) — the count in the step form is a count: every nonzero residue is `ℓ^k·g^r` with `k < p − 1` and `r < f`."
+   },
+   {
+    "name": "FRC.Horizon.order_dvd_cycle",
+    "module": "FrcCore/Theme/Determine",
+    "line": 67,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:D19 (i) — a label of order `d` divides the cycle: `d·f = p − 1` for an integer `f`."
+   },
+   {
+    "name": "FRC.Horizon.powPlace_gcd",
+    "module": "FrcCore/Theme/Determine",
+    "line": 50,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:D19 (i) — the Euclidean algorithm on the places of the powers of `ℓ`: from two such places `a` and `b` it gives a place that divides both, their gcd."
+   },
+   {
+    "name": "FRC.Horizon.order_gt_exponent",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 146,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:D19 (ii) — the order of a label exceeds the exponents of its powers below `p`: if `ℓ ≥ 2`, `ℓ^J < p` and `ℓ` has order `d`, then `J < d`."
    }
   ],
   "E12": [
    {
     "name": "FRC.Rh.chi_inversion",
     "module": "FrcMathlib/Rh",
-    "line": 216,
+    "line": 217,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -847,7 +957,7 @@
    {
     "name": "FRC.Rh.chi_shift",
     "module": "FrcMathlib/Rh",
-    "line": 210,
+    "line": 211,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -860,7 +970,7 @@
    {
     "name": "FRC.Rh.scale_shift",
     "module": "FrcMathlib/Rh",
-    "line": 179,
+    "line": 180,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -905,6 +1015,42 @@
     "tier": 0,
     "ok": true,
     "doc": "20:E14, 20:E12 (i) — the inversion on the residues: `w(y) = −Σ_{k<p−1} ŵ(k) y^{−k}` with `y^{−1} = y^{p−2}`, the sign the self-pairing `−1` of the power characters (`geom_sum_unit`)."
+   },
+   {
+    "name": "FRC.Horizon.parseval_residues",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 520,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:E12 (ii), 20:E13 — the Parseval identity on the residues: for every vector `V` on the nonzero residues, with `V̂(k) = Σ_{x≠0} V(x)x^k`, `Σ_k V̂(k)·V̂(p − 1 − k) = −Σ_{x≠0} V(x)²`. The sums run over the residues `x = l + 1`; the proof passes to the phases of a frame by `sum_units_eq_sum_pow` and applies `parseval_cycle`."
+   },
+   {
+    "name": "FRC.Horizon.parseval_cycle",
+    "module": "FrcCore/Theme/Zeros",
+    "line": 51,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:E12 (ii), 20:E13 — the Parseval identity on the cycle: `Σ_{k<n} v̂(k) c_k = Σ_{l<n} v_l²` with `c_k = −v̂(−k)` the mode coefficient, that is `Σ_k v̂(k) v̂(−k) = −Σ_l v_l²`: the finite Parseval identity of the cycle, the self-pairing `−1` of the power characters in place of the complex norm."
+   },
+   {
+    "name": "FRC.Horizon.transform_square",
+    "module": "FrcCore/Theme/Zeros",
+    "line": 94,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:E14, 20:E12 (iv) — the transform's square is the parity: `(W²)_{jl} = Σ_k g^{jk} g^{kl}` is `−1` when `j + l ≡ 0` and `0` otherwise, `W² = −J`; with `F = iW` and `i² = −1`, `F² = J` and `F⁴ = 1` (6:B5)."
+   },
+   {
+    "name": "FRC.Horizon.explicit_formula_meridian",
+    "module": "FrcCore/Theme/Zeros",
+    "line": 339,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:E12, 20:E14 — the explicit formula along the meridian: for `x ≤ p − 1` the count of `w` over the positions `1, …, x` is the mode sum, `Σ_{y≤x} w(y) = −Σ_{k<p−1} ŵ(k) S_k(x)`, and the constant mode's read is the main term, `S_0(x) = x`."
    }
   ],
   "E13": [
@@ -920,7 +1066,7 @@
    {
     "name": "FRC.Rh.chi_orthogonal",
     "module": "FrcMathlib/Rh",
-    "line": 205,
+    "line": 206,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -933,7 +1079,7 @@
    {
     "name": "FRC.Rh.chi_parseval",
     "module": "FrcMathlib/Rh",
-    "line": 222,
+    "line": 223,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -946,7 +1092,7 @@
    {
     "name": "FRC.Rh.chi_inversion",
     "module": "FrcMathlib/Rh",
-    "line": 216,
+    "line": 217,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -955,6 +1101,15 @@
     "tier": 2,
     "ok": true,
     "doc": "20:E12, 20:E13 — 20-rh's name; the theorem is `FRC.Chart.chi_inversion` (task LM36)."
+   },
+   {
+    "name": "FRC.Horizon.parseval_residues",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 520,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:E12 (ii), 20:E13 — the Parseval identity on the residues: for every vector `V` on the nonzero residues, with `V̂(k) = Σ_{x≠0} V(x)x^k`, `Σ_k V̂(k)·V̂(p − 1 − k) = −Σ_{x≠0} V(x)²`. The sums run over the residues `x = l + 1`; the proof passes to the phases of a frame by `sum_units_eq_sum_pow` and applies `parseval_cycle`."
    }
   ],
   "E14": [
@@ -992,7 +1147,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:E14 — the explicit formula along the meridian: for `x ≤ p − 1` the count of `w` over the positions `1, …, x` is the mode sum, `Σ_{y≤x} w(y) = −Σ_{k<p−1} ŵ(k) S_k(x)`, and the constant mode's read is the main term, `S_0(x) = x`."
+    "doc": "20:E12, 20:E14 — the explicit formula along the meridian: for `x ≤ p − 1` the count of `w` over the positions `1, …, x` is the mode sum, `Σ_{y≤x} w(y) = −Σ_{k<p−1} ŵ(k) S_k(x)`, and the constant mode's read is the main term, `S_0(x) = x`."
    },
    {
     "name": "FRC.Horizon.explicit_formula_cycle",
@@ -1002,6 +1157,24 @@
     "tier": 0,
     "ok": true,
     "doc": "20:E14, 20:E12 (v) — the explicit formula on the cycle: the count of `v` over the first `x` points of the cycle is the mode sum, `Σ_{j<x} v_j = Σ_{k<n} c_k S_k(x)` with `S_k(x) = Σ_{j<x} (g^j)^k` the cumulative read of the mode `k`, and the constant mode's read is the main term, `S_0(x) = x`."
+   },
+   {
+    "name": "FRC.Shell.Frame.F_sq",
+    "module": "FrcCore/Transform",
+    "line": 236,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "6:B5, 6:B7, 20:E14 (`F² = J`, entrywise): the quarter-turn transform squares to the reversal."
+   },
+   {
+    "name": "FRC.Shell.Frame.J_sq",
+    "module": "FrcCore/Transform",
+    "line": 225,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "6:B5, 6:B7, 20:E14 (`J² = 1`, entrywise): the reversal is an involution, so `F⁴ = J² = 1`."
    }
   ],
   "E15": [
@@ -1049,6 +1222,51 @@
     "tier": 0,
     "ok": true,
     "doc": "20:E15 — at `x = g^m` the mode of count `k` reads `g^{km}`: the latitude `L_1` read at every `k`-th step."
+   },
+   {
+    "name": "FRC.Horizon.drive_eigen_mode",
+    "module": "FrcCore/Theme/Vectors",
+    "line": 129,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:E15 (ii) — the eigenvectors of the drive are the multiples of the modes. With the vector read on the phases (`v_l` the value at `g^l`) and `(Dv)_l = v_{l+1 mod p−1}`: if `Dv = λv` and `v ≠ 0`, then `λ = g^k` for a count `k < p − 1` and `v_l = v_0·(g^l)^k` at every place, the mode `k` times `v_0`."
+   },
+   {
+    "name": "FRC.Horizon.drive_sum_symmetric",
+    "module": "FrcCore/Theme/Vectors",
+    "line": 164,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:E15 (i) — `D + D⁻¹` is symmetric for the pairing: `⟨(D + D⁻¹)v, w⟩ = ⟨v, (D + D⁻¹)w⟩`."
+   },
+   {
+    "name": "FRC.Horizon.drive_not_symmetric",
+    "module": "FrcCore/Theme/Vectors",
+    "line": 178,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:E15 (i) — the drive is not symmetric: for the vectors `v` supported on the place `1` and `w` supported on the place `0`, `⟨Dv, w⟩ = 1` and `⟨v, Dw⟩ = 0`."
+   },
+   {
+    "name": "FRC.Horizon.drive_isometry",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 268,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:E15 (i) — the drive preserves the pairing: `⟨Dv, Dw⟩ = ⟨v, w⟩`."
+   },
+   {
+    "name": "FRC.Shell.Frame.eq_pow_of_ne_zero",
+    "module": "FrcCore/FrameCore",
+    "line": 187,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:E15 — every nonzero residue is a power of the drive, on residues."
    }
   ],
   "F7": [
@@ -1077,7 +1295,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:G6, 20:F7 — the zeros `ρ_k = k + 1`, `1 ≤ k ≤ p − 2`, are the residues other than `0` and `1`. No generator."
+    "doc": "20:G6, 20:F7, 20:X2 — the zeros `ρ_k = k + 1`, `1 ≤ k ≤ p − 2`, are the residues other than `0` and `1`. No generator."
    },
    {
     "name": "FRC.Horizon.zeros_not_held",
@@ -1087,6 +1305,15 @@
     "tier": 0,
     "ok": true,
     "doc": "20:F7 (iii) — no embedded Subject holds the Carrier's list of zeros whole: for `2 ≤ p` and `p² < Ω`, every reading of the Carrier's residues into `p` states identifies two zeros `k + 1` and `m + 1` of distinct counts `1 ≤ k < m ≤ Ω − 2`. The Subject has `p < Ω − 2` states, fewer than the zeros."
+   },
+   {
+    "name": "FRC.Horizon.zero_injective",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 83,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G6 (ii), 20:F7 (i) — one zero for each nonconstant mode: the zeros `k + 1` of distinct counts `k, k' < p − 1` are distinct residues."
    }
   ],
   "G2": [
@@ -1116,6 +1343,15 @@
     "tier": 0,
     "ok": true,
     "doc": "20:G2 — the count operator on vectors. With `N` acting on the mode coefficients by `c_k ↦ k·c_k`: `⟨Nv, w⟩ + ⟨v, Nw⟩ + ⟨v, w⟩ = −c_0·d_0`. So `N* = −1 − N` on the vectors with no constant part."
+   },
+   {
+    "name": "FRC.Horizon.count_is_x_ddx",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 196,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G2 — on the modes the count operator is `x·d/dx`: `x·(k·x^(k−1)) = k·x^k` for `k ≥ 1`; and the function `x^(p−1)` is the constant function `1` on the nonzero residues, of count `0`."
    }
   ],
   "G3": [
@@ -1154,6 +1390,15 @@
     "tier": 0,
     "ok": true,
     "doc": "20:G3 — in the run of counts that starts at `m(p − 1)` the class `k` is listed as `m(p − 1) + k`, and the operator `N + (c + m)` has the eigenvalue `k + c` at it: the skew operator is the same in every run. No generator."
+   },
+   {
+    "name": "FRC.Horizon.run_half_exact",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 319,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G3 (ii) — for `0 ≤ m < p`, in the run of `p − 1` consecutive counts that starts at `m(p − 1)`, and in the run one above it, `N + c` is skew on the listed nonconstant counts exactly when `c = 2⁻¹ + m`."
    }
   ],
   "G5": [
@@ -1173,7 +1418,34 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:G5, 20:G6, 20:X2 — for every `k ≤ p − 1`, `(p − 1 − k) + 1 = 1 − (k + 1)` and `γ_{p−1−k} = −γ_k` as residues; for `1 ≤ k ≤ p − 2` these are the zero and the frequency of the conjugate mode."
+    "doc": "20:G5, 20:G6, 20:G22, 20:X2 — for every `k ≤ p − 1`, `(p − 1 − k) + 1 = 1 − (k + 1)` and `γ_{p−1−k} = −γ_k` as residues; for `1 ≤ k ≤ p − 2` these are the zero and the frequency of the conjugate mode."
+   },
+   {
+    "name": "FRC.Horizon.generator_skew_vector",
+    "module": "FrcCore/Theme/Vectors",
+    "line": 58,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G5 — `H` is skew for the pairing on the vectors with no constant part: `⟨Hv, w⟩ + ⟨v, Hw⟩ = 0` when `c_0 = 0`."
+   },
+   {
+    "name": "FRC.Horizon.generator_skew_vector_const",
+    "module": "FrcCore/Theme/Vectors",
+    "line": 27,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G5 — the generator on vectors: with `H` acting on the mode coefficients by `c_k ↦ γ_k·c_k`, `⟨Hv, w⟩ + ⟨v, Hw⟩ = −(γ_0 + γ_0)·c_0·d_0`."
+   },
+   {
+    "name": "FRC.Horizon.constant_frequency_no_opposite",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 58,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G5 (ii) — the frequency of the constant mode has no opposite among the frequencies: `γ_k + γ_0 = −i(k + 1) ≠ 0` for every count `k < p − 1`."
    }
   ],
   "G6": [
@@ -1193,7 +1465,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:G6, 20:F7 — the zeros `ρ_k = k + 1`, `1 ≤ k ≤ p − 2`, are the residues other than `0` and `1`. No generator."
+    "doc": "20:G6, 20:F7, 20:X2 — the zeros `ρ_k = k + 1`, `1 ≤ k ≤ p − 2`, are the residues other than `0` and `1`. No generator."
    },
    {
     "name": "FRC.Horizon.zero_conjugate",
@@ -1202,7 +1474,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:G5, 20:G6, 20:X2 — for every `k ≤ p − 1`, `(p − 1 − k) + 1 = 1 − (k + 1)` and `γ_{p−1−k} = −γ_k` as residues; for `1 ≤ k ≤ p − 2` these are the zero and the frequency of the conjugate mode."
+    "doc": "20:G5, 20:G6, 20:G22, 20:X2 — for every `k ≤ p − 1`, `(p − 1 − k) + 1 = 1 − (k + 1)` and `γ_{p−1−k} = −γ_k` as residues; for `1 ≤ k ≤ p − 2` these are the zero and the frequency of the conjugate mode."
    },
    {
     "name": "FRC.Horizon.origin_unit_symmetry",
@@ -1211,7 +1483,16 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:G6, 20:G7, 20:X2 — the symmetry of origin and unit. An affine map `x ↦ a·x + b` of the shell keeps the pair `{0, 1}` exactly when it is the identity or `x ↦ 1 − x`, and `x ↦ 1 − x` fixes `x` exactly when `2x = 1`. No generator."
+    "doc": "20:G6, 20:G7, 20:G12, 20:X2 — the symmetry of origin and unit. An affine map `x ↦ a·x + b` of the shell keeps the pair `{0, 1}` exactly when it is the identity or `x ↦ 1 − x`, and `x ↦ 1 − x` fixes `x` exactly when `2x = 1`. No generator."
+   },
+   {
+    "name": "FRC.Horizon.zero_injective",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 83,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G6 (ii), 20:F7 (i) — one zero for each nonconstant mode: the zeros `k + 1` of distinct counts `k, k' < p − 1` are distinct residues."
    }
   ],
   "G7": [
@@ -1258,7 +1539,16 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:G6, 20:G7, 20:X2 — the symmetry of origin and unit. An affine map `x ↦ a·x + b` of the shell keeps the pair `{0, 1}` exactly when it is the identity or `x ↦ 1 − x`, and `x ↦ 1 − x` fixes `x` exactly when `2x = 1`. No generator."
+    "doc": "20:G6, 20:G7, 20:G12, 20:X2 — the symmetry of origin and unit. An affine map `x ↦ a·x + b` of the shell keeps the pair `{0, 1}` exactly when it is the identity or `x ↦ 1 − x`, and `x ↦ 1 − x` fixes `x` exactly when `2x = 1`. No generator."
+   },
+   {
+    "name": "FRC.Horizon.self_conjugate_centre",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 99,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G7 (i) — no nonconstant mode other than the centre mode is its own conjugate: `p − 1 − k = k` forces `k = 2κ`."
    }
   ],
   "G9": [
@@ -1299,6 +1589,24 @@
     "tier": 0,
     "ok": true,
     "doc": "20:G10, 20:G12 — the zeros of the counts `0`, `κ`, `2κ`, `3κ` are `1`, `¾`, `½`, `¼`. No generator: the statement takes the cardinality `p = 4κ + 1` alone, a Subject's or a Carrier's."
+   },
+   {
+    "name": "FRC.Horizon.equator_offsets",
+    "module": "FrcCore/Theme/Registered",
+    "line": 307,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G10 (iii) — the integer content of the equator: `p = 4κ + 1` is not divisible by `4`, and the positions `κ + 1`, `2κ + 1 = 2⁻¹` and `3κ + 1 = 4⁻¹` satisfy `4(κ + 1) = p + 3`, `2(2κ + 1) = p + 1`, `4(3κ + 1) = 3p + 1`, and `p % 4 = 1`, so `4` does not divide `p`. The angles of a drawing are chart; these integer identities are the exact content. No generator."
+   },
+   {
+    "name": "FRC.Horizon.energy_base_beyond_horizon",
+    "module": "FrcCore/Theme/Registered",
+    "line": 293,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G10 (iii) — the energy latitude's base `κ + 1` lies beyond the horizon for `κ ≥ 2`."
    }
   ],
   "G12": [
@@ -1337,6 +1645,33 @@
     "tier": 0,
     "ok": true,
     "doc": "20:G12 — a zero below `p` is the same integer on every larger shell: the Subject's zero `k + 1` and the zero `k + 1` on a Carrier's chart are one label. At `k = 0` the label is `1`, where the constant mode stands on both. No generator."
+   },
+   {
+    "name": "FRC.Horizon.zero_reflection",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 186,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G12 (ii) — the reflection `ρ ↦ 1 − ρ` exchanges the zeros of conjugate counts on every shell, with no generator, the Carrier's chart included: `(p − 1 − k) + 1 = 1 − (k + 1)`."
+   },
+   {
+    "name": "FRC.Horizon.origin_unit_symmetry",
+    "module": "FrcCore/Theme/Count",
+    "line": 580,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G6, 20:G7, 20:G12, 20:X2 — the symmetry of origin and unit. An affine map `x ↦ a·x + b` of the shell keeps the pair `{0, 1}` exactly when it is the identity or `x ↦ 1 − x`, and `x ↦ 1 − x` fixes `x` exactly when `2x = 1`. No generator."
+   },
+   {
+    "name": "FRC.Shell.Prime.exists_primitive",
+    "module": "FrcCore/Theme/Drive",
+    "line": 256,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:B4, 20:G12 — a primitive root: `g^{p−1} = 1` and no positive power below `p − 1` is `1`."
    }
   ],
   "G13": [
@@ -1411,6 +1746,33 @@
     "tier": 0,
     "ok": true,
     "doc": "20:G13 — the sets of constant sum. For `c ≠ 0` the points with the sum `c` are the points of the critical circle with the position multiplied by `c`. Negating the position negates the sum, so the half-turn of the drive exchanges the sums `c` and `−c`. The sum vanishes exactly at the origin and on the momentum meridian, where `u² = −1`. On the prime meridian the sum `c` has the one point `c·2⁻¹`. The sums `1` and `−1` share no point."
+   },
+   {
+    "name": "FRC.Horizon.circle_point_count",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 502,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G13 (iv) — the critical circle has `π − 1` points: one at each phase `m < 2κ` with `g^m·g^m ≠ −1`, that is every phase but `κ`, and these phases number `2κ − 1`."
+   },
+   {
+    "name": "FRC.Horizon.circle_order_four",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 285,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G13 (vi) — the map `x ↦ (x − 1)/(x + 1)` has order four on every shell with `κ > 1`: its square `x ↦ −1/x` moves the residue `2`, since `2·2 = 4 ≠ −1` when `p > 5`."
+   },
+   {
+    "name": "FRC.Horizon.circle_quarter_closes",
+    "module": "FrcCore/Theme/Circle",
+    "line": 440,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G13, 20:G14 — the quarter-turn closes: with `z = −1/x` and `w = −1/z`, `w = x`, so four steps of the map `x ↦ (x − 1)/(x + 1)` return every residue on which they are defined; and two steps move every residue but the roots of `x² = −1`."
    }
   ],
   "G14": [
@@ -1466,7 +1828,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:G14 — the quarter-turn closes: with `z = −1/x` and `w = −1/z`, `w = x`, so four steps of the map `x ↦ (x − 1)/(x + 1)` return every residue on which they are defined; and two steps move every residue but the roots of `x² = −1`."
+    "doc": "20:G13, 20:G14 — the quarter-turn closes: with `z = −1/x` and `w = −1/z`, `w = x`, so four steps of the map `x ↦ (x − 1)/(x + 1)` return every residue on which they are defined; and two steps move every residue but the roots of `x² = −1`."
    }
   ],
   "G15": [
@@ -1496,6 +1858,33 @@
     "tier": 0,
     "ok": true,
     "doc": "20:G15 — the generator `H = −i(N + ½)` is self-adjoint for the pairing of a vector with the conjugate of another: on the modes, `γ_k·⟨x^k, x^m'⟩ = γ_m·⟨x^k, x^m'⟩` with `x^m'` the conjugate of `x^m`; the modes are orthogonal for it (`gram_conj_self`, `gram_conj_ne`)."
+   },
+   {
+    "name": "FRC.Horizon.generator_selfadjoint_vector",
+    "module": "FrcCore/Theme/Vectors",
+    "line": 94,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G15 — the generator is self-adjoint for `[v, w] = Σ_{x≠0} v(x)w(x⁻¹)` on every vector: `[Hv, w] = [v, Hw]`."
+   },
+   {
+    "name": "FRC.Horizon.eigen_selfadjoint_vector",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 39,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G15 — every operator with the modes as its eigenvectors is self-adjoint for `[v, w] = Σ_{x≠0} v(x)w(x⁻¹)`: with `Λ` acting on the mode coefficients by `c_k ↦ λ_k·c_k`, `[Λv, w] = [v, Λw]`. The drive (`λ_k = g^k`), `N + c` and the generator are among them."
+   },
+   {
+    "name": "FRC.Horizon.generator_spectrum",
+    "module": "FrcCore/Theme/Vectors",
+    "line": 117,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G15 — the spectrum of the generator is the frequencies: if `γ_k·c_k = λ·c_k` for every count and `c_{k₀} ≠ 0`, then `λ = γ_{k₀}`; and the modes are eigenvectors with the eigenvalues `γ_k`."
    }
   ],
   "G17": [
@@ -1534,13 +1923,166 @@
     "tier": 0,
     "ok": true,
     "doc": "20:G17 — the values of a mode at the primes of the window are all `±ℓ^j` exactly for the counts `j` and `π + j`. For two counts `k`, `j` below `p − 1` that is `k = j`, `k = j + 2κ` or `j = k + 2κ`."
+   },
+   {
+    "name": "FRC.Horizon.conjugate_values_agree",
+    "module": "FrcCore/Theme/Registered",
+    "line": 213,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G17 (vii) — a mode and its conjugate have one value at a nonzero label `n` exactly when that value is `1` or `−1`: the conjugate's value `n^(p − 1 − k)` is the inverse of `n^k`, and the two are equal exactly when `n^k · n^k = 1`."
+   },
+   {
+    "name": "FRC.Horizon.cardinal_pair_values",
+    "module": "FrcCore/Theme/Registered",
+    "line": 232,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G17 (vii) — the cardinal modes of counts `κ` and `3κ` at a label `n`: `n^(3κ) = n^(2κ) · n^κ`. If `n^(2κ) = −1`, the two values are opposite, and `n^κ` is a root of `−1`."
+   },
+   {
+    "name": "FRC.Horizon.cardinal_pair_distinct",
+    "module": "FrcCore/Theme/Registered",
+    "line": 240,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G17 (vii) — the two values of the cardinal pair are distinct when `n^(2κ) = −1`: a root of `−1` is not its own negative."
+   },
+   {
+    "name": "FRC.Horizon.observed_values_agree",
+    "module": "FrcCore/Theme/Registered",
+    "line": 191,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G17 (vi) — two modes have one value at a nonzero label `n` exactly when `n` to the difference of their counts is `1`: `n^k = n^(k + d)` holds exactly when `n^d = 1`. So two modes have the same observed values exactly when they are observed at the same labels and the difference of their counts is a multiple of the order of every such label."
+   },
+   {
+    "name": "FRC.Horizon.observed_conjugate",
+    "module": "FrcCore/Theme/Observed",
+    "line": 84,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G17 (vii), 20:G23 (iii) — a mode and its conjugate are observed at the same labels: the conjugate's value `x^(p − 1 − k)` is the inverse of `x^k`."
+   },
+   {
+    "name": "FRC.Horizon.same_observed_iff",
+    "module": "FrcCore/Theme/Observed",
+    "line": 105,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G17 (vi), 20:G23 — two modes of counts `k ≤ k'` have the same observed values exactly when the Subject observes them at the same labels and every such label has `n^(k' − k) = 1`, that is, the order of the label divides `k' − k`."
+   },
+   {
+    "name": "FRC.Horizon.same_observed_mod",
+    "module": "FrcCore/Theme/Determine",
+    "line": 161,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G17 (vi) — the counts agree modulo the order of every observed label: if the modes of counts `k ≤ k'` have the same observed values and the observed label `n` has order `d`, then `d` divides `k' − k`."
+   },
+   {
+    "name": "FRC.Horizon.pow_eq_one_iff_mod",
+    "module": "FrcCore/Theme/Observed",
+    "line": 261,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G17 (vi) — the class condition at one label of order `d`: `n^m = 1` exactly when `d` divides `m`, so the counts of modes with the same observed values agree modulo the order of every observed label."
+   },
+   {
+    "name": "FRC.Horizon.conjugate_same_iff",
+    "module": "FrcCore/Theme/Observed",
+    "line": 127,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G17 (vii) — a mode and its conjugate have the same observed values exactly when every value of the mode that the Subject observes is `1` or `−1`."
+   },
+   {
+    "name": "FRC.Horizon.cardinal_observed_iff",
+    "module": "FrcCore/Theme/Observed",
+    "line": 164,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G17 (vii) — when `n^(2κ) = −1`, the Subject observes the value `n^κ` of the cardinal mode at `n` exactly when a power `a = n^j < p` with `j > 0` has `a² = −1`."
+   },
+   {
+    "name": "FRC.Horizon.cardinal_same_iff",
+    "module": "FrcCore/Theme/Observed",
+    "line": 206,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G17 (vii) — the cardinal modes of counts `κ` and `3κ` have the same observed values exactly when no label `n` of the window with `n^(2κ) = −1` has a power `a = n^j < p`, `j > 0`, with `a² = −1`."
+   },
+   {
+    "name": "FRC.Horizon.cardinal_differ_iff",
+    "module": "FrcCore/Theme/Determine",
+    "line": 297,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G17 (vii) — the cardinal modes of counts `κ` and `3κ` have different observed values exactly when a label `n` of the window has `n^(2κ) = −1` and a power `a = n^j < p` with `j > 0` has `a² = −1`. The step from \"not the same\" to the label is the finite search `cardinalWitnessDec`."
+   },
+   {
+    "name": "FRC.Horizon.cardinal_at_primes",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 227,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G17 (iii) — the values of a mode at the primes of the window are all fourth roots of unity exactly when the mode is cardinal: `k = 0, κ, 2κ` or `3κ`."
+   },
+   {
+    "name": "FRC.Horizon.window_zero_energy",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 107,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G17 (v) — the zeros at the labels `2 ≤ n ≤ q` of the window and at their reflections have the energy `n − 1`, and `q·(n − 1) < q² ≤ 2π`, with `q² < p`."
+   },
+   {
+    "name": "FRC.Horizon.observed_pow",
+    "module": "FrcCore/Theme/Observed",
+    "line": 69,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G16, 20:G17 — a power below `p` is observed: if `n^k < p`, the Subject observes `n^k` at `n`."
+   },
+   {
+    "name": "FRC.Horizon.observed_inv",
+    "module": "FrcCore/Theme/Observed",
+    "line": 42,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G16, 20:G17 — the observed values at a label are closed under the inverse: if `v·w = 1` and the Subject observes `v` at `n`, it observes `w` there."
+   },
+   {
+    "name": "FRC.Horizon.observed_neg",
+    "module": "FrcCore/Theme/Observed",
+    "line": 60,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G16, 20:G17 — the observed values at a label are closed under the sign."
    }
   ],
   "G18": [
    {
     "name": "FRC.Horizon.prime_products_distinct",
     "module": "FrcCore/Theme/Primes",
-    "line": 227,
+    "line": 229,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1549,7 +2091,7 @@
    {
     "name": "FRC.Horizon.relation_wrapped",
     "module": "FrcCore/Theme/Primes",
-    "line": 234,
+    "line": 236,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1558,7 +2100,7 @@
    {
     "name": "FRC.Horizon.primes_unique_generators",
     "module": "FrcCore/Theme/Primes",
-    "line": 247,
+    "line": 249,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1567,11 +2109,47 @@
    {
     "name": "FRC.Horizon.mode_iff_relations",
     "module": "FrcCore/Theme/Primes",
-    "line": 357,
+    "line": 359,
     "axioms": [],
     "tier": 0,
     "ok": true,
     "doc": "20:G18 — residues `X` at the primes of the window are the values of a mode exactly when they satisfy every relation between those primes: whenever two products of primes of the window are one residue, the two products of the `X` are one residue."
+   },
+   {
+    "name": "FRC.Horizon.mode_iff_relations_one",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 587,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G18 (iv) — the relations in the form `∏ X_i^{e_i} = 1`: nonzero residues `X_ℓ` at the primes of the window are the values `ℓ^k` of a mode exactly when every list of window primes whose product is `1` on the shell (a relation, the exponents its multiplicities) has `∏ X = 1`."
+   },
+   {
+    "name": "FRC.Horizon.prodList_pow",
+    "module": "FrcCore/Theme/Primes",
+    "line": 206,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G18 — the `k`-th power of a product is the product of the `k`-th powers."
+   },
+   {
+    "name": "FRC.Horizon.ofNat_listProd",
+    "module": "FrcCore/Theme/Primes",
+    "line": 199,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G18 — the residue of a product of labels is the product of their residues."
+   },
+   {
+    "name": "FRC.Horizon.exists_prime_list",
+    "module": "FrcCore/Theme/Primes",
+    "line": 324,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G18 — every label of the window is the product of a list of primes of the window."
    }
   ],
   "G19": [
@@ -1592,6 +2170,15 @@
     "tier": 0,
     "ok": true,
     "doc": "20:G19 — the two squares are unique up to their order: `p = a² + b² = c² + d²` with positive integers gives `(c, d) = (a, b)` or `(c, d) = (b, a)`."
+   },
+   {
+    "name": "FRC.Horizon.roots_neg_one",
+    "module": "FrcCore/Theme/Observed",
+    "line": 141,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G17, 20:G19 — two roots of `−1`: if `v·v = −1` and `a·a = −1`, then `v = a` or `v = −a`."
    }
   ],
   "G20": [
@@ -1639,6 +2226,453 @@
     "tier": 0,
     "ok": true,
     "doc": "20:G20 — for two nonconstant modes with `k + m ≠ p − 1` exactly one of `R(k, m)` and the pairing of the conjugates `R(p − 1 − k, p − 1 − m)` is `0`: the first when `k + m < p − 1`, the second when `k + m > p − 1`."
+   },
+   {
+    "name": "FRC.Horizon.sum_pairing_expand",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 434,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G20 (i) — the expansion of the pairing: `Σ_{x≠0} x^k(1 − x)^m = Σ_{j≤m} (−1)^j·C(m, j)·Z_p(k + j)`, with `Z_p(k + j) = Σ_{x≠0} x^(k+j)`. For `m ≥ 1` the left side is `R(k, m)` (`reflected_eq_sum_pairing`)."
+   },
+   {
+    "name": "FRC.Horizon.reflected_symm",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 413,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G20 (i) — the reflected pairing is symmetric: `R(k, m) = R(m, k)`, by the reflection `x ↦ 1 − x` of the residues other than `0` and `1`."
+   },
+   {
+    "name": "FRC.Horizon.reflected_zero_iff",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 129,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G20 (iv) — the reflected pairing of two nonconstant modes is `0` exactly when `ρ_k + ρ_m = k + m + 2` is below `2(2κ + 1)`, the double of the centre: exactly when `k + m < p − 1`."
+   }
+  ],
+  "G21": [
+   {
+    "name": "FRC.Horizon.zero_from_values",
+    "module": "FrcCore/Theme/ZeroValues",
+    "line": 80,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G21 — the reflected pairing at `m = p − 2` is the count: `R(k, p − 2) = k` for a nonconstant mode of count `k`, so the zero `k + 1` is `1 + Σ_{x ≠ 0, 1} x^k / (1 − x)`."
+   },
+   {
+    "name": "FRC.Horizon.zero_from_values_conjugate",
+    "module": "FrcCore/Theme/ZeroValues",
+    "line": 98,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G21 — the values of a mode and of its conjugate add to `−1`: `R(k, p − 2) + R(p − 1 − k, p − 2) = −1`."
+   },
+   {
+    "name": "FRC.Horizon.dilation_sum_mode",
+    "module": "FrcCore/Theme/ZeroValues",
+    "line": 114,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G21 — the sum `Σ_{a ≠ 0} (1 − a)^(p − 2) D_a` of the dilations multiplies every nonconstant mode by its count: at every residue `x` it takes the mode of count `k` to `k·x^k`. The term at `a = 1` is `0`, so the sum runs over `a ≠ 0, 1`."
+   },
+   {
+    "name": "FRC.Horizon.dilation_sum_vector",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 641,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G21 (iii) — the sum of the dilations `Σ_{a ≠ 0} (1 − a)^(p − 2) D_a` is the count operator on every vector with no constant part: for `v(x) = Σ_{k<p−1} c_k x^k` with `c_0 = 0` it gives `Σ_k k·c_k·x^k` at every residue `x`. By the mode expansion (20:E12 (i), `mode_expansion`) every vector is such a sum, so the identity on the modes holds on every vector."
+   },
+   {
+    "name": "FRC.Horizon.dilation_sum_constant",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 662,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G21 (iii) — the sum of the dilations multiplies the constant mode by `−1`: `Σ_{a ≠ 0} (1 − a)^(p − 2) = −1`, the pairing `Σ_{x≠0} x^(p−1)(1 − x)^(p−2) = −C(p − 2, 0)`."
+   },
+   {
+    "name": "FRC.Horizon.dilation_sum_all",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 678,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G21 (iii) — the sum of the dilations on every vector `v(x) = Σ_{k<p−1} c_k x^k`: it gives `Σ_k k·c_k·x^k − c_0`, the count operator on the part with no constant mode and `−1` on the constant mode."
+   }
+  ],
+  "G22": [
+   {
+    "name": "FRC.Horizon.energy_reading_registered",
+    "module": "FrcCore/Theme/Registered",
+    "line": 90,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (i) — the energy domain of a vector, its dual `v̂(k) = Σ_{x ≠ 0} v(x) x^k` written through the time domain of a frame, is the same for every primitive root."
+   },
+   {
+    "name": "FRC.Horizon.time_reading_differs",
+    "module": "FrcCore/Theme/Registered",
+    "line": 96,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (ii) — the time domain needs the drive: the vector supported on `g` has the value `1` at the place `1` in the frame of `g` and `0` there in the frame of a distinct primitive root `g'`."
+   },
+   {
+    "name": "FRC.Horizon.quarter_turn_pm",
+    "module": "FrcCore/Theme/Registered",
+    "line": 31,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (iii) — the quarter-turns of two frames of one shell are equal or opposite."
+   },
+   {
+    "name": "FRC.Horizon.quarter_turn_inverse",
+    "module": "FrcCore/Theme/Registered",
+    "line": 45,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (iii) — the residue `g⁻¹ = g^(4κ − 1)` has the opposite quarter-turn. That it is a primitive root, the inverse of a generator, is the standard fact that a cyclic group's generators are closed under inversion; it is not proved here."
+   },
+   {
+    "name": "FRC.Horizon.quarter_turns_distinct",
+    "module": "FrcCore/Theme/Registered",
+    "line": 62,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (iii) — the two roots of `−1` are distinct: opposite quarter-turns give the momentum meridian different values."
+   },
+   {
+    "name": "FRC.Horizon.momentum_reading_differs",
+    "module": "FrcCore/Theme/Registered",
+    "line": 103,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (iii) — the momentum meridian needs the quarter-turn: with opposite quarter-turns the vector supported on `i` has the value `1` at the position `1` in the frame of `g` and `0` there in the frame of `g'`."
+   },
+   {
+    "name": "FRC.Horizon.frequency_flip",
+    "module": "FrcCore/Theme/Registered",
+    "line": 66,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (iv) — with opposite quarter-turns the frequencies are opposite."
+   },
+   {
+    "name": "FRC.Horizon.zero_registered",
+    "module": "FrcCore/Theme/Registered",
+    "line": 78,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (iv) — `iγ_k` and the zero `½ + iγ_k` are the same in every frame of the shell."
+   },
+   {
+    "name": "FRC.Horizon.centre_forced",
+    "module": "FrcCore/Theme/Registered",
+    "line": 111,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (v) — the centre is forced: if the zero of the count `1` is `a + i·(−i(1 + c))` and the conjugate mode has the negated frequency at every nonconstant count, then the residue `a` is the centre, `a = c = ½`."
+   },
+   {
+    "name": "FRC.Horizon.centre_beyond_horizon",
+    "module": "FrcCore/Theme/Registered",
+    "line": 282,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (vi) — the centre `2⁻¹ = 2κ + 1` lies beyond the horizon: a label `q` with `q·q < p = 4κ + 1` is below `2κ + 1`."
+   },
+   {
+    "name": "FRC.Horizon.time_place_fixed",
+    "module": "FrcCore/Theme/Registered",
+    "line": 148,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (vii) — the value at the place `m` of the time domain is the same in the frames of `g` and of its inverse `g^(4κ − 1)` only at `m = 0` and `m = 2κ`: equal residues `g^m = (g^(4κ−1))^m` with `m < 4κ` force one of the two."
+   },
+   {
+    "name": "FRC.Horizon.momentum_place_fixed",
+    "module": "FrcCore/Theme/Registered",
+    "line": 139,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (vii) — the value at a position of the momentum meridian is the same for opposite quarter-turns only at the origin: `i·n = (−i)·n` forces `n = 0`."
+   },
+   {
+    "name": "FRC.Horizon.sphere_point_fixed",
+    "module": "FrcCore/Theme/Registered",
+    "line": 202,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (viii) — a point `(a, m)` of the orbital sphere, standing for the residue `a·g^m`, stands for the same residue in the frames of `g` and of its inverse `g^(4κ − 1)` only on the prime meridian: `a = 0`, `m = 0` or `m = 2κ`."
+   },
+   {
+    "name": "FRC.Horizon.inverse_frame",
+    "module": "FrcCore/Theme/Vectors",
+    "line": 220,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 — the frame of the inverse primitive root."
+   },
+   {
+    "name": "FRC.Horizon.time_place_all_frames",
+    "module": "FrcCore/Theme/Vectors",
+    "line": 224,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (vii) — all the frames of the shell assign every vector the same value at the place `m < 4κ` of the time domain exactly when `m = 0` or `m = 2κ`."
+   },
+   {
+    "name": "FRC.Horizon.sphere_point_all_frames",
+    "module": "FrcCore/Theme/Vectors",
+    "line": 236,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (viii) — a point `(a, m)` of the orbital sphere, `m < 4κ`, stands for the same residue `a·g^m` in every frame exactly when it lies on the prime meridian: `a = 0`, `m = 0` or `m = 2κ`."
+   },
+   {
+    "name": "FRC.Horizon.momentum_place_iff",
+    "module": "FrcCore/Theme/Vectors",
+    "line": 249,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (vii) — two frames with opposite quarter-turns give a position `n` of the momentum meridian the same value exactly at the origin: `i·n = (−i)·n` exactly when `n = 0`."
+   },
+   {
+    "name": "FRC.Horizon.zero_hypothesis_centre",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 171,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (v) — the zero hypothesis alone gives the conjugate centre: if `a + i·γ^c_1 = 2` with `γ^c_k = −i(k + c)`, then `a + c = 1`, that is `a = 1 − c`."
+   },
+   {
+    "name": "FRC.Horizon.zero_conjugate",
+    "module": "FrcCore/Theme/Count",
+    "line": 215,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G5, 20:G6, 20:G22, 20:X2 — for every `k ≤ p − 1`, `(p − 1 − k) + 1 = 1 − (k + 1)` and `γ_{p−1−k} = −γ_k` as residues; for `1 ≤ k ≤ p − 2` these are the zero and the frequency of the conjugate mode."
+   },
+   {
+    "name": "FRC.Horizon.drive_power_permutes",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 310,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 — replacing the primitive root `g` by `g^u` with `u` prime to `p − 1` (`a·u ≡ 1`) permutes the places of the time domain by `m ↦ u·m`: `(g^u)^m = g^(u·m)`, and distinct places `m, m' < p − 1` stay distinct."
+   },
+   {
+    "name": "FRC.Horizon.meridians_meet_origin",
+    "module": "FrcCore/Theme/Clauses",
+    "line": 559,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (vii) — the momentum meridian meets the prime meridian only at the origin: a point `(a, m)` of the orbital sphere, with `(a, m)` and `(−a, m + 2κ)` the same point, lies on the momentum meridian for `m ∈ {κ, 3κ}` and on the prime meridian for `m ∈ {0, 2κ}`; no phase of the first set equals a phase of the second, directly or after the half-turn, so a common point has `a = 0`."
+   }
+  ],
+  "G23": [
+   {
+    "name": "FRC.Horizon.same_observed_iff",
+    "module": "FrcCore/Theme/Observed",
+    "line": 105,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G17 (vi), 20:G23 — two modes of counts `k ≤ k'` have the same observed values exactly when the Subject observes them at the same labels and every such label has `n^(k' − k) = 1`, that is, the order of the label divides `k' − k`."
+   },
+   {
+    "name": "FRC.Horizon.class_agree_period",
+    "module": "FrcCore/Theme/Determine",
+    "line": 328,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G23 (i) — the counts of one class agree modulo `L_S`: a mode of count `k' ≥ k` with the same observed values has `k' = k + L_S·t`."
+   },
+   {
+    "name": "FRC.Horizon.class_error",
+    "module": "FrcCore/Theme/Determine",
+    "line": 345,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G23 (i) — the error of the zero label is at most `δ = ⌈L_S·⌊(p − 3)/L_S⌋/2⌉`: the estimate `a + δ` lies within `δ` of every count of the class of its least count `a`."
+   },
+   {
+    "name": "FRC.Horizon.class_single",
+    "module": "FrcCore/Theme/Determine",
+    "line": 352,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G23 (i) — the class is one mode when `L_S = p − 1`."
+   },
+   {
+    "name": "FRC.Horizon.class_energy_error",
+    "module": "FrcCore/Theme/Determine",
+    "line": 379,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G23 (i) — the error of the energy is at most that of the zero label: if `k₁` has the least energy in the class of its least count `a`, the estimate `energy(k₁) + δ` lies within `δ` of the energy of every count of the class."
+   },
+   {
+    "name": "FRC.Horizon.window_lcm_cycle",
+    "module": "FrcCore/Theme/Determine",
+    "line": 708,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G23 (ii) — `L_W = p − 1`: `p − 1` is a period of the labels `2, …, q` of the window, and every period of them is a multiple of `p − 1`."
+   },
+   {
+    "name": "FRC.Horizon.class_window_single",
+    "module": "FrcCore/Theme/Determine",
+    "line": 721,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G23 (ii) — a second mode enters a class only through a label at which the Subject observes no value: if the mode of count `k` has an observed value at every label `2, …, q` of the window, the only nonconstant mode of count `k' ≥ k` with the same observed values is the mode itself."
+   },
+   {
+    "name": "FRC.Horizon.error_closed_form",
+    "module": "FrcCore/Theme/Observed",
+    "line": 359,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G23 — the error of a set of counts with least `a` and largest `a + s` is `δ = ⌈s/2⌉`, the integer with `s ≤ 2δ ≤ s + 1`: the estimate `a + δ` lies within `δ` of every count from `a` to `a + s`, and no estimate lies within less than `δ` of both `a` and `a + s`."
+   },
+   {
+    "name": "FRC.Horizon.observed_centre",
+    "module": "FrcCore/Theme/Observed",
+    "line": 396,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G23 (iii) — the Subject observes the value of the centre mode at every label: `n^(2κ) = ±1 = ±n^0`."
+   },
+   {
+    "name": "FRC.Horizon.observed_two_near",
+    "module": "FrcCore/Theme/Observed",
+    "line": 433,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G23 (iii) — the label `2` observes every count within `M` of `0`, `2κ` or `p − 1`, where `2^M < p`."
+   },
+   {
+    "name": "FRC.Horizon.unobserved_confined",
+    "module": "FrcCore/Theme/Observed",
+    "line": 474,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G23 (iii) — the counts of the modes with no observed value lie in `M + 1 ≤ k ≤ 2κ − M − 1` or `2κ + M + 1 ≤ k ≤ p − 2 − M`: more than `M` from `0`, from `p − 1` and from `2κ`."
+   },
+   {
+    "name": "FRC.Horizon.unobserved_conjugate",
+    "module": "FrcCore/Theme/Observed",
+    "line": 492,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G23 (iii) — the modes with no observed value come in conjugate pairs."
+   },
+   {
+    "name": "FRC.Horizon.unobserved_zero_error",
+    "module": "FrcCore/Theme/Determine",
+    "line": 436,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G23 (iii) — the error of the zero label of the modes with no observed value. If `k₀` is their least count, `δ = 2κ − k₀` has `k₀ + δ = 2κ`; the estimate `2κ` lies within `δ` of every such count; no estimate lies within less than `δ` of both `k₀` and `p − 1 − k₀`, both such counts; and `δ ≤ 2κ − 1 − M`, with equality exactly when `k₀ = M + 1`."
+   },
+   {
+    "name": "FRC.Horizon.unobserved_energy_error",
+    "module": "FrcCore/Theme/Determine",
+    "line": 482,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G23 (iii) — the error of the energy of the modes with no observed value. With `k₀` their least count and `k₁` their largest count below `2κ`, every such mode has its energy in `k₀ … k₁`, both values attained; `M + 1 ≤ k₀` and `k₁ + M + 1 ≤ 2κ`; so every `δ` with `δ + δ ≤ (k₁ − k₀) + 1`, the error `⌈(k₁ − k₀)/2⌉` included, has `δ + M + 1 ≤ κ`."
+   },
+   {
+    "name": "FRC.Horizon.unobserved_reflect",
+    "module": "FrcCore/Theme/Observed",
+    "line": 520,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G23 (iii) — the modes with no observed value are symmetric about `κ` below `2κ`: since `n^(2κ − k)·n^k = n^(2κ) = ±1`, the value `n^(2κ − k)` is a signed inverse of `n^k`, and the Subject observes both or neither."
+   },
+   {
+    "name": "FRC.Horizon.unobserved_energy_exact",
+    "module": "FrcCore/Theme/Determine",
+    "line": 596,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G23 (iii) — the exact error of the energy of the modes with no observed value. With `k₀` their least count and `k₁` their largest count below `2κ`: `k₀ + k₁ = 2κ`; the estimate `κ` lies within `κ − k₀` of the energy of every such mode; no estimate lies within less than `κ − k₀` of both `k₀` and `k₁`, both such energies; and `κ − k₀ ≤ κ − 1 − M`, with equality exactly when `k₀ = M + 1`."
+   },
+   {
+    "name": "FRC.Horizon.primitive_two_near_determined",
+    "module": "FrcCore/Theme/Observed",
+    "line": 544,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G23 (iv) — if `2` is a primitive root, the observed values determine each mode whose count lies within `M` of `0`, `2κ` or `p − 1`, where `2^M < p`."
+   },
+   {
+    "name": "FRC.Horizon.near_energy_zero",
+    "module": "FrcCore/Theme/Determine",
+    "line": 536,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G23 (iv) — the modes within `M` of `0`, `2κ` or `p − 1`: their energy is at most `M` or at least `2κ − M`, and their zero `k + 1` lies within `M` of the unit `1`, of the origin `p`, or of the centre `2κ + 1`."
+   },
+   {
+    "name": "FRC.Horizon.energy_error_le_count_error",
+    "module": "FrcCore/Theme/Determine",
+    "line": 578,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G23 (i) — the error of the energy is at most the error of the zero label. Let a class `K` have its counts in `a … b`, `b ≤ U`, and let `k₁ ∈ K` have the least energy. For every `δ` with `b − a ≤ 2δ`, the error `⌈(b − a)/2⌉` of the zero label included, the estimate `energy(k₁) + δ` lies within `δ` of the energy of every count of `K`."
    }
   ],
   "X1": [
@@ -1678,7 +2712,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:G5, 20:G6, 20:X2 — for every `k ≤ p − 1`, `(p − 1 − k) + 1 = 1 − (k + 1)` and `γ_{p−1−k} = −γ_k` as residues; for `1 ≤ k ≤ p − 2` these are the zero and the frequency of the conjugate mode."
+    "doc": "20:G5, 20:G6, 20:G22, 20:X2 — for every `k ≤ p − 1`, `(p − 1 − k) + 1 = 1 − (k + 1)` and `γ_{p−1−k} = −γ_k` as residues; for `1 ≤ k ≤ p − 2` these are the zero and the frequency of the conjugate mode."
    },
    {
     "name": "FRC.Horizon.origin_unit_symmetry",
@@ -1687,7 +2721,16 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:G6, 20:G7, 20:X2 — the symmetry of origin and unit. An affine map `x ↦ a·x + b` of the shell keeps the pair `{0, 1}` exactly when it is the identity or `x ↦ 1 − x`, and `x ↦ 1 − x` fixes `x` exactly when `2x = 1`. No generator."
+    "doc": "20:G6, 20:G7, 20:G12, 20:X2 — the symmetry of origin and unit. An affine map `x ↦ a·x + b` of the shell keeps the pair `{0, 1}` exactly when it is the identity or `x ↦ 1 − x`, and `x ↦ 1 − x` fixes `x` exactly when `2x = 1`. No generator."
+   },
+   {
+    "name": "FRC.Horizon.zeros_fill",
+    "module": "FrcCore/Theme/Count",
+    "line": 189,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G6, 20:F7, 20:X2 — the zeros `ρ_k = k + 1`, `1 ≤ k ≤ p − 2`, are the residues other than `0` and `1`. No generator."
    }
   ],
   "X3": [
@@ -1708,6 +2751,19 @@
     "tier": 0,
     "ok": true,
     "doc": "20:G5, 20:X3 — the generator `H = −i(N + ½)` on the modes: `(γ_k + γ_m)·⟨x^k, x^m⟩ = 0` unless both modes are constant. `H` is skew for the pairing, as `N + ½` is."
+   },
+   {
+    "name": "FRC.Rh.chart_generator_eigen",
+    "module": "FrcMathlib/Rh",
+    "line": 303,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "tier": 2,
+    "ok": true,
+    "doc": "20:X3 [chart] — 20-rh's name; the theorem is `FRC.Chart.Generator.chart_generator_eigen` (19 December 2026)."
    }
   ]
  }

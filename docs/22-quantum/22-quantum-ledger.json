@@ -3,7 +3,7 @@
  "tree": "22-quantum-20260625",
  "title": "Quantum Observation over Finite Holographic Substrate",
  "doi": "https://doi.org/10.20944/preprints202606.1160.v3",
- "generated": "5 December 2026",
+ "generated": "19 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -964,7 +964,7 @@
    {
     "name": "FRC.Extension.two_way_tally",
     "module": "FrcCore/Theme/Extension",
-    "line": 440,
+    "line": 414,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -973,7 +973,7 @@
    {
     "name": "FRC.Extension.core_weights",
     "module": "FrcCore/Theme/Extension",
-    "line": 451,
+    "line": 425,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -982,7 +982,7 @@
    {
     "name": "FRC.Extension.root_two_two_way",
     "module": "FrcCore/Theme/Extension",
-    "line": 466,
+    "line": 440,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -991,7 +991,7 @@
    {
     "name": "FRC.Extension.framed_readout",
     "module": "FrcCore/Theme/Extension",
-    "line": 628,
+    "line": 602,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1029,7 +1029,7 @@
    {
     "name": "FRC.Extension.conjugate_pair_tally",
     "module": "FrcCore/Theme/Extension",
-    "line": 485,
+    "line": 459,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1038,7 +1038,7 @@
    {
     "name": "FRC.Extension.trace_recurrence",
     "module": "FrcCore/Theme/Extension",
-    "line": 493,
+    "line": 467,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1047,7 +1047,7 @@
    {
     "name": "FRC.Extension.dial_shift",
     "module": "FrcCore/Theme/Extension",
-    "line": 527,
+    "line": 501,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1056,7 +1056,7 @@
    {
     "name": "FRC.Extension.dial_tally",
     "module": "FrcCore/Theme/Extension",
-    "line": 553,
+    "line": 527,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1065,7 +1065,7 @@
    {
     "name": "FRC.Extension.framed_readout",
     "module": "FrcCore/Theme/Extension",
-    "line": 628,
+    "line": 602,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1154,7 +1154,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "00:F4, 22:C13, 22:X2 — the shared core of two framed shells: an element of both cycles `C_{4κ}` and `C_{4κ'}` lies in `Q₄` when the capacities are coprime (`κ a = κ' b + 1` the Bezout witness), and `Q₄` lies in every such cycle."
+    "doc": "00:F4, 10:D8, 22:C13, 22:X2 — the shared core of two framed shells: an element of both cycles `C_{4κ}` and `C_{4κ'}` lies in `Q₄` when the capacities are coprime (`κ a = κ' b + 1` the Bezout witness), and `Q₄` lies in every such cycle."
    },
    {
     "name": "FRC.Observation.no_quarter_turn",
@@ -1952,7 +1952,7 @@
    {
     "name": "FRC.Extension.two_way_tally",
     "module": "FrcCore/Theme/Extension",
-    "line": 440,
+    "line": 414,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1980,7 +1980,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "00:F4, 22:C13, 22:X2 — the shared core of two framed shells: an element of both cycles `C_{4κ}` and `C_{4κ'}` lies in `Q₄` when the capacities are coprime (`κ a = κ' b + 1` the Bezout witness), and `Q₄` lies in every such cycle."
+    "doc": "00:F4, 10:D8, 22:C13, 22:X2 — the shared core of two framed shells: an element of both cycles `C_{4κ}` and `C_{4κ'}` lies in `Q₄` when the capacities are coprime (`κ a = κ' b + 1` the Bezout witness), and `Q₄` lies in every such cycle."
    },
    {
     "name": "FRC.Observation.no_quarter_turn",
@@ -2101,7 +2101,7 @@
    {
     "name": "FRC.Extension.framed_readout",
     "module": "FrcCore/Theme/Extension",
-    "line": 628,
+    "line": 602,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -2374,7 +2374,7 @@
    {
     "name": "FRC.Extension.conjugate_pair_tally",
     "module": "FrcCore/Theme/Extension",
-    "line": 485,
+    "line": 459,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -2383,7 +2383,7 @@
    {
     "name": "FRC.Extension.trace_recurrence",
     "module": "FrcCore/Theme/Extension",
-    "line": 493,
+    "line": 467,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -2392,7 +2392,7 @@
    {
     "name": "FRC.Extension.dial_shift",
     "module": "FrcCore/Theme/Extension",
-    "line": 527,
+    "line": 501,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -2401,7 +2401,7 @@
    {
     "name": "FRC.Extension.dial_tally",
     "module": "FrcCore/Theme/Extension",
-    "line": 553,
+    "line": 527,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -2410,7 +2410,7 @@
    {
     "name": "FRC.Extension.framed_readout",
     "module": "FrcCore/Theme/Extension",
-    "line": 628,
+    "line": 602,
     "axioms": [],
     "tier": 0,
     "ok": true,

@@ -3,7 +3,7 @@
  "tree": "10-dimensions-20260720",
  "title": "Dimensional Analysis over Finite Holographic Substrate",
  "doi": "https://doi.org/10.3390/e28101122",
- "generated": "8 December 2026",
+ "generated": "19 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -189,11 +189,19 @@
     },
     {
      "label": "D5",
-     "predicate": "The unit association (00:D7): a unit of measure is a reciprocal relation between two count systems, counts of one frame per count of another, the unit flag its domain form; the Planck constants carry the flag, $[h]=\\unithbar=\\Iq$, the action quantum anchored to the order-four flag; the Planck relation the one interface introducing energy without a mass primitive. Falsifier: an empirically closed expression that adds an observer count to a unitful measure without the conversion quantum, or an absolute unit value registered by an embedded observer.",
+     "predicate": "The unit association (00:D7): a physical quantity is a Subject count read in a Carrier unit, and a unit's domain is its record on the flag subgroup. Falsifier: a closed expression adding a count to a unitful measure without the conversion quantum, or two measures' product to their counts' product without its square; or a registered absolute unit value.",
      "tag": "D",
-     "source": "Prop.~\\ref{prop:h-domain}, Rems.~\\ref{rem:units-reciprocal}, \\ref{rem:classical-energy}, \\S\\ref{sec:domains-flag}; \\href{https://finitering.space/ledger.html#D7}{00:D7}",
+     "source": "Def.~\\ref{def:unit-record}, Rems.~\\ref{rem:units-reciprocal}, \\ref{rem:classical-energy}, \\S\\ref{sec:domains-flag}; \\href{https://finitering.space/ledger.html#D7}{00:D7}",
      "key": "p10021",
      "name": null
+    },
+    {
+     "label": "D8",
+     "predicate": "The crossing has order four: the Carrier residues whose order divides $\\p-1$ form a cyclic group of order $4\\gcd(\\kap,\\dS)$ that contains the core $\\{1,\\hbar,-1,-\\hbar\\}$; a record keeps orders, so $\\hbar$ has the record $\\unitT^{\\kap}$ or $\\unitT^{3\\kap}$ and $-1$ the record $\\unitT^{\\pi}$; $\\unithbar=[h]=\\Iq$ in the frame's orientation, $h=2\\pi\\hbar$, and $-\\hbar$ has $\\Iq^{-1}$. Three pairs.",
+     "tag": "T",
+     "source": "Thm.~\\ref{thm:crossing-order}, Prop.~\\ref{prop:h-domain}\\newline \\pywit{dimensions}{p10057}{D8}, \\leanwit{FrcCore}{p10057}{D8}, \\leanwit{FrcMathlib}{p10057}{D8} \\lean{Dimensions.order\\_four\\_iff, FRC.Dimensions.record\\_order\\_four, FRC.Dimensions.flag\\_order\\_four, FRC.Observation.shared\\_core}",
+     "key": "p10057",
+     "name": "crossing_has_order_four"
     },
     {
      "label": "D6",
@@ -483,6 +491,9 @@
   "E5": [
    "B10",
    "B13"
+  ],
+  "D8": [
+   "D17"
   ]
  },
  "lean": {
@@ -529,7 +540,7 @@
    {
     "name": "FRC.Dimensions.Dom.mul_inv",
     "module": "FrcCore/Dimensions",
-    "line": 97,
+    "line": 98,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -592,7 +603,7 @@
    {
     "name": "FRC.Dimensions.Dom.pow_eq",
     "module": "FrcCore/Dimensions",
-    "line": 111,
+    "line": 112,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -707,7 +718,7 @@
    {
     "name": "FRC.Dimensions.meridian_transport",
     "module": "FrcCore/Dimensions",
-    "line": 240,
+    "line": 241,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -766,7 +777,7 @@
    {
     "name": "FRC.Dimensions.Dom.inv_inv",
     "module": "FrcCore/Dimensions",
-    "line": 101,
+    "line": 102,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -775,7 +786,7 @@
    {
     "name": "FRC.Dimensions.deltaC_involutive",
     "module": "FrcCore/Dimensions",
-    "line": 257,
+    "line": 258,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -794,7 +805,7 @@
     ],
     "tier": 2,
     "ok": true,
-    "doc": "10:D2 — the elements of order four of `D_p` are exactly `I_q = (0, κ)` and `I_q⁻¹ = (0, 3κ)`: every one lies in the time-exponent factor."
+    "doc": "10:D2, 10:D8 — the elements of order four of `D_p` are exactly `I_q = (0, κ)` and `I_q⁻¹ = (0, 3κ)`: every one lies in the time-exponent factor."
    },
    {
     "name": "FRC.Dimensions.unique_order_four_subgroup",
@@ -863,16 +874,16 @@
    {
     "name": "FRC.Dimensions.flag_order_four",
     "module": "FrcCore/Dimensions",
-    "line": 201,
+    "line": 202,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "10:D2, 10:X3 — `I_q² = [T]^π`, the half-period `π = 2κ`, and `I_q, I_q², I_q³ ≠ 1`: the flag has order four."
+    "doc": "10:D2, 10:D8, 10:X3 — `I_q² = [T]^π`, the half-period `π = 2κ`, and `I_q, I_q², I_q³ ≠ 1`: the flag has order four."
    },
    {
     "name": "FRC.Dimensions.no_flag_of_space",
     "module": "FrcCore/Dimensions",
-    "line": 223,
+    "line": 224,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -881,7 +892,7 @@
    {
     "name": "FRC.Dimensions.order_four_13",
     "module": "FrcCore/Dimensions",
-    "line": 235,
+    "line": 236,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -956,11 +967,53 @@
    {
     "name": "FRC.Dimensions.record_values",
     "module": "FrcCore/Dimensions",
-    "line": 270,
+    "line": 271,
     "axioms": [],
     "tier": 0,
     "ok": true,
     "doc": "10:D3 — the record `s ↦ I_q^s` on `s = 0, 1, 2, 3` takes the four values `1, (0, κ), (0, 2κ), (0, 3κ)` of the flag subgroup, and returns to `1` at `s = 4`; its values at `0` and `2` are the parity subgroup, the chart shadow of the four-cycle."
+   }
+  ],
+  "D8": [
+   {
+    "name": "FRC.Dimensions.order_four_iff",
+    "module": "FrcMathlib/Dimensions",
+    "line": 491,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "tier": 2,
+    "ok": true,
+    "doc": "10:D2, 10:D8 — the elements of order four of `D_p` are exactly `I_q = (0, κ)` and `I_q⁻¹ = (0, 3κ)`: every one lies in the time-exponent factor."
+   },
+   {
+    "name": "FRC.Dimensions.record_order_four",
+    "module": "FrcCore/Dimensions",
+    "line": 298,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "10:D8 — **a record of the Carrier's core has order four.** Let `hbar * hbar = -1` on the Carrier (the quarter-turn `ħ`), and let `ρ` send the core `{1, hbar, -1, -hbar}` (the residues `x` with `(x * x) * (x * x) = 1`) into the lattice, multiplicative on the core, with `ρ 1 = 1` and the label of the half-turn not neutral, `ρ (-1) ≠ 1`. Then `(ρ hbar)² = ρ (-1) ≠ 1` and `(ρ hbar)⁴ = 1`, so `ρ hbar` has order four, and the partner `-hbar` has the inverse label."
+   },
+   {
+    "name": "FRC.Dimensions.flag_order_four",
+    "module": "FrcCore/Dimensions",
+    "line": 202,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "10:D2, 10:D8, 10:X3 — `I_q² = [T]^π`, the half-period `π = 2κ`, and `I_q, I_q², I_q³ ≠ 1`: the flag has order four."
+   },
+   {
+    "name": "FRC.Observation.shared_core",
+    "module": "FrcCore/Theme/Observation",
+    "line": 432,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "00:F4, 10:D8, 22:C13, 22:X2 — the shared core of two framed shells: an element of both cycles `C_{4κ}` and `C_{4κ'}` lies in `Q₄` when the capacities are coprime (`κ a = κ' b + 1` the Bezout witness), and `Q₄` lies in every such cycle."
    }
   ],
   "D6": [
@@ -992,7 +1045,7 @@
    {
     "name": "FRC.Dimensions.flagged_readings",
     "module": "FrcCore/Dimensions",
-    "line": 278,
+    "line": 279,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1001,7 +1054,7 @@
    {
     "name": "FRC.Dimensions.flag_inaccessible13",
     "module": "FrcCore/Dimensions",
-    "line": 411,
+    "line": 439,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1222,7 +1275,7 @@
    {
     "name": "FRC.Dimensions.G_unique",
     "module": "FrcCore/Dimensions",
-    "line": 302,
+    "line": 330,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1231,7 +1284,7 @@
    {
     "name": "FRC.Dimensions.root_pair",
     "module": "FrcCore/Dimensions",
-    "line": 491,
+    "line": 519,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1240,7 +1293,7 @@
    {
     "name": "FRC.Dimensions.linkage",
     "module": "FrcCore/Dimensions",
-    "line": 318,
+    "line": 346,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1249,7 +1302,7 @@
    {
     "name": "FRC.Dimensions.carrier233",
     "module": "FrcCore/Dimensions",
-    "line": 353,
+    "line": 381,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1258,7 +1311,7 @@
    {
     "name": "FRC.Dimensions.carrierLab",
     "module": "FrcCore/Dimensions",
-    "line": 362,
+    "line": 390,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1321,7 +1374,7 @@
    {
     "name": "FRC.Dimensions.linkage",
     "module": "FrcCore/Dimensions",
-    "line": 318,
+    "line": 346,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1330,7 +1383,7 @@
    {
     "name": "FRC.Dimensions.carrier233",
     "module": "FrcCore/Dimensions",
-    "line": 353,
+    "line": 381,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1339,7 +1392,7 @@
    {
     "name": "FRC.Dimensions.carrierLab",
     "module": "FrcCore/Dimensions",
-    "line": 362,
+    "line": 390,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1350,7 +1403,7 @@
    {
     "name": "FRC.Dimensions.minimality",
     "module": "FrcCore/Dimensions",
-    "line": 380,
+    "line": 408,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1385,7 +1438,7 @@
    {
     "name": "FRC.Dimensions.realized13",
     "module": "FrcCore/Dimensions",
-    "line": 398,
+    "line": 426,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1405,7 +1458,7 @@
    {
     "name": "FRC.Dimensions.realized13",
     "module": "FrcCore/Dimensions",
-    "line": 398,
+    "line": 426,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1439,7 +1492,7 @@
    {
     "name": "FRC.Dimensions.realized13",
     "module": "FrcCore/Dimensions",
-    "line": 398,
+    "line": 426,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1450,7 +1503,7 @@
    {
     "name": "FRC.Dimensions.charge13",
     "module": "FrcCore/Dimensions",
-    "line": 463,
+    "line": 491,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1459,7 +1512,7 @@
    {
     "name": "FRC.Dimensions.charge29",
     "module": "FrcCore/Dimensions",
-    "line": 469,
+    "line": 497,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1468,7 +1521,7 @@
    {
     "name": "FRC.Dimensions.no_charge17",
     "module": "FrcCore/Dimensions",
-    "line": 474,
+    "line": 502,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1477,7 +1530,7 @@
    {
     "name": "FRC.Dimensions.no_charge41",
     "module": "FrcCore/Dimensions",
-    "line": 477,
+    "line": 505,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1527,7 +1580,7 @@
    {
     "name": "FRC.Dimensions.recovery13",
     "module": "FrcCore/Dimensions",
-    "line": 443,
+    "line": 471,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1551,7 +1604,7 @@
    {
     "name": "FRC.Dimensions.window_ladder",
     "module": "FrcCore/Dimensions",
-    "line": 418,
+    "line": 446,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1601,7 +1654,7 @@
    {
     "name": "FRC.Dimensions.realized13",
     "module": "FrcCore/Dimensions",
-    "line": 398,
+    "line": 426,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1610,7 +1663,7 @@
    {
     "name": "FRC.Dimensions.recovery13",
     "module": "FrcCore/Dimensions",
-    "line": 443,
+    "line": 471,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1619,7 +1672,7 @@
    {
     "name": "FRC.Dimensions.energy_momentum13",
     "module": "FrcCore/Dimensions",
-    "line": 454,
+    "line": 482,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1684,7 +1737,7 @@
    {
     "name": "FRC.Dimensions.resolution_floor",
     "module": "FrcCore/Dimensions",
-    "line": 430,
+    "line": 458,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1695,7 +1748,7 @@
    {
     "name": "FRC.Dimensions.resolution_floor",
     "module": "FrcCore/Dimensions",
-    "line": 430,
+    "line": 458,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1706,7 +1759,7 @@
    {
     "name": "FRC.Dimensions.G_unique",
     "module": "FrcCore/Dimensions",
-    "line": 302,
+    "line": 330,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1715,7 +1768,7 @@
    {
     "name": "FRC.Dimensions.root_pair",
     "module": "FrcCore/Dimensions",
-    "line": 491,
+    "line": 519,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1777,7 +1830,7 @@
    {
     "name": "FRC.Dimensions.realized13",
     "module": "FrcCore/Dimensions",
-    "line": 398,
+    "line": 426,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1810,7 +1863,7 @@
    {
     "name": "FRC.Dimensions.realized13",
     "module": "FrcCore/Dimensions",
-    "line": 398,
+    "line": 426,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1860,16 +1913,16 @@
    {
     "name": "FRC.Dimensions.flag_order_four",
     "module": "FrcCore/Dimensions",
-    "line": 201,
+    "line": 202,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "10:D2, 10:X3 — `I_q² = [T]^π`, the half-period `π = 2κ`, and `I_q, I_q², I_q³ ≠ 1`: the flag has order four."
+    "doc": "10:D2, 10:D8, 10:X3 — `I_q² = [T]^π`, the half-period `π = 2κ`, and `I_q, I_q², I_q³ ≠ 1`: the flag has order four."
    },
    {
     "name": "FRC.Dimensions.no_flag_of_space",
     "module": "FrcCore/Dimensions",
-    "line": 223,
+    "line": 224,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1878,7 +1931,7 @@
    {
     "name": "FRC.Dimensions.order_four_13",
     "module": "FrcCore/Dimensions",
-    "line": 235,
+    "line": 236,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1889,7 +1942,7 @@
    {
     "name": "FRC.Dimensions.charge13",
     "module": "FrcCore/Dimensions",
-    "line": 463,
+    "line": 491,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1898,7 +1951,7 @@
    {
     "name": "FRC.Dimensions.charge29",
     "module": "FrcCore/Dimensions",
-    "line": 469,
+    "line": 497,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1907,7 +1960,7 @@
    {
     "name": "FRC.Dimensions.no_charge17",
     "module": "FrcCore/Dimensions",
-    "line": 474,
+    "line": 502,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1916,7 +1969,7 @@
    {
     "name": "FRC.Dimensions.no_charge41",
     "module": "FrcCore/Dimensions",
-    "line": 477,
+    "line": 505,
     "axioms": [],
     "tier": 0,
     "ok": true,

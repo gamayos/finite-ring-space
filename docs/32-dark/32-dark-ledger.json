@@ -1,9 +1,9 @@
 {
  "paper": "32-dark",
  "tree": "32-dark-20260627",
- "title": "The Dark Sector over Finite Substrate",
- "doi": "https://doi.org/10.20944/preprints202606.1689.v1",
- "generated": "7 December 2026",
+ "title": "The Dark Sector over Finite Holographic Substrate",
+ "doi": "https://www.alphaxiv.org/abs/2612.finite-holographic-substrate-gravitation",
+ "generated": "19 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -13,7 +13,7 @@
      "label": "A1",
      "predicate": "The substrate: the Carrier of capacity $\\dS$ and cardinality $\\Om=4\\dS+1$, coordinatised by a frame as $\\F_\\Om$, and the Subject with its frame and its drive.",
      "tag": "I",
-     "source": "\\S\\ref{sub:substrate}; \\citep{akhtman2026gravity,akhtman2026quantum}",
+     "source": "\\S\\ref{sec:substrate}; \\citep{akhtman2026gravity,akhtman2026quantum}",
      "key": "p32001",
      "name": null
     },
@@ -53,7 +53,7 @@
      "label": "A6",
      "predicate": "The outward scale horizon: at that horizon of a frame the reading rotates from the space domain to the wavenumber domain.",
      "tag": "I",
-     "source": "\\S\\ref{sub:substrate}; \\citep{akhtman2026gravity}",
+     "source": "\\S\\ref{sec:substrate}; \\citep{akhtman2026gravity}",
      "key": "p32006",
      "name": null
     },
@@ -131,7 +131,7 @@
      "label": "B1",
      "predicate": "Gravity is the relaxation of forced frame drift, the naming of the gravity paper. In the dark sector a gravitating species that supplies the galactic and the cosmological abundance falsifies it; its prediction row here is P6.",
      "tag": "D",
-     "source": "\\S\\ref{sub:substrate}; \\citep{akhtman2026gravity}",
+     "source": "\\S\\ref{sec:substrate}; \\citep{akhtman2026gravity}",
      "key": "p21010",
      "name": null
     },

@@ -221,7 +221,7 @@ theorem J_eq {n k l : Nat} (hk : k < n) (hl : l < n) :
 theorem W_sq' (F : Frame p κ g) (k j : Nat) :
     sumRange (fun l => W g k l * W g l j) (p - 1) = -(J (p - 1) k j) := F.W_sq k j
 
-/-- 6:B5, 6:B7 (`J² = 1`, entrywise): the reversal is an involution, so `F⁴ = J² = 1`. -/
+/-- 6:B5, 6:B7, 20:E14 (`J² = 1`, entrywise): the reversal is an involution, so `F⁴ = J² = 1`. -/
 theorem J_sq (F : Frame p κ g) {k j : Nat} (hk : k < p - 1) (hj : j < p - 1) :
     sumRange (fun l => (J (p - 1) k l : Shell p) * J (p - 1) l j) (p - 1) = (if k = j then (1 : Shell p) else 0) := by
   have hn := F.n_pos
@@ -232,7 +232,7 @@ theorem J_sq (F : Frame p κ g) {k j : Nat} (hk : k < p - 1) (hj : j < p - 1) :
     | isTrue e => by rw [ite_eq_left e, ite_eq_left e.symm]
     | isFalse e => by rw [ite_eq_right e, ite_eq_right (fun h => e h.symm)]
 
-/-- 6:B5, 6:B7 (`F² = J`, entrywise): the quarter-turn transform squares to the reversal. -/
+/-- 6:B5, 6:B7, 20:E14 (`F² = J`, entrywise): the quarter-turn transform squares to the reversal. -/
 theorem F_sq (F : Frame p κ g) (k j : Nat) :
     sumRange (fun l => Fmat g κ k l * Fmat g κ l j) (p - 1) = J (p - 1) k j := by
   have e : ∀ l, Fmat g κ k l * Fmat g κ l j = (quarterTurn g κ * quarterTurn g κ) * (W g k l * W g l j) := by

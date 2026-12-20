@@ -1454,7 +1454,7 @@ theorem generates (F : Frame p κ g) : Generates g (p - 1) := by
   exact mem_powList (Pigeonhole.mem_of_nodup_of_length (p - 1) (powList g (p - 1)) (F.powList_nodup (Nat.le_refl _))
     hb (powList_length g (p - 1)) v hv0 (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le hv (Nat.le_of_eq (FRC.Nat.sub_add_cancel Pos.pos).symm))))
 
-/-- Every nonzero residue is a power of the drive, on residues. -/
+/-- 20:E15 — every nonzero residue is a power of the drive, on residues. -/
 theorem eq_pow_of_ne_zero (F : Frame p κ g) {x : Shell p} (hx : x ≠ 0) :
     ∃ m, m < p - 1 ∧ g ^ m = x := by
   have hv : 0 < x.val := Nat.pos_of_ne_zero (fun h => hx (ext h))
@@ -4579,7 +4579,7 @@ theorem exists_order_of_dvd (hp : FRC.Nat.isPrime p) :
 
 /-! ## The drive: a primitive root, and its powers exhaust the nonzero residues -/
 
-/-- A primitive root: `g^{p−1} = 1` and no positive power below `p − 1` is `1`. -/
+/-- 20:B4, 20:G12 — a primitive root: `g^{p−1} = 1` and no positive power below `p − 1` is `1`. -/
 theorem exists_primitive (hp : FRC.Nat.isPrime p) :
     ∃ g : Shell p, g ≠ 0 ∧ g ^ (p - 1) = 1 ∧ ∀ l, l < p - 1 → 0 < l → g ^ l ≠ 1 := by
   have hp1 : 0 < p - 1 := by
@@ -6472,7 +6472,7 @@ theorem wrap_quantised (a : Nat) : (ofNat a : Shell q) = 0 ↔ ∃ k, a = q * k 
 
 /-! ## 22:C13 — the forced complex sector -/
 
-/-- 00:F4, 22:C13, 22:X2 — the shared core of two framed shells: an element of both cycles `C_{4κ}` and `C_{4κ'}` lies in `Q₄` when
+/-- 00:F4, 10:D8, 22:C13, 22:X2 — the shared core of two framed shells: an element of both cycles `C_{4κ}` and `C_{4κ'}` lies in `Q₄` when
 the capacities are coprime (`κ a = κ' b + 1` the Bezout witness), and `Q₄` lies in every such cycle. -/
 theorem shared_core {κ κ' a b : Nat} (hbez : κ * a = κ' * b + 1) (x : Shell q) (hx : x ^ (4 * κ) = 1)
     (hx' : x ^ (4 * κ') = 1) :

@@ -3,7 +3,7 @@
  "tree": "28-flavour-20260626",
  "title": "Fermion Flavour Sector over Finite Substrate",
  "doi": "https://doi.org/10.20944/preprints202606.2124.v1",
- "generated": "4 December 2026",
+ "generated": "19 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -35,7 +35,7 @@
     },
     {
      "label": "A4",
-     "predicate": "The Gatto--Sartori--Tonin, Georgi--Jarlskog, and lopsided-$\\SU(5)$ textures.",
+     "predicate": "The Gatto--Sartori--Tonin texture with its texture zero, the Georgi--Jarlskog texture, and the lopsided-$\\SU(5)$ texture.",
      "tag": "I",
      "source": "\\cite{gattosartoritonin1968,georgijarlskog1979,albrightbarr1998}",
      "key": "p28004",
@@ -151,9 +151,9 @@
     },
     {
      "label": "C6",
-     "predicate": "The Gatto Cabibbo relation $V_{us}=|\\sqrt{m_d/m_s}-e^{i\\varphi}\\sqrt{m_u/m_c}|$, the phase $\\varphi$ a kernel datum ($85^\\circ\\pm10^\\circ$ from the data).",
+     "predicate": "The Gatto Cabibbo relation $V_{us}=|\\sqrt{m_d/m_s}-e^{i\\varphi}\\sqrt{m_u/m_c}|$ on the texture zero, the phase $\\varphi$ a kernel datum ($85^\\circ\\pm10^\\circ$ from the data).",
      "tag": "T",
-     "source": "Prop.~\\ref{prop:gatto}\\newline \\pywit{flavour}{p28017}{C6}, \\leanwit{FrcCore}{p28017}{C6}, \\leanwit{FrcMathlib}{p28017}{C6} \\lean{FRC.Flavour.gst\\_relation, FRC.Flavour.cabibbo\\_modulus, Flavour.gatto\\_leading}",
+     "source": "Prop.~\\ref{prop:gatto}\\newline \\pywit{flavour}{p28017}{C6}, \\leanwit{FrcCore}{p28017}{C6}, \\leanwit{FrcMathlib}{p28017}{C6}; rests on A4 \\lean{FRC.Flavour.gst\\_relation, FRC.Flavour.cabibbo\\_modulus, Flavour.gatto\\_leading}",
      "key": "p28017",
      "name": "gatto_cabibbo_relation"
     },
@@ -245,9 +245,9 @@
     },
     {
      "label": "X4",
-     "predicate": "\\textbf{The Cabibbo angle} is the Gatto relation $V_{us}=|\\sqrt{m_d/m_s}-e^{i\\varphi}\\sqrt{m_u/m_c}|$ following from the role-depth texture, the leading term at $0.3\\%$ and the phase $\\varphi$ a kernel datum, so two otherwise-independent observables are tied rather than measured apart.",
+     "predicate": "\\textbf{The Cabibbo angle} is the Gatto relation $V_{us}=|\\sqrt{m_d/m_s}-e^{i\\varphi}\\sqrt{m_u/m_c}|$ following from the role-depth texture with the Gatto texture zero, the leading term at $0.3\\%$ and the phase $\\varphi$ a kernel datum, so two otherwise-independent observables are tied rather than measured apart.",
      "tag": "T",
-     "source": "Proposition~\\ref{prop:gatto}\\newline \\pywit{flavour}{p28028}{X4}, \\leanwit{FrcCore}{p28028}{X4}, \\leanwit{FrcMathlib}{p28028}{X4} \\lean{FRC.Flavour.gst\\_relation, FRC.Flavour.cabibbo\\_modulus, Flavour.gatto\\_leading}",
+     "source": "Proposition~\\ref{prop:gatto}\\newline \\pywit{flavour}{p28028}{X4}, \\leanwit{FrcCore}{p28028}{X4}, \\leanwit{FrcMathlib}{p28028}{X4}; rests on A4 \\lean{FRC.Flavour.gst\\_relation, FRC.Flavour.cabibbo\\_modulus, Flavour.gatto\\_leading}",
      "key": "p28028",
      "name": "cabibbo_angle_gatto"
     },
@@ -325,7 +325,7 @@
      "label": "P3",
      "predicate": "Cabibbo $V_{us}=|\\sqrt{m_d/m_s}-e^{i\\varphi}\\sqrt{m_u/m_c}|$: leading term $0.224^{+0.011}_{-0.004}$ vs $0.2243$ ($0.3\\%$), the up term $\\pm0.04$ with $\\varphi$ open. Falsifier: no $\\varphi$ satisfying the relation within the input band.",
      "tag": "T",
-     "source": "C6\\newline \\pywit{flavour}{p28038}{P3}, \\leanwit{FrcCore}{p28038}{P3}, \\leanwit{FrcMathlib}{p28038}{P3}; rests on B3 \\lean{FRC.Flavour.cabibbo\\_modulus, FRC.Flavour.gst\\_relation, Flavour.gatto\\_leading}",
+     "source": "C6\\newline \\pywit{flavour}{p28038}{P3}, \\leanwit{FrcCore}{p28038}{P3}, \\leanwit{FrcMathlib}{p28038}{P3}; rests on A4, B3 \\lean{FRC.Flavour.cabibbo\\_modulus, FRC.Flavour.gst\\_relation, Flavour.gatto\\_leading}",
      "key": "p28038",
      "name": "cabibbo"
     },

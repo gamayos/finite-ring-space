@@ -3,7 +3,7 @@
  "tree": "14-entropy-20260722",
  "title": "De Sitter Entropy Estimates over Finite Holographic Substrate",
  "doi": "https://doi.org/10.20944/preprints202608.0310.v1",
- "generated": "21 November 2026",
+ "generated": "19 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -385,7 +385,7 @@
    "rows": [
     {
      "label": "Y1",
-     "predicate": "The closure budget: the horizon depth of Lemma~\\ref{lem:octant}(i) is the total reciprocal-registration budget --- out and back draw on one quarter-sector count and the exchange must close within it. A hypothesis of the paper, not an import of chart geometry; its continuum shadow \\apx{} is the causal diamond of the static patch. The one postulate of the octant lemma, member of $B_{\\mathrm{oct}}$, consumed by C5 and through it by $\\Omega_\\Lambda$. Task: the fixed-point derivation (the out-and-back counts agree at $0$, $\\pi/4$ and $\\pi/2$ alone), which makes the row a theorem.",
+     "predicate": "The closure budget: the horizon depth of Lemma~\\ref{lem:octant}(i) is the total reciprocal-registration budget --- out and back draw on one quarter-sector count and the exchange must close within it. A hypothesis of the paper, not an import of chart geometry; its continuum shadow \\apx{} is the causal diamond of the static patch. The one postulate of the octant lemma, member of $B_{\\mathrm{oct}}$, consumed by C5 and through it by $\\Omega_\\Lambda$. Task: derive (1) that a completed reciprocal exchange determines the phase of each of its $2x$ chronons up to the quarter-turn group and no further, with no leg datum; (2) that an exchange closes only if its $2x$ chronons are pairwise distinct in that datum; (3) the Subject's unit-bearing reading of the depth $\\dS/2$. The row waits on the settlement of the record depth.",
      "tag": "O",
      "source": "\\S\\ref{sec:octant}",
      "key": "p14014",
@@ -1006,7 +1006,7 @@
     ],
     "tier": 2,
     "ok": true,
-    "doc": "14:C7, 14:X3, 14:X6 [ΛCDM] — the octant inversion, moved to the chart theme (`FRC.Chart.octant_inversion`); this name is its alias."
+    "doc": "14:C7, 14:X3, 14:X6, 32:A14 [ΛCDM] — the octant inversion, moved to the chart theme (`FRC.Chart.octant_inversion`); this name is its alias."
    },
    {
     "name": "FRC.Entropy.landing_bracket",
@@ -1019,7 +1019,7 @@
     ],
     "tier": 2,
     "ok": true,
-    "doc": "14:C7, 14:X3 — `0.68368 < tanh²(3π/8) < 0.68369`, a deviation between `0.18σ` and `0.19σ` from `0.685 ± 0.007`."
+    "doc": "14:C7, 14:X3, 32:A14 — `0.68368 < tanh²(3π/8) < 0.68369`, a deviation between `0.18σ` and `0.19σ` from `0.685 ± 0.007`."
    }
   ],
   "C8": [
@@ -1144,7 +1144,7 @@
     ],
     "tier": 2,
     "ok": true,
-    "doc": "14:C7, 14:X3, 14:X6 [ΛCDM] — the octant inversion, moved to the chart theme (`FRC.Chart.octant_inversion`); this name is its alias."
+    "doc": "14:C7, 14:X3, 14:X6, 32:A14 [ΛCDM] — the octant inversion, moved to the chart theme (`FRC.Chart.octant_inversion`); this name is its alias."
    },
    {
     "name": "FRC.Entropy.landing_bracket",
@@ -1157,7 +1157,7 @@
     ],
     "tier": 2,
     "ok": true,
-    "doc": "14:C7, 14:X3 — `0.68368 < tanh²(3π/8) < 0.68369`, a deviation between `0.18σ` and `0.19σ` from `0.685 ± 0.007`."
+    "doc": "14:C7, 14:X3, 32:A14 — `0.68368 < tanh²(3π/8) < 0.68369`, a deviation between `0.18σ` and `0.19σ` from `0.685 ± 0.007`."
    }
   ],
   "X4": [
@@ -1237,7 +1237,7 @@
     ],
     "tier": 2,
     "ok": true,
-    "doc": "14:C7, 14:X3, 14:X6 [ΛCDM] — the octant inversion, moved to the chart theme (`FRC.Chart.octant_inversion`); this name is its alias."
+    "doc": "14:C7, 14:X3, 14:X6, 32:A14 [ΛCDM] — the octant inversion, moved to the chart theme (`FRC.Chart.octant_inversion`); this name is its alias."
    }
   ],
   "X7": [

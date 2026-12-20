@@ -46,11 +46,11 @@ theorem frame_iff_isPrime {p κ : Nat} [Pos p] (hcap : p = 4 * κ + 1) (hκ : 0 
 def PartClause : Prop :=
   ∀ {N R : Nat}, R < N → ∀ f : Nat → Nat, (∀ i, i < N → f i < R) → ¬ ∀ i j, i < N → j < N → f i = f j → i = j
 
-/-- The clause from the master's key `FRC.Ledger.p00197` (00:A4 Observation, its first conjunct `observer_part`): read `f` on the `N` points of the shell `𝔽_N`; the
+/-- The clause from the master's key `FRC.Ledger.p00197` (00:A4 Observation, its third conjunct `observer_part`): read `f` on the `N` points of the shell `𝔽_N`; the
 two points the key finds are distinct and identified. -/
 theorem part_of_master : PartClause := fun {N R} hR f hf hinj =>
   haveI : FRC.Pos N := ⟨Nat.lt_of_le_of_lt (Nat.zero_le R) hR⟩
-  match FRC.Ledger.p00197.1 (Ω := N) (o := R) hR (fun x => f x.val) (fun x => hf x.val x.lt) with
+  match FRC.Ledger.p00197.2.2.1 (Ω := N) (o := R) hR (fun x => f x.val) (fun x => hf x.val x.lt) with
   | ⟨x, y, hxy, e⟩ => hxy (ext (hinj x.val y.val x.lt y.lt e))
 
 namespace A5_5C2

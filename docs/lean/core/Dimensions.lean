@@ -4,6 +4,7 @@ import FrcCore.Sum
 import FrcCore.Instances
 import FrcCore.Poly
 import FrcCore.Meridian
+import FrcCore.Theme.Observation
 
 /-!
 # 10-dimensions — the domain lattice, the unit flag and the Carrier residues, no axioms
@@ -197,7 +198,7 @@ theorem flag_pow (m : Nat) : flag κ ^ m = ⟨0, ofNat (m * κ)⟩ := by
 theorem flag_pow_four : flag κ ^ 4 = 1 := by
   rw [flag_pow, ofNat_four_kappa]; rfl
 
-/-- 10:D2, 10:X3 — `I_q² = [T]^π`, the half-period `π = 2κ`, and `I_q, I_q², I_q³ ≠ 1`: the flag has order four. -/
+/-- 10:D2, 10:D8, 10:X3 — `I_q² = [T]^π`, the half-period `π = 2κ`, and `I_q, I_q², I_q³ ≠ 1`: the flag has order four. -/
 theorem flag_order_four :
     flag κ ^ 2 = T κ ^ (2 * κ) ∧ flag κ ^ 1 ≠ 1 ∧ flag κ ^ 2 ≠ 1 ∧ flag κ ^ 3 ≠ 1 := by
   refine ⟨?_, fun h => ?_, fun h => ?_, fun h => ?_⟩
@@ -289,6 +290,33 @@ theorem flagged_readings :
     rw [Shell.neg_zero, Shell.add_zero]
   · rw [h3, Dom.mul_inv]
   · rw [h5, Dom.mul_inv]
+
+/-- 10:D8 — **a record of the Carrier's core has order four.** Let `hbar * hbar = -1` on the Carrier (the quarter-turn
+`ħ`), and let `ρ` send the core `{1, hbar, -1, -hbar}` (the residues `x` with `(x * x) * (x * x) = 1`) into the lattice,
+multiplicative on the core, with `ρ 1 = 1` and the label of the half-turn not neutral, `ρ (-1) ≠ 1`. Then
+`(ρ hbar)² = ρ (-1) ≠ 1` and `(ρ hbar)⁴ = 1`, so `ρ hbar` has order four, and the partner `-hbar` has the inverse label. -/
+theorem record_order_four {Ω : Nat} [Pos Ω] (hbar : Shell Ω) (hh : hbar * hbar = -1) (ρ : Shell Ω → DomK κ)
+    (hmul : ∀ x y : Shell Ω, (x * x) * (x * x) = 1 → (y * y) * (y * y) = 1 → ρ (x * y) = ρ x * ρ y)
+    (h1 : ρ 1 = 1) (hneg : ρ (-1) ≠ 1) :
+    ρ hbar ^ 2 = ρ (-1) ∧ ρ hbar ^ 2 ≠ 1 ∧ ρ hbar ^ 4 = 1 ∧ ρ (-hbar) = (ρ hbar)⁻¹ := by
+  have ch : (hbar * hbar) * (hbar * hbar) = 1 := by rw [hh, Shell.neg_mul_neg, Shell.mul_one]
+  have cn : ((-1 : Shell Ω) * -1) * ((-1) * -1) = 1 := by
+    rw [Shell.neg_mul_neg, Shell.mul_one, Shell.mul_one]
+  have cnh : (-hbar * -hbar) * (-hbar * -hbar) = 1 := by rw [Shell.neg_mul_neg]; exact ch
+  have e2 : ρ hbar ^ 2 = ρ (-1) := by
+    have : ρ hbar ^ 2 = ρ hbar * ρ hbar := by
+      rw [Dom.pow_succ, Dom.pow_succ, Dom.pow_zero, Dom.one_mul]
+    rw [this, ← hmul hbar hbar ch ch, hh]
+  have e4 : ρ hbar ^ 4 = 1 := by
+    have : ρ hbar ^ 4 = ρ hbar ^ 2 * ρ hbar ^ 2 := Dom.pow_add (ρ hbar) 2 2
+    rw [this, e2, ← hmul (-1) (-1) cn cn, Shell.neg_mul_neg, Shell.mul_one, h1]
+  have einv : ρ (-hbar) = (ρ hbar)⁻¹ := by
+    have hp : ρ hbar * ρ (-hbar) = 1 := by
+      rw [← hmul hbar (-hbar) ch cnh, ← Shell.mul_neg, hh, Shell.neg_neg, h1]
+    have : (ρ hbar)⁻¹ * (ρ hbar * ρ (-hbar)) = (ρ hbar)⁻¹ * 1 := by rw [hp]
+    rw [← Dom.mul_assoc, Dom.inv_mul, Dom.one_mul, Dom.mul_one] at this
+    exact this
+  exact ⟨e2, fun hc => hneg (e2 ▸ hc), e4, einv⟩
 
 end shell
 
@@ -525,6 +553,9 @@ theorem internal_flag : (∀ (κ : Nat) [FRC.Pos κ], FRC.Dimensions.flag κ ^ (
 /-- 10:D3 (p10019) — The lift: the flag records the quarter the chart duality forgets --- on charts the cardinal skeleton acts as $s\bmod2$ ($F$ exchanges the conjugate charts, $J$ fixes them), on labels $s\mapsto\Iq^{s}$ is an isomorphism $\Z_4\to\langle\Iq\rangle$ whose quotient by $\{0,2\kap\}$ returns the chart action; on the Carrier $\hbar^{2}=-1$, $\hbar^{4}=1$, $\hbar^{2}\ne1$, the crossing quantum of order four, never two. Shells $(13,2)$, $(173,3)$; Carriers $233$, $2\,408\,561$. -/
 theorem lift_records_quarter : ∀ (κ : Nat) [FRC.Pos κ], FRC.Dimensions.flag κ ^ (0 : Nat) = (1 : FRC.Dimensions.DomK κ) ∧ FRC.Dimensions.flag κ ^ (1 : Nat) = { r := (0 : FRC.Shell ((4 : Nat) * κ + (1 : Nat))), s := FRC.Shell.ofNat κ } ∧ FRC.Dimensions.flag κ ^ (2 : Nat) = { r := (0 : FRC.Shell ((4 : Nat) * κ + (1 : Nat))), s := FRC.Shell.ofNat ((2 : Nat) * κ) } ∧ FRC.Dimensions.flag κ ^ (3 : Nat) = { r := (0 : FRC.Shell ((4 : Nat) * κ + (1 : Nat))), s := FRC.Shell.ofNat ((3 : Nat) * κ) } ∧ FRC.Dimensions.flag κ ^ (4 : Nat) = (1 : FRC.Dimensions.DomK κ) ∧ FRC.Dimensions.flag κ ^ (2 : Nat) * FRC.Dimensions.flag κ ^ (2 : Nat) = (1 : FRC.Dimensions.DomK κ) :=
   @FRC.Dimensions.record_values
+set_option linter.defProp false in
+/-- 10:D8 (p10057) — The crossing has order four: the Carrier residues whose order divides $\p-1$ form a cyclic group of order $4\gcd(\kap,\dS)$ that contains the core $\{1,\hbar,-1,-\hbar\}$; a record keeps orders, so $\hbar$ has the record $\unitT^{\kap}$ or $\unitT^{3\kap}$ and $-1$ the record $\unitT^{\pi}$; $\unithbar=[h]=\Iq$ in the frame's orientation, $h=2\pi\hbar$, and $-\hbar$ has $\Iq^{-1}$. Three pairs. -/
+def crossing_has_order_four := And.intro @FRC.Dimensions.record_order_four (And.intro @FRC.Dimensions.flag_order_four (@FRC.Observation.shared_core))
 /-- 10:D6 (p10022) — The flagged readings over the counts: $\unitE=[h][f]=\Iq\unitT^{-1}$, $[p]=\unithbar[k]=\Iq\unitL^{-1}$, one quantity per pair, the flagged reading one capacity step above its count; $[S]=\unitE\unitT=\Iq$ and every phase count neutral, $\unitE\unitT\unithbar^{-1}=1$; the absolute unit is horizon-inaccessible (no monomial of a window $H\ll\kap$ expresses the flag) and becomes visible at $\kap\le H<2\kap$. -/
 theorem flagged_readings_counts : (∀ (κ : Nat) [FRC.Pos κ], FRC.Dimensions.energy κ = { r := (0 : FRC.Shell ((4 : Nat) * κ + (1 : Nat))), s := FRC.Shell.ofNat κ + (-1 : FRC.Shell ((4 : Nat) * κ)) } ∧ FRC.Dimensions.mom κ = { r := (-1 : FRC.Shell ((4 : Nat) * κ + (1 : Nat))), s := FRC.Shell.ofNat κ } ∧ FRC.Dimensions.energy κ * FRC.Dimensions.T κ = FRC.Dimensions.flag κ ∧ FRC.Dimensions.energy κ * FRC.Dimensions.T κ * (FRC.Dimensions.flag κ)⁻¹ = (1 : FRC.Dimensions.DomK κ) ∧ FRC.Dimensions.mom κ * FRC.Dimensions.L κ * (FRC.Dimensions.flag κ)⁻¹ = (1 : FRC.Dimensions.DomK κ)) ∧ (∀ (x : FRC.Dimensions.DomK (3 : Nat)), x.r.val ≤ (2 : Nat) ∨ (11 : Nat) ≤ x.r.val → x.s.val ≤ (2 : Nat) ∨ (10 : Nat) ≤ x.s.val → x ≠ FRC.Dimensions.flag (3 : Nat)) ∧ { r := (0 : FRC.Shell ((4 : Nat) * (3 : Nat) + (1 : Nat))), s := (3 : FRC.Shell ((4 : Nat) * (3 : Nat))) } = FRC.Dimensions.flag (3 : Nat) :=
   And.intro @FRC.Dimensions.flagged_readings (@FRC.Dimensions.flag_inaccessible13)

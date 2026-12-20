@@ -44,6 +44,7 @@
    "10:D2": "Dimensions",
    "10:D3": "Dimensions",
    "10:D6": "Dimensions",
+   "10:D8": "Dimensions",
    "10:E4": "Dimensions",
    "10:E5": "Dimensions",
    "10:E9": "Dimensions",
@@ -71,6 +72,7 @@
    "10:D2": "Dimensions",
    "10:D3": "Dimensions",
    "10:D6": "Dimensions",
+   "10:D8": "Dimensions",
    "10:E2": "Dimensions",
    "10:E3": "Dimensions",
    "10:E4": "Dimensions",
@@ -489,8 +491,7 @@
  "20-rh": {
   "module": "Rh",
   "FrcCore": {
-   "20:A2": "Rh",
-   "20:A3": "Rh",
+   "20:A14": "Rh",
    "20:A4": "Rh",
    "20:B1": "Rh",
    "20:B10": "Rh",
@@ -512,6 +513,9 @@
    "20:G19": "Rh",
    "20:G2": "Rh",
    "20:G20": "Rh",
+   "20:G21": "Rh",
+   "20:G22": "Rh",
+   "20:G23": "Rh",
    "20:G3": "Rh",
    "20:G5": "Rh",
    "20:G6": "Rh",
@@ -531,7 +535,8 @@
    "20:D17": "Rh",
    "20:D18": "Rh",
    "20:E12": "Rh",
-   "20:E13": "Rh"
+   "20:E13": "Rh",
+   "20:X3": "Rh"
   }
  },
  "25-godel": {
@@ -606,6 +611,8 @@
    "29:C6": "Finitism",
    "29:C7": "Finitism",
    "29:C8": "Finitism",
+   "29:D5": "Finitism",
+   "29:D6": "Finitism",
    "29:E2": "Finitism",
    "29:E4": "Finitism",
    "29:X1": "Finitism",

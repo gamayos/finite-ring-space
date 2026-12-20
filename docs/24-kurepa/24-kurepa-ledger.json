@@ -3,7 +3,7 @@
  "tree": "24-kurepa-20261207",
  "title": "Kurepa's Hypothesis and the Limit of Arithmetic Coherence",
  "doi": "https://www.alphaxiv.org/abs/2612.kurepa-hypothesis-arithmetic-coherence",
- "generated": "17 December 2026",
+ "generated": "19 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -97,7 +97,7 @@
     },
     {
      "label": "B4",
-     "predicate": "Arithmetic coherence: a system of $N\\ge3$ states is coherent when the rescalings by the counts of the permutations of its parts are reversible, sending no two states to the same state: by $k!$ on the system, $k<N$, and by $\\Ku m/2$ on $m$ states, $2\\le m\\le N$. The limit of arithmetic coherence is the first failure $\\lst$ of C4, when it exists.",
+     "predicate": "Arithmetic coherence: a system of $N\\ge3$ states is coherent when the dilations by the counts of the permutations of its parts are reversible, sending no two states to the same state: by $k!$ on the system, $k<N$, and by $\\Ku m/2$ on $m$ states, $2\\le m\\le N$. The limit of arithmetic coherence is the first failure $\\lst$ of C4, when it exists.",
      "tag": "D",
      "source": "Def.~\\ref{def:coherent}",
      "key": "p24011",

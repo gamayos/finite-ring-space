@@ -195,12 +195,14 @@ theorem listAll_repList {P : Nat → Prop} {l : List Nat} (hl : Nat.ListAll P l)
   | 0 => True.intro
   | t + 1 => Nat.listAll_append hl (listAll_repList hl t)
 
+/-- 20:G18 — the residue of a product of labels is the product of their residues. -/
 theorem ofNat_listProd : ∀ l : List Nat, (ofNat (Nat.listProd l) : Shell p) = prodList (labelRes p) l
   | [] => rfl
   | a :: l => by
     show (ofNat (a * Nat.listProd l) : Shell p) = ofNat a * prodList (labelRes p) l
     rw [← ofNat_mul, ofNat_listProd l]
 
+/-- 20:G18 — the `k`-th power of a product is the product of the `k`-th powers. -/
 theorem prodList_pow (G : Nat → Shell p) (k : Nat) :
     ∀ l : List Nat, prodList (fun n => G n ^ k) l = prodList G l ^ k
   | [] => (one_pow k).symm
@@ -318,7 +320,7 @@ theorem primes_unique_generators {q : Nat} (hq1 : q * q < p) (S : Nat → Prop) 
           exact absurd hmod (hn.1.2 x hlt (hS x hL.1).1)
         | inr heq => rw [← heq]; exact hL.1
 
-/-- Every label of the window is the product of a list of primes of the window. -/
+/-- 20:G18 — every label of the window is the product of a list of primes of the window. -/
 theorem exists_prime_list (q : Nat) :
     ∀ n, 0 < n → n ≤ q → ∃ L, Nat.ListAll (WPrime q) L ∧ Nat.listProd L = n :=
   Nat.label_induction (fun n => ∃ L, Nat.ListAll (WPrime q) L ∧ Nat.listProd L = n) ⟨[], True.intro, rfl⟩

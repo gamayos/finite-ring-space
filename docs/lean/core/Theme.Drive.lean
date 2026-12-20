@@ -252,7 +252,7 @@ theorem exists_order_of_dvd (hp : FRC.Nat.isPrime p) :
 
 /-! ## The drive: a primitive root, and its powers exhaust the nonzero residues -/
 
-/-- A primitive root: `g^{p−1} = 1` and no positive power below `p − 1` is `1`. -/
+/-- 20:B4, 20:G12 — a primitive root: `g^{p−1} = 1` and no positive power below `p − 1` is `1`. -/
 theorem exists_primitive (hp : FRC.Nat.isPrime p) :
     ∃ g : Shell p, g ≠ 0 ∧ g ^ (p - 1) = 1 ∧ ∀ l, l < p - 1 → 0 < l → g ^ l ≠ 1 := by
   have hp1 : 0 < p - 1 := by

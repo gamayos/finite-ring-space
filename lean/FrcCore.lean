@@ -96,6 +96,12 @@ import FrcCore.Theme.Thue
 import FrcCore.Theme.WindowModes
 import FrcCore.Theme.Pairing
 import FrcCore.Theme.Primes
+import FrcCore.Theme.Registered
+import FrcCore.Theme.ZeroValues
+import FrcCore.Theme.Observed
+import FrcCore.Theme.Determine
+import FrcCore.Theme.Vectors
+import FrcCore.Theme.Clauses
 import FrcCore.Theme.Flavour
 import FrcCore.Theme.Dark
 import FrcCore.Theme.Hadrons

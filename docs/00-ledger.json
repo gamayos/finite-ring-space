@@ -1,5 +1,5 @@
 {
- "generated": "17 December 2026",
+ "generated": "19 December 2026",
  "blocks": {
   "A": "Foundation: from existence to the finite carrier",
   "B": "The Carrier: the substrate structure",
@@ -1812,6 +1812,29 @@
    ],
    "lean_name": null,
    "statement": "\\textbf{Matter selects the orientation}: the joint flip of C7 is the matter--antimatter gauge, and the instance's matter content selects one orientation; the sector faces are G2 and G15--G17. Falsifier (P6): a registered asymmetry between the two orientations not carried by the matter content."
+  },
+  {
+   "label": "D17",
+   "name": "The crossing has order four",
+   "block": "D",
+   "key": "p10057",
+   "tag": "T",
+   "sources": [
+    "10-dim (D8)"
+   ],
+   "witness": "10:dimensions.py",
+   "refs": [
+    {
+     "label": "B3",
+     "key": "p00013"
+    },
+    {
+     "label": "D7",
+     "key": "p10021"
+    }
+   ],
+   "lean_name": "crossing_has_order_four",
+   "statement": "\\textbf{The crossing has order four}: the Carrier states whose order divides $\\p-1$ form a cyclic group of order $4\\gcd(\\kap,\\dS)$ that contains the $Q_4$ core $\\{1,\\hbar,-1,h\\}$ (B3). A record keeps orders (D7), so $\\hbar$ has the record $[T]^{\\kap}$ or $[T]^{3\\kap}$, and $-1$ the record $[T]^{\\pi}$. The theorem of 10-dimensions (10:D8)."
   },
   {
    "label": "E1",

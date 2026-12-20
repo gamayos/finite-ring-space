@@ -2,8 +2,8 @@
  "paper": "25-göd",
  "tree": "25-godel-20260614",
  "title": "Incompleteness Without Infinity",
- "doi": "https://doi.org/10.20944/preprints202607.0850.v1",
- "generated": "21 November 2026",
+ "doi": "https://www.alphaxiv.org/abs/2611.incompleteness-without-infinity",
+ "generated": "19 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -1417,7 +1417,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction (5:D8): the full second-order theory of a finite structure is decided by exhaustive evaluation, a formula holds exactly when its evaluation is `true`."
+    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction (5:D8): the full second-order theory of a finite structure is decided by exhaustive evaluation, a formula holds exactly when its evaluation is `true`."
    },
    {
     "name": "FRC.Logic.so_theory_complete",
@@ -1426,7 +1426,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction: the full second-order theory is complete, every formula or its negation holds, decided by the evaluation."
+    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction: the full second-order theory is complete, every formula or its negation holds, decided by the evaluation."
    }
   ],
   "H4": [
@@ -1450,7 +1450,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction (5:D8): the full second-order theory of a finite structure is decided by exhaustive evaluation, a formula holds exactly when its evaluation is `true`."
+    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction (5:D8): the full second-order theory of a finite structure is decided by exhaustive evaluation, a formula holds exactly when its evaluation is `true`."
    },
    {
     "name": "FRC.Logic.so_theory_complete",
@@ -1459,7 +1459,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction: the full second-order theory is complete, every formula or its negation holds, decided by the evaluation."
+    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction: the full second-order theory is complete, every formula or its negation holds, decided by the evaluation."
    }
   ],
   "H5": [

@@ -2,8 +2,8 @@
  "paper": "29-fin",
  "tree": "29-finitism-20260708",
  "title": "The Undeclared Posit of Potential Infinity",
- "doi": "https://doi.org/10.20944/preprints202607.0670.v1",
- "generated": "14 December 2026",
+ "doi": "https://www.alphaxiv.org/abs/2612.potential-infinity-bounded-actualism",
+ "generated": "19 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -11,17 +11,17 @@
    "rows": [
     {
      "label": "A1",
-     "predicate": "The literature as stated: Robinson's $Q$ and its models; the rule form of the license; Dedekind's categoricity and the non-arithmetical second-order truth, cited as the classical position's own theorems; the potentialist semantics and its statement with primitive operators; truthmakers; the two answers on priority; the finitary reconstructions of analysis; the physical account of information.",
+     "predicate": "Two classical theorems, cited as the classical position's own. By Dedekind's categoricity the full second-order theory of a structure that is not finite interprets true second-order arithmetic, which is not arithmetical. Robinson's $Q$ is essentially undecidable, so no complete and consistent extension of $Q$ is recursively enumerable.",
      "tag": "I",
-     "source": "\\cite{TarskiMostowskiRobinson1953,Hilbert1926,Tait1981,Shapiro1991,Linnebo2013,LinneboShapiro2019,LinneboShapiro2023,Armstrong2004,Fine1994,Vetter2015,Godel1947,Tegmark2008,Mycielski1981,Lavine1995,Eberl2022,Trlifajova2022,Landauer1996,Landauer1999,Davies2007}",
+     "source": "\\citep{Shapiro1991,TarskiMostowskiRobinson1953}",
      "key": "p29001",
      "name": null
     },
     {
      "label": "A2",
-     "predicate": "The corpus. Imported: the reductio analysis of the completed infinite, for horn (i); the identifications that E6 keeps separate from the two links: the finite count as the substrate, the timeless Carrier, the relation $\\Omega=4\\dS+1$. Not imported: rows of the ledgers of papers 5 and 25 state results that B4, B5, B8, C10, E2 and E4 prove here by their own declarations.",
+     "predicate": "The corpus. Imported: the reductio analysis of the completed infinite, for horn (i); the argument that consistency and effective determinacy hold of whatever exists, for D6; the identification of the size (E7): the finite count as the substrate, the timeless Carrier, the relation $\\Omega=4\\dS+1$. Not imported: rows of the ledgers of papers 5 and 25 state results that B4, B5, B8, C10, E2 and E4 prove here by their own declarations.",
      "tag": "I",
-     "source": "\\cite{akhtman2026paradoxes,Akhtman2026Dimensions}",
+     "source": "\\citep{akhtman2026paradoxes,Akhtman2026Dimensions}",
      "key": "p29002",
      "name": null
     },
@@ -29,7 +29,7 @@
      "label": "A3",
      "predicate": "The bound of physics, in three steps. Measured within the standard cosmological model: a positive cosmological constant. Derived: the cosmological horizon has the entropy $\\dS$, one quarter of its area in Planck units, $\\dS\\sim10^{122}$ [chart]. Argued under the assumptions of Step 3 of \\S\\ref{sec:actualism}, conjectured beyond them, with counterexamples in more than four dimensions: an observer can observe at most the entropy $\\dS$.",
      "tag": "I",
-     "source": "\\cite{Planck2018,GibbonsHawking1977,Bousso2000,Bousso2002,BoussoDeWolfeMyers2003}",
+     "source": "\\citep{GibbonsHawking1977,Bousso2000}",
      "key": "p29048",
      "name": null
     }
@@ -333,7 +333,7 @@
     },
     {
      "label": "D2",
-     "predicate": "Under the demand the assertion faces three outcomes: a completed range (actualism, the reductio analysis of A2, C2 verbatim); a modal realm, in its articulated version on two readings, its essence version and its primitive version; the finite stock, the survivor. The premise (D4), the bound (A3), the two links (E6) and the count (B8) decide for the third.",
+     "predicate": "Under the demand the assertion faces three outcomes: a completed range (actualism, the reductio analysis of A2, C2 verbatim); a modal realm, in its articulated version on two readings, its essence version and its primitive version; the finite stock. No ground of the first two kinds is effectively determinate (D7), and the theorem of finitude (D6) with the count (B8) gives the third.",
      "tag": "D",
      "source": "\\S\\ref{subsec:horn1}--\\ref{subsec:horn3}",
      "key": "p29019",
@@ -349,10 +349,34 @@
     },
     {
      "label": "D4",
-     "predicate": "The declared premise, the second answer on priority: no mathematics exists outside physical reality. A mathematical structure is a structure of the physical world, or a description held by an agent (C1). The paper argues for the premise by B3, C2, C17 and X1 and does not prove it.",
+     "predicate": "The second answer on priority, the stated position of the paper: no mathematics exists outside physical reality. A mathematical structure is a structure of the physical world, or a description held by an agent (C1). No theorem row depends on it. Rows B3, C2, C17 and X1 argue for it, and E7 uses it for the size of the stock.",
      "tag": "D",
      "source": "\\S\\ref{sec:intro}; \\S\\ref{subsec:horn3}",
      "key": "p29047",
+     "name": null
+    },
+    {
+     "label": "D5",
+     "predicate": "The license up to a length: if each run of at most $n$ pairwise distinct stages from a seed admits a further distinct stage, the first $n+1$ stages are pairwise distinct, the seed is the image of none of the first $n$, and the formation is injective on them.",
+     "tag": "T",
+     "source": "Lemma~\\ref{lem:copy}\\newline \\pywit{formation}{p29071}{D5}, \\leanwit{FrcCore}{p29071}{D5} \\lean{FRC.Formation.license\\_distinct, FRC.Formation.license\\_peano}",
+     "key": "p29071",
+     "name": "license_up_to_length"
+    },
+    {
+     "label": "D6",
+     "predicate": "Finitude: a consistent universe of formations is effectively determinate (E3) exactly when it is finite, and the stock of formations is therefore finite. The core proves the finite direction (E4) and the successor structure of the license (D5). The classical theorem on second-order truth is cited (A1), and the two hypotheses hold of whatever exists (A2).",
+     "tag": "T",
+     "source": "Thm.~\\ref{thm:finitude}\\newline \\pywit{formation}{p29072}{D6}, \\leanwit{FrcCore}{p29072}{D6} \\lean{FRC.Logic.so\\_theory\\_decidable, FRC.Logic.so\\_theory\\_complete, FRC.Formation.license\\_distinct, FRC.Formation.license\\_peano}",
+     "key": "p29072",
+     "name": "finitude"
+    },
+    {
+     "label": "D7",
+     "predicate": "The grounds of the license: if the potentialist assertion is true, its consistent ground is not effectively determinate. A completed totality of stages or range of possibilities falls under the classical direction of D6. A primitive modal ground serves as such a range, and it decides the questions about the range with no effective presentation or leaves one undecided. Rests on B7, D5, D6, A1.",
+     "tag": "I",
+     "source": "Prop.~\\ref{prop:grounds}",
+     "key": "p29073",
      "name": null
     }
    ]
@@ -363,7 +387,7 @@
    "rows": [
     {
      "label": "E1",
-     "predicate": "One finite frame, finite by the bound (A3) and the two links (E6); its cardinality determinate and not certifiable by its parts (C4); the license a rule exercised within it; the universal assertion false of the frame (B8), its report a reading of a derived situation (C8, C9, C15, C16); induction a theorem (B6); closures as schemas (E2).",
+     "predicate": "One finite frame, finite by the theorem of finitude (D6); its cardinality determinate and not certifiable by its parts (C4); the license a rule exercised within it; the universal assertion false of the frame (B8), its report a reading of a derived situation (C8, C9, C15, C16); induction a theorem (B6); closures as schemas (E2).",
      "tag": "D",
      "source": "\\S\\ref{sec:actualism}",
      "key": "p29021",
@@ -381,7 +405,7 @@
      "label": "E3",
      "predicate": "Effective determinacy: a totality decides every well-posed question about itself, its subsets and relations included, each decision effectively producible; a property of the structure presented as a finite object, not of an agent inside it.",
      "tag": "D",
-     "source": "Cor.~\\ref{cor:determinacy}",
+     "source": "\\S\\ref{subsec:horn3}",
      "key": "p29023",
      "name": null
     },
@@ -389,24 +413,24 @@
      "label": "E4",
      "predicate": "Effective determinacy on a finite frame: subsets and relations are finitely many, and the full second-order theory is decided by exhaustive evaluation over them. The finite direction of 5:D8.",
      "tag": "T",
-     "source": "Cor.~\\ref{cor:determinacy}\\newline \\pywit{formation}{p29024}{E4}, \\leanwit{FrcCore}{p29024}{E4} \\lean{FRC.Logic.so\\_theory\\_decidable, FRC.Logic.so\\_theory\\_complete, FRC.Logic.so\\_theory\\_consistent}",
+     "source": "Thm.~\\ref{thm:finitude}\\newline \\pywit{formation}{p29024}{E4}, \\leanwit{FrcCore}{p29024}{E4} \\lean{FRC.Logic.so\\_theory\\_decidable, FRC.Logic.so\\_theory\\_complete, FRC.Logic.so\\_theory\\_consistent}",
      "key": "p29024",
      "name": "effective_determinacy_finite_frame"
     },
     {
      "label": "E5",
-     "predicate": "The costs: universal generalizations in schema form (E2); derivations through infinitary principles kept as derivability facts (C25), a reading; the exact size of the frame unknowable from within (C4); the verdict rests on the premise (D4), the bound of physics (A3) and the two links (E6).",
+     "predicate": "The costs: universal generalizations in schema form (E2); derivations through infinitary principles kept as derivability facts (C25), a reading; the exact size of the frame unknowable from within (C4).",
      "tag": "D",
      "source": "\\S\\ref{sec:actualism}",
      "key": "p29025",
      "name": null
     },
     {
-     "label": "E6",
-     "predicate": "The two declared links from the bound (A3) to the stock. First: the bound on an observer is the bound on physical reality as a whole. Second: every formation, and each that a possible continuation of a history reaches, is a member of one stock. The stock is a closed universe with no time of its own, finite by the finite entropy, read as a capacity. The Carrier and $\\Omega=4\\dS+1$ are separate identifications (A2). Without the bound the links give no finite stock.",
+     "label": "E7",
+     "predicate": "The size of the stock. On the second answer (D4) the stock is within physical reality. Its capacity is the entropy of the horizon (A3), a finite count, and its cardinality is $\\Omega=4\\dS+1$ (A2). The identification extends the bound on an observer to the whole and is not an observation. The finitude of the stock does not depend on it (D6).",
      "tag": "D",
      "source": "\\S\\ref{sec:intro}; \\S\\ref{sec:actualism}",
-     "key": "p29061",
+     "key": "p29074",
      "name": null
     }
    ]
@@ -585,7 +609,7 @@
    {
     "name": "FRC.Formation.stages_repeat",
     "module": "FrcCore/Theme/History",
-    "line": 117,
+    "line": 119,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -594,7 +618,7 @@
    {
     "name": "FRC.Formation.distinct_stages_lt",
     "module": "FrcCore/Theme/History",
-    "line": 140,
+    "line": 142,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1016,7 +1040,7 @@
    {
     "name": "FRC.Formation.presented_size_lt",
     "module": "FrcCore/Theme/History",
-    "line": 36,
+    "line": 38,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1025,7 +1049,7 @@
    {
     "name": "FRC.Formation.history_realized",
     "module": "FrcCore/Theme/History",
-    "line": 77,
+    "line": 79,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1036,7 +1060,7 @@
    {
     "name": "FRC.Formation.tables_agree_iff",
     "module": "FrcCore/Theme/History",
-    "line": 90,
+    "line": 92,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1047,7 +1071,7 @@
    {
     "name": "FRC.Formation.passes_size_ge",
     "module": "FrcCore/Theme/History",
-    "line": 167,
+    "line": 169,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1067,7 +1091,7 @@
    {
     "name": "FRC.Formation.certificate_length",
     "module": "FrcCore/Theme/History",
-    "line": 188,
+    "line": 190,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1076,7 +1100,7 @@
    {
     "name": "FRC.Formation.certificate_determines",
     "module": "FrcCore/Theme/History",
-    "line": 211,
+    "line": 213,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1085,7 +1109,7 @@
    {
     "name": "FRC.Formation.certificate_names",
     "module": "FrcCore/Theme/History",
-    "line": 248,
+    "line": 250,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1329,6 +1353,64 @@
     "doc": "29:C26 — the record fixes the content of a certificate that is valid for first-order logic: its hypothesis names and its line names name the same formulas in every universe that forms the expressions with the datum read as `var 0`."
    }
   ],
+  "D5": [
+   {
+    "name": "FRC.Formation.license_distinct",
+    "module": "FrcCore/Theme/History",
+    "line": 326,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:D5, 29:D6 — the license up to a length, first clause: under the license up to `n`, the stages `0, …, n` exist and are pairwise distinct."
+   },
+   {
+    "name": "FRC.Formation.license_peano",
+    "module": "FrcCore/Theme/History",
+    "line": 341,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:D5, 29:D6 — the license up to a length, second clause: the seed is the image of none of the first `n` stages, and the formation is injective on them."
+   }
+  ],
+  "D6": [
+   {
+    "name": "FRC.Logic.so_theory_decidable",
+    "module": "FrcCore/Theme/SecondOrder",
+    "line": 66,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction (5:D8): the full second-order theory of a finite structure is decided by exhaustive evaluation, a formula holds exactly when its evaluation is `true`."
+   },
+   {
+    "name": "FRC.Logic.so_theory_complete",
+    "module": "FrcCore/Theme/SecondOrder",
+    "line": 103,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction: the full second-order theory is complete, every formula or its negation holds, decided by the evaluation."
+   },
+   {
+    "name": "FRC.Formation.license_distinct",
+    "module": "FrcCore/Theme/History",
+    "line": 326,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:D5, 29:D6 — the license up to a length, first clause: under the license up to `n`, the stages `0, …, n` exist and are pairwise distinct."
+   },
+   {
+    "name": "FRC.Formation.license_peano",
+    "module": "FrcCore/Theme/History",
+    "line": 341,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:D5, 29:D6 — the license up to a length, second clause: the seed is the image of none of the first `n` stages, and the formation is injective on them."
+   }
+  ],
   "E2": [
    {
     "name": "FRC.Logic.stable",
@@ -1375,7 +1457,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction (5:D8): the full second-order theory of a finite structure is decided by exhaustive evaluation, a formula holds exactly when its evaluation is `true`."
+    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction (5:D8): the full second-order theory of a finite structure is decided by exhaustive evaluation, a formula holds exactly when its evaluation is `true`."
    },
    {
     "name": "FRC.Logic.so_theory_complete",
@@ -1384,7 +1466,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction: the full second-order theory is complete, every formula or its negation holds, decided by the evaluation."
+    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction: the full second-order theory is complete, every formula or its negation holds, decided by the evaluation."
    },
    {
     "name": "FRC.Logic.so_theory_consistent",
@@ -1400,7 +1482,7 @@
    {
     "name": "FRC.Formation.presented_acts_succeed",
     "module": "FrcCore/Theme/History",
-    "line": 155,
+    "line": 157,
     "axioms": [],
     "tier": 0,
     "ok": true,

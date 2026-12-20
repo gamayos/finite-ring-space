@@ -24,6 +24,8 @@ table of arrows certifies, and derivations as formation tables. Exact, the stand
     spur(D)                      the chain of depth D with one further object that no arrow touches: Lean `spur`
     isolated(U), iso_or_datum(U, a)   the isolated objects and the satisfiers of the description of Lemma boundary (iv)
     least_below(P, n), finite_induction_holds(P)   the least element and the induction schema on [0, n)
+    stages(U, z, n), good(st, m), license_up_to(st, n)   the stages from a seed and the license up to a length: Lean
+                                 `stage`, `Good`, `LicenseUpTo`
     records(s, K)                Σ_{i≤K} s^i, the strings of length at most K: Lean `records`
     record(T)                    the atom table as a list of t² booleans: Lean `record`
     certificate(T, refs)         the table and one reference for each name: Lean `certificate`
@@ -175,6 +177,33 @@ def finite_induction_holds(P):
     if not hyp: return True                                   # the schema asserts nothing
     bad = least_below([not p for p in P], n)
     return bad is None
+
+
+def stages(U, z, n):
+    """The stages 0, …, n from the seed z: stage k + 1 is the formation image of stage k, None once an act has failed
+    (Lean `stage`)."""
+    out = [z]
+    for _ in range(n):
+        x = out[-1]
+        out.append(None if x is None else U[1][x])
+    return out
+
+
+def good(st, m):
+    """The stages 0, …, m exist and are pairwise distinct (Lean `Good`)."""
+    s = st[:m + 1]
+    return all(x is not None for x in s) and len(set(s)) == len(s)
+
+
+def license_up_to(st, n):
+    """The license up to the length n: each run of at most n pairwise distinct stages admits a further stage, distinct from
+    each of them (Lean `LicenseUpTo`). The list st holds the stages 0, …, n at least."""
+    for m in range(n):
+        if good(st, m):
+            nxt = st[m + 1]
+            if nxt is None or nxt in st[:m + 1]:
+                return False
+    return True
 
 
 # ---- records -------------------------------------------------------------------------------------------------------------------

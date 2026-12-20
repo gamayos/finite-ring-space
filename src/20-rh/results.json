@@ -421,7 +421,7 @@
  },
  {
   "id": "A12",
-  "rows": "20:A2, 20:A4, 20:F7",
+  "rows": "20:A4, 20:F7",
   "block": "A",
   "script": "rh",
   "label": "closure of the zeros on \u03a9 = 233: the largest admissible Subject p* = 13 (13\u00b2 < \u03a9, and no larger prime 4\u03ba + 1 has its square below \u03a9), the cycle's 233 residues, an embedded Subject reads 13 of them; readings into 13 and 232 states collide; the 231 zeros are more than the 13 states, and every reading tried identifies two zeros; a reading into 232 states keeps the zeros apart and identifies 0 with 1 alone",
@@ -431,7 +431,7 @@
  },
  {
   "id": "A12",
-  "rows": "20:A2, 20:A4, 20:F7",
+  "rows": "20:A4, 20:F7",
   "block": "A",
   "script": "rh",
   "label": "closure of the zeros on \u03a9 = 30089: the largest admissible Subject p* = 173 (173\u00b2 < \u03a9, and no larger prime 4\u03ba + 1 has its square below \u03a9), the cycle's 30089 residues, an embedded Subject reads 173 of them; readings into 173 and 30088 states collide; the 30087 zeros are more than the 173 states, and every reading tried identifies two zeros; a reading into 30088 states keeps the zeros apart and identifies 0 with 1 alone",
@@ -441,7 +441,7 @@
  },
  {
   "id": "A12",
-  "rows": "20:A2, 20:A4, 20:F7",
+  "rows": "20:A4, 20:F7",
   "block": "A",
   "script": "rh",
   "label": "closure of the zeros on \u03a9 = 2408561: the largest admissible Subject p* = 1549 (1549\u00b2 < \u03a9, and no larger prime 4\u03ba + 1 has its square below \u03a9), the cycle's 2408561 residues, an embedded Subject reads 1549 of them; readings into 1549 and 2408560 states collide; the 2408559 zeros are more than the 1549 states, and every reading tried identifies two zeros; a reading into 2408560 states keeps the zeros apart and identifies 0 with 1 alone",
@@ -451,30 +451,30 @@
  },
  {
   "id": "A13",
-  "rows": "20:A3",
+  "rows": "20:A14",
   "block": "A",
   "script": "rh",
-  "label": "completeness on the pair (13, 233): the registration of the cycle is onto its registered Universe (233 residues; 13 under the Subject's reading); F_13 registers within F_233, every reading of the 233 residues into 13 records collides, one count only both ways",
+  "label": "registration on the pair (13, 233): the registration of the cycle is onto its registered Universe (233 residues; 13 under the Subject's labelling); F_13 registers within F_233, every labelling tried of the 233 residues into 13 records identifies two, one count only both ways; on the shells of 1 to 5 members injections both ways exist exactly at one count",
   "ok": true,
   "detail": "collisions y mod p: (0, 13), 3y+5 mod p: (0, 13), y\u00b2 mod p: (6, 7)",
   "kind": "EXACT"
  },
  {
   "id": "A13",
-  "rows": "20:A3",
+  "rows": "20:A14",
   "block": "A",
   "script": "rh",
-  "label": "completeness on the pair (173, 30089): the registration of the cycle is onto its registered Universe (30089 residues; 173 under the Subject's reading); F_173 registers within F_30089, every reading of the 30089 residues into 173 records collides, one count only both ways",
+  "label": "registration on the pair (173, 30089): the registration of the cycle is onto its registered Universe (30089 residues; 173 under the Subject's labelling); F_173 registers within F_30089, every labelling tried of the 30089 residues into 173 records identifies two, one count only both ways; on the shells of 1 to 5 members injections both ways exist exactly at one count",
   "ok": true,
   "detail": "collisions y mod p: (0, 173), 3y+5 mod p: (0, 173), y\u00b2 mod p: (86, 87)",
   "kind": "EXACT"
  },
  {
   "id": "A13",
-  "rows": "20:A3",
+  "rows": "20:A14",
   "block": "A",
   "script": "rh",
-  "label": "completeness on the pair (1549, 2408561): the registration of the cycle is onto its registered Universe (2408561 residues; 1549 under the Subject's reading); F_1549 registers within F_2408561, every reading of the 2408561 residues into 1549 records collides, one count only both ways",
+  "label": "registration on the pair (1549, 2408561): the registration of the cycle is onto its registered Universe (2408561 residues; 1549 under the Subject's labelling); F_1549 registers within F_2408561, every labelling tried of the 2408561 residues into 1549 records identifies two, one count only both ways; on the shells of 1 to 5 members injections both ways exist exactly at one count",
   "ok": true,
   "detail": "collisions y mod p: (0, 1549), 3y+5 mod p: (0, 1549), y\u00b2 mod p: (774, 775)",
   "kind": "EXACT"
@@ -720,6 +720,16 @@
   "kind": "EXACT"
  },
  {
+  "id": "G17b",
+  "rows": "20:G17",
+  "block": "G",
+  "script": "rh",
+  "label": "the observed values on F_13: two modes have the same observed values at the labels 2 \u2026 3 exactly when they are observed at the same labels and every such label n has n^(k' \u2212 k) = 1; a mode and its conjugate have them exactly when every observed value is \u00b11; the cardinal modes of counts \u03ba and 3\u03ba differ exactly when a label n of the window has n^\u03c0 = \u22121 and a power n^j < 13, j \u2264 3, is a root of \u22121",
+  "ok": true,
+  "detail": "66 pairs of counts",
+  "kind": "EXACT"
+ },
+ {
   "id": "G18",
   "rows": "20:G18",
   "block": "G",
@@ -747,6 +757,36 @@
   "label": "the reflected pairing on F_13: R(k, m) = \u03a3 x^k(1 \u2212 x)^m over x \u2260 0, 1 is \u2212(\u22121)^k\u00b7C(m, p \u2212 1 \u2212 k) for two nonconstant modes, 0 when k + m < p \u2212 1 and not 0 otherwise; a mode and its conjugate have \u2212(\u22121)^k; for k + m \u2260 p \u2212 1 exactly one of R(k, m) and the pairing of the conjugates is 0",
   "ok": true,
   "detail": "121 pairs of modes, 24 pairs on F_233",
+  "kind": "EXACT"
+ },
+ {
+  "id": "G21",
+  "rows": "20:G21",
+  "block": "G",
+  "script": "rh",
+  "label": "the zero from the values on F_13: R(k, p \u2212 2) = k for every nonconstant mode, so \u03c1_k = 1 + \u03a3_{x \u2260 0, 1} x^k/(1 \u2212 x) = k + 1; the sums of a mode and of its conjugate add to \u22121; \u03a3_{a \u2260 0, 1} (1 \u2212 a)\u207b\u00b9 D_a is the count operator on a vector with no constant part and multiplies the constant mode by \u22121",
+  "ok": true,
+  "detail": "every nonconstant count; every residue, a vector of six random modes with and without the constant mode",
+  "kind": "EXACT"
+ },
+ {
+  "id": "G22",
+  "rows": "20:G22",
+  "block": "G",
+  "script": "rh",
+  "label": "the registered domains on F_13: every frame assigns a vector one value on the energy domain, \u03a3_m v(g^m) g^(mk) = \u03a3_{x\u22600} v(x) x^k; two primitive roots assign different values on the time domain; the quarter-turns are \u00b1i, g\u207b\u00b9 has the opposite one, and opposite ones assign different values at every position of the momentum meridian but the origin; i\u03b3_k = k + 2\u207b\u00b9 and the zero k + 1 in every frame, \u03b3_k changes sign with the quarter-turn, \u03b3_\u03c0 = 0; the conjugate frequency forces 2c = 1 and a = 2\u207b\u00b9 = 7; the centre beyond the horizon, q = 3 < 2\u03ba + 1; all frames agree at the places 0 and \u03c0 of the time domain alone, and a point of the orbital sphere stands for one residue in every frame exactly on the prime meridian",
+  "ok": true,
+  "detail": "4 generators; two vectors; the time domain and the sphere over every generator",
+  "kind": "EXACT"
+ },
+ {
+  "id": "G23",
+  "rows": "20:G23",
+  "block": "G",
+  "script": "rh",
+  "label": "what the observed values determine on F_13: the counts of each of the 11 sets of observed values agree modulo the orders of their labels, the error of the zero label is at most \u2308L_S\u230a(p \u2212 3)/L_S\u230b/2\u2309 and that of the energy at most that of the zero label; the labels of the window generate the cycle, L_W = p \u2212 1 = 12, and every mode with an observed value at every label is determined; the 0 modes with no observed value come in conjugate pairs, more than M = 3 from 0, \u03c0 and p \u2212 1, and below \u03c0 they are symmetric about \u03ba, so k\u2081 = \u03c0 \u2212 k\u2080; their errors are \u03c0 \u2212 k\u2080 \u2264 2\u03ba \u2212 1 \u2212 M and \u03ba \u2212 k\u2080 \u2264 \u03ba \u2212 1 \u2212 M, with equality exactly at k\u2080 = M + 1; 2 is a primitive root and the 11 modes within M of 0, \u03c0 or p \u2212 1 are determined; Table 2: 11 sets, 11 modes observed at every label, 11 determined, 0 with no observed value, k\u2080 = \u2014, errors 0 of 5 (zero label) and 0 of 3 (energy)",
+  "ok": true,
+  "detail": "every count of the shell; Table 2 of the paper",
   "kind": "EXACT"
  },
  {
@@ -870,6 +910,16 @@
   "kind": "EXACT"
  },
  {
+  "id": "G17b",
+  "rows": "20:G17",
+  "block": "G",
+  "script": "rh",
+  "label": "the observed values on F_173: two modes have the same observed values at the labels 2 \u2026 13 exactly when they are observed at the same labels and every such label n has n^(k' \u2212 k) = 1; a mode and its conjugate have them exactly when every observed value is \u00b11; the cardinal modes of counts \u03ba and 3\u03ba differ exactly when a label n of the window has n^\u03c0 = \u22121 and a power n^j < 173, j \u2264 13, is a root of \u22121",
+  "ok": true,
+  "detail": "14706 pairs of counts",
+  "kind": "EXACT"
+ },
+ {
   "id": "G18",
   "rows": "20:G18",
   "block": "G",
@@ -897,6 +947,36 @@
   "label": "the reflected pairing on F_173: R(k, m) = \u03a3 x^k(1 \u2212 x)^m over x \u2260 0, 1 is \u2212(\u22121)^k\u00b7C(m, p \u2212 1 \u2212 k) for two nonconstant modes, 0 when k + m < p \u2212 1 and not 0 otherwise; a mode and its conjugate have \u2212(\u22121)^k; for k + m \u2260 p \u2212 1 exactly one of R(k, m) and the pairing of the conjugates is 0",
   "ok": true,
   "detail": "29241 pairs of modes, 24 pairs on F_30089",
+  "kind": "EXACT"
+ },
+ {
+  "id": "G21",
+  "rows": "20:G21",
+  "block": "G",
+  "script": "rh",
+  "label": "the zero from the values on F_173: R(k, p \u2212 2) = k for every nonconstant mode, so \u03c1_k = 1 + \u03a3_{x \u2260 0, 1} x^k/(1 \u2212 x) = k + 1; the sums of a mode and of its conjugate add to \u22121; \u03a3_{a \u2260 0, 1} (1 \u2212 a)\u207b\u00b9 D_a is the count operator on a vector with no constant part and multiplies the constant mode by \u22121",
+  "ok": true,
+  "detail": "every nonconstant count; every residue, a vector of six random modes with and without the constant mode",
+  "kind": "EXACT"
+ },
+ {
+  "id": "G22",
+  "rows": "20:G22",
+  "block": "G",
+  "script": "rh",
+  "label": "the registered domains on F_173: every frame assigns a vector one value on the energy domain, \u03a3_m v(g^m) g^(mk) = \u03a3_{x\u22600} v(x) x^k; two primitive roots assign different values on the time domain; the quarter-turns are \u00b1i, g\u207b\u00b9 has the opposite one, and opposite ones assign different values at every position of the momentum meridian but the origin; i\u03b3_k = k + 2\u207b\u00b9 and the zero k + 1 in every frame, \u03b3_k changes sign with the quarter-turn, \u03b3_\u03c0 = 0; the conjugate frequency forces 2c = 1 and a = 2\u207b\u00b9 = 87; the centre beyond the horizon, q = 13 < 2\u03ba + 1; all frames agree at the places 0 and \u03c0 of the time domain alone, and a point of the orbital sphere stands for one residue in every frame exactly on the prime meridian",
+  "ok": true,
+  "detail": "84 generators; two vectors; the time domain and the sphere over every generator",
+  "kind": "EXACT"
+ },
+ {
+  "id": "G23",
+  "rows": "20:G23",
+  "block": "G",
+  "script": "rh",
+  "label": "what the observed values determine on F_173: the counts of each of the 37 sets of observed values agree modulo the orders of their labels, the error of the zero label is at most \u2308L_S\u230a(p \u2212 3)/L_S\u230b/2\u2309 and that of the energy at most that of the zero label; the labels of the window generate the cycle, L_W = p \u2212 1 = 172, and every mode with an observed value at every label is determined; the 128 modes with no observed value come in conjugate pairs, more than M = 7 from 0, \u03c0 and p \u2212 1, and below \u03c0 they are symmetric about \u03ba, so k\u2081 = \u03c0 \u2212 k\u2080; their errors are \u03c0 \u2212 k\u2080 \u2264 2\u03ba \u2212 1 \u2212 M and \u03ba \u2212 k\u2080 \u2264 \u03ba \u2212 1 \u2212 M, with equality exactly at k\u2080 = M + 1; 2 is a primitive root and the 29 modes within M of 0, \u03c0 or p \u2212 1 are determined; Table 2: 37 sets, 9 modes observed at every label, 29 determined, 128 with no observed value, k\u2080 = 8, errors 78 of 85 (zero label) and 35 of 43 (energy); the determined modes are exactly the 4M + 1 = 29 modes within M of 0, \u03c0 and p \u2212 1; the set of the count \u03ba = 43 holds the counts 43 and 129 alone, since 4 has the order 86 and 4^k = \u22121 forces k \u2261 43 (mod 86); the energy is 43 either way, and the midpoint 87 of the zero labels 44 and 130 is 2\u207b\u00b9 and misses by 43 = \u03ba",
+  "ok": true,
+  "detail": "every count of the shell; Table 2 of the paper",
   "kind": "EXACT"
  },
  {
@@ -1020,6 +1100,16 @@
   "kind": "EXACT"
  },
  {
+  "id": "G17b",
+  "rows": "20:G17",
+  "block": "G",
+  "script": "rh",
+  "label": "the observed values on F_1549: two modes have the same observed values at the labels 2 \u2026 39 exactly when they are observed at the same labels and every such label n has n^(k' \u2212 k) = 1; a mode and its conjugate have them exactly when every observed value is \u00b11; the cardinal modes of counts \u03ba and 3\u03ba differ exactly when a label n of the window has n^\u03c0 = \u22121 and a power n^j < 1549, j \u2264 39, is a root of \u22121",
+  "ok": true,
+  "detail": "45 pairs of counts, the nine nonconstant counts of the ten and their conjugates",
+  "kind": "EXACT"
+ },
+ {
   "id": "G18",
   "rows": "20:G18",
   "block": "G",
@@ -1047,6 +1137,36 @@
   "label": "the reflected pairing on F_1549: R(k, m) = \u03a3 x^k(1 \u2212 x)^m over x \u2260 0, 1 is \u2212(\u22121)^k\u00b7C(m, p \u2212 1 \u2212 k) for two nonconstant modes, 0 when k + m < p \u2212 1 and not 0 otherwise; a mode and its conjugate have \u2212(\u22121)^k; for k + m \u2260 p \u2212 1 exactly one of R(k, m) and the pairing of the conjugates is 0",
   "ok": true,
   "detail": "106 pairs of modes",
+  "kind": "EXACT"
+ },
+ {
+  "id": "G21",
+  "rows": "20:G21",
+  "block": "G",
+  "script": "rh",
+  "label": "the zero from the values on F_1549: R(k, p \u2212 2) = k for the nonconstant modes checked, so \u03c1_k = 1 + \u03a3_{x \u2260 0, 1} x^k/(1 \u2212 x) = k + 1; the sums of a mode and of its conjugate add to \u22121; \u03a3_{a \u2260 0, 1} (1 \u2212 a)\u207b\u00b9 D_a is the count operator on a vector with no constant part and multiplies the constant mode by \u22121",
+  "ok": true,
+  "detail": "the nonconstant counts of the ten; six residues, a vector of six random modes with and without the constant mode",
+  "kind": "EXACT"
+ },
+ {
+  "id": "G22",
+  "rows": "20:G22",
+  "block": "G",
+  "script": "rh",
+  "label": "the registered domains on F_1549: every frame assigns a vector one value on the energy domain, \u03a3_m v(g^m) g^(mk) = \u03a3_{x\u22600} v(x) x^k; two primitive roots assign different values on the time domain; the quarter-turns are \u00b1i, g\u207b\u00b9 has the opposite one, and opposite ones assign different values at every position of the momentum meridian but the origin; i\u03b3_k = k + 2\u207b\u00b9 and the zero k + 1 in every frame, \u03b3_k changes sign with the quarter-turn, \u03b3_\u03c0 = 0; the conjugate frequency forces 2c = 1 and a = 2\u207b\u00b9 = 775; the centre beyond the horizon, q = 39 < 2\u03ba + 1; all frames agree at the places 0 and \u03c0 of the time domain alone, and a point of the orbital sphere stands for one residue in every frame exactly on the prime meridian",
+  "ok": true,
+  "detail": "the least 3 generators; two vectors, the counts 0 and the ten; the time domain and the sphere over every generator",
+  "kind": "EXACT"
+ },
+ {
+  "id": "G23",
+  "rows": "20:G23",
+  "block": "G",
+  "script": "rh",
+  "label": "what the observed values determine on F_1549: the counts of each of the 109 sets of observed values agree modulo the orders of their labels, the error of the zero label is at most \u2308L_S\u230a(p \u2212 3)/L_S\u230b/2\u2309 and that of the energy at most that of the zero label; the labels of the window generate the cycle, L_W = p \u2212 1 = 1548, and every mode with an observed value at every label is determined; the 1160 modes with no observed value come in conjugate pairs, more than M = 10 from 0, \u03c0 and p \u2212 1, and below \u03c0 they are symmetric about \u03ba, so k\u2081 = \u03c0 \u2212 k\u2080; their errors are \u03c0 \u2212 k\u2080 \u2264 2\u03ba \u2212 1 \u2212 M and \u03ba \u2212 k\u2080 \u2264 \u03ba \u2212 1 \u2212 M, with equality exactly at k\u2080 = M + 1; 2 is a primitive root and the 41 modes within M of 0, \u03c0 or p \u2212 1 are determined; Table 2: 109 sets, 9 modes observed at every label, 41 determined, 1160 with no observed value, k\u2080 = 11, errors 763 of 773 (zero label) and 376 of 387 (energy); the determined modes are exactly the 4M + 1 = 41 modes within M of 0, \u03c0 and p \u2212 1",
+  "ok": true,
+  "detail": "every count of the shell; Table 2 of the paper",
   "kind": "EXACT"
  },
  {

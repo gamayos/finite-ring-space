@@ -128,5 +128,15 @@
   "ok": true,
   "detail": "2 exact micro-checks",
   "kind": "EXACT"
+ },
+ {
+  "id": "lift.L6",
+  "rows": "10:D8",
+  "block": "lift",
+  "script": "dimensions",
+  "label": "the record of the Carrier's core: the Carrier residues whose order divides p − 1 are 4·gcd(κ, S) and contain {1, ħ, −1, −ħ}; the labels with fourth power neutral are the flag subgroup; of the four homomorphisms of the core into the lattice two are injective, sending ħ to T^κ or T^{3κ} and −1 to T^π; a re-presentation exchanges them exactly when ε ≡ 3 (mod 4); (p, Ω) = (13, 233), (173, 30 089), (1549, 2 408 561)",
+  "ok": true,
+  "detail": "3 exact micro-checks",
+  "kind": "EXACT"
  }
 ]

@@ -3,7 +3,7 @@
  "tree": "26-pnp-20260614",
  "title": "P versus NP: Computation as Counting",
  "doi": "https://doi.org/10.20944/preprints202606.1781.v1",
- "generated": "21 November 2026",
+ "generated": "19 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -776,7 +776,7 @@
    {
     "name": "FRC.Shell.Prime.exists_drive",
     "module": "FrcCore/Theme/Drive",
-    "line": 280,
+    "line": 284,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -785,7 +785,7 @@
    {
     "name": "FRC.Shell.Prime.primitive_pow_inj",
     "module": "FrcCore/Theme/Drive",
-    "line": 261,
+    "line": 265,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -926,7 +926,7 @@
    {
     "name": "FRC.Shell.Prime.exists_drive",
     "module": "FrcCore/Theme/Drive",
-    "line": 280,
+    "line": 284,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -935,7 +935,7 @@
    {
     "name": "FRC.Shell.Prime.primitive_pow_inj",
     "module": "FrcCore/Theme/Drive",
-    "line": 261,
+    "line": 265,
     "axioms": [],
     "tier": 0,
     "ok": true,

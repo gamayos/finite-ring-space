@@ -3,7 +3,7 @@
  "tree": "6-fourier-20260716",
  "title": "Scale-Shift and Fractional Fourier Transform as Rotations over Finite Holographic Substrate",
  "doi": "https://doi.org/10.3390/math14224269",
- "generated": "21 November 2026",
+ "generated": "19 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -438,7 +438,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "6:B5, 6:B7 (`F² = J`, entrywise): the quarter-turn transform squares to the reversal."
+    "doc": "6:B5, 6:B7, 20:E14 (`F² = J`, entrywise): the quarter-turn transform squares to the reversal."
    },
    {
     "name": "FRC.Shell.Frame.J_sq",
@@ -447,7 +447,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "6:B5, 6:B7 (`J² = 1`, entrywise): the reversal is an involution, so `F⁴ = J² = 1`."
+    "doc": "6:B5, 6:B7, 20:E14 (`J² = 1`, entrywise): the reversal is an involution, so `F⁴ = J² = 1`."
    }
   ],
   "B6": [

@@ -434,7 +434,7 @@ theorem circle_place_phase :
         (.mul (.mul (.var 0) (.var 1)) (.add .one (.neg (.mul (.var 1) (.var 2)))))) (by decide +kernel)
   rw [e, h, huv, add_neg, mul_zero, add_zero, mul_one]
 
-/-- 20:G14 — the quarter-turn closes: with `z = −1/x` and `w = −1/z`, `w = x`, so four steps of the map
+/-- 20:G13, 20:G14 — the quarter-turn closes: with `z = −1/x` and `w = −1/z`, `w = x`, so four steps of the map
 `x ↦ (x − 1)/(x + 1)` return every residue on which they are defined; and two steps move every residue but the roots
 of `x² = −1`. -/
 theorem circle_quarter_closes :

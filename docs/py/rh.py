@@ -4,25 +4,27 @@ doi 10.20944/preprints202606.0768.v1), the paper 20-rh of the FRC corpus (finite
 24 September 2026; rewritten with the paper on 17 October 2026; revised with the paper on 21 November 2026: the count
 readout replaces the readout on the framed plane (the critical circle, rows G13 and G14, on 22 November). The checks of the rows that left are gone with them (A2 to A5, A15 to
 A18, A20, and the chart blocks B and C), and one check per row of the count readout and of the classical statements enters
-(blocks G and X).
+(blocks G and X). Revised with the paper on 19 December 2026 (r10): the registration's row A14 (check A13), the observed values of G17
+(check G17b), and the rows G21 to G23 (the zero from the values, the registered domains, what the observed values determine).
 ========================================================================================================================
 
-Four blocks, 114 checks — 104 EXACT (integer-pinned: a pass is a proof on the tested instances) and 10 [approx] (floating-point
+Four blocks, 126 checks — 116 EXACT (integer-pinned: a pass is a proof on the tested instances) and 10 [approx] (floating-point
 readings to a stated tolerance: the chart's characters, and in block D the spectrum of the window's primes, the count of a window from its dual and the bound on its difference from the count) — Python with numpy, which block A's chart characters alone use.
 Each check cites the predicate(s) of the paper's ledger it witnesses (LEDGER; predicates cited as 20:XN), and the deciding
 check's `# 20:XN (<key>)` marker is what the ledger's source column links (PREDICATES; finitering.space/py/rh.html#<key>).
 The records are those of the framework's ledger file frc/ledgers/p20_rh.py, check for check. The paper's Figures 2, 3 and 4
 are drawn by make_figures.py beside this script, from its functions.
 
-Block A  the shell, in exact arithmetic (EXACT, five [approx]; 20:A2, A3, A4, B1, B2, B4, B10, E12–E15, F7): the zero-slot, the
+Block A  the shell, in exact arithmetic (EXACT, five [approx]; 20:A4, A14, B1, B2, B4, B10, E12–E15, F7): the zero-slot, the
          Subject constants, the shell theorem's clauses on random vectors, the Parseval identity, frame coincidence within the
-         observational horizon, the closure, completeness, the drive theorem
+         observational horizon, the closure, the registration, the drive theorem
 Block D  the prime vector in the chart ([approx], D19 EXACT; 20:D14, D15, D16, D17, D18, D19): the spectrum of the window's primes against the classical
          heights, the deep window, the count of a window from its dual against π(x) and Riemann's formula, and the bound on its
          difference from the count of the vector, a mode near every height, and the value of a mode at one label
-Block G  the count readout (EXACT; 20:G2, G3, G5–G7, G9, G10, G12–G15, G17–G20, F7): the count operator, the forced half, the generator, the
-         zeros, their centre and order, the cardinal modes, the Carrier's chart, the critical circle, on the pairs (13, 233), (173, 30089),
-         (1549, 2408561)
+Block G  the count readout (EXACT; 20:G2, G3, G5–G7, G9, G10, G12–G15, G17–G23, F7): the count operator, the forced half, the generator, the
+         zeros, their centre and order, the cardinal modes, the Carrier's chart, the critical circle, the Hilbert–Pólya operator, the
+         modes on the window and their observed values, the primes and the modes, the two squares, the reflected pairing, the zero from
+         the values, the registered domains, what the observed values determine, on the pairs (13, 233), (173, 30089), (1549, 2408561)
 Block X  the classical statements on the shell (EXACT; 20:X1–X3): the ½ of the critical line, the pole and the functional
          equation, the ½ of the dilation generator
 
@@ -45,26 +47,26 @@ RESULTS = []
 # None is reused.
 LEDGER = {
     "A1": "20:B4", "A6": "20:B10", "A6b": "20:B10",
-    "A7": "20:E12, 20:E14", "A7b": "20:E13", "A10": "20:B1", "A11": "20:B2", "A12": "20:A2, 20:A4, 20:F7", "A13": "20:A3",
+    "A7": "20:E12, 20:E14", "A7b": "20:E13", "A10": "20:B1", "A11": "20:B2", "A12": "20:A4, 20:F7", "A13": "20:A14",
     "A14": "20:E13", "A19": "20:E15",
     "D14": "20:D14", "D15": "20:D15", "D16": "20:D16", "D17": "20:D17", "D18": "20:D18", "D19": "20:D19",
-    "G2": "20:G2", "G3": "20:G3", "G5": "20:G5", "G6": "20:G6, 20:F7", "G7": "20:G7", "G9": "20:G9", "G10": "20:G10", "G12": "20:G12", "G13": "20:G13", "G14": "20:G14", "G15": "20:G15", "G17": "20:G17", "G18": "20:G18", "G19": "20:G19", "G20": "20:G20",
+    "G2": "20:G2", "G3": "20:G3", "G5": "20:G5", "G6": "20:G6, 20:F7", "G7": "20:G7", "G9": "20:G9", "G10": "20:G10", "G12": "20:G12", "G13": "20:G13", "G14": "20:G14", "G15": "20:G15", "G17": "20:G17", "G17b": "20:G17", "G18": "20:G18", "G19": "20:G19", "G20": "20:G20", "G21": "20:G21", "G22": "20:G22", "G23": "20:G23",
     "X1": "20:X1", "X2": "20:X2", "X3": "20:X3",
 }
 
-BLOCK = {"A": "the shell, in exact arithmetic: the zero-slot, the Subject constants, the shell theorem, the Parseval identity, frame coincidence, the closure, completeness, the drive theorem",
+BLOCK = {"A": "the shell, in exact arithmetic: the zero-slot, the Subject constants, the shell theorem, the Parseval identity, frame coincidence, the closure, the registration, the drive theorem",
          "D": "the prime vector in the chart: the spectrum of the window's primes against the classical heights, the deep window, the count of a window from its dual with its bound, a mode near every height, and the value of a mode at one label",
-         "G": "the count readout: the count operator, the forced half, the generator, the zeros, their centre and order, the cardinal modes, the Carrier's chart, the critical circle",
+         "G": "the count readout: the count operator, the forced half, the generator, the zeros, their centre and order, the cardinal modes, the Carrier's chart, the critical circle, the Hilbert–Pólya operator, the modes on the window and their observed values, the primes and the modes, the two squares, the reflected pairing, the zero from the values, the registered domains, what the observed values determine",
          "X": "the classical statements on the shell: the ½ of the critical line, the pole and the functional equation, the ½ of the dilation generator"}
 
 # the deciding check of each python-witnessed predicate: the check the ledger's source column links (the other checks that
 # cite it are corroboration, listed by predicate() from the records)
 PREDICATES = {
     "20:B1": "A10", "20:B2": "A11", "20:B4": "A1", "20:B10": "A6",
-    "20:A2": "A12", "20:A3": "A13", "20:A4": "A12", "20:F7": "A12",
+    "20:A4": "A12", "20:F7": "A12", "20:A14": "A13",
     "20:E12": "A7", "20:E13": "A14", "20:E14": "A7", "20:E15": "A19",
     "20:D14": "D14", "20:D15": "D15", "20:D16": "D16", "20:D17": "D17", "20:D18": "D18", "20:D19": "D19",
-    "20:G2": "G2", "20:G3": "G3", "20:G5": "G5", "20:G6": "G6", "20:G7": "G7", "20:G9": "G9", "20:G10": "G10", "20:G12": "G12", "20:G13": "G13", "20:G14": "G14", "20:G15": "G15", "20:G17": "G17", "20:G18": "G18", "20:G19": "G19", "20:G20": "G20",
+    "20:G2": "G2", "20:G3": "G3", "20:G5": "G5", "20:G6": "G6", "20:G7": "G7", "20:G9": "G9", "20:G10": "G10", "20:G12": "G12", "20:G13": "G13", "20:G14": "G14", "20:G15": "G15", "20:G17": "G17", "20:G18": "G18", "20:G19": "G19", "20:G20": "G20", "20:G21": "G21", "20:G22": "G22", "20:G23": "G23",
     "20:X1": "X1", "20:X2": "X2", "20:X3": "X3",
 }
 _RAN = set()                                            # blocks already run in this session (predicate() runs each once)
@@ -887,6 +889,235 @@ def label_steps(p, g, l, table=None):
     return N >= 1 and power_steps(p, g, l, N, table) and step_width(p, g, l, table) <= W
 
 
+
+# ---- the observed values, the zero from the values and the registered domains (20-rh, revision r10, 19 December 2026) ----
+
+def observed_set(p, n):
+    """The values the Subject observes at the label n: ±a and ±a⁻¹ for a = n^j with the integer n^j < p (Definition 7.5)."""
+    out, a = set(), 1
+    while a < p:
+        inv = pow(a, p - 2, p)
+        out.update((a % p, (-a) % p, inv, (-inv) % p))
+        if n < 2:
+            break
+        a *= n
+    return out
+
+
+def observed_signature(p, k, labels=None, sets=None):
+    """The observed values of the mode of count k: per label n = 2 … q of the window, n^k if the Subject observes it, else None."""
+    labels = list(range(2, window(p)[0] + 1)) if labels is None else labels
+    sets = {n: observed_set(p, n) for n in labels} if sets is None else sets
+    return tuple((pow(n, k, p) if pow(n, k, p) in sets[n] else None) for n in labels)
+
+
+def label_order(p, n):
+    """The order of the label n in the cycle of the shell."""
+    x, d = n % p, 1
+    while x != 1:
+        x, d = x * n % p, d + 1
+    return d
+
+
+def lcm_list(ds):
+    out = 1
+    for d in ds:
+        out = out * d // math.gcd(out, d)
+    return out
+
+
+def same_observed_iff(p, pairs):
+    """20:G17 (vi): two modes have the same observed values exactly when the Subject observes them at the same labels and every
+    such label n has n^(k' − k) = 1."""
+    labels = list(range(2, window(p)[0] + 1)); sets = {n: observed_set(p, n) for n in labels}
+    for k, k2 in pairs:
+        a, b = observed_signature(p, k, labels, sets), observed_signature(p, k2, labels, sets)
+        crit = all((x is None) == (y is None) for x, y in zip(a, b)) and all(pow(n, abs(k2 - k), p) == 1 for n, x in zip(labels, a) if x is not None)
+        if (a == b) != crit:
+            return False
+    return True
+
+
+def conjugate_same_iff(p, ks):
+    """20:G17 (vi): a mode and its conjugate have the same observed values exactly when every observed value is ±1."""
+    labels = list(range(2, window(p)[0] + 1)); sets = {n: observed_set(p, n) for n in labels}
+    for k in ks:
+        a, b = observed_signature(p, k, labels, sets), observed_signature(p, p - 1 - k, labels, sets)
+        if (a == b) != all(x in (None, 1, p - 1) for x in a):
+            return False
+    return True
+
+
+def cardinal_differ_iff(p):
+    """20:G17 (vii): the cardinal modes of counts κ and 3κ differ exactly when a label n of the window has n^π = −1 and a power
+    n^j < p of it is a root of −1; the search runs over the labels n ≤ q and the exponents j ≤ q, and the powers stop at p: they stay
+    below q·p, and the products of two residues below p²."""
+    q = window(p)[0]; kap = (p - 1) // 4
+    labels = list(range(2, q + 1)); sets = {n: observed_set(p, n) for n in labels}
+    differ = observed_signature(p, kap, labels, sets) != observed_signature(p, 3 * kap, labels, sets)
+    def root_below(n):                                   # a power n^j < p, 1 ≤ j ≤ q, that squares to −1; the powers stop at p
+        a = 1
+        for _ in range(q):
+            a *= n
+            if a >= p: return False
+            if a * a % p == p - 1: return True
+        return False
+    witness = any(pow(n, 2 * kap, p) == p - 1 and root_below(n) for n in labels)
+    return differ == witness
+
+
+def classes(p):
+    """The counts 1 … p − 2 of the nonconstant modes grouped by their observed values."""
+    labels = list(range(2, window(p)[0] + 1)); sets = {n: observed_set(p, n) for n in labels}
+    out = {}
+    for k in range(1, p - 1):
+        out.setdefault(observed_signature(p, k, labels, sets), []).append(k)
+    return labels, out
+
+
+def energy(p, k):
+    """The energy of the count k: the smaller of k and p − 1 − k."""
+    return min(k, p - 1 - k)
+
+
+def error(vals):
+    """The error of a set of integers: the worst-case distance of the best integer estimate, ⌈(max − min)/2⌉."""
+    return (max(vals) - min(vals) + 1) // 2
+
+
+def determine_facts(p):
+    """20:G23 on the shell p: the sets of observed values against the statements of Theorem 7.11. The period L_W of the window
+    is p − 1 (the labels 2 … q generate the cycle), and a mode with an observed value at every label is determined. Below π the
+    modes with no observed value are symmetric about κ, so their largest count below π is k₁ = π − k₀, and their errors are
+    π − k₀ for the zero label and κ − k₀ for the energy (revision r12). The census of Table 2 (revision r13): the sets, the modes
+    observed at every label, the modes determined, k₀, and the largest errors over all sets against those over all nonconstant
+    modes; the set of the count κ, the counts k with 4^k = −1, and the midpoint of the set's zero labels."""
+    kap = (p - 1) // 4; q = window(p)[0]
+    M = 0
+    while 2 ** (M + 1) < p:
+        M += 1
+    labels, cls = classes(p)
+    LW = lcm_list(label_order(p, n) for n in labels)
+    agree, bound_i, energy_ok = True, True, True
+    for sig, ks in cls.items():
+        LS = lcm_list(label_order(p, n) for n, x in zip(labels, sig) if x is not None)
+        agree &= all((k - ks[0]) % LS == 0 for k in ks)
+        bound_i &= error(ks) <= (LS * ((p - 3) // LS) + 1) // 2
+        energy_ok &= error([energy(p, k) for k in ks]) <= error(ks)
+    sig_of = {k: sig for sig, ks in cls.items() for k in ks}
+    period = LW == p - 1                                 # the labels of the window generate the cycle (Thue, and −1 a square), so the period is the cycle
+    full_single = all(len(ks) == 1 for sig, ks in cls.items() if all(x is not None for x in sig))   # observed at every label: determined
+    blank = cls.get(tuple([None] * len(labels)), [])
+    confined = all(M < k and M < p - 1 - k and (k + M < 2 * kap or 2 * kap + M < k) for k in blank)
+    paired = set(blank) == {p - 1 - k for k in blank}
+    if blank:
+        k0 = min(blank); k1 = max(k for k in blank if k < 2 * kap); bset = set(blank)
+        reflect = all(2 * kap - k in bset for k in blank if k <= 2 * kap) and k1 == 2 * kap - k0      # n^(π−k) = ±(n^k)⁻¹
+        zero_err = error(blank) == 2 * kap - k0 and 2 * kap - k0 <= 2 * kap - 1 - M and ((2 * kap - k0 == 2 * kap - 1 - M) == (k0 == M + 1))
+        energy_err = error([energy(p, k) for k in blank]) == kap - k0 <= kap - 1 - M and ((kap - k0 == kap - 1 - M) == (k0 == M + 1))
+    else:
+        k0 = None; reflect = zero_err = energy_err = True
+    two_primitive = label_order(p, 2) == p - 1
+    near = [k for k in range(1, p - 1) if min(k, abs(k - 2 * kap), p - 1 - k) <= M]
+    determined = (not two_primitive) or all(len(cls[sig_of[k]]) == 1 for k in near)
+    full_modes = sum(len(ks) for sig, ks in cls.items() if all(x is not None for x in sig))
+    single = sorted(ks[0] for ks in cls.values() if len(ks) == 1)
+    zmax, zall = max(error([k + 1 for k in ks]) for ks in cls.values()), error(list(range(2, p)))
+    emax, eall = max(error([energy(p, k) for k in ks]) for ks in cls.values()), error([energy(p, k) for k in range(1, p - 1)])
+    pair = cls[sig_of[kap]]
+    return {"agree": agree, "bound_i": bound_i, "energy_le_count": energy_ok, "period": period, "full_single": full_single, "confined": confined, "paired": paired,
+            "reflect": reflect, "zero_error": zero_err, "energy_error": energy_err, "determined": determined, "two_primitive": two_primitive,
+            "M": M, "LW": LW, "classes": len(cls), "blank": len(blank), "near": len(near),
+            "full_modes": full_modes, "single": len(single), "single_is_near": single == near, "k0": k0, "zmax": zmax, "zall": zall, "emax": emax, "eall": eall,
+            "pair": pair, "pair_energies": sorted({energy(p, k) for k in pair}), "pair_mid": (min(pair) + max(pair)) // 2 + 1,
+            "pair_zero_error": error([k + 1 for k in pair]), "order4": label_order(p, 4), "four_neg": [k for k in range(1, p - 1) if pow(4, k, p) == p - 1]}
+
+
+def zero_from_values(p, ks):
+    """20:G21: R(k, p − 2) = k for a nonconstant mode of count k, so the zero k + 1 is 1 + Σ_{x ≠ 0, 1} x^k/(1 − x); the sums of a mode
+    and of its conjugate add to −1."""
+    inv1 = {x: pow(1 - x, p - 2, p) for x in range(2, p)}
+    S = lambda k: sum(pow(x, k, p) * inv1[x] for x in range(2, p)) % p
+    for k in ks:
+        r, rc = S(k), S(p - 1 - k)
+        if r != k % p or (1 + r) % p != (k + 1) % p or (r + rc + 1) % p != 0:
+            return False
+    return True
+
+
+def dilation_sum(p, coeffs, xs):
+    """20:G21 (iii): Σ_{a ≠ 0, 1} (1 − a)⁻¹ D_a on the vector v(x) = Σ c_k x^k gives Σ k·c_k·x^k − c_0 at the residues xs; coeffs maps
+    counts to coefficients."""
+    inv1 = {a: pow(1 - a, p - 2, p) for a in range(2, p)}
+    v = lambda y: sum(c * pow(y, k, p) for k, c in coeffs.items()) % p
+    for x in xs:
+        lhs = sum(inv1[a] * v(a * x % p) for a in range(2, p)) % p
+        rhs = (sum(k * c * pow(x, k, p) for k, c in coeffs.items()) - coeffs.get(0, 0)) % p
+        if lhs != rhs:
+            return False
+    return True
+
+
+def registered_domains(p, gs, ks, vecs):
+    """20:G22 on the shell p over the frames gs, for the vectors vecs (indexed by the residue 0 … p − 1) and the counts ks:
+    every frame assigns the vector one value on the energy domain, Σ_m v(g^m) g^(mk) = Σ_{x≠0} v(x) x^k; two frames assign the
+    vector v(x) = x different values on the time domain, m ↦ v(g^m); the quarter-turns i = g^(−κ) are ±i, g⁻¹ has the opposite
+    one, and opposite ones assign v(x) = x different values n ↦ v(i·n) at every position of the momentum meridian but the origin; iγ_k = k + 2⁻¹ and the zero k + 1 in every frame, γ_k flips
+    with the quarter-turn, γ_π = 0; the centre is forced, 2c = 1 for the conjugate frequency, and the centre lies beyond the horizon."""
+    kap = (p - 1) // 4; half = 2 * kap + 1; n1 = p - 1; q = window(p)[0]
+    ok = True
+    for v in vecs:
+        direct = [sum(v[x] * pow(x, k, p) for x in range(1, p)) % p for k in ks]
+        for g in gs:
+            pw = [1] * n1
+            for m in range(1, n1):
+                pw[m] = pw[m - 1] * g % p
+            ok &= [sum(v[pw[m]] * pw[m * k % n1] for m in range(n1)) % p for k in ks] == direct
+    ident = list(range(p))
+    times = {tuple(pow(g, m, p) for m in range(n1)) for g in gs}
+    ok &= len(times) == len(gs)
+    turns = {}
+    for g in gs:
+        i = quarter_turn(p, kap, g)
+        ok &= i * i % p == p - 1 and quarter_turn(p, kap, pow(g, p - 2, p)) == (-i) % p
+        ok &= frequency(p, kap, i, 2 * kap) == 0
+        for k in ks:
+            gam = frequency(p, kap, i, k)
+            ok &= i * gam % p == (k + half) % p and (half + i * gam) % p == (k + 1) % p
+            ok &= frequency(p, kap, (-i) % p, k) == (-gam) % p
+        turns.setdefault(i, []).append(g)
+    if len(turns) == 2:
+        i1, i2 = sorted(turns)
+        ok &= len(gs) != len(generators(p)) or len(turns[i1]) == len(turns[i2])
+        ok &= (i1 + i2) % p == 0 and all(ident[i1 * n % p] != ident[i2 * n % p] for n in range(1, p))
+    i0 = quarter_turn(p, kap, gs[0])
+    forced = [c for c in range(p) if all((-i0 * (n1 - k + c)) % p == (i0 * (k + c)) % p for k in ks if 0 < k < n1)]
+    ok &= forced == [half] and (1 - half) % p == half and q < 2 * kap + 1
+    return ok and len(turns) in (1, 2)
+
+
+def time_place_all_frames(p):
+    """20:G22: all the frames of the shell assign every vector the same value at the place m of the time domain exactly at m = 0
+    and m = π, and the point a·g^m of the orbital sphere (a = 1, 2, −1, κ) stands for one residue in every frame exactly on the
+    prime meridian, m = 0 or π."""
+    kap = (p - 1) // 4; gs = generators(p)
+    rows = [[1] * (p - 1) for _ in gs]
+    for r, g in zip(rows, gs):
+        for m in range(1, p - 1):
+            r[m] = r[m - 1] * g % p
+    same = [m for m in range(p - 1) if len({r[m] for r in rows}) == 1]
+    sphere = all([m for m in range(p - 1) if len({a * r[m] % p for r in rows}) == 1] == [0, 2 * kap] for a in (1, 2, p - 1, kap))
+    return same == [0, 2 * kap] and sphere
+
+
+def mutual_registration(nmax=5):
+    """20:A14: two shells each registered whole within the other have one count: on the shells of 1 … nmax members, an
+    injection exists from m members into n members exactly when m ≤ n (every map tried), so injections both ways exist exactly
+    when m = n."""
+    import itertools
+    inj = {(m, n): any(len(set(f)) == m for f in itertools.product(range(n), repeat=m)) for m in range(1, nmax + 1) for n in range(1, nmax + 1)}
+    return all(inj[m, n] == (m <= n) for m, n in inj) and all((inj[m, n] and inj[n, m]) == (m == n) for m, n in inj)
+
 CT = types.SimpleNamespace(**{f.__name__: f for f in (generators, gram_table, gram, frequency, quarter_turn, mode_coefficients, mode_values, delta, fixed_sequence, run_shifts, mode_stride, count_conjugate, count_adjoint, gram_rows, count_adjoint_vector, half_forced, count_run, count_run_only, zero_count, zeros_fill, zeros_fill_ends, zero_conjugate, generator_skew, centre_mode, pair_invariant, energy_order, cardinal_modes, cardinal_zeros, carrier_centre, origin_unit_symmetry, zero_shared, zeros_collide, zeros_not_held, half_unique,
                                                             circle_points, circle_pair, circle_frequency, circle_meridians, circle_point, circle_count, circle_places, circle_place,
                                                             circle_place_cycle, circle_place_even, circle_quarter_turn, circle_counts, circle_phase, circle_parallels, circle_place_phase, circle_quarter_closes,
@@ -895,7 +1126,10 @@ CT = types.SimpleNamespace(**{f.__name__: f for f in (generators, gram_table, gr
                                                             run_eigenvalue, window, thue_ne_zero, prime_values, mode_fixed, mode_sign, mode_signed_power, square_pairs, two_squares, two_squares_unique,
                                                             binomial_mod, reflected_table, reflected_value, reflected_zero, reflected_ne_zero, reflected_conjugate, reflected_exclusive,
                                                             products_below, prime_products_distinct, relation_wrapped, generates, generating_free_sets, primes_unique_generators, tuples,
-                                                            mode_iff_relations, mode_relations_two_primes)})
+                                                            mode_iff_relations, mode_relations_two_primes,
+                                                            observed_set, observed_signature, label_order, lcm_list, same_observed_iff, conjugate_same_iff, cardinal_differ_iff,
+                                                            classes, energy, error, determine_facts, zero_from_values, dilation_sum, registered_domains, time_place_all_frames,
+                                                            mutual_registration)})
 
 # ---- the spectrum of a window [chart] (Obs. exhibit; rows D13, D14, D15), 21 November 2026 -----------------------------
 # The labels 1..H of a window of depth H, the paper's q, carry a weight (1 on the primes, or log l on the prime powers l^a); its mean over the labels is removed;
@@ -1266,7 +1500,7 @@ CR = types.SimpleNamespace(HEIGHTS=HEIGHTS, window_weights=window_weights, power
 # ======================================================================================================================
 # block A — the shell, in exact arithmetic
 # The shells p = 13, 17, 29, 37, 41 in full, and 173; the laboratory Carriers for the closure and the laboratory pairs
-# (13, 233), (173, 30089), (1549, 2408561) for completeness. The generator g is the least primitive root, as in the paper.
+# (13, 233), (173, 30089), (1549, 2408561) for the registration. The generator g is the least primitive root, as in the paper.
 def block_A():
     """Block A — the shell, in exact arithmetic: 54 checks, 49 EXACT and 5 [approx] readings of the chart's characters (A7b, one per shell)."""
     print("\n== block A: the shell ==")
@@ -1387,7 +1621,7 @@ def block_A():
     check("A6b", f"the odd-lift rule on all {len(frames)} frames p ≡ 1 (mod 4) below 3000: e^{{iπ}} ≡ −1 on the odd lift, ≡ +1 on the even member; F_17: g=3, i=4, lift 21, e=5", ok,
           f"frames {len(frames)}, failures {bad}; F_17 (i, e) = {f17}")
 
-    # A12 the closure of the zeros (Thm. closure; rows A2, A4, F7), on the four laboratory Carriers Ω = 13, 233, 30089,
+    # A12 the closure of the zeros (Thm. closure; rows A4, F7), on the four laboratory Carriers Ω = 13, 233, 30089,
     # 2408561: the largest embedded Subject p* with p*² < Ω < p'² (p' the next prime); the residues of a cycle are its labels
     # 0..q−1 and a Subject of cardinality p reads the residues y < p, its own residues, so an embedded Subject's cycle is shorter
     # than the Carrier's and the Carrier's top residue is read from labels up to the horizon of Ω, beyond the horizon of every embedded Subject; the
@@ -1419,11 +1653,11 @@ def block_A():
         spare = [max(0, y - 1) for y in range(Om)]                          # a reading into Ω − 1 states: its one collision is 0 with 1,
         ok &= len(set(spare)) == Om - 1 and spare[0] == spare[1] and len(set(spare[2:])) == Om - 2   # and it keeps the Ω − 2 zeros apart
         ok &= len({y - 2 for y in range(2, Om)}) == Om - 2                    # Ω − 2 states hold the zeros
-        # 20:A2 (p00004), 20:A4 (p00197), 20:F7 (p20079)
+        # 20:A4 (p00197), 20:F7 (p20079)
         check("A12", f"closure of the zeros on Ω = {Om}: the largest admissible Subject p* = {ps} ({ps}² < Ω, and no larger prime 4κ + 1 has its square below Ω), the cycle's {Om} residues, an embedded Subject reads {ps} of them; readings into {ps} and {Om - 1} states collide; the {Om - 2} zeros are more than the {ps} states, and every reading tried identifies two zeros; a reading into {Om - 1} states keeps the zeros apart and identifies 0 with 1 alone", ok,
               f"collisions {collisions}; the horizons of the chart F_Ω and of p*: {math.isqrt(Om)}, {math.isqrt(ps)}")
 
-    # A13 Completeness (row A3; 00:A3), on the laboratory pairs (p, Ω): the registration of a totality is onto its registered
+    # A13 Registration (row A14, Prop. registration (ii); 00:A3), on the laboratory pairs (p, Ω): the registration of a totality is onto its registered
     # Universe — the registered Universe is the set of residues at which some member registers, read back as a member for every
     # residue of it (the Carrier's residues registered whole, ρ(y) = y, and the Subject's reading of them, ρ_p(y) = y mod p: Ω and p
     # residues, each with a member); and two totalities each registered whole within the other have one count — the identity
@@ -1451,8 +1685,9 @@ def block_A():
                 seen[r] = y
             ok &= name in collisions and collisions[name][0] != collisions[name][1] and f(collisions[name][0]) == f(collisions[name][1])
         ok &= p < Om and len({x % p for x in range(p)}) == p                 # one count: the identity both ways on Shell p
-        # 20:A3 (p00003)
-        check("A13", f"completeness on the pair ({p}, {Om}): the registration of the cycle is onto its registered Universe ({Om} residues; {p} under the Subject's reading); F_{p} registers within F_{Om}, every reading of the {Om} residues into {p} records collides, one count only both ways", ok,
+        ok &= CT.mutual_registration()                                       # injections both ways between shells of 1 … 5 members exactly at one count, every map tried
+        # 20:A14 (p20129)
+        check("A13", f"registration on the pair ({p}, {Om}): the registration of the cycle is onto its registered Universe ({Om} residues; {p} under the Subject's labelling); F_{p} registers within F_{Om}, every labelling tried of the {Om} residues into {p} records identifies two, one count only both ways; on the shells of 1 to 5 members injections both ways exist exactly at one count", ok,
               "collisions " + ", ".join(f"{k}: {v}" for k, v in collisions.items()))
 
     # A19 the drive theorem (Thm. drive; row E15), on every shell: the drive acts on vectors over F_p^× by (Dv)(x) = v(gx), one
@@ -1586,7 +1821,7 @@ def conic_count(p, kap):
 def count_facts(p, Om):
     """The count theme's statements on the pair (p, Ω): theorem name -> verdict; with them the generators and the vector pairs read."""
     kap, S = (p - 1) // 4, (Om - 1) // 4
-    gs = CT.generators(p) if p < 1000 else CT.generators(p)[:3]
+    gs = tuple(CT.generators(p) if p < 1000 else CT.generators(p)[:3])
     P = CT.gram_table(p)
     if p < 1000: vecs = [(("delta", y), CT.delta(p, y)) for y in range(1, p)]                # every indicator
     else: vecs = [(("delta", y), CT.delta(p, y)) for y in (1, 2, 3, 2 * kap, 2 * kap + 1, p - 2, p - 1)] + [(("sequence", s), CT.fixed_sequence(p, s)) for s in (1, 2, 3)]
@@ -1594,7 +1829,7 @@ def count_facts(p, Om):
     step = 1 if p < 100 else 7 if p < 1000 else 4; hp = [(a, b) for a in vecs[::step] for b in vecs[::step]]                # the pairs of vectors of 20:G15
     near = [0, 1, 2, S, 2 * S, 2 * S + 1, Om - 2, Om - 1]                                    # the Carrier's residues tried where the full range is out of reach
     affine = None if Om < 1000 else [(a, b) for a in near for b in near]
-    MT = CT.prime_values(p); js = None if p < 1000 else [0, 1, 2, 3, kap, 2 * kap - 1, 2 * kap, 2 * kap + 1, p - 3, p - 2]                # the counts of 20:G17 and G18
+    MT = CT.prime_values(p); js = None if p < 1000 else (0, 1, 2, 3, kap, 2 * kap - 1, 2 * kap, 2 * kap + 1, p - 3, p - 2)                # the counts of 20:G17 and G18
     rk = [1, 2, 3, kap, 2 * kap, 2 * kap + 1, p - 3, p - 2]; RT = CT.reflected_table(p, None if p < 1000 else [(k, m) for k in rk for m in rk])   # the pairs of modes of 20:G20
     RO = None if Om > 10 ** 5 else CT.reflected_table(Om, [(k, m) for k in (1, 2, 2 * S, Om - 2) for m in (1, 2, 2 * S, Om - 2)])
     return {
@@ -1649,11 +1884,39 @@ def count_facts(p, Om):
         "circle_parallels": all(CT.circle_parallels(p, kap, g) for g in (gs if p < 1000 else gs[:1])),
         "circle_place_phase": all(CT.circle_place_phase(p, g) for g in gs),
         "circle_quarter_closes": CT.circle_quarter_closes(p),
+        **observed_facts(p, kap, gs, js),
+    }
+
+
+# Table 2 of 20-rh (revision r13): per laboratory Subject, M, the sets of observed values, the modes observed at every label, the
+# modes determined, the modes with no observed value, k₀, and the largest errors of the zero label and of the energy over all
+# sets with the largest over all nonconstant modes.
+TABLE2 = {13: (3, 11, 11, 11, 0, None, 0, 5, 0, 3), 173: (7, 37, 9, 29, 128, 8, 78, 85, 35, 43), 1549: (10, 109, 9, 41, 1160, 11, 763, 773, 376, 387)}
+
+@lru_cache(maxsize=None)
+def observed_facts(p, kap, gs, js):
+    """The observed values, the zero from the values and the registered domains on the shell p (rows G17 (vi)/(vii), G21, G22, G23;
+    revision r10, 19 December 2026). On F_1549 the counts js and the least three generators; the time domain and the sphere of
+    G22 run over every generator."""
+    ks = list(range(1, p - 1)) if js is None else [k for k in js if 0 < k < p - 1]
+    pairs = [(a, b) for a in ks for b in ks if a < b] + [(k, p - 1 - k) for k in ks]
+    rnd = random.Random(20261219 + p)
+    sparse = {k: rnd.randrange(1, p) for k in rnd.sample(range(1, p - 1), 6)}
+    xs = list(range(1, p)) if p < 200 else [1, 2, 3, kap, 2 * kap, p - 1]
+    vecs = [list(range(p)), [rnd.randrange(p) for _ in range(p)]]
+    det = CT.determine_facts(p)
+    return {
+        "observed_pairs": len(pairs), "same_observed": CT.same_observed_iff(p, pairs), "conjugate_same": CT.conjugate_same_iff(p, ks),
+        "cardinal_differ": CT.cardinal_differ_iff(p),
+        "zero_from_values": CT.zero_from_values(p, ks),
+        "dilation_sum": CT.dilation_sum(p, sparse, xs) and CT.dilation_sum(p, {**sparse, 0: 1}, xs),
+        "registered_domains": CT.registered_domains(p, list(gs), [0] + ks, vecs), "time_place_all_frames": CT.time_place_all_frames(p),
+        **{"det_" + k: v for k, v in det.items()},
     }
 
 
 def block_G():
-    """Block G — the count readout: 45 exact checks, fifteen rows on the three laboratory pairs."""
+    """Block G — the count readout: 57 exact checks, eighteen rows on the three laboratory pairs."""
     print("\n== block G: the count readout ==")
     for p, Om in PAIRS:
         f = count_facts(p, Om); kap, S = (p - 1) // 4, (Om - 1) // 4
@@ -1696,6 +1959,9 @@ def block_G():
         # 20:G17 (p20122)
         check("G17", f"the modes on the window of F_{p}, the labels up to {f['window']}: every nonzero residue is ±a·b⁻¹ for two labels of the window, on F_{Om} too; the values at the primes of the window fix a mode; they are all ±1 exactly for the counts 0 and π = {2 * kap}, and ±ℓ^j exactly for the counts j and π + j",
                 f["thue_ne_zero"] and f["mode_fixed"] and f["mode_sign"] and f["mode_signed_power"], "every count j" if p < 1000 else "ten counts j")
+        # check G17b: clauses (vi) and (vii) of row G17, beside its deciding check G17
+        check("G17b", f"the observed values on F_{p}: two modes have the same observed values at the labels 2 … {f['window']} exactly when they are observed at the same labels and every such label n has n^(k' − k) = 1; a mode and its conjugate have them exactly when every observed value is ±1; the cardinal modes of counts κ and 3κ differ exactly when a label n of the window has n^π = −1 and a power n^j < {p}, j ≤ {f['window']}, is a root of −1",
+                f["same_observed"] and f["conjugate_same"] and f["cardinal_differ"], f"{f['observed_pairs']} pairs of counts" + ("" if p < 1000 else ", the nine nonconstant counts of the ten and their conjugates"))
         # 20:G18 (p20123)
         check("G18", f"the primes and the modes on F_{p}: products of primes of the window below {p} with different exponents are different residues, on F_{Om} too, and two products with one residue are never both below the cardinality; the primes are the one generating set of labels with distinct products; residues at the primes that satisfy the relations between the primes are the values of a mode",
                 f["prime_products_distinct"] and f["relation_wrapped"] and f["primes_unique_generators"] and f["mode_iff_relations"],
@@ -1708,6 +1974,22 @@ def block_G():
         check("G20", f"the reflected pairing on F_{p}: R(k, m) = Σ x^k(1 − x)^m over x ≠ 0, 1 is −(−1)^k·C(m, p − 1 − k) for two nonconstant modes, 0 when k + m < p − 1 and not 0 otherwise; a mode and its conjugate have −(−1)^k; for k + m ≠ p − 1 exactly one of R(k, m) and the pairing of the conjugates is 0",
                 f["reflected_value"] and f["reflected_zero"] and f["reflected_ne_zero"] and f["reflected_conjugate"] and f["reflected_exclusive"],
                 f"{f['reflected_pairs']} pairs of modes" + ("" if Om > 10 ** 5 else f", 24 pairs on F_{Om}"))
+        # 20:G21 (p20127)
+        check("G21", f"the zero from the values on F_{p}: R(k, p − 2) = k for {'every nonconstant mode' if p < 1000 else 'the nonconstant modes checked'}, so ρ_k = 1 + Σ_{{x ≠ 0, 1}} x^k/(1 − x) = k + 1; the sums of a mode and of its conjugate add to −1; Σ_{{a ≠ 0, 1}} (1 − a)⁻¹ D_a is the count operator on a vector with no constant part and multiplies the constant mode by −1",
+                f["zero_from_values"] and f["dilation_sum"], ("every nonconstant count" if p < 1000 else "the nonconstant counts of the ten") + ("; every residue" if p < 200 else "; six residues") + ", a vector of six random modes with and without the constant mode")
+        # 20:G22 (p20128)
+        check("G22", f"the registered domains on F_{p}: every frame assigns a vector one value on the energy domain, Σ_m v(g^m) g^(mk) = Σ_{{x≠0}} v(x) x^k; two primitive roots assign different values on the time domain; the quarter-turns are ±i, g⁻¹ has the opposite one, and opposite ones assign different values at every position of the momentum meridian but the origin; iγ_k = k + 2⁻¹ and the zero k + 1 in every frame, γ_k changes sign with the quarter-turn, γ_π = 0; the conjugate frequency forces 2c = 1 and a = 2⁻¹ = {2 * kap + 1}; the centre beyond the horizon, q = {f['window']} < 2κ + 1; all frames agree at the places 0 and π of the time domain alone, and a point of the orbital sphere stands for one residue in every frame exactly on the prime meridian",
+                f["registered_domains"] and f["time_place_all_frames"], f"{read}; two vectors" + ("" if p < 1000 else ", the counts 0 and the ten") + "; the time domain and the sphere over every generator")
+        # 20:G23 (p20130)
+        check("G23", f"what the observed values determine on F_{p}: the counts of each of the {f['det_classes']} sets of observed values agree modulo the orders of their labels, the error of the zero label is at most ⌈L_S⌊(p − 3)/L_S⌋/2⌉ and that of the energy at most that of the zero label; the labels of the window generate the cycle, L_W = p − 1 = {f['det_LW']}, and every mode with an observed value at every label is determined; the {f['det_blank']} modes with no observed value come in conjugate pairs, more than M = {f['det_M']} from 0, π and p − 1, and below π they are symmetric about κ, so k₁ = π − k₀; their errors are π − k₀ ≤ 2κ − 1 − M and κ − k₀ ≤ κ − 1 − M, with equality exactly at k₀ = M + 1; 2 is a primitive root and the {f['det_near']} modes within M of 0, π or p − 1 are determined; Table 2: {f['det_classes']} sets, {f['det_full_modes']} modes observed at every label, {f['det_single']} determined, {f['det_blank']} with no observed value, k₀ = {'—' if f['det_k0'] is None else f['det_k0']}, errors {f['det_zmax']} of {f['det_zall']} (zero label) and {f['det_emax']} of {f['det_eall']} (energy)"
+                + ("" if p == 13 else f"; the determined modes are exactly the 4M + 1 = {f['det_near']} modes within M of 0, π and p − 1")
+                + ("" if p != 173 else "; the set of the count κ = 43 holds the counts 43 and 129 alone, since 4 has the order 86 and 4^k = −1 forces k ≡ 43 (mod 86); the energy is 43 either way, and the midpoint 87 of the zero labels 44 and 130 is 2⁻¹ and misses by 43 = κ"),
+                all(f["det_" + k] for k in ("agree", "bound_i", "energy_le_count", "period", "full_single", "confined", "paired", "reflect", "zero_error", "energy_error", "determined")) and f["det_two_primitive"]
+                and (f["det_M"], f["det_classes"], f["det_full_modes"], f["det_single"], f["det_blank"], f["det_k0"], f["det_zmax"], f["det_zall"], f["det_emax"], f["det_eall"]) == TABLE2[p]
+                and (p == 13 or (f["det_single_is_near"] and f["det_single"] == 4 * f["det_M"] + 1 and f["det_k0"] == f["det_M"] + 1))
+                and (p != 173 or (f["det_pair"] == [43, 129] == f["det_four_neg"] and f["det_order4"] == 86 and f["det_pair_energies"] == [43]
+                                  and f["det_pair_mid"] == 87 == pow(2, p - 2, p) and f["det_pair_zero_error"] == 43 == kap)),
+                "every count of the shell; Table 2 of the paper")
 
 
 def block_X():
