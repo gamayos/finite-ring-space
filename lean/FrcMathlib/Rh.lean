@@ -396,7 +396,7 @@ set_option linter.defProp false in
 /-- 20:D17 (p20117) — The bound of the count [chart]: for every window, every real vector $w$ on its labels, every position $x>0$ that is no label and every height $T>0$, $|C_T(x)-\sum_{n<x}w(n)|\le B(x)/T$ with $B(x)=\frac1\pi\sum_{n\le\q}|w(n)|\sqrt{x/n}/|\log(x/n)|$ (D16). Evaluation [approx], prime vector, depth $39$, half-integers: $B(x)\le33.14$, so the bound is below one half from the height $67$ on. -/
 def bound_of_count := @FRC.LedgerML.p20117
 set_option linter.defProp false in
-/-- 20:D18 (p20118) — A mode near every height [chart]: on every framed shell, for distinct primes $\ell_1,\dots,\ell_m$ of the window with $(\ell_1\cdots\ell_m)^{B}<\p$, $B\ge1$, and every height $t$ (D1), a mode $k$ has $\sum_j|\chi_k(\ell_j)-\ell_j^{\,it}|^{2}\le10m/((B+1)^{2}+1)$ (E13), and a nonconstant mode has the bound times $(\p-1)/(\p-1-B^{m})$. The proof uses only that each $\ell_j^{\,it}$ has modulus one. Primes $2$ and $3$, Subject $\F_{1549}$: $B=4$, bound $10/13$; the smallest sum over the modes, the constant mode included, is below $0.0105$ at every height, by the covering argument after Theorem~\ref{thm:pointwise}. The python check samples the heights $0.5$ to $100$. -/
+/-- 20:D18 (p20118) — A mode near every height [chart]: on every framed shell, for distinct primes $\ell_1,\dots,\ell_m$ of the window with $(\ell_1\cdots\ell_m)^{B}<\p$, $B\ge1$, and every height $t$ (D1), some mode $k$, the constant mode included, has $\sum_j|\chi_k(\ell_j)-\ell_j^{\,it}|^{2}\le10m/((B+1)^{2}+1)$ (E13), and some nonconstant mode the bound times $(\p-1)/(\p-1-B^{m})$. -/
 def heights_near_modes := @FRC.LedgerML.p20118
 set_option linter.defProp false in
 /-- 20:E12 (p20043) — \textbf{The shell theorem.} On every shell, for every vector, in $\Fp$: (i) the dual $\hat v(k)=\sum v(x)x^{k}$ inverts exactly, $v(y)=-\sum\hat v(k)y^{-k}$, the constant mode the mean term; (ii) the Parseval identity (E13); (iii) every mode is an eigenvector of the drive (E15), each nonconstant one with its zero at $k+1$ (G1); (iv) the parity and (v) the explicit formula along the meridian (E14). -/
@@ -405,7 +405,7 @@ def shell_theorem := @FRC.LedgerML.p20043
 theorem parseval_identity : (∀ {n : ℕ} [NeZero n] (j k : ZMod n), ∑ m, FRC.Chart.chi j m * (starRingEnd ℂ) (FRC.Chart.chi k m) = if j = k then ↑n else (0 : ℂ)) ∧ (∀ {n : ℕ} [NeZero n] (v : ZMod n → ℂ), ∑ j, Complex.normSq (FRC.Chart.coef v j) = ↑n * ∑ m, Complex.normSq (v m)) ∧ ∀ {n : ℕ} [NeZero n] (v : ZMod n → ℂ), (∀ (m : ZMod n), v m = (↑n)⁻¹ * ∑ j, FRC.Chart.coef v j * FRC.Chart.chi j m) ∧ FRC.Chart.coef v (0 : ZMod n) = ∑ m, v m ∧ ∀ (m : ZMod n), v m - (↑n)⁻¹ * ∑ m', v m' = (↑n)⁻¹ * ∑ j ∈ Finset.univ.erase (0 : ZMod n), FRC.Chart.coef v j * FRC.Chart.chi j m :=
   @FRC.LedgerML.p20044
 set_option linter.defProp false in
-/-- 20:X3 (p20110) — The $\half$ of the dilation generator: the shift that makes the count operator skew on the nonconstant modes is forced, $2c\equiv1$, and the generator is $H=-\im\,(N+2^{-1})$. In the continuum chart it takes the form $-i(x\partial_x+\half)$ [chart]. Rests on G3, G5; compared with A6. -/
+/-- 20:X3 (p20110) — The $\half$ of the dilation generator: the shift that makes the count operator skew on the nonconstant modes is forced, $2c\equiv1$, and the generator is $H=-\im\,(N+2^{-1})$. In the continuum chart it takes the form $-i(x\partial_x+\half)$ [chart]. -/
 def half_of_dilation_generator := @FRC.LedgerML.p20110
 -- end ledger predicates
 

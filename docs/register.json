@@ -1,6 +1,6 @@
 {
  "header": {
-  "generated": "19 December 2026",
+  "generated": "20 December 2026",
   "schema": "frc-register/2",
   "rows": 1380,
   "theorems": 1307,
@@ -20102,7 +20102,7 @@
   {
    "key": "p20118",
    "origin": "20",
-   "statement": "A mode near every height [chart]: on every framed shell, for distinct primes $\\ell_1,\\dots,\\ell_m$ of the window with $(\\ell_1\\cdots\\ell_m)^{B}<\\p$, $B\\ge1$, and every height $t$ (D1), a mode $k$ has $\\sum_j|\\chi_k(\\ell_j)-\\ell_j^{\\,it}|^{2}\\le10m/((B+1)^{2}+1)$ (E13), and a nonconstant mode has the bound times $(\\p-1)/(\\p-1-B^{m})$. The proof uses only that each $\\ell_j^{\\,it}$ has modulus one. Primes $2$ and $3$, Subject $\\F_{1549}$: $B=4$, bound $10/13$; the smallest sum over the modes, the constant mode included, is below $0.0105$ at every height, by the covering argument after Theorem~\\ref{thm:pointwise}. The python check samples the heights $0.5$ to $100$.",
+   "statement": "A mode near every height [chart]: on every framed shell, for distinct primes $\\ell_1,\\dots,\\ell_m$ of the window with $(\\ell_1\\cdots\\ell_m)^{B}<\\p$, $B\\ge1$, and every height $t$ (D1), some mode $k$, the constant mode included, has $\\sum_j|\\chi_k(\\ell_j)-\\ell_j^{\\,it}|^{2}\\le10m/((B+1)^{2}+1)$ (E13), and some nonconstant mode the bound times $(\\p-1)/(\\p-1-B^{m})$.",
    "origin_row": "20:D18",
    "tag": "T",
    "name": "heights_near_modes",
@@ -20139,7 +20139,7 @@
   {
    "key": "p20119",
    "origin": "20",
-   "statement": "The value of a mode at one label: on every framed shell, for a label $\\ell\\ge2$ of order $d$, every nonzero residue is $\\ell^{k}\\gen^{\\,r}$ with a count $k$ (G1) and $r<(\\p-1)/d$, the least such bound (E15): $r$ steps of the drive after the mode's value. For integers $J\\ge1$ with $\\ell^{J}<\\p$ and $V\\ge1$ with $JV\\ge\\p-1$, $r<V$. For the label $3$ on the Subject $\\F_{1549}$: order $258$, bound $6$.",
+   "statement": "The value of a mode at one label: on every framed shell, for a label $\\ell\\ge2$ of order $d$, every nonzero residue is $\\ell^{k}\\gen^{\\,r}$ with a count $k$ (G1) and $r<(\\p-1)/d$, the least such bound (E15). If $\\ell^{J}<\\p$ with $J\\ge1$, then $r<V$ for every integer $V\\ge1$ with $JV\\ge\\p-1$.",
    "origin_row": "20:D19",
    "tag": "T",
    "name": "steps_after_mode",
@@ -20429,7 +20429,7 @@
   {
    "key": "p20097",
    "origin": "20",
-   "statement": "The count operator: $N$ multiplies the mode of count $k$ by $k$. A count $k\\ge1$ and its conjugate add to $-1$. For all vectors $\\langle Nv,w\\rangle+\\langle v,Nw\\rangle+\\langle v,w\\rangle=-c_0d_0$, with $c_0$, $d_0$ the constant parts. So the adjoint of $N$ is $-1-N$ on the vectors with no constant part. Rests on B4, G1.",
+   "statement": "The count operator: $N$ multiplies the mode of count $k$ by $k$. A count $k\\ge1$ and its conjugate add to $-1$. For all vectors $\\langle Nv,w\\rangle+\\langle v,Nw\\rangle+\\langle v,w\\rangle=-c_0d_0$, with $c_0$, $d_0$ the constant parts. So the adjoint of $N$ is $-1-N$ on the vectors with no constant part.",
    "origin_row": "20:G2",
    "tag": "T",
    "name": "count_operator",
@@ -20471,7 +20471,7 @@
   {
    "key": "p20098",
    "origin": "20",
-   "statement": "The half is forced: $N+c$ is skew on the nonconstant modes exactly when $2c\\equiv1$. In a run of $\\p-1$ consecutive counts that starts at $m(\\p-1)$ or one above, $0\\le m<\\p$, the condition holds exactly for $c=2^{-1}+m$; in every other run it holds for no $c$. Rests on G2.",
+   "statement": "The half is forced: $N+c$ is skew on the nonconstant modes exactly when $2c\\equiv1$. In a run of $\\p-1$ consecutive counts that starts at $m(\\p-1)$ or one above, $0\\le m<\\p$, the condition holds exactly for $c=2^{-1}+m$; in every other run it holds for no $c$.",
    "origin_row": "20:G3",
    "tag": "T",
    "name": "forced_half",
@@ -20533,7 +20533,7 @@
   {
    "key": "p20100",
    "origin": "20",
-   "statement": "The generator: $H$ and $\\im H=N+2^{-1}$ are skew for the pairing on the vectors with no constant part, $(\\gamma_k+\\gamma_m)\\langle x^{k},x^{m}\\rangle=0$ unless both modes are constant, and the conjugate of a nonconstant mode has the frequency $-\\gamma_k$. Rests on G2, G3, G4.",
+   "statement": "The generator: $H$ and $\\im H=N+2^{-1}$ are skew for the pairing on the vectors with no constant part, $(\\gamma_k+\\gamma_m)\\langle x^{k},x^{m}\\rangle=0$ unless both modes are constant, and the conjugate of a nonconstant mode has the frequency $-\\gamma_k$.",
    "origin_row": "20:G5",
    "tag": "T",
    "name": "skew_generator",
@@ -20580,7 +20580,7 @@
   {
    "key": "p20101",
    "origin": "20",
-   "statement": "The zeros: the zero of the nonconstant mode $k$ is $2^{-1}+\\im\\gamma_k=k+1$. The zeros of the nonconstant modes are the residues other than $0$ and $1$, one each. The conjugate mode has the zero $1-\\rho_k$, and $\\rho\\mapsto1-\\rho$ is the one affine map besides the identity that keeps the pair of origin and unit. Rests on B4, G1, G4, G5.",
+   "statement": "The zeros: the zero of the nonconstant mode $k$ is $2^{-1}+\\im\\gamma_k=k+1$. The zeros of the nonconstant modes are the residues other than $0$ and $1$, one each. The conjugate mode has the zero $1-\\rho_k$, and $\\rho\\mapsto1-\\rho$ is the one affine map besides the identity that keeps the pair of origin and unit.",
    "origin_row": "20:G6",
    "tag": "T",
    "name": "zeros_critical_line",
@@ -20627,7 +20627,7 @@
   {
    "key": "p20102",
    "origin": "20",
-   "statement": "The centre: the mode of count $\\pi$ is its own conjugate. Its zero is $2^{-1}=2\\kp+1=-\\pi$, the one fixed point of $\\rho\\mapsto1-\\rho$. Its frequency is $0$, alone among the modes. For a conjugate pair $\\rho(1-\\rho)=2^{-2}+\\gamma^{2}=-k(k+1)$. Rests on G6.",
+   "statement": "The centre: the mode of count $\\pi$ is its own conjugate. Its zero is $2^{-1}=2\\kp+1=-\\pi$, the one fixed point of $\\rho\\mapsto1-\\rho$. Its frequency is $0$, alone among the modes. For a conjugate pair $\\rho(1-\\rho)=2^{-2}+\\gamma^{2}=-k(k+1)$.",
    "origin_row": "20:G7",
    "tag": "T",
    "name": "centre_of_zeros",
@@ -20694,7 +20694,7 @@
   {
    "key": "p20104",
    "origin": "20",
-   "statement": "The order of the zeros: the pair of energy $\\pi-j$ has its zeros at $2^{-1}\\pm j$, for $j=0,\\dots,\\pi-1$. From the centre outward the energy falls by one at each step. Rests on G7, G8.",
+   "statement": "The order of the zeros: the pair of energy $\\pi-j$ has its zeros at $2^{-1}\\pm j$, for $j=0,\\dots,\\pi-1$. From the centre outward the energy falls by one at each step.",
    "origin_row": "20:G9",
    "tag": "T",
    "name": "order_of_zeros",
@@ -20726,7 +20726,7 @@
   {
    "key": "p20105",
    "origin": "20",
-   "statement": "The cardinal domains: a mode takes all its values in $\\{1,\\im,-1,-\\im\\}$ exactly when its count is $0$, $\\kp$, $2\\kp$ or $3\\kp$. These modes stand at $1$, $3\\cdot4^{-1}$, $2^{-1}$ and $4^{-1}$. So the energy latitude $L_{\\kp+1}$, the drawing of the energy domain in the frame of $\\gen$, is the time latitude $L_1$ one quarter-turn of the count on. $\\p$ is not divisible by $4$, and $4(\\kp+1)=\\p+3$, $2(2\\kp+1)=\\p+1$, $4(3\\kp+1)=3\\p+1$; for $\\kp\\ge2$ the zero $\\kp+1$ lies beyond the horizon. Rests on G1.",
+   "statement": "The cardinal domains: a mode takes all its values in $\\{1,\\im,-1,-\\im\\}$ exactly when its count is $0$, $\\kp$, $2\\kp$ or $3\\kp$, and these modes stand at $1$, $3\\cdot4^{-1}$, $2^{-1}$ and $4^{-1}$. The energy latitude $L_{\\kp+1}$ is the time latitude $L_1$ one quarter-turn on; for $\\kp\\ge2$ its base $\\kp+1$ lies beyond the horizon.",
    "origin_row": "20:G10",
    "tag": "T",
    "name": "cardinal_domains",
@@ -20768,7 +20768,7 @@
   {
    "key": "p20106",
    "origin": "20",
-   "statement": "The registered domain: a domain of a shell is registered between Subject and Carrier when it is defined from the origin and the unit alone, tested by the values it assigns to every vector at the indices that define it: the values are the same in every frame of the shell. On the prime meridian the Subject registers the labels of its window, exactly; a residue beyond its horizon is a framed transcendental of the Subject. The prime meridian, with the positions as its labels, and the energy domain, with the counts and their zeros as its labels, are registered. The scales and the phases need the drive and are the Subject's own.",
+   "statement": "The registered domain: a domain of a shell is registered between Subject and Carrier when it is defined from the origin and the unit alone; every frame then assigns every vector the same values at its indices. The prime meridian and the energy domain are registered; the scales and the phases are the Subject's own.",
    "origin_row": "20:G11",
    "tag": "D",
    "name": null,
@@ -20783,7 +20783,7 @@
   {
    "key": "p20107",
    "origin": "20",
-   "statement": "The Carrier's chart, with $\\Omega$, $\\dS$, $G=2\\dS$ for $\\p$, $\\kp$, $\\pi$: the conjugate of a count $1\\le k\\le\\Omega-2$ is $\\Omega-1-k$, the centre of the zeros is $2^{-1}=2\\dS+1=-G$, and the counts $0$, $\\dS$, $2\\dS$, $3\\dS$ stand at $1$, $3\\cdot4^{-1}$, $2^{-1}$, $4^{-1}$. A Subject's nonconstant mode has the same count and zero there. Rests on G2, G6, G10, G11.",
+   "statement": "The Carrier's chart, with $\\Omega$, $\\dS$, $G=2\\dS$ for $\\p$, $\\kp$, $\\pi$: the conjugate of a count $1\\le k\\le\\Omega-2$ is $\\Omega-1-k$, the centre of the zeros is $2^{-1}=2\\dS+1=-G$, and the counts $0$, $\\dS$, $2\\dS$, $3\\dS$ stand at $1$, $3\\cdot4^{-1}$, $2^{-1}$, $4^{-1}$. A Subject's nonconstant mode has the same count and zero there.",
    "origin_row": "20:G12",
    "tag": "T",
    "name": "carrier_chart",
@@ -20969,7 +20969,7 @@
   {
    "key": "p20120",
    "origin": "20",
-   "statement": "The Hilbert--P\\'olya operator: on every framed shell let $[v,w]=\\sum_{x\\ne0}v(x)\\,w(x^{-1})$. The modes are orthogonal for it, $[x^{k},x^{m}]=-1$ for $k=m$ and $0$ otherwise. So $\\gamma_k[x^{k},x^{m}]=\\gamma_m[x^{k},x^{m}]$ for every two modes, and the generator is self-adjoint for it on every vector, with the frequencies as its spectrum. Rests on B4, E12, G4.",
+   "statement": "The Hilbert--P\\'olya operator: on every framed shell let $[v,w]=\\sum_{x\\ne0}v(x)\\,w(x^{-1})$. The modes are orthogonal for it, $[x^{k},x^{m}]=-1$ for $k=m$ and $0$ otherwise. So $\\gamma_k[x^{k},x^{m}]=\\gamma_m[x^{k},x^{m}]$ for every two modes, and the generator is self-adjoint for it on every vector, with the frequencies as its spectrum.",
    "origin_row": "20:G15",
    "tag": "T",
    "name": "hilbert_polya_operator",
@@ -21036,7 +21036,7 @@
   {
    "key": "p20122",
    "origin": "20",
-   "statement": "The modes on the window: every nonzero residue is $\\pm ab^{-1}$ for two labels of the window. The values at the primes of the window fix a mode. They are all $\\pm1$ exactly for the counts $0$ and $\\pi$, and $\\pm n^{j}$ exactly for the counts $j$ and $\\pi+j$. Two modes have the same observed values exactly when they are observed at the same labels and their counts agree modulo the order of every such label. A mode and its conjugate have them exactly when every observed value is $\\pm1$. The two cardinal modes differ exactly when a label $n$ of the window has $n^{\\pi}=-1$ and a power of $n$ below $\\p$ is a root of $-1$. Rests on B2, G7, G9, G10, G16.",
+   "statement": "The modes on the window: every nonzero residue is $\\pm ab^{-1}$ for two labels of the window, and the values at its primes fix a mode. Two nonconstant modes have the same observed values exactly when they are observed at the same labels and their counts agree modulo the order of each such label.",
    "origin_row": "20:G17",
    "tag": "T",
    "name": "modes_on_the_window",
@@ -21163,7 +21163,7 @@
   {
    "key": "p20123",
    "origin": "20",
-   "statement": "The primes and the modes: products of primes of the window below $\\p$ with different exponents are different residues, so every relation $\\prod\\ell_i^{e_i}=1$ has wrapped. The primes are the one set of labels of the window that generates the window by integer products and has this property. Residues $X_i$ are a mode's values at the primes exactly when they satisfy the relations. Rests on B2, G17.",
+   "statement": "The primes and the modes: products of primes of the window below $\\p$ with different exponents are different residues, so every relation $\\prod\\ell_i^{e_i}=1$ has wrapped. The primes are the one generating set of the window with this property; residues $X_i$ are a mode's values at the primes exactly when they satisfy the relations.",
    "origin_row": "20:G18",
    "tag": "T",
    "name": "primes_and_modes",
@@ -21225,7 +21225,7 @@
   {
    "key": "p20125",
    "origin": "20",
-   "statement": "The two squares: the cardinality is $\\p=a^{2}+b^{2}$ for two labels $a$, $b$ of the window, in one way up to their order, and the square roots of $-1$ on the shell are $\\pm a\\,b^{-1}$. Rests on G17.",
+   "statement": "The two squares: the cardinality is $\\p=a^{2}+b^{2}$ for two labels $a$, $b$ of the window, in one way up to their order, and the square roots of $-1$ on the shell are $\\pm a\\,b^{-1}$.",
    "origin_row": "20:G19",
    "tag": "T",
    "name": "two_squares",
@@ -21262,7 +21262,7 @@
   {
    "key": "p20126",
    "origin": "20",
-   "statement": "The reflected pairing $R(k,m)=\\sum_{x\\ne0,1}x^{k}(1-x)^{m}$ of two nonconstant modes is $0$ when $k+m<\\p-1$ and $-(-1)^{k}\\binom{m}{\\p-1-k}\\ne0$ otherwise. A mode and its conjugate have $-(-1)^{k}$. For $k+m\\ne\\p-1$ exactly one of $R(k,m)$ and the pairing of the conjugates is $0$. Rests on B4.",
+   "statement": "The reflected pairing $R(k,m)=\\sum_{x\\ne0,1}x^{k}(1-x)^{m}$ of two nonconstant modes is $0$ when $k+m<\\p-1$ and $-(-1)^{k}\\binom{m}{\\p-1-k}\\ne0$ otherwise. A mode and its conjugate have $-(-1)^{k}$. For $k+m\\ne\\p-1$ exactly one of $R(k,m)$ and the pairing of the conjugates is $0$.",
    "origin_row": "20:G20",
    "tag": "T",
    "name": "reflected_pairing",
@@ -21324,7 +21324,7 @@
   {
    "key": "p20127",
    "origin": "20",
-   "statement": "The zero from the values: $R(k,\\p-2)=k$ for a nonconstant mode of count $k$, so $\\rho_k=1+\\sum_{x\\ne0,1}x^{k}/(1-x)$. The sums of a mode and of its conjugate add to $-1$. With $D_a$ the dilation by $a$, $\\sum_{a\\ne0,1}(1-a)^{-1}D_a$ is the count operator on the vectors with no constant part. Rests on B4, G20.",
+   "statement": "The zero from the values: $R(k,\\p-2)=k$ for a nonconstant mode of count $k$, so $\\rho_k=1+\\sum_{x\\ne0,1}x^{k}/(1-x)$. The sums of a mode and of its conjugate add to $-1$. With $D_a$ the dilation by $a$, $\\sum_{a\\ne0,1}(1-a)^{-1}D_a$ is the count operator on the vectors with no constant part.",
    "origin_row": "20:G21",
    "tag": "T",
    "name": "zero_from_values",
@@ -21376,7 +21376,7 @@
   {
    "key": "p20128",
    "origin": "20",
-   "statement": "The registered domains: two frames of one shell assign every vector the same values on the prime meridian and on the energy domain, and two distinct primitive roots assign different values on the time domain. The quarter-turns of two frames are equal or opposite, the primitive root $\\gen^{-1}$ has the opposite one, and opposite ones assign different values on the momentum meridian. $\\im\\gamma_k=k+2^{-1}$ and the zero $2^{-1}+\\im\\gamma_k$ are the same in every frame of the shell, and $\\gamma_k$ changes sign with the quarter-turn for every mode but the centre mode. If every zero is $a+\\im\\gamma^{c}_k$ with $\\gamma^{c}_k=-\\im(k+c)$ and the conjugate mode has the frequency $-\\gamma^{c}_k$, then $a=c=2^{-1}$. The centre lies beyond the horizon, $\\q<2\\kp+1$. All the frames of the shell assign every vector the same value at a place of the time domain exactly at the places $0$ and $\\pi$, and two frames with opposite quarter-turns differ at every position of the momentum meridian but the origin. A point of the orbital sphere stands for the same residue in every frame exactly when it lies on the prime meridian. Rests on B4, E12, G1, G3, G4, G6, G7, G11.",
+   "statement": "The registered domains: all frames of a shell assign every vector the same values on the prime meridian and the energy domain, and on the time domain only at the places $0$ and $\\pi$. The zero $2^{-1}+\\im\\gamma_k$ is the same in every frame. If every zero is $a+\\im\\gamma^{c}_k$, $\\gamma^{c}_k=-\\im(k+c)$, conjugate modes have opposite frequencies exactly when $a=c=2^{-1}$.",
    "origin_row": "20:G22",
    "tag": "T",
    "name": "registered_domains",
@@ -21503,7 +21503,7 @@
   {
    "key": "p20130",
    "origin": "20",
-   "statement": "What the observed values determine: the counts with one set of observed values agree modulo the orders of its labels. The labels $2,\\dots,\\q$ generate the cycle, $L_W=\\p-1$, so a mode with an observed value at every label of the window is determined. The modes with no observed value at a label $n>1$ come in conjugate pairs, with counts more than $M$ from $0$, $\\pi$ and $\\p-1$, where $M$ is the largest integer with $2^{M}<\\p$. Below $\\pi$ their counts are symmetric under $k\\mapsto\\pi-k$. If such modes exist, with $k_0$ the least count, the errors (Theorem~\\ref{thm:determine}) of their zero label and their energy are $\\pi-k_0\\le2\\kp-1-M$ and $\\kp-k_0\\le\\kp-1-M$, both with equality exactly when $k_0=M+1$. When $2$ is a primitive root the observed values determine each mode within $M$ of $0$, $\\pi$ or $\\p-1$. Rests on G1, G8, G9, G16, G17.",
+   "statement": "What the observed values determine: the labels $2,\\dots,\\q$ generate the cycle, so a mode observed at every label is determined. The modes observed at no label $n>1$ come in conjugate pairs more than $M$ from $0$, $\\pi$ and $\\p-1$ ($2^{M}<\\p<2^{M+1}$); with $k_0$ their least count, their zero label and energy have the errors $\\pi-k_0$ and $\\kp-k_0$.",
    "origin_row": "20:G23",
    "tag": "T",
    "name": "observed_values_determine",
@@ -21620,7 +21620,7 @@
   {
    "key": "p20108",
    "origin": "20",
-   "statement": "The $\\half$ of the critical line: the centre of the zeros of a shell is the inverse of $2$, the negative of the half-period: $2^{-1}=-\\pi$ on a Subject and $-G$ on the Carrier's chart. Rests on G7, G12; compared with A6.",
+   "statement": "The $\\half$ of the critical line: the centre of the zeros of a shell is the inverse of $2$, the negative of the half-period: $2^{-1}=-\\pi$ on a Subject and $-G$ on the Carrier's chart.",
    "origin_row": "20:X1",
    "tag": "T",
    "name": "half_of_critical_line",
@@ -21652,7 +21652,7 @@
   {
    "key": "p20109",
    "origin": "20",
-   "statement": "The pole and the functional equation: the constant mode stands at $1$ and is no zero, the shell's form of the pole at $1$. The symmetry $s\\mapsto1-s$ is the exchange of a mode with its conjugate, the symmetry of origin and unit. Rests on B4, G6; compared with A6.",
+   "statement": "The pole and the functional equation: the constant mode stands at $1$ and is no zero, the shell's form of the pole at $1$. The symmetry $s\\mapsto1-s$ is the exchange of a mode with its conjugate, the symmetry of origin and unit.",
    "origin_row": "20:X2",
    "tag": "T",
    "name": "pole_and_functional_equation",
@@ -21694,7 +21694,7 @@
   {
    "key": "p20110",
    "origin": "20",
-   "statement": "The $\\half$ of the dilation generator: the shift that makes the count operator skew on the nonconstant modes is forced, $2c\\equiv1$, and the generator is $H=-\\im\\,(N+2^{-1})$. In the continuum chart it takes the form $-i(x\\partial_x+\\half)$ [chart]. Rests on G3, G5; compared with A6.",
+   "statement": "The $\\half$ of the dilation generator: the shift that makes the count operator skew on the nonconstant modes is forced, $2c\\equiv1$, and the generator is $H=-\\im\\,(N+2^{-1})$. In the continuum chart it takes the form $-i(x\\partial_x+\\half)$ [chart].",
    "origin_row": "20:X3",
    "tag": "T",
    "name": "half_of_dilation_generator",
@@ -69536,7 +69536,7 @@
    "tag": "T",
    "name": null,
    "lean_name": "heights_near_modes",
-   "statement": "A mode near every height [chart]: on every framed shell, for distinct primes $\\ell_1,\\dots,\\ell_m$ of the window with $(\\ell_1\\cdots\\ell_m)^{B}<\\p$, $B\\ge1$, and every height $t$ (D1), a mode $k$ has $\\sum_j|\\chi_k(\\ell_j)-\\ell_j^{\\,it}|^{2}\\le10m/((B+1)^{2}+1)$ (E13), and a nonconstant mode has the bound times $(\\p-1)/(\\p-1-B^{m})$. The proof uses only that each $\\ell_j^{\\,it}$ has modulus one. Primes $2$ and $3$, Subject $\\F_{1549}$: $B=4$, bound $10/13$; the smallest sum over the modes, the constant mode included, is below $0.0105$ at every height, by the covering argument after Theorem~\\ref{thm:pointwise}. The python check samples the heights $0.5$ to $100$.",
+   "statement": "A mode near every height [chart]: on every framed shell, for distinct primes $\\ell_1,\\dots,\\ell_m$ of the window with $(\\ell_1\\cdots\\ell_m)^{B}<\\p$, $B\\ge1$, and every height $t$ (D1), some mode $k$, the constant mode included, has $\\sum_j|\\chi_k(\\ell_j)-\\ell_j^{\\,it}|^{2}\\le10m/((B+1)^{2}+1)$ (E13), and some nonconstant mode the bound times $(\\p-1)/(\\p-1-B^{m})$.",
    "source": "Thm.~\\ref{thm:pointwise}\\newline \\pywit{rh}{p20118}{D18}, \\leanwit{FrcMathlib}{p20118}{D18} \\lean{Rh.mode\\_near\\_height, Rh.mode\\_near\\_height\\_nonconst, Rh.power\\_bound}",
    "page": "20-rh/index.html#D18",
    "witness": {
@@ -69577,7 +69577,7 @@
     "p20025",
     "p20044"
    ],
-   "text": "A mode near every height [chart]: on every framed shell, for distinct primes $\\ell_1,\\dots,\\ell_m$ of the window with $(\\ell_1\\cdots\\ell_m)^{B}<\\p$, $B\\ge1$, and every height $t$ (D1), a mode $k$ has $\\sum_j|\\chi_k(\\ell_j)-\\ell_j^{ it}|^{2}\\le10m/((B+1)^{2}+1)$ (E13), and a nonconstant mode has the bound times $(\\p-1)/(\\p-1-B^{m})$. The proof uses only that each $\\ell_j^{ it}$ has modulus one. Primes $2$ and $3$, Subject $\\F_{1549}$: $B=4$, bound $10/13$; the smallest sum over the modes, the constant mode included, is below $0.0105$ at every height, by the covering argument after Theorem thm:pointwise. The python check samples the heights $0.5$ to $100$. Thm. thm:pointwise p20118, FrcMathlib{D18} Rh.mode_near_height, Rh.mode_near_height_nonconst, Rh.power_bound"
+   "text": "A mode near every height [chart]: on every framed shell, for distinct primes $\\ell_1,\\dots,\\ell_m$ of the window with $(\\ell_1\\cdots\\ell_m)^{B}<\\p$, $B\\ge1$, and every height $t$ (D1), some mode $k$, the constant mode included, has $\\sum_j|\\chi_k(\\ell_j)-\\ell_j^{ it}|^{2}\\le10m/((B+1)^{2}+1)$ (E13), and some nonconstant mode the bound times $(\\p-1)/(\\p-1-B^{m})$. Thm. thm:pointwise p20118, FrcMathlib{D18} Rh.mode_near_height, Rh.mode_near_height_nonconst, Rh.power_bound"
   },
   {
    "paper": "20-rh",
@@ -69589,7 +69589,7 @@
    "tag": "T",
    "name": null,
    "lean_name": "steps_after_mode",
-   "statement": "The value of a mode at one label: on every framed shell, for a label $\\ell\\ge2$ of order $d$, every nonzero residue is $\\ell^{k}\\gen^{\\,r}$ with a count $k$ (G1) and $r<(\\p-1)/d$, the least such bound (E15): $r$ steps of the drive after the mode's value. For integers $J\\ge1$ with $\\ell^{J}<\\p$ and $V\\ge1$ with $JV\\ge\\p-1$, $r<V$. For the label $3$ on the Subject $\\F_{1549}$: order $258$, bound $6$.",
+   "statement": "The value of a mode at one label: on every framed shell, for a label $\\ell\\ge2$ of order $d$, every nonzero residue is $\\ell^{k}\\gen^{\\,r}$ with a count $k$ (G1) and $r<(\\p-1)/d$, the least such bound (E15). If $\\ell^{J}<\\p$ with $J\\ge1$, then $r<V$ for every integer $V\\ge1$ with $JV\\ge\\p-1$.",
    "source": "Thm.~\\ref{thm:label}\\newline \\pywit{rh}{p20119}{D19}, \\leanwit{FrcCore}{p20119}{D19} \\lean{FRC.Horizon.label\\_steps, FRC.Horizon.label\\_place\\_steps, FRC.Horizon.label\\_place\\_steps\\_count, FRC.Horizon.order\\_dvd\\_cycle, FRC.Horizon.powPlace\\_gcd, FRC.Horizon.order\\_gt\\_exponent}",
    "page": "20-rh/index.html#D19",
    "witness": {
@@ -69654,7 +69654,7 @@
     "p20094",
     "p20096"
    ],
-   "text": "The value of a mode at one label: on every framed shell, for a label $\\ell\\ge2$ of order $d$, every nonzero residue is $\\ell^{k}\\gen^{ r}$ with a count $k$ (G1) and $r<(\\p-1)/d$, the least such bound (E15): $r$ steps of the drive after the mode's value. For integers $J\\ge1$ with $\\ell^{J}<\\p$ and $V\\ge1$ with $JV\\ge\\p-1$, $r<V$. For the label $3$ on the Subject $\\F_{1549}$: order $258$, bound $6$. Thm. thm:label p20119, FrcCore{D19} FRC.Horizon.label_steps, FRC.Horizon.label_place_steps, FRC.Horizon.label_place_steps_count, FRC.Horizon.order_dvd_cycle, FRC.Horizon.powPlace_gcd, FRC.Horizon.order_gt_exponent"
+   "text": "The value of a mode at one label: on every framed shell, for a label $\\ell\\ge2$ of order $d$, every nonzero residue is $\\ell^{k}\\gen^{ r}$ with a count $k$ (G1) and $r<(\\p-1)/d$, the least such bound (E15). If $\\ell^{J}<\\p$ with $J\\ge1$, then $r<V$ for every integer $V\\ge1$ with $JV\\ge\\p-1$. Thm. thm:label p20119, FrcCore{D19} FRC.Horizon.label_steps, FRC.Horizon.label_place_steps, FRC.Horizon.label_place_steps_count, FRC.Horizon.order_dvd_cycle, FRC.Horizon.powPlace_gcd, FRC.Horizon.order_gt_exponent"
   },
   {
    "paper": "20-rh",
@@ -70133,8 +70133,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "count_operator",
-   "statement": "The count operator: $N$ multiplies the mode of count $k$ by $k$. A count $k\\ge1$ and its conjugate add to $-1$. For all vectors $\\langle Nv,w\\rangle+\\langle v,Nw\\rangle+\\langle v,w\\rangle=-c_0d_0$, with $c_0$, $d_0$ the constant parts. So the adjoint of $N$ is $-1-N$ on the vectors with no constant part. Rests on B4, G1.",
-   "source": "Thm.~\\ref{thm:count}\\newline \\pywit{rh}{p20097}{G2}, \\leanwit{FrcCore}{p20097}{G2} \\lean{FRC.Horizon.count\\_conjugate, FRC.Horizon.count\\_adjoint, FRC.Horizon.count\\_adjoint\\_vector, FRC.Horizon.count\\_is\\_x\\_ddx}",
+   "statement": "The count operator: $N$ multiplies the mode of count $k$ by $k$. A count $k\\ge1$ and its conjugate add to $-1$. For all vectors $\\langle Nv,w\\rangle+\\langle v,Nw\\rangle+\\langle v,w\\rangle=-c_0d_0$, with $c_0$, $d_0$ the constant parts. So the adjoint of $N$ is $-1-N$ on the vectors with no constant part.",
+   "source": "Thm.~\\ref{thm:count}; rests on B4, G1\\newline \\pywit{rh}{p20097}{G2}, \\leanwit{FrcCore}{p20097}{G2} \\lean{FRC.Horizon.count\\_conjugate, FRC.Horizon.count\\_adjoint, FRC.Horizon.count\\_adjoint\\_vector, FRC.Horizon.count\\_is\\_x\\_ddx}",
    "page": "20-rh/index.html#G2",
    "witness": {
     "py": {
@@ -70182,7 +70182,7 @@
     "p20011",
     "p20096"
    ],
-   "text": "The count operator: $N$ multiplies the mode of count $k$ by $k$. A count $k\\ge1$ and its conjugate add to $-1$. For all vectors $\\langle Nv,w\\rangle+\\langle v,Nw\\rangle+\\langle v,w\\rangle=-c_0d_0$, with $c_0$, $d_0$ the constant parts. So the adjoint of $N$ is $-1-N$ on the vectors with no constant part. Rests on B4, G1. Thm. thm:count p20097, FrcCore{G2} FRC.Horizon.count_conjugate, FRC.Horizon.count_adjoint, FRC.Horizon.count_adjoint_vector, FRC.Horizon.count_is_x_ddx"
+   "text": "The count operator: $N$ multiplies the mode of count $k$ by $k$. A count $k\\ge1$ and its conjugate add to $-1$. For all vectors $\\langle Nv,w\\rangle+\\langle v,Nw\\rangle+\\langle v,w\\rangle=-c_0d_0$, with $c_0$, $d_0$ the constant parts. So the adjoint of $N$ is $-1-N$ on the vectors with no constant part. Thm. thm:count; rests on B4, G1 p20097, FrcCore{G2} FRC.Horizon.count_conjugate, FRC.Horizon.count_adjoint, FRC.Horizon.count_adjoint_vector, FRC.Horizon.count_is_x_ddx"
   },
   {
    "paper": "20-rh",
@@ -70194,8 +70194,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "forced_half",
-   "statement": "The half is forced: $N+c$ is skew on the nonconstant modes exactly when $2c\\equiv1$. In a run of $\\p-1$ consecutive counts that starts at $m(\\p-1)$ or one above, $0\\le m<\\p$, the condition holds exactly for $c=2^{-1}+m$; in every other run it holds for no $c$. Rests on G2.",
-   "source": "Thm.~\\ref{thm:half}\\newline \\pywit{rh}{p20098}{G3}, \\leanwit{FrcCore}{p20098}{G3} \\lean{FRC.Horizon.half\\_forced, FRC.Horizon.count\\_run, FRC.Horizon.count\\_run\\_only, FRC.Horizon.run\\_eigenvalue, FRC.Horizon.run\\_half\\_exact}",
+   "statement": "The half is forced: $N+c$ is skew on the nonconstant modes exactly when $2c\\equiv1$. In a run of $\\p-1$ consecutive counts that starts at $m(\\p-1)$ or one above, $0\\le m<\\p$, the condition holds exactly for $c=2^{-1}+m$; in every other run it holds for no $c$.",
+   "source": "Thm.~\\ref{thm:half}; rests on G2\\newline \\pywit{rh}{p20098}{G3}, \\leanwit{FrcCore}{p20098}{G3} \\lean{FRC.Horizon.half\\_forced, FRC.Horizon.count\\_run, FRC.Horizon.count\\_run\\_only, FRC.Horizon.run\\_eigenvalue, FRC.Horizon.run\\_half\\_exact}",
    "page": "20-rh/index.html#G3",
    "witness": {
     "py": {
@@ -70250,7 +70250,7 @@
    "refs": [
     "p20097"
    ],
-   "text": "The half is forced: $N+c$ is skew on the nonconstant modes exactly when $2c\\equiv1$. In a run of $\\p-1$ consecutive counts that starts at $m(\\p-1)$ or one above, $0\\le m<\\p$, the condition holds exactly for $c=2^{-1}+m$; in every other run it holds for no $c$. Rests on G2. Thm. thm:half p20098, FrcCore{G3} FRC.Horizon.half_forced, FRC.Horizon.count_run, FRC.Horizon.count_run_only, FRC.Horizon.run_eigenvalue, FRC.Horizon.run_half_exact"
+   "text": "The half is forced: $N+c$ is skew on the nonconstant modes exactly when $2c\\equiv1$. In a run of $\\p-1$ consecutive counts that starts at $m(\\p-1)$ or one above, $0\\le m<\\p$, the condition holds exactly for $c=2^{-1}+m$; in every other run it holds for no $c$. Thm. thm:half; rests on G2 p20098, FrcCore{G3} FRC.Horizon.half_forced, FRC.Horizon.count_run, FRC.Horizon.count_run_only, FRC.Horizon.run_eigenvalue, FRC.Horizon.run_half_exact"
   },
   {
    "paper": "20-rh",
@@ -70282,8 +70282,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "skew_generator",
-   "statement": "The generator: $H$ and $\\im H=N+2^{-1}$ are skew for the pairing on the vectors with no constant part, $(\\gamma_k+\\gamma_m)\\langle x^{k},x^{m}\\rangle=0$ unless both modes are constant, and the conjugate of a nonconstant mode has the frequency $-\\gamma_k$. Rests on G2, G3, G4.",
-   "source": "Thm.~\\ref{thm:generator}\\newline \\pywit{rh}{p20100}{G5}, \\leanwit{FrcCore}{p20100}{G5} \\lean{FRC.Horizon.generator\\_skew, FRC.Horizon.zero\\_conjugate, FRC.Horizon.generator\\_skew\\_vector, FRC.Horizon.generator\\_skew\\_vector\\_const, FRC.Horizon.constant\\_frequency\\_no\\_opposite}",
+   "statement": "The generator: $H$ and $\\im H=N+2^{-1}$ are skew for the pairing on the vectors with no constant part, $(\\gamma_k+\\gamma_m)\\langle x^{k},x^{m}\\rangle=0$ unless both modes are constant, and the conjugate of a nonconstant mode has the frequency $-\\gamma_k$.",
+   "source": "Thm.~\\ref{thm:generator}; rests on G2, G3, G4\\newline \\pywit{rh}{p20100}{G5}, \\leanwit{FrcCore}{p20100}{G5} \\lean{FRC.Horizon.generator\\_skew, FRC.Horizon.zero\\_conjugate, FRC.Horizon.generator\\_skew\\_vector, FRC.Horizon.generator\\_skew\\_vector\\_const, FRC.Horizon.constant\\_frequency\\_no\\_opposite}",
    "page": "20-rh/index.html#G5",
    "witness": {
     "py": {
@@ -70340,7 +70340,7 @@
     "p20098",
     "p20099"
    ],
-   "text": "The generator: $H$ and $\\im H=N+2^{-1}$ are skew for the pairing on the vectors with no constant part, $(\\gamma_k+\\gamma_m)\\langle x^{k},x^{m}\\rangle=0$ unless both modes are constant, and the conjugate of a nonconstant mode has the frequency $-\\gamma_k$. Rests on G2, G3, G4. Thm. thm:generator p20100, FrcCore{G5} FRC.Horizon.generator_skew, FRC.Horizon.zero_conjugate, FRC.Horizon.generator_skew_vector, FRC.Horizon.generator_skew_vector_const, FRC.Horizon.constant_frequency_no_opposite"
+   "text": "The generator: $H$ and $\\im H=N+2^{-1}$ are skew for the pairing on the vectors with no constant part, $(\\gamma_k+\\gamma_m)\\langle x^{k},x^{m}\\rangle=0$ unless both modes are constant, and the conjugate of a nonconstant mode has the frequency $-\\gamma_k$. Thm. thm:generator; rests on G2, G3, G4 p20100, FrcCore{G5} FRC.Horizon.generator_skew, FRC.Horizon.zero_conjugate, FRC.Horizon.generator_skew_vector, FRC.Horizon.generator_skew_vector_const, FRC.Horizon.constant_frequency_no_opposite"
   },
   {
    "paper": "20-rh",
@@ -70352,8 +70352,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "zeros_critical_line",
-   "statement": "The zeros: the zero of the nonconstant mode $k$ is $2^{-1}+\\im\\gamma_k=k+1$. The zeros of the nonconstant modes are the residues other than $0$ and $1$, one each. The conjugate mode has the zero $1-\\rho_k$, and $\\rho\\mapsto1-\\rho$ is the one affine map besides the identity that keeps the pair of origin and unit. Rests on B4, G1, G4, G5.",
-   "source": "Thm.~\\ref{thm:zeros}\\newline \\pywit{rh}{p20101}{G6}, \\leanwit{FrcCore}{p20101}{G6} \\lean{FRC.Horizon.zero\\_count, FRC.Horizon.zeros\\_fill, FRC.Horizon.zero\\_conjugate, FRC.Horizon.origin\\_unit\\_symmetry, FRC.Horizon.zero\\_injective}",
+   "statement": "The zeros: the zero of the nonconstant mode $k$ is $2^{-1}+\\im\\gamma_k=k+1$. The zeros of the nonconstant modes are the residues other than $0$ and $1$, one each. The conjugate mode has the zero $1-\\rho_k$, and $\\rho\\mapsto1-\\rho$ is the one affine map besides the identity that keeps the pair of origin and unit.",
+   "source": "Thm.~\\ref{thm:zeros}; rests on B4, G1, G4, G5\\newline \\pywit{rh}{p20101}{G6}, \\leanwit{FrcCore}{p20101}{G6} \\lean{FRC.Horizon.zero\\_count, FRC.Horizon.zeros\\_fill, FRC.Horizon.zero\\_conjugate, FRC.Horizon.origin\\_unit\\_symmetry, FRC.Horizon.zero\\_injective}",
    "page": "20-rh/index.html#G6",
    "witness": {
     "py": {
@@ -70411,7 +70411,7 @@
     "p20099",
     "p20100"
    ],
-   "text": "The zeros: the zero of the nonconstant mode $k$ is $2^{-1}+\\im\\gamma_k=k+1$. The zeros of the nonconstant modes are the residues other than $0$ and $1$, one each. The conjugate mode has the zero $1-\\rho_k$, and $\\rho\\mapsto1-\\rho$ is the one affine map besides the identity that keeps the pair of origin and unit. Rests on B4, G1, G4, G5. Thm. thm:zeros p20101, FrcCore{G6} FRC.Horizon.zero_count, FRC.Horizon.zeros_fill, FRC.Horizon.zero_conjugate, FRC.Horizon.origin_unit_symmetry, FRC.Horizon.zero_injective"
+   "text": "The zeros: the zero of the nonconstant mode $k$ is $2^{-1}+\\im\\gamma_k=k+1$. The zeros of the nonconstant modes are the residues other than $0$ and $1$, one each. The conjugate mode has the zero $1-\\rho_k$, and $\\rho\\mapsto1-\\rho$ is the one affine map besides the identity that keeps the pair of origin and unit. Thm. thm:zeros; rests on B4, G1, G4, G5 p20101, FrcCore{G6} FRC.Horizon.zero_count, FRC.Horizon.zeros_fill, FRC.Horizon.zero_conjugate, FRC.Horizon.origin_unit_symmetry, FRC.Horizon.zero_injective"
   },
   {
    "paper": "20-rh",
@@ -70423,8 +70423,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "centre_of_zeros",
-   "statement": "The centre: the mode of count $\\pi$ is its own conjugate. Its zero is $2^{-1}=2\\kp+1=-\\pi$, the one fixed point of $\\rho\\mapsto1-\\rho$. Its frequency is $0$, alone among the modes. For a conjugate pair $\\rho(1-\\rho)=2^{-2}+\\gamma^{2}=-k(k+1)$. Rests on G6.",
-   "source": "Thm.~\\ref{thm:centre}\\newline \\pywit{rh}{p20102}{G7}, \\leanwit{FrcCore}{p20102}{G7} \\lean{FRC.Horizon.centre\\_mode, FRC.Horizon.pair\\_invariant, FRC.Rh.half\\_inverse, FRC.Horizon.half\\_unique, FRC.Horizon.origin\\_unit\\_symmetry, FRC.Horizon.self\\_conjugate\\_centre}",
+   "statement": "The centre: the mode of count $\\pi$ is its own conjugate. Its zero is $2^{-1}=2\\kp+1=-\\pi$, the one fixed point of $\\rho\\mapsto1-\\rho$. Its frequency is $0$, alone among the modes. For a conjugate pair $\\rho(1-\\rho)=2^{-2}+\\gamma^{2}=-k(k+1)$.",
+   "source": "Thm.~\\ref{thm:centre}; rests on G6\\newline \\pywit{rh}{p20102}{G7}, \\leanwit{FrcCore}{p20102}{G7} \\lean{FRC.Horizon.centre\\_mode, FRC.Horizon.pair\\_invariant, FRC.Rh.half\\_inverse, FRC.Horizon.half\\_unique, FRC.Horizon.origin\\_unit\\_symmetry, FRC.Horizon.self\\_conjugate\\_centre}",
    "page": "20-rh/index.html#G7",
    "witness": {
     "py": {
@@ -70487,7 +70487,7 @@
    "refs": [
     "p20101"
    ],
-   "text": "The centre: the mode of count $\\pi$ is its own conjugate. Its zero is $2^{-1}=2\\kp+1=-\\pi$, the one fixed point of $\\rho\\mapsto1-\\rho$. Its frequency is $0$, alone among the modes. For a conjugate pair $\\rho(1-\\rho)=2^{-2}+\\gamma^{2}=-k(k+1)$. Rests on G6. Thm. thm:centre p20102, FrcCore{G7} FRC.Horizon.centre_mode, FRC.Horizon.pair_invariant, FRC.Rh.half_inverse, FRC.Horizon.half_unique, FRC.Horizon.origin_unit_symmetry, FRC.Horizon.self_conjugate_centre"
+   "text": "The centre: the mode of count $\\pi$ is its own conjugate. Its zero is $2^{-1}=2\\kp+1=-\\pi$, the one fixed point of $\\rho\\mapsto1-\\rho$. Its frequency is $0$, alone among the modes. For a conjugate pair $\\rho(1-\\rho)=2^{-2}+\\gamma^{2}=-k(k+1)$. Thm. thm:centre; rests on G6 p20102, FrcCore{G7} FRC.Horizon.centre_mode, FRC.Horizon.pair_invariant, FRC.Rh.half_inverse, FRC.Horizon.half_unique, FRC.Horizon.origin_unit_symmetry, FRC.Horizon.self_conjugate_centre"
   },
   {
    "paper": "20-rh",
@@ -70519,8 +70519,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "order_of_zeros",
-   "statement": "The order of the zeros: the pair of energy $\\pi-j$ has its zeros at $2^{-1}\\pm j$, for $j=0,\\dots,\\pi-1$. From the centre outward the energy falls by one at each step. Rests on G7, G8.",
-   "source": "Thm.~\\ref{thm:order}\\newline \\pywit{rh}{p20104}{G9}, \\leanwit{FrcCore}{p20104}{G9} \\lean{FRC.Horizon.energy\\_order, FRC.Horizon.pair\\_invariant}",
+   "statement": "The order of the zeros: the pair of energy $\\pi-j$ has its zeros at $2^{-1}\\pm j$, for $j=0,\\dots,\\pi-1$. From the centre outward the energy falls by one at each step.",
+   "source": "Thm.~\\ref{thm:order}; rests on G7, G8\\newline \\pywit{rh}{p20104}{G9}, \\leanwit{FrcCore}{p20104}{G9} \\lean{FRC.Horizon.energy\\_order, FRC.Horizon.pair\\_invariant}",
    "page": "20-rh/index.html#G9",
    "witness": {
     "py": {
@@ -70552,7 +70552,7 @@
     "p20102",
     "p20103"
    ],
-   "text": "The order of the zeros: the pair of energy $\\pi-j$ has its zeros at $2^{-1}\\pm j$, for $j=0,\\dots,\\pi-1$. From the centre outward the energy falls by one at each step. Rests on G7, G8. Thm. thm:order p20104, FrcCore{G9} FRC.Horizon.energy_order, FRC.Horizon.pair_invariant"
+   "text": "The order of the zeros: the pair of energy $\\pi-j$ has its zeros at $2^{-1}\\pm j$, for $j=0,\\dots,\\pi-1$. From the centre outward the energy falls by one at each step. Thm. thm:order; rests on G7, G8 p20104, FrcCore{G9} FRC.Horizon.energy_order, FRC.Horizon.pair_invariant"
   },
   {
    "paper": "20-rh",
@@ -70564,8 +70564,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "cardinal_domains",
-   "statement": "The cardinal domains: a mode takes all its values in $\\{1,\\im,-1,-\\im\\}$ exactly when its count is $0$, $\\kp$, $2\\kp$ or $3\\kp$. These modes stand at $1$, $3\\cdot4^{-1}$, $2^{-1}$ and $4^{-1}$. So the energy latitude $L_{\\kp+1}$, the drawing of the energy domain in the frame of $\\gen$, is the time latitude $L_1$ one quarter-turn of the count on. $\\p$ is not divisible by $4$, and $4(\\kp+1)=\\p+3$, $2(2\\kp+1)=\\p+1$, $4(3\\kp+1)=3\\p+1$; for $\\kp\\ge2$ the zero $\\kp+1$ lies beyond the horizon. Rests on G1.",
-   "source": "Thm.~\\ref{thm:cardinal}\\newline \\pywit{rh}{p20105}{G10}, \\leanwit{FrcCore}{p20105}{G10} \\lean{FRC.Horizon.cardinal\\_modes, FRC.Horizon.cardinal\\_zeros, FRC.Horizon.equator\\_offsets, FRC.Horizon.energy\\_base\\_beyond\\_horizon}",
+   "statement": "The cardinal domains: a mode takes all its values in $\\{1,\\im,-1,-\\im\\}$ exactly when its count is $0$, $\\kp$, $2\\kp$ or $3\\kp$, and these modes stand at $1$, $3\\cdot4^{-1}$, $2^{-1}$ and $4^{-1}$. The energy latitude $L_{\\kp+1}$ is the time latitude $L_1$ one quarter-turn on; for $\\kp\\ge2$ its base $\\kp+1$ lies beyond the horizon.",
+   "source": "Thm.~\\ref{thm:cardinal}; rests on G1\\newline \\pywit{rh}{p20105}{G10}, \\leanwit{FrcCore}{p20105}{G10} \\lean{FRC.Horizon.cardinal\\_modes, FRC.Horizon.cardinal\\_zeros, FRC.Horizon.equator\\_offsets, FRC.Horizon.energy\\_base\\_beyond\\_horizon}",
    "page": "20-rh/index.html#G10",
    "witness": {
     "py": {
@@ -70612,7 +70612,7 @@
    "refs": [
     "p20096"
    ],
-   "text": "The cardinal domains: a mode takes all its values in $\\{1,\\im,-1,-\\im\\}$ exactly when its count is $0$, $\\kp$, $2\\kp$ or $3\\kp$. These modes stand at $1$, $3\\cdot4^{-1}$, $2^{-1}$ and $4^{-1}$. So the energy latitude $L_{\\kp+1}$, the drawing of the energy domain in the frame of $\\gen$, is the time latitude $L_1$ one quarter-turn of the count on. $\\p$ is not divisible by $4$, and $4(\\kp+1)=\\p+3$, $2(2\\kp+1)=\\p+1$, $4(3\\kp+1)=3\\p+1$; for $\\kp\\ge2$ the zero $\\kp+1$ lies beyond the horizon. Rests on G1. Thm. thm:cardinal p20105, FrcCore{G10} FRC.Horizon.cardinal_modes, FRC.Horizon.cardinal_zeros, FRC.Horizon.equator_offsets, FRC.Horizon.energy_base_beyond_horizon"
+   "text": "The cardinal domains: a mode takes all its values in $\\{1,\\im,-1,-\\im\\}$ exactly when its count is $0$, $\\kp$, $2\\kp$ or $3\\kp$, and these modes stand at $1$, $3\\cdot4^{-1}$, $2^{-1}$ and $4^{-1}$. The energy latitude $L_{\\kp+1}$ is the time latitude $L_1$ one quarter-turn on; for $\\kp\\ge2$ its base $\\kp+1$ lies beyond the horizon. Thm. thm:cardinal; rests on G1 p20105, FrcCore{G10} FRC.Horizon.cardinal_modes, FRC.Horizon.cardinal_zeros, FRC.Horizon.equator_offsets, FRC.Horizon.energy_base_beyond_horizon"
   },
   {
    "paper": "20-rh",
@@ -70624,7 +70624,7 @@
    "tag": "D",
    "name": null,
    "lean_name": null,
-   "statement": "The registered domain: a domain of a shell is registered between Subject and Carrier when it is defined from the origin and the unit alone, tested by the values it assigns to every vector at the indices that define it: the values are the same in every frame of the shell. On the prime meridian the Subject registers the labels of its window, exactly; a residue beyond its horizon is a framed transcendental of the Subject. The prime meridian, with the positions as its labels, and the energy domain, with the counts and their zeros as its labels, are registered. The scales and the phases need the drive and are the Subject's own.",
+   "statement": "The registered domain: a domain of a shell is registered between Subject and Carrier when it is defined from the origin and the unit alone; every frame then assigns every vector the same values at its indices. The prime meridian and the energy domain are registered; the scales and the phases are the Subject's own.",
    "source": "Def.~\\ref{def:registered}",
    "page": "20-rh/index.html#G11",
    "witness": {
@@ -70632,7 +70632,7 @@
     "lean": []
    },
    "refs": [],
-   "text": "The registered domain: a domain of a shell is registered between Subject and Carrier when it is defined from the origin and the unit alone, tested by the values it assigns to every vector at the indices that define it: the values are the same in every frame of the shell. On the prime meridian the Subject registers the labels of its window, exactly; a residue beyond its horizon is a framed transcendental of the Subject. The prime meridian, with the positions as its labels, and the energy domain, with the counts and their zeros as its labels, are registered. The scales and the phases need the drive and are the Subject's own. Def. def:registered"
+   "text": "The registered domain: a domain of a shell is registered between Subject and Carrier when it is defined from the origin and the unit alone; every frame then assigns every vector the same values at its indices. The prime meridian and the energy domain are registered; the scales and the phases are the Subject's own. Def. def:registered"
   },
   {
    "paper": "20-rh",
@@ -70644,8 +70644,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "carrier_chart",
-   "statement": "The Carrier's chart, with $\\Omega$, $\\dS$, $G=2\\dS$ for $\\p$, $\\kp$, $\\pi$: the conjugate of a count $1\\le k\\le\\Omega-2$ is $\\Omega-1-k$, the centre of the zeros is $2^{-1}=2\\dS+1=-G$, and the counts $0$, $\\dS$, $2\\dS$, $3\\dS$ stand at $1$, $3\\cdot4^{-1}$, $2^{-1}$, $4^{-1}$. A Subject's nonconstant mode has the same count and zero there. Rests on G2, G6, G10, G11.",
-   "source": "Thm.~\\ref{thm:carrier}\\newline \\pywit{rh}{p20107}{G12}, \\leanwit{FrcCore}{p20107}{G12} \\lean{FRC.Horizon.carrier\\_centre, FRC.Horizon.cardinal\\_zeros, FRC.Horizon.count\\_conjugate, FRC.Horizon.zero\\_shared, FRC.Horizon.zero\\_reflection, FRC.Horizon.origin\\_unit\\_symmetry, FRC.Shell.Prime.exists\\_primitive}",
+   "statement": "The Carrier's chart, with $\\Omega$, $\\dS$, $G=2\\dS$ for $\\p$, $\\kp$, $\\pi$: the conjugate of a count $1\\le k\\le\\Omega-2$ is $\\Omega-1-k$, the centre of the zeros is $2^{-1}=2\\dS+1=-G$, and the counts $0$, $\\dS$, $2\\dS$, $3\\dS$ stand at $1$, $3\\cdot4^{-1}$, $2^{-1}$, $4^{-1}$. A Subject's nonconstant mode has the same count and zero there.",
+   "source": "Thm.~\\ref{thm:carrier}; rests on G2, G6, G10, G11\\newline \\pywit{rh}{p20107}{G12}, \\leanwit{FrcCore}{p20107}{G12} \\lean{FRC.Horizon.carrier\\_centre, FRC.Horizon.cardinal\\_zeros, FRC.Horizon.count\\_conjugate, FRC.Horizon.zero\\_shared, FRC.Horizon.zero\\_reflection, FRC.Horizon.origin\\_unit\\_symmetry, FRC.Shell.Prime.exists\\_primitive}",
    "page": "20-rh/index.html#G12",
    "witness": {
     "py": {
@@ -70719,7 +70719,7 @@
     "p20105",
     "p20106"
    ],
-   "text": "The Carrier's chart, with $\\Omega$, $\\dS$, $G=2\\dS$ for $\\p$, $\\kp$, $\\pi$: the conjugate of a count $1\\le k\\le\\Omega-2$ is $\\Omega-1-k$, the centre of the zeros is $2^{-1}=2\\dS+1=-G$, and the counts $0$, $\\dS$, $2\\dS$, $3\\dS$ stand at $1$, $3\\cdot4^{-1}$, $2^{-1}$, $4^{-1}$. A Subject's nonconstant mode has the same count and zero there. Rests on G2, G6, G10, G11. Thm. thm:carrier p20107, FrcCore{G12} FRC.Horizon.carrier_centre, FRC.Horizon.cardinal_zeros, FRC.Horizon.count_conjugate, FRC.Horizon.zero_shared, FRC.Horizon.zero_reflection, FRC.Horizon.origin_unit_symmetry, FRC.Shell.Prime.exists_primitive"
+   "text": "The Carrier's chart, with $\\Omega$, $\\dS$, $G=2\\dS$ for $\\p$, $\\kp$, $\\pi$: the conjugate of a count $1\\le k\\le\\Omega-2$ is $\\Omega-1-k$, the centre of the zeros is $2^{-1}=2\\dS+1=-G$, and the counts $0$, $\\dS$, $2\\dS$, $3\\dS$ stand at $1$, $3\\cdot4^{-1}$, $2^{-1}$, $4^{-1}$. A Subject's nonconstant mode has the same count and zero there. Thm. thm:carrier; rests on G2, G6, G10, G11 p20107, FrcCore{G12} FRC.Horizon.carrier_centre, FRC.Horizon.cardinal_zeros, FRC.Horizon.count_conjugate, FRC.Horizon.zero_shared, FRC.Horizon.zero_reflection, FRC.Horizon.origin_unit_symmetry, FRC.Shell.Prime.exists_primitive"
   },
   {
    "paper": "20-rh",
@@ -70919,8 +70919,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "hilbert_polya_operator",
-   "statement": "The Hilbert--P\\'olya operator: on every framed shell let $[v,w]=\\sum_{x\\ne0}v(x)\\,w(x^{-1})$. The modes are orthogonal for it, $[x^{k},x^{m}]=-1$ for $k=m$ and $0$ otherwise. So $\\gamma_k[x^{k},x^{m}]=\\gamma_m[x^{k},x^{m}]$ for every two modes, and the generator is self-adjoint for it on every vector, with the frequencies as its spectrum. Rests on B4, E12, G4.",
-   "source": "Thm.~\\ref{thm:generator} (iii)\\newline \\pywit{rh}{p20120}{G15}, \\leanwit{FrcCore}{p20120}{G15} \\lean{FRC.Horizon.gram\\_conj\\_self, FRC.Horizon.gram\\_conj\\_ne, FRC.Horizon.generator\\_selfadjoint, FRC.Horizon.generator\\_selfadjoint\\_vector, FRC.Horizon.eigen\\_selfadjoint\\_vector, FRC.Horizon.generator\\_spectrum}",
+   "statement": "The Hilbert--P\\'olya operator: on every framed shell let $[v,w]=\\sum_{x\\ne0}v(x)\\,w(x^{-1})$. The modes are orthogonal for it, $[x^{k},x^{m}]=-1$ for $k=m$ and $0$ otherwise. So $\\gamma_k[x^{k},x^{m}]=\\gamma_m[x^{k},x^{m}]$ for every two modes, and the generator is self-adjoint for it on every vector, with the frequencies as its spectrum.",
+   "source": "Thm.~\\ref{thm:generator} (iii); rests on B4, E12, G4\\newline \\pywit{rh}{p20120}{G15}, \\leanwit{FrcCore}{p20120}{G15} \\lean{FRC.Horizon.gram\\_conj\\_self, FRC.Horizon.gram\\_conj\\_ne, FRC.Horizon.generator\\_selfadjoint, FRC.Horizon.generator\\_selfadjoint\\_vector, FRC.Horizon.eigen\\_selfadjoint\\_vector, FRC.Horizon.generator\\_spectrum}",
    "page": "20-rh/index.html#G15",
    "witness": {
     "py": {
@@ -70985,7 +70985,7 @@
     "p20043",
     "p20099"
    ],
-   "text": "The Hilbert–P\\'olya operator: on every framed shell let $[v,w]=\\sum_{x\\ne0}v(x) w(x^{-1})$. The modes are orthogonal for it, $[x^{k},x^{m}]=-1$ for $k=m$ and $0$ otherwise. So $\\gamma_k[x^{k},x^{m}]=\\gamma_m[x^{k},x^{m}]$ for every two modes, and the generator is self-adjoint for it on every vector, with the frequencies as its spectrum. Rests on B4, E12, G4. Thm. thm:generator (iii) p20120, FrcCore{G15} FRC.Horizon.gram_conj_self, FRC.Horizon.gram_conj_ne, FRC.Horizon.generator_selfadjoint, FRC.Horizon.generator_selfadjoint_vector, FRC.Horizon.eigen_selfadjoint_vector, FRC.Horizon.generator_spectrum"
+   "text": "The Hilbert–P\\'olya operator: on every framed shell let $[v,w]=\\sum_{x\\ne0}v(x) w(x^{-1})$. The modes are orthogonal for it, $[x^{k},x^{m}]=-1$ for $k=m$ and $0$ otherwise. So $\\gamma_k[x^{k},x^{m}]=\\gamma_m[x^{k},x^{m}]$ for every two modes, and the generator is self-adjoint for it on every vector, with the frequencies as its spectrum. Thm. thm:generator (iii); rests on B4, E12, G4 p20120, FrcCore{G15} FRC.Horizon.gram_conj_self, FRC.Horizon.gram_conj_ne, FRC.Horizon.generator_selfadjoint, FRC.Horizon.generator_selfadjoint_vector, FRC.Horizon.eigen_selfadjoint_vector, FRC.Horizon.generator_spectrum"
   },
   {
    "paper": "20-rh",
@@ -71017,8 +71017,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "modes_on_the_window",
-   "statement": "The modes on the window: every nonzero residue is $\\pm ab^{-1}$ for two labels of the window. The values at the primes of the window fix a mode. They are all $\\pm1$ exactly for the counts $0$ and $\\pi$, and $\\pm n^{j}$ exactly for the counts $j$ and $\\pi+j$. Two modes have the same observed values exactly when they are observed at the same labels and their counts agree modulo the order of every such label. A mode and its conjugate have them exactly when every observed value is $\\pm1$. The two cardinal modes differ exactly when a label $n$ of the window has $n^{\\pi}=-1$ and a power of $n$ below $\\p$ is a root of $-1$. Rests on B2, G7, G9, G10, G16.",
-   "source": "Thm.~\\ref{thm:window}\\newline \\pywit{rh}{p20122}{G17}, \\leanwit{FrcCore}{p20122}{G17} \\lean{FRC.Horizon.thue\\_ne\\_zero, FRC.Horizon.mode\\_fixed, FRC.Horizon.mode\\_sign, FRC.Horizon.mode\\_signed\\_power, FRC.Horizon.conjugate\\_values\\_agree, FRC.Horizon.cardinal\\_pair\\_values, FRC.Horizon.cardinal\\_pair\\_distinct, FRC.Horizon.observed\\_values\\_agree, FRC.Horizon.observed\\_conjugate, FRC.Horizon.same\\_observed\\_iff, FRC.Horizon.same\\_observed\\_mod, FRC.Horizon.pow\\_eq\\_one\\_iff\\_mod, FRC.Horizon.conjugate\\_same\\_iff, FRC.Horizon.cardinal\\_observed\\_iff, FRC.Horizon.cardinal\\_same\\_iff, FRC.Horizon.cardinal\\_differ\\_iff, FRC.Horizon.cardinal\\_at\\_primes, FRC.Horizon.window\\_zero\\_energy, FRC.Horizon.observed\\_pow, FRC.Horizon.observed\\_inv, FRC.Horizon.observed\\_neg}",
+   "statement": "The modes on the window: every nonzero residue is $\\pm ab^{-1}$ for two labels of the window, and the values at its primes fix a mode. Two nonconstant modes have the same observed values exactly when they are observed at the same labels and their counts agree modulo the order of each such label.",
+   "source": "Thm.~\\ref{thm:window}; rests on B2, G7, G9, G10, G16\\newline \\pywit{rh}{p20122}{G17}, \\leanwit{FrcCore}{p20122}{G17} \\lean{FRC.Horizon.thue\\_ne\\_zero, FRC.Horizon.mode\\_fixed, FRC.Horizon.mode\\_sign, FRC.Horizon.mode\\_signed\\_power, FRC.Horizon.conjugate\\_values\\_agree, FRC.Horizon.cardinal\\_pair\\_values, FRC.Horizon.cardinal\\_pair\\_distinct, FRC.Horizon.observed\\_values\\_agree, FRC.Horizon.observed\\_conjugate, FRC.Horizon.same\\_observed\\_iff, FRC.Horizon.same\\_observed\\_mod, FRC.Horizon.pow\\_eq\\_one\\_iff\\_mod, FRC.Horizon.conjugate\\_same\\_iff, FRC.Horizon.cardinal\\_observed\\_iff, FRC.Horizon.cardinal\\_same\\_iff, FRC.Horizon.cardinal\\_differ\\_iff, FRC.Horizon.cardinal\\_at\\_primes, FRC.Horizon.window\\_zero\\_energy, FRC.Horizon.observed\\_pow, FRC.Horizon.observed\\_inv, FRC.Horizon.observed\\_neg}",
    "page": "20-rh/index.html#G17",
    "witness": {
     "py": {
@@ -71205,7 +71205,7 @@
     "p20105",
     "p20121"
    ],
-   "text": "The modes on the window: every nonzero residue is $\\pm ab^{-1}$ for two labels of the window. The values at the primes of the window fix a mode. They are all $\\pm1$ exactly for the counts $0$ and $\\pi$, and $\\pm n^{j}$ exactly for the counts $j$ and $\\pi+j$. Two modes have the same observed values exactly when they are observed at the same labels and their counts agree modulo the order of every such label. A mode and its conjugate have them exactly when every observed value is $\\pm1$. The two cardinal modes differ exactly when a label $n$ of the window has $n^{\\pi}=-1$ and a power of $n$ below $\\p$ is a root of $-1$. Rests on B2, G7, G9, G10, G16. Thm. thm:window p20122, FrcCore{G17} FRC.Horizon.thue_ne_zero, FRC.Horizon.mode_fixed, FRC.Horizon.mode_sign, FRC.Horizon.mode_signed_power, FRC.Horizon.conjugate_values_agree, FRC.Horizon.cardinal_pair_values, FRC.Horizon.cardinal_pair_distinct, FRC.Horizon.observed_values_agree, FRC.Horizon.observed_conjugate, FRC.Horizon.same_observed_iff, FRC.Horizon.same_observed_mod, FRC.Horizon.pow_eq_one_iff_mod, FRC.Horizon.conjugate_same_iff, FRC.Horizon.cardinal_observed_iff, FRC.Horizon.cardinal_same_iff, FRC.Horizon.cardinal_differ_iff, FRC.Horizon.cardinal_at_primes, FRC.Horizon.window_zero_energy, FRC.Horizon.observed_pow, FRC.Horizon.observed_inv, FRC.Horizon.observed_neg"
+   "text": "The modes on the window: every nonzero residue is $\\pm ab^{-1}$ for two labels of the window, and the values at its primes fix a mode. Two nonconstant modes have the same observed values exactly when they are observed at the same labels and their counts agree modulo the order of each such label. Thm. thm:window; rests on B2, G7, G9, G10, G16 p20122, FrcCore{G17} FRC.Horizon.thue_ne_zero, FRC.Horizon.mode_fixed, FRC.Horizon.mode_sign, FRC.Horizon.mode_signed_power, FRC.Horizon.conjugate_values_agree, FRC.Horizon.cardinal_pair_values, FRC.Horizon.cardinal_pair_distinct, FRC.Horizon.observed_values_agree, FRC.Horizon.observed_conjugate, FRC.Horizon.same_observed_iff, FRC.Horizon.same_observed_mod, FRC.Horizon.pow_eq_one_iff_mod, FRC.Horizon.conjugate_same_iff, FRC.Horizon.cardinal_observed_iff, FRC.Horizon.cardinal_same_iff, FRC.Horizon.cardinal_differ_iff, FRC.Horizon.cardinal_at_primes, FRC.Horizon.window_zero_energy, FRC.Horizon.observed_pow, FRC.Horizon.observed_inv, FRC.Horizon.observed_neg"
   },
   {
    "paper": "20-rh",
@@ -71217,8 +71217,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "primes_and_modes",
-   "statement": "The primes and the modes: products of primes of the window below $\\p$ with different exponents are different residues, so every relation $\\prod\\ell_i^{e_i}=1$ has wrapped. The primes are the one set of labels of the window that generates the window by integer products and has this property. Residues $X_i$ are a mode's values at the primes exactly when they satisfy the relations. Rests on B2, G17.",
-   "source": "Thm.~\\ref{thm:coordinates}\\newline \\pywit{rh}{p20123}{G18}, \\leanwit{FrcCore}{p20123}{G18} \\lean{FRC.Horizon.prime\\_products\\_distinct, FRC.Horizon.relation\\_wrapped, FRC.Horizon.primes\\_unique\\_generators, FRC.Horizon.mode\\_iff\\_relations, FRC.Horizon.mode\\_iff\\_relations\\_one, FRC.Horizon.prodList\\_pow, FRC.Horizon.ofNat\\_listProd, FRC.Horizon.exists\\_prime\\_list}",
+   "statement": "The primes and the modes: products of primes of the window below $\\p$ with different exponents are different residues, so every relation $\\prod\\ell_i^{e_i}=1$ has wrapped. The primes are the one generating set of the window with this property; residues $X_i$ are a mode's values at the primes exactly when they satisfy the relations.",
+   "source": "Thm.~\\ref{thm:coordinates}; rests on B2, G17\\newline \\pywit{rh}{p20123}{G18}, \\leanwit{FrcCore}{p20123}{G18} \\lean{FRC.Horizon.prime\\_products\\_distinct, FRC.Horizon.relation\\_wrapped, FRC.Horizon.primes\\_unique\\_generators, FRC.Horizon.mode\\_iff\\_relations, FRC.Horizon.mode\\_iff\\_relations\\_one, FRC.Horizon.prodList\\_pow, FRC.Horizon.ofNat\\_listProd, FRC.Horizon.exists\\_prime\\_list}",
    "page": "20-rh/index.html#G18",
    "witness": {
     "py": {
@@ -71298,7 +71298,7 @@
     "p20009",
     "p20122"
    ],
-   "text": "The primes and the modes: products of primes of the window below $\\p$ with different exponents are different residues, so every relation $\\prod\\ell_i^{e_i}=1$ has wrapped. The primes are the one set of labels of the window that generates the window by integer products and has this property. Residues $X_i$ are a mode's values at the primes exactly when they satisfy the relations. Rests on B2, G17. Thm. thm:coordinates p20123, FrcCore{G18} FRC.Horizon.prime_products_distinct, FRC.Horizon.relation_wrapped, FRC.Horizon.primes_unique_generators, FRC.Horizon.mode_iff_relations, FRC.Horizon.mode_iff_relations_one, FRC.Horizon.prodList_pow, FRC.Horizon.ofNat_listProd, FRC.Horizon.exists_prime_list"
+   "text": "The primes and the modes: products of primes of the window below $\\p$ with different exponents are different residues, so every relation $\\prod\\ell_i^{e_i}=1$ has wrapped. The primes are the one generating set of the window with this property; residues $X_i$ are a mode's values at the primes exactly when they satisfy the relations. Thm. thm:coordinates; rests on B2, G17 p20123, FrcCore{G18} FRC.Horizon.prime_products_distinct, FRC.Horizon.relation_wrapped, FRC.Horizon.primes_unique_generators, FRC.Horizon.mode_iff_relations, FRC.Horizon.mode_iff_relations_one, FRC.Horizon.prodList_pow, FRC.Horizon.ofNat_listProd, FRC.Horizon.exists_prime_list"
   },
   {
    "paper": "20-rh",
@@ -71310,8 +71310,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "two_squares",
-   "statement": "The two squares: the cardinality is $\\p=a^{2}+b^{2}$ for two labels $a$, $b$ of the window, in one way up to their order, and the square roots of $-1$ on the shell are $\\pm a\\,b^{-1}$. Rests on G17.",
-   "source": "Thm.~\\ref{thm:squares}\\newline \\pywit{rh}{p20125}{G19}, \\leanwit{FrcCore}{p20125}{G19} \\lean{FRC.Horizon.two\\_squares, FRC.Horizon.two\\_squares\\_unique, FRC.Horizon.roots\\_neg\\_one}",
+   "statement": "The two squares: the cardinality is $\\p=a^{2}+b^{2}$ for two labels $a$, $b$ of the window, in one way up to their order, and the square roots of $-1$ on the shell are $\\pm a\\,b^{-1}$.",
+   "source": "Thm.~\\ref{thm:squares}; rests on G17\\newline \\pywit{rh}{p20125}{G19}, \\leanwit{FrcCore}{p20125}{G19} \\lean{FRC.Horizon.two\\_squares, FRC.Horizon.two\\_squares\\_unique, FRC.Horizon.roots\\_neg\\_one}",
    "page": "20-rh/index.html#G19",
    "witness": {
     "py": {
@@ -71350,7 +71350,7 @@
    "refs": [
     "p20122"
    ],
-   "text": "The two squares: the cardinality is $\\p=a^{2}+b^{2}$ for two labels $a$, $b$ of the window, in one way up to their order, and the square roots of $-1$ on the shell are $\\pm a b^{-1}$. Rests on G17. Thm. thm:squares p20125, FrcCore{G19} FRC.Horizon.two_squares, FRC.Horizon.two_squares_unique, FRC.Horizon.roots_neg_one"
+   "text": "The two squares: the cardinality is $\\p=a^{2}+b^{2}$ for two labels $a$, $b$ of the window, in one way up to their order, and the square roots of $-1$ on the shell are $\\pm a b^{-1}$. Thm. thm:squares; rests on G17 p20125, FrcCore{G19} FRC.Horizon.two_squares, FRC.Horizon.two_squares_unique, FRC.Horizon.roots_neg_one"
   },
   {
    "paper": "20-rh",
@@ -71362,8 +71362,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "reflected_pairing",
-   "statement": "The reflected pairing $R(k,m)=\\sum_{x\\ne0,1}x^{k}(1-x)^{m}$ of two nonconstant modes is $0$ when $k+m<\\p-1$ and $-(-1)^{k}\\binom{m}{\\p-1-k}\\ne0$ otherwise. A mode and its conjugate have $-(-1)^{k}$. For $k+m\\ne\\p-1$ exactly one of $R(k,m)$ and the pairing of the conjugates is $0$. Rests on B4.",
-   "source": "Thm.~\\ref{thm:pairing}\\newline \\pywit{rh}{p20126}{G20}, \\leanwit{FrcCore}{p20126}{G20} \\lean{FRC.Horizon.reflected\\_value, FRC.Horizon.reflected\\_zero, FRC.Horizon.reflected\\_ne\\_zero, FRC.Horizon.reflected\\_conjugate, FRC.Horizon.reflected\\_exclusive, FRC.Horizon.sum\\_pairing\\_expand, FRC.Horizon.reflected\\_symm, FRC.Horizon.reflected\\_zero\\_iff}",
+   "statement": "The reflected pairing $R(k,m)=\\sum_{x\\ne0,1}x^{k}(1-x)^{m}$ of two nonconstant modes is $0$ when $k+m<\\p-1$ and $-(-1)^{k}\\binom{m}{\\p-1-k}\\ne0$ otherwise. A mode and its conjugate have $-(-1)^{k}$. For $k+m\\ne\\p-1$ exactly one of $R(k,m)$ and the pairing of the conjugates is $0$.",
+   "source": "Thm.~\\ref{thm:pairing}; rests on B4\\newline \\pywit{rh}{p20126}{G20}, \\leanwit{FrcCore}{p20126}{G20} \\lean{FRC.Horizon.reflected\\_value, FRC.Horizon.reflected\\_zero, FRC.Horizon.reflected\\_ne\\_zero, FRC.Horizon.reflected\\_conjugate, FRC.Horizon.reflected\\_exclusive, FRC.Horizon.sum\\_pairing\\_expand, FRC.Horizon.reflected\\_symm, FRC.Horizon.reflected\\_zero\\_iff}",
    "page": "20-rh/index.html#G20",
    "witness": {
     "py": {
@@ -71442,7 +71442,7 @@
    "refs": [
     "p20011"
    ],
-   "text": "The reflected pairing $R(k,m)=\\sum_{x\\ne0,1}x^{k}(1-x)^{m}$ of two nonconstant modes is $0$ when $k+m<\\p-1$ and $-(-1)^{k}\\binom{m}{\\p-1-k}\\ne0$ otherwise. A mode and its conjugate have $-(-1)^{k}$. For $k+m\\ne\\p-1$ exactly one of $R(k,m)$ and the pairing of the conjugates is $0$. Rests on B4. Thm. thm:pairing p20126, FrcCore{G20} FRC.Horizon.reflected_value, FRC.Horizon.reflected_zero, FRC.Horizon.reflected_ne_zero, FRC.Horizon.reflected_conjugate, FRC.Horizon.reflected_exclusive, FRC.Horizon.sum_pairing_expand, FRC.Horizon.reflected_symm, FRC.Horizon.reflected_zero_iff"
+   "text": "The reflected pairing $R(k,m)=\\sum_{x\\ne0,1}x^{k}(1-x)^{m}$ of two nonconstant modes is $0$ when $k+m<\\p-1$ and $-(-1)^{k}\\binom{m}{\\p-1-k}\\ne0$ otherwise. A mode and its conjugate have $-(-1)^{k}$. For $k+m\\ne\\p-1$ exactly one of $R(k,m)$ and the pairing of the conjugates is $0$. Thm. thm:pairing; rests on B4 p20126, FrcCore{G20} FRC.Horizon.reflected_value, FRC.Horizon.reflected_zero, FRC.Horizon.reflected_ne_zero, FRC.Horizon.reflected_conjugate, FRC.Horizon.reflected_exclusive, FRC.Horizon.sum_pairing_expand, FRC.Horizon.reflected_symm, FRC.Horizon.reflected_zero_iff"
   },
   {
    "paper": "20-rh",
@@ -71454,8 +71454,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "zero_from_values",
-   "statement": "The zero from the values: $R(k,\\p-2)=k$ for a nonconstant mode of count $k$, so $\\rho_k=1+\\sum_{x\\ne0,1}x^{k}/(1-x)$. The sums of a mode and of its conjugate add to $-1$. With $D_a$ the dilation by $a$, $\\sum_{a\\ne0,1}(1-a)^{-1}D_a$ is the count operator on the vectors with no constant part. Rests on B4, G20.",
-   "source": "Cor.~\\ref{cor:values}\\newline \\pywit{rh}{p20127}{G21}, \\leanwit{FrcCore}{p20127}{G21} \\lean{FRC.Horizon.zero\\_from\\_values, FRC.Horizon.zero\\_from\\_values\\_conjugate, FRC.Horizon.dilation\\_sum\\_mode, FRC.Horizon.dilation\\_sum\\_vector, FRC.Horizon.dilation\\_sum\\_constant, FRC.Horizon.dilation\\_sum\\_all}",
+   "statement": "The zero from the values: $R(k,\\p-2)=k$ for a nonconstant mode of count $k$, so $\\rho_k=1+\\sum_{x\\ne0,1}x^{k}/(1-x)$. The sums of a mode and of its conjugate add to $-1$. With $D_a$ the dilation by $a$, $\\sum_{a\\ne0,1}(1-a)^{-1}D_a$ is the count operator on the vectors with no constant part.",
+   "source": "Cor.~\\ref{cor:values}; rests on B4, G20\\newline \\pywit{rh}{p20127}{G21}, \\leanwit{FrcCore}{p20127}{G21} \\lean{FRC.Horizon.zero\\_from\\_values, FRC.Horizon.zero\\_from\\_values\\_conjugate, FRC.Horizon.dilation\\_sum\\_mode, FRC.Horizon.dilation\\_sum\\_vector, FRC.Horizon.dilation\\_sum\\_constant, FRC.Horizon.dilation\\_sum\\_all}",
    "page": "20-rh/index.html#G21",
    "witness": {
     "py": {
@@ -71519,7 +71519,7 @@
     "p20011",
     "p20126"
    ],
-   "text": "The zero from the values: $R(k,\\p-2)=k$ for a nonconstant mode of count $k$, so $\\rho_k=1+\\sum_{x\\ne0,1}x^{k}/(1-x)$. The sums of a mode and of its conjugate add to $-1$. With $D_a$ the dilation by $a$, $\\sum_{a\\ne0,1}(1-a)^{-1}D_a$ is the count operator on the vectors with no constant part. Rests on B4, G20. Cor. cor:values p20127, FrcCore{G21} FRC.Horizon.zero_from_values, FRC.Horizon.zero_from_values_conjugate, FRC.Horizon.dilation_sum_mode, FRC.Horizon.dilation_sum_vector, FRC.Horizon.dilation_sum_constant, FRC.Horizon.dilation_sum_all"
+   "text": "The zero from the values: $R(k,\\p-2)=k$ for a nonconstant mode of count $k$, so $\\rho_k=1+\\sum_{x\\ne0,1}x^{k}/(1-x)$. The sums of a mode and of its conjugate add to $-1$. With $D_a$ the dilation by $a$, $\\sum_{a\\ne0,1}(1-a)^{-1}D_a$ is the count operator on the vectors with no constant part. Cor. cor:values; rests on B4, G20 p20127, FrcCore{G21} FRC.Horizon.zero_from_values, FRC.Horizon.zero_from_values_conjugate, FRC.Horizon.dilation_sum_mode, FRC.Horizon.dilation_sum_vector, FRC.Horizon.dilation_sum_constant, FRC.Horizon.dilation_sum_all"
   },
   {
    "paper": "20-rh",
@@ -71531,8 +71531,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "registered_domains",
-   "statement": "The registered domains: two frames of one shell assign every vector the same values on the prime meridian and on the energy domain, and two distinct primitive roots assign different values on the time domain. The quarter-turns of two frames are equal or opposite, the primitive root $\\gen^{-1}$ has the opposite one, and opposite ones assign different values on the momentum meridian. $\\im\\gamma_k=k+2^{-1}$ and the zero $2^{-1}+\\im\\gamma_k$ are the same in every frame of the shell, and $\\gamma_k$ changes sign with the quarter-turn for every mode but the centre mode. If every zero is $a+\\im\\gamma^{c}_k$ with $\\gamma^{c}_k=-\\im(k+c)$ and the conjugate mode has the frequency $-\\gamma^{c}_k$, then $a=c=2^{-1}$. The centre lies beyond the horizon, $\\q<2\\kp+1$. All the frames of the shell assign every vector the same value at a place of the time domain exactly at the places $0$ and $\\pi$, and two frames with opposite quarter-turns differ at every position of the momentum meridian but the origin. A point of the orbital sphere stands for the same residue in every frame exactly when it lies on the prime meridian. Rests on B4, E12, G1, G3, G4, G6, G7, G11.",
-   "source": "Thm.~\\ref{thm:registered}\\newline \\pywit{rh}{p20128}{G22}, \\leanwit{FrcCore}{p20128}{G22} \\lean{FRC.Horizon.energy\\_reading\\_registered, FRC.Horizon.time\\_reading\\_differs, FRC.Horizon.quarter\\_turn\\_pm, FRC.Horizon.quarter\\_turn\\_inverse, FRC.Horizon.quarter\\_turns\\_distinct, FRC.Horizon.momentum\\_reading\\_differs, FRC.Horizon.frequency\\_flip, FRC.Horizon.zero\\_registered, FRC.Horizon.centre\\_forced, FRC.Horizon.centre\\_beyond\\_horizon, FRC.Horizon.time\\_place\\_fixed, FRC.Horizon.momentum\\_place\\_fixed, FRC.Horizon.sphere\\_point\\_fixed, FRC.Horizon.inverse\\_frame, FRC.Horizon.time\\_place\\_all\\_frames, FRC.Horizon.sphere\\_point\\_all\\_frames, FRC.Horizon.momentum\\_place\\_iff, FRC.Horizon.zero\\_hypothesis\\_centre, FRC.Horizon.zero\\_conjugate, FRC.Horizon.drive\\_power\\_permutes, FRC.Horizon.meridians\\_meet\\_origin}",
+   "statement": "The registered domains: all frames of a shell assign every vector the same values on the prime meridian and the energy domain, and on the time domain only at the places $0$ and $\\pi$. The zero $2^{-1}+\\im\\gamma_k$ is the same in every frame. If every zero is $a+\\im\\gamma^{c}_k$, $\\gamma^{c}_k=-\\im(k+c)$, conjugate modes have opposite frequencies exactly when $a=c=2^{-1}$.",
+   "source": "Thm.~\\ref{thm:registered}; rests on B4, E12, G1, G3, G4, G6, G7, G11\\newline \\pywit{rh}{p20128}{G22}, \\leanwit{FrcCore}{p20128}{G22} \\lean{FRC.Horizon.energy\\_reading\\_registered, FRC.Horizon.time\\_reading\\_differs, FRC.Horizon.quarter\\_turn\\_pm, FRC.Horizon.quarter\\_turn\\_inverse, FRC.Horizon.quarter\\_turns\\_distinct, FRC.Horizon.momentum\\_reading\\_differs, FRC.Horizon.frequency\\_flip, FRC.Horizon.zero\\_registered, FRC.Horizon.centre\\_forced, FRC.Horizon.centre\\_beyond\\_horizon, FRC.Horizon.time\\_place\\_fixed, FRC.Horizon.momentum\\_place\\_fixed, FRC.Horizon.sphere\\_point\\_fixed, FRC.Horizon.inverse\\_frame, FRC.Horizon.time\\_place\\_all\\_frames, FRC.Horizon.sphere\\_point\\_all\\_frames, FRC.Horizon.momentum\\_place\\_iff, FRC.Horizon.zero\\_hypothesis\\_centre, FRC.Horizon.zero\\_conjugate, FRC.Horizon.drive\\_power\\_permutes, FRC.Horizon.meridians\\_meet\\_origin}",
    "page": "20-rh/index.html#G22",
    "witness": {
     "py": {
@@ -71722,7 +71722,7 @@
     "p20102",
     "p20106"
    ],
-   "text": "The registered domains: two frames of one shell assign every vector the same values on the prime meridian and on the energy domain, and two distinct primitive roots assign different values on the time domain. The quarter-turns of two frames are equal or opposite, the primitive root $\\gen^{-1}$ has the opposite one, and opposite ones assign different values on the momentum meridian. $\\im\\gamma_k=k+2^{-1}$ and the zero $2^{-1}+\\im\\gamma_k$ are the same in every frame of the shell, and $\\gamma_k$ changes sign with the quarter-turn for every mode but the centre mode. If every zero is $a+\\im\\gamma^{c}_k$ with $\\gamma^{c}_k=-\\im(k+c)$ and the conjugate mode has the frequency $-\\gamma^{c}_k$, then $a=c=2^{-1}$. The centre lies beyond the horizon, $\\q<2\\kp+1$. All the frames of the shell assign every vector the same value at a place of the time domain exactly at the places $0$ and $\\pi$, and two frames with opposite quarter-turns differ at every position of the momentum meridian but the origin. A point of the orbital sphere stands for the same residue in every frame exactly when it lies on the prime meridian. Rests on B4, E12, G1, G3, G4, G6, G7, G11. Thm. thm:registered p20128, FrcCore{G22} FRC.Horizon.energy_reading_registered, FRC.Horizon.time_reading_differs, FRC.Horizon.quarter_turn_pm, FRC.Horizon.quarter_turn_inverse, FRC.Horizon.quarter_turns_distinct, FRC.Horizon.momentum_reading_differs, FRC.Horizon.frequency_flip, FRC.Horizon.zero_registered, FRC.Horizon.centre_forced, FRC.Horizon.centre_beyond_horizon, FRC.Horizon.time_place_fixed, FRC.Horizon.momentum_place_fixed, FRC.Horizon.sphere_point_fixed, FRC.Horizon.inverse_frame, FRC.Horizon.time_place_all_frames, FRC.Horizon.sphere_point_all_frames, FRC.Horizon.momentum_place_iff, FRC.Horizon.zero_hypothesis_centre, FRC.Horizon.zero_conjugate, FRC.Horizon.drive_power_permutes, FRC.Horizon.meridians_meet_origin"
+   "text": "The registered domains: all frames of a shell assign every vector the same values on the prime meridian and the energy domain, and on the time domain only at the places $0$ and $\\pi$. The zero $2^{-1}+\\im\\gamma_k$ is the same in every frame. If every zero is $a+\\im\\gamma^{c}_k$, $\\gamma^{c}_k=-\\im(k+c)$, conjugate modes have opposite frequencies exactly when $a=c=2^{-1}$. Thm. thm:registered; rests on B4, E12, G1, G3, G4, G6, G7, G11 p20128, FrcCore{G22} FRC.Horizon.energy_reading_registered, FRC.Horizon.time_reading_differs, FRC.Horizon.quarter_turn_pm, FRC.Horizon.quarter_turn_inverse, FRC.Horizon.quarter_turns_distinct, FRC.Horizon.momentum_reading_differs, FRC.Horizon.frequency_flip, FRC.Horizon.zero_registered, FRC.Horizon.centre_forced, FRC.Horizon.centre_beyond_horizon, FRC.Horizon.time_place_fixed, FRC.Horizon.momentum_place_fixed, FRC.Horizon.sphere_point_fixed, FRC.Horizon.inverse_frame, FRC.Horizon.time_place_all_frames, FRC.Horizon.sphere_point_all_frames, FRC.Horizon.momentum_place_iff, FRC.Horizon.zero_hypothesis_centre, FRC.Horizon.zero_conjugate, FRC.Horizon.drive_power_permutes, FRC.Horizon.meridians_meet_origin"
   },
   {
    "paper": "20-rh",
@@ -71734,8 +71734,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "observed_values_determine",
-   "statement": "What the observed values determine: the counts with one set of observed values agree modulo the orders of its labels. The labels $2,\\dots,\\q$ generate the cycle, $L_W=\\p-1$, so a mode with an observed value at every label of the window is determined. The modes with no observed value at a label $n>1$ come in conjugate pairs, with counts more than $M$ from $0$, $\\pi$ and $\\p-1$, where $M$ is the largest integer with $2^{M}<\\p$. Below $\\pi$ their counts are symmetric under $k\\mapsto\\pi-k$. If such modes exist, with $k_0$ the least count, the errors (Theorem~\\ref{thm:determine}) of their zero label and their energy are $\\pi-k_0\\le2\\kp-1-M$ and $\\kp-k_0\\le\\kp-1-M$, both with equality exactly when $k_0=M+1$. When $2$ is a primitive root the observed values determine each mode within $M$ of $0$, $\\pi$ or $\\p-1$. Rests on G1, G8, G9, G16, G17.",
-   "source": "Thm.~\\ref{thm:determine}\\newline \\pywit{rh}{p20130}{G23}, \\leanwit{FrcCore}{p20130}{G23} \\lean{FRC.Horizon.same\\_observed\\_iff, FRC.Horizon.class\\_agree\\_period, FRC.Horizon.class\\_error, FRC.Horizon.class\\_single, FRC.Horizon.class\\_energy\\_error, FRC.Horizon.window\\_lcm\\_cycle, FRC.Horizon.class\\_window\\_single, FRC.Horizon.error\\_closed\\_form, FRC.Horizon.observed\\_centre, FRC.Horizon.observed\\_two\\_near, FRC.Horizon.unobserved\\_confined, FRC.Horizon.unobserved\\_conjugate, FRC.Horizon.unobserved\\_zero\\_error, FRC.Horizon.unobserved\\_energy\\_error, FRC.Horizon.unobserved\\_reflect, FRC.Horizon.unobserved\\_energy\\_exact, FRC.Horizon.primitive\\_two\\_near\\_determined, FRC.Horizon.near\\_energy\\_zero, FRC.Horizon.energy\\_error\\_le\\_count\\_error}",
+   "statement": "What the observed values determine: the labels $2,\\dots,\\q$ generate the cycle, so a mode observed at every label is determined. The modes observed at no label $n>1$ come in conjugate pairs more than $M$ from $0$, $\\pi$ and $\\p-1$ ($2^{M}<\\p<2^{M+1}$); with $k_0$ their least count, their zero label and energy have the errors $\\pi-k_0$ and $\\kp-k_0$.",
+   "source": "Thm.~\\ref{thm:determine}; rests on G1, G8, G9, G16, G17\\newline \\pywit{rh}{p20130}{G23}, \\leanwit{FrcCore}{p20130}{G23} \\lean{FRC.Horizon.same\\_observed\\_iff, FRC.Horizon.class\\_agree\\_period, FRC.Horizon.class\\_error, FRC.Horizon.class\\_single, FRC.Horizon.class\\_energy\\_error, FRC.Horizon.window\\_lcm\\_cycle, FRC.Horizon.class\\_window\\_single, FRC.Horizon.error\\_closed\\_form, FRC.Horizon.observed\\_centre, FRC.Horizon.observed\\_two\\_near, FRC.Horizon.unobserved\\_confined, FRC.Horizon.unobserved\\_conjugate, FRC.Horizon.unobserved\\_zero\\_error, FRC.Horizon.unobserved\\_energy\\_error, FRC.Horizon.unobserved\\_reflect, FRC.Horizon.unobserved\\_energy\\_exact, FRC.Horizon.primitive\\_two\\_near\\_determined, FRC.Horizon.near\\_energy\\_zero, FRC.Horizon.energy\\_error\\_le\\_count\\_error}",
    "page": "20-rh/index.html#G23",
    "witness": {
     "py": {
@@ -71906,7 +71906,7 @@
     "p20121",
     "p20122"
    ],
-   "text": "What the observed values determine: the counts with one set of observed values agree modulo the orders of its labels. The labels $2,\\dots,\\q$ generate the cycle, $L_W=\\p-1$, so a mode with an observed value at every label of the window is determined. The modes with no observed value at a label $n>1$ come in conjugate pairs, with counts more than $M$ from $0$, $\\pi$ and $\\p-1$, where $M$ is the largest integer with $2^{M}<\\p$. Below $\\pi$ their counts are symmetric under $k\\mapsto\\pi-k$. If such modes exist, with $k_0$ the least count, the errors (Theorem thm:determine) of their zero label and their energy are $\\pi-k_0\\le2\\kp-1-M$ and $\\kp-k_0\\le\\kp-1-M$, both with equality exactly when $k_0=M+1$. When $2$ is a primitive root the observed values determine each mode within $M$ of $0$, $\\pi$ or $\\p-1$. Rests on G1, G8, G9, G16, G17. Thm. thm:determine p20130, FrcCore{G23} FRC.Horizon.same_observed_iff, FRC.Horizon.class_agree_period, FRC.Horizon.class_error, FRC.Horizon.class_single, FRC.Horizon.class_energy_error, FRC.Horizon.window_lcm_cycle, FRC.Horizon.class_window_single, FRC.Horizon.error_closed_form, FRC.Horizon.observed_centre, FRC.Horizon.observed_two_near, FRC.Horizon.unobserved_confined, FRC.Horizon.unobserved_conjugate, FRC.Horizon.unobserved_zero_error, FRC.Horizon.unobserved_energy_error, FRC.Horizon.unobserved_reflect, FRC.Horizon.unobserved_energy_exact, FRC.Horizon.primitive_two_near_determined, FRC.Horizon.near_energy_zero, FRC.Horizon.energy_error_le_count_error"
+   "text": "What the observed values determine: the labels $2,\\dots,\\q$ generate the cycle, so a mode observed at every label is determined. The modes observed at no label $n>1$ come in conjugate pairs more than $M$ from $0$, $\\pi$ and $\\p-1$ ($2^{M}<\\p<2^{M+1}$); with $k_0$ their least count, their zero label and energy have the errors $\\pi-k_0$ and $\\kp-k_0$. Thm. thm:determine; rests on G1, G8, G9, G16, G17 p20130, FrcCore{G23} FRC.Horizon.same_observed_iff, FRC.Horizon.class_agree_period, FRC.Horizon.class_error, FRC.Horizon.class_single, FRC.Horizon.class_energy_error, FRC.Horizon.window_lcm_cycle, FRC.Horizon.class_window_single, FRC.Horizon.error_closed_form, FRC.Horizon.observed_centre, FRC.Horizon.observed_two_near, FRC.Horizon.unobserved_confined, FRC.Horizon.unobserved_conjugate, FRC.Horizon.unobserved_zero_error, FRC.Horizon.unobserved_energy_error, FRC.Horizon.unobserved_reflect, FRC.Horizon.unobserved_energy_exact, FRC.Horizon.primitive_two_near_determined, FRC.Horizon.near_energy_zero, FRC.Horizon.energy_error_le_count_error"
   },
   {
    "paper": "20-rh",
@@ -71918,8 +71918,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "half_of_critical_line",
-   "statement": "The $\\half$ of the critical line: the centre of the zeros of a shell is the inverse of $2$, the negative of the half-period: $2^{-1}=-\\pi$ on a Subject and $-G$ on the Carrier's chart. Rests on G7, G12; compared with A6.",
-   "source": "Prop.~\\ref{prop:xhalf}\\newline \\pywit{rh}{p20108}{X1}, \\leanwit{FrcCore}{p20108}{X1} \\lean{FRC.Rh.half\\_inverse, FRC.Horizon.carrier\\_centre}",
+   "statement": "The $\\half$ of the critical line: the centre of the zeros of a shell is the inverse of $2$, the negative of the half-period: $2^{-1}=-\\pi$ on a Subject and $-G$ on the Carrier's chart.",
+   "source": "Prop.~\\ref{prop:xhalf}; rests on G7, G12; compared with A6\\newline \\pywit{rh}{p20108}{X1}, \\leanwit{FrcCore}{p20108}{X1} \\lean{FRC.Rh.half\\_inverse, FRC.Horizon.carrier\\_centre}",
    "page": "20-rh/index.html#X1",
    "witness": {
     "py": {
@@ -71952,7 +71952,7 @@
     "p20102",
     "p20107"
    ],
-   "text": "The $\\half$ of the critical line: the centre of the zeros of a shell is the inverse of $2$, the negative of the half-period: $2^{-1}=-\\pi$ on a Subject and $-G$ on the Carrier's chart. Rests on G7, G12; compared with A6. Prop. prop:xhalf p20108, FrcCore{X1} FRC.Rh.half_inverse, FRC.Horizon.carrier_centre"
+   "text": "The $\\half$ of the critical line: the centre of the zeros of a shell is the inverse of $2$, the negative of the half-period: $2^{-1}=-\\pi$ on a Subject and $-G$ on the Carrier's chart. Prop. prop:xhalf; rests on G7, G12; compared with A6 p20108, FrcCore{X1} FRC.Rh.half_inverse, FRC.Horizon.carrier_centre"
   },
   {
    "paper": "20-rh",
@@ -71964,8 +71964,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "pole_and_functional_equation",
-   "statement": "The pole and the functional equation: the constant mode stands at $1$ and is no zero, the shell's form of the pole at $1$. The symmetry $s\\mapsto1-s$ is the exchange of a mode with its conjugate, the symmetry of origin and unit. Rests on B4, G6; compared with A6.",
-   "source": "Prop.~\\ref{prop:xpole}\\newline \\pywit{rh}{p20109}{X2}, \\leanwit{FrcCore}{p20109}{X2} \\lean{FRC.Rh.zero\\_slot, FRC.Horizon.zero\\_conjugate, FRC.Horizon.origin\\_unit\\_symmetry, FRC.Horizon.zeros\\_fill}",
+   "statement": "The pole and the functional equation: the constant mode stands at $1$ and is no zero, the shell's form of the pole at $1$. The symmetry $s\\mapsto1-s$ is the exchange of a mode with its conjugate, the symmetry of origin and unit.",
+   "source": "Prop.~\\ref{prop:xpole}; rests on B4, G6; compared with A6\\newline \\pywit{rh}{p20109}{X2}, \\leanwit{FrcCore}{p20109}{X2} \\lean{FRC.Rh.zero\\_slot, FRC.Horizon.zero\\_conjugate, FRC.Horizon.origin\\_unit\\_symmetry, FRC.Horizon.zeros\\_fill}",
    "page": "20-rh/index.html#X2",
    "witness": {
     "py": {
@@ -72014,7 +72014,7 @@
     "p20011",
     "p20101"
    ],
-   "text": "The pole and the functional equation: the constant mode stands at $1$ and is no zero, the shell's form of the pole at $1$. The symmetry $s\\mapsto1-s$ is the exchange of a mode with its conjugate, the symmetry of origin and unit. Rests on B4, G6; compared with A6. Prop. prop:xpole p20109, FrcCore{X2} FRC.Rh.zero_slot, FRC.Horizon.zero_conjugate, FRC.Horizon.origin_unit_symmetry, FRC.Horizon.zeros_fill"
+   "text": "The pole and the functional equation: the constant mode stands at $1$ and is no zero, the shell's form of the pole at $1$. The symmetry $s\\mapsto1-s$ is the exchange of a mode with its conjugate, the symmetry of origin and unit. Prop. prop:xpole; rests on B4, G6; compared with A6 p20109, FrcCore{X2} FRC.Rh.zero_slot, FRC.Horizon.zero_conjugate, FRC.Horizon.origin_unit_symmetry, FRC.Horizon.zeros_fill"
   },
   {
    "paper": "20-rh",
@@ -72026,8 +72026,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "half_of_dilation_generator",
-   "statement": "The $\\half$ of the dilation generator: the shift that makes the count operator skew on the nonconstant modes is forced, $2c\\equiv1$, and the generator is $H=-\\im\\,(N+2^{-1})$. In the continuum chart it takes the form $-i(x\\partial_x+\\half)$ [chart]. Rests on G3, G5; compared with A6.",
-   "source": "Prop.~\\ref{prop:xgenerator}\\newline \\pywit{rh}{p20110}{X3}, \\leanwit{FrcCore}{p20110}{X3}, \\leanwit{FrcMathlib}{p20110}{X3} \\lean{FRC.Horizon.half\\_forced, FRC.Horizon.generator\\_skew, Rh.chart\\_generator\\_eigen}",
+   "statement": "The $\\half$ of the dilation generator: the shift that makes the count operator skew on the nonconstant modes is forced, $2c\\equiv1$, and the generator is $H=-\\im\\,(N+2^{-1})$. In the continuum chart it takes the form $-i(x\\partial_x+\\half)$ [chart].",
+   "source": "Prop.~\\ref{prop:xgenerator}; rests on G3, G5; compared with A6\\newline \\pywit{rh}{p20110}{X3}, \\leanwit{FrcCore}{p20110}{X3}, \\leanwit{FrcMathlib}{p20110}{X3} \\lean{FRC.Horizon.half\\_forced, FRC.Horizon.generator\\_skew, Rh.chart\\_generator\\_eigen}",
    "page": "20-rh/index.html#X3",
    "witness": {
     "py": {
@@ -72068,7 +72068,7 @@
     "p20098",
     "p20100"
    ],
-   "text": "The $\\half$ of the dilation generator: the shift that makes the count operator skew on the nonconstant modes is forced, $2c\\equiv1$, and the generator is $H=-\\im (N+2^{-1})$. In the continuum chart it takes the form $-i(x\\partial_x+\\half)$ [chart]. Rests on G3, G5; compared with A6. Prop. prop:xgenerator p20110, FrcCore{X3}, FrcMathlib{X3} FRC.Horizon.half_forced, FRC.Horizon.generator_skew, Rh.chart_generator_eigen"
+   "text": "The $\\half$ of the dilation generator: the shift that makes the count operator skew on the nonconstant modes is forced, $2c\\equiv1$, and the generator is $H=-\\im (N+2^{-1})$. In the continuum chart it takes the form $-i(x\\partial_x+\\half)$ [chart]. Prop. prop:xgenerator; rests on G3, G5; compared with A6 p20110, FrcCore{X3}, FrcMathlib{X3} FRC.Horizon.half_forced, FRC.Horizon.generator_skew, Rh.chart_generator_eigen"
   },
   {
    "paper": "21-grav",

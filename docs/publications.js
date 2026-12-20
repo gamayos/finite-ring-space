@@ -894,4 +894,4 @@ const PUBLICATIONS = [
   }
 ];
 
-const GENERATED = "19 December 2026";
+const GENERATED = "20 December 2026";
