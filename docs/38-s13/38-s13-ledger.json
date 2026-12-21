@@ -3,373 +3,405 @@
  "tree": "38-s13-20260801",
  "title": "Exact Quantum Dynamics on (13,233)",
  "doi": "https://doi.org/10.20944/preprints202608.0390.v1",
- "generated": "20 December 2026",
+ "generated": "21 December 2026",
  "blocks": [
   {
    "letter": "A",
-   "title": "The pair: the instance arithmetic",
+   "title": "The pair, the frame and the imports",
    "rows": [
     {
      "label": "A1",
-     "predicate": "The pair: $\\p=13$, $\\kap=3$, $\\Om=233$, $\\dS=58$; $\\gen=2$, $\\im=5=-\\gen^{\\kap}$.",
-     "tag": "T",
-     "source": "\\S\\ref{sec:pair}\\newline \\pywit{s13}{p38001}{A1}, \\leanwit{FrcCore}{p38001}{A1} \\lean{FRC.Pair.pair\\_frame, FRC.Pair.pair\\_register}",
+     "predicate": "The pair's values: $\\p=13$, $\\kap=3$, $\\Om=233$, $\\dS=58$; $\\gen=2$ and $\\im=5=-\\gen^{\\kap}$; the tower instance $\\gen=3\\cdot5$; the channel gcds $2$ and $4$ with $N(\\im)=-1$; the factorisation $D=D_{\\im}D_{3}$ of the Schr\\\"odinger step; the fold sends $5$ and $8$ to $8$ and $5$.",
+     "tag": "N",
+     "source": "Sec.~\\ref{sec:pair}\\newline \\pywit{s13}{p38001}{A1}",
      "key": "p38001",
      "name": "laboratory_pair"
     },
     {
      "label": "A2",
-     "predicate": "The tower identity: $C_{12}=C_{4}\\times C_{3}$, $\\gen=3\\cdot5=2$; unit exponents exactly at $\\kap=3$; general form $4a-\\kap b\\equiv1\\pmod{4\\kap}$, solvable for every odd $\\kap$ (Theorem~\\ref{th:channel} inside the Subject).",
+     "predicate": "The tower identity: one chronon is $a$ rungs and $b$ quarter turns exactly when $4a-\\kap b\\equiv1\\pmod{4\\kap}$; solvable for every odd $\\kap$, with $(a,b)=(1,1)$ exactly at $\\kap=3$.",
      "tag": "T",
-     "source": "\\S\\ref{sec:pair}\\newline \\pywit{s13}{p38002}{A2}, \\leanwit{FrcCore}{p38002}{A2} \\lean{FRC.Pair.tower\\_solvable, FRC.Subject.spinor, FRC.Subject.two\\_part, FRC.Pair.pair\\_register}",
+     "source": "Prop.~\\ref{th:tower}\\newline \\pywit{s13}{p38002}{A2}, \\leanwit{FrcCore}{p38002}{A2} \\lean{FRC.Pair.tower\\_solvable, FRC.Pair.tower\\_unit}",
      "key": "p38002",
      "name": "tower_identity"
     },
     {
      "label": "A3",
-     "predicate": "The channel at the instance: $\\gcd(12,14)=2$, $\\gcd(12,28)=4$; $N(\\im)=-1$ (Theorem~\\ref{th:channel}).",
+     "predicate": "The mass--energy channel: for every $\\p=4\\kap+1$, $C_{\\p-1}\\cap C_{\\p+1}=\\{\\pm1\\}$ and $C_{\\p-1}\\cap C_{2(\\p+1)}=Q_{4}$, with $N(\\im)=-1$.",
      "tag": "T",
-     "source": "Theorem~\\ref{th:channel}\\newline \\pywit{s13}{p38003}{A3}, \\leanwit{FrcCore}{p38003}{A3} \\lean{FRC.Subject.channel, FRC.Pair.channel\\_instance}",
+     "source": "Thm.~\\ref{th:channel}\\newline \\pywit{s13}{p38003}{A3}, \\leanwit{FrcCore}{p38003}{A3} \\lean{FRC.Subject.channel}",
      "key": "p38003",
-     "name": "channel_instance"
+     "name": "mass_energy_channel"
     },
     {
      "label": "A4",
-     "predicate": "The Carrier quarter roots, arithmetic: $78^{58}=89=h$, $h^{2}=-1$, $\\hbar=144$, $\\hbar h=1$, $\\hbar+h=\\Om$; octant $\\zeta_{8}=97$, $\\zeta_{8}^{2}=h$; $233=13^{2}+8^{2}$ with $h=13/8$, $\\hbar=8/13$ on $\\F_{233}$.",
-     "tag": "T",
-     "source": "Theorem~\\ref{th:flip}\\newline \\pywit{s13}{p38004}{A4}, \\leanwit{FrcCore}{p38004}{A4} \\lean{FRC.Subject.channel\\_233, FRC.Pair.carrier\\_frame, FRC.Pair.carrier\\_roots}",
+     "predicate": "The Carrier quarter roots at $\\Om=233$ under the host's generator $78$: $78^{58}=89=h$, $\\hbar=144=-h$, $\\hbar h=1$; the octant $\\zeta_{8}=97$ with $\\zeta_{8}^{2}=h$; $89^{58}=144^{58}=-1$.",
+     "tag": "N",
+     "source": "Sec.~\\ref{sec:pair}\\newline \\pywit{s13}{p38004}{A4}",
      "key": "p38004",
      "name": "carrier_quarter_roots"
     },
     {
      "label": "A5",
-     "predicate": "The unit association: a physical quantity is a Subject count read in a Carrier unit, imported from its paper of origin (10:D5).",
+     "predicate": "The unit association: a physical quantity is a Subject count read in a Carrier unit, imported from its paper of origin.",
      "tag": "I",
-     "source": "\\citep{dimensions}; \\href{https://finitering.space/10-dimensions/index.html#D5}{10:D5}",
+     "source": "\\citep{dimensions}",
      "key": "p10021",
      "name": null
     },
     {
      "label": "A6",
-     "predicate": "The FRC algebra half \\cite{algebra}: $\\tfrac12=7$, $-\\tfrac12=6$; the seam between rows $6$ and $7$.",
+     "predicate": "The half: $2^{-1}=2\\kap+1$ on every shell $\\p=4\\kap+1$, and the antipode of the additive cycle lies between $2\\kap$ and $2\\kap+1$.",
      "tag": "T",
-     "source": "\\S\\ref{sec:pair}\\newline \\pywit{s13}{p38006}{A6}, \\leanwit{FrcCore}{p38006}{A6} \\lean{FRC.Shell.Prime.two\\_mul\\_chart\\_half, FRC.Pair.half\\_instance}",
+     "source": "Sec.~\\ref{sec:pair}\\newline \\pywit{s13}{p38006}{A6}, \\leanwit{FrcCore}{p38006}{A6} \\lean{FRC.Shell.Prime.two\\_mul\\_chart\\_half}",
      "key": "p38006",
      "name": "frc_algebra_half"
     },
     {
      "label": "A7",
-     "predicate": "The frame counts: $2184=156\\times14=14\\times13\\times12$; the norm-one sphere is $\\SL_{2}$ (its quaternion determinant), the spin cover of $\\mathrm{PSL}_{2}$ ($1092$); $\\SL_{2}$ obstructs at $-1$ (Theorem~\\ref{th:hopf}). The elements counted are the frame moves of the Subject's chart, not registrations of the Carrier (00:C22).",
+     "predicate": "The Hopf section: $G=BT$ in $\\PGL_{2}(\\F_\\p)$ with $\\p(\\p-1)$ fibres of $\\p+1$; the norm-one quaternion sphere is $\\SL_{2}$, the spin cover of $\\mathrm{PSL}_{2}$, on which the lifts of $B$ and $T$ share $-I$ and the affine group gives no section.",
      "tag": "T",
-     "source": "Theorem~\\ref{th:hopf}\\newline \\pywit{s13}{p38007}{A7}, \\leanwit{FrcCore}{p38007}{A7} \\lean{FRC.Shell.Frame.hopf\\_section, FRC.Shell.Frame.hopf\\_counts, FRC.Shell.Frame.sphere\\_det, FRC.Shell.Frame.quat\\_bijective, FRC.Shell.Frame.frame\\_counts}",
+     "source": "Thm.~\\ref{th:hopf}\\newline \\pywit{s13}{p38007}{A7}, \\leanwit{FrcCore}{p38007}{A7} \\lean{FRC.Shell.Prime.hopf\\_section, FRC.Shell.Prime.hopf\\_counts, FRC.Shell.Frame.sphere\\_det, FRC.Shell.Frame.quat\\_bijective}",
      "key": "p38007",
      "name": "frame_counts"
     },
     {
      "label": "A8",
-     "predicate": "The resolvable spectrum (Proposition~\\ref{th:window}): symmetric heights, window $|\\hat k|\\le\\kap\\Leftrightarrow4|\\hat k|<\\p$, energy the magnitude with the sign as orientation, pairwise-exact conservation below capacity; instance window $\\{0,\\pm1,\\pm2,\\pm3\\}$.",
+     "predicate": "The capacity clause and the spectrum: symmetric heights, the heights $|\\hat k|\\le\\kap\\Leftrightarrow4|\\hat k|<\\p$ that the drawing resolves, the energy registered through the magnitude when $\\hat k^{2}<\\p$, with the sign as orientation; the sum of two such heights does not wrap, and its one ambiguity is the antipode $2\\kap\\equiv-2\\kap$, the one nonzero class that is its own negative.",
      "tag": "T",
-     "source": "Proposition~\\ref{th:window}\\newline \\pywit{s13}{p38008}{A8}, \\leanwit{FrcCore}{p38008}{A8} \\lean{FRC.Pair.window, FRC.Pair.window\\_sum, FRC.Pair.window\\_instance}",
+     "source": "Prop.~\\ref{th:window}\\newline \\pywit{s13}{p38008}{A8}, \\leanwit{FrcCore}{p38008}{A8}; rests on A5, A16 \\lean{FRC.Pair.window, FRC.Pair.window\\_sum}",
      "key": "p38008",
      "name": "resolvable_spectrum"
     },
     {
      "label": "A9",
-     "predicate": "The two fibrations and the frame triple (Theorem~\\ref{th:holography}): $G\\cong\\Prj^{1}\\times\\F_\\p\\times C_{\\p-1}$ for every odd $\\p$ of the totality, $14\\times13\\times12$; non-split fibres $C_{\\p+1}$ over $\\p(\\p-1)=156$ with the cone-chart section, split fibres $C_{\\p-1}$ over $\\p(\\p+1)=182$ without; the unit $\\im$ is split at every $\\p=4\\kap+1$.",
+     "predicate": "The two fibrations and the frame triple: $G\\cong\\Prj^{1}\\times\\F_\\p\\times C_{\\p-1}$ for every odd $\\p$; non-split fibres $C_{\\p+1}$ over $\\p(\\p-1)$ points with the affine section, split fibres $C_{\\p-1}$ over $\\p(\\p+1)$ points, of which $B$ contains $\\p$ whole and meets no other, so no section lies in $B$.",
      "tag": "T",
-     "source": "Theorem~\\ref{th:holography}\\newline \\pywit{s13}{p38050}{A9}, \\leanwit{FrcCore}{p38050}{A9} \\lean{FRC.Shell.Prime.frame\\_triple, FRC.Shell.Prime.hopf\\_section, FRC.Shell.Prime.hopf\\_counts, FRC.Shell.Frame.unit\\_split, FRC.Grav.sphere\\_area\\_rung, FRC.Grav.conic\\_count, FRC.Shell.Frame.frame\\_counts}",
+     "source": "Thm.~\\ref{th:holography}\\newline \\pywit{s13}{p38050}{A9}, \\leanwit{FrcCore}{p38050}{A9} \\lean{FRC.Shell.Prime.frame\\_triple, FRC.Shell.Prime.hopf\\_section, FRC.Shell.Prime.hopf\\_counts, FRC.Shell.Frame.unit\\_split, FRC.Grav.sphere\\_area\\_rung, FRC.Grav.conic\\_count}",
      "key": "p38050",
      "name": "frame_triple"
     },
     {
      "label": "A10",
-     "predicate": "The drawing chart: the radial ladder $R\\sin(2a\\pi/13)$, the chart angle unit $\\pi/232$ on $C_{464}$, the Hopf leaves; incidence, ordering, winding, anchoring and flow exact, the connecting curves the declared chart, each constant [approx].",
+     "predicate": "The drawing chart: the radial ladder $R\\sin(2a\\pi/13)$, the angle unit $\\pi/232$ on $C_{464}$, the projection of $S^{3}$ and the Hopf leaves. Incidence, order, winding, anchoring and the flow are exact and the same in the three representations; the connecting curves are declared [approx].",
      "tag": "D",
-     "source": "\\S\\ref{sec:lab}",
+     "source": "App.~\\ref{app:lab}",
      "key": "p38039",
      "name": null
     },
     {
      "label": "A11",
-     "predicate": "The naming $\\{\\hbar,h\\}$ and the constant loci of Fig.~\\ref{fig:rings}: the unit association (A5) at the instance, with the registration orientation $\\iota:\\im\\mapsto\\hbar$ (Proposition~\\ref{th:register}). Falsifier: A5's, an embedded observer registering an absolute unit value.",
+     "predicate": "The naming of $\\{\\hbar,h\\}$ and the constant loci of Fig.~\\ref{fig:rings}: the unit association at $(13,233)$, with the orientation $\\iota:\\im\\mapsto\\hbar$. Falsifier: an embedded observer registering an absolute unit value.",
      "tag": "D",
-     "source": "Fig.~\\ref{fig:rings}; rests on A5",
+     "source": "Sec.~\\ref{sec:pair}; rests on A5",
      "key": "p38005",
+     "name": null
+    },
+    {
+     "label": "A12",
+     "predicate": "The quarter roots: on a prime field $\\F_\\ell$, $\\ell\\equiv1\\pmod4$, the element $\\rho=\\gen_\\ell^{(\\ell-1)/4}$ has order $4$, and the square roots of $-1$ are $\\{\\rho,\\rho^{-1}\\}$ with $\\rho+\\rho^{-1}=0$.",
+     "tag": "T",
+     "source": "Thm.~\\ref{th:flip}\\newline \\pywit{s13}{p38056}{A12}, \\leanwit{FrcCore}{p38056}{A12} \\lean{FRC.Pair.quarter\\_roots}",
+     "key": "p38056",
+     "name": "quarter_roots"
+    },
+    {
+     "label": "A13",
+     "predicate": "The spinor dichotomy: for $\\dS\\equiv2\\pmod4$, $\\kap$ odd $\\Leftrightarrow$ $C_{\\p-1}\\cong C_4\\times C_\\kap$ $\\Leftrightarrow$ $v_2(\\p-1)=2$ $\\Leftrightarrow$ the $2$-part of $C_{2(\\p-1)}$ is $C_8$, that of $C_{\\Om-1}$ $\\Leftrightarrow$ the fold congruence is solvable.",
+     "tag": "T",
+     "source": "Thm.~\\ref{th:dichotomy}\\newline \\pywit{s13}{p38057}{A13}, \\leanwit{FrcCore}{p38057}{A13} \\lean{FRC.Pair.spinor\\_dichotomy}",
+     "key": "p38057",
+     "name": "spinor_dichotomy"
+    },
+    {
+     "label": "A14",
+     "predicate": "Time is the drive: a chronon is one drive step, and a registered duration is the count of its chronons.",
+     "tag": "I",
+     "source": "\\citep{spacetime}",
+     "key": "p00042",
+     "name": null
+    },
+    {
+     "label": "A15",
+     "predicate": "Distance is decoherence: the registered separation of two cells is the class of their displacement.",
+     "tag": "I",
+     "source": "\\citep{spacetime}",
+     "key": "p07060",
+     "name": null
+    },
+    {
+     "label": "A16",
+     "predicate": "The Subject's window: a count $n$ that the Subject registers coherently has $n^{2}<\\p$.",
+     "tag": "I",
+     "source": "\\citep{dimensions,spacetime}",
+     "key": "p10005",
      "name": null
     }
    ]
   },
   {
    "letter": "B",
-   "title": "The sky: the drawn observable",
+   "title": "The sky",
    "rows": [
     {
      "label": "B1",
-     "predicate": "The node field: $72=3\\times2\\times12$; retarded labels, one chronon of lookback per row.",
-     "tag": "T",
-     "source": "\\S\\ref{sec:sky}\\newline \\pywit{s13}{p38009}{B1}, \\leanwit{FrcCore}{p38009}{B1} \\lean{FRC.Pair.node\\_field}",
+     "predicate": "The node field: $72=3\\times2\\times12$ nodes; the retarded label $3^{a}c\\,\\gen^{\\chron-k}$ of shell $a$ at row $k$ and cell $c=e\\,k$, with $\\chron-k$ modulo $\\p-1$, one chronon of lookback per row; the echo node of the same cell, at row $13-k$ on route $-e$, shows $3^{a}c\\,\\gen^{\\chron+k-1}$ on shell $a$; at $\\gen=2$ the images $q(1),q(2),q(3)$ of the rows $1,2,3$ of route $+1$ satisfy $q(1)=q(2)=-q(3)$ at every chronon.",
+     "tag": "N",
+     "source": "Sec.~\\ref{sec:sky}\\newline \\pywit{s13}{p38009}{B1}",
      "key": "p38009",
      "name": "node_field"
     },
     {
      "label": "B2",
-     "predicate": "The radial ladder: shells at $R\\sin(2a\\pi/13)$ [chart]; capacity $4a<\\p\\Leftrightarrow a\\le\\kap$.",
+     "predicate": "The radial ladder: the capacity clause $4a<\\p\\Leftrightarrow a\\le\\kap$ gives exactly $\\kap$ drawn shells; the drawn radius is the chart of A10.",
      "tag": "T",
-     "source": "\\S\\ref{sec:sky}\\newline \\pywit{s13}{p38010}{B2}, \\leanwit{FrcCore}{p38010}{B2}, \\leanwit{FrcMathlib}{p38010}{B2}; rests on A10 \\lean{FRC.Pair.window, FRC.Pair.window\\_instance, S13.ladder\\_monotone}",
+     "source": "Sec.~\\ref{sec:sky}\\newline \\pywit{s13}{p38010}{B2}, \\leanwit{FrcCore}{p38010}{B2}, \\leanwit{FrcMathlib}{p38010}{B2}; rests on A10 \\lean{FRC.Pair.window, S13.ladder\\_monotone}",
      "key": "p38010",
      "name": "radial_ladder"
     },
     {
      "label": "B3",
-     "predicate": "The mounting: $\\times3=\\gen^{4}$, $120^{\\circ}=8$ steps, quarter-blind.",
-     "tag": "T",
-     "source": "\\S\\ref{sec:sky}\\newline \\pywit{s13}{p38011}{B3}, \\leanwit{FrcCore}{p38011}{B3} \\lean{FRC.Pair.mounting}",
+     "predicate": "The mounting: shells one rung $3=\\gen^{4}$ apart, $120^{\\circ}=8$ steps of $C_{24}$, blind to the quarter; $24$ nodes and $48$ slots per shell, the slots and the $12$ null events in bijection with the affine group.",
+     "tag": "N",
+     "source": "Sec.~\\ref{sec:sky}\\newline \\pywit{s13}{p38011}{B3}",
      "key": "p38011",
      "name": "mounting_steps"
     },
     {
      "label": "B4",
-     "predicate": "The sky chronon: $\\chron\\bmod24$, the fibre product of $C_{12}$ and $C_{8}$ over $C_{4}$; antipodal at $+12$, closed at $+24$.",
-     "tag": "T",
-     "source": "\\S\\ref{sec:sky}\\newline \\pywit{s13}{p38012}{B4}, \\leanwit{FrcCore}{p38012}{B4} \\lean{FRC.Pair.sky\\_chronon, FRC.Cycle.cyc\\_add\\_n}",
+     "predicate": "The sky chronon: $\\chron\\bmod24$, the fibre product of $C_{12}$ and $C_{8}$ over $C_{4}$; the sky coordinate returns after $24$ chronons, and after $12$ the drawn sky is turned by $\\pi$ about the polar axis [chart].",
+     "tag": "N",
+     "source": "Sec.~\\ref{sec:sky}\\newline \\pywit{s13}{p38012}{B4}",
      "key": "p38012",
      "name": "sky_chronon"
     },
     {
      "label": "B5",
-     "predicate": "The recurrence data: $696=\\dS\\cdot12$, spinor $1392$ [proxy-chart]; the pair registers only the monotone dephasing.",
-     "tag": "T",
-     "source": "Theorem~\\ref{th:precession}\\newline \\pywit{s13}{p38013}{B5}, \\leanwit{FrcCore}{p38013}{B5} \\lean{FRC.Pair.joint\\_cycle, FRC.Pair.recurrence}",
+     "predicate": "The recurrence data at $(13,233)$: the fraction $3/58$ per revolution, the joint cycle $696=\\mathrm{lcm}(12,232)$ with midpoint $348$, and the spinor recurrence $1392$ of the host's counter.",
+     "tag": "N",
+     "source": "Thm.~\\ref{th:precession}\\newline \\pywit{s13}{p38013}{B5}",
      "key": "p38013",
      "name": "recurrence_data"
     },
     {
      "label": "B6",
-     "predicate": "The Hopf representation: node-on-fiber exact; foliation depth $=$ rung ladder; the drawn leaves are the continuum foliation by the unit $\\im$, the chart face of the count of A9, distinguishing neither fibration [chart].",
+     "predicate": "The unit $\\im$ is split on every $\\p=4\\kap+1$. In $\\SL_{2}$ the circle $x^{2}+y^{2}=1$ is a torus of $\\p-1$ points and the norm-one cycle has $\\p+1$; their images in $\\PGL_{2}$ have $(\\p-1)/2$ and $(\\p+1)/2$ elements, and the fibres are the full tori $C_{\\p-1}$ and $C_{\\p+1}$ of $\\PGL_{2}$. The drawn continuum leaves distinguish neither.",
      "tag": "T",
-     "source": "\\S\\ref{sec:lab}\\newline \\pywit{s13}{p38014}{B6}, \\leanwit{FrcCore}{p38014}{B6}; rests on A10 \\lean{FRC.Shell.Frame.unit\\_split, FRC.Grav.conic\\_count}",
+     "source": "Sec.~\\ref{sec:sky}\\newline \\pywit{s13}{p38014}{B6}, \\leanwit{FrcCore}{p38014}{B6}; rests on A10 \\lean{FRC.Shell.Frame.unit\\_split, FRC.Grav.conic\\_count}",
      "key": "p38014",
      "name": "hopf_representation"
     },
     {
      "label": "B7",
-     "predicate": "The frame leak: halved tick $\\pi/232$; $\\pi/2$ at the quarter station; continuous wrap on $C_{464}$ (Theorems~\\ref{th:flip}, \\ref{th:precession}).",
-     "tag": "T",
-     "source": "\\S\\ref{sec:sky}\\newline \\pywit{s13}{p38015}{B7}, \\leanwit{FrcCore}{p38015}{B7} \\lean{FRC.Pair.joint\\_cycle, FRC.Pair.tick\\_half, FRC.Pair.frame\\_leak}",
+     "predicate": "The drift on the sky at $(13,233)$: the quarter station at the host's count $58$; drawn, the halved step $\\pi/232$, the frame turned by $\\pi/2$ at the station, and no jump at the wrap on $C_{464}$ [chart].",
+     "tag": "N",
+     "source": "Sec.~\\ref{sec:sky}\\newline \\pywit{s13}{p38015}{B7}; rests on A10",
      "key": "p38015",
      "name": "frame_leak"
+    },
+    {
+     "label": "B8",
+     "predicate": "The conjugate frame on the sky: on every Subject the conjugation, the change to the drive $\\gen^{-1}$ with the nodes held fixed, changes the image of the label at lookback $k$ by $(-1)^{\\chron-k}$. It changes the ratio of the images of the rows $k$ and $1$ by $(-1)^{k-1}$. In the echo pairing the conjugate frame carries at a node of the outer shell $\\gen^{1-2\\chron}$ times the label that the frame $\\gen$ carries at its echo node, the node of the same cell on the opposite route at lookback $\\p-k$. On the images the factor $(\\gen^{\\kap})^{1-2\\chron}$ is one quarter-turn, the same at every node and on every shell, so the equalities and ratios between the images at one chronon correspond across the two frames. The pairing takes the window $k^{2}<\\p$ outside it.",
+     "tag": "T",
+     "source": "Prop.~\\ref{th:conjugation}\\newline \\pywit{s13}{p38059}{B8}, \\leanwit{FrcCore}{p38059}{B8} \\lean{FRC.Pair.echo\\_cell, FRC.Pair.echo\\_label, FRC.Pair.conjugate\\_label\\_retarded, FRC.Pair.conjugate\\_echo, FRC.Pair.quarter\\_factor, FRC.Pair.window\\_partner, FRC.Pair.conjugate\\_orientation, FRC.Pair.conjugate\\_orientation\\_sign, FRC.Pair.past\\_cone\\_ratio\\_orientation, FRC.Pair.fold\\_class\\_rung\\_free, FRC.Pair.spinor\\_half}",
+     "key": "p38059",
+     "name": "conjugation_on_sky"
     }
    ]
   },
   {
    "letter": "C",
-   "title": "The flow",
+   "title": "The retarded flow, the drift and the gravitational face",
    "rows": [
     {
      "label": "C1",
-     "predicate": "One retarded flow law: $\\varphi(k)=-(b_{C}-k)\\pi/116$; the Subject draws the gauge-free curl (Theorem~\\ref{th:precession}).",
+     "predicate": "One retarded flow: on a hosted pair the row of lookback $k$ is turned by $-(b-k)$ steps of the angle unit, $b$ the host's count; the part independent of $b$ is static and closes with the joint cycle.",
      "tag": "T",
-     "source": "\\S\\ref{sec:flow}\\newline \\pywit{s13}{p38016}{C1}, \\leanwit{FrcCore}{p38016}{C1} \\lean{FRC.Pair.tick\\_home, FRC.Pair.flow\\_stations}",
+     "source": "Prop.~\\ref{th:flow}\\newline \\pywit{s13}{p38016}{C1}, \\leanwit{FrcCore}{p38016}{C1} \\lean{FRC.Pair.retarded\\_flow, FRC.Pair.tick\\_home}",
      "key": "p38016",
      "name": "retarded_flow"
     },
     {
-     "label": "C2",
-     "predicate": "One retarded flow across the three representations (its Dirac reading with D10, D11); the toggle switches fibers only.",
-     "tag": "T",
-     "source": "\\S\\ref{sec:flow}\\newline \\pywit{s13}{p38017}{C2}; rests on C1",
-     "key": "p38017",
+     "label": "C3",
+     "predicate": "The origin is the Subject's own locus, and the flow leaves it fixed.",
+     "tag": "D",
+     "source": "Sec.~\\ref{sec:flow}",
+     "key": "p38018",
      "name": null
     },
     {
-     "label": "C3",
-     "predicate": "Ownership: the origin never dressed; rays anchor at the Observer at every clock state.",
-     "tag": "T",
-     "source": "\\S\\ref{sec:flow}\\newline \\pywit{s13}{p38018}{C3}, \\leanwit{FrcCore}{p38018}{C3} \\lean{FRC.Pair.ownership}",
-     "key": "p38018",
-     "name": "ray_ownership"
-    },
-    {
      "label": "C4",
-     "predicate": "The half-turn exact: odd chart, point reflection; the rim kiss (Theorem~\\ref{th:channel}).",
+     "predicate": "The half-turn of the spinor clock: $\\eta^{\\p-1}=\\gen^{(\\p-1)/2}=-1$ on every shell.",
      "tag": "T",
-     "source": "\\S\\ref{sec:flow}\\newline \\pywit{s13}{p38019}{C4}, \\leanwit{FrcCore}{p38019}{C4} \\lean{FRC.Pair.half\\_turn, FRC.Pair.half\\_turn\\_instance}",
+     "source": "Sec.~\\ref{sec:flow}\\newline \\pywit{s13}{p38019}{C4}, \\leanwit{FrcCore}{p38019}{C4} \\lean{FRC.Pair.spinor\\_half, FRC.Pair.half\\_turn}",
      "key": "p38019",
      "name": "half_turn_exact"
     },
     {
      "label": "C5",
-     "predicate": "The $C_{4}$ stations: parity image at $b_{C}=116+k$, home at $b_{C}=k$, gauge-free.",
-     "tag": "T",
-     "source": "\\S\\ref{sec:flow}\\newline \\pywit{s13}{p38020}{C5}, \\leanwit{FrcCore}{p38020}{C5} \\lean{FRC.Pair.tick\\_half, FRC.Pair.flow\\_stations}",
+     "predicate": "The stations of $C_{4}$ at $(13,233)$: the parity image at the host's count $116+k$, home at $k$.",
+     "tag": "N",
+     "source": "Sec.~\\ref{sec:flow}\\newline \\pywit{s13}{p38020}{C5}",
      "key": "p38020",
      "name": "c4_stations"
     },
     {
-     "label": "C6",
-     "predicate": "The dilation instance $3/58$; the $(53,13)$ kill test (Theorems~\\ref{th:precession}, \\ref{th:channel}).",
-     "tag": "T",
-     "source": "Theorem~\\ref{th:precession}\\newline \\pywit{s13}{p38021}{C6}, \\leanwit{FrcCore}{p38021}{C6} \\lean{FRC.Pair.kill\\_test}",
-     "key": "p38021",
-     "name": "dilation_instance"
-    },
-    {
      "label": "C7",
-     "predicate": "The two faces of the leak: angular $\\kap/\\dS$ (the curl), temporal $\\kap/(2\\dS)$ (the ring, on $C_{464}$); ratio exactly $2$, the double cover.",
+     "predicate": "The two faces of the drift: angular $\\kap/\\dS$ per revolution, temporal $\\kap/(2\\dS)$ on the cover $C_{2(\\Om-1)}$; their ratio is exactly $2$, the double cover.",
      "tag": "T",
-     "source": "Statement~\\ref{th:floors}\\newline \\pywit{s13}{p38022}{C7}, \\leanwit{FrcCore}{p38022}{C7}, \\leanwit{FrcMathlib}{p38022}{C7} \\lean{FRC.Grav.two\\_face\\_count, FRC.Pair.leak\\_rate, FRC.Pair.two\\_faces, S13.registration\\_dictionary}",
+     "source": "Sec.~\\ref{sec:flow}\\newline \\pywit{s13}{p38022}{C7}, \\leanwit{FrcCore}{p38022}{C7}, \\leanwit{FrcMathlib}{p38022}{C7} \\lean{FRC.Grav.two\\_face\\_count, FRC.Pair.leak\\_rate, S13.registration\\_dictionary}",
      "key": "p38022",
      "name": "two_faces_leak"
     },
     {
      "label": "C8",
-     "predicate": "The face-ratio identity, orbit-free (both sides' scales cancel): the pair's two faces (C7) have ratio exactly $2$; read in the comparison chart of the laboratory dictionary (C12), the parametrised isotropic metric [approx: continuum chart], the identity forces $2\\gamma-\\beta=1$, a combination measured to $10^{-4}$ (Cassini, lunar laser ranging) and so discriminating no metric the data have not already selected; Brans--Dicke's $2\\gamma-\\beta-1=-2/(2+\\omega)$ is the same fact read in one family.",
+     "predicate": "The face-ratio identity: the pair's face ratio $2$ equals the metric's $(2/3)(2+2\\gamma-\\beta)$ exactly when $2\\gamma-\\beta=1$, with deviation $(2/3)(2\\gamma-\\beta-1)$; Brans--Dicke ($\\omega\\neq-2$) gives $-2/(2+\\omega)$.",
      "tag": "T",
-     "source": "Statement~\\ref{th:floors}\\newline \\pywit{s13}{p38023}{C8}, \\leanwit{FrcMathlib}{p38023}{C8}; rests on C7, C12 \\lean{S13.ppn\\_faces}",
+     "source": "Prop.~\\ref{th:faceratio}\\newline \\pywit{s13}{p38023}{C8}, \\leanwit{FrcMathlib}{p38023}{C8}; rests on C7 \\lean{S13.ppn\\_faces}",
      "key": "p38023",
      "name": "face_ratio_identity"
     },
     {
      "label": "C10",
-     "predicate": "The per-chronon leak rate: $(\\kap/\\dS)/(\\p-1)=1/(4\\dS)=1/(\\Om-1)$ exactly, $\\kap$-free --- one chart tick per chronon (the temporal face on the cover $1/(2(\\Om-1))$); at the instance $(3/58)/12=1/232$, at $(5,233)$ $(1/58)/4=1/232$. The per-revolution fraction $\\kap/\\dS$ (C7) is this rate times the shell period $\\p-1$.",
+     "predicate": "The drift on a hosted pair: with the host's counter stepping once per chronon on the $\\Om-1$ nonzero states, the rate is $1/(4\\dS)$ per chronon, independent of $\\kap$, and one revolution of the shell spans the fraction $\\kap/\\dS$.",
      "tag": "T",
-     "source": "\\S\\ref{sec:reality}\\newline \\pywit{s13}{p38044}{C10}, \\leanwit{FrcCore}{p38044}{C10} \\lean{FRC.Pair.leak\\_rate, FRC.Pair.two\\_faces}",
+     "source": "Prop.~\\ref{th:drift}\\newline \\pywit{s13}{p38044}{C10}, \\leanwit{FrcCore}{p38044}{C10} \\lean{FRC.Pair.leak\\_rate}",
      "key": "p38044",
      "name": "drift_rate"
     },
     {
      "label": "C11",
-     "predicate": "The floor reading: the leak completes one cycle per drive period $\\Om-1$ chronons $=2\\pi/H_{0}$ (the dictionary of 21-gravity), so its cyclic rate is $H_{0}/2\\pi$ and its acceleration face $cH_{0}/2\\pi=a_{0}$, the synchronisation floor (32-dark B3, master L1; at the instance $a_{0}=c/(\\Om-1)$, 37-sim) [chart]. The pair's gravitational face is the registration floor, $\\kap$-free, hosted at every scale; the apsidal reading (C7, Reading~\\ref{rd:apse}) is the same leak on one shell's cycle. Falsifier: L1's, a measured floor off $cH_{0}/2\\pi$.",
-     "tag": "T",
-     "source": "\\S\\ref{sec:reality}\\newline \\pywit{s13}{p38045}{C11}; rests on 32:B3, C10, 00:L1",
-     "key": "p38045",
+     "predicate": "The acceleration floor $a_{0}=cH_{0}/2\\pi$, imported from its paper of origin.",
+     "tag": "I",
+     "source": "\\citep{gravity}",
+     "key": "p21052",
      "name": null
     },
     {
      "label": "C12",
-     "predicate": "The laboratory dictionary: on a hosted pair $p_{\\mathrm{sl}}=3(\\dS/\\kap)\\,r_{g}$ (Statement~\\ref{th:floors}) is one relation, homogeneous of degree $0$, between two chart lengths, fixing their ratio $3\\dS/\\kap$ ($58$ at the instance, $174$ at $(5,233)$) and consuming no chart datum: a definition of the chart's $r_{g}$ per $(\\kap,\\dS)$, host-decided, under which $3\\,r_{g}/p_{\\mathrm{sl}}=\\kap/\\dS$ is C7's identity; no hosted pair confirms or refutes it.",
+     "predicate": "The laboratory dictionary: on a hosted pair $p_{\\mathrm{sl}}=3(\\dS/\\kap)\\,r_{g}$, one relation of degree $0$ between two chart lengths, fixing their ratio $3\\dS/\\kap$; no hosted pair confirms or refutes it.",
      "tag": "D",
-     "source": "Statement~\\ref{th:floors}\\newline \\pywit{s13}{p38052}{C12}",
+     "source": "Def.~\\ref{th:dictionary}\\newline \\pywit{s13}{p38052}{C12}",
      "key": "p38052",
      "name": null
     },
     {
      "label": "C13",
-     "predicate": "The apsidal bound: a nested Subject registers $\\kap/\\dS=(\\p-1)/(\\Om-1)<1/(\\sqrt\\Om+1)$, the nesting condition $\\p^{2}<\\Om$ itself; on the physical Carrier no Subject registers an observed precession (Mercury's $8.0\\times10^{-8}$ per revolution sits $54$ orders above the bound $10^{-61}$ [approx]), and the pair reads per orbit of period $T$ the floor $TH_{0}/2\\pi$ (C10, C11; \\S\\ref{sec:reality}).",
+     "predicate": "The apsidal bound: an embedded Subject has $(\\Om-\\p)^{2}>\\Om(\\p-1)^{2}$, read against the reals as $\\kap/\\dS<1/(\\sqrt\\Om+1)$, equivalent to the nesting condition $\\p^{2}<\\Om$.",
      "tag": "T",
-     "source": "\\S\\ref{sec:reality}\\newline \\pywit{s13}{p38053}{C13}, \\leanwit{FrcCore}{p38053}{C13}; rests on C10, C11 \\lean{FRC.Drift.nesting\\_bound, FRC.Pair.leak\\_rate}",
+     "source": "Prop.~\\ref{th:apsidal}\\newline \\pywit{s13}{p38053}{C13}, \\leanwit{FrcCore}{p38053}{C13} \\lean{FRC.Drift.nesting\\_bound}",
      "key": "p38053",
      "name": "apsidal_bound"
     },
     {
      "label": "C14",
-     "predicate": "The joint cycle (Theorem~\\ref{th:precession}): for every $\\kap$-odd pair the chart count advances by $(\\p-1)/(\\Om-1)=\\kap/\\dS$ of its cycle per shell revolution; the joint cycle closes at $\\mathrm{lcm}(\\p-1,\\Om-1)$ at (home, home), and the exact midpoint is (home, $-1$).",
+     "predicate": "The joint cycle: for $\\kap$ odd and $\\dS$ even, one revolution passes the fraction $\\kap/\\dS$ of the host's counter; the pair returns after $\\mathrm{lcm}(\\p-1,\\Om-1)$, and at the midpoint the counter stands at $-1$; the pair space of $4\\kap\\dS$ states is one joint orbit exactly when $\\gcd(\\kap,\\dS)=1$.",
      "tag": "T",
-     "source": "Theorem~\\ref{th:precession}\\newline \\pywit{s13}{p38054}{C14}, \\leanwit{FrcCore}{p38054}{C14}; rests on A1 \\lean{FRC.Pair.joint\\_cycle, FRC.Pair.joint\\_cycle\\_frame, FRC.Pair.joint\\_return\\_iff, FRC.Pair.joint\\_return\\_eight, FRC.Pair.leak\\_rate, FRC.Pair.recurrence}",
+     "source": "Thm.~\\ref{th:precession}\\newline \\pywit{s13}{p38054}{C14}, \\leanwit{FrcCore}{p38054}{C14} \\lean{FRC.Pair.joint\\_cycle, FRC.Pair.joint\\_cycle\\_frame, FRC.Pair.joint\\_return\\_iff, FRC.Pair.joint\\_return\\_eight}",
      "key": "p38054",
      "name": "joint_cycle"
+    },
+    {
+     "label": "C15",
+     "predicate": "Mercury's apsidal fraction $8.0\\times10^{-8}$ per revolution lies $54$ orders above the bound $10^{-61.6}$ of the physical Carrier [chart]; Mercury's value [import].",
+     "tag": "N",
+     "source": "Sec.~\\ref{sec:face}; \\citep{will2014}\\newline \\pywit{s13}{p38058}{C15}",
+     "key": "p38058",
+     "name": "mercury_bound"
     }
    ]
   },
   {
    "letter": "D",
-   "title": "The light cone: the meridians and the covering",
+   "title": "The register and the light cone",
    "rows": [
     {
      "label": "D1",
-     "predicate": "The capacity stations: $4d<13$ selects $\\{1,2,3,10,11,12\\}$; the flow law threads every station at all $232$ clock states.",
-     "tag": "T",
-     "source": "\\S\\ref{sec:meridians}\\newline \\pywit{s13}{p38025}{D1}, \\leanwit{FrcCore}{p38025}{D1} \\lean{FRC.Pair.stations, FRC.Pair.window, FRC.Pair.flow\\_stations}",
+     "predicate": "The capacity stations at $\\p=13$: $4d<13$ selects $\\{1,2,3,10,11,12\\}$, and the flow law threads every station at all $232$ states.",
+     "tag": "N",
+     "source": "Sec.~\\ref{sec:meridians}\\newline \\pywit{s13}{p38025}{D1}",
      "key": "p38025",
      "name": "capacity_stations"
     },
     {
      "label": "D2",
-     "predicate": "The step law $\\tfrac{11\\pi}{12}+\\tfrac{\\pi}{13}+\\tfrac{\\pi}{232}$ and the leak $\\pi/156-\\pi/232$ on the space trace: exact rationals of the chart angle, the angle itself the declared chart unit (A10).",
-     "tag": "T",
-     "source": "\\S\\ref{sec:meridians}\\newline \\pywit{s13}{p38026}{D2}, \\leanwit{FrcCore}{p38026}{D2}; rests on B3, B7, A10 \\lean{FRC.Pair.step\\_law}",
+     "predicate": "The step law $\\tfrac{11\\pi}{12}+\\tfrac{\\pi}{13}+\\tfrac{\\pi}{232}$ and its shortfall $\\pi/156-\\pi/232$, exact rationals of the angle unit of A10.",
+     "tag": "N",
+     "source": "Sec.~\\ref{sec:meridians}\\newline \\pywit{s13}{p38026}{D2}",
      "key": "p38026",
      "name": "step_law_leak"
     },
     {
      "label": "D3",
-     "predicate": "The scale-tower circuit: the period at the FRC algebra half; the radius $R\\lvert\\sin(2a\\pi/13)\\rvert$ the declared drawing chart (A10, [approx]).",
+     "predicate": "The tower closes: $\\kap$ scale steps of four heights make $4\\kap=\\p-1$, one drive revolution, on every shell $\\p=4\\kap+1$.",
      "tag": "T",
-     "source": "\\S\\ref{sec:meridians}\\newline \\pywit{s13}{p38027}{D3}, \\leanwit{FrcCore}{p38027}{D3}; rests on A6, B2, A10 \\lean{FRC.Grav.calibration, FRC.Pair.tower\\_period}",
+     "source": "Sec.~\\ref{sec:meridians}\\newline \\pywit{s13}{p38027}{D3}, \\leanwit{FrcCore}{p38027}{D3} \\lean{FRC.Pair.tower\\_closes}",
      "key": "p38027",
      "name": "scale_tower_circuit"
     },
     {
      "label": "D5",
-     "predicate": "Four rays realise the four quarter classes (Theorem~\\ref{th:channel}), each a fiber geodesic to the quarter fold $a=13/4$.",
-     "tag": "T",
-     "source": "Theorem~\\ref{th:channel}\\newline \\pywit{s13}{p38029}{D5}, \\leanwit{FrcCore}{p38029}{D5} \\lean{FRC.Drift.channel\\_q4, FRC.Pair.quarter\\_classes}",
+     "predicate": "The four rays at the origin realise the four quarter classes, each drawn along a fibre to the quarter fold $a=13/4$.",
+     "tag": "N",
+     "source": "Sec.~\\ref{sec:meridians}\\newline \\pywit{s13}{p38029}{D5}",
      "key": "p38029",
      "name": "four_rays_four_classes"
     },
     {
      "label": "D6",
-     "predicate": "The momentum dual $M_{3}$ at winding $5$: stations, tent shells, $C_{26}$ fold; framed-rational passages $13/5$, $52/5$.",
-     "tag": "T",
-     "source": "\\S\\ref{sec:meridians}\\newline \\pywit{s13}{p38030}{D6}, \\leanwit{FrcCore}{p38030}{D6} \\lean{FRC.Pair.momentum\\_dual}",
+     "predicate": "The momentum dual $M_{3}$ at winding $5$: its stations, the fold of $C_{26}$, the passages $13/5$ and $52/5$.",
+     "tag": "N",
+     "source": "Sec.~\\ref{sec:meridians}\\newline \\pywit{s13}{p38030}{D6}",
      "key": "p38030",
      "name": "momentum_dual_winding"
     },
     {
      "label": "D7",
-     "predicate": "The covering: $144$ slots cover $72/72$; multiplicity $1$ odd $/$ $3$ even; $144=36+108$.",
-     "tag": "T",
-     "source": "Theorem~\\ref{th:covering}\\newline \\pywit{s13}{p38031}{D7}, \\leanwit{FrcCore}{p38031}{D7} \\lean{FRC.Pair.covering\\_instance, FRC.Pair.covering\\_parity}",
+     "predicate": "The covering at $\\p=13$: $144$ slots cover all $72$ nodes, once on odd rows and three times on even rows, $144=36+108$.",
+     "tag": "N",
+     "source": "Sec.~\\ref{sec:meridians}\\newline \\pywit{s13}{p38031}{D7}",
      "key": "p38031",
      "name": "slot_covering"
     },
     {
      "label": "D8",
-     "predicate": "The half-cell ramification: $t_{1/2}=13/(2m)$; $M_{0}$'s at the origin.",
-     "tag": "T",
-     "source": "\\S\\ref{sec:meridians}\\newline \\pywit{s13}{p38032}{D8}, \\leanwit{FrcCore}{p38032}{D8} \\lean{FRC.Pair.ramification}",
+     "predicate": "The half-cell ramification at $t_{1/2}=13/(2m)$; that of $M_{0}$ is the origin.",
+     "tag": "N",
+     "source": "Sec.~\\ref{sec:meridians}\\newline \\pywit{s13}{p38032}{D8}",
      "key": "p38032",
      "name": "half_cell_ramification"
     },
     {
      "label": "D9",
-     "predicate": "The horizon fold fusions: $5\\cdot39\\equiv-13\\ (104)$; eight ends, four points; $E\\leftrightarrow B$.",
-     "tag": "T",
-     "source": "\\S\\ref{sec:meridians}\\newline \\pywit{s13}{p38033}{D9}, \\leanwit{FrcCore}{p38033}{D9} \\lean{FRC.Pair.fusion}",
+     "predicate": "The horizon fold fusions: $5\\cdot39\\equiv-13\\pmod{104}$; eight ray ends fuse into four points.",
+     "tag": "N",
+     "source": "Sec.~\\ref{sec:meridians}\\newline \\pywit{s13}{p38033}{D9}",
      "key": "p38033",
      "name": "horizon_fold_fusions"
     },
     {
      "label": "D10",
-     "predicate": "The quadrature reading: $M_{0}/M_{3}$ the two quadratures of $F=E+iB$ \\cite{dirac}: a dictionary entry, consumed by C2.",
+     "predicate": "The quadrature pair: $M_{0}$ and $M_{3}$ are the two quadratures of one field $F=E+iB$.",
      "tag": "D",
-     "source": "\\S\\ref{sec:meridians}",
+     "source": "Sec.~\\ref{sec:meridians}",
      "key": "p38034",
      "name": null
     },
     {
      "label": "D11",
-     "predicate": "The Schr\\\"odinger correspondence at the instance: $i\\hbar\\,\\partial_t\\psi=\\hat H\\psi\\ \\rightleftharpoons\\ \\psi_{\\chron+1}=\\gen\\psi_{\\chron}=i(3\\psi_{\\chron})$ [chart], the chronon-indexed evolution with the drive as generator (8-dirac F3) and $\\hbar$ by the unit association (A5, the master's D7); $\\gen=\\im\\cdot3$ exact on $\\F_{13}$.",
-     "tag": "T",
-     "source": "\\S\\ref{sec:register}\\newline \\pywit{s13}{p38035}{D11}; rests on A1, A5, 8:F3",
-     "key": "p38035",
+     "predicate": "The free evolution is the drive: the drive pullback is unitary, with the characters as eigenvectors and the phase $\\gen^{-k}$ per chronon.",
+     "tag": "I",
+     "source": "\\citep{dirac}",
+     "key": "p08040",
      "name": null
     },
     {
      "label": "D12",
-     "predicate": "The covering parity theorem, closed at every shell (Theorem~\\ref{th:covering}, Lemma~\\ref{lem:parity}): $\\mu\\in\\{1,3\\}$ by the odd four-sum; decider the row parity and position by the eight-case table; completeness a corollary; the carrier the sheet parity: even rows $\\gen$-divisible (thrice), odd rows the half-cell obstruction of D8 (once).",
+     "predicate": "The covering parity theorem: every node has multiplicity $1$ or $3$, three exactly on even rows, at every shell; the odd sector's slot is direct on odd shells and echo on even ones.",
      "tag": "T",
-     "source": "Theorem~\\ref{th:covering}\\newline \\pywit{s13}{p38036}{D12}, \\leanwit{FrcCore}{p38036}{D12} \\lean{FRC.Pair.reflection\\_identity, FRC.Pair.parity\\_table, FRC.Pair.covering\\_parity, FRC.Pair.parity\\_instance, FRC.Pair.mult\\_eq\\_mu}",
+     "source": "Thm.~\\ref{th:covering}\\newline \\pywit{s13}{p38036}{D12}, \\leanwit{FrcCore}{p38036}{D12} \\lean{FRC.Pair.tent\\_row\\_even, FRC.Pair.tent\\_row\\_odd, FRC.Pair.tent\\_row\\_of\\_plus, FRC.Pair.tent\\_row\\_of\\_minus, FRC.Pair.crt\\_odd, FRC.Pair.four\\_products\\_one\\_odd, FRC.Pair.covering\\_parity}",
      "key": "p38036",
      "name": "covering_parity_theorem"
-    },
-    {
-     "label": "D13",
-     "predicate": "The family law: the one meridian law generalized (\\texttt{baseMW}; $M_{0}$, $M_{3}$ its windings $1$, $5$), the covering arithmetic fully certified; the drawn pair is the family's representative, a drawn ten-sibling layer retracted as washing the sky.",
-     "tag": "T",
-     "source": "\\S\\ref{sec:lab}\\newline \\pywit{s13}{p38037}{D13}, \\leanwit{FrcCore}{p38037}{D13} \\lean{FRC.Pair.covering\\_instance, FRC.Pair.momentum\\_dual}",
-     "key": "p38037",
-     "name": "family_law"
     }
    ]
   },
@@ -379,33 +411,17 @@
    "rows": [
     {
      "label": "X1",
-     "predicate": "\\textbf{The weakness of gravity} is the $1/\\dS$ suppression of the frame leak: one chart tick per chronon, $1/(4\\dS)$ of the cycle --- $1/232$ at the instance, of order $10^{-123}$ at physical capacity; the denominator that makes the world look continuous makes gravity look weak (C10, \\S\\ref{sec:reality}).",
+     "predicate": "\\textbf{The suppression of the drift}: the drift rate $1/(4\\dS)$ is $1/232$ at $(13,233)$ and of order $10^{-123}$ at the physical capacity [chart].",
      "tag": "T",
-     "source": "\\S\\ref{sec:reality}\\newline \\pywit{s13}{p38046}{X1}, \\leanwit{FrcCore}{p38046}{X1}; rests on C10 \\lean{FRC.Pair.leak\\_rate, FRC.Pair.two\\_faces}",
+     "source": "Sec.~\\ref{sec:discussion}\\newline \\pywit{s13}{p38046}{X1}, \\leanwit{FrcCore}{p38046}{X1}; rests on C10 \\lean{FRC.Pair.leak\\_rate}",
      "key": "p38046",
      "name": "weakness_of_gravity"
     },
     {
-     "label": "X2",
-     "predicate": "\\textbf{The continuum is the large-capacity look}: what changes with capacity is resolution, not structure; the instance stands to the physical pair as exact instantiation, every structural theorem holding verbatim at $\\dS\\approx10^{122}$ by the $\\Om$-blindness license (\\S\\ref{sec:proves}): the theorems of \\S\\ref{sec:theorems} consume no numeral of $\\dS$ or $\\kap$.",
-     "tag": "T",
-     "source": "\\S\\ref{sec:theorems}, \\S\\ref{sec:proves}",
-     "key": "p38047",
-     "name": null
-    },
-    {
-     "label": "X3",
-     "predicate": "\\textbf{The acceleration floor $a_{0}=cH_{0}/2\\pi$ is the drive seen in the chart}: the leak's cyclic rate is the drive's own, one cycle per drive period $\\Om-1$ chronons $=2\\pi/H_{0}$, and its acceleration face is the floor (C10, C11); at the instance $a_{0}=c/(\\Om-1)$.",
-     "tag": "T",
-     "source": "\\S\\ref{sec:reality}\\newline \\pywit{s13}{p38048}{X3}, \\leanwit{FrcCore}{p38048}{X3}, \\leanwit{FrcMathlib}{p38048}{X3}; rests on C10, C11 \\lean{FRC.Pair.leak\\_rate, S13.floor\\_value}",
-     "key": "p38048",
-     "name": "floor_is_drive_in_chart"
-    },
-    {
      "label": "X4",
-     "predicate": "\\textbf{The shell is holographic}: a Subject's frame datum is one projective direction, one shell cell, one drive phase, and the bulk frame is that boundary datum with nothing left over (Theorem~\\ref{th:holography}; the realisation reading and its falsifier, Reading~\\ref{th:holography-reading}).",
+     "predicate": "\\textbf{The shell is holographic}: a Subject's frame is one projective direction, one shell cell and one drive phase, boundary data that determine the bulk frame.",
      "tag": "T",
-     "source": "Theorem~\\ref{th:holography}\\newline \\pywit{s13}{p38051}{X4}, \\leanwit{FrcCore}{p38051}{X4}; rests on A9 \\lean{FRC.Shell.Frame.frame\\_triple, FRC.Shell.Frame.unit\\_split, FRC.Shell.Frame.hopf\\_counts}",
+     "source": "Rem.~\\ref{th:holography-reading}\\newline \\pywit{s13}{p38051}{X4}, \\leanwit{FrcCore}{p38051}{X4}; rests on A9 \\lean{FRC.Shell.Prime.frame\\_triple, FRC.Shell.Frame.unit\\_split}",
      "key": "p38051",
      "name": "shell_holographic"
     }
@@ -413,21 +429,13 @@
   },
   {
    "letter": "P",
-   "title": "Predictions and falsifiers",
+   "title": "The prediction",
    "rows": [
     {
-     "label": "P1",
-     "predicate": "The registration floor $a_{0}=cH_{0}/2\\pi$, read from the pair's $\\kap$-free per-chronon leak rate (C11): parameter-free, tracking $H(z)$. Falsifier: a measured floor off $cH_{0}/2\\pi$ beyond the $H_{0}$ uncertainty, or one not tracking $H(z)$ (\\S\\ref{sec:predictions}, item 5; the dark sector's L1).",
-     "tag": "T",
-     "source": "\\S\\ref{sec:predictions}\\newline \\pywit{s13}{p38049}{P1}, \\leanwit{FrcMathlib}{p38049}{P1}; rests on C10, C11, 00:L1 \\lean{S13.floor\\_value, S13.running\\_floor}",
-     "key": "p38049",
-     "name": "registration_floor"
-    },
-    {
      "label": "P2",
-     "predicate": "Registration on the past cone (the master's D13): at the pair $(13,233)$ the row of lookback $k$ registers the cell's drive state at $\\chron-k$, the label $k\\,\\gen^{\\chron-k}$, one chronon of lookback per row (B1). Falsifier: a registration on the direct branch whose value is not the drive state at $\\chron-k$, or a registration off the past cone.",
+     "predicate": "Registration on the past cone: on every Subject the node of route $+1$ and lookback $k$ on the outer shell carries $k\\,\\gen^{\\chron-k}$, with $\\chron-k$ modulo $\\p-1$. For $k^{2}<\\p$ the Subject registers its image $(k\\,\\gen^{\\chron-k})^{\\kap}$ in $Q_{4}$, the same on every shell, and the ratio of the images of the rows $k$ and $1$ is $(k\\,\\gen^{1-k})^{\\kap}=k^{\\kap}\\im^{\\,k-1}$ at every chronon, so it depends on the frame only through $\\im$, and row $2$, in every window, determines $\\im$. Falsifier: a row of registered lookback $k$ whose image is not this one, or a registration off the past cone.",
      "tag": "T",
-     "source": "\\S\\ref{sec:sky}; rests on B1\\newline \\pywit{s13}{p38055}{P2}",
+     "source": "Prop.~\\ref{th:pastcone}\\newline \\pywit{s13}{p38055}{P2}, \\leanwit{FrcCore}{p38055}{P2} \\lean{FRC.Pair.past\\_cone\\_label, FRC.Pair.past\\_cone\\_label\\_mod, FRC.Pair.fold\\_class\\_rung\\_free, FRC.Pair.past\\_cone\\_ratio, FRC.Pair.ratio\\_orientation, FRC.Pair.past\\_cone\\_ratio\\_orientation}",
      "key": "p38055",
      "name": "past_cone_registration"
     }
@@ -436,24 +444,24 @@
  ],
  "legend": [
   {
-   "tag": "T",
-   "name": "Theorem",
-   "text": "Derived and machine-verified in exact arithmetic by the named witness."
-  },
-  {
    "tag": "I",
    "name": "Import",
-   "text": "A standard result or a corpus result, used here without reproof."
+   "text": "A standard result, a corpus result, or a measured datum used here without reproof."
   },
   {
    "tag": "D",
    "name": "Definition",
-   "text": "A naming or declared chart convention, carrying no empirical content."
+   "text": "A naming, a declared dictionary or a drawing chart. A naming states its falsifier."
   },
   {
-   "tag": "R",
-   "name": "Realisation",
-   "text": "The row states what a physical term denotes in the substrate: constitutive, not interpretive, defended by the totality of its registered consequences."
+   "tag": "T",
+   "name": "Theorem",
+   "text": "Derived in this paper and machine-verified in exact arithmetic by the named witness."
+  },
+  {
+   "tag": "N",
+   "name": "Numeric observation",
+   "text": "A value computed at a stated pair or shell, checked by the named witness."
   }
  ],
  "master": {
@@ -486,73 +494,36 @@
   "C11": [
    "X1"
   ],
-  "P1": [
-   "X1"
-  ],
-  "X3": [
-   "X1"
-  ],
   "A5": [
    "D7"
+  ],
+  "A13": [
+   "F4",
+   "C16"
+  ],
+  "P2": [
+   "D13"
   ]
  },
  "lean": {
-  "A1": [
-   {
-    "name": "FRC.Pair.pair_frame",
-    "module": "FrcCore/Theme/Pair",
-    "line": 382,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:A1 — the Subject frame `(13; 3, 2)`: `2` generates `𝔽₁₃^×`."
-   },
-   {
-    "name": "FRC.Pair.pair_register",
-    "module": "FrcCore/Theme/Pair",
-    "line": 387,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:A1, 38:A2 — the pair `(13, 233)`: `p = 13 = 4·3 + 1`, `Ω = 233 = 4·58 + 1`, the drive `g = 2` (`pair_frame`), `i = 5 = −g³ = g⁹`, `i² = −1`, and the tower identity `g = 3·5` with `3 = g⁴`, `3³ = 1`, `5⁴ = 1`; the frame is `pair_frame`."
-   }
-  ],
   "A2": [
    {
     "name": "FRC.Pair.tower_solvable",
     "module": "FrcCore/Theme/Pair",
-    "line": 37,
+    "line": 49,
     "axioms": [],
     "tier": 0,
     "ok": true,
     "doc": "38:A2 — the tower congruence `4a − κb = 1` is solvable for every odd `κ`: `(a, b) = ((3κ + 1)/4, 3)` for `κ ≡ 1 (mod 4)` and `((κ + 1)/4, 1)` for `κ ≡ 3 (mod 4)` — the instances `(1, 1)` at `κ = 3`, `(4, 3)` at `κ = 5`, `(2, 1)` at `κ = 7`."
    },
    {
-    "name": "FRC.Subject.spinor",
-    "module": "FrcCore/Theme/Subject",
-    "line": 319,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:A2, 00:F4, 00:F6 — **C16 (p00151), the spinor dichotomy**, on every frame (`p − 1 = 4κ`, `i = −g^κ`): `κ` is odd iff `v₂(p − 1) = 2` (`8 ∤ p − 1`) iff the fold `(r, s) ↦ iʳ (g⁴)ˢ` is injective on `C₄ × C_κ`, and then onto `𝔽_p^×`, so `C_{p−1} ≅ C₄ × C_κ`; and iff `3κr + 4s ≡ 1 (mod 4κ)` is solvable."
-   },
-   {
-    "name": "FRC.Subject.two_part",
-    "module": "FrcCore/Theme/Subject",
-    "line": 474,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:A2 — C16's 2-parts. With `p − 1 = 2^a u` and `Ω − 1 = 2^b w`, `u, w` odd, and `m = min(a, b)`: `2^m` divides both and `2^{m+1}` not both (the shared 2-part `C_{2^m}`), and `2^m · 2^{b−m} = 2^b` (the shared order times the cover degree is the Carrier's 2-part); for `Ω − 1 = 4S` the Carrier's 2-part is `8` iff `S ≡ 2 (mod 4)`."
-   },
-   {
-    "name": "FRC.Pair.pair_register",
+    "name": "FRC.Pair.tower_unit",
     "module": "FrcCore/Theme/Pair",
-    "line": 387,
+    "line": 418,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "38:A1, 38:A2 — the pair `(13, 233)`: `p = 13 = 4·3 + 1`, `Ω = 233 = 4·58 + 1`, the drive `g = 2` (`pair_frame`), `i = 5 = −g³ = g⁹`, `i² = −1`, and the tower identity `g = 3·5` with `3 = g⁴`, `3³ = 1`, `5⁴ = 1`; the frame is `pair_frame`."
+    "doc": "38:A2 (p38002) — the unit tower: `(a, b) = (1, 1)` solves `4a ≡ κb + 1 (mod 4κ)` exactly when `κ = 3`."
    }
   ],
   "A3": [
@@ -564,44 +535,6 @@
     "tier": 0,
     "ok": true,
     "doc": "38:A3, 22:P4 — **C20 (p00040), the mass–energy channel**, generator-free on a prime `p` with a quarter-turn `h² = −1`: inside `𝔽_{p²}^×`, `C_{p−1} = 𝔽_p^×` meets the boost torus `C_{p+1} = {z^{p+1} = 1}` in the sign `±1` alone, and the spinor cover `C_{2(p+1)}` in exactly `Q₄ = {±1, ±h}`; the quarter is spinorial, `N(h) = h^{p+1} = h² = −1`."
-   },
-   {
-    "name": "FRC.Pair.channel_instance",
-    "module": "FrcCore/Theme/Pair",
-    "line": 395,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:A3 — the channel at the instance: `gcd(12, 14) = 2`, `gcd(12, 28) = 4`, `N(i) = i² = −1` — as the divisor facts the kernel decides: `2 ∣ 12, 14` and no `d > 2` divides both; `4 ∣ 12, 28` and no `d > 4` divides both."
-   }
-  ],
-  "A4": [
-   {
-    "name": "FRC.Subject.channel_233",
-    "module": "FrcCore/Theme/Subject",
-    "line": 168,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:A4 — C20's Carrier instance: on `Ω = 233`, `78^58 = 89 = ħ`, a root of `−1`."
-   },
-   {
-    "name": "FRC.Pair.carrier_frame",
-    "module": "FrcCore/Theme/Pair",
-    "line": 403,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:A4 — the Carrier frame `(233; 58, 78)` and its quarter roots: `78⁵⁸ = 89 = h`, `h² = −1`, `ħ = 144 = −h`, `ħh = 1`, `ħ + h = 0` (`= Ω`), `78¹¹⁶ = −1`, `78²³² = 1`; the octant `ζ₈ = 97`: `97² = 89`, `97⁴ = −1`, `97⁸ = 1`; the Fibonacci convergents `h = 13/8`, `ħ = 8/13` on `𝔽₂₃₃` and `233 = 13² + 8²`."
-   },
-   {
-    "name": "FRC.Pair.carrier_roots",
-    "module": "FrcCore/Theme/Pair",
-    "line": 407,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:A4 — the Carrier quarter roots as the kernel decides them (the clauses of `carrier_frame`'s docstring), with `78²⁹ = 97` and the Fibonacci steps `233 = 144 + 89`, `144 = 89 + 55`, `89 = 55 + 34`, `13 = 8 + 5`."
    }
   ],
   "A6": [
@@ -613,35 +546,26 @@
     "tier": 0,
     "ok": true,
     "doc": "38:A6 — `2S + 1` is `2⁻¹` on the chart `p = 4S + 1`."
-   },
-   {
-    "name": "FRC.Pair.half_instance",
-    "module": "FrcCore/Theme/Pair",
-    "line": 416,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:A6 — the FRC algebra half on `𝔽₁₃`: `2⁻¹ = 7`, `−2⁻¹ = 6`, `2·6 = −1`; the seam `13/2` lies between the rows `6` and `7`."
    }
   ],
   "A7": [
    {
-    "name": "FRC.Shell.Frame.hopf_section",
-    "module": "FrcCore/Theme/Projective",
-    "line": 357,
+    "name": "FRC.Shell.Prime.hopf_section",
+    "module": "FrcCore/Theme/Hopf",
+    "line": 77,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A11, 7:A13, 38:A7, 38:A9 — on a frame (`Frame.fld`): `Fld.hopf_section`."
+    "doc": "7:A12, 38:A7, 38:A9 — the Hopf section on every prime shell (`Fld.hopf_section` under primality, `ν` any nonsquare; on `𝔽₂` no nonsquare exists, and the rows quantify over the odd primes)."
    },
    {
-    "name": "FRC.Shell.Frame.hopf_counts",
-    "module": "FrcCore/Theme/Projective",
-    "line": 442,
+    "name": "FRC.Shell.Prime.hopf_counts",
+    "module": "FrcCore/Theme/Hopf",
+    "line": 94,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A11, 7:A13, 38:A7, 38:A9, 38:X4, 00:C19 — on a frame (`Frame.fld`): `Fld.hopf_counts`."
+    "doc": "7:A12, 38:A7, 38:A9 — the frame counts on every prime shell: `Fld.hopf_counts` under primality."
    },
    {
     "name": "FRC.Shell.Frame.sphere_det",
@@ -660,44 +584,26 @@
     "tier": 0,
     "ok": true,
     "doc": "38:A7 — the quaternion map is a bijection of `𝔽_p⁴` onto `M₂` on a field shell with `r² = −1` and `2h = 1`, the inverse `M ↦ ((a + d) h, (a − d)(−r) h, (b − c) h, (b + c)(−r) h)`: with `sphere_det`, the norm-one sphere is the whole of `SL₂`."
-   },
-   {
-    "name": "FRC.Shell.Frame.frame_counts",
-    "module": "FrcCore/Theme/Projective",
-    "line": 758,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "7:A12, 7:A13, 38:A9, 38:A7 — the frame counts: `(p + 1)·p·(p − 1) = 14·13·12 = 2184 = 156·14`, the Borel `156 = 13·12`, the spin cover twice the rotation half `2·1092 = 2184`, and `PGL₂` carries `169 = 13²` involutions against `SL₂`'s one."
    }
   ],
   "A8": [
    {
     "name": "FRC.Pair.window",
     "module": "FrcCore/Theme/Pair",
-    "line": 60,
+    "line": 72,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "38:A8, 38:B2, 38:D1 — the capacity clause: `4k < p = 4κ + 1` exactly when `k ≤ κ`; the window `|k̂| ≤ κ`, and the radial ladder's `κ` shells."
+    "doc": "38:A8, 38:B2 — the capacity clause: `4k < p = 4κ + 1` exactly when `k ≤ κ`; the window `|k̂| ≤ κ`, and the radial ladder's `κ` shells."
    },
    {
     "name": "FRC.Pair.window_sum",
     "module": "FrcCore/Theme/Pair",
-    "line": 66,
+    "line": 78,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "38:A8 — pairwise conservation on the window is exact: two heights of magnitude at most `κ` sum to at most `2κ`, strictly inside one period `4κ = p − 1`."
-   },
-   {
-    "name": "FRC.Pair.window_instance",
-    "module": "FrcCore/Theme/Pair",
-    "line": 422,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:A8, 38:B2 — the resolvable window at the instance: `4|k̂| < 13` exactly for `|k̂| ≤ 3`, the window `{0, ±1, ±2, ±3}`; the symmetric heights `k̂ ∈ {−5, …, 6}` of `C₁₂`; two window heights sum within `6 < 12`."
+    "doc": "38:A8 — the sum of two heights does not wrap: two heights of magnitude at most `κ` sum to at most `2κ`, strictly inside one period `4κ = p − 1`."
    }
   ],
   "A9": [
@@ -708,7 +614,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A12, 38:A9 — the frame triple on every prime shell (`Fld.frame_triple` under primality)."
+    "doc": "7:A12, 38:A9, 38:X4 — the frame triple on every prime shell (`Fld.frame_triple` under primality)."
    },
    {
     "name": "FRC.Shell.Prime.hopf_section",
@@ -717,7 +623,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A12, 38:A9 — the Hopf section on every prime shell (`Fld.hopf_section` under primality, `ν` any nonsquare; on `𝔽₂` no nonsquare exists, and the rows quantify over the odd primes)."
+    "doc": "7:A12, 38:A7, 38:A9 — the Hopf section on every prime shell (`Fld.hopf_section` under primality, `ν` any nonsquare; on `𝔽₂` no nonsquare exists, and the rows quantify over the odd primes)."
    },
    {
     "name": "FRC.Shell.Prime.hopf_counts",
@@ -726,7 +632,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A12, 38:A9 — the frame counts on every prime shell: `Fld.hopf_counts` under primality."
+    "doc": "7:A12, 38:A7, 38:A9 — the frame counts on every prime shell: `Fld.hopf_counts` under primality."
    },
    {
     "name": "FRC.Shell.Frame.unit_split",
@@ -754,51 +660,44 @@
     "tier": 0,
     "ok": true,
     "doc": "7:A12, 00:E6, 38:B6, 38:A9 — the plane conic `x² + y² = c` on every frame: `p − 1` points for `c ≠ 0`, `2p − 1` for `c = 0`; the circle `x² + y² = 1` is the drive torus of the split fibration (38-s13)."
-   },
-   {
-    "name": "FRC.Shell.Frame.frame_counts",
-    "module": "FrcCore/Theme/Projective",
-    "line": 758,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "7:A12, 7:A13, 38:A9, 38:A7 — the frame counts: `(p + 1)·p·(p − 1) = 14·13·12 = 2184 = 156·14`, the Borel `156 = 13·12`, the spin cover twice the rotation half `2·1092 = 2184`, and `PGL₂` carries `169 = 13²` involutions against `SL₂`'s one."
    }
   ],
-  "B1": [
+  "A12": [
    {
-    "name": "FRC.Pair.node_field",
+    "name": "FRC.Pair.quarter_roots",
     "module": "FrcCore/Theme/Pair",
-    "line": 434,
+    "line": 440,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "38:B1 — the node field `72 = 3·2·12` (three shells, two routes, twelve rows) and the retarded labels: every row's label advances by the drive each chronon and returns after twelve."
+    "doc": "38:A12 (p38056) — **the quarter roots** on a prime shell `p = 4κ + 1` with a primitive drive `g`: `ρ = g^κ` has `ρ² = −1` and `ρ⁴ = 1`; the square roots of `−1` are exactly `ρ` and `−ρ`; the pair is inverse, `ρ · (−ρ) = 1`, and sums to `0`."
+   }
+  ],
+  "A13": [
+   {
+    "name": "FRC.Pair.spinor_dichotomy",
+    "module": "FrcCore/Theme/Pair",
+    "line": 488,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "38:A13 (p38057) — **the spinor dichotomy** on the naturals, for a Carrier capacity `S ≡ 2 (mod 4)`: `κ` odd ⇔ Bézout for `4` and `κ`, `4a = κb + 1` (the drive cycle `C_{4κ}` splits as `C₄ × C_κ`) ⇔ `v₂(4κ) = 2` (`4κ ≡ 4 mod 8`) ⇔ the spinor cycle `C_{8κ}` has the `2`-part `C₈` of `C_{4S}` (`8κ ≡ 8` and `4S ≡ 8 mod 16`) ⇔ the fold congruence `3κr + 4s ≡ 1 (mod 4κ)` is solvable, with witnesses `r < 4` and `s < κ` (`fold_bounded`)."
    }
   ],
   "B2": [
    {
     "name": "FRC.Pair.window",
     "module": "FrcCore/Theme/Pair",
-    "line": 60,
+    "line": 72,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "38:A8, 38:B2, 38:D1 — the capacity clause: `4k < p = 4κ + 1` exactly when `k ≤ κ`; the window `|k̂| ≤ κ`, and the radial ladder's `κ` shells."
-   },
-   {
-    "name": "FRC.Pair.window_instance",
-    "module": "FrcCore/Theme/Pair",
-    "line": 422,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:A8, 38:B2 — the resolvable window at the instance: `4|k̂| < 13` exactly for `|k̂| ≤ 3`, the window `{0, ±1, ±2, ±3}`; the symmetric heights `k̂ ∈ {−5, …, 6}` of `C₁₂`; two window heights sum within `6 < 12`."
+    "doc": "38:A8, 38:B2 — the capacity clause: `4k < p = 4κ + 1` exactly when `k ≤ κ`; the window `|k̂| ≤ κ`, and the radial ladder's `κ` shells."
    },
    {
     "name": "FRC.S13.ladder_monotone",
     "module": "FrcMathlib/S13",
-    "line": 64,
+    "line": 63,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -807,57 +706,6 @@
     "tier": 2,
     "ok": true,
     "doc": "38:B2 [chart] — the radial ladder `R sin(2aπ/13)`, `a = 1, 2, 3`, positive, increasing, inside the rim (`FRC.Chart.ladder_monotone`, `Theme/Chart.lean`)."
-   }
-  ],
-  "B3": [
-   {
-    "name": "FRC.Pair.mounting",
-    "module": "FrcCore/Theme/Pair",
-    "line": 441,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:B3 — the mounting: `×3 = g⁴` (four drive steps, `3³ = 1`), `120° = 8` steps of `C₂₄` (`8 = 24/3`), quarter-blind (`8 ≡ 4 ≡ 0 mod 4`, `4 ≡ 1 mod 3`); the count `3·48 + 12 = 156 = 13·12`."
-   }
-  ],
-  "B4": [
-   {
-    "name": "FRC.Pair.sky_chronon",
-    "module": "FrcCore/Theme/Pair",
-    "line": 448,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:B4 — the sky chronon `C₂₄` is the fibre product of `C₁₂` and `C₈` over `C₄`: the class-compatible pairs number `12·8/4 = 24`, the map `C₂₄ → C₁₂ ×_{C₄} C₈` is injective, antipodal at `+12`, closed at `+24`; `232 = 8·29`."
-   },
-   {
-    "name": "FRC.Cycle.cyc_add_n",
-    "module": "FrcCore/Cycle",
-    "line": 32,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "21:X3, 00:E5, 00:E10, 38:B4 — the drive returns after `n` steps: a function on the cycle read `n` sites on is itself, so a permutation of the cycle has finite order and what it moves comes back."
-   }
-  ],
-  "B5": [
-   {
-    "name": "FRC.Pair.joint_cycle",
-    "module": "FrcCore/Theme/Pair",
-    "line": 96,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "7:A25, 38:C14, 38:B5, 38:B7 — the joint cycle of a `κ`-odd pair with `S` even: `κ = 2a + 1`, `S = 2m`, `ℓ` a common multiple of `2a + 1` and `m` with `ℓ/m` odd (`ℓ = (2a + 1)(2u + 1) = m(2v + 1)`). At `4ℓ` ticks the shell is home (`4ℓ ≡ 0 mod 4κ`) and the Carrier reads the half (`4ℓ ≡ 4m = (Ω − 1)/2 mod 8m`); at `8ℓ` both are home. At the instance `ℓ = 87 = 3 · 29`."
-   },
-   {
-    "name": "FRC.Pair.recurrence",
-    "module": "FrcCore/Theme/Pair",
-    "line": 456,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "7:A25, 38:B5, 38:C14 — the recurrence data at the instance: `696 = lcm(12, 232) = 58·12 = 3·232` is the least common return, `1392 = 2·696` the spinor recurrence; the joint cycle's `ℓ = 87 = 3·29`: at `4ℓ = 348` the shell is home (`348 ≡ 0 mod 12`) and the Carrier reads the half (`348 ≡ 116 mod 232`, `78³⁴⁸ = −1`), at `8ℓ = 696` both are home."
    }
   ],
   "B6": [
@@ -880,115 +728,145 @@
     "doc": "7:A12, 00:E6, 38:B6, 38:A9 — the plane conic `x² + y² = c` on every frame: `p − 1` points for `c ≠ 0`, `2p − 1` for `c = 0`; the circle `x² + y² = 1` is the drive torus of the split fibration (38-s13)."
    }
   ],
-  "B7": [
+  "B8": [
    {
-    "name": "FRC.Pair.joint_cycle",
-    "module": "FrcCore/Theme/Pair",
+    "name": "FRC.Pair.echo_cell",
+    "module": "FrcCore/Theme/Sky",
+    "line": 45,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "38:B8 (p38059) — **the cell of the echo node**: route `−1` at lookback `p − k` has the cell `−(p − k) = k`."
+   },
+   {
+    "name": "FRC.Pair.echo_label",
+    "module": "FrcCore/Theme/Sky",
+    "line": 68,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "38:B8 (p38059) — **the echo label** in the frame `g`: the label `c · g^{τ + (k − 1)}` is retarded by the lookback `p − k` to the state `c · g^τ`, since `(k − 1) + (p − k) = p − 1` and `g^{p−1} = 1`."
+   },
+   {
+    "name": "FRC.Pair.conjugate_label_retarded",
+    "module": "FrcCore/Theme/Sky",
+    "line": 78,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "38:B8 (p38059) — **the conjugate label is retarded in the conjugate frame**: with `h * g = 1`, the label `c · g^k · h^τ` is carried by `k` steps of the drive `h` to the state `c · h^τ`."
+   },
+   {
+    "name": "FRC.Pair.conjugate_echo",
+    "module": "FrcCore/Theme/Sky",
+    "line": 84,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "38:B8 (p38059) — **the conjugate frame on the sky**: the conjugate label `Y = c · g^k · h^τ` and the echo label `X = c · g^{τ + (k − 1)}` satisfy `Y · g^{2τ} = g · X`, so `Y = g^{1 − 2τ} X`, with a factor free of `c` and `k`."
+   },
+   {
+    "name": "FRC.Pair.quarter_factor",
+    "module": "FrcCore/Theme/Sky",
     "line": 96,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A25, 38:C14, 38:B5, 38:B7 — the joint cycle of a `κ`-odd pair with `S` even: `κ = 2a + 1`, `S = 2m`, `ℓ` a common multiple of `2a + 1` and `m` with `ℓ/m` odd (`ℓ = (2a + 1)(2u + 1) = m(2v + 1)`). At `4ℓ` ticks the shell is home (`4ℓ ≡ 0 mod 4κ`) and the Carrier reads the half (`4ℓ ≡ 4m = (Ω − 1)/2 mod 8m`); at `8ℓ` both are home. At the instance `ℓ = 87 = 3 · 29`."
+    "doc": "38:B8 (p38059) — **the factor on the images is a quarter-turn**: every odd power of `g^κ` squares to `−1`."
    },
    {
-    "name": "FRC.Pair.tick_half",
-    "module": "FrcCore/Theme/Pair",
-    "line": 199,
+    "name": "FRC.Pair.window_partner",
+    "module": "FrcCore/Theme/Sky",
+    "line": 104,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "38:C5, 38:B7 — the parity image: half a cycle on from the row's own clock the count is the half, `m` on `2m` ticks (`116` on `C₂₃₂`: `b_C = 116 + k`)."
+    "doc": "38:B8 (p38059) — **the exchange leaves the window**: if `m + k = p` with `4 ≤ p` and `k² < p` (a row of the window), then the partner row `m = p − k` has `m² > p`, outside the window."
    },
    {
-    "name": "FRC.Pair.frame_leak",
-    "module": "FrcCore/Theme/Pair",
-    "line": 467,
+    "name": "FRC.Pair.conjugate_orientation",
+    "module": "FrcCore/Theme/Sky",
+    "line": 168,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "38:B7 — the frame leak: the tick `π/116` reaches `π/2` at the quarter station `b_C = 58` (`58·4 = 232`), the halved tick `π/232` being its reading on `C₄₆₄` (`1/464` of the turn); the composed rate `1/12 + 1/232 = 61/696`; between two (home, home) events every class-compatible pair `(s mod 12, c mod 232)` occurs once: the pairs number `12·232/4 = 696` and the map `t ↦ (t mod 12, t mod 232)` has trivial kernel on `[0, 696)`."
+    "doc": "38:B8 (p38059) — **the orientation of the conjugate frame**: if `g^κ · i = 1` and `i² = −1`, then `g^κ = −i`, the orientation of the drive `g⁻¹` (whose `κ`-th power times `g^κ` is `1`)."
+   },
+   {
+    "name": "FRC.Pair.conjugate_orientation_sign",
+    "module": "FrcCore/Theme/Sky",
+    "line": 176,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "38:B8 (p38059) — **the sign of the conjugate ratios**: `(−i)^n = (−1)^n · i^n`, so the ratio `k^κ (−i)^{k−1}` of the conjugate frame is `(−1)^{k−1}` times the ratio `k^κ i^{k−1}` of the frame."
+   },
+   {
+    "name": "FRC.Pair.past_cone_ratio_orientation",
+    "module": "FrcCore/Theme/Sky",
+    "line": 157,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "38:P2, 38:B8 (p38055, p38059) — **the ratio of two rows reads the orientation**: with `X` retarded by `k` steps to `k · g^τ`, `Y` by one step to `g^τ`, and `g^κ · i = 1`, the images satisfy `X^κ = k^κ · i^{k−1} · Y^κ`."
+   },
+   {
+    "name": "FRC.Pair.fold_class_rung_free",
+    "module": "FrcCore/Theme/Sky",
+    "line": 31,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "38:P2, 38:B8 (p38055, p38059) — **the class of a label is free of the rung**: the class quotient `x ↦ x^κ` of the fold gives the same value on every shell, `(g^{4a} x)^κ = x^κ`, since `g^{4κ} = g^{p−1} = 1`."
+   },
+   {
+    "name": "FRC.Pair.spinor_half",
+    "module": "FrcCore/Theme/Pair",
+    "line": 571,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "38:C4, 38:B8 (p38019, p38059) — **the half-turn of the spinor clock** on a frame: with `η² = g`, `η^{p−1} = g^{2κ} = −1`, so the spinor clock `⟨η⟩` of order `2(p − 1)` turns by `−1` at its half."
    }
   ],
   "C1": [
    {
+    "name": "FRC.Pair.retarded_flow",
+    "module": "FrcCore/Theme/Pair",
+    "line": 552,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "38:C1 (p38016) — **one retarded flow** on a hosted pair: the row of lookback `k` at the host's count `b` is turned by `tick n k b ≡ k − b (mod n)` steps of the angle unit, so `tick + b ≡ k`, and at `b = 0` the flow is the static part `k` alone."
+   },
+   {
     "name": "FRC.Pair.tick_home",
-    "module": "FrcCore/Theme/Pair",
-    "line": 187,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "7:A26, 38:C1, 38:C5 — home: at the row's own clock the count is `0`."
-   },
-   {
-    "name": "FRC.Pair.flow_stations",
-    "module": "FrcCore/Theme/Pair",
-    "line": 477,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "7:A26, 38:C1, 38:C5, 38:D1 — the flow law as tick counts on `C₂₃₂` (`tick`): row `k` is home at `b_C = k` and at its parity image (`116`) at `b_C = 116 + k`, for every row; the count returns the row at every clock state."
-   }
-  ],
-  "C3": [
-   {
-    "name": "FRC.Pair.ownership",
-    "module": "FrcCore/Theme/Pair",
-    "line": 485,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:C3 — ownership: the origin is no station (the capacity stations are `d` with `0 < d` and `4d < 13` or `4(13 − d) < 13`, the set `{1, 2, 3, 10, 11, 12}`), and at every clock state the origin's count is the clock's own: the rays anchor at the Observer."
-   }
-  ],
-  "C4": [
-   {
-    "name": "FRC.Pair.half_turn",
-    "module": "FrcCore/Theme/Pair",
-    "line": 236,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:C4 — the half turn on the cycle of `2m` ticks is the point reflection: two half turns are the identity, the reflection `x ↦ 2m − x` is the negation (`x + (2m − x) ≡ 0`), and the rim `m` is its own reflection (the rim kiss)."
-   },
-   {
-    "name": "FRC.Pair.half_turn_instance",
-    "module": "FrcCore/Theme/Pair",
-    "line": 492,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:C4 — the half turn on `C₄₆₄` at the instance: two half turns are the identity and the rim `232` is its own reflection (`FRC.Pair.half_turn` in general)."
-   }
-  ],
-  "C5": [
-   {
-    "name": "FRC.Pair.tick_half",
     "module": "FrcCore/Theme/Pair",
     "line": 199,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "38:C5, 38:B7 — the parity image: half a cycle on from the row's own clock the count is the half, `m` on `2m` ticks (`116` on `C₂₃₂`: `b_C = 116 + k`)."
-   },
-   {
-    "name": "FRC.Pair.flow_stations",
-    "module": "FrcCore/Theme/Pair",
-    "line": 477,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "7:A26, 38:C1, 38:C5, 38:D1 — the flow law as tick counts on `C₂₃₂` (`tick`): row `k` is home at `b_C = k` and at its parity image (`116`) at `b_C = 116 + k`, for every row; the count returns the row at every clock state."
+    "doc": "7:A26, 38:C1 — home: at the row's own clock the count is `0`."
    }
   ],
-  "C6": [
+  "C4": [
    {
-    "name": "FRC.Pair.kill_test",
+    "name": "FRC.Pair.spinor_half",
     "module": "FrcCore/Theme/Pair",
-    "line": 499,
+    "line": 571,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "38:C6 — the dilation instance `3/58 = 12/232` and the `(53, 13)` kill test in the auxiliary modulus `157` (`53 = 4·13 + 1`; `S = 39 ≡ 3 mod 4`, not admissible): `5` primitive mod `157` (`5⁷⁸, 5⁵², 5¹² ≠ 1`, `5¹⁵⁶ = 1`), `5¹³ = 22`, `3 ∤ 13`, `22⁹ = 28 = 5⁻³⁹`, `22⁴` of order `3`, the idempotent `117·13 ≡ 117 mod 156`, `5³⁹ = 129`; `12/52 = 3/13`, `lcm(12, 52) = 156` with the half event at `78`."
+    "doc": "38:C4, 38:B8 (p38019, p38059) — **the half-turn of the spinor clock** on a frame: with `η² = g`, `η^{p−1} = g^{2κ} = −1`, so the spinor clock `⟨η⟩` of order `2(p − 1)` turns by `−1` at its half."
+   },
+   {
+    "name": "FRC.Pair.half_turn",
+    "module": "FrcCore/Theme/Pair",
+    "line": 248,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "38:C4 — the half turn on the cycle of `2m` ticks is the point reflection: two half turns are the identity, the reflection `x ↦ 2m − x` is the negation (`x + (2m − x) ≡ 0`), and the rim `m` is its own reflection (the rim kiss)."
    }
   ],
   "C7": [
@@ -1004,25 +882,16 @@
    {
     "name": "FRC.Pair.leak_rate",
     "module": "FrcCore/Theme/Pair",
-    "line": 76,
+    "line": 88,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A21, 7:A24, 7:A25, 7:F1, 38:C10, 38:C7, 38:C13, 38:C14, 38:X1, 38:X3 — the leak rate per chronon is `κ`-free: `(κ/S)/(p − 1) = 1/(4S) = 1/(Ω − 1)`, as the integer identities `κ · 4S = S · (p − 1)`, `4S = Ω − 1`, and the temporal face on the cover `2(Ω − 1) = 8S`."
-   },
-   {
-    "name": "FRC.Pair.two_faces",
-    "module": "FrcCore/Theme/Pair",
-    "line": 510,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "7:A24, 38:C7, 38:C10, 38:X1 — the two faces at the instance: the angular face `12/232 = 3/58 = κ/S`, the temporal face `12/464 = 3/116 = κ/(2S)`, their ratio `2`; the per-chronon rate `1/232` at `(13, 233)` and at `(5, 233)`."
+    "doc": "7:A21, 7:A24, 7:A25, 7:F1, 38:C7, 38:C10, 38:X1 — the leak rate per chronon is `κ`-free: `(κ/S)/(p − 1) = 1/(4S) = 1/(Ω − 1)`, as the integer identities `κ · 4S = S · (p − 1)`, `4S = Ω − 1`, and the temporal face on the cover `2(Ω − 1) = 8S`."
    },
    {
     "name": "FRC.S13.registration_dictionary",
     "module": "FrcMathlib/S13",
-    "line": 39,
+    "line": 38,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -1037,7 +906,7 @@
    {
     "name": "FRC.S13.ppn_faces",
     "module": "FrcMathlib/S13",
-    "line": 27,
+    "line": 26,
     "axioms": [
      "Classical.choice",
      "Quot.sound",
@@ -1052,20 +921,11 @@
    {
     "name": "FRC.Pair.leak_rate",
     "module": "FrcCore/Theme/Pair",
-    "line": 76,
+    "line": 88,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A21, 7:A24, 7:A25, 7:F1, 38:C10, 38:C7, 38:C13, 38:C14, 38:X1, 38:X3 — the leak rate per chronon is `κ`-free: `(κ/S)/(p − 1) = 1/(4S) = 1/(Ω − 1)`, as the integer identities `κ · 4S = S · (p − 1)`, `4S = Ω − 1`, and the temporal face on the cover `2(Ω − 1) = 8S`."
-   },
-   {
-    "name": "FRC.Pair.two_faces",
-    "module": "FrcCore/Theme/Pair",
-    "line": 510,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "7:A24, 38:C7, 38:C10, 38:X1 — the two faces at the instance: the angular face `12/232 = 3/58 = κ/S`, the temporal face `12/464 = 3/116 = κ/(2S)`, their ratio `2`; the per-chronon rate `1/232` at `(13, 233)` and at `(5, 233)`."
+    "doc": "7:A21, 7:A24, 7:A25, 7:F1, 38:C7, 38:C10, 38:X1 — the leak rate per chronon is `κ`-free: `(κ/S)/(p − 1) = 1/(4S) = 1/(Ω − 1)`, as the integer identities `κ · 4S = S · (p − 1)`, `4S = Ω − 1`, and the temporal face on the cover `2(Ω − 1) = 8S`."
    }
   ],
   "C13": [
@@ -1077,31 +937,22 @@
     "tier": 0,
     "ok": true,
     "doc": "7:A21, 38:C13 — **the apsidal bound is the nesting condition.** A nested Subject `p = q + 1` on a Carrier `Ω` registers the apsidal fraction `κ/S = (p − 1)/(Ω − 1)` (`Pair.leak_rate`), and the bound `κ/S < 1/(√Ω + 1)` is, squared and cleared of its root, `(p − 1)²Ω < (Ω − p)²`, which holds exactly when `p² < Ω`: with `Ω = p² + d`, `(Ω − p)² − (p − 1)²Ω = d(Ω − 1) > 0` for `d ≥ 1`, and with `p² = Ω + d`, `Ω = m + q + 1`, `(Ω − p)² + d(Ω − 1) = (p − 1)²Ω`, so the bound fails. On the physical Carrier no hosted Subject registers an observed precession (the paper's C13)."
-   },
-   {
-    "name": "FRC.Pair.leak_rate",
-    "module": "FrcCore/Theme/Pair",
-    "line": 76,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "7:A21, 7:A24, 7:A25, 7:F1, 38:C10, 38:C7, 38:C13, 38:C14, 38:X1, 38:X3 — the leak rate per chronon is `κ`-free: `(κ/S)/(p − 1) = 1/(4S) = 1/(Ω − 1)`, as the integer identities `κ · 4S = S · (p − 1)`, `4S = Ω − 1`, and the temporal face on the cover `2(Ω − 1) = 8S`."
    }
   ],
   "C14": [
    {
     "name": "FRC.Pair.joint_cycle",
     "module": "FrcCore/Theme/Pair",
-    "line": 96,
+    "line": 108,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A25, 38:C14, 38:B5, 38:B7 — the joint cycle of a `κ`-odd pair with `S` even: `κ = 2a + 1`, `S = 2m`, `ℓ` a common multiple of `2a + 1` and `m` with `ℓ/m` odd (`ℓ = (2a + 1)(2u + 1) = m(2v + 1)`). At `4ℓ` ticks the shell is home (`4ℓ ≡ 0 mod 4κ`) and the Carrier reads the half (`4ℓ ≡ 4m = (Ω − 1)/2 mod 8m`); at `8ℓ` both are home. At the instance `ℓ = 87 = 3 · 29`."
+    "doc": "7:A25, 38:C14 — the joint cycle of a `κ`-odd pair with `S` even: `κ = 2a + 1`, `S = 2m`, `ℓ` a common multiple of `2a + 1` and `m` with `ℓ/m` odd (`ℓ = (2a + 1)(2u + 1) = m(2v + 1)`). At `4ℓ` ticks the shell is home (`4ℓ ≡ 0 mod 4κ`) and the Carrier reads the half (`4ℓ ≡ 4m = (Ω − 1)/2 mod 8m`); at `8ℓ` both are home. At the instance `ℓ = 87 = 3 · 29`."
    },
    {
     "name": "FRC.Pair.joint_cycle_frame",
     "module": "FrcCore/Theme/Pair",
-    "line": 124,
+    "line": 136,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1110,7 +961,7 @@
    {
     "name": "FRC.Pair.joint_return_iff",
     "module": "FrcCore/Theme/Pair",
-    "line": 140,
+    "line": 152,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1119,284 +970,109 @@
    {
     "name": "FRC.Pair.joint_return_eight",
     "module": "FrcCore/Theme/Pair",
-    "line": 149,
+    "line": 161,
     "axioms": [],
     "tier": 0,
     "ok": true,
     "doc": "7:A25, 38:C14 — every common multiple of the periods `4κ` (`κ = 2a + 1` odd) and `8m` (`S = 2m` even) is eight times a common multiple of `κ` and `m`: with `joint_return_iff` the least joint return is `8ℓ`, `ℓ = lcm(κ, m)`, and its half `4ℓ` is `joint_cycle_frame`'s sign event (`ℓ/m = κ/gcd(κ, m)` is odd)."
-   },
-   {
-    "name": "FRC.Pair.leak_rate",
-    "module": "FrcCore/Theme/Pair",
-    "line": 76,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "7:A21, 7:A24, 7:A25, 7:F1, 38:C10, 38:C7, 38:C13, 38:C14, 38:X1, 38:X3 — the leak rate per chronon is `κ`-free: `(κ/S)/(p − 1) = 1/(4S) = 1/(Ω − 1)`, as the integer identities `κ · 4S = S · (p − 1)`, `4S = Ω − 1`, and the temporal face on the cover `2(Ω − 1) = 8S`."
-   },
-   {
-    "name": "FRC.Pair.recurrence",
-    "module": "FrcCore/Theme/Pair",
-    "line": 456,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "7:A25, 38:B5, 38:C14 — the recurrence data at the instance: `696 = lcm(12, 232) = 58·12 = 3·232` is the least common return, `1392 = 2·696` the spinor recurrence; the joint cycle's `ℓ = 87 = 3·29`: at `4ℓ = 348` the shell is home (`348 ≡ 0 mod 12`) and the Carrier reads the half (`348 ≡ 116 mod 232`, `78³⁴⁸ = −1`), at `8ℓ = 696` both are home."
-   }
-  ],
-  "D1": [
-   {
-    "name": "FRC.Pair.stations",
-    "module": "FrcCore/Theme/Pair",
-    "line": 539,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:D1 — the capacity stations `4d < 13` select `{1, 2, 3, 10, 11, 12}` (shells `0, 1, 2` twice); the threading on all `232` states is `flow_stations`."
-   },
-   {
-    "name": "FRC.Pair.window",
-    "module": "FrcCore/Theme/Pair",
-    "line": 60,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:A8, 38:B2, 38:D1 — the capacity clause: `4k < p = 4κ + 1` exactly when `k ≤ κ`; the window `|k̂| ≤ κ`, and the radial ladder's `κ` shells."
-   },
-   {
-    "name": "FRC.Pair.flow_stations",
-    "module": "FrcCore/Theme/Pair",
-    "line": 477,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "7:A26, 38:C1, 38:C5, 38:D1 — the flow law as tick counts on `C₂₃₂` (`tick`): row `k` is home at `b_C = k` and at its parity image (`116`) at `b_C = 116 + k`, for every row; the count returns the row at every clock state."
-   }
-  ],
-  "D2": [
-   {
-    "name": "FRC.Pair.step_law",
-    "module": "FrcCore/Theme/Pair",
-    "line": 546,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:D2 — the step law `11π/12 + π/13 + π/232 = π − (π/156 − π/232)` as exact fractions of `π/9048` (`9048 = lcm(12, 13, 232)`): `8294 + 696 + 39 = 9029 = 9048 − (58 − 39)`; `156 = 13·12`."
    }
   ],
   "D3": [
    {
-    "name": "FRC.Grav.calibration",
-    "module": "FrcCore/Theme/Gravity",
-    "line": 562,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "21:C16, 21:A1, 38:D3 — the calibration congruence on every frame: the full cycle `2π ↦ 4κ = p − 1` is `−1`, and `(4κ)² = 1`."
-   },
-   {
-    "name": "FRC.Pair.tower_period",
+    "name": "FRC.Pair.tower_closes",
     "module": "FrcCore/Theme/Pair",
-    "line": 554,
+    "line": 577,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "38:D3 — the scale-tower circuit: the tower's period is the drive's, `4κ = 12 = p − 1`, with the period points `0`, `13/2` (the seam, `2·6 < 13 < 2·7`) and `13`."
-   }
-  ],
-  "D5": [
-   {
-    "name": "FRC.Drift.channel_q4",
-    "module": "FrcCore/Theme/Drift",
-    "line": 55,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "21:A9, 38:D5 — the channel `C_{p−1} ∩ C_{2(p+1)} = Q₄` on every shell: with `p − 1 = 4κ`, a residue has `x^{4κ} = 1` and `x^{2(4κ + 2)} = 1` exactly when `x⁴ = 1`."
-   },
-   {
-    "name": "FRC.Pair.quarter_classes",
-    "module": "FrcCore/Theme/Pair",
-    "line": 561,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:D5 — the four rays and the four quarter classes on `𝔽₁₃`: the classes of `dlog mod 4` number three cells each, the quarter `i = g⁹` carries class `1` and `−1 = g⁶` class `2`; the quarter fold `a = 13/4` lies between `3` and `4` (`4·3 < 13 < 4·4`)."
-   }
-  ],
-  "D6": [
-   {
-    "name": "FRC.Pair.momentum_dual",
-    "module": "FrcCore/Theme/Pair",
-    "line": 568,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:D6, 38:D13 — the momentum dual `M₃` at winding `5 = g⁹ = −g³`: its stations on the tent shells are the rows `5, 10, 11` (direct, `t = 1, 2, 3`) and `2, 3, 8` (echo, `t = 10, 11, 12`), the route flipping on the odd sheets (`t = 3, 10`); the fold is `C₂₆`-periodic; the axis passages `t = 13j/5` drawn are `13/5` and `52/5`."
-   }
-  ],
-  "D7": [
-   {
-    "name": "FRC.Pair.covering_instance",
-    "module": "FrcCore/Theme/Pair",
-    "line": 580,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:D7, 38:D13 — the covering at the instance: `144` slots (twelve windings, two rays, six stations) over the `72` nodes, every node of multiplicity `3` on the even rows and `1` on the odd rows: `36` once and `36` thrice, `144 = 36 + 108`; winding `1` is `M₀` (rows `t`, no flip) and winding `5` is `M₃`."
-   },
-   {
-    "name": "FRC.Pair.covering_parity",
-    "module": "FrcCore/Theme/Pair",
-    "line": 323,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:D12, 38:D7 — **the covering parity theorem** (Theorem *The covering parity theorem*, Lemma *The all-shell parity table*). On an odd prime shell `p`, a node of shell `a` and row `k` (`0 < a, k < p`) with `M = k a⁻¹` (`aM ≡ k`, `0 < M < p`) has the four candidate slots with wrap counts `A = ⌊aM/p⌋`, `B = ⌊(p − M)a/p⌋`, `C = ⌊M(p − a)/p⌋`, `D = ⌊(p − M)(p − a)/p⌋`, the quotients of the division algorithm. Then the reflection identity four ways, `A + B + 1 = a`, `A + C + 1 = M`, `C + D + 1 = p − a`, `B + D + 1 = p − M`; `aM = pA + k` exactly; and the multiplicity `μ = mu A B C D` of the node satisfies `μ = 3` exactly when `k` is even, `μ ∈ {1, 3}` (so no node is missed), and on an odd row the single match is direct (`A` even or `B` odd, parameter `a`) exactly when the shell `a` is odd."
-   }
-  ],
-  "D8": [
-   {
-    "name": "FRC.Pair.ramification",
-    "module": "FrcCore/Theme/Pair",
-    "line": 589,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:D8 — the half-cell ramification `t_{1/2} = 13/(2m)` lies in the drawn first segment `[0, 13/4]` for every sibling `m ≥ 2` (`4·13 ≤ 13·2m`) and not for `M₀` (`m = 1`, `13/2` the seam); the axis passage `13/m` is drawn exactly for `m ≥ 4`."
-   }
-  ],
-  "D9": [
-   {
-    "name": "FRC.Pair.fusion",
-    "module": "FrcCore/Theme/Pair",
-    "line": 595,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:D9 — the horizon fold fusion `5·39 ≡ −13 (mod 104)`: `5·39 + 13 = 208 = 2·104`, `104 = 8·13`, `39 = 3·13`; eight ray ends fuse into four points (`8 = 2·4`)."
+    "doc": "38:D3 (p38027) — **the tower closes** on a frame: `κ` scale steps `g⁴` of four heights make `4κ = p − 1`, one drive revolution, `(g⁴)^κ = 1`, and no earlier rung returns, `(g⁴)^j ≠ 1` for `0 < j < κ`."
    }
   ],
   "D12": [
    {
-    "name": "FRC.Pair.reflection_identity",
+    "name": "FRC.Pair.tent_row_even",
     "module": "FrcCore/Theme/Pair",
-    "line": 253,
+    "line": 614,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "38:D12 — the reflection identity on a prime shell: for `0 < a, b < p` the quotients of `ab` and `(p − a)b` by `p` sum to `b − 1`, `⌊ab/p⌋ + ⌊(p − a)b/p⌋ + 1 = b`. The quotients are the division algorithm's: `ab = p q₁ + (ab mod p)` and `(p − a)b = p q₂ + ((p − a)b mod p)` (`FRC.Nat.mod_spec` names them, `quot_unique` makes them unique)."
+    "doc": "38:D12 — the tent fold, even sheet: a slot product `u = p·(2v) + r` (wrap count `2v`, remainder `r`) lands on the row `r` with `u = 2p·v + r`, so `u ≡ row (mod 2p)`."
    },
    {
-    "name": "FRC.Pair.parity_table",
+    "name": "FRC.Pair.tent_row_odd",
     "module": "FrcCore/Theme/Pair",
-    "line": 308,
+    "line": 619,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "38:D12 — the eight-case parity table, decided by the kernel on the residues: with `x = ā`, `y = M̄`, `z = α = A mod 2`, `u, v, t` the parities of `B, C, D` and `w = k̄`, the relations `k̄ = ā M̄ + α`, `A + B + 1 = a`, `A + C + 1 = M`, `C + D + 1 = p − a` force `μ = 3` exactly when `k̄ = 0`, `μ ∈ {1, 3}`, and on an odd row the single match is a direct slot (wrap `A` even or `B` odd, parameter `a`) exactly when `a` is odd."
+    "doc": "38:D12 — the tent fold, odd sheet: a slot product `u = p·(2v + 1) + r` with `r < p` lands on the reflected row `p − r`, and `u + (p − r) = 2p·(v + 1)`, so `u ≡ −row (mod 2p)`."
+   },
+   {
+    "name": "FRC.Pair.tent_row_of_plus",
+    "module": "FrcCore/Theme/Pair",
+    "line": 627,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "38:D12 — the converse on the even sheet: if `u = p·w + r` with `r < p` and `u = 2p·j + k` with `k < p`, then the wrap count is `w = 2j`, even, and the row is `r = k`."
+   },
+   {
+    "name": "FRC.Pair.tent_row_of_minus",
+    "module": "FrcCore/Theme/Pair",
+    "line": 642,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "38:D12 — the converse on the odd sheet: if `u = p·w + r` with `r < p` and `u + k = 2p·j` with `0 < k < p`, then the wrap count `w` is odd and the reflected row is `p − r = k`."
+   },
+   {
+    "name": "FRC.Pair.crt_odd",
+    "module": "FrcCore/Theme/Pair",
+    "line": 667,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "38:D12 — the step modulo `2p`: for an odd `p` and `k < p`, a number congruent to `k` modulo `p` and of the parity of `k` is congruent to `k` modulo `2p`."
+   },
+   {
+    "name": "FRC.Pair.four_products_one_odd",
+    "module": "FrcCore/Theme/Pair",
+    "line": 697,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "38:D12 — **the parity count**: for an odd `p`, `M ≤ p` and `a ≤ p`, exactly one of the four products `Ma, M(p − a), (p − M)a, (p − M)(p − a)` is odd."
    },
    {
     "name": "FRC.Pair.covering_parity",
     "module": "FrcCore/Theme/Pair",
-    "line": 323,
+    "line": 335,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "38:D12, 38:D7 — **the covering parity theorem** (Theorem *The covering parity theorem*, Lemma *The all-shell parity table*). On an odd prime shell `p`, a node of shell `a` and row `k` (`0 < a, k < p`) with `M = k a⁻¹` (`aM ≡ k`, `0 < M < p`) has the four candidate slots with wrap counts `A = ⌊aM/p⌋`, `B = ⌊(p − M)a/p⌋`, `C = ⌊M(p − a)/p⌋`, `D = ⌊(p − M)(p − a)/p⌋`, the quotients of the division algorithm. Then the reflection identity four ways, `A + B + 1 = a`, `A + C + 1 = M`, `C + D + 1 = p − a`, `B + D + 1 = p − M`; `aM = pA + k` exactly; and the multiplicity `μ = mu A B C D` of the node satisfies `μ = 3` exactly when `k` is even, `μ ∈ {1, 3}` (so no node is missed), and on an odd row the single match is direct (`A` even or `B` odd, parameter `a`) exactly when the shell `a` is odd."
-   },
-   {
-    "name": "FRC.Pair.parity_instance",
-    "module": "FrcCore/Theme/Pair",
-    "line": 606,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:D12 at the instance — the reflection identity `⌊ab/13⌋ + ⌊(13 − a)b/13⌋ + 1 = b` for all `0 < a, b < 13`, and the parity decider: for every node (shell `a ∈ {1, 2, 3}`, row `k`), with `M = k a⁻¹`, the four candidate wraps give `μ = 3` on the even rows and `1` on the odd rows (`FRC.Pair.mu`); the general theorem is `covering_parity`."
-   },
-   {
-    "name": "FRC.Pair.mult_eq_mu",
-    "module": "FrcCore/Theme/Pair",
-    "line": 616,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:D12, 38:D7 — the parity decider agrees with the covering at the instance: for every node (shell `a ∈ {1, 2, 3}`, row `k`) on either route, the multiplicity counted over the `144` slots (`mult`) is the decider's value (`mu`)."
-   }
-  ],
-  "D13": [
-   {
-    "name": "FRC.Pair.covering_instance",
-    "module": "FrcCore/Theme/Pair",
-    "line": 580,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:D7, 38:D13 — the covering at the instance: `144` slots (twelve windings, two rays, six stations) over the `72` nodes, every node of multiplicity `3` on the even rows and `1` on the odd rows: `36` once and `36` thrice, `144 = 36 + 108`; winding `1` is `M₀` (rows `t`, no flip) and winding `5` is `M₃`."
-   },
-   {
-    "name": "FRC.Pair.momentum_dual",
-    "module": "FrcCore/Theme/Pair",
-    "line": 568,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "38:D6, 38:D13 — the momentum dual `M₃` at winding `5 = g⁹ = −g³`: its stations on the tent shells are the rows `5, 10, 11` (direct, `t = 1, 2, 3`) and `2, 3, 8` (echo, `t = 10, 11, 12`), the route flipping on the odd sheets (`t = 3, 10`); the fold is `C₂₆`-periodic; the axis passages `t = 13j/5` drawn are `13/5` and `52/5`."
+    "doc": "38:D12 — **the covering parity theorem** (Theorem *The covering parity theorem*, Lemma *The all-shell parity table*). On an odd prime shell `p`, a node of shell `a` and row `k` (`0 < a, k < p`) with `M = k a⁻¹` (`aM ≡ k`, `0 < M < p`) has the four candidate slots with wrap counts `A = ⌊aM/p⌋`, `B = ⌊(p − M)a/p⌋`, `C = ⌊M(p − a)/p⌋`, `D = ⌊(p − M)(p − a)/p⌋`, the quotients of the division algorithm. Then the reflection identity four ways, `A + B + 1 = a`, `A + C + 1 = M`, `C + D + 1 = p − a`, `B + D + 1 = p − M`; `aM = pA + k` exactly; and the multiplicity `μ = mu A B C D` of the node satisfies `μ = 3` exactly when `k` is even, `μ ∈ {1, 3}` (so no node is missed), and on an odd row the single match is direct (`A` even or `B` odd, parameter `a`) exactly when the shell `a` is odd."
    }
   ],
   "X1": [
    {
     "name": "FRC.Pair.leak_rate",
     "module": "FrcCore/Theme/Pair",
-    "line": 76,
+    "line": 88,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A21, 7:A24, 7:A25, 7:F1, 38:C10, 38:C7, 38:C13, 38:C14, 38:X1, 38:X3 — the leak rate per chronon is `κ`-free: `(κ/S)/(p − 1) = 1/(4S) = 1/(Ω − 1)`, as the integer identities `κ · 4S = S · (p − 1)`, `4S = Ω − 1`, and the temporal face on the cover `2(Ω − 1) = 8S`."
-   },
-   {
-    "name": "FRC.Pair.two_faces",
-    "module": "FrcCore/Theme/Pair",
-    "line": 510,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "7:A24, 38:C7, 38:C10, 38:X1 — the two faces at the instance: the angular face `12/232 = 3/58 = κ/S`, the temporal face `12/464 = 3/116 = κ/(2S)`, their ratio `2`; the per-chronon rate `1/232` at `(13, 233)` and at `(5, 233)`."
-   }
-  ],
-  "X3": [
-   {
-    "name": "FRC.Pair.leak_rate",
-    "module": "FrcCore/Theme/Pair",
-    "line": 76,
-    "axioms": [],
-    "tier": 0,
-    "ok": true,
-    "doc": "7:A21, 7:A24, 7:A25, 7:F1, 38:C10, 38:C7, 38:C13, 38:C14, 38:X1, 38:X3 — the leak rate per chronon is `κ`-free: `(κ/S)/(p − 1) = 1/(4S) = 1/(Ω − 1)`, as the integer identities `κ · 4S = S · (p − 1)`, `4S = Ω − 1`, and the temporal face on the cover `2(Ω − 1) = 8S`."
-   },
-   {
-    "name": "FRC.S13.floor_value",
-    "module": "FrcMathlib/S13",
-    "line": 47,
-    "axioms": [
-     "Classical.choice",
-     "Quot.sound",
-     "propext"
-    ],
-    "tier": 2,
-    "ok": true,
-    "doc": "38:P1, 38:X3, 38:C11 — the floor `a₀ = cH₀/2π` at `H₀ = 67.4 km s⁻¹ Mpc⁻¹` (`FRC.Chart.floor_value`, `Theme/Chart.lean`; the master's L1)."
+    "doc": "7:A21, 7:A24, 7:A25, 7:F1, 38:C7, 38:C10, 38:X1 — the leak rate per chronon is `κ`-free: `(κ/S)/(p − 1) = 1/(4S) = 1/(Ω − 1)`, as the integer identities `κ · 4S = S · (p − 1)`, `4S = Ω − 1`, and the temporal face on the cover `2(Ω − 1) = 8S`."
    }
   ],
   "X4": [
    {
-    "name": "FRC.Shell.Frame.frame_triple",
-    "module": "FrcCore/Theme/Projective",
-    "line": 582,
+    "name": "FRC.Shell.Prime.frame_triple",
+    "module": "FrcCore/Theme/Hopf",
+    "line": 110,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A13, 38:A9, 38:X4 — on a frame (`Frame.fld`): `Fld.frame_triple`."
+    "doc": "7:A12, 38:A9, 38:X4 — the frame triple on every prime shell (`Fld.frame_triple` under primality)."
    },
    {
     "name": "FRC.Shell.Frame.unit_split",
@@ -1406,43 +1082,62 @@
     "tier": 0,
     "ok": true,
     "doc": "7:A12, 7:A13, 38:A9, 38:B6, 38:X4 — **the split fibration**, `unit_split_let`'s statement with the unit `unit g κ = diag(g^κ, −g^κ)` and the diagonal matrices `diag a d` named (so that the key files re-elaborate it); the clauses are `unit_split_let`'s (1)–(8): the centraliser of the unit is the diagonal torus inside the Borel, the unit is not scalar, the circle lands in the torus, the conjugates fill the quadric `a² + bc = −1` and every point is reached, the quadric is the unit sphere, and two frames over one point differ by an element of the centraliser."
-   },
+   }
+  ],
+  "P2": [
    {
-    "name": "FRC.Shell.Frame.hopf_counts",
-    "module": "FrcCore/Theme/Projective",
-    "line": 442,
+    "name": "FRC.Pair.past_cone_label",
+    "module": "FrcCore/Theme/Pair",
+    "line": 591,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A11, 7:A13, 38:A7, 38:A9, 38:X4, 00:C19 — on a frame (`Frame.fld`): `Fld.hopf_counts`."
-   }
-  ],
-  "P1": [
-   {
-    "name": "FRC.S13.floor_value",
-    "module": "FrcMathlib/S13",
-    "line": 47,
-    "axioms": [
-     "Classical.choice",
-     "Quot.sound",
-     "propext"
-    ],
-    "tier": 2,
-    "ok": true,
-    "doc": "38:P1, 38:X3, 38:C11 — the floor `a₀ = cH₀/2π` at `H₀ = 67.4 km s⁻¹ Mpc⁻¹` (`FRC.Chart.floor_value`, `Theme/Chart.lean`; the master's L1)."
+    "doc": "38:P2 (p38055) — **registration on the past cone** on a frame: the cell `k` has the drive state `k · g^s` at chronon `s`; the node of route `+1` and lookback `k` at `τ ≥ k` carries the label `k · g^{τ−k}`, the state at `τ − k`, which `k` drive steps carry to the state at `τ`."
    },
    {
-    "name": "FRC.S13.running_floor",
-    "module": "FrcMathlib/S13",
-    "line": 56,
-    "axioms": [
-     "Classical.choice",
-     "Quot.sound",
-     "propext"
-    ],
-    "tier": 2,
+    "name": "FRC.Pair.past_cone_label_mod",
+    "module": "FrcCore/Theme/Pair",
+    "line": 598,
+    "axioms": [],
+    "tier": 0,
     "ok": true,
-    "doc": "38:P1 — the running floor tracks the registered rate, `a₀(z)/a₀(0) = H(z)/H(0)` (`FRC.Chart.running_floor`, `Theme/Chart.lean`; the master's P1)."
+    "doc": "38:P2 (p38055) — **the periodic lift** of the past-cone label: for every lookback `k` and chronon `τ`, with the exponent `τ − k` taken modulo `p − 1` (as the representative of `τ + (p − 1)k − k`), the label `k · g^{(τ−k) mod (p−1)}` is carried by `k` drive steps to the state `k · g^τ`."
+   },
+   {
+    "name": "FRC.Pair.fold_class_rung_free",
+    "module": "FrcCore/Theme/Sky",
+    "line": 31,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "38:P2, 38:B8 (p38055, p38059) — **the class of a label is free of the rung**: the class quotient `x ↦ x^κ` of the fold gives the same value on every shell, `(g^{4a} x)^κ = x^κ`, since `g^{4κ} = g^{p−1} = 1`."
+   },
+   {
+    "name": "FRC.Pair.past_cone_ratio",
+    "module": "FrcCore/Theme/Sky",
+    "line": 130,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "38:P2 (p38055) — **the clock-free ratio of two rows**: if `X` is retarded by `k` steps to `k · g^τ` and `Y` by one step to `g^τ`, then `X · g^{k−1} = k · Y`, so the images satisfy `X^κ (g^{k−1})^κ = k^κ Y^κ`: the ratio of the images of the rows `k` and `1` is `(k g^{1−k})^κ`, with no `τ`."
+   },
+   {
+    "name": "FRC.Pair.ratio_orientation",
+    "module": "FrcCore/Theme/Sky",
+    "line": 152,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "38:P2 (p38055) — **the rung factor of a ratio is a power of the orientation**: if `g^κ · i = 1` then `(g^{k−1})^κ · i^{k−1} = 1`, that is `(g^{1−k})^κ = i^{k−1}`."
+   },
+   {
+    "name": "FRC.Pair.past_cone_ratio_orientation",
+    "module": "FrcCore/Theme/Sky",
+    "line": 157,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "38:P2, 38:B8 (p38055, p38059) — **the ratio of two rows reads the orientation**: with `X` retarded by `k` steps to `k · g^τ`, `Y` by one step to `g^τ`, and `g^κ · i = 1`, the images satisfy `X^κ = k^κ · i^{k−1} · Y^κ`."
    }
   ]
  }

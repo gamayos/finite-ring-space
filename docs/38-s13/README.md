@@ -412,8 +412,10 @@ quarter is Ihat = g^{-kappa} = 5 = i (order 4), and heights
 
     g = g^4 * g^{-3} = 3 * 5 = 2   on F13:
 
-one chronon = one scale step times one quarter turn,
-psi_{tau+1} = g psi_tau = i (3 psi_tau) -- the scale descent and
+one chronon = one scale step times one quarter turn: the drawn
+register advances as W_{tau+1} = g W_tau = i (3 W_tau), and the
+coefficient function as the pullback Psi_{tau+1}(x) = Psi_tau(g^{-1} x)
+-- the scale descent and
 the drive step are one act, seen radially versus temporally (the
 CRT factorization C12 = C4 x C3, the channel of 00:C20; the unit
 exponents are exact at kappa = 3). Isotropy of emission and
