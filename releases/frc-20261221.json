@@ -5,7 +5,7 @@
  "repository": "finite-ring-space",
  "tag": "frc-20261221",
  "commit": "56ebb33bbdb71c337bded4234d06d0ac50e8b396",
- "pushed": true,
+ "pushed": false,
  "lean": {
   "toolchain": "leanprover/lean4:v4.34.0",
   "mathlib": "695d840c1dabb4c98dc38ff1874d51e0d465d6a4"
