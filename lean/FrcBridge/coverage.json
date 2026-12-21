@@ -350,30 +350,23 @@
   {
    "master": "C16",
    "paper": "38:A2",
-   "status": "shared theorem",
-   "lean": "FRC.Subject.spinor, FRC.Subject.two_part",
-   "note": "12 October 2026 (38-s13): the spinor dichotomy and the 2-parts are C16's clauses and 38:A2's; 38:A2's key adds the tower congruence's solvability for every odd κ (FRC.Pair.tower_solvable) and the instance, C16's the no-isomorphism clause"
-  },
-  {
-   "master": "C16",
-   "paper": "38:B4",
    "status": "no shared clause",
    "lean": null,
-   "note": "12 October 2026 (38-s13): 38:B4's key is the sky chronon C₂₄ as the fibre product of C₁₂ and C₈ over C₄ with the cycle's return (FRC.Pair.sky_chronon, FRC.Cycle.cyc_add_n); C16's key is the spinor fold and the 2-parts of p − 1 and Ω − 1"
+   "note": "21 December 2026 (38-s13's framework sync): 38:A2's key is the tower congruence 4a = κb + 1 for every odd κ and the unit solution exactly at κ = 3 (FRC.Pair.tower_solvable, tower_unit); C16's key is the spinor dichotomy and the 2-parts (FRC.Subject.spinor, two_part). The two congruences have the same solvability (a = s, b = r mod 4), which no core theorem states; the spinor clause is 38:A13's, bridged (C16_38A13)."
   },
   {
    "master": "C19",
    "paper": "38:A7",
-   "status": "shared theorem",
-   "lean": "FRC.Shell.Frame.hopf_section, FRC.Shell.Frame.hopf_counts",
-   "note": "12 October 2026 (38-s13): 38:A7's key conjoins the two theorems of C19's key; the frame counts of the instance are the ledger file's"
+   "status": "bridged",
+   "lean": "FRC.Bridge.C19_38A7",
+   "note": "21 December 2026 (38-s13's framework sync): 38:A7's key conjoins the Hopf section and counts on every prime shell (FRC.Shell.Prime.hopf_section, hopf_counts), C19's on a frame (FRC.Shell.Frame.hopf_section, hopf_counts); the bridge derives the fixed-point-free boosts and the cone chart's p(p − 1) cells from each."
   },
   {
    "master": "C20",
    "paper": "38:A3",
    "status": "shared theorem",
    "lean": "FRC.Subject.channel",
-   "note": "12 October 2026 (38-s13): the mass–energy channel on every prime shell is both keys' clause; 38:A3's key adds the instance's gcds and N(i) on 𝔽₁₃ (FRC.Pair.channel_instance), C20's the Carrier instance 78⁵⁸ = 89 (FRC.Subject.channel_233)"
+   "note": "21 December 2026 (38-s13's framework sync): 38:A3's key is the mass–energy channel on every prime shell alone (FRC.Subject.channel), the instance values at 13 having left the core for the N row 38:A1; C20's key adds the Carrier instance 78⁵⁸ = 89 (FRC.Subject.channel_233). 12 October 2026: the channel was both keys' clause."
   },
   {
    "master": "C10",
@@ -511,9 +504,9 @@
   {
    "master": "F4",
    "paper": "38:A2",
-   "status": "shared theorem",
-   "lean": "FRC.Subject.spinor",
-   "note": "17 October 2026 (the binding of F4 and F6, block-f-f4-f6-execution-20261017.md): the spinor dichotomy is F4's clause 'a product iff κ odd (C16)' and 38:A2's; F4's key adds the division fold (FRC.Observation.quotient_fold) and its core (fold_core), the shared core, the forced basis and the classicality index, 38:A2's the 2-parts (two_part), the tower congruence's solvability (FRC.Pair.tower_solvable) and the instance; the same clause as C16's pair with 38:A2"
+   "status": "no shared clause",
+   "lean": null,
+   "note": "21 December 2026 (38-s13's framework sync): 38:A2's key no longer conjoins FRC.Subject.spinor (the tower congruence and its unit solution alone); the clause F4 shares, the fold a product for odd κ, is 38:A13's, bridged (F4_38A13)."
   },
   {
    "master": "G16",
@@ -771,22 +764,22 @@
    "master": "C22",
    "paper": "38:A7",
    "status": "shared theorem",
-   "lean": "FRC.Shell.Frame.sphere_det, FRC.Shell.Frame.frame_counts, FRC.Shell.Frame.hopf_section, FRC.Shell.Frame.hopf_counts",
-   "note": "20 October 2026 (the master's witnesses, group C of claude/00-ledger-block-c-blueprint-20261019.md): both keys conjoin the norm-one sphere as SL₂ (the quaternion determinant), the frame counts and the Hopf section with its counts; the bijection of the quaternion map is 38:A7's Theme/Hopf.lean quat_bijective and C22's Theme/Spin.lean sphere_bijective, the same statement in the projective theme; C22's key adds the frame triple, the split fibration (unit_split) and the adjoint action PGL₂ → SO₃ (ad_preserves, ad_kernel)"
+   "lean": "FRC.Shell.Frame.sphere_det",
+   "note": "21 December 2026 (38-s13's framework sync): 38:A7's key conjoins the Prime forms of the Hopf section and counts, the sphere determinant and the quaternion bijection; C22's conjoins the sphere determinant with the frame triple, the split fibration and the adjoint action: FRC.Shell.Frame.sphere_det is the theorem both keys conjoin."
   },
   {
    "master": "C22",
    "paper": "38:A9",
    "status": "shared theorem",
-   "lean": "FRC.Shell.Frame.frame_triple, FRC.Shell.Frame.unit_split, FRC.Shell.Frame.hopf_counts, FRC.Shell.Frame.frame_counts",
-   "note": "20 October 2026 (group C): 38:A9's key states the frame triple, the Hopf section and counts and the split fibration on every prime shell (the Prime.* forms of Theme/Hopf.lean) with the sphere-area rung and the conic count; C22's key states the same theorems in their Frame forms (Theme/Projective.lean), the shared clauses the triple, unit_split, the counts; C22 adds SO₃"
+   "lean": "FRC.Shell.Frame.unit_split, FRC.Shell.Frame.frame_counts",
+   "note": "21 December 2026 (38-s13's framework sync): 38:A9 carries the key p38050 under 7-spacetime's binding (7:A12; make_keys.py SUPERSEDES), which conjoins the Prime forms of the frame triple and the Hopf section and counts with FRC.Shell.Frame.unit_split and frame_counts, both in C22's key."
   },
   {
    "master": "C22",
    "paper": "38:X4",
    "status": "shared theorem",
-   "lean": "FRC.Shell.Frame.frame_triple, FRC.Shell.Frame.unit_split, FRC.Shell.Frame.hopf_counts",
-   "note": "20 October 2026 (group C): 38:X4's key is exactly the frame triple, unit_split and the Hopf counts; C22's key conjoins the three and adds the sphere, the section and the adjoint action"
+   "lean": "FRC.Shell.Frame.unit_split",
+   "note": "21 December 2026 (38-s13's framework sync): 38:X4's key is the frame triple on every prime shell (FRC.Shell.Prime.frame_triple) and the split fibration (FRC.Shell.Frame.unit_split); C22's key conjoins unit_split with the frame form of the triple, the sphere, the section and the adjoint action."
   },
   {
    "master": "C21",
@@ -948,6 +941,20 @@
    "status": "no shared clause",
    "lean": null,
    "note": "2 December 2026 (T70): 3:E1's key is the minimal extension and the causal classes (neg_sq_is_square, no_causal_root, Theme/Causal.lean's similitude, class_flip, null_elliptic, plane_nonzero, Ext.w_sq); C3's key is the signature and the half class (FRC.Subject.signature, half_class), no clause in common"
+  },
+  {
+   "master": "C16",
+   "paper": "38:A13",
+   "status": "bridged",
+   "lean": "FRC.Bridge.C16_38A13",
+   "note": "21 December 2026 (38-s13's framework sync): master implies paper: 38:A13's key is the spinor dichotomy on the naturals (FRC.Pair.spinor_dichotomy), C16's on a frame (FRC.Subject.spinor); the bridge derives the solvability of the fold congruence for odd κ from each."
+  },
+  {
+   "master": "F4",
+   "paper": "38:A13",
+   "status": "bridged",
+   "lean": "FRC.Bridge.F4_38A13",
+   "note": "21 December 2026 (38-s13's framework sync): overlap: F4's key conjoins FRC.Subject.spinor with the fold and the observation theorems; the bridge derives the solvability of the fold congruence for odd κ from F4's key and from 38:A13's (FRC.Pair.spinor_dichotomy)."
   }
  ]
 }

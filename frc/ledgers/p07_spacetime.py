@@ -74,8 +74,9 @@ MID = SHELLS[:2]                              # the O(p²) searches: 𝔽₁₃ 
 ENUM = SHELLS[:1]                             # the complete enumerations (p³ and p⁴): 𝔽₁₃
 PAIRS = [(13, 233), (173, 30089), (1549, 2408561)]   # the laboratory pairs (Subject, Carrier) of 38-s13, 39-s173 and 37-sim
 P, G, OM = 13, 2, 233
-ADMISSIBLE = [(p, Om) for p in range(5, 200) for Om in range(p * p + 1, 3000)
-              if SB.admissible(p, Om)["p_prime"] and Om % 48 == 41 and arith.is_prime(Om) and all(SB.admissible(p, Om).values())]
+ADMISSIBLE = [(p, Om) for p in range(5, 200) for Om in range(p * p + 1, 3000)   # every clause but κ > 1 (38-s13's, 21 December 2026): the sweep keeps p = 5
+              if SB.admissible(p, Om)["p_prime"] and Om % 48 == 41 and arith.is_prime(Om)
+              and all(v for c, v in SB.admissible(p, Om).items() if c != "kappa_gt_1")]
 
 # The paper's predicate ledger (its appendix, predicates cited as 7:XN): the predicate(s) each check witnesses.
 LEDGER = {

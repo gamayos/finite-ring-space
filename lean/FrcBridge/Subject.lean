@@ -1,4 +1,6 @@
 import FrcCore.Keys.Subject
+import FrcCore.Keys.Quantum
+import FrcCore.Keys.Projective
 import FrcCore.Theme.Subject
 import FrcCore.Geometry
 import FrcCore.Dirac
@@ -23,6 +25,12 @@ agree on it. One namespace per pair, `FRC.Bridge.<master>_<paper>`: `Clause` the
   `−i` when `u ≡ 3`.
 * **00:C20 and 8:F4 (overlap, LM06).** `C_{p−1}` meets `C_{p+1}` in the sign: `x^{p+1} = 1` with `x ≠ 0` forces
   `x = ±1`.
+* **00:C16 and 38:A13 (master implies paper), 00:F4 and 38:A13 (overlap; 21 December 2026).** For odd `κ` the fold
+  congruence `3κr + 4s ≡ 1 (mod 4κ)` has a solution with `r < 4` and `s < κ`: C16 and F4 state it through
+  `Subject.spinor` on a frame, 38:A13 through `Pair.spinor_dichotomy` on the naturals.
+* **00:C19 and 38:A7 (overlap; 21 December 2026).** The boosts act on the projective line without fixed points, and
+  the cone chart counts `p(p − 1)` cells: C19 through `Frame.hopf_section` on a frame, 38:A7 through
+  `Prime.hopf_section` on a prime shell, which every frame is.
 * **C13's part 10:G2 (overlap, LM06).** C13 is an X row with no key; the theme's `exponent_ladder`, on every capacity,
   gives paper 10's instances (`from_theme`).
 -/
@@ -191,5 +199,59 @@ theorem from_paper : Clause :=
   | ⟨h1, h2, h3, h4, h5, _⟩ => ⟨h1, h2, h3, h4, fun κ => (h5 κ).1.trans (h5 κ).2⟩
 
 end C13_10G2
+
+namespace C16_38A13
+
+/-- The clause 00:C16 and 38:A13 share: for odd `κ` the fold congruence `3κr + 4s ≡ 1 (mod 4κ)` is solvable with
+`r < 4` and `s < κ`. -/
+def Clause (κ : Nat) : Prop := κ % 2 = 1 → ∃ r s : Nat, r < 4 ∧ s < κ ∧ (3 * κ * r + 4 * s) % (4 * κ) = 1
+
+/-- From the master's key `FRC.Ledger.p00151` (00:C16), its conjunct `Subject.spinor`. -/
+theorem from_master {p κ : Nat} [Pos p] {g : Shell p} (F : Frame p κ g) : Clause κ := fun h =>
+  (FRC.Ledger.p00151.1 F).2.2.2.1 h
+
+/-- From the paper's key `FRC.Ledger.p38057` (38:A13), at the capacity `S = 2`, which satisfies its clause `S ≡ 2 (mod 4)`. -/
+theorem from_paper {p κ : Nat} [Pos p] {g : Shell p} (F : Frame p κ g) : Clause κ := fun h =>
+  (FRC.Ledger.p38057 κ 2 F.cap_pos rfl).2.2.2.1 h
+
+end C16_38A13
+
+namespace F4_38A13
+
+/-- The clause 00:F4 and 38:A13 share: for odd `κ` the fold congruence `3κr + 4s ≡ 1 (mod 4κ)` is solvable, the fold
+being then a product. -/
+def Clause (κ : Nat) : Prop := κ % 2 = 1 → ∃ r s : Nat, r < 4 ∧ s < κ ∧ (3 * κ * r + 4 * s) % (4 * κ) = 1
+
+/-- From the master's key `FRC.Ledger.p00062` (00:F4), its conjunct `Subject.spinor`. -/
+theorem from_master {p κ : Nat} [Pos p] {g : Shell p} (F : Frame p κ g) : Clause κ := fun h =>
+  (FRC.Ledger.p00062.2.2.1 F).2.2.2.1 h
+
+/-- From the paper's key `FRC.Ledger.p38057` (38:A13), at the capacity `S = 2`. -/
+theorem from_paper {p κ : Nat} [Pos p] {g : Shell p} (F : Frame p κ g) : Clause κ := fun h =>
+  (FRC.Ledger.p38057 κ 2 F.cap_pos rfl).2.2.2.1 h
+
+end F4_38A13
+
+namespace C19_38A7
+
+/-- The clause 00:C19 and 38:A7 share: for every nonsquare `ν`, the boosts act on the projective line without fixed
+points, and the cone chart counts `p(p − 1)` cells. -/
+def Clause (p : Nat) [Pos p] : Prop :=
+  ∀ {ν : Shell p}, (¬ ∃ y : Shell p, y * y = ν) →
+    (∀ α β x y : Shell p, β ≠ 0 → (x ≠ 0 ∨ y ≠ 0) → ¬ Frame.PEq ((Frame.boost ν α β).act x y) (x, y)) ∧
+    Frame.natCount (fun _ => True) p * Frame.natCount (fun b => b ≠ 0) p = p * (p - 1)
+
+/-- From the master's key `FRC.Ledger.p00190` (00:C19), its conjunct `Frame.hopf_section`. -/
+theorem from_master {p κ : Nat} [Pos p] {g : Shell p} (F : Frame p κ g) : Clause p := fun hν =>
+  ⟨(FRC.Ledger.p00190.1 F hν).1, (FRC.Ledger.p00190.1 F hν).2.2.2.2.2.1⟩
+
+/-- From the paper's key `FRC.Ledger.p38007` (38:A7), its conjunct `Prime.hopf_section`, on the prime shell of the
+frame. -/
+theorem from_paper {p κ : Nat} [Pos p] {g : Shell p} (F : Frame p κ g) : Clause p := fun hν =>
+  have hp : FRC.Nat.isPrime p :=           -- every framed shell is prime (as `FRC.Bridge.frame_isPrime` of the Carrier's bridges)
+    Prime.isPrime_of_no_zero_divisors (Nat.le_of_lt F.two_lt_p) (fun h => F.mul_eq_zero h)
+  ⟨(FRC.Ledger.p38007.1 hp hν).1, (FRC.Ledger.p38007.1 hp hν).2.2.2.2.2.1⟩
+
+end C19_38A7
 
 end FRC.Bridge

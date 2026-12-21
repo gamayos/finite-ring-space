@@ -22,7 +22,7 @@ torus. Exact integers only, the standard library only (gate G09). The first ledg
 The pair (p, Ω) of 38-s13 (12 October 2026; the python side of `lean/FrcCore/Theme/Pair.lean` and of the A-block of
 `lean/FrcCore/S13.lean`):
 
-    admissible(p, Om)        the pair's admissibility: p, Ω prime, p = 4κ + 1, Ω = 4S + 1, κ odd, S ≡ 2 (4), S ≡ 1 (3), p² < Ω
+    admissible(p, Om)        the pair's admissibility: p, Ω prime, p = 4κ + 1, Ω = 4S + 1, κ odd, κ > 1, S ≡ 2 (4), S ≡ 1 (3), p² < Ω
     pair(p, Om, g)           (κ, S, i, g⁴, g⁹) on the drive g: i = −g^κ = g^{3κ}, the tower g = g⁴ · i at κ = 3 (38:A1, A2)
     tower_solution(kappa)    the (a, b) with 4a = κb + 1 for odd κ: ((3κ + 1)/4, 3) or ((κ + 1)/4, 1) (38:A2; Pair.tower_solvable)
     carrier_roots(Om, g)     (q, ħ, octant): q = g^S the quarter, q² = −1, ħ = −q = q⁻¹, ζ₈ = g^{S/2} with ζ₈² = q (38:A4)
@@ -141,12 +141,13 @@ def boost_act(v, P, nu, p):
 
 # ---- the pair (p, Ω) of 38-s13 ----------------------------------------------------------------------------------------
 def admissible(p, Om):
-    """The pair's admissibility (38-s13, §2): p = 4κ + 1 and Ω = 4S + 1 prime, κ odd, S ≡ 2 (mod 4), S ≡ 1 (mod 3),
-    and the nesting p² < Ω. Returns the dict of clauses."""
+    """The pair's admissibility (38-s13, §2): p = 4κ + 1 and Ω = 4S + 1 prime, κ odd and κ > 1, S ≡ 2 (mod 4),
+    S ≡ 1 (mod 3), and the nesting p² < Ω. Returns the dict of clauses (κ > 1 as "kappa_gt_1" since 21 December 2026;
+    a caller that keeps the shell p = 5 drops that clause by name)."""
     k, S = (p - 1) // 4, (Om - 1) // 4
     return {"p_prime": arith.is_prime(p), "Om_prime": arith.is_prime(Om), "p_form": p == 4 * k + 1,
-            "Om_form": Om == 4 * S + 1, "kappa_odd": k % 2 == 1, "S_mod4": S % 4 == 2, "S_mod3": S % 3 == 1,
-            "nesting": p * p < Om}
+            "Om_form": Om == 4 * S + 1, "kappa_odd": k % 2 == 1, "kappa_gt_1": k > 1, "S_mod4": S % 4 == 2,
+            "S_mod3": S % 3 == 1, "nesting": p * p < Om}
 
 
 def pair(p, Om, g):

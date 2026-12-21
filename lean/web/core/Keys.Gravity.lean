@@ -1065,7 +1065,7 @@ theorem cyc_add_mod (n : Nat) (hn : 0 < n) (f : Nat → Shell p) (i s : Nat) :
     cyc n f (i % n + s) = cyc n f (i + s) := by
   show f ((i % n + s) % n) = f ((i + s) % n); rw [FRC.Nat.mod_add_mod i s n hn]
 
-/-- 21:X3, 00:E5, 00:E10, 38:B4 — the drive returns after `n` steps: a function on the cycle read `n` sites on is itself, so a permutation of
+/-- 21:X3, 00:E5, 00:E10 — the drive returns after `n` steps: a function on the cycle read `n` sites on is itself, so a permutation of
 the cycle has finite order and what it moves comes back. -/
 theorem cyc_add_n (n : Nat) (hn : 0 < n) (f : Nat → Shell p) (i : Nat) : cyc n f (i + n) = cyc n f i := by
   show f ((i + n) % n) = f (i % n)
@@ -4619,7 +4619,8 @@ theorem channel (hp : FRC.Nat.isPrime p) {h : Shell p} (hh : h * h = -1) :
     | .inr (.inr (.inl a)) => exact .inr (by rw [a, hh])
     | .inr (.inr (.inr a)) => exact .inr (by rw [a, neg_mul_neg, hh])
 
-/-- 38:A4 — C20's Carrier instance: on `Ω = 233`, `78^58 = 89 = ħ`, a root of `−1`. -/
+/-- **C20 (p00040)**, the Carrier instance: on `Ω = 233`, `78^58 = 89 = h`, a root of `−1`; the register names
+`ħ = 144 = −h` (38-s13, Section 3). -/
 theorem channel_233 : (78 : Shell 233) ^ 58 = 89 ∧ (89 : Shell 233) * 89 = -1 := by decide
 
 /-! ## C13's part 10:G2: the exponent-window ladder on every capacity -/
@@ -4768,7 +4769,7 @@ theorem quarter_pow_inj (hp : FRC.Nat.isPrime p) (h2 : 2 < p) {j : Shell p} (hj 
   | .inl hlt => exact (key (Nat.le_of_lt hlt) hr' e.symm).symm
   | .inr hge => exact key hge hr e
 
-/-- 38:A2, 00:F4, 00:F6 — **C16 (p00151), the spinor dichotomy**, on every frame (`p − 1 = 4κ`, `i = −g^κ`): `κ` is odd iff
+/-- 00:F4, 00:F6 — **C16 (p00151), the spinor dichotomy**, on every frame (`p − 1 = 4κ`, `i = −g^κ`): `κ` is odd iff
 `v₂(p − 1) = 2` (`8 ∤ p − 1`) iff the fold `(r, s) ↦ iʳ (g⁴)ˢ` is injective on `C₄ × C_κ`, and then onto `𝔽_p^×`, so
 `C_{p−1} ≅ C₄ × C_κ`; and iff `3κr + 4s ≡ 1 (mod 4κ)` is solvable. -/
 theorem spinor {κ : Nat} {g : Shell p} (F : Frame p κ g) :
@@ -4923,7 +4924,7 @@ theorem pow_dvd_odd {a k u : Nat} (hu : u % 2 = 1) : 2 ^ k ∣ 2 ^ a * u → k �
       rw [Nat.eq_of_mul_eq_mul_left (FRC.Nat.pos_pow_of_pos a (by decide : 0 < 2)) e, Frame.two_mul_mod] at hu
       exact absurd hu (by decide)
 
-/-- 38:A2 — C16's 2-parts. With `p − 1 = 2^a u` and `Ω − 1 = 2^b w`, `u, w` odd, and `m = min(a, b)`: `2^m` divides both and
+/-- 00:C16 — the 2-parts. With `p − 1 = 2^a u` and `Ω − 1 = 2^b w`, `u, w` odd, and `m = min(a, b)`: `2^m` divides both and
 `2^{m+1}` not both (the shared 2-part `C_{2^m}`), and `2^m · 2^{b−m} = 2^b` (the shared order times the cover degree is
 the Carrier's 2-part); for `Ω − 1 = 4S` the Carrier's 2-part is `8` iff `S ≡ 2 (mod 4)`. -/
 theorem two_part :
@@ -5258,20 +5259,32 @@ covering parity theorem (the subject theme's second file; 38-s13, 12 October 202
 The arithmetic of a Subject `p = 4κ + 1` hosted by a Carrier `Ω = 4S + 1`, from *The Light Cone of the Minimal Pair*
 (tree `38-s13-20260801`), on the naturals and on the shell:
 
-* **38:A2** the tower congruence `4a − κb = 1` has a solution for every odd `κ` (`tower_solvable`);
-* **38:A8, 38:B2** the resolvable window: `4k < p` exactly when `k ≤ κ`, and two window heights conserve exactly,
+* **38:A2** the tower congruence `4a − κb = 1` has a solution for every odd `κ` (`tower_solvable`), with the unit
+  solution `(1, 1)` exactly at `κ = 3` (`tower_unit`);
+* **38:A8, 38:B2** the capacity clause: `4k < p` exactly when `k ≤ κ`, and the sum of two such heights does not wrap,
   `k₁ + k₂ ≤ 2κ < 4κ` (`window`, `window_sum`);
-* **38:C10, 38:X1, 38:X3** the per-chronon leak rate `(κ/S)/(p − 1) = 1/(4S) = 1/(Ω − 1)`, `κ`-free, as integer
+* **38:C10, 38:X1** the per-chronon drift rate `(κ/S)/(p − 1) = 1/(4S) = 1/(Ω − 1)`, `κ`-free, as integer
   identities (`leak_rate`);
-* **38:C14, 38:B5, 38:B7** the joint cycle of a `κ`-odd pair (`S = 2m` even): for `ℓ` a common multiple of
-  `κ = 2a + 1` and `m` with `ℓ/m` odd, the shell is home and the Carrier reads the half at `4ℓ` ticks, both home at `8ℓ`
-  (`joint_cycle`); on frames, `g^{4ℓ} = 1` and `h^{4ℓ} = −1` (`joint_cycle_frame`);
-* **38:C1, 38:C4, 38:C5** the flow law as a tick count on the cycle, home at the row's own clock and the parity image
-  half a cycle on (`tick`, `tick_home`, `tick_half`); the half turn as the point reflection (`half_turn`);
-* **38:D12** the covering parity theorem: the reflection identity `⌊ab/p⌋ + ⌊(p − a)b/p⌋ = b − 1` on a prime shell
+* **38:C14** the joint cycle of a `κ`-odd pair (`S = 2m` even): for `ℓ` a common multiple of `κ = 2a + 1` and `m` with
+  `ℓ/m` odd, the shell is home and the Carrier reads the half at `4ℓ` steps, both home at `8ℓ` (`joint_cycle`); on
+  frames, `g^{4ℓ} = 1` and `h^{4ℓ} = −1` (`joint_cycle_frame`), and the joint returns (`joint_return_iff`,
+  `joint_return_eight`);
+* **38:C1, 38:C4** the flow law as a count on the cycle, home at the row's own clock (`tick`, `tick_home`,
+  `retarded_flow`); the half-turn of the cycle and of the spinor clock (`half_turn`, `spinor_half`);
+* **38:A12, 38:A13, 38:D3** the quarter roots on a prime field (`quarter_roots`), the spinor dichotomy with the
+  witnesses of the fold congruence bounded (`spinor_dichotomy`, `fold_bounded`) and the closing of the tower
+  (`tower_closes`);
+* **38:P2** registration on the past cone: the retarded label and its periodic lift (`past_cone_label`,
+  `past_cone_label_mod`); the class of a label free of the rung and the ratio of two rows are in `Theme/Sky.lean`;
+* **38:D12** the covering parity theorem: the steps of the proof in the paper, the tent fold `mt ≡ ±k (mod 2p)`
+  (`tent_row_even`, `tent_row_odd`, `tent_row_of_plus`, `tent_row_of_minus`), the step modulo `2p` (`crt_odd`) and the
+  parity count (`four_products_one_odd`); and an earlier proof through the reflection identity `⌊ab/p⌋ + ⌊(p − a)b/p⌋ = b − 1` on a prime shell
   (`reflection_identity`), the four candidate identities and the multiplicity `μ ∈ {1, 3}` with `μ = 3` exactly on the
   even rows and the position law of the odd sector (`covering_parity`), the quotients taken as the division
-  algorithm's (`FRC.Nat.mod_spec`, `quot_unique`), the parities decided by the kernel on the eight-case table.
+  algorithm's (`FRC.Nat.mod_spec`, `quot_unique`), the parities decided by the kernel on the eight-case table;
+* the kernel-decided instance data at `(13, 233)` that 7-spacetime cites (`recurrence`, `flow_stations`, `two_faces`).
+  The other instance declarations left the core on 21 December 2026: 38-s13 states its instance values as numerical
+  rows, checked in python.
 
 No prelude division lemma is used (they carry `propext`); the quotients are named by their defining equations. No axioms.
 -/
@@ -5306,14 +5319,14 @@ theorem tower_solvable (κ : Nat) (hκ : κ % 2 = 1) : ∃ a b : Nat, 4 * a = κ
 
 /-! ## 38:A8, 38:B2 — the resolvable window -/
 
-/-- 38:A8, 38:B2, 38:D1 — the capacity clause: `4k < p = 4κ + 1` exactly when `k ≤ κ`; the window `|k̂| ≤ κ`, and the
+/-- 38:A8, 38:B2 — the capacity clause: `4k < p = 4κ + 1` exactly when `k ≤ κ`; the window `|k̂| ≤ κ`, and the
 radial ladder's `κ` shells. -/
 theorem window (κ k : Nat) : 4 * k < 4 * κ + 1 ↔ k ≤ κ :=
   ⟨fun h => Nat.le_of_mul_le_mul_left (Nat.le_of_lt_succ h) (by decide : 0 < 4),
    fun h => Nat.lt_succ_of_le (Nat.mul_le_mul_left 4 h)⟩
 
-/-- 38:A8 — pairwise conservation on the window is exact: two heights of magnitude at most `κ` sum to at most `2κ`,
-strictly inside one period `4κ = p − 1`. -/
+/-- 38:A8 — the sum of two heights does not wrap: two heights of magnitude at most `κ` sum to at most `2κ`, strictly
+inside one period `4κ = p − 1`. -/
 theorem window_sum {κ k₁ k₂ : Nat} (hκ : 0 < κ) (h₁ : k₁ ≤ κ) (h₂ : k₂ ≤ κ) :
     k₁ + k₂ ≤ 2 * κ ∧ 2 * κ < 4 * κ := by
   refine ⟨by rw [Nat.two_mul]; exact Nat.add_le_add h₁ h₂, ?_⟩
@@ -5322,7 +5335,7 @@ theorem window_sum {κ k₁ k₂ : Nat} (hκ : 0 < κ) (h₁ : k₁ ≤ κ) (h�
 
 /-! ## 38:C10 — the per-chronon leak rate -/
 
-/-- 7:A21, 7:A24, 7:A25, 7:F1, 38:C10, 38:C7, 38:C13, 38:C14, 38:X1, 38:X3 — the leak rate per chronon is `κ`-free: `(κ/S)/(p − 1) = 1/(4S) = 1/(Ω − 1)`, as the integer
+/-- 7:A21, 7:A24, 7:A25, 7:F1, 38:C7, 38:C10, 38:X1 — the leak rate per chronon is `κ`-free: `(κ/S)/(p − 1) = 1/(4S) = 1/(Ω − 1)`, as the integer
 identities `κ · 4S = S · (p − 1)`, `4S = Ω − 1`, and the temporal face on the cover `2(Ω − 1) = 8S`. -/
 theorem leak_rate {p Ω κ S : Nat} (hp : p = 4 * κ + 1) (hΩ : Ω = 4 * S + 1) :
     κ * (4 * S) = S * (p - 1) ∧ 4 * S = Ω - 1 ∧ 2 * (Ω - 1) = 8 * S := by
@@ -5341,7 +5354,7 @@ theorem mod_mul_self (p q : Nat) (hp : 0 < p) : (p * q) % p = 0 :=
 
 /-! ## 38:C14 — the joint cycle -/
 
-/-- 7:A25, 38:C14, 38:B5, 38:B7 — the joint cycle of a `κ`-odd pair with `S` even: `κ = 2a + 1`, `S = 2m`, `ℓ` a common multiple
+/-- 7:A25, 38:C14 — the joint cycle of a `κ`-odd pair with `S` even: `κ = 2a + 1`, `S = 2m`, `ℓ` a common multiple
 of `2a + 1` and `m` with `ℓ/m` odd (`ℓ = (2a + 1)(2u + 1) = m(2v + 1)`). At `4ℓ` ticks the shell is home (`4ℓ ≡ 0 mod 4κ`)
 and the Carrier reads the half (`4ℓ ≡ 4m = (Ω − 1)/2 mod 8m`); at `8ℓ` both are home. At the instance `ℓ = 87 = 3 · 29`. -/
 theorem joint_cycle {a m u v ℓ : Nat} (hm : 0 < m) (hu : ℓ = (2 * a + 1) * (2 * u + 1)) (hv : ℓ = m * (2 * v + 1)) :
@@ -5427,14 +5440,14 @@ theorem joint_return_eight {a m n : Nat} (hm : 0 < m) (h4 : n % (4 * (2 * a + 1)
     rw [e, mod_mul_self _ _ (by decide)] at h1'
     exact absurd h1' (by decide)
 
-/-! ## 38:C1, 38:C4, 38:C5 — the tick arithmetic of the flow -/
+/-! ## 38:C1, 38:C4 — the tick arithmetic of the flow -/
 
 /-- 38:C1 — the flow law as a tick count: on the cycle of `n` ticks, row `k` at clock `b` stands at
 `(k − b) mod n`, read as `(k + (n − b mod n)) mod n`; the law `φ(k) = −(b_C − k)π/116` is this count in units of
 `2π/232`. -/
 def tick (n k b : Nat) : Nat := (k + (n - b % n)) % n
 
-/-- 7:A26, 38:C1, 38:C5 — home: at the row's own clock the count is `0`. -/
+/-- 7:A26, 38:C1 — home: at the row's own clock the count is `0`. -/
 theorem tick_home (n : Nat) (hn : 0 < n) (k : Nat) : tick n k k = 0 := by
   obtain ⟨q, hq⟩ := FRC.Nat.mod_spec n hn k
   have hle : k % n ≤ n := Nat.le_of_lt (FRC.Nat.mod_lt' k hn)
@@ -5445,7 +5458,7 @@ theorem tick_home (n : Nat) (hn : 0 < n) (k : Nat) : tick n k k = 0 := by
       _ = n * q + n := by rw [FRC.Nat.add_sub_of_le hle]
   exact FRC.Nat.mod_unique hn e
 
-/-- 38:C5, 38:B7 — the parity image: half a cycle on from the row's own clock the count is the half, `m` on `2m` ticks
+/-- The parity image: half a cycle on from the row's own clock the count is the half, `m` on `2m` ticks
 (`116` on `C₂₃₂`: `b_C = 116 + k`). -/
 theorem tick_half (m : Nat) (hm : 0 < m) (k : Nat) : tick (2 * m) k (k + m) = m := by
   have h2 : 0 < 2 * m := Nat.mul_pos (by decide) hm
@@ -5564,7 +5577,7 @@ theorem parity_table : ∀ x, x < 2 → ∀ y, y < 2 → ∀ z, z < 2 → ∀ u,
 /-- Two residues mod 2 from a sum: `(s + x) % 2 = 1` with `s, x < 2` gives `s = (1 + x) % 2`. -/
 theorem odd_sum_residue : ∀ s, s < 2 → ∀ x, x < 2 → (s + x) % 2 = 1 → s = (1 + x) % 2 := by decide
 
-/-- 38:D12, 38:D7 — **the covering parity theorem** (Theorem *The covering parity theorem*, Lemma *The all-shell parity
+/-- 38:D12 — **the covering parity theorem** (Theorem *The covering parity theorem*, Lemma *The all-shell parity
 table*). On an odd prime shell `p`, a node of shell `a` and row `k` (`0 < a, k < p`) with `M = k a⁻¹` (`aM ≡ k`,
 `0 < M < p`) has the four candidate slots with wrap counts `A = ⌊aM/p⌋`, `B = ⌊(p − M)a/p⌋`, `C = ⌊M(p − a)/p⌋`,
 `D = ⌊(p − M)(p − a)/p⌋`, the quotients of the division algorithm. Then the reflection identity four ways,
@@ -5621,87 +5634,10 @@ theorem covering_parity {p a k M A B C D : Nat} (hp : FRC.Nat.isPrime p) (hodd :
   rw [mu_mod]
   exact t
 
+/-! ## The instance (13, 233): the recurrence data, the flow stations and the two faces, decided by the kernel
+(cited by 7-spacetime; 38-s13 states these values as numerical rows, checked in python) -/
 
-/-! ## The instance (13, 233): the pair, the sky, the flow and the meridians, decided by the kernel (38-s13) -/
-
-/-- The number of `x < n` with `P x` (as `Frame.natCount`, restated so that the subject theme stands without the frame file). -/
-def count (P : Nat → Prop) [DecidablePred P] : Nat → Nat
-  | 0 => 0
-  | n + 1 => count P n + if P n then 1 else 0
-
-/-- 38:A1 — the Subject frame `(13; 3, 2)`: `2` generates `𝔽₁₃^×`. -/
-theorem pair_frame : Frame 13 3 (2 : Shell 13) := ⟨rfl, Nat.zero_lt_succ 2, by decide +kernel⟩
-
-
-/-- 38:A1, 38:A2 — the pair `(13, 233)`: `p = 13 = 4·3 + 1`, `Ω = 233 = 4·58 + 1`, the drive `g = 2` (`pair_frame`),
-`i = 5 = −g³ = g⁹`, `i² = −1`, and the tower identity `g = 3·5` with `3 = g⁴`, `3³ = 1`, `5⁴ = 1`; the frame is `pair_frame`. -/
-theorem pair_register :
-    (13 : Nat) = 4 * 3 + 1 ∧ (233 : Nat) = 4 * 58 + 1 ∧ (12 : Nat) = 4 * 3 ∧ 58 % 4 = 2 ∧ 58 % 3 = 1 ∧ 13 * 13 < 233 ∧
-    (5 : Shell 13) = -(2 ^ 3) ∧ (2 : Shell 13) ^ 9 = 5 ∧ (5 : Shell 13) * 5 = -1 ∧ (2 : Shell 13) ^ 4 = 3 ∧
-    (3 : Shell 13) * 5 = 2 ∧ (3 : Shell 13) ^ 3 = 1 ∧ (5 : Shell 13) ^ 4 = 1 ∧ (2 : Shell 13) ^ 12 = 1 ∧
-    (2 : Shell 13) ^ 6 = -1 ∧ 4 * 1 = 3 * 1 + 1 := by decide +kernel
-
-/-- 38:A3 — the channel at the instance: `gcd(12, 14) = 2`, `gcd(12, 28) = 4`, `N(i) = i² = −1` — as the divisor
-facts the kernel decides: `2 ∣ 12, 14` and no `d > 2` divides both; `4 ∣ 12, 28` and no `d > 4` divides both. -/
-theorem channel_instance :
-    12 % 2 = 0 ∧ 14 % 2 = 0 ∧ (∀ d, d < 15 → 2 < d → ¬ (12 % d = 0 ∧ 14 % d = 0)) ∧
-    12 % 4 = 0 ∧ 28 % 4 = 0 ∧ (∀ d, d < 29 → 4 < d → ¬ (12 % d = 0 ∧ 28 % d = 0)) ∧
-    (5 : Shell 13) * 5 = -1 ∧ (5 : Shell 13) ^ 13 = 5 := by decide +kernel
-
-/-- 38:A4 — the Carrier frame `(233; 58, 78)` and its quarter roots: `78⁵⁸ = 89 = h`, `h² = −1`, `ħ = 144 = −h`,
-`ħh = 1`, `ħ + h = 0` (`= Ω`), `78¹¹⁶ = −1`, `78²³² = 1`; the octant `ζ₈ = 97`: `97² = 89`, `97⁴ = −1`, `97⁸ = 1`;
-the Fibonacci convergents `h = 13/8`, `ħ = 8/13` on `𝔽₂₃₃` and `233 = 13² + 8²`. -/
-theorem carrier_frame : Frame 233 58 (78 : Shell 233) := ⟨rfl, Nat.zero_lt_succ 57, by decide +kernel⟩
-
-/-- 38:A4 — the Carrier quarter roots as the kernel decides them (the clauses of `carrier_frame`'s docstring), with
-`78²⁹ = 97` and the Fibonacci steps `233 = 144 + 89`, `144 = 89 + 55`, `89 = 55 + 34`, `13 = 8 + 5`. -/
-theorem carrier_roots :
-    (78 : Shell 233) ^ 58 = 89 ∧ (89 : Shell 233) * 89 = -1 ∧ (144 : Shell 233) = -89 ∧ (144 : Shell 233) * 89 = 1 ∧
-    (144 : Shell 233) + 89 = 0 ∧ (78 : Shell 233) ^ 116 = -1 ∧ (78 : Shell 233) ^ 232 = 1 ∧
-    (97 : Shell 233) ^ 2 = 89 ∧ (97 : Shell 233) ^ 4 = -1 ∧ (97 : Shell 233) ^ 8 = 1 ∧ (78 : Shell 233) ^ 29 = 97 ∧
-    (89 : Shell 233) * 8 = 13 ∧ (144 : Shell 233) * 13 = 8 ∧ (233 : Nat) = 13 * 13 + 8 * 8 ∧
-    (233 : Nat) = 144 + 89 ∧ (144 : Nat) = 89 + 55 ∧ (89 : Nat) = 55 + 34 ∧ (13 : Nat) = 8 + 5 := by decide +kernel
-
-/-- 38:A6 — the FRC algebra half on `𝔽₁₃`: `2⁻¹ = 7`, `−2⁻¹ = 6`, `2·6 = −1`; the seam `13/2` lies between the rows
-`6` and `7`. -/
-theorem half_instance :
-    (2 : Shell 13) * 7 = 1 ∧ (6 : Shell 13) = -7 ∧ (2 : Shell 13) * 6 = -1 ∧ 6 * 2 < 13 ∧ 13 < 7 * 2 := by
-  decide +kernel
-
-/-- 38:A8, 38:B2 — the resolvable window at the instance: `4|k̂| < 13` exactly for `|k̂| ≤ 3`, the window `{0, ±1, ±2, ±3}`;
-the symmetric heights `k̂ ∈ {−5, …, 6}` of `C₁₂`; two window heights sum within `6 < 12`. -/
-theorem window_instance :
-    (∀ k, k < 13 → (4 * k < 13 ↔ k ≤ 3)) ∧ (∀ k₁, k₁ < 4 → ∀ k₂, k₂ < 4 → k₁ + k₂ ≤ 6) ∧ 6 < 12 ∧
-    (2 * 3 - 1 : Nat) = 5 ∧ (2 * 3 : Nat) = 6 := by decide +kernel
-
-/-! ## B. The sky -/
-
-/-- The retarded label of row `k` at chronon `t` on the Subject: the cell's residue times the drive state `t − k`,
-one chronon of lookback per row. -/
-def label (k t : Nat) : Shell 13 := ofNat k * 2 ^ ((t + 12 - k % 12) % 12)
-
-/-- 38:B1 — the node field `72 = 3·2·12` (three shells, two routes, twelve rows) and the retarded labels: every row's
-label advances by the drive each chronon and returns after twelve. -/
-theorem node_field :
-    (3 : Nat) * 2 * 12 = 72 ∧
-    (∀ k, k < 13 → ∀ t, t < 12 → label k (t + 1) = 2 * label k t ∧ label k (t + 12) = label k t) ∧
-    (∀ k, k < 13 → label k k = ofNat k) := by decide +kernel
-
-/-- 38:B3 — the mounting: `×3 = g⁴` (four drive steps, `3³ = 1`), `120° = 8` steps of `C₂₄` (`8 = 24/3`),
-quarter-blind (`8 ≡ 4 ≡ 0 mod 4`, `4 ≡ 1 mod 3`); the count `3·48 + 12 = 156 = 13·12`. -/
-theorem mounting :
-    (2 : Shell 13) ^ 4 = 3 ∧ (3 : Shell 13) ^ 3 = 1 ∧ (3 : Shell 13) ^ 2 = 9 ∧ (8 : Nat) * 15 = 120 ∧
-    (3 : Nat) * 8 = 24 ∧ 8 % 4 = 0 ∧ 4 % 4 = 0 ∧ 4 % 3 = 1 ∧ (3 : Nat) * 48 + 12 = 156 ∧ (156 : Nat) = 13 * 12 := by
-  decide +kernel
-
-/-- 38:B4 — the sky chronon `C₂₄` is the fibre product of `C₁₂` and `C₈` over `C₄`: the class-compatible pairs
-number `12·8/4 = 24`, the map `C₂₄ → C₁₂ ×_{C₄} C₈` is injective, antipodal at `+12`, closed at `+24`; `232 = 8·29`. -/
-theorem sky_chronon :
-    count (fun n => (n / 8) % 4 = (n % 8) % 4) 96 = 24 ∧ (12 : Nat) * 8 = 24 * 4 ∧
-    (∀ s, s < 24 → ∀ t, t < 24 → s % 12 = t % 12 → s % 8 = t % 8 → s = t) ∧
-    (∀ s, s < 24 → (s + 12) % 24 ≠ s ∧ (s + 12 + 12) % 24 = s) ∧ (232 : Nat) = 8 * 29 := by decide +kernel
-
-/-- 7:A25, 38:B5, 38:C14 — the recurrence data at the instance: `696 = lcm(12, 232) = 58·12 = 3·232` is the least common
+/-- 7:A25 — the recurrence data at the instance: `696 = lcm(12, 232) = 58·12 = 3·232` is the least common
 return, `1392 = 2·696` the spinor recurrence; the joint cycle's `ℓ = 87 = 3·29`: at `4ℓ = 348` the shell is home
 (`348 ≡ 0 mod 12`) and the Carrier reads the half (`348 ≡ 116 mod 232`, `78³⁴⁸ = −1`), at `8ℓ = 696` both are home. -/
 theorem recurrence :
@@ -5711,164 +5647,318 @@ theorem recurrence :
     (4 * 87 : Nat) % 12 = 0 ∧ (4 * 87 : Nat) % 232 = 116 ∧ (2 : Shell 13) ^ 348 = 1 ∧ (78 : Shell 233) ^ 348 = -1 ∧
     (2 : Shell 13) ^ 696 = 1 ∧ (78 : Shell 233) ^ 696 = 1 := by decide +kernel
 
-/-- 38:B7 — the frame leak: the tick `π/116` reaches `π/2` at the quarter station `b_C = 58` (`58·4 = 232`), the halved
-tick `π/232` being its reading on `C₄₆₄` (`1/464` of the turn); the composed rate `1/12 + 1/232 = 61/696`; between two (home, home) events every
-class-compatible pair `(s mod 12, c mod 232)` occurs once: the pairs number `12·232/4 = 696` and the map
-`t ↦ (t mod 12, t mod 232)` has trivial kernel on `[0, 696)`. -/
-theorem frame_leak :
-    (58 : Nat) * 4 = 232 ∧ (58 : Nat) * 2 = 116 ∧ (232 : Nat) * 2 = 464 ∧ (61 : Nat) * (12 * 232) = 696 * (232 + 12) ∧
-    (12 : Nat) * 232 = 4 * 696 ∧
-    count (fun n => (n / 232) % 4 = (n % 232) % 4) (12 * 232) = 696 ∧
-    (∀ t, t < 696 → t % 12 = 0 → t % 232 = 0 → t = 0) := by decide +kernel
-
-/-! ## C. The flow -/
-
-/-- 7:A26, 38:C1, 38:C5, 38:D1 — the flow law as tick counts on `C₂₃₂` (`tick`): row `k` is home at `b_C = k` and at its
+/-- 7:A26 — the flow law as tick counts on `C₂₃₂` (`tick`): row `k` is home at `b_C = k` and at its
 parity image (`116`) at `b_C = 116 + k`, for every row; the count returns the row at every clock state. -/
 theorem flow_stations :
     (∀ k, k < 232 → tick 232 k k = 0 ∧ tick 232 k (116 + k) = 116) ∧
     (∀ b, b < 232 → ∀ k, k < 13 → (tick 232 k b + b) % 232 = k) ∧ (116 : Nat) = 232 / 2 := by
   decide +kernel
 
-/-- 38:C3 — ownership: the origin is no station (the capacity stations are `d` with `0 < d` and `4d < 13` or
-`4(13 − d) < 13`, the set `{1, 2, 3, 10, 11, 12}`), and at every clock state the origin's count is the clock's own:
-the rays anchor at the Observer. -/
-theorem ownership :
-    (∀ d, d < 13 → ((0 < d ∧ (4 * d < 13 ∨ 4 * (13 - d) < 13)) ↔
-      (d = 1 ∨ d = 2 ∨ d = 3 ∨ d = 10 ∨ d = 11 ∨ d = 12))) ∧
-    (∀ b, b < 232 → (tick 232 0 b + b) % 232 = 0) := by decide +kernel
-
-/-- 38:C4 — the half turn on `C₄₆₄` at the instance: two half turns are the identity and the rim `232` is its own
-reflection (`FRC.Pair.half_turn` in general). -/
-theorem half_turn_instance :
-    (∀ x, x < 464 → (x + 232 + 232) % 464 = x ∧ (x + (464 - x % 464)) % 464 = 0) ∧
-    (464 - 232 % 464) % 464 = 232 := by decide +kernel
-
-/-- 38:C6 — the dilation instance `3/58 = 12/232` and the `(53, 13)` kill test in the auxiliary modulus `157`
-(`53 = 4·13 + 1`; `S = 39 ≡ 3 mod 4`, not admissible): `5` primitive mod `157` (`5⁷⁸, 5⁵², 5¹² ≠ 1`, `5¹⁵⁶ = 1`), `5¹³ = 22`, `3 ∤ 13`, `22⁹ = 28 = 5⁻³⁹`, `22⁴` of order `3`, the idempotent
-`117·13 ≡ 117 mod 156`, `5³⁹ = 129`; `12/52 = 3/13`, `lcm(12, 52) = 156` with the half event at `78`. -/
-theorem kill_test :
-    (3 : Nat) * 232 = 58 * 12 ∧ (53 : Nat) = 4 * 13 + 1 ∧ (157 : Nat) = 4 * 39 + 1 ∧ 39 % 4 = 3 ∧
-    (5 : Shell 157) ^ 78 ≠ 1 ∧ (5 : Shell 157) ^ 52 ≠ 1 ∧ (5 : Shell 157) ^ 12 ≠ 1 ∧ (5 : Shell 157) ^ 156 = 1 ∧
-    (5 : Shell 157) ^ 13 = 22 ∧ 13 % 3 ≠ 0 ∧
-    (22 : Shell 157) ^ 9 = 28 ∧ (5 : Shell 157) ^ 39 * 28 = 1 ∧ (22 : Shell 157) ^ 4 ≠ 1 ∧
-    ((22 : Shell 157) ^ 4) ^ 3 = 1 ∧ (117 : Nat) * 13 % 156 = 117 ∧ (5 : Shell 157) ^ 39 = 129 ∧
-    (12 : Nat) * 13 = 52 * 3 ∧ (156 : Nat) % 12 = 0 ∧ (156 : Nat) % 52 = 0 ∧
-    (∀ n, n < 156 → 0 < n → n % 12 = 0 → n % 52 ≠ 0) ∧ (78 : Nat) * 2 = 156 := by decide +kernel
-
-/-- 7:A24, 38:C7, 38:C10, 38:X1 — the two faces at the instance: the angular face `12/232 = 3/58 = κ/S`, the temporal face
+/-- 7:A24 — the two faces at the instance: the angular face `12/232 = 3/58 = κ/S`, the temporal face
 `12/464 = 3/116 = κ/(2S)`, their ratio `2`; the per-chronon rate `1/232` at `(13, 233)` and at `(5, 233)`. -/
 theorem two_faces :
     (12 : Nat) * 58 = 3 * 232 ∧ (12 : Nat) * 116 = 3 * 464 ∧ (3 : Nat) * 116 = 2 * (3 * 58) ∧
     (3 : Nat) * (4 * 58) = 58 * (13 - 1) ∧ (1 : Nat) * (4 * 58) = 58 * (5 - 1) ∧ (4 : Nat) * 58 = 233 - 1 ∧
     (3 : Nat) * 58 = 174 := by decide +kernel
 
-/-! ## D. The meridians and the covering -/
+/-! ## The revision of 20 December 2026: 38:A2 (the unit tower), 38:A12, 38:A13, 38:C1, 38:C4, 38:D3, 38:P2 -/
 
-/-- The tent fold of `u = mt` on `𝔽₁₃`: the row `u − 13w` on an even sheet `w = ⌊u/13⌋`, `13(w + 1) − u` on an odd one. -/
-def tent (p u : Nat) : Nat := if (u / p) % 2 = 0 then u - p * (u / p) else p * (u / p + 1) - u
+section Revision
+variable {p : Nat} [Pos p]
 
-/-- The sheet parity of the slot `(m, t)`: the route flips on odd sheets. -/
-def sheet (p m t : Nat) : Nat := (m * t / p) % 2
+/-- 38:A2 (p38002) — the unit tower: `(a, b) = (1, 1)` solves `4a ≡ κb + 1 (mod 4κ)` exactly when `κ = 3`. -/
+theorem tower_unit (κ : Nat) (hκ : 0 < κ) : 4 * 1 % (4 * κ) = (κ * 1 + 1) % (4 * κ) ↔ κ = 3 := by
+  match κ, hκ with
+  | 1, _ => decide
+  | 2, _ => decide
+  | k + 3, _ =>
+    have e : 4 * (k + 3) = 4 * k + 12 := Nat.mul_add 4 k 3
+    have h1 : 4 * 1 < 4 * (k + 3) := by rw [e]; exact Nat.lt_of_lt_of_le (by decide) (Nat.le_add_left 12 (4 * k))
+    have h2 : (k + 3) * 1 + 1 < 4 * (k + 3) := by
+      rw [e, Nat.mul_one, Nat.add_assoc]
+      exact Nat.add_lt_add_of_le_of_lt (Nat.le_mul_of_pos_left k (by decide : 0 < 4)) (by decide : 3 + 1 < 12)
+    rw [FRC.Nat.mod_eq_of_lt h1, FRC.Nat.mod_eq_of_lt h2, Nat.mul_one, Nat.mul_one]
+    constructor
+    · intro h
+      have h0 : 0 + 4 = k + 4 := h
+      rw [FRC.Nat.add_right_cancel h0.symm]
+    · intro h
+      have hk : k = 0 := FRC.Nat.add_right_cancel (h.trans (Nat.zero_add 3).symm)
+      rw [hk]
 
-/-- The shell of the parameter `t`: `min(t, p − t) − 1`. -/
-def shellOf (p t : Nat) : Nat := (if t ≤ p - t then t else p - t) - 1
+/-- 38:A12 (p38056) — **the quarter roots** on a prime shell `p = 4κ + 1` with a primitive drive `g`: `ρ = g^κ` has
+`ρ² = −1` and `ρ⁴ = 1`; the square roots of `−1` are exactly `ρ` and `−ρ`; the pair is inverse, `ρ · (−ρ) = 1`, and sums
+to `0`. -/
+theorem quarter_roots (hp : FRC.Nat.isPrime p) {κ : Nat} {g : Shell p} (F : Frame p κ g) :
+    g ^ κ * g ^ κ = -1 ∧ (g ^ κ) ^ 4 = 1 ∧ (∀ x : Shell p, x * x = -1 ↔ x = g ^ κ ∨ x = -(g ^ κ)) ∧
+    g ^ κ * -(g ^ κ) = 1 ∧ g ^ κ + -(g ^ κ) = 0 := by
+  have hq : g ^ κ * g ^ κ = -1 := by rw [← pow_add, ← Nat.two_mul]; exact F.half_period
+  refine ⟨hq, F.quarter_turn_order.2, fun x => ⟨fun hx => Prime.sq_eq_sq hp (hx.trans hq.symm), fun hx => ?_⟩, ?_, ?_⟩
+  · match hx with
+    | .inl e => rw [e, hq]
+    | .inr e => rw [e, neg_mul_neg, hq]
+  · rw [← mul_neg, hq, neg_neg]
+  · exact add_neg _
 
-/-- A parameter is a station of capacity `κ`: `1 ≤ t ≤ κ` or `p − κ ≤ t ≤ p − 1`. -/
-def isParam (p κ t : Nat) : Bool := (1 ≤ t && t ≤ κ) || (p - κ ≤ t && t ≤ p - 1)
+/-- Reduction of `κ` modulo `16`: `κ = 16q + r`, so the residues of `κ` modulo `2`, `4`, `8` and `16` are those of
+`r = κ % 16`. -/
+theorem mod_of_mod16 (κ d m : Nat) (hd : 0 < d) (hdm : 16 = d * m) : κ % d = κ % 16 % d := by
+  obtain ⟨q, hq⟩ := FRC.Nat.mod_spec 16 (by decide) κ
+  calc κ % d = (16 * q + κ % 16) % d := by rw [← hq]
+    _ = (d * (m * q) + κ % 16) % d := by rw [hdm, FRC.Nat.mul_assoc]
+    _ = κ % 16 % d := FRC.Nat.add_mul_mod_self_left _ _ _ hd
 
-/-- The multiplicity of the node (shell `s`, route `e`, row `k`) under the covering by the windings `1..p − 1`, both
-rays and the stations: the slots are indexed by `n < (p − 1)·2·p` as `m = n / (2p) + 1`, ray `= (n / p) % 2`,
-`t = n % p`. -/
-def mult (p κ s e k : Nat) : Nat :=
-  count (fun n => isParam p κ (n % p) = true ∧ shellOf p (n % p) = s ∧
-    ((n / p) % 2 + sheet p (n / (2 * p) + 1) (n % p)) % 2 = e ∧ tent p ((n / (2 * p) + 1) * (n % p)) = k)
-    ((p - 1) * 2 * p)
+/-- The fold congruence's ring identity: `3κ(4q₁ + r) + 4(κq₂ + s) = 4κ(3q₁ + q₂) + (3κr + 4s)`. -/
+theorem fold_reduce_id (κ q1 r q2 s : Nat) :
+    3 * κ * (4 * q1 + r) + 4 * (κ * q2 + s) = 4 * κ * (3 * q1 + q2) + (3 * κ * r + 4 * s) := by
+  rw [Nat.mul_add, Nat.mul_add, Nat.mul_add]
+  have e1 : 3 * κ * (4 * q1) = 4 * κ * (3 * q1) := by
+    rw [← FRC.Nat.mul_assoc, ← FRC.Nat.mul_assoc, Nat.mul_comm 3 κ, Nat.mul_comm 4 κ, FRC.Nat.mul_assoc κ 3 4,
+      FRC.Nat.mul_assoc κ 4 3, Nat.mul_comm 3 4]
+  have e2 : 4 * (κ * q2) = 4 * κ * q2 := (FRC.Nat.mul_assoc 4 κ q2).symm
+  rw [e1, e2, Nat.add_assoc (4 * κ * (3 * q1)), Nat.add_assoc (4 * κ * (3 * q1)),
+    Nat.add_left_comm (3 * κ * r) (4 * κ * q2)]
 
-/-- 38:D1 — the capacity stations `4d < 13` select `{1, 2, 3, 10, 11, 12}` (shells `0, 1, 2` twice); the threading
-on all `232` states is `flow_stations`. -/
-theorem stations :
-    (∀ t, t < 13 → (isParam 13 3 t = true ↔ (t = 1 ∨ t = 2 ∨ t = 3 ∨ t = 10 ∨ t = 11 ∨ t = 12))) ∧
-    shellOf 13 1 = 0 ∧ shellOf 13 2 = 1 ∧ shellOf 13 3 = 2 ∧ shellOf 13 10 = 2 ∧ shellOf 13 11 = 1 ∧
-    shellOf 13 12 = 0 ∧ count (fun t => isParam 13 3 t = true) 13 = 6 := by decide +kernel
+/-- The witnesses of the fold congruence reduce to `r < 4` and `s < κ`: `r = b mod 4`, `s = a mod κ`, since
+`3κ · 4 ≡ 0` and `4κ ≡ 0 (mod 4κ)`. -/
+theorem fold_bounded (κ a b : Nat) (hκ : 0 < κ) (h : (3 * κ * b + 4 * a) % (4 * κ) = 1) :
+    ∃ r s : Nat, r < 4 ∧ s < κ ∧ (3 * κ * r + 4 * s) % (4 * κ) = 1 := by
+  obtain ⟨q1, h1⟩ := FRC.Nat.mod_spec 4 (by decide) b
+  obtain ⟨q2, h2⟩ := FRC.Nat.mod_spec κ hκ a
+  refine ⟨b % 4, a % κ, Nat.mod_lt _ (by decide), Nat.mod_lt _ hκ, ?_⟩
+  have e : 3 * κ * b + 4 * a = 4 * κ * (3 * q1 + q2) + (3 * κ * (b % 4) + 4 * (a % κ)) := by
+    have := fold_reduce_id κ q1 (b % 4) q2 (a % κ)
+    rw [← h1, ← h2] at this
+    exact this
+  rw [e, FRC.Nat.add_mul_mod_self_left _ _ _ (Nat.mul_pos (by decide) hκ)] at h
+  exact h
 
-/-- 38:D2 — the step law `11π/12 + π/13 + π/232 = π − (π/156 − π/232)` as exact fractions of `π/9048`
-(`9048 = lcm(12, 13, 232)`): `8294 + 696 + 39 = 9029 = 9048 − (58 − 39)`; `156 = 13·12`. -/
-theorem step_law :
-    (9048 : Nat) = 12 * 754 ∧ (11 : Nat) * 754 = 8294 ∧ (13 : Nat) * 696 = 9048 ∧ (232 : Nat) * 39 = 9048 ∧
-    (156 : Nat) * 58 = 9048 ∧ (8294 : Nat) + 696 + 39 = 9029 ∧ (9048 : Nat) - (58 - 39) = 9029 ∧
-    (156 : Nat) = 13 * 12 ∧ (232 : Nat) = 233 - 1 ∧ (9048 : Nat) % 12 = 0 ∧ (9048 : Nat) % 13 = 0 ∧
-    (9048 : Nat) % 232 = 0 := by decide +kernel
+/-- 38:A13 (p38057) — **the spinor dichotomy** on the naturals, for a Carrier capacity `S ≡ 2 (mod 4)`: `κ` odd ⇔
+Bézout for `4` and `κ`, `4a = κb + 1` (the drive cycle `C_{4κ}` splits as `C₄ × C_κ`) ⇔ `v₂(4κ) = 2` (`4κ ≡ 4 mod 8`) ⇔ the spinor cycle
+`C_{8κ}` has the `2`-part `C₈` of `C_{4S}` (`8κ ≡ 8` and `4S ≡ 8 mod 16`) ⇔ the fold congruence `3κr + 4s ≡ 1 (mod 4κ)`
+is solvable, with witnesses `r < 4` and `s < κ` (`fold_bounded`). -/
+theorem spinor_dichotomy (κ S : Nat) (hκ : 0 < κ) (hS : S % 4 = 2) :
+    (κ % 2 = 1 ↔ ∃ a b : Nat, 4 * a = κ * b + 1) ∧ (κ % 2 = 1 ↔ 4 * κ % 8 = 4) ∧
+    (κ % 2 = 1 ↔ 8 * κ % 16 = 8 ∧ 4 * S % 16 = 8) ∧
+    (κ % 2 = 1 ↔ ∃ r s : Nat, r < 4 ∧ s < κ ∧ (3 * κ * r + 4 * s) % (4 * κ) = 1) := by
+  have r2 : κ % 2 = κ % 16 % 2 := mod_of_mod16 κ 2 8 (by decide) rfl
+  have split2 : κ % 2 = 1 ∨ κ % 2 = 0 :=
+    (show ∀ r, r < 2 → r = 1 ∨ r = 0 by decide) _ (Nat.mod_lt κ (by decide))
+  have even_form : κ % 2 = 0 → ∃ m, κ = 2 * m := fun he => by
+    obtain ⟨m, hm⟩ := FRC.Nat.mod_spec 2 (by decide) κ
+    exact ⟨m, by rw [he, Nat.add_zero] at hm; exact hm⟩
+  have m8 : 4 * κ % 8 = 4 * (κ % 16) % 8 := by
+    rw [FRC.Nat.mul_mod 4 κ 8 (by decide), mod_of_mod16 κ 8 2 (by decide) rfl, ← FRC.Nat.mul_mod 4 _ 8 (by decide)]
+  have m16 : 8 * κ % 16 = 8 * (κ % 16) % 16 := by
+    rw [FRC.Nat.mul_mod 8 κ 16 (by decide), ← FRC.Nat.mul_mod 8 _ 16 (by decide)]
+  have hS16 : 4 * S % 16 = 8 := by
+    obtain ⟨q, hq⟩ := FRC.Nat.mod_spec 4 (by decide) S
+    rw [hq, hS, Nat.mul_add, ← FRC.Nat.mul_assoc]
+    exact FRC.Nat.add_mul_mod_self_left 8 q 16 (by decide)
+  have hr : κ % 16 < 16 := Nat.mod_lt κ (by decide)
+  have fin : ∀ r, r < 16 → (r % 2 = 1 ↔ 4 * r % 8 = 4) ∧ (r % 2 = 1 ↔ 8 * r % 16 = 8) := by decide
+  obtain ⟨f2, f3⟩ := fin _ hr
+  refine ⟨⟨tower_solvable κ, fun ⟨a, b, hab⟩ => ?_⟩, by rw [r2, m8]; exact f2, ?_, ?_⟩
+  · match split2 with
+    | .inl h1 => exact h1
+    | .inr he =>
+      exfalso
+      obtain ⟨m, hm⟩ := even_form he
+      have l : 4 * a % 2 = 0 := by
+        have : 4 * a = 2 * (2 * a) := by rw [← FRC.Nat.mul_assoc]
+        rw [this]; exact FRC.Nat.add_mul_mod_self_left 0 _ 2 (by decide)
+      have r' : (κ * b + 1) % 2 = 1 := by
+        rw [hm, FRC.Nat.mul_assoc]; exact FRC.Nat.add_mul_mod_self_left 1 _ 2 (by decide)
+      rw [hab, r'] at l
+      exact absurd l (by decide)
+  · rw [r2, m16, hS16]; exact ⟨fun h => ⟨f3.1 h, rfl⟩, fun h => f3.2 h.1⟩
+  · constructor
+    · intro hodd
+      obtain ⟨a, b, hab⟩ := tower_solvable κ hodd
+      refine fold_bounded κ a b hκ ?_
+      have e : 3 * κ * b + 4 * a = 4 * κ * b + 1 := by
+        rw [hab, ← Nat.add_assoc, FRC.Nat.mul_assoc 3 κ b, FRC.Nat.mul_assoc 4 κ b]
+        show 3 * (κ * b) + κ * b + 1 = (3 + 1) * (κ * b) + 1
+        rw [FRC.Nat.add_mul, Nat.one_mul]
+      rw [e, FRC.Nat.add_mul_mod_self_left 1 b (4 * κ) (Nat.mul_pos (by decide) hκ)]
+      exact FRC.Nat.mod_eq_of_lt (Nat.lt_of_lt_of_le (by decide : 1 < 4) (Nat.le_mul_of_pos_right 4 hκ))
+    · intro ⟨r, s, _, _, h⟩
+      match split2 with
+      | .inl h1 => exact h1
+      | .inr he =>
+        exfalso
+        obtain ⟨m, hm⟩ := even_form he
+        obtain ⟨q, hq⟩ := FRC.Nat.mod_spec (4 * κ) (Nat.mul_pos (by decide) hκ) (3 * κ * r + 4 * s)
+        rw [h] at hq
+        have hx : (3 * κ * r + 4 * s) % 2 = 0 := by
+          have : 3 * κ * r + 4 * s = 2 * (3 * m * r + 2 * s) := by
+            rw [hm, Nat.mul_left_comm 3 2 m, Nat.mul_add, FRC.Nat.mul_assoc 2 (3 * m) r, ← FRC.Nat.mul_assoc 2 2 s]
+          rw [this]; exact FRC.Nat.add_mul_mod_self_left 0 _ 2 (by decide)
+        have h4 : 4 * κ * q + 1 = 2 * (2 * κ * q) + 1 := by rw [← FRC.Nat.mul_assoc, ← FRC.Nat.mul_assoc]
+        rw [hq, h4, FRC.Nat.add_mul_mod_self_left 1 _ 2 (by decide)] at hx
+        exact absurd hx (by decide)
 
-/-- 38:D3 — the scale-tower circuit: the tower's period is the drive's, `4κ = 12 = p − 1`, with the period points
-`0`, `13/2` (the seam, `2·6 < 13 < 2·7`) and `13`. -/
-theorem tower_period :
-    (4 : Nat) * 3 = 12 ∧ (12 : Nat) = 13 - 1 ∧ (2 : Shell 13) ^ 12 = 1 ∧ (∀ k, k < 12 → 0 < k → (2 : Shell 13) ^ k ≠ 1) ∧
-    2 * 6 < 13 ∧ 13 < 2 * 7 := by decide +kernel
+/-- 38:C1 (p38016) — **one retarded flow** on a hosted pair: the row of lookback `k` at the host's count `b` is turned by
+`tick n k b ≡ k − b (mod n)` steps of the angle unit, so `tick + b ≡ k`, and at `b = 0` the flow is the static part `k`
+alone. -/
+theorem retarded_flow (n : Nat) (hn : 0 < n) (k b : Nat) : (tick n k b + b) % n = k % n ∧ tick n k 0 = k % n := by
+  refine ⟨?_, ?_⟩
+  · unfold tick
+    obtain ⟨q, hq⟩ := FRC.Nat.mod_spec n hn b
+    have hb : b % n ≤ n := Nat.le_of_lt (Nat.mod_lt b hn)
+    have e : k + (n - b % n) + b = n * (q + 1) + k := by
+      calc k + (n - b % n) + b = k + (n - b % n) + (n * q + b % n) := by rw [← hq]
+        _ = k + (n * q + (n - b % n + b % n)) := by
+          rw [Nat.add_assoc, Nat.add_comm (n * q) (b % n), ← Nat.add_assoc (n - b % n), Nat.add_comm (n - b % n + b % n)]
+        _ = n * (q + 1) + k := by rw [FRC.Nat.sub_add_cancel hb, Nat.mul_add, Nat.mul_one, Nat.add_comm]
+    rw [FRC.Nat.mod_add_mod _ _ _ hn, e, FRC.Nat.add_mul_mod_self_left _ _ _ hn]
+  · unfold tick
+    rw [FRC.Nat.zero_mod, Nat.sub_zero, Nat.add_comm]
+    have h1 := FRC.Nat.add_mul_mod_self_left k 1 n hn
+    rw [Nat.mul_one] at h1
+    exact h1
 
-/-- 38:D5 — the four rays and the four quarter classes on `𝔽₁₃`: the classes of `dlog mod 4` number three cells
-each, the quarter `i = g⁹` carries class `1` and `−1 = g⁶` class `2`; the quarter fold `a = 13/4` lies between
-`3` and `4` (`4·3 < 13 < 4·4`). -/
-theorem quarter_classes :
-    (∀ c, c < 4 → count (fun j => j % 4 = c) 12 = 3) ∧ 9 % 4 = 1 ∧ 6 % 4 = 2 ∧ (2 : Shell 13) ^ 9 = 5 ∧
-    (2 : Shell 13) ^ 6 = -1 ∧ 4 * 3 < 13 ∧ 13 < 4 * 4 := by decide +kernel
+/-- 38:C4, 38:B8 (p38019, p38059) — **the half-turn of the spinor clock** on a frame: with `η² = g`, `η^{p−1} = g^{2κ} = −1`, so the
+spinor clock `⟨η⟩` of order `2(p − 1)` turns by `−1` at its half. -/
+theorem spinor_half {κ : Nat} {g : Shell p} (F : Frame p κ g) : g ^ (2 * κ) = -1 ∧ (g ^ (2 * κ)) ^ 2 = 1 := by
+  refine ⟨F.half_period, ?_⟩
+  rw [F.half_period, pow_two, neg_mul_neg, one_mul]
 
-/-- 38:D6, 38:D13 — the momentum dual `M₃` at winding `5 = g⁹ = −g³`: its stations on the tent shells are the rows
-`5, 10, 11` (direct, `t = 1, 2, 3`) and `2, 3, 8` (echo, `t = 10, 11, 12`), the route flipping on the odd sheets
-(`t = 3, 10`); the fold is `C₂₆`-periodic; the axis passages `t = 13j/5` drawn are `13/5` and `52/5`. -/
-theorem momentum_dual :
-    (2 : Shell 13) ^ 9 = 5 ∧ (5 : Shell 13) = -(2 ^ 3) ∧
-    tent 13 (5 * 1) = 5 ∧ tent 13 (5 * 2) = 10 ∧ tent 13 (5 * 3) = 11 ∧ tent 13 (5 * 10) = 2 ∧
-    tent 13 (5 * 11) = 3 ∧ tent 13 (5 * 12) = 8 ∧
-    sheet 13 5 1 = 0 ∧ sheet 13 5 2 = 0 ∧ sheet 13 5 3 = 1 ∧ sheet 13 5 10 = 1 ∧ sheet 13 5 11 = 0 ∧
-    sheet 13 5 12 = 0 ∧ (∀ u, u < 200 → tent 13 (u + 26) = tent 13 u) ∧
-    4 * 13 ≤ 13 * 5 ∧ 39 * 5 ≤ 4 * 52 ∧ ¬ (4 * 26 ≤ 13 * 5 ∨ 39 * 5 ≤ 4 * 26) ∧
-    ¬ (4 * 39 ≤ 13 * 5 ∨ 39 * 5 ≤ 4 * 39) := by decide +kernel
+/-- 38:D3 (p38027) — **the tower closes** on a frame: `κ` scale steps `g⁴` of four heights make `4κ = p − 1`, one drive
+revolution, `(g⁴)^κ = 1`, and no earlier rung returns, `(g⁴)^j ≠ 1` for `0 < j < κ`. -/
+theorem tower_closes {κ : Nat} {g : Shell p} (F : Frame p κ g) :
+    (g ^ 4) ^ κ = 1 ∧ ∀ j, 0 < j → j < κ → (g ^ 4) ^ j ≠ 1 := by
+  refine ⟨by rw [← pow_mul, ← F.n_eq]; exact F.pow_n, fun j hj hjk h => ?_⟩
+  rw [← pow_mul] at h
+  have h0 := F.mod_eq_zero_of_pow_eq_one h
+  have hlt : 4 * j < 4 * κ := by
+    rw [Nat.mul_comm 4 j, Nat.mul_comm 4 κ]; exact FRC.Nat.mul_lt_mul_of_lt_of_pos hjk (by decide)
+  rw [F.n_eq, FRC.Nat.mod_eq_of_lt hlt] at h0
+  match j, hj with
+  | j' + 1, _ => exact FRC.Nat.succ_ne_zero (4 * j' + 3) (by rw [Nat.mul_add] at h0; exact h0)
 
-/-- 38:D7, 38:D13 — the covering at the instance: `144` slots (twelve windings, two rays, six stations) over the
-`72` nodes, every node of multiplicity `3` on the even rows and `1` on the odd rows: `36` once and `36` thrice,
-`144 = 36 + 108`; winding `1` is `M₀` (rows `t`, no flip) and winding `5` is `M₃`. -/
-theorem covering_instance :
-    count (fun n => isParam 13 3 (n % 13) = true) (12 * 2 * 13) = 144 ∧ (3 : Nat) * 2 * 12 = 72 ∧
-    (∀ s, s < 3 → ∀ e, e < 2 → ∀ k, k < 13 → 0 < k → mult 13 3 s e k = if k % 2 = 0 then 3 else 1) ∧
-    (36 : Nat) * 1 + 36 * 3 = 144 ∧ (3 : Nat) * 2 * 6 = 36 ∧
-    (∀ t, t < 13 → isParam 13 3 t = true → tent 13 (1 * t) = t ∧ sheet 13 1 t = 0) := by decide +kernel
+/-- 38:P2 (p38055) — **registration on the past cone** on a frame: the cell `k` has the drive state `k · g^s` at
+chronon `s`; the node of route `+1` and lookback `k` at `τ ≥ k` carries the label `k · g^{τ−k}`, the state at `τ − k`,
+which `k` drive steps carry to the state at `τ`. -/
+theorem past_cone_label {κ : Nat} {g : Shell p} (_F : Frame p κ g) (k τ : Nat) (hk : k ≤ τ) :
+    ofNat k * g ^ (τ - k) * g ^ k = ofNat k * g ^ τ := by
+  rw [mul_assoc, ← pow_add, Nat.sub_add_cancel hk]
 
-/-- 38:D8 — the half-cell ramification `t_{1/2} = 13/(2m)` lies in the drawn first segment `[0, 13/4]` for every
-sibling `m ≥ 2` (`4·13 ≤ 13·2m`) and not for `M₀` (`m = 1`, `13/2` the seam); the axis passage `13/m` is drawn
-exactly for `m ≥ 4`. -/
-theorem ramification :
-    (∀ m, m < 13 → 2 ≤ m → 4 * 13 ≤ 13 * (2 * m)) ∧ ¬ (4 * 13 ≤ 13 * 2) ∧ (2 * 6 < 13 ∧ 13 < 2 * 7) ∧
-    (∀ m, m < 13 → 1 ≤ m → (4 * 13 ≤ 13 * m ↔ 4 ≤ m)) := by decide +kernel
+/-- 38:P2 (p38055) — **the periodic lift** of the past-cone label: for every lookback `k` and chronon `τ`, with the
+exponent `τ − k` taken modulo `p − 1` (as the representative of `τ + (p − 1)k − k`), the label `k · g^{(τ−k) mod (p−1)}`
+is carried by `k` drive steps to the state `k · g^τ`. -/
+theorem past_cone_label_mod {κ : Nat} {g : Shell p} (F : Frame p κ g) (k τ : Nat) :
+    ofNat k * g ^ ((τ + (p - 1) * k - k) % (p - 1)) * g ^ k = ofNat k * g ^ τ := by
+  have h1 : 1 ≤ p - 1 := F.n_pos
+  have hm : 1 * k ≤ (p - 1) * k := Nat.mul_le_mul_right k h1
+  rw [Nat.one_mul] at hm
+  have hk : k ≤ τ + (p - 1) * k := Nat.le_trans hm (Nat.le_add_left _ _)
+  rw [← F.pow_mod, mul_assoc, ← pow_add, FRC.Nat.sub_add_cancel hk, pow_add, pow_mul, F.pow_n, one_pow, mul_one]
 
-/-- 38:D9 — the horizon fold fusion `5·39 ≡ −13 (mod 104)`: `5·39 + 13 = 208 = 2·104`, `104 = 8·13`, `39 = 3·13`;
-eight ray ends fuse into four points (`8 = 2·4`). -/
-theorem fusion :
-    (5 : Nat) * 39 + 13 = 2 * 104 ∧ (5 * 39 + 13 : Nat) % 104 = 0 ∧ (104 : Nat) = 8 * 13 ∧ (39 : Nat) = 3 * 13 ∧
-    (8 : Nat) = 2 * 4 := by decide +kernel
+/-! ### The covering parity theorem, the steps of its proof (report 20261220-2, T55)
 
-/-- The inverse of a shell index `a ∈ {1, 2, 3}` on `𝔽₁₃`: `1, 7, 9`. -/
-def inv13 (a : Nat) : Nat := if a = 1 then 1 else if a = 2 then 7 else 9
+The proof in the paper: a slot `(m, t)` lands on row `k` exactly when `mt ≡ ±k (mod 2p)` (the tent fold, below
+`tent_row_*`); modulo an odd `p` this is `mt ≡ ±k (mod p)` together with the parity of `k` (`crt_odd`); of the four
+candidates `{M, p − M} × {a, p − a}` exactly one product is odd (`four_products_one_odd`). -/
 
-/-- 38:D12 at the instance — the reflection identity `⌊ab/13⌋ + ⌊(13 − a)b/13⌋ + 1 = b` for all `0 < a, b < 13`,
-and the parity decider: for every node (shell `a ∈ {1, 2, 3}`, row `k`), with `M = k a⁻¹`, the four candidate wraps
-give `μ = 3` on the even rows and `1` on the odd rows (`FRC.Pair.mu`); the general theorem is
-`covering_parity`. -/
-theorem parity_instance :
-    (∀ a, a < 13 → 0 < a → ∀ b, b < 13 → 0 < b → a * b / 13 + (13 - a) * b / 13 + 1 = b) ∧
-    (∀ a, a < 4 → 0 < a → a * inv13 a % 13 = 1) ∧
-    (∀ a, a < 4 → 0 < a → ∀ k, k < 13 → 0 < k →
-      mu (a * (k * inv13 a % 13) / 13) ((13 - k * inv13 a % 13) * a / 13)
-        ((k * inv13 a % 13) * (13 - a) / 13) ((13 - k * inv13 a % 13) * (13 - a) / 13) =
-        if k % 2 = 0 then 3 else 1) := by decide +kernel
+/-- 38:D12 — the tent fold, even sheet: a slot product `u = p·(2v) + r` (wrap count `2v`, remainder `r`) lands on the row
+`r` with `u = 2p·v + r`, so `u ≡ row (mod 2p)`. -/
+theorem tent_row_even {p u v r : Nat} (hu : u = p * (2 * v) + r) : u = 2 * p * v + r := by
+  rw [hu, ← FRC.Nat.mul_assoc, Nat.mul_comm p 2]
 
-/-- 38:D12, 38:D7 — the parity decider agrees with the covering at the instance: for every node (shell `a ∈ {1, 2, 3}`,
-row `k`) on either route, the multiplicity counted over the `144` slots (`mult`) is the decider's value (`mu`). -/
-theorem mult_eq_mu :
-    ∀ a, a < 4 → 0 < a → ∀ e, e < 2 → ∀ k, k < 13 → 0 < k →
-      mult 13 3 (a - 1) e k =
-        mu (a * (k * inv13 a % 13) / 13) ((13 - k * inv13 a % 13) * a / 13)
-          ((k * inv13 a % 13) * (13 - a) / 13) ((13 - k * inv13 a % 13) * (13 - a) / 13) := by decide +kernel
+/-- 38:D12 — the tent fold, odd sheet: a slot product `u = p·(2v + 1) + r` with `r < p` lands on the reflected row
+`p − r`, and `u + (p − r) = 2p·(v + 1)`, so `u ≡ −row (mod 2p)`. -/
+theorem tent_row_odd {p u v r : Nat} (hr : r < p) (hu : u = p * (2 * v + 1) + r) : u + (p - r) = 2 * p * (v + 1) := by
+  subst hu
+  rw [Nat.add_assoc, FRC.Nat.add_sub_of_le (Nat.le_of_lt hr), ← Nat.mul_succ, FRC.Nat.mul_assoc]
+  show p * (2 * (v + 1)) = 2 * (p * (v + 1))
+  exact FRC.Nat.mul_left_comm p 2 (v + 1)
+
+/-- 38:D12 — the converse on the even sheet: if `u = p·w + r` with `r < p` and `u = 2p·j + k` with `k < p`, then the wrap
+count is `w = 2j`, even, and the row is `r = k`. -/
+theorem tent_row_of_plus {p u w r j k : Nat} (hr : r < p) (hu : u = p * w + r) (hk : k < p) (h : u = 2 * p * j + k) :
+    w = 2 * j ∧ r = k := by
+  have e : p * w + r = p * (2 * j) + k := by rw [← hu, h, Nat.mul_comm 2 p, FRC.Nat.mul_assoc]
+  have hw : w = 2 * j := FRC.Nat.quot_unique hr hk e
+  refine ⟨hw, ?_⟩
+  rw [hw] at e; exact FRC.Nat.add_left_cancel e
+
+/-- `p − (p − k) = k` for `k ≤ p`. -/
+theorem sub_sub_self' {p k : Nat} (hk : k ≤ p) : p - (p - k) = k := by
+  have e : p = (p - k) + k := (FRC.Nat.sub_add_cancel hk).symm
+  conv => lhs; arg 1; rw [e]
+  exact FRC.Nat.add_sub_cancel_left (p - k) k
+
+/-- 38:D12 — the converse on the odd sheet: if `u = p·w + r` with `r < p` and `u + k = 2p·j` with `0 < k < p`, then the
+wrap count `w` is odd and the reflected row is `p − r = k`. -/
+theorem tent_row_of_minus {p u w r j k : Nat} (hr : r < p) (hu : u = p * w + r) (hk0 : 0 < k) (hk : k < p)
+    (h : u + k = 2 * p * j) : w % 2 = 1 ∧ p - r = k := by
+  have hp : 0 < p := FRC.Nat.pos_of_lt hk
+  cases j with
+  | zero => rw [Nat.mul_zero] at h; exact absurd (Nat.eq_zero_of_add_eq_zero_left h ▸ hk0) (Nat.lt_irrefl 0)
+  | succ j =>
+    have hpk : p - k < p := Nat.sub_lt hp hk0
+    have e : u = p * (2 * j + 1) + (p - k) := by
+      apply FRC.Nat.add_right_cancel (c := k)
+      rw [h, Nat.add_assoc, FRC.Nat.sub_add_cancel (Nat.le_of_lt hk), ← Nat.mul_succ, FRC.Nat.mul_assoc]
+      show 2 * (p * (j + 1)) = p * (2 * (j + 1))
+      exact (FRC.Nat.mul_left_comm p 2 (j + 1)).symm
+    have e2 : p * w + r = p * (2 * j + 1) + (p - k) := by rw [← hu]; exact e
+    have hw : w = 2 * j + 1 := FRC.Nat.quot_unique hr hpk e2
+    rw [hw] at e2
+    have hrk : r = p - k := FRC.Nat.add_left_cancel e2
+    refine ⟨?_, ?_⟩
+    · rw [hw]; exact FRC.Nat.mod_unique (by decide) rfl
+    · rw [hrk]; exact sub_sub_self' (Nat.le_of_lt hk)
+
+/-- A residue mod 2 is not its own successor. -/
+theorem succ_mod_two_ne : ∀ K, K < 2 → (K + 1) % 2 ≠ K := by decide
+
+/-- 38:D12 — the step modulo `2p`: for an odd `p` and `k < p`, a number congruent to `k` modulo `p` and of the parity of `k`
+is congruent to `k` modulo `2p`. -/
+theorem crt_odd {p x k : Nat} (hodd : p % 2 = 1) (hk : k < p) (h1 : x % p = k) (h2 : x % 2 = k % 2) :
+    x % (2 * p) = k := by
+  have hp : 0 < p := FRC.Nat.pos_of_lt hk
+  have two : 0 < 2 := by decide
+  have h2p : 0 < 2 * p := Nat.mul_pos two hp
+  obtain ⟨q, hx⟩ := FRC.Nat.mod_spec (2 * p) h2p x
+  have hs := Nat.mod_lt x h2p
+  generalize x % (2 * p) = s at hx hs ⊢
+  subst hx
+  have hsp : s % p = k := by
+    rw [← h1, Nat.mul_comm 2 p, FRC.Nat.mul_assoc, FRC.Nat.add_mul_mod_self_left]; exact hp
+  have hs2 : s % 2 = k % 2 := by
+    rw [← h2, FRC.Nat.mul_assoc, FRC.Nat.add_mul_mod_self_left]; exact two
+  cases Nat.lt_or_ge s p with
+  | inl hlt => rw [FRC.Nat.mod_eq_of_lt hlt] at hsp; exact hsp
+  | inr hge =>
+    have hlt : s - p < p := FRC.Nat.sub_lt_of_lt_add (by rw [Nat.two_mul] at hs; exact hs) hge
+    rw [FRC.Nat.mod_eq_sub_mod hp hge, FRC.Nat.mod_eq_of_lt hlt] at hsp
+    have e : s = k + p := by rw [← hsp, FRC.Nat.sub_add_cancel hge]
+    rw [e, FRC.Nat.add_mod k p 2 two, hodd] at hs2
+    exact absurd hs2 (succ_mod_two_ne (k % 2) (FRC.Nat.mod_lt' k two))
+
+/-- The four products of residues: with `(A + A') % 2 = 1` and `(B + B') % 2 = 1`, exactly one of `AB, AB', A'B, A'B'` is
+odd, decided by the kernel on the sixteen cases. -/
+theorem four_residue_products : ∀ A, A < 2 → ∀ A', A' < 2 → ∀ B, B < 2 → ∀ B', B' < 2 →
+    (A + A') % 2 = 1 → (B + B') % 2 = 1 → (A * B) % 2 + (A * B') % 2 + (A' * B) % 2 + (A' * B') % 2 = 1 := by
+  decide
+
+/-- 38:D12 — **the parity count**: for an odd `p`, `M ≤ p` and `a ≤ p`, exactly one of the four products
+`Ma, M(p − a), (p − M)a, (p − M)(p − a)` is odd. -/
+theorem four_products_one_odd {p M a : Nat} (hodd : p % 2 = 1) (hM : M ≤ p) (ha : a ≤ p) :
+    (M * a) % 2 + (M * (p - a)) % 2 + ((p - M) * a) % 2 + ((p - M) * (p - a)) % 2 = 1 := by
+  have two : 0 < 2 := by decide
+  have eM : (M % 2 + (p - M) % 2) % 2 = 1 := by
+    rw [← FRC.Nat.add_mod M (p - M) 2 two, FRC.Nat.add_sub_of_le hM]; exact hodd
+  have ea : (a % 2 + (p - a) % 2) % 2 = 1 := by
+    rw [← FRC.Nat.add_mod a (p - a) 2 two, FRC.Nat.add_sub_of_le ha]; exact hodd
+  rw [FRC.Nat.mul_mod M a 2 two, FRC.Nat.mul_mod M (p - a) 2 two, FRC.Nat.mul_mod (p - M) a 2 two,
+    FRC.Nat.mul_mod (p - M) (p - a) 2 two]
+  exact four_residue_products _ (FRC.Nat.mod_lt' M two) _ (FRC.Nat.mod_lt' (p - M) two) _ (FRC.Nat.mod_lt' a two) _
+    (FRC.Nat.mod_lt' (p - a) two) eM ea
+
+end Revision
 
 end FRC.Pair
 
@@ -5945,7 +6035,7 @@ theorem fld (hp : FRC.Nat.isPrime p) : Frame.Fld p :=
   ⟨one_ne_zero hp, fun hx => exists_inv hp hx, fun h => mul_eq_zero hp h, fun ha hb => mul_ne_zero hp ha hb,
    fun ha h => mul_left_cancel hp ha h, fun h => sq_eq_one hp h⟩
 
-/-- 7:A12, 38:A9 — the Hopf section on every prime shell (`Fld.hopf_section` under primality, `ν` any nonsquare; on `𝔽₂` no
+/-- 7:A12, 38:A7, 38:A9 — the Hopf section on every prime shell (`Fld.hopf_section` under primality, `ν` any nonsquare; on `𝔽₂` no
 nonsquare exists, and the rows quantify over the odd primes). -/
 theorem hopf_section (hp : FRC.Nat.isPrime p) {ν : Shell p} (hν : ¬ ∃ y : Shell p, y * y = ν) :
     (∀ α β x y : Shell p, β ≠ 0 → (x ≠ 0 ∨ y ≠ 0) → ¬ PEq ((boost ν α β).act x y) (x, y)) ∧
@@ -5963,7 +6053,7 @@ theorem hopf_section (hp : FRC.Nat.isPrime p) {ν : Shell p} (hν : ¬ ∃ y : S
       ∀ M N : M2 p, (M2.smul (-1) M).mul (M2.smul (-1) N) = M.mul N) :=
   (fld hp).hopf_section hν
 
-/-- 7:A12, 38:A9 — the frame counts on every prime shell: `Fld.hopf_counts` under primality. -/
+/-- 7:A12, 38:A7, 38:A9 — the frame counts on every prime shell: `Fld.hopf_counts` under primality. -/
 theorem hopf_counts (hp : FRC.Nat.isPrime p) (ν : Shell p) :
     (∀ a b e : Shell p, a * e ≠ 0 → ∃ i j : Nat, i < p ∧ j < p ∧ i ≠ 0 ∧
       ∃ l : Shell p, l ≠ 0 ∧ M2.smul l (borel a b e) = borel (ofNat i) (ofNat j) 1) ∧
@@ -5979,7 +6069,7 @@ theorem hopf_counts (hp : FRC.Nat.isPrime p) (ν : Shell p) :
     natCount (fun _ => True) p + 1 = p + 1 :=
   (fld hp).hopf_counts ν
 
-/-- 7:A12, 38:A9 — the frame triple on every prime shell (`Fld.frame_triple` under primality). -/
+/-- 7:A12, 38:A9, 38:X4 — the frame triple on every prime shell (`Fld.frame_triple` under primality). -/
 theorem frame_triple (hp : FRC.Nat.isPrime p) {ν : Shell p} (hν : ¬ ∃ y : Shell p, y * y = ν) :
     (∀ M : M2 p, M.det ≠ 0 → (M.a ≠ 0 ∨ M.c ≠ 0) ∧ M.act 1 0 = (M.a, M.c) ∧ (boost ν M.a M.c).act 1 0 = (M.a, M.c) ∧
       M.a * M.a + -(ν * (M.c * M.c)) ≠ 0 ∧
@@ -8712,7 +8802,7 @@ theorem p21043 : (∀ {p : Nat} [FRC.Pos p] (n : Nat), (0 : Nat) < n → ∀ (P 
 /-- p21045 — 21:X5. \textbf{No graviton quantisation problem.} The radiative field is collective phase synchronisation, not a propagating fundamental quantum: there is no separate field left over to quantise. -/
 theorem p21045 : ∀ {p : Nat} [FRC.Pos p] (n : Nat), (0 : Nat) < n → ∀ {g : FRC.Shell p}, g ^ n = (1 : FRC.Shell p) → ∀ (k i : Nat), FRC.Lattice.lap n (FRC.Lattice.chi n g k) i = (g ^ k + g ^ (k * (n - (1 : Nat))) + -((1 : FRC.Shell p) + (1 : FRC.Shell p))) * FRC.Lattice.chi n g k i :=
   @FRC.Lattice.laplacian_symbol
-/-- p21052 — 7:A31, 21:P3, 32:C2. The acceleration floor $\az=c\Hzero/2\pi=1.04\times10^{-10}\,\mathrm{m\,s^{-2}}$ at the measured $\Hzero$ [chart], with no free parameter: $13\%$ below the fitted transition, at $0.7\sigma$ of one fit and $1.5\sigma$ of a second [approx]. -/
+/-- p21052 — 7:A31, 21:P3, 32:C2, 38:C11. The acceleration floor $\az=c\Hzero/2\pi=1.04\times10^{-10}\,\mathrm{m\,s^{-2}}$ at the measured $\Hzero$ [chart], with no free parameter: $13\%$ below the fitted transition, at $0.7\sigma$ of one fit and $1.5\sigma$ of a second [approx]. -/
 theorem p21052 : ∀ (a T H τ c : Nat), a * T = c → T * H = τ → a * τ = c * H :=
   @FRC.Drift.floor_period
 /-- p21055 — 21:P6. The 2PN periastron excess for PSR~J0737$-$3039: $\delta\dot\omega/\dot\omega\approx1.5\times10^{-6}$ in the test-particle sector [approx], the comparable-mass terms ($\nu=0.250$) not yet reduced; today degenerate with the mass refit; decisive either way once that sector is reduced and an independent observable fixes $M_{\mathrm{tot}}$ at $10^{-6}$. Independent of the coherent-fraction falsifier of \citep{quantum}; the ledger carries both. -/
@@ -8730,22 +8820,16 @@ theorem p32028 : ∀ (a T H τ c : Nat), a * T = c → T * H = τ → a * τ = c
 /-- p32038 — 32:P1. The redshift law $\az(z)=cH(z)/2\pi$: the transition and the Tully--Fisher zero-point follow the expansion rate, $v_{\mathrm{flat}}\propto E(z)^{1/4}$ [chart]. Falsifier: a transition at redshift away from $cH(z)/2\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34\%$ above the floor; a baryonic Tully--Fisher zero point does not evolve; decompositions at redshift $2$ imply the local scale: three tensions. -/
 theorem p32038 : ∀ (a T H τ c : Nat), a * T = c → T * H = τ → a * τ = c * H :=
   @FRC.Drift.floor_period
-/-- p38014 — 38:B6. The Hopf representation: node-on-fiber exact; foliation depth $=$ rung ladder; the drawn leaves are the continuum foliation by the unit $\im$, the chart face of the count of A9, distinguishing neither fibration [chart]. -/
+/-- p38014 — 38:B6. The unit $\im$ is split on every $\p=4\kap+1$. In $\SL_{2}$ the circle $x^{2}+y^{2}=1$ is a torus of $\p-1$ points and the norm-one cycle has $\p+1$; their images in $\PGL_{2}$ have $(\p-1)/2$ and $(\p+1)/2$ elements, and the fibres are the full tori $C_{\p-1}$ and $C_{\p+1}$ of $\PGL_{2}$. The drawn continuum leaves distinguish neither. -/
 theorem p38014 : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → (∀ (M : FRC.Shell.Frame.M2 p), M.mul (FRC.Shell.Frame.unit g κ) = (FRC.Shell.Frame.unit g κ).mul M → M.b = (0 : FRC.Shell p) ∧ M.c = (0 : FRC.Shell p)) ∧ (∀ (a d : FRC.Shell p), (FRC.Shell.Frame.diag a d).mul (FRC.Shell.Frame.unit g κ) = (FRC.Shell.Frame.unit g κ).mul (FRC.Shell.Frame.diag a d) ∧ FRC.Shell.Frame.diag a d = FRC.Shell.Frame.borel a (0 : FRC.Shell p) d) ∧ (∀ (l : FRC.Shell p), FRC.Shell.Frame.unit g κ ≠ FRC.Shell.Frame.diag l l) ∧ (∀ (x y : FRC.Shell p), x * x + y * y = (1 : FRC.Shell p) → (FRC.Shell.Frame.diag (x + g ^ κ * y) (x + -(g ^ κ * y))).det = (1 : FRC.Shell p)) ∧ (∀ (M : FRC.Shell.Frame.M2 p), ((M.mul (FRC.Shell.Frame.unit g κ)).mul M.adj).a + ((M.mul (FRC.Shell.Frame.unit g κ)).mul M.adj).d = (0 : FRC.Shell p) ∧ ((M.mul (FRC.Shell.Frame.unit g κ)).mul M.adj).a * ((M.mul (FRC.Shell.Frame.unit g κ)).mul M.adj).a + ((M.mul (FRC.Shell.Frame.unit g κ)).mul M.adj).b * ((M.mul (FRC.Shell.Frame.unit g κ)).mul M.adj).c = -(M.det * M.det)) ∧ (∀ (N : FRC.Shell.Frame.M2 p), N.a + N.d = (0 : FRC.Shell p) → N.a * N.a + N.b * N.c = (-1 : FRC.Shell p) → ∃ M, M.det ≠ (0 : FRC.Shell p) ∧ M.mul (FRC.Shell.Frame.unit g κ) = N.mul M) ∧ (∀ (x y z : FRC.Shell p), x * x + y * y + z * z = (1 : FRC.Shell p) → g ^ κ * x * (g ^ κ * x) + (y + g ^ κ * z) * -(y + -(g ^ κ * z)) = (-1 : FRC.Shell p)) ∧ (∀ (h : FRC.Shell p), ((1 : FRC.Shell p) + (1 : FRC.Shell p)) * h = (1 : FRC.Shell p) → ∀ (a b c : FRC.Shell p), a * a + b * c = (-1 : FRC.Shell p) → -(g ^ κ * a) * -(g ^ κ * a) + h * (b + -c) * (h * (b + -c)) + -(h * (g ^ κ * (b + c))) * -(h * (g ^ κ * (b + c))) = (1 : FRC.Shell p)) ∧ ∀ (N M M' : FRC.Shell.Frame.M2 p), M'.det ≠ (0 : FRC.Shell p) → M.mul (FRC.Shell.Frame.unit g κ) = N.mul M → M'.mul (FRC.Shell.Frame.unit g κ) = N.mul M' → (M'.adj.mul M).mul (FRC.Shell.Frame.unit g κ) = (FRC.Shell.Frame.unit g κ).mul (M'.adj.mul M)) ∧ ∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (c : FRC.Shell p), FRC.Grav.nsum (fun x => FRC.Grav.count fun y => FRC.Shell.ofNat x * FRC.Shell.ofNat x + y * y = c) p = p - (1 : Nat) + if c = (0 : FRC.Shell p) then p else (0 : Nat) :=
   And.intro @FRC.Shell.Frame.unit_split (@FRC.Grav.conic_count)
-/-- p38022 — 38:C7. The two faces of the leak: angular $\kap/\dS$ (the curl), temporal $\kap/(2\dS)$ (the ring, on $C_{464}$); ratio exactly $2$, the double cover. -/
-theorem p38022 : (∀ (κ S : Nat), κ * ((2 : Nat) * S) = (2 : Nat) * (κ * S) ∧ (4 : Nat) * κ * ((4 : Nat) * S) = (4 : Nat) * ((4 : Nat) * (κ * S))) ∧ (∀ {p Ω κ S : Nat}, p = (4 : Nat) * κ + (1 : Nat) → Ω = (4 : Nat) * S + (1 : Nat) → κ * ((4 : Nat) * S) = S * (p - (1 : Nat)) ∧ (4 : Nat) * S = Ω - (1 : Nat) ∧ (2 : Nat) * (Ω - (1 : Nat)) = (8 : Nat) * S) ∧ (12 : Nat) * (58 : Nat) = (3 : Nat) * (232 : Nat) ∧ (12 : Nat) * (116 : Nat) = (3 : Nat) * (464 : Nat) ∧ (3 : Nat) * (116 : Nat) = (2 : Nat) * ((3 : Nat) * (58 : Nat)) ∧ (3 : Nat) * ((4 : Nat) * (58 : Nat)) = (58 : Nat) * ((13 : Nat) - (1 : Nat)) ∧ (1 : Nat) * ((4 : Nat) * (58 : Nat)) = (58 : Nat) * ((5 : Nat) - (1 : Nat)) ∧ (4 : Nat) * (58 : Nat) = (233 : Nat) - (1 : Nat) ∧ (3 : Nat) * (58 : Nat) = (174 : Nat) :=
-  And.intro @FRC.Grav.two_face_count (And.intro @FRC.Pair.leak_rate (@FRC.Pair.two_faces))
-/-- p38027 — 38:D3. The scale-tower circuit: the period at the FRC algebra half; the radius $R\lvert\sin(2a\pi/13)\rvert$ the declared drawing chart (A10, [approx]). -/
-theorem p38027 : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → FRC.Shell.ofNat ((4 : Nat) * κ) = (-1 : FRC.Shell p) ∧ FRC.Shell.ofNat ((4 : Nat) * κ) * FRC.Shell.ofNat ((4 : Nat) * κ) = (1 : FRC.Shell p)) ∧ (4 : Nat) * (3 : Nat) = (12 : Nat) ∧ (12 : Nat) = (13 : Nat) - (1 : Nat) ∧ (2 : FRC.Shell (13 : Nat)) ^ (12 : Nat) = (1 : FRC.Shell (13 : Nat)) ∧ (∀ (k : Nat), k < (12 : Nat) → (0 : Nat) < k → (2 : FRC.Shell (13 : Nat)) ^ k ≠ (1 : FRC.Shell (13 : Nat))) ∧ (2 : Nat) * (6 : Nat) < (13 : Nat) ∧ (13 : Nat) < (2 : Nat) * (7 : Nat) :=
-  And.intro @FRC.Grav.calibration (@FRC.Pair.tower_period)
-/-- p38029 — 38:D5. Four rays realise the four quarter classes (Theorem~\ref{th:channel}), each a fiber geodesic to the quarter fold $a=13/4$. -/
-theorem p38029 : (∀ {p : Nat} [FRC.Pos p] (κ : Nat) (x : FRC.Shell p), x ^ ((4 : Nat) * κ) = (1 : FRC.Shell p) ∧ x ^ ((2 : Nat) * ((4 : Nat) * κ + (2 : Nat))) = (1 : FRC.Shell p) ↔ x ^ (4 : Nat) = (1 : FRC.Shell p)) ∧ (∀ (c : Nat), c < (4 : Nat) → FRC.Pair.count (fun j => j % (4 : Nat) = c) (12 : Nat) = (3 : Nat)) ∧ (9 : Nat) % (4 : Nat) = (1 : Nat) ∧ (6 : Nat) % (4 : Nat) = (2 : Nat) ∧ (2 : FRC.Shell (13 : Nat)) ^ (9 : Nat) = (5 : FRC.Shell (13 : Nat)) ∧ (2 : FRC.Shell (13 : Nat)) ^ (6 : Nat) = (-1 : FRC.Shell (13 : Nat)) ∧ (4 : Nat) * (3 : Nat) < (13 : Nat) ∧ (13 : Nat) < (4 : Nat) * (4 : Nat) :=
-  And.intro @FRC.Drift.channel_q4 (@FRC.Pair.quarter_classes)
-/-- p38050 — 7:A12, 38:A9. The two fibrations and the frame triple (Theorem~\ref{th:holography}): $G\cong\Prj^{1}\times\F_\p\times C_{\p-1}$ for every odd $\p$ of the totality, $14\times13\times12$; non-split fibres $C_{\p+1}$ over $\p(\p-1)=156$ with the cone-chart section, split fibres $C_{\p-1}$ over $\p(\p+1)=182$ without; the unit $\im$ is split at every $\p=4\kap+1$. -/
+/-- p38022 — 38:C7. The two faces of the drift: angular $\kap/\dS$ per revolution, temporal $\kap/(2\dS)$ on the cover $C_{2(\Om-1)}$; their ratio is exactly $2$, the double cover. -/
+theorem p38022 : (∀ (κ S : Nat), κ * ((2 : Nat) * S) = (2 : Nat) * (κ * S) ∧ (4 : Nat) * κ * ((4 : Nat) * S) = (4 : Nat) * ((4 : Nat) * (κ * S))) ∧ ∀ {p Ω κ S : Nat}, p = (4 : Nat) * κ + (1 : Nat) → Ω = (4 : Nat) * S + (1 : Nat) → κ * ((4 : Nat) * S) = S * (p - (1 : Nat)) ∧ (4 : Nat) * S = Ω - (1 : Nat) ∧ (2 : Nat) * (Ω - (1 : Nat)) = (8 : Nat) * S :=
+  And.intro @FRC.Grav.two_face_count (@FRC.Pair.leak_rate)
+/-- p38050 — 7:A12, 38:A9. The frame triple: one projective direction, one shell cell, one drive phase; the $\p+1$ directions of $\mathbb{P}^{1}(\Fp)$. -/
 theorem p38050 : (∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → ∀ {ν : FRC.Shell p}, (¬∃ y, y * y = ν) → (∀ (M : FRC.Shell.Frame.M2 p), M.det ≠ (0 : FRC.Shell p) → (M.a ≠ (0 : FRC.Shell p) ∨ M.c ≠ (0 : FRC.Shell p)) ∧ M.act (1 : FRC.Shell p) (0 : FRC.Shell p) = (M.a, M.c) ∧ (FRC.Shell.Frame.boost ν M.a M.c).act (1 : FRC.Shell p) (0 : FRC.Shell p) = (M.a, M.c) ∧ M.a * M.a + -(ν * (M.c * M.c)) ≠ (0 : FRC.Shell p) ∧ FRC.Shell.Frame.M2.smul (M.a * M.a + -(ν * (M.c * M.c))) M = (FRC.Shell.Frame.boost ν M.a M.c).mul (FRC.Shell.Frame.borel (M.a * M.a + -(ν * (M.c * M.c))) (M.a * M.b + -(ν * (M.c * M.d))) M.det)) ∧ (∀ (a b e : FRC.Shell p), (FRC.Shell.Frame.borel a b e).act (1 : FRC.Shell p) (0 : FRC.Shell p) = (a, (0 : FRC.Shell p))) ∧ ∀ (l α1 β1 a1 b1 e1 α2 β2 a2 b2 e2 : FRC.Shell p), l ≠ (0 : FRC.Shell p) → a1 ≠ (0 : FRC.Shell p) → a2 ≠ (0 : FRC.Shell p) → α1 ≠ (0 : FRC.Shell p) ∨ β1 ≠ (0 : FRC.Shell p) → FRC.Shell.Frame.M2.smul l ((FRC.Shell.Frame.boost ν α1 β1).mul (FRC.Shell.Frame.borel a1 b1 e1)) = (FRC.Shell.Frame.boost ν α2 β2).mul (FRC.Shell.Frame.borel a2 b2 e2) → α1 * β2 = α2 * β1 ∧ e2 * a1 = e1 * a2 ∧ e2 * b1 = e1 * b2) ∧ (∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → ∀ {ν : FRC.Shell p}, (¬∃ y, y * y = ν) → (∀ (α β x y : FRC.Shell p), β ≠ (0 : FRC.Shell p) → x ≠ (0 : FRC.Shell p) ∨ y ≠ (0 : FRC.Shell p) → ¬FRC.Shell.Frame.PEq ((FRC.Shell.Frame.boost ν α β).act x y) (x, y)) ∧ (∀ (α β a b e l : FRC.Shell p), FRC.Shell.Frame.boost ν α β = FRC.Shell.Frame.M2.smul l (FRC.Shell.Frame.borel a b e) → β = (0 : FRC.Shell p)) ∧ (∀ (M : FRC.Shell.Frame.M2 p), M.det ≠ (0 : FRC.Shell p) → ∃ N a b e α β, N ≠ (0 : FRC.Shell p) ∧ a * e ≠ (0 : FRC.Shell p) ∧ (α ≠ (0 : FRC.Shell p) ∨ β ≠ (0 : FRC.Shell p)) ∧ FRC.Shell.Frame.M2.smul N M = (FRC.Shell.Frame.borel a b e).mul (FRC.Shell.Frame.boost ν α β)) ∧ (∀ (l a1 b1 e1 α1 β1 a2 b2 e2 α2 β2 : FRC.Shell p), l ≠ (0 : FRC.Shell p) → e2 ≠ (0 : FRC.Shell p) → α1 ≠ (0 : FRC.Shell p) ∨ β1 ≠ (0 : FRC.Shell p) → FRC.Shell.Frame.M2.smul l ((FRC.Shell.Frame.borel a1 b1 e1).mul (FRC.Shell.Frame.boost ν α1 β1)) = (FRC.Shell.Frame.borel a2 b2 e2).mul (FRC.Shell.Frame.boost ν α2 β2) → α1 * β2 = α2 * β1 ∧ e2 * a1 = e1 * a2 ∧ e2 * b1 = e1 * b2) ∧ (∀ (α β α' β' : FRC.Shell p), α ≠ (0 : FRC.Shell p) ∨ β ≠ (0 : FRC.Shell p) → α' ≠ (0 : FRC.Shell p) ∨ β' ≠ (0 : FRC.Shell p) → ((∃ μ, μ ≠ (0 : FRC.Shell p) ∧ FRC.Shell.Frame.boost ν α' β' = FRC.Shell.Frame.M2.smul μ (FRC.Shell.Frame.boost ν α β)) ↔ α * β' = α' * β)) ∧ FRC.Shell.Frame.natCount (fun x => True) p * FRC.Shell.Frame.natCount (fun b => b ≠ (0 : Nat)) p = p * (p - (1 : Nat)) ∧ FRC.Shell.Frame.boost ν (-1 : FRC.Shell p) (0 : FRC.Shell p) = FRC.Shell.Frame.borel (-1 : FRC.Shell p) (0 : FRC.Shell p) (-1 : FRC.Shell p) ∧ (-1 : FRC.Shell p) * (-1 : FRC.Shell p) + -(ν * ((0 : FRC.Shell p) * (0 : FRC.Shell p))) = (1 : FRC.Shell p) ∧ (-1 : FRC.Shell p) * (-1 : FRC.Shell p) = (1 : FRC.Shell p) ∧ (∀ (α β a b e : FRC.Shell p), FRC.Shell.Frame.boost ν α β = FRC.Shell.Frame.borel a b e → α * α + -(ν * (β * β)) = (1 : FRC.Shell p) → β = (0 : FRC.Shell p) ∧ (α = (1 : FRC.Shell p) ∨ α = (-1 : FRC.Shell p))) ∧ ∀ (M N : FRC.Shell.Frame.M2 p), (FRC.Shell.Frame.M2.smul (-1 : FRC.Shell p) M).mul (FRC.Shell.Frame.M2.smul (-1 : FRC.Shell p) N) = M.mul N) ∧ (∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → ∀ (ν : FRC.Shell p), (∀ (a b e : FRC.Shell p), a * e ≠ (0 : FRC.Shell p) → ∃ i j, i < p ∧ j < p ∧ i ≠ (0 : Nat) ∧ ∃ l, l ≠ (0 : FRC.Shell p) ∧ FRC.Shell.Frame.M2.smul l (FRC.Shell.Frame.borel a b e) = FRC.Shell.Frame.borel (FRC.Shell.ofNat i) (FRC.Shell.ofNat j) (1 : FRC.Shell p)) ∧ (∀ (i j i' j' : Nat), i < p → j < p → i' < p → j' < p → ∀ (l : FRC.Shell p), FRC.Shell.Frame.M2.smul l (FRC.Shell.Frame.borel (FRC.Shell.ofNat i) (FRC.Shell.ofNat j) (1 : FRC.Shell p)) = FRC.Shell.Frame.borel (FRC.Shell.ofNat i') (FRC.Shell.ofNat j') (1 : FRC.Shell p) → i = i' ∧ j = j') ∧ FRC.Shell.Frame.natCount (fun x => True) p * FRC.Shell.Frame.natCount (fun b => b ≠ (0 : Nat)) p = p * (p - (1 : Nat)) ∧ (∀ (α β : FRC.Shell p), α ≠ (0 : FRC.Shell p) ∨ β ≠ (0 : FRC.Shell p) → (∃ i, i < p ∧ ∃ μ, μ ≠ (0 : FRC.Shell p) ∧ FRC.Shell.Frame.M2.smul μ (FRC.Shell.Frame.boost ν α β) = FRC.Shell.Frame.boost ν (FRC.Shell.ofNat i) (1 : FRC.Shell p)) ∨ ∃ μ, μ ≠ (0 : FRC.Shell p) ∧ FRC.Shell.Frame.M2.smul μ (FRC.Shell.Frame.boost ν α β) = FRC.Shell.Frame.boost ν (1 : FRC.Shell p) (0 : FRC.Shell p)) ∧ (∀ (i i' : Nat), i < p → i' < p → ∀ (μ : FRC.Shell p), FRC.Shell.Frame.M2.smul μ (FRC.Shell.Frame.boost ν (FRC.Shell.ofNat i) (1 : FRC.Shell p)) = FRC.Shell.Frame.boost ν (FRC.Shell.ofNat i') (1 : FRC.Shell p) → i = i') ∧ (∀ (i : Nat) (μ : FRC.Shell p), μ ≠ (0 : FRC.Shell p) → FRC.Shell.Frame.M2.smul μ (FRC.Shell.Frame.boost ν (FRC.Shell.ofNat i) (1 : FRC.Shell p)) ≠ FRC.Shell.Frame.boost ν (1 : FRC.Shell p) (0 : FRC.Shell p)) ∧ (∀ (i : Nat) (μ : FRC.Shell p), FRC.Shell.Frame.M2.smul μ (FRC.Shell.Frame.boost ν (1 : FRC.Shell p) (0 : FRC.Shell p)) ≠ FRC.Shell.Frame.boost ν (FRC.Shell.ofNat i) (1 : FRC.Shell p)) ∧ FRC.Shell.Frame.natCount (fun x => True) p + (1 : Nat) = p + (1 : Nat)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → (∀ (M : FRC.Shell.Frame.M2 p), M.mul (FRC.Shell.Frame.unit g κ) = (FRC.Shell.Frame.unit g κ).mul M → M.b = (0 : FRC.Shell p) ∧ M.c = (0 : FRC.Shell p)) ∧ (∀ (a d : FRC.Shell p), (FRC.Shell.Frame.diag a d).mul (FRC.Shell.Frame.unit g κ) = (FRC.Shell.Frame.unit g κ).mul (FRC.Shell.Frame.diag a d) ∧ FRC.Shell.Frame.diag a d = FRC.Shell.Frame.borel a (0 : FRC.Shell p) d) ∧ (∀ (l : FRC.Shell p), FRC.Shell.Frame.unit g κ ≠ FRC.Shell.Frame.diag l l) ∧ (∀ (x y : FRC.Shell p), x * x + y * y = (1 : FRC.Shell p) → (FRC.Shell.Frame.diag (x + g ^ κ * y) (x + -(g ^ κ * y))).det = (1 : FRC.Shell p)) ∧ (∀ (M : FRC.Shell.Frame.M2 p), ((M.mul (FRC.Shell.Frame.unit g κ)).mul M.adj).a + ((M.mul (FRC.Shell.Frame.unit g κ)).mul M.adj).d = (0 : FRC.Shell p) ∧ ((M.mul (FRC.Shell.Frame.unit g κ)).mul M.adj).a * ((M.mul (FRC.Shell.Frame.unit g κ)).mul M.adj).a + ((M.mul (FRC.Shell.Frame.unit g κ)).mul M.adj).b * ((M.mul (FRC.Shell.Frame.unit g κ)).mul M.adj).c = -(M.det * M.det)) ∧ (∀ (N : FRC.Shell.Frame.M2 p), N.a + N.d = (0 : FRC.Shell p) → N.a * N.a + N.b * N.c = (-1 : FRC.Shell p) → ∃ M, M.det ≠ (0 : FRC.Shell p) ∧ M.mul (FRC.Shell.Frame.unit g κ) = N.mul M) ∧ (∀ (x y z : FRC.Shell p), x * x + y * y + z * z = (1 : FRC.Shell p) → g ^ κ * x * (g ^ κ * x) + (y + g ^ κ * z) * -(y + -(g ^ κ * z)) = (-1 : FRC.Shell p)) ∧ (∀ (h : FRC.Shell p), ((1 : FRC.Shell p) + (1 : FRC.Shell p)) * h = (1 : FRC.Shell p) → ∀ (a b c : FRC.Shell p), a * a + b * c = (-1 : FRC.Shell p) → -(g ^ κ * a) * -(g ^ κ * a) + h * (b + -c) * (h * (b + -c)) + -(h * (g ^ κ * (b + c))) * -(h * (g ^ κ * (b + c))) = (1 : FRC.Shell p)) ∧ ∀ (N M M' : FRC.Shell.Frame.M2 p), M'.det ≠ (0 : FRC.Shell p) → M.mul (FRC.Shell.Frame.unit g κ) = N.mul M → M'.mul (FRC.Shell.Frame.unit g κ) = N.mul M' → (M'.adj.mul M).mul (FRC.Shell.Frame.unit g κ) = (FRC.Shell.Frame.unit g κ).mul (M'.adj.mul M)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {b : FRC.Shell p}, b ≠ (0 : FRC.Shell p) → FRC.Grav.sphereCount p (b * b) = p * (p + (1 : Nat))) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (c : FRC.Shell p), FRC.Grav.nsum (fun x => FRC.Grav.count fun y => FRC.Shell.ofNat x * FRC.Shell.ofNat x + y * y = c) p = p - (1 : Nat) + if c = (0 : FRC.Shell p) then p else (0 : Nat)) ∧ (14 : Nat) * (13 : Nat) * (12 : Nat) = (2184 : Nat) ∧ (2184 : Nat) = (156 : Nat) * (14 : Nat) ∧ (156 : Nat) = (13 : Nat) * (12 : Nat) ∧ (2 : Nat) * (1092 : Nat) = (2184 : Nat) ∧ (13 : Nat) * (13 : Nat) = (169 : Nat) ∧ (182 : Nat) = (13 : Nat) * (14 : Nat) ∧ (2184 : Nat) = (12 : Nat) * (182 : Nat) :=
   And.intro @FRC.Shell.Prime.frame_triple (And.intro @FRC.Shell.Prime.hopf_section (And.intro @FRC.Shell.Prime.hopf_counts (And.intro @FRC.Shell.Frame.unit_split (And.intro @FRC.Grav.sphere_area_rung (And.intro @FRC.Grav.conic_count (@FRC.Shell.Frame.frame_counts))))))
-/-- p38053 — 7:A21, 38:C13. The apsidal bound: a nested Subject registers $\kap/\dS=(\p-1)/(\Om-1)<1/(\sqrt\Om+1)$, the nesting condition $\p^{2}<\Om$ itself; on the physical Carrier no Subject registers an observed precession (Mercury's $8.0\times10^{-8}$ per revolution sits $54$ orders above the bound $10^{-61}$ [approx]), and the pair reads per orbit of period $T$ the floor $TH_{0}/2\pi$ (C10, C11; \S\ref{sec:reality}). -/
+/-- p38053 — 7:A21, 38:C13. The nesting condition $\p^{2}<\Om$: the Subject's pair space fits the Carrier; equivalent to $\kap/\dS<1/(\sqrt{\Om}+1)$ [chart]. -/
 theorem p38053 : (∀ (q d : Nat), (q + (1 : Nat)) * (q + (1 : Nat)) + d - (q + (1 : Nat)) = q * q + q + d ∧ q * q * ((q + (1 : Nat)) * (q + (1 : Nat)) + d) + d * (q * q + (2 : Nat) * q + d) = (q * q + q + d) * (q * q + q + d) ∧ ((0 : Nat) < d → q * q * ((q + (1 : Nat)) * (q + (1 : Nat)) + d) < (q * q + q + d) * (q * q + q + d)) ∧ ∀ (m : Nat), (q + (1 : Nat)) * (q + (1 : Nat)) = m + q + (1 : Nat) + d → m * m + d * (m + q) = q * q * (m + q + (1 : Nat)) ∧ m * m ≤ q * q * (m + q + (1 : Nat))) ∧ ∀ {p Ω κ S : Nat}, p = (4 : Nat) * κ + (1 : Nat) → Ω = (4 : Nat) * S + (1 : Nat) → κ * ((4 : Nat) * S) = S * (p - (1 : Nat)) ∧ (4 : Nat) * S = Ω - (1 : Nat) ∧ (2 : Nat) * (Ω - (1 : Nat)) = (8 : Nat) * S :=
   And.intro @FRC.Drift.nesting_bound (@FRC.Pair.leak_rate)
 -- end keys
@@ -8796,7 +8880,5 @@ end FRC.Ledger
 #print axioms FRC.Ledger.p32038
 #print axioms FRC.Ledger.p38014
 #print axioms FRC.Ledger.p38022
-#print axioms FRC.Ledger.p38027
-#print axioms FRC.Ledger.p38029
 #print axioms FRC.Ledger.p38050
 #print axioms FRC.Ledger.p38053

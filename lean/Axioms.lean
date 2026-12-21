@@ -1073,8 +1073,6 @@ import FrcMathlib
 #print axioms FRC.LedgerML.p32050
 #print axioms FRC.LedgerML.p32057
 #print axioms FRC.LedgerML.p38010
-#print axioms FRC.LedgerML.p38048
-#print axioms FRC.LedgerML.p38049
 #print axioms FRC.LedgerML.p46024
 #print axioms FRC.LedgerML.p46036
 #print axioms FRC.LedgerML.p46037
@@ -1408,8 +1406,6 @@ import FrcMathlib
 #print axioms FRC.S13.radial_ladder
 #print axioms FRC.S13.two_faces_leak
 #print axioms FRC.S13.face_ratio_identity
-#print axioms FRC.S13.floor_is_drive_in_chart
-#print axioms FRC.S13.registration_floor
 #print axioms FRC.Spacetime.isotropic_three
 #print axioms FRC.Spacetime.floor_value
 #print axioms FRC.Spacetime.weak_acceleration_floor
