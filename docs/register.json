@@ -5108,7 +5108,7 @@
    "check": {
     "href": "py/rh.html#p20043",
     "script": "rh.py",
-    "line": 1548,
+    "line": 1573,
     "verdict": "pass"
    },
    "declarations": [
@@ -19657,7 +19657,7 @@
   {
    "key": "p20001",
    "origin": "20",
-   "statement": "The framed substrate: the Carrier's chart $\\F_\\Omega$, $\\Omega=4\\dS+1$, the Subject $\\Fp(\\chron;0,1,\\gen)$, $\\p=4\\kp+1$, with $\\pi=2\\kp$, $\\im=\\gen^{-\\kp}$, $\\E=\\gen^{\\,\\im}$; the four cardinal domains, labelled in the Carrier register and named by the Subject by its counts; the orbital sphere with its latitudes; the shell Fourier transform on the phase cycle; time as the drive.",
+   "statement": "The framed substrate: the Carrier's chart $\\F_\\Omega$, $\\Omega=4\\dS+1$, the Subject $\\Fp(\\chron;0,1,\\gen)$, $\\p=4\\kp+1$, with $\\pi=2\\kp$, $\\im=\\gen^{-\\kp}$, $\\E=\\gen^{\\,\\im}$; the four cardinal domains, labelled in the Carrier register and named by the Subject by its counts; the orbital shell with its latitudes; the shell Fourier transform on the phase cycle; time as the drive.",
    "origin_row": "20:A1",
    "tag": "I",
    "name": null,
@@ -19725,7 +19725,7 @@
    "check": {
     "href": "py/rh.html#p20129",
     "script": "rh.py",
-    "line": 1689,
+    "line": 1714,
     "verdict": "pass"
    },
    "declarations": [
@@ -19757,7 +19757,7 @@
    "check": {
     "href": "py/rh.html#p20008",
     "script": "rh.py",
-    "line": 1592,
+    "line": 1617,
     "verdict": "pass"
    },
    "declarations": [
@@ -19793,7 +19793,7 @@
    "check": {
     "href": "py/rh.html#p20009",
     "script": "rh.py",
-    "line": 1606,
+    "line": 1631,
     "verdict": "pass"
    },
    "declarations": [
@@ -19855,7 +19855,7 @@
    "check": {
     "href": "py/rh.html#p20011",
     "script": "rh.py",
-    "line": 1513,
+    "line": 1538,
     "verdict": "pass"
    },
    "declarations": [
@@ -19897,7 +19897,7 @@
    "check": {
     "href": "py/rh.html#p20017",
     "script": "rh.py",
-    "line": 1524,
+    "line": 1549,
     "verdict": "pass"
    },
    "declarations": [
@@ -19974,7 +19974,7 @@
    "check": {
     "href": "py/rh.html#p20113",
     "script": "rh.py",
-    "line": 1771,
+    "line": 1796,
     "verdict": "pass"
    },
    "declarations": [
@@ -20006,7 +20006,7 @@
    "check": {
     "href": "py/rh.html#p20114",
     "script": "rh.py",
-    "line": 1775,
+    "line": 1800,
     "verdict": "pass"
    },
    "declarations": [
@@ -20038,7 +20038,7 @@
    "check": {
     "href": "py/rh.html#p20116",
     "script": "rh.py",
-    "line": 1779,
+    "line": 1804,
     "verdict": "pass"
    },
    "declarations": [],
@@ -20058,7 +20058,7 @@
    "check": {
     "href": "py/rh.html#p20117",
     "script": "rh.py",
-    "line": 1783,
+    "line": 1808,
     "verdict": "pass"
    },
    "declarations": [
@@ -20090,7 +20090,7 @@
    "check": {
     "href": "py/rh.html#p20118",
     "script": "rh.py",
-    "line": 1788,
+    "line": 1813,
     "verdict": "pass"
    },
    "declarations": [
@@ -20127,7 +20127,7 @@
    "check": {
     "href": "py/rh.html#p20119",
     "script": "rh.py",
-    "line": 1792,
+    "line": 1817,
     "verdict": "pass"
    },
    "declarations": [
@@ -20179,7 +20179,7 @@
    "check": {
     "href": "py/rh.html#p20044",
     "script": "rh.py",
-    "line": 1558,
+    "line": 1583,
     "verdict": "pass"
    },
    "declarations": [
@@ -20226,7 +20226,7 @@
    "check": {
     "href": "py/rh.html#p20092",
     "script": "rh.py",
-    "line": 1548,
+    "line": 1573,
     "verdict": "pass"
    },
    "declarations": [
@@ -20283,7 +20283,7 @@
    "check": {
     "href": "py/rh.html#p20094",
     "script": "rh.py",
-    "line": 1715,
+    "line": 1740,
     "verdict": "pass"
    },
    "declarations": [
@@ -20355,7 +20355,7 @@
    "check": {
     "href": "py/rh.html#p20079",
     "script": "rh.py",
-    "line": 1656,
+    "line": 1681,
     "verdict": "pass"
    },
    "declarations": [
@@ -20417,7 +20417,7 @@
    "check": {
     "href": "py/rh.html#p20097",
     "script": "rh.py",
-    "line": 1924,
+    "line": 1949,
     "verdict": "pass"
    },
    "declarations": [
@@ -20459,7 +20459,7 @@
    "check": {
     "href": "py/rh.html#p20098",
     "script": "rh.py",
-    "line": 1928,
+    "line": 1953,
     "verdict": "pass"
    },
    "declarations": [
@@ -20521,7 +20521,7 @@
    "check": {
     "href": "py/rh.html#p20100",
     "script": "rh.py",
-    "line": 1931,
+    "line": 1956,
     "verdict": "pass"
    },
    "declarations": [
@@ -20568,7 +20568,7 @@
    "check": {
     "href": "py/rh.html#p20101",
     "script": "rh.py",
-    "line": 1934,
+    "line": 1959,
     "verdict": "pass"
    },
    "declarations": [
@@ -20615,7 +20615,7 @@
    "check": {
     "href": "py/rh.html#p20102",
     "script": "rh.py",
-    "line": 1937,
+    "line": 1962,
     "verdict": "pass"
    },
    "declarations": [
@@ -20682,7 +20682,7 @@
    "check": {
     "href": "py/rh.html#p20104",
     "script": "rh.py",
-    "line": 1940,
+    "line": 1965,
     "verdict": "pass"
    },
    "declarations": [
@@ -20714,7 +20714,7 @@
    "check": {
     "href": "py/rh.html#p20105",
     "script": "rh.py",
-    "line": 1943,
+    "line": 1968,
     "verdict": "pass"
    },
    "declarations": [
@@ -20748,7 +20748,7 @@
   {
    "key": "p20106",
    "origin": "20",
-   "statement": "The registered domain: a domain of a shell is registered between Subject and Carrier when it is defined from the origin and the unit alone; every frame then assigns every vector the same values at its indices. The prime meridian and the energy domain are registered; the scales and the phases are the Subject's own.",
+   "statement": "The registered domain: a domain of a shell is registered between Subject and Carrier when the instantaneous realisation of the Subject's static states in the Carrier defines it, without the chronon and the multiplier, which govern the Subject's transitions. The realisation defines it exactly when every frame assigns every vector the same values at its indices.",
    "origin_row": "20:G11",
    "tag": "D",
    "name": null,
@@ -20771,7 +20771,7 @@
    "check": {
     "href": "py/rh.html#p20107",
     "script": "rh.py",
-    "line": 1946,
+    "line": 1971,
     "verdict": "pass"
    },
    "declarations": [
@@ -20820,7 +20820,7 @@
   {
    "key": "p20111",
    "origin": "20",
-   "statement": "The critical circle $\\mathcal C$, the points $(a,m)$ of the orbital sphere with $a\\,(\\gen^{m}+\\gen^{-m})=1$: a point and its mirror represent a zero and its conjugate exactly there, with $a^{2}=\\rho(1-\\rho)$. $\\mathcal C$ has one point at each phase $m<\\pi$ but $\\kp$, and the centre alone on the prime meridian. Its half-turn, the points with $a\\,(\\gen^{m}+\\gen^{-m})=-1$, represents the counts, disjoint from it.",
+   "statement": "The critical circle $\\mathcal C$, the points $(a,m)$ of the orbital shell with $a\\,(\\gen^{m}+\\gen^{-m})=1$: a point and its mirror represent a zero and its conjugate exactly there, with $a^{2}=\\rho(1-\\rho)$. $\\mathcal C$ has one point at each phase $m<\\pi$ but $\\kp$, and the centre alone on the prime meridian. Its half-turn, the points with $a\\,(\\gen^{m}+\\gen^{-m})=-1$, represents the counts, disjoint from it.",
    "origin_row": "20:G13",
    "tag": "T",
    "name": "critical_circle",
@@ -20828,7 +20828,7 @@
    "check": {
     "href": "py/rh.html#p20111",
     "script": "rh.py",
-    "line": 1949,
+    "line": 1974,
     "verdict": "pass"
    },
    "declarations": [
@@ -20905,7 +20905,7 @@
    "check": {
     "href": "py/rh.html#p20115",
     "script": "rh.py",
-    "line": 1953,
+    "line": 1978,
     "verdict": "pass"
    },
    "declarations": [
@@ -20957,7 +20957,7 @@
    "check": {
     "href": "py/rh.html#p20120",
     "script": "rh.py",
-    "line": 1956,
+    "line": 1981,
     "verdict": "pass"
    },
    "declarations": [
@@ -21024,7 +21024,7 @@
    "check": {
     "href": "py/rh.html#p20122",
     "script": "rh.py",
-    "line": 1959,
+    "line": 1984,
     "verdict": "pass"
    },
    "declarations": [
@@ -21151,7 +21151,7 @@
    "check": {
     "href": "py/rh.html#p20123",
     "script": "rh.py",
-    "line": 1965,
+    "line": 1990,
     "verdict": "pass"
    },
    "declarations": [
@@ -21213,7 +21213,7 @@
    "check": {
     "href": "py/rh.html#p20125",
     "script": "rh.py",
-    "line": 1970,
+    "line": 1995,
     "verdict": "pass"
    },
    "declarations": [
@@ -21250,7 +21250,7 @@
    "check": {
     "href": "py/rh.html#p20126",
     "script": "rh.py",
-    "line": 1973,
+    "line": 1998,
     "verdict": "pass"
    },
    "declarations": [
@@ -21312,7 +21312,7 @@
    "check": {
     "href": "py/rh.html#p20127",
     "script": "rh.py",
-    "line": 1977,
+    "line": 2002,
     "verdict": "pass"
    },
    "declarations": [
@@ -21364,7 +21364,7 @@
    "check": {
     "href": "py/rh.html#p20128",
     "script": "rh.py",
-    "line": 1980,
+    "line": 2005,
     "verdict": "pass"
    },
    "declarations": [
@@ -21431,7 +21431,7 @@
     {
      "lib": "FrcCore",
      "module": "FrcCore/Theme/Registered",
-     "name": "FRC.Horizon.sphere_point_fixed"
+     "name": "FRC.Horizon.shell_point_fixed"
     },
     {
      "lib": "FrcCore",
@@ -21446,7 +21446,7 @@
     {
      "lib": "FrcCore",
      "module": "FrcCore/Theme/Vectors",
-     "name": "FRC.Horizon.sphere_point_all_frames"
+     "name": "FRC.Horizon.shell_point_all_frames"
     },
     {
      "lib": "FrcCore",
@@ -21472,6 +21472,31 @@
      "lib": "FrcCore",
      "module": "FrcCore/Theme/Clauses",
      "name": "FRC.Horizon.meridians_meet_origin"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Vectors",
+     "name": "FRC.Horizon.frames_agree_iff"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Vectors",
+     "name": "FRC.Horizon.index_agrees_iff"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Vectors",
+     "name": "FRC.Horizon.quarter_turns_agree_iff"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Vectors",
+     "name": "FRC.Horizon.primitive_exponent_odd"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Vectors",
+     "name": "FRC.Horizon.inverse_frame_agrees_iff"
     }
    ],
    "aliases": [],
@@ -21491,7 +21516,7 @@
    "check": {
     "href": "py/rh.html#p20130",
     "script": "rh.py",
-    "line": 1983,
+    "line": 2008,
     "verdict": "pass"
    },
    "declarations": [
@@ -21608,7 +21633,7 @@
    "check": {
     "href": "py/rh.html#p20108",
     "script": "rh.py",
-    "line": 2000,
+    "line": 2025,
     "verdict": "pass"
    },
    "declarations": [
@@ -21640,7 +21665,7 @@
    "check": {
     "href": "py/rh.html#p20109",
     "script": "rh.py",
-    "line": 2003,
+    "line": 2028,
     "verdict": "pass"
    },
    "declarations": [
@@ -21682,7 +21707,7 @@
    "check": {
     "href": "py/rh.html#p20110",
     "script": "rh.py",
-    "line": 2006,
+    "line": 2031,
     "verdict": "pass"
    },
    "declarations": [
@@ -68612,7 +68637,7 @@
    "tag": "I",
    "name": null,
    "lean_name": null,
-   "statement": "The framed substrate: the Carrier's chart $\\F_\\Omega$, $\\Omega=4\\dS+1$, the Subject $\\Fp(\\chron;0,1,\\gen)$, $\\p=4\\kp+1$, with $\\pi=2\\kp$, $\\im=\\gen^{-\\kp}$, $\\E=\\gen^{\\,\\im}$; the four cardinal domains, labelled in the Carrier register and named by the Subject by its counts; the orbital sphere with its latitudes; the shell Fourier transform on the phase cycle; time as the drive.",
+   "statement": "The framed substrate: the Carrier's chart $\\F_\\Omega$, $\\Omega=4\\dS+1$, the Subject $\\Fp(\\chron;0,1,\\gen)$, $\\p=4\\kp+1$, with $\\pi=2\\kp$, $\\im=\\gen^{-\\kp}$, $\\E=\\gen^{\\,\\im}$; the four cardinal domains, labelled in the Carrier register and named by the Subject by its counts; the orbital shell with its latitudes; the shell Fourier transform on the phase cycle; time as the drive.",
    "source": "\\citep{akhtman2025algebra,akhtman2026fourier,akhtman2026spacetime,akhtman2026dimensions}",
    "page": "20-rh/index.html#A1",
    "witness": {
@@ -68620,7 +68645,7 @@
     "lean": []
    },
    "refs": [],
-   "text": "The framed substrate: the Carrier's chart $\\F_\\Omega$, $\\Omega=4\\dS+1$, the Subject $\\Fp(\\chron;0,1,\\gen)$, $\\p=4\\kp+1$, with $\\pi=2\\kp$, $\\im=\\gen^{-\\kp}$, $\\E=\\gen^{ \\im}$; the four cardinal domains, labelled in the Carrier register and named by the Subject by its counts; the orbital sphere with its latitudes; the shell Fourier transform on the phase cycle; time as the drive. [akhtman2025algebra,akhtman2026fourier,akhtman2026spacetime,akhtman2026dimensions]"
+   "text": "The framed substrate: the Carrier's chart $\\F_\\Omega$, $\\Omega=4\\dS+1$, the Subject $\\Fp(\\chron;0,1,\\gen)$, $\\p=4\\kp+1$, with $\\pi=2\\kp$, $\\im=\\gen^{-\\kp}$, $\\E=\\gen^{ \\im}$; the four cardinal domains, labelled in the Carrier register and named by the Subject by its counts; the orbital shell with its latitudes; the shell Fourier transform on the phase cycle; time as the drive. [akhtman2025algebra,akhtman2026fourier,akhtman2026spacetime,akhtman2026dimensions]"
   },
   {
    "paper": "20-rh",
@@ -68679,7 +68704,7 @@
     "py": {
      "href": "py/rh.html#p00197",
      "script": "rh.py",
-     "line": 1656,
+     "line": 1681,
      "verdict": "pass"
     },
     "lean": [
@@ -68825,7 +68850,7 @@
     "py": {
      "href": "py/rh.html#p20129",
      "script": "rh.py",
-     "line": 1689,
+     "line": 1714,
      "verdict": "pass"
     },
     "lean": [
@@ -68867,7 +68892,7 @@
     "py": {
      "href": "py/rh.html#p20008",
      "script": "rh.py",
-     "line": 1592,
+     "line": 1617,
      "verdict": "pass"
     },
     "lean": [
@@ -68919,7 +68944,7 @@
     "py": {
      "href": "py/rh.html#p20009",
      "script": "rh.py",
-     "line": 1606,
+     "line": 1631,
      "verdict": "pass"
     },
     "lean": [
@@ -69005,7 +69030,7 @@
     "py": {
      "href": "py/rh.html#p20011",
      "script": "rh.py",
-     "line": 1513,
+     "line": 1538,
      "verdict": "pass"
     },
     "lean": [
@@ -69063,7 +69088,7 @@
     "py": {
      "href": "py/rh.html#p20017",
      "script": "rh.py",
-     "line": 1524,
+     "line": 1549,
      "verdict": "pass"
     },
     "lean": [
@@ -69171,7 +69196,7 @@
     "py": {
      "href": "py/rh.html#p20113",
      "script": "rh.py",
-     "line": 1771,
+     "line": 1796,
      "verdict": "pass"
     },
     "lean": [
@@ -69215,7 +69240,7 @@
     "py": {
      "href": "py/rh.html#p20114",
      "script": "rh.py",
-     "line": 1775,
+     "line": 1800,
      "verdict": "pass"
     },
     "lean": [
@@ -69259,7 +69284,7 @@
     "py": {
      "href": "py/rh.html#p20116",
      "script": "rh.py",
-     "line": 1779,
+     "line": 1804,
      "verdict": "pass"
     },
     "lean": []
@@ -69288,7 +69313,7 @@
     "py": {
      "href": "py/rh.html#p20117",
      "script": "rh.py",
-     "line": 1783,
+     "line": 1808,
      "verdict": "pass"
     },
     "lean": [
@@ -69332,7 +69357,7 @@
     "py": {
      "href": "py/rh.html#p20118",
      "script": "rh.py",
-     "line": 1788,
+     "line": 1813,
      "verdict": "pass"
     },
     "lean": [
@@ -69385,7 +69410,7 @@
     "py": {
      "href": "py/rh.html#p20119",
      "script": "rh.py",
-     "line": 1792,
+     "line": 1817,
      "verdict": "pass"
     },
     "lean": [
@@ -69462,7 +69487,7 @@
     "py": {
      "href": "py/rh.html#p20043",
      "script": "rh.py",
-     "line": 1548,
+     "line": 1573,
      "verdict": "pass"
     },
     "lean": [
@@ -69582,7 +69607,7 @@
     "py": {
      "href": "py/rh.html#p20044",
      "script": "rh.py",
-     "line": 1558,
+     "line": 1583,
      "verdict": "pass"
     },
     "lean": [
@@ -69648,7 +69673,7 @@
     "py": {
      "href": "py/rh.html#p20092",
      "script": "rh.py",
-     "line": 1548,
+     "line": 1573,
      "verdict": "pass"
     },
     "lean": [
@@ -69730,7 +69755,7 @@
     "py": {
      "href": "py/rh.html#p20094",
      "script": "rh.py",
-     "line": 1715,
+     "line": 1740,
      "verdict": "pass"
     },
     "lean": [
@@ -69838,7 +69863,7 @@
     "py": {
      "href": "py/rh.html#p20079",
      "script": "rh.py",
-     "line": 1656,
+     "line": 1681,
      "verdict": "pass"
     },
     "lean": [
@@ -69929,7 +69954,7 @@
     "py": {
      "href": "py/rh.html#p20097",
      "script": "rh.py",
-     "line": 1924,
+     "line": 1949,
      "verdict": "pass"
     },
     "lean": [
@@ -69990,7 +70015,7 @@
     "py": {
      "href": "py/rh.html#p20098",
      "script": "rh.py",
-     "line": 1928,
+     "line": 1953,
      "verdict": "pass"
     },
     "lean": [
@@ -70078,7 +70103,7 @@
     "py": {
      "href": "py/rh.html#p20100",
      "script": "rh.py",
-     "line": 1931,
+     "line": 1956,
      "verdict": "pass"
     },
     "lean": [
@@ -70148,7 +70173,7 @@
     "py": {
      "href": "py/rh.html#p20101",
      "script": "rh.py",
-     "line": 1934,
+     "line": 1959,
      "verdict": "pass"
     },
     "lean": [
@@ -70219,7 +70244,7 @@
     "py": {
      "href": "py/rh.html#p20102",
      "script": "rh.py",
-     "line": 1937,
+     "line": 1962,
      "verdict": "pass"
     },
     "lean": [
@@ -70315,7 +70340,7 @@
     "py": {
      "href": "py/rh.html#p20104",
      "script": "rh.py",
-     "line": 1940,
+     "line": 1965,
      "verdict": "pass"
     },
     "lean": [
@@ -70360,7 +70385,7 @@
     "py": {
      "href": "py/rh.html#p20105",
      "script": "rh.py",
-     "line": 1943,
+     "line": 1968,
      "verdict": "pass"
     },
     "lean": [
@@ -70413,7 +70438,7 @@
    "tag": "D",
    "name": null,
    "lean_name": null,
-   "statement": "The registered domain: a domain of a shell is registered between Subject and Carrier when it is defined from the origin and the unit alone; every frame then assigns every vector the same values at its indices. The prime meridian and the energy domain are registered; the scales and the phases are the Subject's own.",
+   "statement": "The registered domain: a domain of a shell is registered between Subject and Carrier when the instantaneous realisation of the Subject's static states in the Carrier defines it, without the chronon and the multiplier, which govern the Subject's transitions. The realisation defines it exactly when every frame assigns every vector the same values at its indices.",
    "source": "Def.~\\ref{def:registered}",
    "page": "20-rh/index.html#G11",
    "witness": {
@@ -70421,7 +70446,7 @@
     "lean": []
    },
    "refs": [],
-   "text": "The registered domain: a domain of a shell is registered between Subject and Carrier when it is defined from the origin and the unit alone; every frame then assigns every vector the same values at its indices. The prime meridian and the energy domain are registered; the scales and the phases are the Subject's own. Def. def:registered"
+   "text": "The registered domain: a domain of a shell is registered between Subject and Carrier when the instantaneous realisation of the Subject's static states in the Carrier defines it, without the chronon and the multiplier, which govern the Subject's transitions. The realisation defines it exactly when every frame assigns every vector the same values at its indices. Def. def:registered"
   },
   {
    "paper": "20-rh",
@@ -70434,13 +70459,13 @@
    "name": null,
    "lean_name": "carrier_chart",
    "statement": "The Carrier's chart, with $\\Omega$, $\\dS$, $G=2\\dS$ for $\\p$, $\\kp$, $\\pi$: the conjugate of a count $1\\le k\\le\\Omega-2$ is $\\Omega-1-k$, the centre of the zeros is $2^{-1}=2\\dS+1=-G$, and the counts $0$, $\\dS$, $2\\dS$, $3\\dS$ stand at $1$, $3\\cdot4^{-1}$, $2^{-1}$, $4^{-1}$. A Subject's nonconstant mode has the same count and zero there.",
-   "source": "Thm.~\\ref{thm:carrier}; rests on G2, G6, G10, G11\\newline \\pywit{rh}{p20107}{G12}, \\leanwit{FrcCore}{p20107}{G12} \\lean{FRC.Horizon.carrier\\_centre, FRC.Horizon.cardinal\\_zeros, FRC.Horizon.count\\_conjugate, FRC.Horizon.zero\\_shared, FRC.Horizon.zero\\_reflection, FRC.Horizon.origin\\_unit\\_symmetry, FRC.Shell.Prime.exists\\_primitive}",
+   "source": "Thm.~\\ref{thm:carrier}; rests on B1, G2, G6, G10, G11, G22\\newline \\pywit{rh}{p20107}{G12}, \\leanwit{FrcCore}{p20107}{G12} \\lean{FRC.Horizon.carrier\\_centre, FRC.Horizon.cardinal\\_zeros, FRC.Horizon.count\\_conjugate, FRC.Horizon.zero\\_shared, FRC.Horizon.zero\\_reflection, FRC.Horizon.origin\\_unit\\_symmetry, FRC.Shell.Prime.exists\\_primitive}",
    "page": "20-rh/index.html#G12",
    "witness": {
     "py": {
      "href": "py/rh.html#p20107",
      "script": "rh.py",
-     "line": 1946,
+     "line": 1971,
      "verdict": "pass"
     },
     "lean": [
@@ -70503,12 +70528,14 @@
     ]
    },
    "refs": [
+    "p20008",
     "p20097",
     "p20101",
     "p20105",
-    "p20106"
+    "p20106",
+    "p20128"
    ],
-   "text": "The Carrier's chart, with $\\Omega$, $\\dS$, $G=2\\dS$ for $\\p$, $\\kp$, $\\pi$: the conjugate of a count $1\\le k\\le\\Omega-2$ is $\\Omega-1-k$, the centre of the zeros is $2^{-1}=2\\dS+1=-G$, and the counts $0$, $\\dS$, $2\\dS$, $3\\dS$ stand at $1$, $3\\cdot4^{-1}$, $2^{-1}$, $4^{-1}$. A Subject's nonconstant mode has the same count and zero there. Thm. thm:carrier; rests on G2, G6, G10, G11 p20107, FrcCore{G12} FRC.Horizon.carrier_centre, FRC.Horizon.cardinal_zeros, FRC.Horizon.count_conjugate, FRC.Horizon.zero_shared, FRC.Horizon.zero_reflection, FRC.Horizon.origin_unit_symmetry, FRC.Shell.Prime.exists_primitive"
+   "text": "The Carrier's chart, with $\\Omega$, $\\dS$, $G=2\\dS$ for $\\p$, $\\kp$, $\\pi$: the conjugate of a count $1\\le k\\le\\Omega-2$ is $\\Omega-1-k$, the centre of the zeros is $2^{-1}=2\\dS+1=-G$, and the counts $0$, $\\dS$, $2\\dS$, $3\\dS$ stand at $1$, $3\\cdot4^{-1}$, $2^{-1}$, $4^{-1}$. A Subject's nonconstant mode has the same count and zero there. Thm. thm:carrier; rests on B1, G2, G6, G10, G11, G22 p20107, FrcCore{G12} FRC.Horizon.carrier_centre, FRC.Horizon.cardinal_zeros, FRC.Horizon.count_conjugate, FRC.Horizon.zero_shared, FRC.Horizon.zero_reflection, FRC.Horizon.origin_unit_symmetry, FRC.Shell.Prime.exists_primitive"
   },
   {
    "paper": "20-rh",
@@ -70520,14 +70547,14 @@
    "tag": "T",
    "name": null,
    "lean_name": "critical_circle",
-   "statement": "The critical circle $\\mathcal C$, the points $(a,m)$ of the orbital sphere with $a\\,(\\gen^{m}+\\gen^{-m})=1$: a point and its mirror represent a zero and its conjugate exactly there, with $a^{2}=\\rho(1-\\rho)$. $\\mathcal C$ has one point at each phase $m<\\pi$ but $\\kp$, and the centre alone on the prime meridian. Its half-turn, the points with $a\\,(\\gen^{m}+\\gen^{-m})=-1$, represents the counts, disjoint from it.",
+   "statement": "The critical circle $\\mathcal C$, the points $(a,m)$ of the orbital shell with $a\\,(\\gen^{m}+\\gen^{-m})=1$: a point and its mirror represent a zero and its conjugate exactly there, with $a^{2}=\\rho(1-\\rho)$. $\\mathcal C$ has one point at each phase $m<\\pi$ but $\\kp$, and the centre alone on the prime meridian. Its half-turn, the points with $a\\,(\\gen^{m}+\\gen^{-m})=-1$, represents the counts, disjoint from it.",
    "source": "Thm.~\\ref{thm:circle}\\newline \\pywit{rh}{p20111}{G13}, \\leanwit{FrcCore}{p20111}{G13} \\lean{FRC.Horizon.circle\\_pair, FRC.Horizon.circle\\_frequency, FRC.Horizon.circle\\_meridians, FRC.Horizon.circle\\_point, FRC.Horizon.circle\\_count, FRC.Horizon.circle\\_counts, FRC.Horizon.circle\\_phase, FRC.Horizon.circle\\_parallels, FRC.Horizon.circle\\_point\\_count, FRC.Horizon.circle\\_order\\_four, FRC.Horizon.circle\\_quarter\\_closes}",
    "page": "20-rh/index.html#G13",
    "witness": {
     "py": {
      "href": "py/rh.html#p20111",
      "script": "rh.py",
-     "line": 1949,
+     "line": 1974,
      "verdict": "pass"
     },
     "lean": [
@@ -70622,7 +70649,7 @@
     ]
    },
    "refs": [],
-   "text": "The critical circle $\\mathcal C$, the points $(a,m)$ of the orbital sphere with $a (\\gen^{m}+\\gen^{-m})=1$: a point and its mirror represent a zero and its conjugate exactly there, with $a^{2}=\\rho(1-\\rho)$. $\\mathcal C$ has one point at each phase $m<\\pi$ but $\\kp$, and the centre alone on the prime meridian. Its half-turn, the points with $a (\\gen^{m}+\\gen^{-m})=-1$, represents the counts, disjoint from it. Thm. thm:circle p20111, FrcCore{G13} FRC.Horizon.circle_pair, FRC.Horizon.circle_frequency, FRC.Horizon.circle_meridians, FRC.Horizon.circle_point, FRC.Horizon.circle_count, FRC.Horizon.circle_counts, FRC.Horizon.circle_phase, FRC.Horizon.circle_parallels, FRC.Horizon.circle_point_count, FRC.Horizon.circle_order_four, FRC.Horizon.circle_quarter_closes"
+   "text": "The critical circle $\\mathcal C$, the points $(a,m)$ of the orbital shell with $a (\\gen^{m}+\\gen^{-m})=1$: a point and its mirror represent a zero and its conjugate exactly there, with $a^{2}=\\rho(1-\\rho)$. $\\mathcal C$ has one point at each phase $m<\\pi$ but $\\kp$, and the centre alone on the prime meridian. Its half-turn, the points with $a (\\gen^{m}+\\gen^{-m})=-1$, represents the counts, disjoint from it. Thm. thm:circle p20111, FrcCore{G13} FRC.Horizon.circle_pair, FRC.Horizon.circle_frequency, FRC.Horizon.circle_meridians, FRC.Horizon.circle_point, FRC.Horizon.circle_count, FRC.Horizon.circle_counts, FRC.Horizon.circle_phase, FRC.Horizon.circle_parallels, FRC.Horizon.circle_point_count, FRC.Horizon.circle_order_four, FRC.Horizon.circle_quarter_closes"
   },
   {
    "paper": "20-rh",
@@ -70641,7 +70668,7 @@
     "py": {
      "href": "py/rh.html#p20115",
      "script": "rh.py",
-     "line": 1953,
+     "line": 1978,
      "verdict": "pass"
     },
     "lean": [
@@ -70715,7 +70742,7 @@
     "py": {
      "href": "py/rh.html#p20120",
      "script": "rh.py",
-     "line": 1956,
+     "line": 1981,
      "verdict": "pass"
     },
     "lean": [
@@ -70813,7 +70840,7 @@
     "py": {
      "href": "py/rh.html#p20122",
      "script": "rh.py",
-     "line": 1959,
+     "line": 1984,
      "verdict": "pass"
     },
     "lean": [
@@ -71013,7 +71040,7 @@
     "py": {
      "href": "py/rh.html#p20123",
      "script": "rh.py",
-     "line": 1965,
+     "line": 1990,
      "verdict": "pass"
     },
     "lean": [
@@ -71106,7 +71133,7 @@
     "py": {
      "href": "py/rh.html#p20125",
      "script": "rh.py",
-     "line": 1970,
+     "line": 1995,
      "verdict": "pass"
     },
     "lean": [
@@ -71158,7 +71185,7 @@
     "py": {
      "href": "py/rh.html#p20126",
      "script": "rh.py",
-     "line": 1973,
+     "line": 1998,
      "verdict": "pass"
     },
     "lean": [
@@ -71250,7 +71277,7 @@
     "py": {
      "href": "py/rh.html#p20127",
      "script": "rh.py",
-     "line": 1977,
+     "line": 2002,
      "verdict": "pass"
     },
     "lean": [
@@ -71321,13 +71348,13 @@
    "name": null,
    "lean_name": "registered_domains",
    "statement": "The registered domains: all frames of a shell assign every vector the same values on the prime meridian and the energy domain, and on the time domain only at the places $0$ and $\\pi$. The zero $2^{-1}+\\im\\gamma_k$ is the same in every frame. If every zero is $a+\\im\\gamma^{c}_k$, $\\gamma^{c}_k=-\\im(k+c)$, conjugate modes have opposite frequencies exactly when $a=c=2^{-1}$.",
-   "source": "Thm.~\\ref{thm:registered}; rests on B4, E12, G1, G3, G4, G6, G7, G11\\newline \\pywit{rh}{p20128}{G22}, \\leanwit{FrcCore}{p20128}{G22} \\lean{FRC.Horizon.energy\\_reading\\_registered, FRC.Horizon.time\\_reading\\_differs, FRC.Horizon.quarter\\_turn\\_pm, FRC.Horizon.quarter\\_turn\\_inverse, FRC.Horizon.quarter\\_turns\\_distinct, FRC.Horizon.momentum\\_reading\\_differs, FRC.Horizon.frequency\\_flip, FRC.Horizon.zero\\_registered, FRC.Horizon.centre\\_forced, FRC.Horizon.centre\\_beyond\\_horizon, FRC.Horizon.time\\_place\\_fixed, FRC.Horizon.momentum\\_place\\_fixed, FRC.Horizon.sphere\\_point\\_fixed, FRC.Horizon.inverse\\_frame, FRC.Horizon.time\\_place\\_all\\_frames, FRC.Horizon.sphere\\_point\\_all\\_frames, FRC.Horizon.momentum\\_place\\_iff, FRC.Horizon.zero\\_hypothesis\\_centre, FRC.Horizon.zero\\_conjugate, FRC.Horizon.drive\\_power\\_permutes, FRC.Horizon.meridians\\_meet\\_origin}",
+   "source": "Thm.~\\ref{thm:registered}; rests on B4, E12, G1, G3, G4, G6, G7, G11\\newline \\pywit{rh}{p20128}{G22}, \\leanwit{FrcCore}{p20128}{G22} \\lean{FRC.Horizon.energy\\_reading\\_registered, FRC.Horizon.time\\_reading\\_differs, FRC.Horizon.quarter\\_turn\\_pm, FRC.Horizon.quarter\\_turn\\_inverse, FRC.Horizon.quarter\\_turns\\_distinct, FRC.Horizon.momentum\\_reading\\_differs, FRC.Horizon.frequency\\_flip, FRC.Horizon.zero\\_registered, FRC.Horizon.centre\\_forced, FRC.Horizon.centre\\_beyond\\_horizon, FRC.Horizon.time\\_place\\_fixed, FRC.Horizon.momentum\\_place\\_fixed, FRC.Horizon.shell\\_point\\_fixed, FRC.Horizon.inverse\\_frame, FRC.Horizon.time\\_place\\_all\\_frames, FRC.Horizon.shell\\_point\\_all\\_frames, FRC.Horizon.momentum\\_place\\_iff, FRC.Horizon.zero\\_hypothesis\\_centre, FRC.Horizon.zero\\_conjugate, FRC.Horizon.drive\\_power\\_permutes, FRC.Horizon.meridians\\_meet\\_origin, FRC.Horizon.frames\\_agree\\_iff, FRC.Horizon.index\\_agrees\\_iff, FRC.Horizon.quarter\\_turns\\_agree\\_iff, FRC.Horizon.primitive\\_exponent\\_odd, FRC.Horizon.inverse\\_frame\\_agrees\\_iff}",
    "page": "20-rh/index.html#G22",
    "witness": {
     "py": {
      "href": "py/rh.html#p20128",
      "script": "rh.py",
-     "line": 1980,
+     "line": 2005,
      "verdict": "pass"
     },
     "lean": [
@@ -71430,10 +71457,10 @@
      {
       "lib": "FrcCore",
       "module": "FrcCore/Theme/Registered",
-      "name": "FRC.Horizon.sphere_point_fixed",
+      "name": "FRC.Horizon.shell_point_fixed",
       "tier": 0,
       "ok": true,
-      "page": "lean/core/Theme.html#FRC.Horizon.sphere_point_fixed"
+      "page": "lean/core/Theme.html#FRC.Horizon.shell_point_fixed"
      },
      {
       "lib": "FrcCore",
@@ -71454,10 +71481,10 @@
      {
       "lib": "FrcCore",
       "module": "FrcCore/Theme/Vectors",
-      "name": "FRC.Horizon.sphere_point_all_frames",
+      "name": "FRC.Horizon.shell_point_all_frames",
       "tier": 0,
       "ok": true,
-      "page": "lean/core/Theme.html#FRC.Horizon.sphere_point_all_frames"
+      "page": "lean/core/Theme.html#FRC.Horizon.shell_point_all_frames"
      },
      {
       "lib": "FrcCore",
@@ -71498,6 +71525,46 @@
       "tier": 0,
       "ok": true,
       "page": "lean/core/Theme.html#FRC.Horizon.meridians_meet_origin"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Vectors",
+      "name": "FRC.Horizon.frames_agree_iff",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Horizon.frames_agree_iff"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Vectors",
+      "name": "FRC.Horizon.index_agrees_iff",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Horizon.index_agrees_iff"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Vectors",
+      "name": "FRC.Horizon.quarter_turns_agree_iff",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Horizon.quarter_turns_agree_iff"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Vectors",
+      "name": "FRC.Horizon.primitive_exponent_odd",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Horizon.primitive_exponent_odd"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Vectors",
+      "name": "FRC.Horizon.inverse_frame_agrees_iff",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Horizon.inverse_frame_agrees_iff"
      }
     ]
    },
@@ -71511,7 +71578,7 @@
     "p20102",
     "p20106"
    ],
-   "text": "The registered domains: all frames of a shell assign every vector the same values on the prime meridian and the energy domain, and on the time domain only at the places $0$ and $\\pi$. The zero $2^{-1}+\\im\\gamma_k$ is the same in every frame. If every zero is $a+\\im\\gamma^{c}_k$, $\\gamma^{c}_k=-\\im(k+c)$, conjugate modes have opposite frequencies exactly when $a=c=2^{-1}$. Thm. thm:registered; rests on B4, E12, G1, G3, G4, G6, G7, G11 p20128, FrcCore{G22} FRC.Horizon.energy_reading_registered, FRC.Horizon.time_reading_differs, FRC.Horizon.quarter_turn_pm, FRC.Horizon.quarter_turn_inverse, FRC.Horizon.quarter_turns_distinct, FRC.Horizon.momentum_reading_differs, FRC.Horizon.frequency_flip, FRC.Horizon.zero_registered, FRC.Horizon.centre_forced, FRC.Horizon.centre_beyond_horizon, FRC.Horizon.time_place_fixed, FRC.Horizon.momentum_place_fixed, FRC.Horizon.sphere_point_fixed, FRC.Horizon.inverse_frame, FRC.Horizon.time_place_all_frames, FRC.Horizon.sphere_point_all_frames, FRC.Horizon.momentum_place_iff, FRC.Horizon.zero_hypothesis_centre, FRC.Horizon.zero_conjugate, FRC.Horizon.drive_power_permutes, FRC.Horizon.meridians_meet_origin"
+   "text": "The registered domains: all frames of a shell assign every vector the same values on the prime meridian and the energy domain, and on the time domain only at the places $0$ and $\\pi$. The zero $2^{-1}+\\im\\gamma_k$ is the same in every frame. If every zero is $a+\\im\\gamma^{c}_k$, $\\gamma^{c}_k=-\\im(k+c)$, conjugate modes have opposite frequencies exactly when $a=c=2^{-1}$. Thm. thm:registered; rests on B4, E12, G1, G3, G4, G6, G7, G11 p20128, FrcCore{G22} FRC.Horizon.energy_reading_registered, FRC.Horizon.time_reading_differs, FRC.Horizon.quarter_turn_pm, FRC.Horizon.quarter_turn_inverse, FRC.Horizon.quarter_turns_distinct, FRC.Horizon.momentum_reading_differs, FRC.Horizon.frequency_flip, FRC.Horizon.zero_registered, FRC.Horizon.centre_forced, FRC.Horizon.centre_beyond_horizon, FRC.Horizon.time_place_fixed, FRC.Horizon.momentum_place_fixed, FRC.Horizon.shell_point_fixed, FRC.Horizon.inverse_frame, FRC.Horizon.time_place_all_frames, FRC.Horizon.shell_point_all_frames, FRC.Horizon.momentum_place_iff, FRC.Horizon.zero_hypothesis_centre, FRC.Horizon.zero_conjugate, FRC.Horizon.drive_power_permutes, FRC.Horizon.meridians_meet_origin, FRC.Horizon.frames_agree_iff, FRC.Horizon.index_agrees_iff, FRC.Horizon.quarter_turns_agree_iff, FRC.Horizon.primitive_exponent_odd, FRC.Horizon.inverse_frame_agrees_iff"
   },
   {
    "paper": "20-rh",
@@ -71530,7 +71597,7 @@
     "py": {
      "href": "py/rh.html#p20130",
      "script": "rh.py",
-     "line": 1983,
+     "line": 2008,
      "verdict": "pass"
     },
     "lean": [
@@ -71714,7 +71781,7 @@
     "py": {
      "href": "py/rh.html#p20108",
      "script": "rh.py",
-     "line": 2000,
+     "line": 2025,
      "verdict": "pass"
     },
     "lean": [
@@ -71760,7 +71827,7 @@
     "py": {
      "href": "py/rh.html#p20109",
      "script": "rh.py",
-     "line": 2003,
+     "line": 2028,
      "verdict": "pass"
     },
     "lean": [
@@ -71822,7 +71889,7 @@
     "py": {
      "href": "py/rh.html#p20110",
      "script": "rh.py",
-     "line": 2006,
+     "line": 2031,
      "verdict": "pass"
     },
     "lean": [

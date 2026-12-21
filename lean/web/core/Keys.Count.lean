@@ -6920,7 +6920,7 @@ end FRC.Horizon
 /-!
 # FrcCore.Theme.Circle — the critical circle of a framed shell (20-rh's revision, 22 November 2026)
 
-A point of the orbital sphere is a position `a` with a phase `m`, and it carries the residue `a·g^m`. Its mirror in the
+A point of the orbital shell is a position `a` with a phase `m`, and it carries the residue `a·g^m`. Its mirror in the
 prime meridian carries `a·g^{−m}`. The critical circle is the set of the points with `a·(g^m + g^{−m}) = 1`: there a
 point and its mirror carry a zero `ρ` and the zero `1 − ρ` of the conjugate mode, with `a² = ρ(1 − ρ)`. Every zero is
 `t/(1 + t)` for one `t = ρ/(1 − ρ)`, and with `t = g^j` the zeros stand at the places `j ≠ 2κ` of the latitude cycle.
@@ -6940,7 +6940,7 @@ section circle20261121
 
 /-! ## The critical circle
 
-A point of the orbital sphere is a pair of a position `a` and a phase: it carries the residue `a·u`, with `u = g^m`, and
+A point of the orbital shell is a pair of a position `a` and a phase: it carries the residue `a·u`, with `u = g^m`, and
 its mirror in the prime meridian carries `a·v`, with `v = g^{−m}`, so `u·v = 1`. The critical circle is the set of the
 points with `a·u + a·v = 1`. -/
 
@@ -6994,7 +6994,7 @@ theorem circle_meridians (F : Frame p κ g) :
     exact half_unique F x
 
 /-- 20:G13 — a zero `ρ` has a point on the circle exactly when `ρ(1 − ρ)` is a square; two points with one zero are
-`(a, u)` and `(−a, −u)`, one point of the sphere. -/
+`(a, u)` and `(−a, −u)`, one point of the orbital shell. -/
 theorem circle_point (F : Frame p κ g) :
     (∀ r : Shell p, r ≠ 0 → r ≠ 1 →
       ((∃ a u v, u * v = 1 ∧ a * u = r ∧ a * v = 1 + -r) ↔ ∃ a, a * a = r * (1 + -r))) ∧
@@ -7149,7 +7149,7 @@ theorem circle_place_cycle (F : Frame p κ g) :
     exact half_unique F r
 
 /-- 20:G14 — the even places. For a zero `ρ = t/(1 + t)`, `t` is a square exactly when `ρ(1 − ρ)` is, that is when `ρ` has
-a point of the sphere on the circle; and `g^j` is a square exactly when `j` is even. -/
+a point of the orbital shell on the circle; and `g^j` is a square exactly when `j` is even. -/
 theorem circle_place_even (F : Frame p κ g) :
     (∀ r t : Shell p, r * (1 + t) = t → ((∃ b, b * b = t) ↔ ∃ a, a * a = r * (1 + -r))) ∧
       (∀ j, j < p - 1 → ((∃ b : Shell p, b * b = g ^ j) ↔ j % 2 = 0)) := by
@@ -9116,7 +9116,7 @@ theorem energy_reading_registered (F : Frame p κ g) (F' : Frame p κ g') (v : S
     sumRange (fun m => v (g ^ m) * (g ^ m) ^ k) (p - 1) = sumRange (fun m => v (g' ^ m) * (g' ^ m) ^ k) (p - 1) := by
   rw [← sum_units_eq_sum_pow F (fun x => v x * x ^ k), ← sum_units_eq_sum_pow F' (fun x => v x * x ^ k)]
 
-/-- 20:G22 (ii) — the time domain needs the drive: the vector supported on `g` has the value `1` at the place `1` in the frame of `g`
+/-- 20:G22 (iii) — the time domain needs the drive: the vector supported on `g` has the value `1` at the place `1` in the frame of `g`
 and `0` there in the frame of a distinct primitive root `g'`. -/
 theorem time_reading_differs (F : Frame p κ g) (h : g ≠ g') :
     (if g ^ 1 = g then (1 : Shell p) else 0) ≠ (if g' ^ 1 = g then (1 : Shell p) else 0) := by
@@ -9157,9 +9157,9 @@ theorem centre_forced (F : Frame p κ g) (h3 : 2 < p) (a c : Shell p)
   exact add_right_cancel (hac.trans (half_add_half F).symm)
 
 
-/-! ## Where the unregistered domains agree (20:G22 (vii); patch r7) -/
+/-! ## Where the unregistered domains agree (20:G22 (iii); patch r7) -/
 
-/-- 20:G22 (vii) — the value at a position of the momentum meridian is the same for opposite quarter-turns only at the origin:
+/-- 20:G22 (iii) — the value at a position of the momentum meridian is the same for opposite quarter-turns only at the origin:
 `i·n = (−i)·n` forces `n = 0`. -/
 theorem momentum_place_fixed (F : Frame p κ g) {n : Shell p}
     (h : quarterTurn g κ * n = -quarterTurn g κ * n) : n = 0 := by
@@ -9168,7 +9168,7 @@ theorem momentum_place_fixed (F : Frame p κ g) {n : Shell p}
   | .inl e => exact absurd e (quarter_turn_ne_zero F)
   | .inr e => exact e
 
-/-- 20:G22 (vii) — the value at the place `m` of the time domain is the same in the frames of `g` and of its inverse
+/-- 20:G22 (iii) — the value at the place `m` of the time domain is the same in the frames of `g` and of its inverse
 `g^(4κ − 1)` only at `m = 0` and `m = 2κ`: equal residues `g^m = (g^(4κ−1))^m` with `m < 4κ` force one of the two. -/
 theorem time_place_fixed (F : Frame p κ g) {m : Nat} (hm : m < 4 * κ)
     (h : g ^ m = (g ^ (4 * κ - 1)) ^ m) : m = 0 ∨ m = 2 * κ := by
@@ -9222,9 +9222,9 @@ theorem observed_values_agree (F : Frame p κ g) {n : Shell p} (hn : n ≠ 0) (k
   · intro h
     rw [h, mul_one]
 
-/-- 20:G22 (viii) — a point `(a, m)` of the orbital sphere, standing for the residue `a·g^m`, stands for the same residue in
+/-- 20:G22 (iii) — a point `(a, m)` of the orbital shell, standing for the residue `a·g^m`, stands for the same residue in
 the frames of `g` and of its inverse `g^(4κ − 1)` only on the prime meridian: `a = 0`, `m = 0` or `m = 2κ`. -/
-theorem sphere_point_fixed (F : Frame p κ g) {a : Shell p} {m : Nat} (hm : m < 4 * κ)
+theorem shell_point_fixed (F : Frame p κ g) {a : Shell p} {m : Nat} (hm : m < 4 * κ)
     (h : a * g ^ m = a * (g ^ (4 * κ - 1)) ^ m) : a = 0 ∨ m = 0 ∨ m = 2 * κ :=
   if ha : a = 0 then .inl ha else
     match time_place_fixed F hm (F.mul_left_cancel ha h) with
@@ -10773,8 +10773,9 @@ The statements of rows G5, G15, E15 and G22 on every vector and in every frame: 
 pairing `⟨v, w⟩ = Σ_{x≠0} v(x)w(x)` on the vectors with no constant part (G5) and self-adjoint for `[v, w] = Σ_{x≠0} v(x)w(x⁻¹)`
 on every vector, with the frequencies as its spectrum (G15); the eigenvectors of the drive `(Dv)(x) = v(gx)` are the multiples of
 the modes, `D` is not symmetric and `D + D⁻¹` is (E15); the inverse of a primitive root is a primitive root, all the frames
-agree at a place of the time domain exactly at `0` and `2κ`, and a point of the orbital sphere stands for one residue in every
-frame exactly on the prime meridian (G22 (vii), (viii)). No axioms.
+agree at a place of the time domain exactly at `0` and `2κ`, and a point of the orbital shell stands for one residue in every
+frame exactly on the prime meridian; the frames of `g` and `g^u` agree on a point exactly when `u ≡ 1` modulo the order of
+`g^m`, and at an index exactly when they take the vector at one residue (G22 (ii), (iii), as of 20-rh patch r17). No axioms.
 -/
 
 namespace FRC.Horizon
@@ -10969,7 +10970,7 @@ theorem drive_not_symmetric (F : Frame p κ g) :
   rw [hL, hR] at e
   exact F.one_ne_zero e
 
-/-! ## Every frame (20:G22 (vii), (viii)) -/
+/-! ## Every frame (20:G22 (iii)) -/
 
 /-- 20:G22 (iii) — the inverse `g^(4κ − 1)` of a primitive root is a primitive root. -/
 theorem inverse_primitive (F : Frame p κ g) : IsPrimitive (g ^ (4 * κ - 1)) (p - 1) := by
@@ -10984,7 +10985,7 @@ theorem inverse_primitive (F : Frame p κ g) : IsPrimitive (g ^ (4 * κ - 1)) (p
 /-- 20:G22 — the frame of the inverse primitive root. -/
 theorem inverse_frame (F : Frame p κ g) : Frame p κ (g ^ (4 * κ - 1)) := ⟨F.cap, F.cap_pos, inverse_primitive F⟩
 
-/-- 20:G22 (vii) — all the frames of the shell assign every vector the same value at the place `m < 4κ` of the time domain
+/-- 20:G22 (iii) — all the frames of the shell assign every vector the same value at the place `m < 4κ` of the time domain
 exactly when `m = 0` or `m = 2κ`. -/
 theorem time_place_all_frames (F : Frame p κ g) {m : Nat} (hm : m < 4 * κ) :
     (∀ g' : Shell p, Frame p κ g' → ∀ v : Shell p → Shell p, v (g' ^ m) = v (g ^ m)) ↔ (m = 0 ∨ m = 2 * κ) := by
@@ -10996,24 +10997,164 @@ theorem time_place_all_frames (F : Frame p κ g) {m : Nat} (hm : m < 4 * κ) :
     | .inl e => rw [e, pow_zero, pow_zero]
     | .inr e => rw [e, F'.half_period, F.half_period]
 
-/-- 20:G22 (viii) — a point `(a, m)` of the orbital sphere, `m < 4κ`, stands for the same residue `a·g^m` in every frame exactly
+/-- 20:G22 (iii) — a point `(a, m)` of the orbital shell, `m < 4κ`, stands for the same residue `a·g^m` in every frame exactly
 when it lies on the prime meridian: `a = 0`, `m = 0` or `m = 2κ`. -/
-theorem sphere_point_all_frames (F : Frame p κ g) {a : Shell p} {m : Nat} (hm : m < 4 * κ) :
+theorem shell_point_all_frames (F : Frame p κ g) {a : Shell p} {m : Nat} (hm : m < 4 * κ) :
     (∀ g' : Shell p, Frame p κ g' → a * g' ^ m = a * g ^ m) ↔ (a = 0 ∨ m = 0 ∨ m = 2 * κ) := by
   constructor
   · intro h
-    exact sphere_point_fixed F hm (h (g ^ (4 * κ - 1)) (inverse_frame F)).symm
+    exact shell_point_fixed F hm (h (g ^ (4 * κ - 1)) (inverse_frame F)).symm
   · intro h g' F'
     match h with
     | .inl e => rw [e, zero_mul, zero_mul]
     | .inr (.inl e) => rw [e, pow_zero, pow_zero]
     | .inr (.inr e) => rw [e, F'.half_period, F.half_period]
 
-/-- 20:G22 (vii) — two frames with opposite quarter-turns give a position `n` of the momentum meridian the same value exactly
+/-- 20:G22 (iii) — two frames with opposite quarter-turns give a position `n` of the momentum meridian the same value exactly
 at the origin: `i·n = (−i)·n` exactly when `n = 0`. -/
 theorem momentum_place_iff (F : Frame p κ g) {n : Shell p} :
     quarterTurn g κ * n = -quarterTurn g κ * n ↔ n = 0 :=
   ⟨momentum_place_fixed F, fun e => by rw [e, mul_zero, mul_zero]⟩
+
+/-! ## The frames that agree on a point (20:G22 (ii), (iii); 20-rh patch r17, 21 December 2026) -/
+
+/-- 20:G22 (ii) — a residue of exact order `d` has `x^k = 1` exactly when `d` divides `k`. -/
+theorem order_pow_eq_one_iff {x : Shell p} {d : Nat} (hx : IsPrimitive x d) (hd : 0 < d) (k : Nat) :
+    x ^ k = 1 ↔ k % d = 0 := by
+  have hred : x ^ k = x ^ (k % d) := by
+    match FRC.Nat.mod_spec d hd k with
+    | ⟨q, hq⟩ =>
+      calc x ^ k = x ^ (d * q + k % d) := by rw [← hq]
+        _ = (x ^ d) ^ q * x ^ (k % d) := by rw [pow_add, pow_mul]
+        _ = x ^ (k % d) := by rw [hx.1, one_pow, one_mul]
+  constructor
+  · intro h
+    rw [hred] at h
+    exact match Nat.decEq (k % d) 0 with
+      | .isTrue h0 => h0
+      | .isFalse h0 => absurd h (hx.2 _ (Nat.mod_lt k hd) (Nat.pos_of_ne_zero h0))
+  · intro h
+    rw [hred, h, pow_zero]
+
+/-- 20:G22 (ii) — the frames of `g` and `g^u` (`u ≥ 1`) give the point `(a, m)`, `a ≠ 0`, the same residue exactly when the
+order `d` of `g^m` divides `u − 1`. -/
+theorem frames_agree_iff (F : Frame p κ g) {a : Shell p} (ha : a ≠ 0) {m d u : Nat} (hd : IsPrimitive (g ^ m) d)
+    (hd0 : 0 < d) (hu : 0 < u) : a * (g ^ u) ^ m = a * g ^ m ↔ (u - 1) % d = 0 := by
+  have hc : a * g ^ m ≠ 0 := F.mul_ne_zero ha (F.pow_ne_zero m)
+  have hsplit : a * (g ^ u) ^ m = a * g ^ m * (g ^ m) ^ (u - 1) := by
+    have hu1 : u = u - 1 + 1 := (FRC.Nat.sub_add_cancel hu).symm
+    calc a * (g ^ u) ^ m = a * (g ^ m) ^ u := by rw [pow_mul_comm g u m]
+      _ = a * (g ^ m) ^ (u - 1 + 1) := by rw [← hu1]
+      _ = a * ((g ^ m) ^ (u - 1) * g ^ m) := by rw [pow_succ]
+      _ = a * g ^ m * (g ^ m) ^ (u - 1) := by rw [mul_comm ((g ^ m) ^ (u - 1)), mul_assoc]
+  rw [hsplit]
+  constructor
+  · intro h
+    have h1 : a * g ^ m * (g ^ m) ^ (u - 1) = a * g ^ m * 1 := by rw [mul_one]; exact h
+    exact (order_pow_eq_one_iff hd hd0 (u - 1)).1 (F.mul_left_cancel hc h1)
+  · intro h
+    rw [(order_pow_eq_one_iff hd hd0 (u - 1)).2 h, mul_one]
+
+/-- 20:G22 (ii) — at an index, two frames assign every vector the same value exactly when they take it at the same residue:
+the indicator vector of `x` separates `x` from any other residue. -/
+theorem index_agrees_iff (F : Frame p κ g) (x x' : Shell p) :
+    (∀ v : Shell p → Shell p, v x = v x') ↔ x = x' := by
+  constructor
+  · intro h
+    have e := h (fun y => if y = x then 1 else 0)
+    match decEq x' x with
+    | .isTrue hx => exact hx.symm
+    | .isFalse hx =>
+      have e1 : (if x = x then (1 : Shell p) else 0) = 1 := ite_eq_left rfl
+      have e0 : (if x' = x then (1 : Shell p) else 0) = 0 := ite_eq_right hx
+      exact absurd (e1.symm.trans (e.trans e0)) F.one_ne_zero
+  · intro h v
+    rw [h]
+
+/-- 20:G22 (iii) — the half-period residue `g^(2κ) = −1` has order `2`. -/
+theorem half_place_order (F : Frame p κ g) : IsPrimitive (g ^ (2 * κ)) 2 := by
+  have hne : (-1 : Shell p) ≠ 1 := fun h => F.one_ne_zero (F.eq_zero_of_eq_neg h.symm)
+  refine ⟨?_, ?_⟩
+  · rw [F.half_period, neg_pow_two, one_pow]
+  · intro l hl hl0
+    match l with
+    | 0 => exact absurd hl0 (Nat.lt_irrefl 0)
+    | 1 => rw [pow_one, F.half_period]; exact hne
+    | k + 2 => exact absurd hl (Nat.not_lt_of_ge (Nat.le_add_left 2 k))
+
+/-- 20:G22 (iii) — the residue `g^κ = −i` has order `4`. -/
+theorem quarter_place_order (F : Frame p κ g) : IsPrimitive (g ^ κ) 4 := by
+  have hne : (-1 : Shell p) ≠ 1 := fun h => F.one_ne_zero (F.eq_zero_of_eq_neg h.symm)
+  have h2 := (F.quarter_turn_order).1
+  refine ⟨(F.quarter_turn_order).2, ?_⟩
+  intro l hl hl0
+  match l with
+  | 0 => exact absurd hl0 (Nat.lt_irrefl 0)
+  | k + 4 => exact absurd hl (Nat.not_lt_of_ge (Nat.le_add_left 4 k))
+  | 1 =>
+    intro e
+    rw [pow_one] at e
+    apply hne
+    rw [← h2, e, one_pow]
+  | 2 => rw [h2]; exact hne
+  | 3 =>
+    intro e
+    have e3 : (g ^ κ) ^ 3 = -(g ^ κ) := by
+      show (g ^ κ) ^ (2 + 1) = -(g ^ κ)
+      rw [pow_add, h2, pow_one, neg_one_mul]
+    rw [e3] at e
+    have e1 : g ^ κ = -1 := by rw [← e, neg_neg]
+    apply hne
+    rw [← h2, e1, neg_pow_two, one_pow]
+
+/-- 20:G22 (iii) — the momentum meridian: the quarter-turns of `g` and `g^u` (`u ≥ 1`) are equal exactly when `u ≡ 1 (mod 4)`. -/
+theorem quarter_turns_agree_iff (F : Frame p κ g) {u : Nat} (hu : 0 < u) :
+    quarterTurn (g ^ u) κ = quarterTurn g κ ↔ (u - 1) % 4 = 0 := by
+  have hm1 : (-1 : Shell p) ≠ 0 := fun h => F.one_ne_zero (by rw [← neg_neg (1 : Shell p), h, neg_zero])
+  unfold quarterTurn
+  rw [← neg_one_mul ((g ^ u) ^ κ), ← neg_one_mul (g ^ κ)]
+  exact frames_agree_iff F hm1 (quarter_place_order F) (Nat.zero_lt_succ 3) hu
+
+/-- 20:G22 (iii) — a residue below `2` is `0` or `1`. -/
+theorem below_two_cases : ∀ {r : Nat}, r < 2 → r = 0 ∨ r = 1
+  | 0, _ => .inl rfl
+  | 1, _ => .inr rfl
+  | k + 2, h => absurd h (Nat.not_lt_of_ge (Nat.le_add_left 2 k))
+
+/-- 20:G22 (iii) — every primitive root of the shell is an odd power of `g`. -/
+theorem primitive_exponent_odd (F : Frame p κ g) {u : Nat} (hp : IsPrimitive (g ^ u) (p - 1)) : u % 2 = 1 := by
+  match below_two_cases (Nat.mod_lt u (Nat.zero_lt_succ 1)) with
+  | .inr h => exact h
+  | .inl h0 =>
+    match FRC.Nat.mod_spec 2 (Nat.zero_lt_succ 1) u with
+    | ⟨t, ht⟩ =>
+      have hu : u = 2 * t := by rw [h0, Nat.add_zero] at ht; exact ht
+      have e : (g ^ u) ^ (2 * κ) = 1 := by
+        rw [pow_mul_comm g u (2 * κ), F.half_period, hu, pow_mul, neg_pow_two, one_pow, one_pow]
+      exact absurd e (hp.2 (2 * κ) F.two_kappa_lt F.two_kappa_pos)
+
+/-- 20:G22 (iii) — the order of a power of `g` divides `p − 1`. -/
+theorem power_order_dvd (F : Frame p κ g) {m d : Nat} (hd : IsPrimitive (g ^ m) d) (hd0 : 0 < d) : (p - 1) % d = 0 :=
+  (order_pow_eq_one_iff hd hd0 (p - 1)).1 (by rw [pow_mul_comm g m (p - 1), F.pow_n, one_pow])
+
+/-- 20:G22 (iii) — the arithmetic of `4κ − 1` for `κ ≥ 1`. -/
+theorem four_kappa_sub_facts : ∀ {κ : Nat}, 0 < κ → 0 < 4 * κ - 1 ∧ 4 * κ = 4 * κ - 1 - 1 + 2
+  | 0, h => absurd h (Nat.lt_irrefl 0)
+  | _ + 1, _ => ⟨Nat.zero_lt_succ _, rfl⟩
+
+/-- 20:G22 (iii) — the frames of `g` and of the primitive root `g^(4κ − 1) = g⁻¹` give the point `(a, m)`, `a ≠ 0`, the same
+residue exactly when the order `d` of `g^m` divides `2`. -/
+theorem inverse_frame_agrees_iff (F : Frame p κ g) {a : Shell p} (ha : a ≠ 0) {m d : Nat} (hd : IsPrimitive (g ^ m) d)
+    (hd0 : 0 < d) : a * (g ^ (4 * κ - 1)) ^ m = a * g ^ m ↔ 2 % d = 0 := by
+  have hf := four_kappa_sub_facts F.cap_pos
+  have hn : (4 * κ) % d = 0 := by rw [← F.n_eq]; exact power_order_dvd F hd hd0
+  have e := FRC.Nat.add_mod (4 * κ - 1 - 1) 2 d hd0
+  rw [← hf.2, hn] at e
+  refine (frames_agree_iff F ha hd hd0 hf.1).trans ⟨fun h => ?_, fun h => ?_⟩
+  · rw [h, Nat.zero_add, FRC.Nat.mod_mod 2 d hd0] at e
+    exact e.symm
+  · rw [h, Nat.add_zero, FRC.Nat.mod_mod _ d hd0] at e
+    exact e.symm
 
 end vectors20261219
 
@@ -11570,7 +11711,7 @@ theorem parseval_residues (F : Frame p κ g) (V : Shell p → Shell p) :
   rw [← mul_neg]
 
 omit [Pos p] in
-/-- 20:G22 (vii) — the momentum meridian meets the prime meridian only at the origin: a point `(a, m)` of the orbital sphere,
+/-- 20:G22 (iii) — the momentum meridian meets the prime meridian only at the origin: a point `(a, m)` of the orbital shell,
 with `(a, m)` and `(−a, m + 2κ)` the same point, lies on the momentum meridian for `m ∈ {κ, 3κ}` and on the prime meridian for
 `m ∈ {0, 2κ}`; no phase of the first set equals a phase of the second, directly or after the half-turn, so a common point has
 `a = 0`. -/
@@ -11787,7 +11928,7 @@ theorem p20109 : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Sh
 /-- p20110 — 20:X3. The $\half$ of the dilation generator: the shift that makes the count operator skew on the nonconstant modes is forced, $2c\equiv1$, and the generator is $H=-\im\,(N+2^{-1})$. In the continuum chart it takes the form $-i(x\partial_x+\half)$ [chart]. -/
 theorem p20110 : (∀ {p : Nat} [FRC.Pos p], (2 : Nat) < p → ∀ (c : FRC.Shell p), (∀ (k : Nat), (0 : Nat) < k → k < p - (1 : Nat) → FRC.Shell.ofNat k + c + (FRC.Shell.ofNat (p - (1 : Nat) - k) + c) = (0 : FRC.Shell p)) ↔ (2 : FRC.Shell p) * c = (1 : FRC.Shell p)) ∧ ∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {k m : Nat}, k < p - (1 : Nat) → m < p - (1 : Nat) → (0 : Nat) < k ∨ (0 : Nat) < m → (FRC.Horizon.frequency g κ k + FRC.Horizon.frequency g κ m) * FRC.Horizon.gram p k m = (0 : FRC.Shell p) :=
   And.intro @FRC.Horizon.half_forced (@FRC.Horizon.generator_skew)
-/-- p20111 — 20:G13. The critical circle $\mathcal C$, the points $(a,m)$ of the orbital sphere with $a\,(\gen^{m}+\gen^{-m})=1$: a point and its mirror represent a zero and its conjugate exactly there, with $a^{2}=\rho(1-\rho)$. $\mathcal C$ has one point at each phase $m<\pi$ but $\kp$, and the centre alone on the prime meridian. Its half-turn, the points with $a\,(\gen^{m}+\gen^{-m})=-1$, represents the counts, disjoint from it. -/
+/-- p20111 — 20:G13. The critical circle $\mathcal C$, the points $(a,m)$ of the orbital shell with $a\,(\gen^{m}+\gen^{-m})=1$: a point and its mirror represent a zero and its conjugate exactly there, with $a^{2}=\rho(1-\rho)$. $\mathcal C$ has one point at each phase $m<\pi$ but $\kp$, and the centre alone on the prime meridian. Its half-turn, the points with $a\,(\gen^{m}+\gen^{-m})=-1$, represents the counts, disjoint from it. -/
 theorem p20111 : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {a u v : FRC.Shell p}, u * v = (1 : FRC.Shell p) → a * u + a * v = (1 : FRC.Shell p) → (a * u ≠ (0 : FRC.Shell p) ∧ a * u ≠ (1 : FRC.Shell p)) ∧ a * v = (1 : FRC.Shell p) + -(a * u) ∧ a * a = a * u * ((1 : FRC.Shell p) + -(a * u))) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (k : Nat), FRC.Shell.ofNat (k + (1 : Nat)) + -((1 : FRC.Shell p) + -FRC.Shell.ofNat (k + (1 : Nat))) = (2 : FRC.Shell p) * (FRC.Shell.Frame.quarterTurn g κ * FRC.Horizon.frequency g κ k)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → (∀ (a u v : FRC.Shell p), u * v = (1 : FRC.Shell p) → u * u = (-1 : FRC.Shell p) → a * u + a * v ≠ (1 : FRC.Shell p)) ∧ (∀ (u v : FRC.Shell p), (0 : FRC.Shell p) * u + (0 : FRC.Shell p) * v ≠ (1 : FRC.Shell p)) ∧ (∀ (x : FRC.Shell p), x + x = (1 : FRC.Shell p) ↔ x = FRC.Shell.ofNat ((2 : Nat) * κ + (1 : Nat))) ∧ FRC.Horizon.frequency g κ ((2 : Nat) * κ) = (0 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → (∀ (r : FRC.Shell p), r ≠ (0 : FRC.Shell p) → r ≠ (1 : FRC.Shell p) → ((∃ a u v, u * v = (1 : FRC.Shell p) ∧ a * u = r ∧ a * v = (1 : FRC.Shell p) + -r) ↔ ∃ a, a * a = r * ((1 : FRC.Shell p) + -r))) ∧ ∀ (a b u v u' v' : FRC.Shell p), a ≠ (0 : FRC.Shell p) → u * v = (1 : FRC.Shell p) → u' * v' = (1 : FRC.Shell p) → a * u = b * u' → a * v = b * v' → b = a ∧ u' = u ∨ b = -a ∧ u' = -u) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → (∀ (m m' : Nat), m + m' = p - (1 : Nat) → ((∃ a, a * g ^ m + a * g ^ m' = (1 : FRC.Shell p)) ↔ g ^ m * g ^ m ≠ (-1 : FRC.Shell p))) ∧ (∀ (m : Nat), m < (2 : Nat) * κ → (g ^ m * g ^ m = (-1 : FRC.Shell p) ↔ m = κ)) ∧ (∀ (a : FRC.Shell p) (m : Nat), -a * g ^ (m + (2 : Nat) * κ) = a * g ^ m) ∧ ∀ (a b : FRC.Shell p) (m m' n n' : Nat), m < (2 : Nat) * κ → n < (2 : Nat) * κ → m + m' = p - (1 : Nat) → n + n' = p - (1 : Nat) → a * g ^ m + a * g ^ m' = (1 : FRC.Shell p) → b * g ^ n + b * g ^ n' = (1 : FRC.Shell p) → a * g ^ m = b * g ^ n → m = n) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → (∀ (a u v : FRC.Shell p), a * u + a * v = (1 : FRC.Shell p) → -a * v = a * u + (-1 : FRC.Shell p) ∧ -a * u = -(a * u) ∧ -a * v + -a * u = (-1 : FRC.Shell p)) ∧ (∀ (k : Nat), FRC.Shell.ofNat (k + (1 : Nat)) + (-1 : FRC.Shell p) = FRC.Shell.ofNat k) ∧ ∀ (x : FRC.Shell p), x + x = (-1 : FRC.Shell p) ↔ x = FRC.Shell.ofNat ((2 : Nat) * κ)) ∧ (∀ {p : Nat} [FRC.Pos p], (∀ (a b u v : FRC.Shell p), a * u + a * v = (1 : FRC.Shell p) → b * u + b * v = (1 : FRC.Shell p) → a = b) ∧ ∀ (a u v : FRC.Shell p), a * v = (1 : FRC.Shell p) + -(a * u) → a * u + a * v = (1 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → (∀ (a c u v : FRC.Shell p), c ≠ (0 : FRC.Shell p) → (a * u + a * v = (1 : FRC.Shell p) ↔ c * a * u + c * a * v = c)) ∧ (∀ (a c u v : FRC.Shell p), a * u + a * v = c → -a * u + -a * v = -c) ∧ (∀ (a u v : FRC.Shell p), u * v = (1 : FRC.Shell p) → (a * u + a * v = (0 : FRC.Shell p) ↔ a = (0 : FRC.Shell p) ∨ u * u = (-1 : FRC.Shell p))) ∧ (∀ (c x : FRC.Shell p), x + x = c ↔ x = c * FRC.Shell.ofNat ((2 : Nat) * κ + (1 : Nat))) ∧ ∀ (a u v : FRC.Shell p), a * u + a * v = (1 : FRC.Shell p) → a * u + a * v ≠ (-1 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → (∀ (m : Nat), m < (2 : Nat) * κ → ((∃ a, a * g ^ m + a * g ^ (p - (1 : Nat) - m) = (1 : FRC.Shell p)) ↔ m ≠ κ)) ∧ FRC.Shell.Frame.natCount (fun m => g ^ m * g ^ m ≠ (-1 : FRC.Shell p)) ((2 : Nat) * κ) + (1 : Nat) = (2 : Nat) * κ) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → (1 : Nat) < κ → ∃ x z, x ≠ (0 : FRC.Shell p) ∧ x ≠ (1 : FRC.Shell p) ∧ x ≠ (-1 : FRC.Shell p) ∧ z * x = (-1 : FRC.Shell p) ∧ z ≠ x) ∧ ∀ {p : Nat} [FRC.Pos p], (∀ (x z w : FRC.Shell p), z * x = (-1 : FRC.Shell p) → w * z = (-1 : FRC.Shell p) → w = x) ∧ ∀ (x z : FRC.Shell p), z * x = (-1 : FRC.Shell p) → (z = x ↔ x * x = (-1 : FRC.Shell p)) :=
   And.intro @FRC.Horizon.circle_pair (And.intro @FRC.Horizon.circle_frequency (And.intro @FRC.Horizon.circle_meridians (And.intro @FRC.Horizon.circle_point (And.intro @FRC.Horizon.circle_count (And.intro @FRC.Horizon.circle_counts (And.intro @FRC.Horizon.circle_phase (And.intro @FRC.Horizon.circle_parallels (And.intro @FRC.Horizon.circle_point_count (And.intro @FRC.Horizon.circle_order_four (@FRC.Horizon.circle_quarter_closes))))))))))
 /-- p20115 — 20:G14. The places of the zeros: every zero is $z/(1+z)$ for one $z=\rho/(1-\rho)\ne0,-1$. With $z=\gen^{j}$ the zeros stand on the latitude cycle $C_{\p-1}$, one at each place but $j=\pi$: the centre at $0$, the conjugate at $-j$, the points of the circle at the even places $j=2m$. $2\rho-1=(z-1)/(z+1)$, and $x\mapsto(x-1)/(x+1)$ has the square $x\mapsto-1/x$ and fixes $\pm\im$. -/
@@ -11815,8 +11956,8 @@ theorem p20126 : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Sh
 theorem p20127 : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {k : Nat}, (0 : Nat) < k → k < p - (1 : Nat) → FRC.Horizon.reflected p k (p - (2 : Nat)) = FRC.Shell.ofNat k) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {k : Nat}, (0 : Nat) < k → k < p - (1 : Nat) → FRC.Horizon.reflected p k (p - (2 : Nat)) + FRC.Horizon.reflected p (p - (1 : Nat) - k) (p - (2 : Nat)) + (1 : FRC.Shell p) = (0 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {k : Nat}, (0 : Nat) < k → k < p - (1 : Nat) → ∀ (x : FRC.Shell p), FRC.Shell.sumRange (fun l => ((1 : FRC.Shell p) + -FRC.Shell.ofNat (l + (1 : Nat))) ^ (p - (2 : Nat)) * (FRC.Shell.ofNat (l + (1 : Nat)) * x) ^ k) (p - (1 : Nat)) = FRC.Shell.ofNat k * x ^ k) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (c : Nat → FRC.Shell p), c (0 : Nat) = (0 : FRC.Shell p) → ∀ (x : FRC.Shell p), FRC.Shell.sumRange (fun l => ((1 : FRC.Shell p) + -FRC.Shell.ofNat (l + (1 : Nat))) ^ (p - (2 : Nat)) * FRC.Shell.sumRange (fun k => c k * (FRC.Shell.ofNat (l + (1 : Nat)) * x) ^ k) (p - (1 : Nat))) (p - (1 : Nat)) = FRC.Shell.sumRange (fun k => FRC.Shell.ofNat k * (c k * x ^ k)) (p - (1 : Nat))) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (x : FRC.Shell p), FRC.Shell.sumRange (fun l => ((1 : FRC.Shell p) + -FRC.Shell.ofNat (l + (1 : Nat))) ^ (p - (2 : Nat)) * (FRC.Shell.ofNat (l + (1 : Nat)) * x) ^ (0 : Nat)) (p - (1 : Nat)) = (-1 : FRC.Shell p)) ∧ ∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (c : Nat → FRC.Shell p) (x : FRC.Shell p), FRC.Shell.sumRange (fun l => ((1 : FRC.Shell p) + -FRC.Shell.ofNat (l + (1 : Nat))) ^ (p - (2 : Nat)) * FRC.Shell.sumRange (fun k => c k * (FRC.Shell.ofNat (l + (1 : Nat)) * x) ^ k) (p - (1 : Nat))) (p - (1 : Nat)) = FRC.Shell.sumRange (fun k => FRC.Shell.ofNat k * (c k * x ^ k)) (p - (1 : Nat)) + -c (0 : Nat) :=
   And.intro @FRC.Horizon.zero_from_values (And.intro @FRC.Horizon.zero_from_values_conjugate (And.intro @FRC.Horizon.dilation_sum_mode (And.intro @FRC.Horizon.dilation_sum_vector (And.intro @FRC.Horizon.dilation_sum_constant (@FRC.Horizon.dilation_sum_all)))))
 /-- p20128 — 20:G22. The registered domains: all frames of a shell assign every vector the same values on the prime meridian and the energy domain, and on the time domain only at the places $0$ and $\pi$. The zero $2^{-1}+\im\gamma_k$ is the same in every frame. If every zero is $a+\im\gamma^{c}_k$, $\gamma^{c}_k=-\im(k+c)$, conjugate modes have opposite frequencies exactly when $a=c=2^{-1}$. -/
-theorem p20128 : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g g' : FRC.Shell p}, FRC.Shell.Frame p κ g → FRC.Shell.Frame p κ g' → ∀ (v : FRC.Shell p → FRC.Shell p) (k : Nat), FRC.Shell.sumRange (fun m => v (g ^ m) * (g ^ m) ^ k) (p - (1 : Nat)) = FRC.Shell.sumRange (fun m => v (g' ^ m) * (g' ^ m) ^ k) (p - (1 : Nat))) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g g' : FRC.Shell p}, FRC.Shell.Frame p κ g → g ≠ g' → (if g ^ (1 : Nat) = g then (1 : FRC.Shell p) else (0 : FRC.Shell p)) ≠ if g' ^ (1 : Nat) = g then (1 : FRC.Shell p) else (0 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g g' : FRC.Shell p}, FRC.Shell.Frame p κ g → FRC.Shell.Frame p κ g' → FRC.Shell.Frame.quarterTurn g' κ = FRC.Shell.Frame.quarterTurn g κ ∨ FRC.Shell.Frame.quarterTurn g' κ = -FRC.Shell.Frame.quarterTurn g κ) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → FRC.Shell.Frame.quarterTurn (g ^ ((4 : Nat) * κ - (1 : Nat))) κ = -FRC.Shell.Frame.quarterTurn g κ) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → -FRC.Shell.Frame.quarterTurn g κ ≠ FRC.Shell.Frame.quarterTurn g κ) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g g' : FRC.Shell p}, FRC.Shell.Frame p κ g → FRC.Shell.Frame.quarterTurn g' κ = -FRC.Shell.Frame.quarterTurn g κ → (if FRC.Shell.Frame.quarterTurn g κ * (1 : FRC.Shell p) = FRC.Shell.Frame.quarterTurn g κ then (1 : FRC.Shell p) else (0 : FRC.Shell p)) ≠ if FRC.Shell.Frame.quarterTurn g' κ * (1 : FRC.Shell p) = FRC.Shell.Frame.quarterTurn g κ then (1 : FRC.Shell p) else (0 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g g' : FRC.Shell p}, FRC.Shell.Frame.quarterTurn g' κ = -FRC.Shell.Frame.quarterTurn g κ → ∀ (k : Nat), FRC.Horizon.frequency g' κ k = -FRC.Horizon.frequency g κ k) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g g' : FRC.Shell p}, FRC.Shell.Frame p κ g → FRC.Shell.Frame p κ g' → ∀ (k : Nat), FRC.Shell.Frame.quarterTurn g' κ * FRC.Horizon.frequency g' κ k = FRC.Shell.Frame.quarterTurn g κ * FRC.Horizon.frequency g κ k ∧ FRC.Shell.ofNat ((2 : Nat) * κ + (1 : Nat)) + FRC.Shell.Frame.quarterTurn g' κ * FRC.Horizon.frequency g' κ k = FRC.Shell.ofNat (k + (1 : Nat))) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → (2 : Nat) < p → ∀ (a c : FRC.Shell p), a + FRC.Shell.Frame.quarterTurn g κ * -(FRC.Shell.Frame.quarterTurn g κ * (FRC.Shell.ofNat (1 : Nat) + c)) = FRC.Shell.ofNat ((1 : Nat) + (1 : Nat)) → (∀ (k : Nat), (0 : Nat) < k → k < p - (1 : Nat) → -(FRC.Shell.Frame.quarterTurn g κ * (FRC.Shell.ofNat (p - (1 : Nat) - k) + c)) = - -(FRC.Shell.Frame.quarterTurn g κ * (FRC.Shell.ofNat k + c))) → a = FRC.Shell.ofNat ((2 : Nat) * κ + (1 : Nat)) ∧ c = FRC.Shell.ofNat ((2 : Nat) * κ + (1 : Nat))) ∧ (∀ {q κ p : Nat}, p = (4 : Nat) * κ + (1 : Nat) → q * q < p → q < (2 : Nat) * κ + (1 : Nat)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {m : Nat}, m < (4 : Nat) * κ → g ^ m = (g ^ ((4 : Nat) * κ - (1 : Nat))) ^ m → m = (0 : Nat) ∨ m = (2 : Nat) * κ) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {n : FRC.Shell p}, FRC.Shell.Frame.quarterTurn g κ * n = -FRC.Shell.Frame.quarterTurn g κ * n → n = (0 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {a : FRC.Shell p} {m : Nat}, m < (4 : Nat) * κ → a * g ^ m = a * (g ^ ((4 : Nat) * κ - (1 : Nat))) ^ m → a = (0 : FRC.Shell p) ∨ m = (0 : Nat) ∨ m = (2 : Nat) * κ) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → FRC.Shell.Frame p κ (g ^ ((4 : Nat) * κ - (1 : Nat)))) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {m : Nat}, m < (4 : Nat) * κ → ((∀ (g' : FRC.Shell p), FRC.Shell.Frame p κ g' → ∀ (v : FRC.Shell p → FRC.Shell p), v (g' ^ m) = v (g ^ m)) ↔ m = (0 : Nat) ∨ m = (2 : Nat) * κ)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {a : FRC.Shell p} {m : Nat}, m < (4 : Nat) * κ → ((∀ (g' : FRC.Shell p), FRC.Shell.Frame p κ g' → a * g' ^ m = a * g ^ m) ↔ a = (0 : FRC.Shell p) ∨ m = (0 : Nat) ∨ m = (2 : Nat) * κ)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {n : FRC.Shell p}, FRC.Shell.Frame.quarterTurn g κ * n = -FRC.Shell.Frame.quarterTurn g κ * n ↔ n = (0 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (a c : FRC.Shell p), a + FRC.Shell.Frame.quarterTurn g κ * -(FRC.Shell.Frame.quarterTurn g κ * (FRC.Shell.ofNat (1 : Nat) + c)) = FRC.Shell.ofNat ((1 : Nat) + (1 : Nat)) → a + c = (1 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {k : Nat}, k ≤ p - (1 : Nat) → FRC.Shell.ofNat (p - (1 : Nat) - k + (1 : Nat)) = (1 : FRC.Shell p) + -FRC.Shell.ofNat (k + (1 : Nat)) ∧ FRC.Horizon.frequency g κ (p - (1 : Nat) - k) = -FRC.Horizon.frequency g κ k) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {u a : Nat}, a * u % (p - (1 : Nat)) = (1 : Nat) → ∀ {m m' : Nat}, m < p - (1 : Nat) → m' < p - (1 : Nat) → (g ^ u) ^ m = (g ^ u) ^ m' → m = m') ∧ ∀ {κ : Nat}, (0 : Nat) < κ → ∀ {m m' : Nat}, m = κ ∨ m = (3 : Nat) * κ → m' = (0 : Nat) ∨ m' = (2 : Nat) * κ → m ≠ m' ∧ (m + (2 : Nat) * κ) % ((4 : Nat) * κ) ≠ m' :=
-  And.intro @FRC.Horizon.energy_reading_registered (And.intro @FRC.Horizon.time_reading_differs (And.intro @FRC.Horizon.quarter_turn_pm (And.intro @FRC.Horizon.quarter_turn_inverse (And.intro @FRC.Horizon.quarter_turns_distinct (And.intro @FRC.Horizon.momentum_reading_differs (And.intro @FRC.Horizon.frequency_flip (And.intro @FRC.Horizon.zero_registered (And.intro @FRC.Horizon.centre_forced (And.intro @FRC.Horizon.centre_beyond_horizon (And.intro @FRC.Horizon.time_place_fixed (And.intro @FRC.Horizon.momentum_place_fixed (And.intro @FRC.Horizon.sphere_point_fixed (And.intro @FRC.Horizon.inverse_frame (And.intro @FRC.Horizon.time_place_all_frames (And.intro @FRC.Horizon.sphere_point_all_frames (And.intro @FRC.Horizon.momentum_place_iff (And.intro @FRC.Horizon.zero_hypothesis_centre (And.intro @FRC.Horizon.zero_conjugate (And.intro @FRC.Horizon.drive_power_permutes (@FRC.Horizon.meridians_meet_origin))))))))))))))))))))
+theorem p20128 : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g g' : FRC.Shell p}, FRC.Shell.Frame p κ g → FRC.Shell.Frame p κ g' → ∀ (v : FRC.Shell p → FRC.Shell p) (k : Nat), FRC.Shell.sumRange (fun m => v (g ^ m) * (g ^ m) ^ k) (p - (1 : Nat)) = FRC.Shell.sumRange (fun m => v (g' ^ m) * (g' ^ m) ^ k) (p - (1 : Nat))) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g g' : FRC.Shell p}, FRC.Shell.Frame p κ g → g ≠ g' → (if g ^ (1 : Nat) = g then (1 : FRC.Shell p) else (0 : FRC.Shell p)) ≠ if g' ^ (1 : Nat) = g then (1 : FRC.Shell p) else (0 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g g' : FRC.Shell p}, FRC.Shell.Frame p κ g → FRC.Shell.Frame p κ g' → FRC.Shell.Frame.quarterTurn g' κ = FRC.Shell.Frame.quarterTurn g κ ∨ FRC.Shell.Frame.quarterTurn g' κ = -FRC.Shell.Frame.quarterTurn g κ) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → FRC.Shell.Frame.quarterTurn (g ^ ((4 : Nat) * κ - (1 : Nat))) κ = -FRC.Shell.Frame.quarterTurn g κ) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → -FRC.Shell.Frame.quarterTurn g κ ≠ FRC.Shell.Frame.quarterTurn g κ) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g g' : FRC.Shell p}, FRC.Shell.Frame p κ g → FRC.Shell.Frame.quarterTurn g' κ = -FRC.Shell.Frame.quarterTurn g κ → (if FRC.Shell.Frame.quarterTurn g κ * (1 : FRC.Shell p) = FRC.Shell.Frame.quarterTurn g κ then (1 : FRC.Shell p) else (0 : FRC.Shell p)) ≠ if FRC.Shell.Frame.quarterTurn g' κ * (1 : FRC.Shell p) = FRC.Shell.Frame.quarterTurn g κ then (1 : FRC.Shell p) else (0 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g g' : FRC.Shell p}, FRC.Shell.Frame.quarterTurn g' κ = -FRC.Shell.Frame.quarterTurn g κ → ∀ (k : Nat), FRC.Horizon.frequency g' κ k = -FRC.Horizon.frequency g κ k) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g g' : FRC.Shell p}, FRC.Shell.Frame p κ g → FRC.Shell.Frame p κ g' → ∀ (k : Nat), FRC.Shell.Frame.quarterTurn g' κ * FRC.Horizon.frequency g' κ k = FRC.Shell.Frame.quarterTurn g κ * FRC.Horizon.frequency g κ k ∧ FRC.Shell.ofNat ((2 : Nat) * κ + (1 : Nat)) + FRC.Shell.Frame.quarterTurn g' κ * FRC.Horizon.frequency g' κ k = FRC.Shell.ofNat (k + (1 : Nat))) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → (2 : Nat) < p → ∀ (a c : FRC.Shell p), a + FRC.Shell.Frame.quarterTurn g κ * -(FRC.Shell.Frame.quarterTurn g κ * (FRC.Shell.ofNat (1 : Nat) + c)) = FRC.Shell.ofNat ((1 : Nat) + (1 : Nat)) → (∀ (k : Nat), (0 : Nat) < k → k < p - (1 : Nat) → -(FRC.Shell.Frame.quarterTurn g κ * (FRC.Shell.ofNat (p - (1 : Nat) - k) + c)) = - -(FRC.Shell.Frame.quarterTurn g κ * (FRC.Shell.ofNat k + c))) → a = FRC.Shell.ofNat ((2 : Nat) * κ + (1 : Nat)) ∧ c = FRC.Shell.ofNat ((2 : Nat) * κ + (1 : Nat))) ∧ (∀ {q κ p : Nat}, p = (4 : Nat) * κ + (1 : Nat) → q * q < p → q < (2 : Nat) * κ + (1 : Nat)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {m : Nat}, m < (4 : Nat) * κ → g ^ m = (g ^ ((4 : Nat) * κ - (1 : Nat))) ^ m → m = (0 : Nat) ∨ m = (2 : Nat) * κ) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {n : FRC.Shell p}, FRC.Shell.Frame.quarterTurn g κ * n = -FRC.Shell.Frame.quarterTurn g κ * n → n = (0 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {a : FRC.Shell p} {m : Nat}, m < (4 : Nat) * κ → a * g ^ m = a * (g ^ ((4 : Nat) * κ - (1 : Nat))) ^ m → a = (0 : FRC.Shell p) ∨ m = (0 : Nat) ∨ m = (2 : Nat) * κ) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → FRC.Shell.Frame p κ (g ^ ((4 : Nat) * κ - (1 : Nat)))) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {m : Nat}, m < (4 : Nat) * κ → ((∀ (g' : FRC.Shell p), FRC.Shell.Frame p κ g' → ∀ (v : FRC.Shell p → FRC.Shell p), v (g' ^ m) = v (g ^ m)) ↔ m = (0 : Nat) ∨ m = (2 : Nat) * κ)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {a : FRC.Shell p} {m : Nat}, m < (4 : Nat) * κ → ((∀ (g' : FRC.Shell p), FRC.Shell.Frame p κ g' → a * g' ^ m = a * g ^ m) ↔ a = (0 : FRC.Shell p) ∨ m = (0 : Nat) ∨ m = (2 : Nat) * κ)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {n : FRC.Shell p}, FRC.Shell.Frame.quarterTurn g κ * n = -FRC.Shell.Frame.quarterTurn g κ * n ↔ n = (0 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (a c : FRC.Shell p), a + FRC.Shell.Frame.quarterTurn g κ * -(FRC.Shell.Frame.quarterTurn g κ * (FRC.Shell.ofNat (1 : Nat) + c)) = FRC.Shell.ofNat ((1 : Nat) + (1 : Nat)) → a + c = (1 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {k : Nat}, k ≤ p - (1 : Nat) → FRC.Shell.ofNat (p - (1 : Nat) - k + (1 : Nat)) = (1 : FRC.Shell p) + -FRC.Shell.ofNat (k + (1 : Nat)) ∧ FRC.Horizon.frequency g κ (p - (1 : Nat) - k) = -FRC.Horizon.frequency g κ k) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {u a : Nat}, a * u % (p - (1 : Nat)) = (1 : Nat) → ∀ {m m' : Nat}, m < p - (1 : Nat) → m' < p - (1 : Nat) → (g ^ u) ^ m = (g ^ u) ^ m' → m = m') ∧ (∀ {κ : Nat}, (0 : Nat) < κ → ∀ {m m' : Nat}, m = κ ∨ m = (3 : Nat) * κ → m' = (0 : Nat) ∨ m' = (2 : Nat) * κ → m ≠ m' ∧ (m + (2 : Nat) * κ) % ((4 : Nat) * κ) ≠ m') ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {a : FRC.Shell p}, a ≠ (0 : FRC.Shell p) → ∀ {m d u : Nat}, (g ^ m).IsPrimitive d → (0 : Nat) < d → (0 : Nat) < u → (a * (g ^ u) ^ m = a * g ^ m ↔ (u - (1 : Nat)) % d = (0 : Nat))) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (x x' : FRC.Shell p), (∀ (v : FRC.Shell p → FRC.Shell p), v x = v x') ↔ x = x') ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {u : Nat}, (0 : Nat) < u → (FRC.Shell.Frame.quarterTurn (g ^ u) κ = FRC.Shell.Frame.quarterTurn g κ ↔ (u - (1 : Nat)) % (4 : Nat) = (0 : Nat))) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {u : Nat}, (g ^ u).IsPrimitive (p - (1 : Nat)) → u % (2 : Nat) = (1 : Nat)) ∧ ∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {a : FRC.Shell p}, a ≠ (0 : FRC.Shell p) → ∀ {m d : Nat}, (g ^ m).IsPrimitive d → (0 : Nat) < d → (a * (g ^ ((4 : Nat) * κ - (1 : Nat))) ^ m = a * g ^ m ↔ (2 : Nat) % d = (0 : Nat)) :=
+  And.intro @FRC.Horizon.energy_reading_registered (And.intro @FRC.Horizon.time_reading_differs (And.intro @FRC.Horizon.quarter_turn_pm (And.intro @FRC.Horizon.quarter_turn_inverse (And.intro @FRC.Horizon.quarter_turns_distinct (And.intro @FRC.Horizon.momentum_reading_differs (And.intro @FRC.Horizon.frequency_flip (And.intro @FRC.Horizon.zero_registered (And.intro @FRC.Horizon.centre_forced (And.intro @FRC.Horizon.centre_beyond_horizon (And.intro @FRC.Horizon.time_place_fixed (And.intro @FRC.Horizon.momentum_place_fixed (And.intro @FRC.Horizon.shell_point_fixed (And.intro @FRC.Horizon.inverse_frame (And.intro @FRC.Horizon.time_place_all_frames (And.intro @FRC.Horizon.shell_point_all_frames (And.intro @FRC.Horizon.momentum_place_iff (And.intro @FRC.Horizon.zero_hypothesis_centre (And.intro @FRC.Horizon.zero_conjugate (And.intro @FRC.Horizon.drive_power_permutes (And.intro @FRC.Horizon.meridians_meet_origin (And.intro @FRC.Horizon.frames_agree_iff (And.intro @FRC.Horizon.index_agrees_iff (And.intro @FRC.Horizon.quarter_turns_agree_iff (And.intro @FRC.Horizon.primitive_exponent_odd (@FRC.Horizon.inverse_frame_agrees_iff)))))))))))))))))))))))))
 set_option linter.defProp false in
 /-- p20130 — 20:G23. What the observed values determine: the labels $2,\dots,\q$ generate the cycle, so a mode observed at every label is determined. The modes observed at no label $n>1$ come in conjugate pairs more than $M$ from $0$, $\pi$ and $\p-1$ ($2^{M}<\p<2^{M+1}$); with $k_0$ their least count, their zero label and energy have the errors $\pi-k_0$ and $\kp-k_0$. -/
 def p20130 := And.intro @FRC.Horizon.same_observed_iff (And.intro @FRC.Horizon.class_agree_period (And.intro @FRC.Horizon.class_error (And.intro @FRC.Horizon.class_single (And.intro @FRC.Horizon.class_energy_error (And.intro @FRC.Horizon.window_lcm_cycle (And.intro @FRC.Horizon.class_window_single (And.intro @FRC.Horizon.error_closed_form (And.intro @FRC.Horizon.observed_centre (And.intro @FRC.Horizon.observed_two_near (And.intro @FRC.Horizon.unobserved_confined (And.intro @FRC.Horizon.unobserved_conjugate (And.intro @FRC.Horizon.unobserved_zero_error (And.intro @FRC.Horizon.unobserved_energy_error (And.intro @FRC.Horizon.unobserved_reflect (And.intro @FRC.Horizon.unobserved_energy_exact (And.intro @FRC.Horizon.primitive_two_near_determined (And.intro @FRC.Horizon.near_energy_zero (@FRC.Horizon.energy_error_le_count_error))))))))))))))))))

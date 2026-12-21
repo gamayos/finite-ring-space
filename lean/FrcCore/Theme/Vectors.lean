@@ -8,8 +8,9 @@ The statements of rows G5, G15, E15 and G22 on every vector and in every frame: 
 pairing `⟨v, w⟩ = Σ_{x≠0} v(x)w(x)` on the vectors with no constant part (G5) and self-adjoint for `[v, w] = Σ_{x≠0} v(x)w(x⁻¹)`
 on every vector, with the frequencies as its spectrum (G15); the eigenvectors of the drive `(Dv)(x) = v(gx)` are the multiples of
 the modes, `D` is not symmetric and `D + D⁻¹` is (E15); the inverse of a primitive root is a primitive root, all the frames
-agree at a place of the time domain exactly at `0` and `2κ`, and a point of the orbital sphere stands for one residue in every
-frame exactly on the prime meridian (G22 (vii), (viii)). No axioms.
+agree at a place of the time domain exactly at `0` and `2κ`, and a point of the orbital shell stands for one residue in every
+frame exactly on the prime meridian; the frames of `g` and `g^u` agree on a point exactly when `u ≡ 1` modulo the order of
+`g^m`, and at an index exactly when they take the vector at one residue (G22 (ii), (iii), as of 20-rh patch r17). No axioms.
 -/
 
 namespace FRC.Horizon
@@ -204,7 +205,7 @@ theorem drive_not_symmetric (F : Frame p κ g) :
   rw [hL, hR] at e
   exact F.one_ne_zero e
 
-/-! ## Every frame (20:G22 (vii), (viii)) -/
+/-! ## Every frame (20:G22 (iii)) -/
 
 /-- 20:G22 (iii) — the inverse `g^(4κ − 1)` of a primitive root is a primitive root. -/
 theorem inverse_primitive (F : Frame p κ g) : IsPrimitive (g ^ (4 * κ - 1)) (p - 1) := by
@@ -219,7 +220,7 @@ theorem inverse_primitive (F : Frame p κ g) : IsPrimitive (g ^ (4 * κ - 1)) (p
 /-- 20:G22 — the frame of the inverse primitive root. -/
 theorem inverse_frame (F : Frame p κ g) : Frame p κ (g ^ (4 * κ - 1)) := ⟨F.cap, F.cap_pos, inverse_primitive F⟩
 
-/-- 20:G22 (vii) — all the frames of the shell assign every vector the same value at the place `m < 4κ` of the time domain
+/-- 20:G22 (iii) — all the frames of the shell assign every vector the same value at the place `m < 4κ` of the time domain
 exactly when `m = 0` or `m = 2κ`. -/
 theorem time_place_all_frames (F : Frame p κ g) {m : Nat} (hm : m < 4 * κ) :
     (∀ g' : Shell p, Frame p κ g' → ∀ v : Shell p → Shell p, v (g' ^ m) = v (g ^ m)) ↔ (m = 0 ∨ m = 2 * κ) := by
@@ -231,24 +232,164 @@ theorem time_place_all_frames (F : Frame p κ g) {m : Nat} (hm : m < 4 * κ) :
     | .inl e => rw [e, pow_zero, pow_zero]
     | .inr e => rw [e, F'.half_period, F.half_period]
 
-/-- 20:G22 (viii) — a point `(a, m)` of the orbital sphere, `m < 4κ`, stands for the same residue `a·g^m` in every frame exactly
+/-- 20:G22 (iii) — a point `(a, m)` of the orbital shell, `m < 4κ`, stands for the same residue `a·g^m` in every frame exactly
 when it lies on the prime meridian: `a = 0`, `m = 0` or `m = 2κ`. -/
-theorem sphere_point_all_frames (F : Frame p κ g) {a : Shell p} {m : Nat} (hm : m < 4 * κ) :
+theorem shell_point_all_frames (F : Frame p κ g) {a : Shell p} {m : Nat} (hm : m < 4 * κ) :
     (∀ g' : Shell p, Frame p κ g' → a * g' ^ m = a * g ^ m) ↔ (a = 0 ∨ m = 0 ∨ m = 2 * κ) := by
   constructor
   · intro h
-    exact sphere_point_fixed F hm (h (g ^ (4 * κ - 1)) (inverse_frame F)).symm
+    exact shell_point_fixed F hm (h (g ^ (4 * κ - 1)) (inverse_frame F)).symm
   · intro h g' F'
     match h with
     | .inl e => rw [e, zero_mul, zero_mul]
     | .inr (.inl e) => rw [e, pow_zero, pow_zero]
     | .inr (.inr e) => rw [e, F'.half_period, F.half_period]
 
-/-- 20:G22 (vii) — two frames with opposite quarter-turns give a position `n` of the momentum meridian the same value exactly
+/-- 20:G22 (iii) — two frames with opposite quarter-turns give a position `n` of the momentum meridian the same value exactly
 at the origin: `i·n = (−i)·n` exactly when `n = 0`. -/
 theorem momentum_place_iff (F : Frame p κ g) {n : Shell p} :
     quarterTurn g κ * n = -quarterTurn g κ * n ↔ n = 0 :=
   ⟨momentum_place_fixed F, fun e => by rw [e, mul_zero, mul_zero]⟩
+
+/-! ## The frames that agree on a point (20:G22 (ii), (iii); 20-rh patch r17, 21 December 2026) -/
+
+/-- 20:G22 (ii) — a residue of exact order `d` has `x^k = 1` exactly when `d` divides `k`. -/
+theorem order_pow_eq_one_iff {x : Shell p} {d : Nat} (hx : IsPrimitive x d) (hd : 0 < d) (k : Nat) :
+    x ^ k = 1 ↔ k % d = 0 := by
+  have hred : x ^ k = x ^ (k % d) := by
+    match FRC.Nat.mod_spec d hd k with
+    | ⟨q, hq⟩ =>
+      calc x ^ k = x ^ (d * q + k % d) := by rw [← hq]
+        _ = (x ^ d) ^ q * x ^ (k % d) := by rw [pow_add, pow_mul]
+        _ = x ^ (k % d) := by rw [hx.1, one_pow, one_mul]
+  constructor
+  · intro h
+    rw [hred] at h
+    exact match Nat.decEq (k % d) 0 with
+      | .isTrue h0 => h0
+      | .isFalse h0 => absurd h (hx.2 _ (Nat.mod_lt k hd) (Nat.pos_of_ne_zero h0))
+  · intro h
+    rw [hred, h, pow_zero]
+
+/-- 20:G22 (ii) — the frames of `g` and `g^u` (`u ≥ 1`) give the point `(a, m)`, `a ≠ 0`, the same residue exactly when the
+order `d` of `g^m` divides `u − 1`. -/
+theorem frames_agree_iff (F : Frame p κ g) {a : Shell p} (ha : a ≠ 0) {m d u : Nat} (hd : IsPrimitive (g ^ m) d)
+    (hd0 : 0 < d) (hu : 0 < u) : a * (g ^ u) ^ m = a * g ^ m ↔ (u - 1) % d = 0 := by
+  have hc : a * g ^ m ≠ 0 := F.mul_ne_zero ha (F.pow_ne_zero m)
+  have hsplit : a * (g ^ u) ^ m = a * g ^ m * (g ^ m) ^ (u - 1) := by
+    have hu1 : u = u - 1 + 1 := (FRC.Nat.sub_add_cancel hu).symm
+    calc a * (g ^ u) ^ m = a * (g ^ m) ^ u := by rw [pow_mul_comm g u m]
+      _ = a * (g ^ m) ^ (u - 1 + 1) := by rw [← hu1]
+      _ = a * ((g ^ m) ^ (u - 1) * g ^ m) := by rw [pow_succ]
+      _ = a * g ^ m * (g ^ m) ^ (u - 1) := by rw [mul_comm ((g ^ m) ^ (u - 1)), mul_assoc]
+  rw [hsplit]
+  constructor
+  · intro h
+    have h1 : a * g ^ m * (g ^ m) ^ (u - 1) = a * g ^ m * 1 := by rw [mul_one]; exact h
+    exact (order_pow_eq_one_iff hd hd0 (u - 1)).1 (F.mul_left_cancel hc h1)
+  · intro h
+    rw [(order_pow_eq_one_iff hd hd0 (u - 1)).2 h, mul_one]
+
+/-- 20:G22 (ii) — at an index, two frames assign every vector the same value exactly when they take it at the same residue:
+the indicator vector of `x` separates `x` from any other residue. -/
+theorem index_agrees_iff (F : Frame p κ g) (x x' : Shell p) :
+    (∀ v : Shell p → Shell p, v x = v x') ↔ x = x' := by
+  constructor
+  · intro h
+    have e := h (fun y => if y = x then 1 else 0)
+    match decEq x' x with
+    | .isTrue hx => exact hx.symm
+    | .isFalse hx =>
+      have e1 : (if x = x then (1 : Shell p) else 0) = 1 := ite_eq_left rfl
+      have e0 : (if x' = x then (1 : Shell p) else 0) = 0 := ite_eq_right hx
+      exact absurd (e1.symm.trans (e.trans e0)) F.one_ne_zero
+  · intro h v
+    rw [h]
+
+/-- 20:G22 (iii) — the half-period residue `g^(2κ) = −1` has order `2`. -/
+theorem half_place_order (F : Frame p κ g) : IsPrimitive (g ^ (2 * κ)) 2 := by
+  have hne : (-1 : Shell p) ≠ 1 := fun h => F.one_ne_zero (F.eq_zero_of_eq_neg h.symm)
+  refine ⟨?_, ?_⟩
+  · rw [F.half_period, neg_pow_two, one_pow]
+  · intro l hl hl0
+    match l with
+    | 0 => exact absurd hl0 (Nat.lt_irrefl 0)
+    | 1 => rw [pow_one, F.half_period]; exact hne
+    | k + 2 => exact absurd hl (Nat.not_lt_of_ge (Nat.le_add_left 2 k))
+
+/-- 20:G22 (iii) — the residue `g^κ = −i` has order `4`. -/
+theorem quarter_place_order (F : Frame p κ g) : IsPrimitive (g ^ κ) 4 := by
+  have hne : (-1 : Shell p) ≠ 1 := fun h => F.one_ne_zero (F.eq_zero_of_eq_neg h.symm)
+  have h2 := (F.quarter_turn_order).1
+  refine ⟨(F.quarter_turn_order).2, ?_⟩
+  intro l hl hl0
+  match l with
+  | 0 => exact absurd hl0 (Nat.lt_irrefl 0)
+  | k + 4 => exact absurd hl (Nat.not_lt_of_ge (Nat.le_add_left 4 k))
+  | 1 =>
+    intro e
+    rw [pow_one] at e
+    apply hne
+    rw [← h2, e, one_pow]
+  | 2 => rw [h2]; exact hne
+  | 3 =>
+    intro e
+    have e3 : (g ^ κ) ^ 3 = -(g ^ κ) := by
+      show (g ^ κ) ^ (2 + 1) = -(g ^ κ)
+      rw [pow_add, h2, pow_one, neg_one_mul]
+    rw [e3] at e
+    have e1 : g ^ κ = -1 := by rw [← e, neg_neg]
+    apply hne
+    rw [← h2, e1, neg_pow_two, one_pow]
+
+/-- 20:G22 (iii) — the momentum meridian: the quarter-turns of `g` and `g^u` (`u ≥ 1`) are equal exactly when `u ≡ 1 (mod 4)`. -/
+theorem quarter_turns_agree_iff (F : Frame p κ g) {u : Nat} (hu : 0 < u) :
+    quarterTurn (g ^ u) κ = quarterTurn g κ ↔ (u - 1) % 4 = 0 := by
+  have hm1 : (-1 : Shell p) ≠ 0 := fun h => F.one_ne_zero (by rw [← neg_neg (1 : Shell p), h, neg_zero])
+  unfold quarterTurn
+  rw [← neg_one_mul ((g ^ u) ^ κ), ← neg_one_mul (g ^ κ)]
+  exact frames_agree_iff F hm1 (quarter_place_order F) (Nat.zero_lt_succ 3) hu
+
+/-- 20:G22 (iii) — a residue below `2` is `0` or `1`. -/
+theorem below_two_cases : ∀ {r : Nat}, r < 2 → r = 0 ∨ r = 1
+  | 0, _ => .inl rfl
+  | 1, _ => .inr rfl
+  | k + 2, h => absurd h (Nat.not_lt_of_ge (Nat.le_add_left 2 k))
+
+/-- 20:G22 (iii) — every primitive root of the shell is an odd power of `g`. -/
+theorem primitive_exponent_odd (F : Frame p κ g) {u : Nat} (hp : IsPrimitive (g ^ u) (p - 1)) : u % 2 = 1 := by
+  match below_two_cases (Nat.mod_lt u (Nat.zero_lt_succ 1)) with
+  | .inr h => exact h
+  | .inl h0 =>
+    match FRC.Nat.mod_spec 2 (Nat.zero_lt_succ 1) u with
+    | ⟨t, ht⟩ =>
+      have hu : u = 2 * t := by rw [h0, Nat.add_zero] at ht; exact ht
+      have e : (g ^ u) ^ (2 * κ) = 1 := by
+        rw [pow_mul_comm g u (2 * κ), F.half_period, hu, pow_mul, neg_pow_two, one_pow, one_pow]
+      exact absurd e (hp.2 (2 * κ) F.two_kappa_lt F.two_kappa_pos)
+
+/-- 20:G22 (iii) — the order of a power of `g` divides `p − 1`. -/
+theorem power_order_dvd (F : Frame p κ g) {m d : Nat} (hd : IsPrimitive (g ^ m) d) (hd0 : 0 < d) : (p - 1) % d = 0 :=
+  (order_pow_eq_one_iff hd hd0 (p - 1)).1 (by rw [pow_mul_comm g m (p - 1), F.pow_n, one_pow])
+
+/-- 20:G22 (iii) — the arithmetic of `4κ − 1` for `κ ≥ 1`. -/
+theorem four_kappa_sub_facts : ∀ {κ : Nat}, 0 < κ → 0 < 4 * κ - 1 ∧ 4 * κ = 4 * κ - 1 - 1 + 2
+  | 0, h => absurd h (Nat.lt_irrefl 0)
+  | _ + 1, _ => ⟨Nat.zero_lt_succ _, rfl⟩
+
+/-- 20:G22 (iii) — the frames of `g` and of the primitive root `g^(4κ − 1) = g⁻¹` give the point `(a, m)`, `a ≠ 0`, the same
+residue exactly when the order `d` of `g^m` divides `2`. -/
+theorem inverse_frame_agrees_iff (F : Frame p κ g) {a : Shell p} (ha : a ≠ 0) {m d : Nat} (hd : IsPrimitive (g ^ m) d)
+    (hd0 : 0 < d) : a * (g ^ (4 * κ - 1)) ^ m = a * g ^ m ↔ 2 % d = 0 := by
+  have hf := four_kappa_sub_facts F.cap_pos
+  have hn : (4 * κ) % d = 0 := by rw [← F.n_eq]; exact power_order_dvd F hd hd0
+  have e := FRC.Nat.add_mod (4 * κ - 1 - 1) 2 d hd0
+  rw [← hf.2, hn] at e
+  refine (frames_agree_iff F ha hd hd0 hf.1).trans ⟨fun h => ?_, fun h => ?_⟩
+  · rw [h, Nat.zero_add, FRC.Nat.mod_mod 2 d hd0] at e
+    exact e.symm
+  · rw [h, Nat.add_zero, FRC.Nat.mod_mod _ d hd0] at e
+    exact e.symm
 
 end vectors20261219
 

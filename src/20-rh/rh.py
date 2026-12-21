@@ -683,7 +683,7 @@ def half_unique(p, kap):
 
 def circle_points(p, g):
     """The points of the critical circle of the frame (p, g): the pairs (a, m), 0 ≤ m < p − 1, with a·(g^m + g^{−m}) ≡ 1.
-    The pair (−a, m + 2κ) is the same point of the sphere."""
+    The pair (−a, m + 2κ) is the same point of the orbital shell."""
     gi = pow(g, p - 2, p); out = []
     for m in range(p - 1):
         s = (pow(g, m, p) + pow(gi, m, p)) % p
@@ -719,7 +719,7 @@ def circle_meridians(p, kap, g):
 
 def circle_point(p, g):
     """A zero ρ has a point on the circle exactly when ρ(1 − ρ) is a square, and then the two pairs (a, m) and
-    (−a, m + 2κ), one point of the sphere."""
+    (−a, m + 2κ), one point of the orbital shell."""
     half = (p - 1) // 2; squares = {x * x % p for x in range(1, p)}; at = {}
     for a, m in circle_points(p, g):
         at.setdefault(a * pow(g, m, p) % p, []).append((a, m))
@@ -770,7 +770,7 @@ def circle_place_cycle(p, kap, g):
 
 def circle_place_even(p, kap, g):
     """The even places: g^j is a square exactly when j is even, exactly then ρ_j(1 − ρ_j) is a square, and the place 2m
-    is the point of the sphere on the circle at the phase m."""
+    is the point of the orbital shell on the circle at the phase m."""
     n = p - 1; rho = circle_places(p, kap, g); squares = {x * x % p for x in range(1, p)}
     if any((pow(g, j, p) in squares) != (j % 2 == 0) for j in range(n)): return False
     if any((j % 2 == 0) != (r * (1 - r) % p in squares) for j, r in rho.items()): return False
@@ -1098,7 +1098,7 @@ def registered_domains(p, gs, ks, vecs):
 
 def time_place_all_frames(p):
     """20:G22: all the frames of the shell assign every vector the same value at the place m of the time domain exactly at m = 0
-    and m = π, and the point a·g^m of the orbital sphere (a = 1, 2, −1, κ) stands for one residue in every frame exactly on the
+    and m = π, and the point a·g^m of the orbital shell (a = 1, 2, −1, κ) stands for one residue in every frame exactly on the
     prime meridian, m = 0 or π."""
     kap = (p - 1) // 4; gs = generators(p)
     rows = [[1] * (p - 1) for _ in gs]
@@ -1106,9 +1106,34 @@ def time_place_all_frames(p):
         for m in range(1, p - 1):
             r[m] = r[m - 1] * g % p
     same = [m for m in range(p - 1) if len({r[m] for r in rows}) == 1]
-    sphere = all([m for m in range(p - 1) if len({a * r[m] % p for r in rows}) == 1] == [0, 2 * kap] for a in (1, 2, p - 1, kap))
-    return same == [0, 2 * kap] and sphere
+    shell = all([m for m in range(p - 1) if len({a * r[m] % p for r in rows}) == 1] == [0, 2 * kap] for a in (1, 2, p - 1, kap))
+    return same == [0, 2 * kap] and shell
 
+
+def frames_agree(p):
+    """20:G22 (ii), (iii): the frames of g and g^u (u prime to p − 1) give the point (a, m), a ≠ 0, the same residue exactly
+    when u ≡ 1 modulo the order (p − 1)/gcd(m, p − 1) of g^m; at an index two frames assign every vector one value exactly
+    when they take it at one residue (indicator vectors); the quarter-turns of g and g^u agree exactly when u ≡ 1 (mod 4);
+    every primitive root is an odd power of g; the frame of g^(p − 2) agrees with that of g exactly where the order of g^m
+    divides 2. On F_1549 the latitudes a = 1, 2, −1, κ."""
+    n = p - 1
+    kap = n // 4
+    g = generators(p)[0]
+    pw = [1] * n
+    for m in range(1, n):
+        pw[m] = pw[m - 1] * g % p
+    us = [u for u in range(1, n) if math.gcd(u, n) == 1]
+    lat = range(1, p) if p < 200 else (1, 2, p - 1, kap)
+    order = [n // math.gcd(m, n) for m in range(n)]
+    rule = all((all(a * pw[u * m % n] % p == a * pw[m] % p for a in lat)) == ((u - 1) % order[m] == 0) for u in us for m in range(n))
+    ys = range(1, p) if p < 200 else (1, 2, 3, kap, 2 * kap, p - 1)
+    index = all((pw[u * m % n] == pw[m]) == all((pw[u * m % n] == y) == (pw[m] == y) for y in ys)
+                for u in us for m in range(n) if p < 200 or pw[m] in ys or pw[u * m % n] in ys)
+    i = pw[3 * kap]
+    quarter = all((pw[(3 * kap * u) % n] == i) == (u % 4 == 1) for u in us)
+    odd = all(u % 2 == 1 for u in us)
+    inverse = all((pw[(n - 1) * m % n] == pw[m]) == (2 % order[m] == 0) for m in range(n))
+    return rule and index and quarter and odd and inverse
 
 def mutual_registration(nmax=5):
     """20:A14: two shells each registered whole within the other have one count: on the shells of 1 … nmax members, an
@@ -1128,7 +1153,7 @@ CT = types.SimpleNamespace(**{f.__name__: f for f in (generators, gram_table, gr
                                                             products_below, prime_products_distinct, relation_wrapped, generates, generating_free_sets, primes_unique_generators, tuples,
                                                             mode_iff_relations, mode_relations_two_primes,
                                                             observed_set, observed_signature, label_order, lcm_list, same_observed_iff, conjugate_same_iff, cardinal_differ_iff,
-                                                            classes, energy, error, determine_facts, zero_from_values, dilation_sum, registered_domains, time_place_all_frames,
+                                                            classes, energy, error, determine_facts, zero_from_values, dilation_sum, registered_domains, time_place_all_frames, frames_agree,
                                                             mutual_registration)})
 
 # ---- the spectrum of a window [chart] (Obs. exhibit; rows D13, D14, D15), 21 November 2026 -----------------------------
@@ -1896,8 +1921,8 @@ TABLE2 = {13: (3, 11, 11, 11, 0, None, 0, 5, 0, 3), 173: (7, 37, 9, 29, 128, 8, 
 @lru_cache(maxsize=None)
 def observed_facts(p, kap, gs, js):
     """The observed values, the zero from the values and the registered domains on the shell p (rows G17 (vi)/(vii), G21, G22, G23;
-    revision r10, 19 December 2026). On F_1549 the counts js and the least three generators; the time domain and the sphere of
-    G22 run over every generator."""
+    revision r10, 19 December 2026; the rule of G22 (ii), patch r17, 21 December 2026). On F_1549 the counts js and the least three
+    generators; the time domain and the orbital shell of G22 run over every generator."""
     ks = list(range(1, p - 1)) if js is None else [k for k in js if 0 < k < p - 1]
     pairs = [(a, b) for a in ks for b in ks if a < b] + [(k, p - 1 - k) for k in ks]
     rnd = random.Random(20261219 + p)
@@ -1910,7 +1935,7 @@ def observed_facts(p, kap, gs, js):
         "cardinal_differ": CT.cardinal_differ_iff(p),
         "zero_from_values": CT.zero_from_values(p, ks),
         "dilation_sum": CT.dilation_sum(p, sparse, xs) and CT.dilation_sum(p, {**sparse, 0: 1}, xs),
-        "registered_domains": CT.registered_domains(p, list(gs), [0] + ks, vecs), "time_place_all_frames": CT.time_place_all_frames(p),
+        "registered_domains": CT.registered_domains(p, list(gs), [0] + ks, vecs), "time_place_all_frames": CT.time_place_all_frames(p), "frames_agree": CT.frames_agree(p),
         **{"det_" + k: v for k, v in det.items()},
     }
 
@@ -1947,11 +1972,11 @@ def block_G():
         check("G12", f"the chart of the Carrier F_{Om}, with no generator: the conjugate of a count 1 ≤ k ≤ Ω − 2 is Ω − 1 − k and the two add to −1; the centre of the zeros is 2⁻¹ = 2S + 1 = −G = {2 * S + 1}, with G = 2S; the counts 0, S, 2S, 3S stand at 1, 3·4⁻¹, 2⁻¹, 4⁻¹; every zero of the Subject F_{p} is the same integer there, and its constant mode stands at 1 on both",
                 f["carrier_centre"] and f["cardinal_zeros"] and f["count_conjugate"] and f["zero_shared"], f"S = {S}; every count 1 … Ω − 2 of the chart")
         # 20:G13 (p20111)
-        check("G13", f"the critical circle on F_{p}: a point a·g^m of the sphere and its mirror a·g^−m represent a zero and the zero of the conjugate mode exactly when a(g^m + g^−m) = 1, with a² = ρ(1 − ρ), and the two zeros differ by 2iγ_k; one point at each phase below π but κ, none on the momentum meridian or at the origin, the centre 2⁻¹ = {2 * kap + 1} alone on the prime meridian; a zero has a point exactly when ρ(1 − ρ) is a square, and then one: {2 * kap - 1} points with distinct zeros; under X = 2ρ − 1, Y = 2a the relation a² = ρ(1 − ρ) is the conic X² + Y² = 1, with its classical count of {p - 1} points, two at a = 0 and the others in pairs ±a on those zeros; the points with a(g^m + g^−m) = d are the circle with its positions multiplied by d, and the sum 0 is the momentum meridian with the origin; the half-turn of the drive gives the points with the sum −1, which carry the counts, π = {2 * kap} on the prime meridian, and share no point with the circle",
+        check("G13", f"the critical circle on F_{p}: a point a·g^m of the orbital shell and its mirror a·g^−m represent a zero and the zero of the conjugate mode exactly when a(g^m + g^−m) = 1, with a² = ρ(1 − ρ), and the two zeros differ by 2iγ_k; one point at each phase below π but κ, none on the momentum meridian or at the origin, the centre 2⁻¹ = {2 * kap + 1} alone on the prime meridian; a zero has a point exactly when ρ(1 − ρ) is a square, and then one: {2 * kap - 1} points with distinct zeros; under X = 2ρ − 1, Y = 2a the relation a² = ρ(1 − ρ) is the conic X² + Y² = 1, with its classical count of {p - 1} points, two at a = 0 and the others in pairs ±a on those zeros; the points with a(g^m + g^−m) = d are the circle with its positions multiplied by d, and the sum 0 is the momentum meridian with the origin; the half-turn of the drive gives the points with the sum −1, which carry the counts, π = {2 * kap} on the prime meridian, and share no point with the circle",
                 f["circle_pair"] and f["circle_frequency"] and f["circle_meridians"] and f["circle_point"] and f["circle_count"] and f["circle_counts"] and f["circle_conic"] and f["circle_phase"] and f["circle_parallels"],
                 read if p < 1000 else f"{read}; the parallels and the phases on the least generator")
         # 20:G14 (p20115)
-        check("G14", f"the zeros on the latitude cycle of F_{p}: every zero is z/(1 + z) for one z = ρ/(1 − ρ) ≠ 0, −1; with z = g^j the {p - 2} zeros stand at the places j ≠ π of C_{p - 1}, the centre at the place 0 and the conjugate zero at −j; the point of the sphere on the circle at the phase m is the even place 2m; 2ρ − 1 = (z − 1)/(z + 1); the map x ↦ (x − 1)/(x + 1) has the square x ↦ −1/x, four steps return x where they are defined, and its fixed points are ±i",
+        check("G14", f"the zeros on the latitude cycle of F_{p}: every zero is z/(1 + z) for one z = ρ/(1 − ρ) ≠ 0, −1; with z = g^j the {p - 2} zeros stand at the places j ≠ π of C_{p - 1}, the centre at the place 0 and the conjugate zero at −j; the point of the orbital shell on the circle at the phase m is the even place 2m; 2ρ − 1 = (z − 1)/(z + 1); the map x ↦ (x − 1)/(x + 1) has the square x ↦ −1/x, four steps return x where they are defined, and its fixed points are ±i",
                 f["circle_place"] and f["circle_place_cycle"] and f["circle_place_even"] and f["circle_quarter_turn"] and f["circle_place_phase"] and f["circle_quarter_closes"], read)
         # 20:G15 (p20120)
         check("G15", f"the Hilbert–Pólya operator on F_{p}: for the pairing [v, w] = Σ v(x)w(x⁻¹) over the nonzero residues the modes are orthogonal, [x^k, x^m] = −1 for k = m and 0 otherwise; γ_k[x^k, x^m] = γ_m[x^k, x^m] for every two modes; [Hv, w] = [v, Hw] on {f['hp_pairs']} pairs of vectors",
@@ -1978,8 +2003,8 @@ def block_G():
         check("G21", f"the zero from the values on F_{p}: R(k, p − 2) = k for {'every nonconstant mode' if p < 1000 else 'the nonconstant modes checked'}, so ρ_k = 1 + Σ_{{x ≠ 0, 1}} x^k/(1 − x) = k + 1; the sums of a mode and of its conjugate add to −1; Σ_{{a ≠ 0, 1}} (1 − a)⁻¹ D_a is the count operator on a vector with no constant part and multiplies the constant mode by −1",
                 f["zero_from_values"] and f["dilation_sum"], ("every nonconstant count" if p < 1000 else "the nonconstant counts of the ten") + ("; every residue" if p < 200 else "; six residues") + ", a vector of six random modes with and without the constant mode")
         # 20:G22 (p20128)
-        check("G22", f"the registered domains on F_{p}: every frame assigns a vector one value on the energy domain, Σ_m v(g^m) g^(mk) = Σ_{{x≠0}} v(x) x^k; two primitive roots assign different values on the time domain; the quarter-turns are ±i, g⁻¹ has the opposite one, and opposite ones assign different values at every position of the momentum meridian but the origin; iγ_k = k + 2⁻¹ and the zero k + 1 in every frame, γ_k changes sign with the quarter-turn, γ_π = 0; the conjugate frequency forces 2c = 1 and a = 2⁻¹ = {2 * kap + 1}; the centre beyond the horizon, q = {f['window']} < 2κ + 1; all frames agree at the places 0 and π of the time domain alone, and a point of the orbital sphere stands for one residue in every frame exactly on the prime meridian",
-                f["registered_domains"] and f["time_place_all_frames"], f"{read}; two vectors" + ("" if p < 1000 else ", the counts 0 and the ten") + "; the time domain and the sphere over every generator")
+        check("G22", f"the registered domains on F_{p}: every frame assigns a vector one value on the energy domain, Σ_m v(g^m) g^(mk) = Σ_{{x≠0}} v(x) x^k; two primitive roots assign different values on the time domain; the quarter-turns are ±i, g⁻¹ has the opposite one, and opposite ones assign different values at every position of the momentum meridian but the origin; iγ_k = k + 2⁻¹ and the zero k + 1 in every frame, γ_k changes sign with the quarter-turn, γ_π = 0; the conjugate frequency forces 2c = 1 and a = 2⁻¹ = {2 * kap + 1}; the centre beyond the horizon, q = {f['window']} < 2κ + 1; the frames of g and g^u agree on a point (a, m), a ≠ 0, exactly when u ≡ 1 modulo the order of g^m, and at an index exactly when they take the vector at one residue; all frames agree at the places 0 and π of the time domain alone, every primitive root is an odd power of g, the quarter-turns of g and g^u agree exactly when u ≡ 1 (mod 4), and a point of the orbital shell stands for one residue in every frame exactly on the prime meridian",
+                f["registered_domains"] and f["time_place_all_frames"] and f["frames_agree"], f"{read}; two vectors" + ("" if p < 1000 else ", the counts 0 and the ten") + "; the time domain, the orbital shell and the rule over every generator" + ("" if p < 200 else ", the latitudes 1, 2, −1, κ"))
         # 20:G23 (p20130)
         check("G23", f"what the observed values determine on F_{p}: the counts of each of the {f['det_classes']} sets of observed values agree modulo the orders of their labels, the error of the zero label is at most ⌈L_S⌊(p − 3)/L_S⌋/2⌉ and that of the energy at most that of the zero label; the labels of the window generate the cycle, L_W = p − 1 = {f['det_LW']}, and every mode with an observed value at every label is determined; the {f['det_blank']} modes with no observed value come in conjugate pairs, more than M = {f['det_M']} from 0, π and p − 1, and below π they are symmetric about κ, so k₁ = π − k₀; their errors are π − k₀ ≤ 2κ − 1 − M and κ − k₀ ≤ κ − 1 − M, with equality exactly at k₀ = M + 1; 2 is a primitive root and the {f['det_near']} modes within M of 0, π or p − 1 are determined; Table 2: {f['det_classes']} sets, {f['det_full_modes']} modes observed at every label, {f['det_single']} determined, {f['det_blank']} with no observed value, k₀ = {'—' if f['det_k0'] is None else f['det_k0']}, errors {f['det_zmax']} of {f['det_zall']} (zero label) and {f['det_emax']} of {f['det_eall']} (energy)"
                 + ("" if p == 13 else f"; the determined modes are exactly the 4M + 1 = {f['det_near']} modes within M of 0, π and p − 1")

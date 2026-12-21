@@ -91,7 +91,7 @@ theorem energy_reading_registered (F : Frame p κ g) (F' : Frame p κ g') (v : S
     sumRange (fun m => v (g ^ m) * (g ^ m) ^ k) (p - 1) = sumRange (fun m => v (g' ^ m) * (g' ^ m) ^ k) (p - 1) := by
   rw [← sum_units_eq_sum_pow F (fun x => v x * x ^ k), ← sum_units_eq_sum_pow F' (fun x => v x * x ^ k)]
 
-/-- 20:G22 (ii) — the time domain needs the drive: the vector supported on `g` has the value `1` at the place `1` in the frame of `g`
+/-- 20:G22 (iii) — the time domain needs the drive: the vector supported on `g` has the value `1` at the place `1` in the frame of `g`
 and `0` there in the frame of a distinct primitive root `g'`. -/
 theorem time_reading_differs (F : Frame p κ g) (h : g ≠ g') :
     (if g ^ 1 = g then (1 : Shell p) else 0) ≠ (if g' ^ 1 = g then (1 : Shell p) else 0) := by
@@ -132,9 +132,9 @@ theorem centre_forced (F : Frame p κ g) (h3 : 2 < p) (a c : Shell p)
   exact add_right_cancel (hac.trans (half_add_half F).symm)
 
 
-/-! ## Where the unregistered domains agree (20:G22 (vii); patch r7) -/
+/-! ## Where the unregistered domains agree (20:G22 (iii); patch r7) -/
 
-/-- 20:G22 (vii) — the value at a position of the momentum meridian is the same for opposite quarter-turns only at the origin:
+/-- 20:G22 (iii) — the value at a position of the momentum meridian is the same for opposite quarter-turns only at the origin:
 `i·n = (−i)·n` forces `n = 0`. -/
 theorem momentum_place_fixed (F : Frame p κ g) {n : Shell p}
     (h : quarterTurn g κ * n = -quarterTurn g κ * n) : n = 0 := by
@@ -143,7 +143,7 @@ theorem momentum_place_fixed (F : Frame p κ g) {n : Shell p}
   | .inl e => exact absurd e (quarter_turn_ne_zero F)
   | .inr e => exact e
 
-/-- 20:G22 (vii) — the value at the place `m` of the time domain is the same in the frames of `g` and of its inverse
+/-- 20:G22 (iii) — the value at the place `m` of the time domain is the same in the frames of `g` and of its inverse
 `g^(4κ − 1)` only at `m = 0` and `m = 2κ`: equal residues `g^m = (g^(4κ−1))^m` with `m < 4κ` force one of the two. -/
 theorem time_place_fixed (F : Frame p κ g) {m : Nat} (hm : m < 4 * κ)
     (h : g ^ m = (g ^ (4 * κ - 1)) ^ m) : m = 0 ∨ m = 2 * κ := by
@@ -197,9 +197,9 @@ theorem observed_values_agree (F : Frame p κ g) {n : Shell p} (hn : n ≠ 0) (k
   · intro h
     rw [h, mul_one]
 
-/-- 20:G22 (viii) — a point `(a, m)` of the orbital sphere, standing for the residue `a·g^m`, stands for the same residue in
+/-- 20:G22 (iii) — a point `(a, m)` of the orbital shell, standing for the residue `a·g^m`, stands for the same residue in
 the frames of `g` and of its inverse `g^(4κ − 1)` only on the prime meridian: `a = 0`, `m = 0` or `m = 2κ`. -/
-theorem sphere_point_fixed (F : Frame p κ g) {a : Shell p} {m : Nat} (hm : m < 4 * κ)
+theorem shell_point_fixed (F : Frame p κ g) {a : Shell p} {m : Nat} (hm : m < 4 * κ)
     (h : a * g ^ m = a * (g ^ (4 * κ - 1)) ^ m) : a = 0 ∨ m = 0 ∨ m = 2 * κ :=
   if ha : a = 0 then .inl ha else
     match time_place_fixed F hm (F.mul_left_cancel ha h) with

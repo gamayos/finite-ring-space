@@ -31,12 +31,12 @@ The pairing of a vector with the conjugate of another, [v, w] = Σ_{x≠0} v(x)�
 
     modes_orthogonal, generator_selfadjoint, generator_selfadjoint_vector                                 (20:G15)
 
-The critical circle (Theme/Circle.lean, 22 November 2026). A point of the orbital sphere is a position a with a phase m
+The critical circle (Theme/Circle.lean, 22 November 2026). A point of the orbital shell is a position a with a phase m
 and carries a·g^m; its mirror carries a·g^{−m}; the circle is the set of the points with a·(g^m + g^{−m}) ≡ 1.
 
 The paper writes z for the residue t = ρ/(1 − ρ) of these functions and d for the sum c.
 
-    circle_points(p, g)                 the pairs (a, m) of the circle; (−a, m + 2κ) is the same point of the sphere
+    circle_points(p, g)                 the pairs (a, m) of the circle; (−a, m + 2κ) is the same point of the orbital shell
     circle_places(p, κ, g)              the zero g^j/(1 + g^j) at each place j ≠ 2κ of the latitude cycle
 
     circle_pair, circle_frequency, circle_meridians, circle_point, circle_count, circle_counts,
@@ -574,7 +574,7 @@ def half_unique(p, kap):
 
 def circle_points(p, g):
     """The points of the critical circle of the frame (p, g): the pairs (a, m), 0 ≤ m < p − 1, with a·(g^m + g^{−m}) ≡ 1.
-    The pair (−a, m + 2κ) is the same point of the sphere."""
+    The pair (−a, m + 2κ) is the same point of the orbital shell."""
     gi = pow(g, p - 2, p); out = []
     for m in range(p - 1):
         s = (pow(g, m, p) + pow(gi, m, p)) % p
@@ -610,7 +610,7 @@ def circle_meridians(p, kap, g):
 
 def circle_point(p, g):
     """A zero ρ has a point on the circle exactly when ρ(1 − ρ) is a square, and then the two pairs (a, m) and
-    (−a, m + 2κ), one point of the sphere."""
+    (−a, m + 2κ), one point of the orbital shell."""
     half = (p - 1) // 2; squares = {x * x % p for x in range(1, p)}; at = {}
     for a, m in circle_points(p, g):
         at.setdefault(a * pow(g, m, p) % p, []).append((a, m))
@@ -661,7 +661,7 @@ def circle_place_cycle(p, kap, g):
 
 def circle_place_even(p, kap, g):
     """The even places: g^j is a square exactly when j is even, exactly then ρ_j(1 − ρ_j) is a square, and the place 2m
-    is the point of the sphere on the circle at the phase m."""
+    is the point of the orbital shell on the circle at the phase m."""
     n = p - 1; rho = circle_places(p, kap, g); squares = {x * x % p for x in range(1, p)}
     if any((pow(g, j, p) in squares) != (j % 2 == 0) for j in range(n)): return False
     if any((j % 2 == 0) != (r * (1 - r) % p in squares) for j, r in rho.items()): return False
@@ -988,7 +988,7 @@ def registered_domains(p, gs, ks, vecs):
 
 def time_place_all_frames(p):
     """20:G22: all the frames of the shell assign every vector the same value at the place m of the time domain exactly at m = 0
-    and m = π, and the point a·g^m of the orbital sphere (a = 1, 2, −1, κ) stands for one residue in every frame exactly on the
+    and m = π, and the point a·g^m of the orbital shell (a = 1, 2, −1, κ) stands for one residue in every frame exactly on the
     prime meridian, m = 0 or π."""
     kap = (p - 1) // 4; gs = generators(p)
     rows = [[1] * (p - 1) for _ in gs]
@@ -996,9 +996,34 @@ def time_place_all_frames(p):
         for m in range(1, p - 1):
             r[m] = r[m - 1] * g % p
     same = [m for m in range(p - 1) if len({r[m] for r in rows}) == 1]
-    sphere = all([m for m in range(p - 1) if len({a * r[m] % p for r in rows}) == 1] == [0, 2 * kap] for a in (1, 2, p - 1, kap))
-    return same == [0, 2 * kap] and sphere
+    shell = all([m for m in range(p - 1) if len({a * r[m] % p for r in rows}) == 1] == [0, 2 * kap] for a in (1, 2, p - 1, kap))
+    return same == [0, 2 * kap] and shell
 
+
+def frames_agree(p):
+    """20:G22 (ii), (iii): the frames of g and g^u (u prime to p − 1) give the point (a, m), a ≠ 0, the same residue exactly
+    when u ≡ 1 modulo the order (p − 1)/gcd(m, p − 1) of g^m; at an index two frames assign every vector one value exactly
+    when they take it at one residue (indicator vectors); the quarter-turns of g and g^u agree exactly when u ≡ 1 (mod 4);
+    every primitive root is an odd power of g; the frame of g^(p − 2) agrees with that of g exactly where the order of g^m
+    divides 2. On F_1549 the latitudes a = 1, 2, −1, κ."""
+    n = p - 1
+    kap = n // 4
+    g = generators(p)[0]
+    pw = [1] * n
+    for m in range(1, n):
+        pw[m] = pw[m - 1] * g % p
+    us = [u for u in range(1, n) if math.gcd(u, n) == 1]
+    lat = range(1, p) if p < 200 else (1, 2, p - 1, kap)
+    order = [n // math.gcd(m, n) for m in range(n)]
+    rule = all((all(a * pw[u * m % n] % p == a * pw[m] % p for a in lat)) == ((u - 1) % order[m] == 0) for u in us for m in range(n))
+    ys = range(1, p) if p < 200 else (1, 2, 3, kap, 2 * kap, p - 1)
+    index = all((pw[u * m % n] == pw[m]) == all((pw[u * m % n] == y) == (pw[m] == y) for y in ys)
+                for u in us for m in range(n) if p < 200 or pw[m] in ys or pw[u * m % n] in ys)
+    i = pw[3 * kap]
+    quarter = all((pw[(3 * kap * u) % n] == i) == (u % 4 == 1) for u in us)
+    odd = all(u % 2 == 1 for u in us)
+    inverse = all((pw[(n - 1) * m % n] == pw[m]) == (2 % order[m] == 0) for m in range(n))
+    return rule and index and quarter and odd and inverse
 
 def mutual_registration(nmax=5):
     """20:A14: two shells each registered whole within the other have one count: on the shells of 1 … nmax members, an

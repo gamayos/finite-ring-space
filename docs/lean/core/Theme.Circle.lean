@@ -3,7 +3,7 @@ import FrcCore.Theme.Count
 /-!
 # FrcCore.Theme.Circle — the critical circle of a framed shell (20-rh's revision, 22 November 2026)
 
-A point of the orbital sphere is a position `a` with a phase `m`, and it carries the residue `a·g^m`. Its mirror in the
+A point of the orbital shell is a position `a` with a phase `m`, and it carries the residue `a·g^m`. Its mirror in the
 prime meridian carries `a·g^{−m}`. The critical circle is the set of the points with `a·(g^m + g^{−m}) = 1`: there a
 point and its mirror carry a zero `ρ` and the zero `1 − ρ` of the conjugate mode, with `a² = ρ(1 − ρ)`. Every zero is
 `t/(1 + t)` for one `t = ρ/(1 − ρ)`, and with `t = g^j` the zeros stand at the places `j ≠ 2κ` of the latitude cycle.
@@ -23,7 +23,7 @@ section circle20261121
 
 /-! ## The critical circle
 
-A point of the orbital sphere is a pair of a position `a` and a phase: it carries the residue `a·u`, with `u = g^m`, and
+A point of the orbital shell is a pair of a position `a` and a phase: it carries the residue `a·u`, with `u = g^m`, and
 its mirror in the prime meridian carries `a·v`, with `v = g^{−m}`, so `u·v = 1`. The critical circle is the set of the
 points with `a·u + a·v = 1`. -/
 
@@ -77,7 +77,7 @@ theorem circle_meridians (F : Frame p κ g) :
     exact half_unique F x
 
 /-- 20:G13 — a zero `ρ` has a point on the circle exactly when `ρ(1 − ρ)` is a square; two points with one zero are
-`(a, u)` and `(−a, −u)`, one point of the sphere. -/
+`(a, u)` and `(−a, −u)`, one point of the orbital shell. -/
 theorem circle_point (F : Frame p κ g) :
     (∀ r : Shell p, r ≠ 0 → r ≠ 1 →
       ((∃ a u v, u * v = 1 ∧ a * u = r ∧ a * v = 1 + -r) ↔ ∃ a, a * a = r * (1 + -r))) ∧
@@ -232,7 +232,7 @@ theorem circle_place_cycle (F : Frame p κ g) :
     exact half_unique F r
 
 /-- 20:G14 — the even places. For a zero `ρ = t/(1 + t)`, `t` is a square exactly when `ρ(1 − ρ)` is, that is when `ρ` has
-a point of the sphere on the circle; and `g^j` is a square exactly when `j` is even. -/
+a point of the orbital shell on the circle; and `g^j` is a square exactly when `j` is even. -/
 theorem circle_place_even (F : Frame p κ g) :
     (∀ r t : Shell p, r * (1 + t) = t → ((∃ b, b * b = t) ↔ ∃ a, a * a = r * (1 + -r))) ∧
       (∀ j, j < p - 1 → ((∃ b : Shell p, b * b = g ^ j) ↔ j % 2 = 0)) := by

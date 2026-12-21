@@ -552,7 +552,7 @@ theorem parseval_residues (F : Frame p κ g) (V : Shell p → Shell p) :
   rw [← mul_neg]
 
 omit [Pos p] in
-/-- 20:G22 (vii) — the momentum meridian meets the prime meridian only at the origin: a point `(a, m)` of the orbital sphere,
+/-- 20:G22 (iii) — the momentum meridian meets the prime meridian only at the origin: a point `(a, m)` of the orbital shell,
 with `(a, m)` and `(−a, m + 2κ)` the same point, lies on the momentum meridian for `m ∈ {κ, 3κ}` and on the prime meridian for
 `m ∈ {0, 2κ}`; no phase of the first set equals a phase of the second, directly or after the half-turn, so a common point has
 `a = 0`. -/

@@ -684,7 +684,7 @@
   "rows": "20:G13",
   "block": "G",
   "script": "rh",
-  "label": "the critical circle on F_13: a point a\u00b7g^m of the sphere and its mirror a\u00b7g^\u2212m represent a zero and the zero of the conjugate mode exactly when a(g^m + g^\u2212m) = 1, with a\u00b2 = \u03c1(1 \u2212 \u03c1), and the two zeros differ by 2i\u03b3_k; one point at each phase below \u03c0 but \u03ba, none on the momentum meridian or at the origin, the centre 2\u207b\u00b9 = 7 alone on the prime meridian; a zero has a point exactly when \u03c1(1 \u2212 \u03c1) is a square, and then one: 5 points with distinct zeros; under X = 2\u03c1 \u2212 1, Y = 2a the relation a\u00b2 = \u03c1(1 \u2212 \u03c1) is the conic X\u00b2 + Y\u00b2 = 1, with its classical count of 12 points, two at a = 0 and the others in pairs \u00b1a on those zeros; the points with a(g^m + g^\u2212m) = d are the circle with its positions multiplied by d, and the sum 0 is the momentum meridian with the origin; the half-turn of the drive gives the points with the sum \u22121, which carry the counts, \u03c0 = 6 on the prime meridian, and share no point with the circle",
+  "label": "the critical circle on F_13: a point a\u00b7g^m of the orbital shell and its mirror a\u00b7g^\u2212m represent a zero and the zero of the conjugate mode exactly when a(g^m + g^\u2212m) = 1, with a\u00b2 = \u03c1(1 \u2212 \u03c1), and the two zeros differ by 2i\u03b3_k; one point at each phase below \u03c0 but \u03ba, none on the momentum meridian or at the origin, the centre 2\u207b\u00b9 = 7 alone on the prime meridian; a zero has a point exactly when \u03c1(1 \u2212 \u03c1) is a square, and then one: 5 points with distinct zeros; under X = 2\u03c1 \u2212 1, Y = 2a the relation a\u00b2 = \u03c1(1 \u2212 \u03c1) is the conic X\u00b2 + Y\u00b2 = 1, with its classical count of 12 points, two at a = 0 and the others in pairs \u00b1a on those zeros; the points with a(g^m + g^\u2212m) = d are the circle with its positions multiplied by d, and the sum 0 is the momentum meridian with the origin; the half-turn of the drive gives the points with the sum \u22121, which carry the counts, \u03c0 = 6 on the prime meridian, and share no point with the circle",
   "ok": true,
   "detail": "4 generators",
   "kind": "EXACT"
@@ -694,7 +694,7 @@
   "rows": "20:G14",
   "block": "G",
   "script": "rh",
-  "label": "the zeros on the latitude cycle of F_13: every zero is z/(1 + z) for one z = \u03c1/(1 \u2212 \u03c1) \u2260 0, \u22121; with z = g^j the 11 zeros stand at the places j \u2260 \u03c0 of C_12, the centre at the place 0 and the conjugate zero at \u2212j; the point of the sphere on the circle at the phase m is the even place 2m; 2\u03c1 \u2212 1 = (z \u2212 1)/(z + 1); the map x \u21a6 (x \u2212 1)/(x + 1) has the square x \u21a6 \u22121/x, four steps return x where they are defined, and its fixed points are \u00b1i",
+  "label": "the zeros on the latitude cycle of F_13: every zero is z/(1 + z) for one z = \u03c1/(1 \u2212 \u03c1) \u2260 0, \u22121; with z = g^j the 11 zeros stand at the places j \u2260 \u03c0 of C_12, the centre at the place 0 and the conjugate zero at \u2212j; the point of the orbital shell on the circle at the phase m is the even place 2m; 2\u03c1 \u2212 1 = (z \u2212 1)/(z + 1); the map x \u21a6 (x \u2212 1)/(x + 1) has the square x \u21a6 \u22121/x, four steps return x where they are defined, and its fixed points are \u00b1i",
   "ok": true,
   "detail": "4 generators",
   "kind": "EXACT"
@@ -774,9 +774,9 @@
   "rows": "20:G22",
   "block": "G",
   "script": "rh",
-  "label": "the registered domains on F_13: every frame assigns a vector one value on the energy domain, \u03a3_m v(g^m) g^(mk) = \u03a3_{x\u22600} v(x) x^k; two primitive roots assign different values on the time domain; the quarter-turns are \u00b1i, g\u207b\u00b9 has the opposite one, and opposite ones assign different values at every position of the momentum meridian but the origin; i\u03b3_k = k + 2\u207b\u00b9 and the zero k + 1 in every frame, \u03b3_k changes sign with the quarter-turn, \u03b3_\u03c0 = 0; the conjugate frequency forces 2c = 1 and a = 2\u207b\u00b9 = 7; the centre beyond the horizon, q = 3 < 2\u03ba + 1; all frames agree at the places 0 and \u03c0 of the time domain alone, and a point of the orbital sphere stands for one residue in every frame exactly on the prime meridian",
+  "label": "the registered domains on F_13: every frame assigns a vector one value on the energy domain, \u03a3_m v(g^m) g^(mk) = \u03a3_{x\u22600} v(x) x^k; two primitive roots assign different values on the time domain; the quarter-turns are \u00b1i, g\u207b\u00b9 has the opposite one, and opposite ones assign different values at every position of the momentum meridian but the origin; i\u03b3_k = k + 2\u207b\u00b9 and the zero k + 1 in every frame, \u03b3_k changes sign with the quarter-turn, \u03b3_\u03c0 = 0; the conjugate frequency forces 2c = 1 and a = 2\u207b\u00b9 = 7; the centre beyond the horizon, q = 3 < 2\u03ba + 1; the frames of g and g^u agree on a point (a, m), a \u2260 0, exactly when u \u2261 1 modulo the order of g^m, and at an index exactly when they take the vector at one residue; all frames agree at the places 0 and \u03c0 of the time domain alone, every primitive root is an odd power of g, the quarter-turns of g and g^u agree exactly when u \u2261 1 (mod 4), and a point of the orbital shell stands for one residue in every frame exactly on the prime meridian",
   "ok": true,
-  "detail": "4 generators; two vectors; the time domain and the sphere over every generator",
+  "detail": "4 generators; two vectors; the time domain, the orbital shell and the rule over every generator",
   "kind": "EXACT"
  },
  {
@@ -874,7 +874,7 @@
   "rows": "20:G13",
   "block": "G",
   "script": "rh",
-  "label": "the critical circle on F_173: a point a\u00b7g^m of the sphere and its mirror a\u00b7g^\u2212m represent a zero and the zero of the conjugate mode exactly when a(g^m + g^\u2212m) = 1, with a\u00b2 = \u03c1(1 \u2212 \u03c1), and the two zeros differ by 2i\u03b3_k; one point at each phase below \u03c0 but \u03ba, none on the momentum meridian or at the origin, the centre 2\u207b\u00b9 = 87 alone on the prime meridian; a zero has a point exactly when \u03c1(1 \u2212 \u03c1) is a square, and then one: 85 points with distinct zeros; under X = 2\u03c1 \u2212 1, Y = 2a the relation a\u00b2 = \u03c1(1 \u2212 \u03c1) is the conic X\u00b2 + Y\u00b2 = 1, with its classical count of 172 points, two at a = 0 and the others in pairs \u00b1a on those zeros; the points with a(g^m + g^\u2212m) = d are the circle with its positions multiplied by d, and the sum 0 is the momentum meridian with the origin; the half-turn of the drive gives the points with the sum \u22121, which carry the counts, \u03c0 = 86 on the prime meridian, and share no point with the circle",
+  "label": "the critical circle on F_173: a point a\u00b7g^m of the orbital shell and its mirror a\u00b7g^\u2212m represent a zero and the zero of the conjugate mode exactly when a(g^m + g^\u2212m) = 1, with a\u00b2 = \u03c1(1 \u2212 \u03c1), and the two zeros differ by 2i\u03b3_k; one point at each phase below \u03c0 but \u03ba, none on the momentum meridian or at the origin, the centre 2\u207b\u00b9 = 87 alone on the prime meridian; a zero has a point exactly when \u03c1(1 \u2212 \u03c1) is a square, and then one: 85 points with distinct zeros; under X = 2\u03c1 \u2212 1, Y = 2a the relation a\u00b2 = \u03c1(1 \u2212 \u03c1) is the conic X\u00b2 + Y\u00b2 = 1, with its classical count of 172 points, two at a = 0 and the others in pairs \u00b1a on those zeros; the points with a(g^m + g^\u2212m) = d are the circle with its positions multiplied by d, and the sum 0 is the momentum meridian with the origin; the half-turn of the drive gives the points with the sum \u22121, which carry the counts, \u03c0 = 86 on the prime meridian, and share no point with the circle",
   "ok": true,
   "detail": "84 generators",
   "kind": "EXACT"
@@ -884,7 +884,7 @@
   "rows": "20:G14",
   "block": "G",
   "script": "rh",
-  "label": "the zeros on the latitude cycle of F_173: every zero is z/(1 + z) for one z = \u03c1/(1 \u2212 \u03c1) \u2260 0, \u22121; with z = g^j the 171 zeros stand at the places j \u2260 \u03c0 of C_172, the centre at the place 0 and the conjugate zero at \u2212j; the point of the sphere on the circle at the phase m is the even place 2m; 2\u03c1 \u2212 1 = (z \u2212 1)/(z + 1); the map x \u21a6 (x \u2212 1)/(x + 1) has the square x \u21a6 \u22121/x, four steps return x where they are defined, and its fixed points are \u00b1i",
+  "label": "the zeros on the latitude cycle of F_173: every zero is z/(1 + z) for one z = \u03c1/(1 \u2212 \u03c1) \u2260 0, \u22121; with z = g^j the 171 zeros stand at the places j \u2260 \u03c0 of C_172, the centre at the place 0 and the conjugate zero at \u2212j; the point of the orbital shell on the circle at the phase m is the even place 2m; 2\u03c1 \u2212 1 = (z \u2212 1)/(z + 1); the map x \u21a6 (x \u2212 1)/(x + 1) has the square x \u21a6 \u22121/x, four steps return x where they are defined, and its fixed points are \u00b1i",
   "ok": true,
   "detail": "84 generators",
   "kind": "EXACT"
@@ -964,9 +964,9 @@
   "rows": "20:G22",
   "block": "G",
   "script": "rh",
-  "label": "the registered domains on F_173: every frame assigns a vector one value on the energy domain, \u03a3_m v(g^m) g^(mk) = \u03a3_{x\u22600} v(x) x^k; two primitive roots assign different values on the time domain; the quarter-turns are \u00b1i, g\u207b\u00b9 has the opposite one, and opposite ones assign different values at every position of the momentum meridian but the origin; i\u03b3_k = k + 2\u207b\u00b9 and the zero k + 1 in every frame, \u03b3_k changes sign with the quarter-turn, \u03b3_\u03c0 = 0; the conjugate frequency forces 2c = 1 and a = 2\u207b\u00b9 = 87; the centre beyond the horizon, q = 13 < 2\u03ba + 1; all frames agree at the places 0 and \u03c0 of the time domain alone, and a point of the orbital sphere stands for one residue in every frame exactly on the prime meridian",
+  "label": "the registered domains on F_173: every frame assigns a vector one value on the energy domain, \u03a3_m v(g^m) g^(mk) = \u03a3_{x\u22600} v(x) x^k; two primitive roots assign different values on the time domain; the quarter-turns are \u00b1i, g\u207b\u00b9 has the opposite one, and opposite ones assign different values at every position of the momentum meridian but the origin; i\u03b3_k = k + 2\u207b\u00b9 and the zero k + 1 in every frame, \u03b3_k changes sign with the quarter-turn, \u03b3_\u03c0 = 0; the conjugate frequency forces 2c = 1 and a = 2\u207b\u00b9 = 87; the centre beyond the horizon, q = 13 < 2\u03ba + 1; the frames of g and g^u agree on a point (a, m), a \u2260 0, exactly when u \u2261 1 modulo the order of g^m, and at an index exactly when they take the vector at one residue; all frames agree at the places 0 and \u03c0 of the time domain alone, every primitive root is an odd power of g, the quarter-turns of g and g^u agree exactly when u \u2261 1 (mod 4), and a point of the orbital shell stands for one residue in every frame exactly on the prime meridian",
   "ok": true,
-  "detail": "84 generators; two vectors; the time domain and the sphere over every generator",
+  "detail": "84 generators; two vectors; the time domain, the orbital shell and the rule over every generator",
   "kind": "EXACT"
  },
  {
@@ -1064,7 +1064,7 @@
   "rows": "20:G13",
   "block": "G",
   "script": "rh",
-  "label": "the critical circle on F_1549: a point a\u00b7g^m of the sphere and its mirror a\u00b7g^\u2212m represent a zero and the zero of the conjugate mode exactly when a(g^m + g^\u2212m) = 1, with a\u00b2 = \u03c1(1 \u2212 \u03c1), and the two zeros differ by 2i\u03b3_k; one point at each phase below \u03c0 but \u03ba, none on the momentum meridian or at the origin, the centre 2\u207b\u00b9 = 775 alone on the prime meridian; a zero has a point exactly when \u03c1(1 \u2212 \u03c1) is a square, and then one: 773 points with distinct zeros; under X = 2\u03c1 \u2212 1, Y = 2a the relation a\u00b2 = \u03c1(1 \u2212 \u03c1) is the conic X\u00b2 + Y\u00b2 = 1, with its classical count of 1548 points, two at a = 0 and the others in pairs \u00b1a on those zeros; the points with a(g^m + g^\u2212m) = d are the circle with its positions multiplied by d, and the sum 0 is the momentum meridian with the origin; the half-turn of the drive gives the points with the sum \u22121, which carry the counts, \u03c0 = 774 on the prime meridian, and share no point with the circle",
+  "label": "the critical circle on F_1549: a point a\u00b7g^m of the orbital shell and its mirror a\u00b7g^\u2212m represent a zero and the zero of the conjugate mode exactly when a(g^m + g^\u2212m) = 1, with a\u00b2 = \u03c1(1 \u2212 \u03c1), and the two zeros differ by 2i\u03b3_k; one point at each phase below \u03c0 but \u03ba, none on the momentum meridian or at the origin, the centre 2\u207b\u00b9 = 775 alone on the prime meridian; a zero has a point exactly when \u03c1(1 \u2212 \u03c1) is a square, and then one: 773 points with distinct zeros; under X = 2\u03c1 \u2212 1, Y = 2a the relation a\u00b2 = \u03c1(1 \u2212 \u03c1) is the conic X\u00b2 + Y\u00b2 = 1, with its classical count of 1548 points, two at a = 0 and the others in pairs \u00b1a on those zeros; the points with a(g^m + g^\u2212m) = d are the circle with its positions multiplied by d, and the sum 0 is the momentum meridian with the origin; the half-turn of the drive gives the points with the sum \u22121, which carry the counts, \u03c0 = 774 on the prime meridian, and share no point with the circle",
   "ok": true,
   "detail": "the least 3 generators; the parallels and the phases on the least generator",
   "kind": "EXACT"
@@ -1074,7 +1074,7 @@
   "rows": "20:G14",
   "block": "G",
   "script": "rh",
-  "label": "the zeros on the latitude cycle of F_1549: every zero is z/(1 + z) for one z = \u03c1/(1 \u2212 \u03c1) \u2260 0, \u22121; with z = g^j the 1547 zeros stand at the places j \u2260 \u03c0 of C_1548, the centre at the place 0 and the conjugate zero at \u2212j; the point of the sphere on the circle at the phase m is the even place 2m; 2\u03c1 \u2212 1 = (z \u2212 1)/(z + 1); the map x \u21a6 (x \u2212 1)/(x + 1) has the square x \u21a6 \u22121/x, four steps return x where they are defined, and its fixed points are \u00b1i",
+  "label": "the zeros on the latitude cycle of F_1549: every zero is z/(1 + z) for one z = \u03c1/(1 \u2212 \u03c1) \u2260 0, \u22121; with z = g^j the 1547 zeros stand at the places j \u2260 \u03c0 of C_1548, the centre at the place 0 and the conjugate zero at \u2212j; the point of the orbital shell on the circle at the phase m is the even place 2m; 2\u03c1 \u2212 1 = (z \u2212 1)/(z + 1); the map x \u21a6 (x \u2212 1)/(x + 1) has the square x \u21a6 \u22121/x, four steps return x where they are defined, and its fixed points are \u00b1i",
   "ok": true,
   "detail": "the least 3 generators",
   "kind": "EXACT"
@@ -1154,9 +1154,9 @@
   "rows": "20:G22",
   "block": "G",
   "script": "rh",
-  "label": "the registered domains on F_1549: every frame assigns a vector one value on the energy domain, \u03a3_m v(g^m) g^(mk) = \u03a3_{x\u22600} v(x) x^k; two primitive roots assign different values on the time domain; the quarter-turns are \u00b1i, g\u207b\u00b9 has the opposite one, and opposite ones assign different values at every position of the momentum meridian but the origin; i\u03b3_k = k + 2\u207b\u00b9 and the zero k + 1 in every frame, \u03b3_k changes sign with the quarter-turn, \u03b3_\u03c0 = 0; the conjugate frequency forces 2c = 1 and a = 2\u207b\u00b9 = 775; the centre beyond the horizon, q = 39 < 2\u03ba + 1; all frames agree at the places 0 and \u03c0 of the time domain alone, and a point of the orbital sphere stands for one residue in every frame exactly on the prime meridian",
+  "label": "the registered domains on F_1549: every frame assigns a vector one value on the energy domain, \u03a3_m v(g^m) g^(mk) = \u03a3_{x\u22600} v(x) x^k; two primitive roots assign different values on the time domain; the quarter-turns are \u00b1i, g\u207b\u00b9 has the opposite one, and opposite ones assign different values at every position of the momentum meridian but the origin; i\u03b3_k = k + 2\u207b\u00b9 and the zero k + 1 in every frame, \u03b3_k changes sign with the quarter-turn, \u03b3_\u03c0 = 0; the conjugate frequency forces 2c = 1 and a = 2\u207b\u00b9 = 775; the centre beyond the horizon, q = 39 < 2\u03ba + 1; the frames of g and g^u agree on a point (a, m), a \u2260 0, exactly when u \u2261 1 modulo the order of g^m, and at an index exactly when they take the vector at one residue; all frames agree at the places 0 and \u03c0 of the time domain alone, every primitive root is an odd power of g, the quarter-turns of g and g^u agree exactly when u \u2261 1 (mod 4), and a point of the orbital shell stands for one residue in every frame exactly on the prime meridian",
   "ok": true,
-  "detail": "the least 3 generators; two vectors, the counts 0 and the ten; the time domain and the sphere over every generator",
+  "detail": "the least 3 generators; two vectors, the counts 0 and the ten; the time domain, the orbital shell and the rule over every generator, the latitudes 1, 2, \u22121, \u03ba",
   "kind": "EXACT"
  },
  {

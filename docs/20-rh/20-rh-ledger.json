@@ -3,7 +3,7 @@
  "tree": "20-rh-20260608",
  "title": "Riemann Hypothesis over Finite Holographic Substrate",
  "doi": "https://www.alphaxiv.org/abs/2611.riemann-hypothesis-finite-substrate",
- "generated": "20 December 2026",
+ "generated": "21 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -11,7 +11,7 @@
    "rows": [
     {
      "label": "A1",
-     "predicate": "The framed substrate: the Carrier's chart $\\F_\\Omega$, $\\Omega=4\\dS+1$, the Subject $\\Fp(\\chron;0,1,\\gen)$, $\\p=4\\kp+1$, with $\\pi=2\\kp$, $\\im=\\gen^{-\\kp}$, $\\E=\\gen^{\\,\\im}$; the four cardinal domains, labelled in the Carrier register and named by the Subject by its counts; the orbital sphere with its latitudes; the shell Fourier transform on the phase cycle; time as the drive.",
+     "predicate": "The framed substrate: the Carrier's chart $\\F_\\Omega$, $\\Omega=4\\dS+1$, the Subject $\\Fp(\\chron;0,1,\\gen)$, $\\p=4\\kp+1$, with $\\pi=2\\kp$, $\\im=\\gen^{-\\kp}$, $\\E=\\gen^{\\,\\im}$; the four cardinal domains, labelled in the Carrier register and named by the Subject by its counts; the orbital shell with its latitudes; the shell Fourier transform on the phase cycle; time as the drive.",
      "tag": "I",
      "source": "\\citep{akhtman2025algebra,akhtman2026fourier,akhtman2026spacetime,akhtman2026dimensions}",
      "key": "p20001",
@@ -337,7 +337,7 @@
     },
     {
      "label": "G11",
-     "predicate": "The registered domain: a domain of a shell is registered between Subject and Carrier when it is defined from the origin and the unit alone; every frame then assigns every vector the same values at its indices. The prime meridian and the energy domain are registered; the scales and the phases are the Subject's own.",
+     "predicate": "The registered domain: a domain of a shell is registered between Subject and Carrier when the instantaneous realisation of the Subject's static states in the Carrier defines it, without the chronon and the multiplier, which govern the Subject's transitions. The realisation defines it exactly when every frame assigns every vector the same values at its indices.",
      "tag": "D",
      "source": "Def.~\\ref{def:registered}",
      "key": "p20106",
@@ -347,13 +347,13 @@
      "label": "G12",
      "predicate": "The Carrier's chart, with $\\Omega$, $\\dS$, $G=2\\dS$ for $\\p$, $\\kp$, $\\pi$: the conjugate of a count $1\\le k\\le\\Omega-2$ is $\\Omega-1-k$, the centre of the zeros is $2^{-1}=2\\dS+1=-G$, and the counts $0$, $\\dS$, $2\\dS$, $3\\dS$ stand at $1$, $3\\cdot4^{-1}$, $2^{-1}$, $4^{-1}$. A Subject's nonconstant mode has the same count and zero there.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:carrier}; rests on G2, G6, G10, G11\\newline \\pywit{rh}{p20107}{G12}, \\leanwit{FrcCore}{p20107}{G12} \\lean{FRC.Horizon.carrier\\_centre, FRC.Horizon.cardinal\\_zeros, FRC.Horizon.count\\_conjugate, FRC.Horizon.zero\\_shared, FRC.Horizon.zero\\_reflection, FRC.Horizon.origin\\_unit\\_symmetry, FRC.Shell.Prime.exists\\_primitive}",
+     "source": "Thm.~\\ref{thm:carrier}; rests on B1, G2, G6, G10, G11, G22\\newline \\pywit{rh}{p20107}{G12}, \\leanwit{FrcCore}{p20107}{G12} \\lean{FRC.Horizon.carrier\\_centre, FRC.Horizon.cardinal\\_zeros, FRC.Horizon.count\\_conjugate, FRC.Horizon.zero\\_shared, FRC.Horizon.zero\\_reflection, FRC.Horizon.origin\\_unit\\_symmetry, FRC.Shell.Prime.exists\\_primitive}",
      "key": "p20107",
      "name": "carrier_chart"
     },
     {
      "label": "G13",
-     "predicate": "The critical circle $\\mathcal C$, the points $(a,m)$ of the orbital sphere with $a\\,(\\gen^{m}+\\gen^{-m})=1$: a point and its mirror represent a zero and its conjugate exactly there, with $a^{2}=\\rho(1-\\rho)$. $\\mathcal C$ has one point at each phase $m<\\pi$ but $\\kp$, and the centre alone on the prime meridian. Its half-turn, the points with $a\\,(\\gen^{m}+\\gen^{-m})=-1$, represents the counts, disjoint from it.",
+     "predicate": "The critical circle $\\mathcal C$, the points $(a,m)$ of the orbital shell with $a\\,(\\gen^{m}+\\gen^{-m})=1$: a point and its mirror represent a zero and its conjugate exactly there, with $a^{2}=\\rho(1-\\rho)$. $\\mathcal C$ has one point at each phase $m<\\pi$ but $\\kp$, and the centre alone on the prime meridian. Its half-turn, the points with $a\\,(\\gen^{m}+\\gen^{-m})=-1$, represents the counts, disjoint from it.",
      "tag": "T",
      "source": "Thm.~\\ref{thm:circle}\\newline \\pywit{rh}{p20111}{G13}, \\leanwit{FrcCore}{p20111}{G13} \\lean{FRC.Horizon.circle\\_pair, FRC.Horizon.circle\\_frequency, FRC.Horizon.circle\\_meridians, FRC.Horizon.circle\\_point, FRC.Horizon.circle\\_count, FRC.Horizon.circle\\_counts, FRC.Horizon.circle\\_phase, FRC.Horizon.circle\\_parallels, FRC.Horizon.circle\\_point\\_count, FRC.Horizon.circle\\_order\\_four, FRC.Horizon.circle\\_quarter\\_closes}",
      "key": "p20111",
@@ -427,7 +427,7 @@
      "label": "G22",
      "predicate": "The registered domains: all frames of a shell assign every vector the same values on the prime meridian and the energy domain, and on the time domain only at the places $0$ and $\\pi$. The zero $2^{-1}+\\im\\gamma_k$ is the same in every frame. If every zero is $a+\\im\\gamma^{c}_k$, $\\gamma^{c}_k=-\\im(k+c)$, conjugate modes have opposite frequencies exactly when $a=c=2^{-1}$.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:registered}; rests on B4, E12, G1, G3, G4, G6, G7, G11\\newline \\pywit{rh}{p20128}{G22}, \\leanwit{FrcCore}{p20128}{G22} \\lean{FRC.Horizon.energy\\_reading\\_registered, FRC.Horizon.time\\_reading\\_differs, FRC.Horizon.quarter\\_turn\\_pm, FRC.Horizon.quarter\\_turn\\_inverse, FRC.Horizon.quarter\\_turns\\_distinct, FRC.Horizon.momentum\\_reading\\_differs, FRC.Horizon.frequency\\_flip, FRC.Horizon.zero\\_registered, FRC.Horizon.centre\\_forced, FRC.Horizon.centre\\_beyond\\_horizon, FRC.Horizon.time\\_place\\_fixed, FRC.Horizon.momentum\\_place\\_fixed, FRC.Horizon.sphere\\_point\\_fixed, FRC.Horizon.inverse\\_frame, FRC.Horizon.time\\_place\\_all\\_frames, FRC.Horizon.sphere\\_point\\_all\\_frames, FRC.Horizon.momentum\\_place\\_iff, FRC.Horizon.zero\\_hypothesis\\_centre, FRC.Horizon.zero\\_conjugate, FRC.Horizon.drive\\_power\\_permutes, FRC.Horizon.meridians\\_meet\\_origin}",
+     "source": "Thm.~\\ref{thm:registered}; rests on B4, E12, G1, G3, G4, G6, G7, G11\\newline \\pywit{rh}{p20128}{G22}, \\leanwit{FrcCore}{p20128}{G22} \\lean{FRC.Horizon.energy\\_reading\\_registered, FRC.Horizon.time\\_reading\\_differs, FRC.Horizon.quarter\\_turn\\_pm, FRC.Horizon.quarter\\_turn\\_inverse, FRC.Horizon.quarter\\_turns\\_distinct, FRC.Horizon.momentum\\_reading\\_differs, FRC.Horizon.frequency\\_flip, FRC.Horizon.zero\\_registered, FRC.Horizon.centre\\_forced, FRC.Horizon.centre\\_beyond\\_horizon, FRC.Horizon.time\\_place\\_fixed, FRC.Horizon.momentum\\_place\\_fixed, FRC.Horizon.shell\\_point\\_fixed, FRC.Horizon.inverse\\_frame, FRC.Horizon.time\\_place\\_all\\_frames, FRC.Horizon.shell\\_point\\_all\\_frames, FRC.Horizon.momentum\\_place\\_iff, FRC.Horizon.zero\\_hypothesis\\_centre, FRC.Horizon.zero\\_conjugate, FRC.Horizon.drive\\_power\\_permutes, FRC.Horizon.meridians\\_meet\\_origin, FRC.Horizon.frames\\_agree\\_iff, FRC.Horizon.index\\_agrees\\_iff, FRC.Horizon.quarter\\_turns\\_agree\\_iff, FRC.Horizon.primitive\\_exponent\\_odd, FRC.Horizon.inverse\\_frame\\_agrees\\_iff}",
      "key": "p20128",
      "name": "registered_domains"
     },
@@ -1226,7 +1226,7 @@
    {
     "name": "FRC.Horizon.drive_eigen_mode",
     "module": "FrcCore/Theme/Vectors",
-    "line": 129,
+    "line": 130,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1235,7 +1235,7 @@
    {
     "name": "FRC.Horizon.drive_sum_symmetric",
     "module": "FrcCore/Theme/Vectors",
-    "line": 164,
+    "line": 165,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1244,7 +1244,7 @@
    {
     "name": "FRC.Horizon.drive_not_symmetric",
     "module": "FrcCore/Theme/Vectors",
-    "line": 178,
+    "line": 179,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1423,7 +1423,7 @@
    {
     "name": "FRC.Horizon.generator_skew_vector",
     "module": "FrcCore/Theme/Vectors",
-    "line": 58,
+    "line": 59,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1432,7 +1432,7 @@
    {
     "name": "FRC.Horizon.generator_skew_vector_const",
     "module": "FrcCore/Theme/Vectors",
-    "line": 27,
+    "line": 28,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1709,7 +1709,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:G13 — a zero `ρ` has a point on the circle exactly when `ρ(1 − ρ)` is a square; two points with one zero are `(a, u)` and `(−a, −u)`, one point of the sphere."
+    "doc": "20:G13 — a zero `ρ` has a point on the circle exactly when `ρ(1 − ρ)` is a square; two points with one zero are `(a, u)` and `(−a, −u)`, one point of the orbital shell."
    },
    {
     "name": "FRC.Horizon.circle_count",
@@ -1801,7 +1801,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:G14 — the even places. For a zero `ρ = t/(1 + t)`, `t` is a square exactly when `ρ(1 − ρ)` is, that is when `ρ` has a point of the sphere on the circle; and `g^j` is a square exactly when `j` is even."
+    "doc": "20:G14 — the even places. For a zero `ρ = t/(1 + t)`, `t` is a square exactly when `ρ(1 − ρ)` is, that is when `ρ` has a point of the orbital shell on the circle; and `g^j` is a square exactly when `j` is even."
    },
    {
     "name": "FRC.Horizon.circle_quarter_turn",
@@ -1862,7 +1862,7 @@
    {
     "name": "FRC.Horizon.generator_selfadjoint_vector",
     "module": "FrcCore/Theme/Vectors",
-    "line": 94,
+    "line": 95,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1880,7 +1880,7 @@
    {
     "name": "FRC.Horizon.generator_spectrum",
     "module": "FrcCore/Theme/Vectors",
-    "line": 117,
+    "line": 118,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -2328,7 +2328,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:G22 (ii) — the time domain needs the drive: the vector supported on `g` has the value `1` at the place `1` in the frame of `g` and `0` there in the frame of a distinct primitive root `g'`."
+    "doc": "20:G22 (iii) — the time domain needs the drive: the vector supported on `g` has the value `1` at the place `1` in the frame of `g` and `0` there in the frame of a distinct primitive root `g'`."
    },
    {
     "name": "FRC.Horizon.quarter_turn_pm",
@@ -2409,7 +2409,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:G22 (vii) — the value at the place `m` of the time domain is the same in the frames of `g` and of its inverse `g^(4κ − 1)` only at `m = 0` and `m = 2κ`: equal residues `g^m = (g^(4κ−1))^m` with `m < 4κ` force one of the two."
+    "doc": "20:G22 (iii) — the value at the place `m` of the time domain is the same in the frames of `g` and of its inverse `g^(4κ − 1)` only at `m = 0` and `m = 2κ`: equal residues `g^m = (g^(4κ−1))^m` with `m < 4κ` force one of the two."
    },
    {
     "name": "FRC.Horizon.momentum_place_fixed",
@@ -2418,21 +2418,21 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:G22 (vii) — the value at a position of the momentum meridian is the same for opposite quarter-turns only at the origin: `i·n = (−i)·n` forces `n = 0`."
+    "doc": "20:G22 (iii) — the value at a position of the momentum meridian is the same for opposite quarter-turns only at the origin: `i·n = (−i)·n` forces `n = 0`."
    },
    {
-    "name": "FRC.Horizon.sphere_point_fixed",
+    "name": "FRC.Horizon.shell_point_fixed",
     "module": "FrcCore/Theme/Registered",
     "line": 202,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:G22 (viii) — a point `(a, m)` of the orbital sphere, standing for the residue `a·g^m`, stands for the same residue in the frames of `g` and of its inverse `g^(4κ − 1)` only on the prime meridian: `a = 0`, `m = 0` or `m = 2κ`."
+    "doc": "20:G22 (iii) — a point `(a, m)` of the orbital shell, standing for the residue `a·g^m`, stands for the same residue in the frames of `g` and of its inverse `g^(4κ − 1)` only on the prime meridian: `a = 0`, `m = 0` or `m = 2κ`."
    },
    {
     "name": "FRC.Horizon.inverse_frame",
     "module": "FrcCore/Theme/Vectors",
-    "line": 220,
+    "line": 221,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -2441,29 +2441,29 @@
    {
     "name": "FRC.Horizon.time_place_all_frames",
     "module": "FrcCore/Theme/Vectors",
-    "line": 224,
+    "line": 225,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:G22 (vii) — all the frames of the shell assign every vector the same value at the place `m < 4κ` of the time domain exactly when `m = 0` or `m = 2κ`."
+    "doc": "20:G22 (iii) — all the frames of the shell assign every vector the same value at the place `m < 4κ` of the time domain exactly when `m = 0` or `m = 2κ`."
    },
    {
-    "name": "FRC.Horizon.sphere_point_all_frames",
+    "name": "FRC.Horizon.shell_point_all_frames",
     "module": "FrcCore/Theme/Vectors",
-    "line": 236,
+    "line": 237,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:G22 (viii) — a point `(a, m)` of the orbital sphere, `m < 4κ`, stands for the same residue `a·g^m` in every frame exactly when it lies on the prime meridian: `a = 0`, `m = 0` or `m = 2κ`."
+    "doc": "20:G22 (iii) — a point `(a, m)` of the orbital shell, `m < 4κ`, stands for the same residue `a·g^m` in every frame exactly when it lies on the prime meridian: `a = 0`, `m = 0` or `m = 2κ`."
    },
    {
     "name": "FRC.Horizon.momentum_place_iff",
     "module": "FrcCore/Theme/Vectors",
-    "line": 249,
+    "line": 250,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:G22 (vii) — two frames with opposite quarter-turns give a position `n` of the momentum meridian the same value exactly at the origin: `i·n = (−i)·n` exactly when `n = 0`."
+    "doc": "20:G22 (iii) — two frames with opposite quarter-turns give a position `n` of the momentum meridian the same value exactly at the origin: `i·n = (−i)·n` exactly when `n = 0`."
    },
    {
     "name": "FRC.Horizon.zero_hypothesis_centre",
@@ -2499,7 +2499,52 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "20:G22 (vii) — the momentum meridian meets the prime meridian only at the origin: a point `(a, m)` of the orbital sphere, with `(a, m)` and `(−a, m + 2κ)` the same point, lies on the momentum meridian for `m ∈ {κ, 3κ}` and on the prime meridian for `m ∈ {0, 2κ}`; no phase of the first set equals a phase of the second, directly or after the half-turn, so a common point has `a = 0`."
+    "doc": "20:G22 (iii) — the momentum meridian meets the prime meridian only at the origin: a point `(a, m)` of the orbital shell, with `(a, m)` and `(−a, m + 2κ)` the same point, lies on the momentum meridian for `m ∈ {κ, 3κ}` and on the prime meridian for `m ∈ {0, 2κ}`; no phase of the first set equals a phase of the second, directly or after the half-turn, so a common point has `a = 0`."
+   },
+   {
+    "name": "FRC.Horizon.frames_agree_iff",
+    "module": "FrcCore/Theme/Vectors",
+    "line": 276,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (ii) — the frames of `g` and `g^u` (`u ≥ 1`) give the point `(a, m)`, `a ≠ 0`, the same residue exactly when the order `d` of `g^m` divides `u − 1`."
+   },
+   {
+    "name": "FRC.Horizon.index_agrees_iff",
+    "module": "FrcCore/Theme/Vectors",
+    "line": 295,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (ii) — at an index, two frames assign every vector the same value exactly when they take it at the same residue: the indicator vector of `x` separates `x` from any other residue."
+   },
+   {
+    "name": "FRC.Horizon.quarter_turns_agree_iff",
+    "module": "FrcCore/Theme/Vectors",
+    "line": 346,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (iii) — the momentum meridian: the quarter-turns of `g` and `g^u` (`u ≥ 1`) are equal exactly when `u ≡ 1 (mod 4)`."
+   },
+   {
+    "name": "FRC.Horizon.primitive_exponent_odd",
+    "module": "FrcCore/Theme/Vectors",
+    "line": 360,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (iii) — every primitive root of the shell is an odd power of `g`."
+   },
+   {
+    "name": "FRC.Horizon.inverse_frame_agrees_iff",
+    "module": "FrcCore/Theme/Vectors",
+    "line": 382,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "20:G22 (iii) — the frames of `g` and of the primitive root `g^(4κ − 1) = g⁻¹` give the point `(a, m)`, `a ≠ 0`, the same residue exactly when the order `d` of `g^m` divides `2`."
    }
   ],
   "G23": [
