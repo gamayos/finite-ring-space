@@ -3,7 +3,7 @@
  "tree": "32-dark-20260627",
  "title": "The Dark Sector over Finite Holographic Substrate",
  "doi": "https://www.alphaxiv.org/abs/2612.finite-holographic-substrate-gravitation",
- "generated": "20 December 2026",
+ "generated": "22 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -115,7 +115,7 @@
     },
     {
      "label": "A14",
-     "predicate": "The dark-energy fraction $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.684$ [chart], against the fitted $0.685\\pm0.007$. It rests on the closure budget of its paper, an open hypothesis there.",
+     "predicate": "The dark-energy fraction $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.684$ [chart], against the fitted $0.685\\pm0.007$. It rests on the closure budget of its paper, an open hypothesis there, and on the flat age relation of the standard model.",
      "tag": "T",
      "source": "Prop.~\\ref{prop:octant}; \\citep{akhtman2026entropy}\\newline \\pywit{dark}{p14024}{A14}, \\leanwit{FrcMathlib}{p14024}{A14} \\lean{Dark.octant\\_inversion, Dark.landing\\_bracket}",
      "key": "p14024",
@@ -325,9 +325,9 @@
     },
     {
      "label": "X2",
-     "predicate": "\\textbf{The acceleration scale $\\az=c\\Hzero/2\\pi$} is the threshold of one cycle of winding per period of the drive, and its $2\\pi$ is the full turn of the phase cycle. It has no free parameter and lies $13\\%$ below the fitted transition at the measured $\\Hzero$ [chart].",
+     "predicate": "\\textbf{The acceleration scale $\\az=c\\Hzero/2\\pi$} is the threshold of one cycle of winding per period of the drive, and its $2\\pi$ is the full turn of the phase cycle. It has no free parameter and, with the barrier unit of B8 taken as one, lies $13\\%$ below the fitted transition at the measured $\\Hzero$ [chart].",
      "tag": "T",
-     "source": "Eq.~\\eqref{eq:a0}\\newline \\pywit{dark}{p32028}{X2}, \\leanwit{FrcCore}{p32028}{X2}, \\leanwit{FrcMathlib}{p32028}{X2}; rests on C2 \\lean{FRC.Drift.floor\\_period, Dark.floor\\_value, Dark.floor\\_lambda\\_face}",
+     "source": "Eq.~\\eqref{eq:a0}\\newline \\pywit{dark}{p32028}{X2}, \\leanwit{FrcCore}{p32028}{X2}, \\leanwit{FrcMathlib}{p32028}{X2}; rests on B8, C2 \\lean{FRC.Drift.floor\\_period, Dark.floor\\_value, Dark.floor\\_lambda\\_face}",
      "key": "p32028",
      "name": "acceleration_scale_coherence_threshold"
     },
@@ -395,7 +395,7 @@
    "rows": [
     {
      "label": "P1",
-     "predicate": "The redshift law $\\az(z)=cH(z)/2\\pi$: the transition and the Tully--Fisher zero-point follow the expansion rate, $v_{\\mathrm{flat}}\\propto E(z)^{1/4}$ [chart]. Falsifier: a transition at redshift away from $cH(z)/2\\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34\\%$ above the floor; a baryonic Tully--Fisher zero point does not evolve; decompositions at redshift $2$ imply the local scale: three tensions.",
+     "predicate": "The redshift law $\\az(z)=cH(z)/2\\pi$: the transition and the Tully--Fisher zero-point follow the expansion rate, $v_{\\mathrm{flat}}\\propto E(z)^{1/4}$ [chart]. Falsifier: a transition at redshift away from $cH(z)/2\\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34\\%$ above the floor ($11$--$12\\sigma$ statistical, $5.1\\sigma$ statistical at $z\\simeq1$); a baryonic Tully--Fisher zero point does not evolve ($2.0$--$4.2\\sigma$); decompositions at redshift $2$ imply the local scale: three tensions.",
      "tag": "T",
      "source": "\\S\\ref{sub:running},\\,\\ref{sec:predictions}\\newline \\pywit{dark}{p32038}{P1}, \\leanwit{FrcCore}{p32038}{P1}, \\leanwit{FrcMathlib}{p32038}{P1}; rests on A12, B3, B10, C2 \\lean{FRC.Drift.floor\\_period, Dark.running\\_floor, Dark.ez\\_quarter\\_brackets}",
      "key": "p32038",

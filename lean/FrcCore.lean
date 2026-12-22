@@ -42,6 +42,7 @@ import FrcCore.Theme.CharPoly
 import FrcCore.Theme.Numbers
 import FrcCore.Theme.Logic
 import FrcCore.Theme.SecondOrder
+import FrcCore.Theme.Facts
 import FrcCore.Theme.Formation
 import FrcCore.Theme.History
 import FrcCore.Theme.Operations

@@ -19,10 +19,10 @@ fails if a key's axioms change (the axioms of Mathlib's hierarchy at most). Noth
 #guard_msgs in
 #print axioms FRC.LedgerML.p22024
 
--- 22:C14 (p22030)
-/-- info: 'FRC.LedgerML.p22030' depends on axioms: [propext, Quot.sound] -/
+-- 22:C14 (p22074)
+/-- info: 'FRC.LedgerML.p22074' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
-#print axioms FRC.LedgerML.p22030
+#print axioms FRC.LedgerML.p22074
 
 -- 22:C17 (p22033)
 /-- info: 'FRC.LedgerML.p22033' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -69,10 +69,10 @@ fails if a key's axioms change (the axioms of Mathlib's hierarchy at most). Noth
 #guard_msgs in
 #print axioms FRC.LedgerML.p22054
 
--- 22:P5 (p22056)
-/-- info: 'FRC.LedgerML.p22056' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- 22:P5 (p22075)
+/-- info: 'FRC.LedgerML.p22075' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms FRC.LedgerML.p22056
+#print axioms FRC.LedgerML.p22075
 
 -- 22:Z2 (p22061)
 /-- info: 'FRC.LedgerML.p22061' depends on axioms: [propext, Classical.choice, Quot.sound] -/

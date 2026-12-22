@@ -796,6 +796,11 @@ def block_pi():
     chk("binary64(pi) = 884279719003555/281474976710656 = float(M_10)", Fraction(math.pi) == Fraction(884279719003555, 281474976710656) and float(machin(10)) == math.pi)
     chk("|M_N - pi| < 17/((2N+3) 5^(2N+3)) for N = 2..39", err_bound_ok)
     chk("100 decimal digits fixed at N = 71 (|M_71 - pi| < 10^-101, first N with that property from 60)", N100 == 71)
+    # the feasibility table of Proposition feas-pi (13:E5; review-20261222, task T16): by the tail bound 17/((2N+3) 5^(2N+3)) < 2^-k
+    # the certified minimal Machin index is N = 4, 10, 70 at k = 24, 53, 333; the printed 71 at k = 333 is the table's estimate
+    # ceil((k log_5 2 - 3)/2), one above the minimum, and it is sufficient
+    nmin_machin = [next(N for N in range(0, 200) if Fraction(17, (2*N + 3) * 5**(2*N + 3)) < Fraction(1, 2**k)) for k in (24, 53, 333)]
+    chk("13:E5 Machin column: the certified minimal N for 2^-k is 4, 10, 70 at k = 24, 53, 333; the printed 71 at k = 333 is one above the minimum and sufficient", nmin_machin == [4, 10, 70] and Fraction(17, 145 * 5**145) < Fraction(1, 2**333))
     chk("certified enclosure at (12, 4) terms contains pi and has width below 2^-52", lo < PI < hi and hi - lo < Fraction(1, 2**52))
     chk("Gregory brackets 4 S_(2m+1) < pi < 4 S_(2m) of width 4/(4m+3), m <= 40", all(4*Sg(2*m+1) < PI < 4*Sg(2*m) and 4*Sg(2*m) - 4*Sg(2*m+1) == Fraction(4, 4*m+3) for m in range(1, 41)))
     # arcsin chain tail bound (Definition arcsin): |pi - s_n| < 4^-n/(2n+3) for 1 <= n <= 120

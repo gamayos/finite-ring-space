@@ -1019,8 +1019,8 @@ import FrcMathlib
 #print axioms FRC.LedgerML.p22050
 #print axioms FRC.LedgerML.p22052
 #print axioms FRC.LedgerML.p22054
-#print axioms FRC.LedgerML.p22056
 #print axioms FRC.LedgerML.p22061
+#print axioms FRC.LedgerML.p22075
 #print axioms FRC.LedgerML.p26010
 #print axioms FRC.LedgerML.p26011
 #print axioms FRC.LedgerML.p26013
@@ -1211,6 +1211,8 @@ import FrcMathlib
 #print axioms FRC.LedgerML.p05029
 #print axioms FRC.LedgerML.p05030
 #print axioms FRC.LedgerML.p05034
+#print axioms FRC.LedgerML.p05045
+#print axioms FRC.LedgerML.p05046
 #print axioms FRC.LedgerML.p25010
 #print axioms FRC.LedgerML.p25011
 #print axioms FRC.LedgerML.p25012
@@ -1225,10 +1227,10 @@ import FrcMathlib
 #print axioms FRC.LedgerML.p07015
 #print axioms FRC.LedgerML.p22023
 #print axioms FRC.LedgerML.p22024
-#print axioms FRC.LedgerML.p22030
 #print axioms FRC.LedgerML.p22044
 #print axioms FRC.LedgerML.p22051
 #print axioms FRC.LedgerML.p22053
+#print axioms FRC.LedgerML.p22074
 #print axioms FRC.LedgerML.p46013
 #print axioms FRC.LedgerML.p46041
 #print axioms FRC.LedgerML.p46043
@@ -1310,11 +1312,16 @@ import FrcMathlib
 #print axioms FRC.Reductio.cantor_finite
 #print axioms FRC.Reductio.records_lt
 #print axioms FRC.Reductio.no_mirror
+#print axioms FRC.Reductio.finite_of_card_registered
+#print axioms FRC.Reductio.card_registered_of_finite
+#print axioms FRC.Reductio.card_registered_iff_finite
 #print axioms FRC.Reductio.witnessed_independence
 #print axioms FRC.Reductio.per_frame_completeness
 #print axioms FRC.Reductio.no_internal_mirror
 #print axioms FRC.Reductio.diagonal_normal_form
 #print axioms FRC.Reductio.finiteness_determinate_totalities
+#print axioms FRC.Reductio.card_fixed_by_facts
+#print axioms FRC.Reductio.determinacy_from_existence
 #print axioms FRC.Reductio.global_choice_finite_universe
 #print axioms FRC.Reductio.periodic_choice_same_period
 #print axioms FRC.Reductio.equivariant_periodic_choice
@@ -2184,6 +2191,9 @@ import FrcMathlib
 #print axioms FRC.Logic.ultrafilter_principal
 #print axioms FRC.Logic.decideAllSubsets
 #print axioms FRC.Logic.nat_embeds
+#print axioms FRC.Logic.finite_of_card_registered
+#print axioms FRC.Logic.card_registered_of_finite
+#print axioms FRC.Logic.card_registered_iff_finite
 #print axioms FRC.Lorentz.Qf
 #print axioms FRC.Lorentz.lin
 #print axioms FRC.Lorentz.restr

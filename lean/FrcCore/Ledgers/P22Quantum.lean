@@ -75,10 +75,10 @@ fails if a key's axioms change (no axioms). Nothing imports this file; `lake bui
 #guard_msgs in
 #print axioms FRC.Ledger.p22029
 
--- 22:C14 (p22030)
-/-- info: 'FRC.Ledger.p22030' does not depend on any axioms -/
+-- 22:C14 (p22074)
+/-- info: 'FRC.Ledger.p22074' does not depend on any axioms -/
 #guard_msgs in
-#print axioms FRC.Ledger.p22030
+#print axioms FRC.Ledger.p22074
 
 -- 22:C15 (p22031)
 /-- info: 'FRC.Ledger.p22031' does not depend on any axioms -/
@@ -235,10 +235,10 @@ fails if a key's axioms change (no axioms). Nothing imports this file; `lake bui
 #guard_msgs in
 #print axioms FRC.Ledger.p22055
 
--- 22:P5 (p22056)
-/-- info: 'FRC.Ledger.p22056' does not depend on any axioms -/
+-- 22:P5 (p22075)
+/-- info: 'FRC.Ledger.p22075' does not depend on any axioms -/
 #guard_msgs in
-#print axioms FRC.Ledger.p22056
+#print axioms FRC.Ledger.p22075
 
 -- 22:P6 (p22073)
 /-- info: 'FRC.Ledger.p22073' does not depend on any axioms -/

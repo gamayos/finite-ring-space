@@ -321,7 +321,7 @@ theorem good_step {U : Type} (f : U → Option U) (z : U) (m : Nat)
       | inl hj' => exact absurd e (h.2 j (Nat.le_of_lt_succ hj'))
       | inr hj' => exact (Nat.le_antisymm hj hj').symm
 
-/-- 29:D5, 29:D6 — the license up to a length, first clause: under the license up to `n`, the stages `0, …, n` exist and
+/-- 29:D5, 29:D6, 20:A2 — the license up to a length, first clause: under the license up to `n`, the stages `0, …, n` exist and
 are pairwise distinct. -/
 theorem license_distinct {U : Type} (f : U → Option U) (z : U) (n : Nat)
     (h : LicenseUpTo f z n) : Good f z n := by
@@ -336,7 +336,7 @@ theorem license_distinct {U : Type} (f : U → Option U) (z : U) (n : Nat)
       exact good_step f z k gk (h k hlt gk)
   exact key n (Nat.le_refl n)
 
-/-- 29:D5, 29:D6 — the license up to a length, second clause: the seed is the image of none of the first `n` stages, and
+/-- 29:D5, 29:D6, 20:A2 — the license up to a length, second clause: the seed is the image of none of the first `n` stages, and
 the formation is injective on them. -/
 theorem license_peano {U : Type} (f : U → Option U) (z : U) (n : Nat)
     (h : LicenseUpTo f z n) :

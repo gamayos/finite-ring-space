@@ -3,41 +3,41 @@
  "tree": "20-rh-20260608",
  "title": "Riemann Hypothesis over Finite Holographic Substrate",
  "doi": "https://www.alphaxiv.org/abs/2611.riemann-hypothesis-finite-substrate",
- "generated": "21 December 2026",
+ "generated": "22 December 2026",
  "blocks": [
   {
    "letter": "A",
-   "title": "Inputs and foundations: imported, declared, or proved",
+   "title": "Inputs and foundations: imported, carried, declared, or proved",
    "rows": [
     {
      "label": "A1",
      "predicate": "The framed substrate: the Carrier's chart $\\F_\\Omega$, $\\Omega=4\\dS+1$, the Subject $\\Fp(\\chron;0,1,\\gen)$, $\\p=4\\kp+1$, with $\\pi=2\\kp$, $\\im=\\gen^{-\\kp}$, $\\E=\\gen^{\\,\\im}$; the four cardinal domains, labelled in the Carrier register and named by the Subject by its counts; the orbital shell with its latitudes; the shell Fourier transform on the phase cycle; time as the drive.",
      "tag": "I",
-     "source": "\\citep{akhtman2025algebra,akhtman2026fourier,akhtman2026spacetime,akhtman2026dimensions}",
+     "source": "\\S\\ref{sub:frc}, \\S\\ref{sec:shell}; \\citep{akhtman2025algebra,akhtman2026fourier,akhtman2026spacetime,akhtman2026dimensions}",
      "key": "p20001",
      "name": null
     },
     {
      "label": "A2",
      "predicate": "Finitude: the totality is finite: whatever exists is consistent and effectively determinate, and a consistent totality is effectively determinate exactly when it is finite, the theorem \\emph{Finitude}.",
-     "tag": "I",
-     "source": "\\citep{akhtman2026finitism}; Prop.~\\ref{prop:registration} (i)",
-     "key": "p00004",
+     "tag": "T",
+     "source": "Prop.~\\ref{prop:registration}(i); \\citep{akhtman2026finitism}; \\href{https://finitering.space/29-finitism/index.html#D6}{29:D6}\\newline \\pywit{rh}{p29072}{A2}, \\leanwit{FrcCore}{p29072}{A2} \\lean{FRC.Logic.so\\_theory\\_decidable, FRC.Logic.so\\_theory\\_complete, FRC.Formation.license\\_distinct, FRC.Formation.license\\_peano}",
+     "key": "p29072",
      "name": "finitude"
     },
     {
      "label": "A3",
      "predicate": "Completeness: the totality is complete, that is, whatever exists is registered within it, and it has no outside and no host.",
      "tag": "I",
-     "source": "\\citep{akhtman2026dimensions}; Prop.~\\ref{prop:registration} (ii)",
-     "key": "p00003",
+     "source": "Prop.~\\ref{prop:registration}(ii); \\citep{akhtman2026dimensions}",
+     "key": "p20131",
      "name": "completeness_of_totality"
     },
     {
      "label": "A4",
      "predicate": "Observation: for any labelling of capacity $R$ the registered Universe embeds in the shell of $R$ members, and among $R+1$ members two share a residue; every observation is a registration by an embedded part of $o<\\Omega$ states; every labelling identifies two members, and a complete labelling needs the whole count; one translation carries each member to each.",
      "tag": "T",
-     "source": "Prop.~\\ref{prop:registration} (iii)\\newline \\pywit{rh}{p00197}{A4}, \\leanwit{FrcCore}{p00197}{A4} \\lean{FRC.Foundation.registered\\_finite, FRC.Foundation.no\\_unlimited\\_supply, FRC.Foundation.observer\\_part, FRC.Foundation.complete\\_needs\\_whole, FRC.Foundation.translation\\_torsor}",
+     "source": "Prop.~\\ref{prop:registration}(iii); \\href{https://finitering.space/ledger.html#A4}{00:A4}\\newline \\pywit{rh}{p00197}{A4}, \\leanwit{FrcCore}{p00197}{A4} \\lean{FRC.Foundation.registered\\_finite, FRC.Foundation.no\\_unlimited\\_supply, FRC.Foundation.observer\\_part, FRC.Foundation.complete\\_needs\\_whole, FRC.Foundation.translation\\_torsor}",
      "key": "p00197",
      "name": "incompleteness_of_observation"
     },
@@ -45,7 +45,7 @@
      "label": "A5",
      "predicate": "The Carrier: a timeless torsor of $\\Omega$ elements, its cardinality its only absolute characteristic; reframings $x\\mapsto ax+b$ are automorphisms, so $0$, $1$, $-1$ are frame data; a Subject's frame charts it as the prime field $\\F_\\Omega$, never the Carrier. Its capacity $\\dS$ is the horizon entropy, $\\Omega=4\\dS+1$, and a Subject is embedded under $\\p^{2}<\\Omega$.",
      "tag": "D",
-     "source": "Rem.~\\ref{rem:holographic}, Def.~\\ref{def:shells}",
+     "source": "Rem.~\\ref{rem:holographic}, Def.~\\ref{def:shells}; \\href{https://finitering.space/ledger.html#A6}{00:A6}",
      "key": "p00008",
      "name": null
     },
@@ -53,7 +53,7 @@
      "label": "A6",
      "predicate": "The classical apparatus, as the chart of the shell: the explicit formula $\\psi(x)=x-\\sum_\\rho x^{\\rho}/\\rho-\\dots$; the line $\\Real s=\\half$, the pole at $1$ and the symmetry $s\\mapsto1-s$; the dilation generator $-i(x\\partial_x+\\tfrac12)$ of Berry--Keating; the first eighty heights of the zeros of $\\zeta$; Riemann's formula for the count $\\pi(x)$ of the primes and Perron's formula; the Riemann spectrum of the primes.",
      "tag": "I",
-     "source": "\\citep{riemann1859,edwards1974,titchmarsh1986,berry1999,mazurstein2016,odlyzkotables}; \\S\\ref{sec:dual}, \\S\\ref{sec:drive}, \\S\\ref{sec:exhibit}, \\S\\ref{sec:discussion}",
+     "source": "\\S\\ref{sec:dual}, \\S\\ref{sec:drive}, \\S\\ref{sec:exhibit}, \\S\\ref{sec:discussion}; \\citep{riemann1859,edwards1974,titchmarsh1986,berry1999,mazurstein2016,odlyzkotables}",
      "key": "p20003",
      "name": null
     },
@@ -61,7 +61,7 @@
      "label": "A8",
      "predicate": "The chart's known off-line case: the Davenport--Heilbronn series, a Dirichlet series with a functional equation under $s\\mapsto1-s$ and no Euler product, has zeros off the line, the first pair $s=0.8085171825+85.6993484854\\,i$ and $1-\\bar s$.",
      "tag": "I",
-     "source": "\\citep{davenport1936,titchmarsh1986,spira1994}; Prop.~\\ref{prop:classical}",
+     "source": "Prop.~\\ref{prop:classical}; \\citep{davenport1936,titchmarsh1986,spira1994}",
      "key": "p20078",
      "name": null
     },
@@ -69,7 +69,7 @@
      "label": "A13",
      "predicate": "The bounded forms [chart]: Lagarias's inequality $\\sigma(n)\\le H_n+\\exp(H_n)\\log H_n$ holds at every $n\\le\\Omega$, by the verified range of Robin's inequality with Lagarias's lemma. Schoenfeld's inequality $|\\pi(x)-\\mathrm{li}(x)|<\\sqrt{x}\\log x/8\\pi$ holds for $2657\\le x\\le1.101\\cdot10^{26}$, and with the constant $10$ for $2\\le x\\le2.738\\cdot10^{32}$, so on the window of every Subject. With no bound Lagarias's form is equivalent to the classical formulation.",
      "tag": "I",
-     "source": "\\citep{robin1984,morrill2021,lagarias2002,schoenfeld1976,johnston2022}; Prop.~\\ref{prop:bounded}",
+     "source": "Prop.~\\ref{prop:bounded}; \\citep{robin1984,morrill2021,lagarias2002,schoenfeld1976,johnston2022}",
      "key": "p20124",
      "name": null
     },
@@ -77,7 +77,7 @@
      "label": "A14",
      "predicate": "Registration: a labelling of any totality is onto its registered Universe, each of whose residues has a member; two shells each registered whole within the other have one count.",
      "tag": "T",
-     "source": "Prop.~\\ref{prop:registration} (ii)\\newline \\pywit{rh}{p20129}{A14}, \\leanwit{FrcCore}{p20129}{A14} \\lean{FRC.Foundation.registration\\_onto, FRC.Foundation.mutual\\_registration\\_count}",
+     "source": "Prop.~\\ref{prop:registration}(ii)\\newline \\pywit{rh}{p20129}{A14}, \\leanwit{FrcCore}{p20129}{A14} \\lean{FRC.Foundation.registration\\_onto, FRC.Foundation.mutual\\_registration\\_count}",
      "key": "p20129",
      "name": "registration_onto_universe"
     }
@@ -215,7 +215,7 @@
      "label": "E13",
      "predicate": "The Parseval identity: $\\sum_k\\hat v(k)\\hat v(-k)=-\\sum_x v(x)^{2}$ on every shell, the finite Parseval identity of the cycle with the self-pairing $-1$ instead of the complex norm; in the chart of the cycle the $\\p-1$ complex characters are an orthogonal basis with $\\lVert\\chi_j\\rVert^{2}=\\p-1$ and the same identity becomes $\\sum_j|\\hat v_{\\mathbb C}(j)|^{2}=(\\p-1)\\sum|v|^{2}$.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:hp} (ii), Rem.~\\ref{rem:parseval}\\newline \\pywit{rh}{p20044}{E13}, \\leanwit{FrcCore}{p20044}{E13}, \\leanwit{FrcMathlib}{p20044}{E13} \\lean{FRC.Horizon.parseval\\_cycle, Rh.chi\\_orthogonal, Rh.chi\\_parseval, Rh.chi\\_inversion, FRC.Horizon.parseval\\_residues}",
+     "source": "Thm.~\\ref{thm:hp}(ii), Rem.~\\ref{rem:parseval}\\newline \\pywit{rh}{p20044}{E13}, \\leanwit{FrcCore}{p20044}{E13}, \\leanwit{FrcMathlib}{p20044}{E13} \\lean{FRC.Horizon.parseval\\_cycle, Rh.chi\\_orthogonal, Rh.chi\\_parseval, Rh.chi\\_inversion, FRC.Horizon.parseval\\_residues}",
      "key": "p20044",
      "name": "parseval_identity"
     },
@@ -223,7 +223,7 @@
      "label": "E14",
      "predicate": "The parity and the explicit formula: (iv) $W^{2}=-J$, $F^{2}=J$, $F^{4}=1$; (v) for every vector and every $x\\le\\p-1$, $\\sum_{y\\le x}v(y)=-\\sum_k\\hat v(k)S_k(x)$ with $S_k(x)=\\sum_{y\\le x}y^{-k}$ and $S_0(x)=x$, along the meridian, from the inversion on the residues with the self-pairing $-1$.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:hp} (iv), (v)\\newline \\pywit{rh}{p20092}{E14}, \\leanwit{FrcCore}{p20092}{E14} \\lean{FRC.Horizon.transform\\_square, FRC.Horizon.geom\\_sum\\_unit, FRC.Horizon.inversion\\_res, FRC.Horizon.explicit\\_formula\\_meridian, FRC.Horizon.explicit\\_formula\\_cycle, FRC.Shell.Frame.F\\_sq, FRC.Shell.Frame.J\\_sq}",
+     "source": "Thm.~\\ref{thm:hp}(iv), (v)\\newline \\pywit{rh}{p20092}{E14}, \\leanwit{FrcCore}{p20092}{E14} \\lean{FRC.Horizon.transform\\_square, FRC.Horizon.geom\\_sum\\_unit, FRC.Horizon.inversion\\_res, FRC.Horizon.explicit\\_formula\\_meridian, FRC.Horizon.explicit\\_formula\\_cycle, FRC.Shell.Frame.F\\_sq, FRC.Shell.Frame.J\\_sq}",
      "key": "p20092",
      "name": "parity_explicit_formula"
     },
@@ -371,7 +371,7 @@
      "label": "G15",
      "predicate": "The Hilbert--P\\'olya operator: on every framed shell let $[v,w]=\\sum_{x\\ne0}v(x)\\,w(x^{-1})$. The modes are orthogonal for it, $[x^{k},x^{m}]=-1$ for $k=m$ and $0$ otherwise. So $\\gamma_k[x^{k},x^{m}]=\\gamma_m[x^{k},x^{m}]$ for every two modes, and the generator is self-adjoint for it on every vector, with the frequencies as its spectrum.",
      "tag": "T",
-     "source": "Thm.~\\ref{thm:generator} (iii); rests on B4, E12, G4\\newline \\pywit{rh}{p20120}{G15}, \\leanwit{FrcCore}{p20120}{G15} \\lean{FRC.Horizon.gram\\_conj\\_self, FRC.Horizon.gram\\_conj\\_ne, FRC.Horizon.generator\\_selfadjoint, FRC.Horizon.generator\\_selfadjoint\\_vector, FRC.Horizon.eigen\\_selfadjoint\\_vector, FRC.Horizon.generator\\_spectrum}",
+     "source": "Thm.~\\ref{thm:generator}(iii); rests on B4, E12, G4\\newline \\pywit{rh}{p20120}{G15}, \\leanwit{FrcCore}{p20120}{G15} \\lean{FRC.Horizon.gram\\_conj\\_self, FRC.Horizon.gram\\_conj\\_ne, FRC.Horizon.generator\\_selfadjoint, FRC.Horizon.generator\\_selfadjoint\\_vector, FRC.Horizon.eigen\\_selfadjoint\\_vector, FRC.Horizon.generator\\_spectrum}",
      "key": "p20120",
      "name": "hilbert_polya_operator"
     },
@@ -486,7 +486,7 @@
   {
    "tag": "T",
    "name": "Theorem",
-   "text": "Derived within the framework from the rows it cites, with a python check and a Lean proof of its general statement: in the core, without axioms, or on Mathlib for the four chart rows D14, D15, D17 and D18 and the chart clause of X3."
+   "text": "Proved at the statement the source column names, in this paper or in the origin paper of a carried row, with a python check and a Lean proof of its general statement: in the core, without axioms, or on Mathlib for the four chart rows D14, D15, D17 and D18 and the chart clause of X3."
   }
  ],
  "master": {
@@ -507,6 +507,44 @@
   ]
  },
  "lean": {
+  "A2": [
+   {
+    "name": "FRC.Logic.so_theory_decidable",
+    "module": "FrcCore/Theme/SecondOrder",
+    "line": 66,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8, 5:D15, 20:A2 — Corollary determinacy, the finite direction (5:D8): the full second-order theory of a finite structure is decided by exhaustive evaluation, a formula holds exactly when its evaluation is `true`."
+   },
+   {
+    "name": "FRC.Logic.so_theory_complete",
+    "module": "FrcCore/Theme/SecondOrder",
+    "line": 103,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8, 20:A2 — Corollary determinacy, the finite direction: the full second-order theory is complete, every formula or its negation holds, decided by the evaluation."
+   },
+   {
+    "name": "FRC.Formation.license_distinct",
+    "module": "FrcCore/Theme/History",
+    "line": 326,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:D5, 29:D6, 20:A2 — the license up to a length, first clause: under the license up to `n`, the stages `0, …, n` exist and are pairwise distinct."
+   },
+   {
+    "name": "FRC.Formation.license_peano",
+    "module": "FrcCore/Theme/History",
+    "line": 341,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:D5, 29:D6, 20:A2 — the license up to a length, second clause: the seed is the image of none of the first `n` stages, and the formation is injective on them."
+   }
+  ],
   "A4": [
    {
     "name": "FRC.Foundation.registered_finite",
@@ -603,7 +641,7 @@
    {
     "name": "FRC.Rh.lab_pair",
     "module": "FrcCore/Rh",
-    "line": 185,
+    "line": 186,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -638,7 +676,7 @@
    {
     "name": "FRC.Rh.window_readback",
     "module": "FrcCore/Rh",
-    "line": 166,
+    "line": 167,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -647,7 +685,7 @@
    {
     "name": "FRC.Rh.factorisation_iff",
     "module": "FrcCore/Rh",
-    "line": 173,
+    "line": 174,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -656,7 +694,7 @@
    {
     "name": "FRC.Rh.frame_coincidence",
     "module": "FrcCore/Rh",
-    "line": 179,
+    "line": 180,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -680,7 +718,7 @@
    {
     "name": "FRC.Rh.zero_slot",
     "module": "FrcCore/Rh",
-    "line": 95,
+    "line": 96,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -734,7 +772,7 @@
    {
     "name": "FRC.Rh.subject_constants",
     "module": "FrcCore/Rh",
-    "line": 131,
+    "line": 132,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -743,7 +781,7 @@
    {
     "name": "FRC.Rh.constants13",
     "module": "FrcCore/Rh",
-    "line": 138,
+    "line": 139,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -983,7 +1021,7 @@
    {
     "name": "FRC.Rh.shift_power_character",
     "module": "FrcCore/Rh",
-    "line": 107,
+    "line": 108,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -992,7 +1030,7 @@
    {
     "name": "FRC.Rh.shift_trace",
     "module": "FrcCore/Rh",
-    "line": 112,
+    "line": 113,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1181,7 +1219,7 @@
    {
     "name": "FRC.Rh.shift_power_character",
     "module": "FrcCore/Rh",
-    "line": 107,
+    "line": 108,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1517,7 +1555,7 @@
    {
     "name": "FRC.Rh.half_inverse",
     "module": "FrcCore/Rh",
-    "line": 101,
+    "line": 102,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -2724,7 +2762,7 @@
    {
     "name": "FRC.Rh.half_inverse",
     "module": "FrcCore/Rh",
-    "line": 101,
+    "line": 102,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -2744,7 +2782,7 @@
    {
     "name": "FRC.Rh.zero_slot",
     "module": "FrcCore/Rh",
-    "line": 95,
+    "line": 96,
     "axioms": [],
     "tier": 0,
     "ok": true,

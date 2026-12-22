@@ -108,9 +108,9 @@ theorem squared_amplitudes_coincidence_counts : ∀ (z : GaussianInt), z * star 
 /-- 22:C8 (p22024) — Sorkin nullity: $I_k=0$ for every $k\ge3$, exactly, on every channel and outcome, with $I_2$ generically nonzero. -/
 theorem sorkin_nullity : (∀ {R : Type u_1} [CommRing R] {c : R → R}, (∀ (x y : R), c (x + y) = c x + c y) → ∀ (a : ℕ → R) (k : ℕ) (x : R), FRC.QuantumML.mixedDiff a (fun x => x * c x) (k + (3 : ℕ)) x = (0 : R)) ∧ FRC.QuantumML.mixedDiff (fun x => (1 : GaussianInt)) (fun x => x * star x) (2 : ℕ) (0 : GaussianInt) = (2 : GaussianInt) :=
   @FRC.LedgerML.p22024
-/-- 22:C14 (p22030) — The granularity ceiling: the representable coherent-splitting depth is the largest $k$ at which $d$ times the minimal tally norm of Proposition~\ref{prop:granularity} stays below $\Omega$, and resolution finer than $1/\Omega$ lies outside the derived Born regime. -/
+/-- 22:C14 (p22074) — The granularity ceiling: the representable coherent-splitting depth is the largest $k$ at which $d$ times the minimal tally norm of Proposition~\ref{prop:granularity} stays below the tally window $\Omega$; an embedded Subject of the physical Carrier registers probabilities with heights below the decidability horizon $\Omega^{1/4}$, so single-shot resolution finer than $\Omega^{-1/4}$ lies outside what it registers. -/
 theorem granularity_ceiling : (∀ (m : ℕ), FRC.QuantumML.onePlusI ^ ((2 : ℕ) * m) = (2 : GaussianInt) ^ m * FRC.QuantumML.gi ^ m ∧ FRC.QuantumML.onePlusI ^ ((2 : ℕ) * m + (1 : ℕ)) = (2 : GaussianInt) ^ m * FRC.QuantumML.gi ^ m * FRC.QuantumML.onePlusI) ∧ (∀ (m : ℕ), ¬(2 : GaussianInt) ∣ FRC.QuantumML.gi ^ m * FRC.QuantumML.onePlusI) ∧ (∀ (k : ℕ), Zsqrtd.norm (FRC.QuantumML.onePlusI ^ k) = (2 : ℤ) ^ k) ∧ ∀ (k : ℕ), (2 : ℕ) ^ (k + k % (2 : ℕ)) = ((2 : ℕ) ^ ((k + (1 : ℕ)) / (2 : ℕ))) ^ (2 : ℕ) :=
-  @FRC.LedgerML.p22030
+  @FRC.LedgerML.p22074
 /-- 22:C17 (p22033) — Exact Tsirelson saturation: the singlet law of Theorem~\ref{thm:tsirelson}, its cosine form [chart], the ring identity $S^2=8$, the sweep of all $80^3$ setting quadruples never exceeding the bound [chart]; no-signalling and the composite reduction commute. -/
 theorem exact_tsirelson_saturation : (FRC.Chart.zeta8 + FRC.Chart.zeta8⁻¹ = ↑√(2 : ℝ) ∧ (2 : ℂ) * (FRC.Chart.zeta8 + FRC.Chart.zeta8⁻¹) = ↑((2 : ℝ) * √(2 : ℝ)) ∧ ((2 : ℂ) * (FRC.Chart.zeta8 + FRC.Chart.zeta8⁻¹)) ^ (2 : ℕ) = (8 : ℂ)) ∧ ∀ (Δ : ℕ), (Complex.exp (↑((2 : ℝ) * Real.pi * ↑Δ / (80 : ℝ)) * Complex.I)).re = Real.cos (Real.pi * ↑Δ / (40 : ℝ)) :=
   @FRC.LedgerML.p22033
@@ -138,11 +138,11 @@ theorem third_order_interference_zero : ∀ {R : Type u_1} [CommRing R] {c : R �
 /-- 22:P3 (p22054) — $S^2=8$ exact, $S=2\sqrt2$ under the standard embedding [chart], and compatibility with the network table of complex (not real) quantum theory, the analyser families inserted: $S^2\neq8$, or non-quantum network behaviour once the analyser families are derived natively, each falsify. -/
 theorem chsh_square_eight : FRC.Chart.zeta8 + FRC.Chart.zeta8⁻¹ = ↑√(2 : ℝ) ∧ (2 : ℂ) * (FRC.Chart.zeta8 + FRC.Chart.zeta8⁻¹) = ↑((2 : ℝ) * √(2 : ℝ)) ∧ ((2 : ℂ) * (FRC.Chart.zeta8 + FRC.Chart.zeta8⁻¹)) ^ (2 : ℕ) = (8 : ℂ) :=
   @FRC.LedgerML.p22054
-/-- 22:P5 (p22056) — Quantum computation succeeds as standard quantum mechanics prescribes at every accessible depth; the first deviation, if any, is quantised at the unit-core ceiling $k^*=408$ ($204$ for $\sqrt\Omega$), not gradual. -/
+/-- 22:P5 (p22075) — Quantum computation succeeds as standard quantum mechanics prescribes at every accessible depth; the first deviation, if any, is quantised at the unit-core ceiling $k^*=408$, not gradual. -/
 theorem quantum_computation_standard : (∀ (Λ ℓP r S Ω : ℝ), Λ = 1088e-55 → ℓP = 1616255e-41 → r ^ (2 : ℕ) = (3 : ℝ) / Λ → S = Real.pi * (r / ℓP) ^ (2 : ℕ) → Ω = (4 : ℝ) * S + (1 : ℝ) → (2 : ℝ) ^ (408 : ℕ) < Ω ∧ Ω / (4 : ℝ) < (2 : ℝ) ^ (408 : ℕ) ∧ (2 : ℝ) ^ (204 : ℕ) < √Ω ∧ √Ω / (4 : ℝ) < (2 : ℝ) ^ (204 : ℕ)) ∧ ∀ (m : ℕ), ¬(2 : GaussianInt) ∣ FRC.QuantumML.gi ^ m * FRC.QuantumML.onePlusI :=
-  @FRC.LedgerML.p22056
+  @FRC.LedgerML.p22075
 set_option linter.defProp false in
-/-- 22:Z2 (p22061) — The anchor's exposure: the Born window and the interference wrap are read at the committed scale, so a Born anomaly or a quantised wrap at a scale the anchor excludes falsifies the commitment; every laboratory floor of Table~\ref{tab:omega} lies far below the anchor. -/
+/-- 22:Z2 (p22061) — The anchor's exposure: the tally window of the Born weight and the interference wrap are read at the committed scale, so a Born anomaly or a quantised wrap at a scale the anchor excludes falsifies the commitment; every laboratory floor of Table~\ref{tab:omega} lies far below the anchor. -/
 def anchors_exposure := @FRC.LedgerML.p22061
 set_option linter.defProp false in
 /-- 22:Z3 (p22005) — The committed cardinality: $\Omega=4S+1$ at the measured de Sitter entropy $S=3.3\times10^{122}$ of the Planck cosmology, so $\Omega\approx1.3\times10^{123}$ [approx], with the coherence horizon $\sqrt\Omega\sim10^{61}$ and the decidability horizon $\Omega^{1/4}\sim10^{31}$; every floor of Table~\ref{tab:omega} lies below it. -/

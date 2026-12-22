@@ -50,6 +50,7 @@ DATA = {
     "redshift": dict(refit=(Q("1.40e-10"), Q("0.03e-10")),                       # the amplitude A of a₀ = A·E(z) on the survey's four bins, m s⁻²
                      bins=((Q("0.50"), Q("1.99e-10")), (Q("1.28"), Q("2.71e-10"))),  # the survey's first and last bins: z and the fitted scale
                      slope=Q("1.59e-10"),                                        # the survey's linear rise a₁ of a₀(z) = a₀(0) + a₁z, m s⁻²
+                     z1=(Q("2.38e-10"), Q("0.10e-10")),                          # the survey's a₀(z ≃ 1) and its statistical error, m s⁻²
                      btfr_zero=(Q(0), Q("0.06")),                                # the evolution of the Tully–Fisher zero point of 95 lensed galaxies, dex
                      btfr_local=dict(slope=(Q("3.14"), Q("0.08")), intercept=(Q("3.54"), Q("0.16")),   # the local relation at twice the effective radius
                                      scatter=Q("0.26"), galaxies=142)),          # (Lelli et al. 2019, Table 1): log M = s log v + I, v in km/s; observed scatter, dex
@@ -603,6 +604,12 @@ def refit_excess():
     the same in dex, the difference in the refit's standard errors) (32:P1)."""
     A, err = (_f(x) for x in DATA["redshift"]["refit"]); a0 = floor()
     return A / a0 - 1, math.log10(A / a0), (A - a0) / err
+
+
+def z1_tension():
+    """The survey's a₀(z ≃ 1) against the law's cH(1)/2π, in its statistical standard errors (32-dark Section sub:running, P1)."""
+    v, err = (_f(x) for x in DATA["redshift"]["z1"])
+    return (v - ez_quarter()[1]) / err
 
 
 def offset_needed(k, x, law=True):

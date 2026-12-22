@@ -3,7 +3,7 @@
  "tree": "7-spacetime-20261027",
  "title": "Emergent Lorentzian Spacetime over Finite Holographic Substrate",
  "doi": "https://doi.org/10.20944/preprints202611.0720.v1",
- "generated": "20 December 2026",
+ "generated": "22 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -468,6 +468,14 @@
      "source": "Prop.~\\ref{prop:cycles}(iii)\\newline \\pywit{spacetime}{p07051}{C10}, \\leanwit{FrcCore}{p07051}{C10} \\lean{FRC.Register.fixed\\_points\\_13, FRC.Register.fixed\\_points\\_of\\_class, FRC.Lorentz.axis\\_discriminant}",
      "key": "p07051",
      "name": "fixed_points"
+    },
+    {
+     "label": "C11",
+     "predicate": "The time--space planes: the plane spanned by the time vector $\\eta J$ and a direction $s$ of space with $\\det s=d\\neq0$ has the form $\\gen t^{2}+du^{2}$. For $d$ a nonsquare it is hyperbolic: its two null lines are the causal rays of the axis $s$, and its rotation group is the split torus $C_{\\p-1}$, the split boost. For $d$ a square it is anisotropic, with rotation group the non-split torus $C_{\\p+1}$, the non-split boost. The elements of the finite Lorentz group that fix the plane's orthogonal complement pointwise form the subgroup of index two of each.",
+     "tag": "T",
+     "source": "Thm.~\\ref{thm:hopf}(iv); rests on A2, A4, A9, A10, B4, C1, C8, D4\\newline \\pywit{spacetime}{p07063}{C11}, \\leanwit{FrcCore}{p07063}{C11} \\lean{FRC.Causal.time\\_space\\_count, FRC.Causal.time\\_space\\_split, FRC.Causal.time\\_space\\_aniso}",
+     "key": "p07063",
+     "name": "time_space_planes"
     }
    ]
   },
@@ -856,7 +864,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A12, 38:A9 — the frame triple on every prime shell (`Fld.frame_triple` under primality)."
+    "doc": "7:A12, 38:A9, 38:X4 — the frame triple on every prime shell (`Fld.frame_triple` under primality)."
    },
    {
     "name": "FRC.Shell.Prime.hopf_section",
@@ -865,7 +873,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A12, 38:A9 — the Hopf section on every prime shell (`Fld.hopf_section` under primality, `ν` any nonsquare; on `𝔽₂` no nonsquare exists, and the rows quantify over the odd primes)."
+    "doc": "7:A12, 38:A7, 38:A9 — the Hopf section on every prime shell (`Fld.hopf_section` under primality, `ν` any nonsquare; on `𝔽₂` no nonsquare exists, and the rows quantify over the odd primes)."
    },
    {
     "name": "FRC.Shell.Prime.hopf_counts",
@@ -874,7 +882,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A12, 38:A9 — the frame counts on every prime shell: `Fld.hopf_counts` under primality."
+    "doc": "7:A12, 38:A7, 38:A9 — the frame counts on every prime shell: `Fld.hopf_counts` under primality."
    },
    {
     "name": "FRC.Shell.Frame.unit_split",
@@ -1047,7 +1055,7 @@
    {
     "name": "FRC.Subject.torus_antipode",
     "module": "FrcCore/Theme/Subject",
-    "line": 542,
+    "line": 543,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1056,7 +1064,7 @@
    {
     "name": "FRC.Subject.antipode_generator",
     "module": "FrcCore/Theme/Subject",
-    "line": 763,
+    "line": 764,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1065,7 +1073,7 @@
    {
     "name": "FRC.Subject.boost_unique",
     "module": "FrcCore/Theme/Subject",
-    "line": 777,
+    "line": 778,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1152,11 +1160,11 @@
    {
     "name": "FRC.Pair.leak_rate",
     "module": "FrcCore/Theme/Pair",
-    "line": 76,
+    "line": 88,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A21, 7:A24, 7:A25, 7:F1, 38:C10, 38:C7, 38:C13, 38:C14, 38:X1, 38:X3 — the leak rate per chronon is `κ`-free: `(κ/S)/(p − 1) = 1/(4S) = 1/(Ω − 1)`, as the integer identities `κ · 4S = S · (p − 1)`, `4S = Ω − 1`, and the temporal face on the cover `2(Ω − 1) = 8S`."
+    "doc": "7:A21, 7:A24, 7:A25, 7:F1, 38:C7, 38:C10, 38:X1 — the leak rate per chronon is `κ`-free: `(κ/S)/(p − 1) = 1/(4S) = 1/(Ω − 1)`, as the integer identities `κ · 4S = S · (p − 1)`, `4S = Ω − 1`, and the temporal face on the cover `2(Ω − 1) = 8S`."
    }
   ],
   "A23": [
@@ -1174,36 +1182,36 @@
    {
     "name": "FRC.Pair.leak_rate",
     "module": "FrcCore/Theme/Pair",
-    "line": 76,
+    "line": 88,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A21, 7:A24, 7:A25, 7:F1, 38:C10, 38:C7, 38:C13, 38:C14, 38:X1, 38:X3 — the leak rate per chronon is `κ`-free: `(κ/S)/(p − 1) = 1/(4S) = 1/(Ω − 1)`, as the integer identities `κ · 4S = S · (p − 1)`, `4S = Ω − 1`, and the temporal face on the cover `2(Ω − 1) = 8S`."
+    "doc": "7:A21, 7:A24, 7:A25, 7:F1, 38:C7, 38:C10, 38:X1 — the leak rate per chronon is `κ`-free: `(κ/S)/(p − 1) = 1/(4S) = 1/(Ω − 1)`, as the integer identities `κ · 4S = S · (p − 1)`, `4S = Ω − 1`, and the temporal face on the cover `2(Ω − 1) = 8S`."
    },
    {
     "name": "FRC.Pair.two_faces",
     "module": "FrcCore/Theme/Pair",
-    "line": 510,
+    "line": 407,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A24, 38:C7, 38:C10, 38:X1 — the two faces at the instance: the angular face `12/232 = 3/58 = κ/S`, the temporal face `12/464 = 3/116 = κ/(2S)`, their ratio `2`; the per-chronon rate `1/232` at `(13, 233)` and at `(5, 233)`."
+    "doc": "7:A24 — the two faces at the instance: the angular face `12/232 = 3/58 = κ/S`, the temporal face `12/464 = 3/116 = κ/(2S)`, their ratio `2`; the per-chronon rate `1/232` at `(13, 233)` and at `(5, 233)`."
    }
   ],
   "A25": [
    {
     "name": "FRC.Pair.joint_cycle",
     "module": "FrcCore/Theme/Pair",
-    "line": 96,
+    "line": 108,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A25, 38:C14, 38:B5, 38:B7 — the joint cycle of a `κ`-odd pair with `S` even: `κ = 2a + 1`, `S = 2m`, `ℓ` a common multiple of `2a + 1` and `m` with `ℓ/m` odd (`ℓ = (2a + 1)(2u + 1) = m(2v + 1)`). At `4ℓ` ticks the shell is home (`4ℓ ≡ 0 mod 4κ`) and the Carrier reads the half (`4ℓ ≡ 4m = (Ω − 1)/2 mod 8m`); at `8ℓ` both are home. At the instance `ℓ = 87 = 3 · 29`."
+    "doc": "7:A25, 38:C14 — the joint cycle of a `κ`-odd pair with `S` even: `κ = 2a + 1`, `S = 2m`, `ℓ` a common multiple of `2a + 1` and `m` with `ℓ/m` odd (`ℓ = (2a + 1)(2u + 1) = m(2v + 1)`). At `4ℓ` ticks the shell is home (`4ℓ ≡ 0 mod 4κ`) and the Carrier reads the half (`4ℓ ≡ 4m = (Ω − 1)/2 mod 8m`); at `8ℓ` both are home. At the instance `ℓ = 87 = 3 · 29`."
    },
    {
     "name": "FRC.Pair.joint_cycle_frame",
     "module": "FrcCore/Theme/Pair",
-    "line": 124,
+    "line": 136,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1212,7 +1220,7 @@
    {
     "name": "FRC.Pair.joint_return_iff",
     "module": "FrcCore/Theme/Pair",
-    "line": 140,
+    "line": 152,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1221,7 +1229,7 @@
    {
     "name": "FRC.Pair.joint_return_eight",
     "module": "FrcCore/Theme/Pair",
-    "line": 149,
+    "line": 161,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1230,40 +1238,40 @@
    {
     "name": "FRC.Pair.leak_rate",
     "module": "FrcCore/Theme/Pair",
-    "line": 76,
+    "line": 88,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A21, 7:A24, 7:A25, 7:F1, 38:C10, 38:C7, 38:C13, 38:C14, 38:X1, 38:X3 — the leak rate per chronon is `κ`-free: `(κ/S)/(p − 1) = 1/(4S) = 1/(Ω − 1)`, as the integer identities `κ · 4S = S · (p − 1)`, `4S = Ω − 1`, and the temporal face on the cover `2(Ω − 1) = 8S`."
+    "doc": "7:A21, 7:A24, 7:A25, 7:F1, 38:C7, 38:C10, 38:X1 — the leak rate per chronon is `κ`-free: `(κ/S)/(p − 1) = 1/(4S) = 1/(Ω − 1)`, as the integer identities `κ · 4S = S · (p − 1)`, `4S = Ω − 1`, and the temporal face on the cover `2(Ω − 1) = 8S`."
    },
    {
     "name": "FRC.Pair.recurrence",
     "module": "FrcCore/Theme/Pair",
-    "line": 456,
+    "line": 391,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A25, 38:B5, 38:C14 — the recurrence data at the instance: `696 = lcm(12, 232) = 58·12 = 3·232` is the least common return, `1392 = 2·696` the spinor recurrence; the joint cycle's `ℓ = 87 = 3·29`: at `4ℓ = 348` the shell is home (`348 ≡ 0 mod 12`) and the Carrier reads the half (`348 ≡ 116 mod 232`, `78³⁴⁸ = −1`), at `8ℓ = 696` both are home."
+    "doc": "7:A25 — the recurrence data at the instance: `696 = lcm(12, 232) = 58·12 = 3·232` is the least common return, `1392 = 2·696` the spinor recurrence; the joint cycle's `ℓ = 87 = 3·29`: at `4ℓ = 348` the shell is home (`348 ≡ 0 mod 12`) and the Carrier reads the half (`348 ≡ 116 mod 232`, `78³⁴⁸ = −1`), at `8ℓ = 696` both are home."
    }
   ],
   "A26": [
    {
     "name": "FRC.Pair.tick_home",
     "module": "FrcCore/Theme/Pair",
-    "line": 187,
+    "line": 199,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A26, 38:C1, 38:C5 — home: at the row's own clock the count is `0`."
+    "doc": "7:A26, 38:C1 — home: at the row's own clock the count is `0`."
    },
    {
     "name": "FRC.Pair.flow_stations",
     "module": "FrcCore/Theme/Pair",
-    "line": 477,
+    "line": 400,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A26, 38:C1, 38:C5, 38:D1 — the flow law as tick counts on `C₂₃₂` (`tick`): row `k` is home at `b_C = k` and at its parity image (`116`) at `b_C = 116 + k`, for every row; the count returns the row at every clock state."
+    "doc": "7:A26 — the flow law as tick counts on `C₂₃₂` (`tick`): row `k` is home at `b_C = k` and at its parity image (`116`) at `b_C = 116 + k`, for every row; the count returns the row at every clock state."
    }
   ],
   "A28": [
@@ -1832,6 +1840,35 @@
     "doc": "7:X2, 7:C8, 7:C10 — the axis of a ray `z`: the binary form `(t − z)(t − z̄) = t² − tr(z) t + N(z)` has discriminant `tr(z)² − 4 N(z) = ν (2 Im z)²`, a nonsquare times a square."
    }
   ],
+  "C11": [
+   {
+    "name": "FRC.Causal.time_space_count",
+    "module": "FrcCore/Theme/Causal",
+    "line": 591,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "7:C11 — the null count of the time–space plane equals the plane's count at `0` for `ν = −gd`, for `d ≠ 0`."
+   },
+   {
+    "name": "FRC.Causal.time_space_split",
+    "module": "FrcCore/Theme/Causal",
+    "line": 606,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "7:C11 — for `d` a nonsquare the time–space plane `g t² + d u²` has `2p − 1` null points: two null lines."
+   },
+   {
+    "name": "FRC.Causal.time_space_aniso",
+    "module": "FrcCore/Theme/Causal",
+    "line": 632,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "7:C11 — for `d` a nonzero square the time–space plane `g t² + d u²` vanishes at the origin alone."
+   }
+  ],
   "D1": [
    {
     "name": "FRC.Spin.su2_eq_sl2",
@@ -1976,11 +2013,11 @@
    {
     "name": "FRC.Pair.leak_rate",
     "module": "FrcCore/Theme/Pair",
-    "line": 76,
+    "line": 88,
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "7:A21, 7:A24, 7:A25, 7:F1, 38:C10, 38:C7, 38:C13, 38:C14, 38:X1, 38:X3 — the leak rate per chronon is `κ`-free: `(κ/S)/(p − 1) = 1/(4S) = 1/(Ω − 1)`, as the integer identities `κ · 4S = S · (p − 1)`, `4S = Ω − 1`, and the temporal face on the cover `2(Ω − 1) = 8S`."
+    "doc": "7:A21, 7:A24, 7:A25, 7:F1, 38:C7, 38:C10, 38:X1 — the leak rate per chronon is `κ`-free: `(κ/S)/(p − 1) = 1/(4S) = 1/(Ω − 1)`, as the integer identities `κ · 4S = S · (p − 1)`, `4S = Ω − 1`, and the temporal face on the cover `2(Ω − 1) = 8S`."
    }
   ],
   "F3": [

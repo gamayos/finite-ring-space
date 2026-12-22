@@ -1,20 +1,20 @@
 {
  "header": {
-  "generated": "21 December 2026",
+  "generated": "22 December 2026",
   "schema": "frc-register/2",
-  "rows": 1381,
-  "theorems": 1303,
+  "rows": 1394,
+  "theorems": 1317,
   "counts": {
-   "keys": 1303,
-   "rows": 1381,
-   "shared": 64,
+   "keys": 1317,
+   "rows": 1394,
+   "shared": 63,
    "by_tag": {
-    "D": 249,
+    "D": 255,
     "G": 1,
-    "I": 164,
+    "I": 167,
     "N": 23,
-    "O": 16,
-    "T": 820,
+    "O": 17,
+    "T": 824,
     "Ω": 30
    }
   },
@@ -85,7 +85,7 @@
      }
     ],
     "legend": [],
-    "rows": 139
+    "rows": 145
    },
    {
     "key": "1-alg",
@@ -370,7 +370,7 @@
       "text": "Decided by the totality; not closeable by a bounded observer. A demarcation, not an open item."
      }
     ],
-    "rows": 34
+    "rows": 39
    },
    {
     "key": "6-four",
@@ -483,7 +483,7 @@
       "text": "Proved at the statement the source column names, in this paper or in the origin paper of a carried row; machine-verified in exact arithmetic by the named witness where a witness is named."
      }
     ],
-    "rows": 75
+    "rows": 76
    },
    {
     "key": "8-dirac",
@@ -780,7 +780,7 @@
     "blocks": [
      {
       "letter": "A",
-      "title": "Inputs and foundations: imported, declared, or proved"
+      "title": "Inputs and foundations: imported, carried, declared, or proved"
      },
      {
       "letter": "B",
@@ -821,7 +821,7 @@
      {
       "tag": "T",
       "name": "Theorem",
-      "text": "Derived within the framework from the rows it cites, with a python check and a Lean proof of its general statement: in the core, without axioms, or on Mathlib for the four chart rows D14, D15, D17 and D18 and the chart clause of X3."
+      "text": "Proved at the statement the source column names, in this paper or in the origin paper of a carried row, with a python check and a Lean proof of its general statement: in the core, without axioms, or on Mathlib for the four chart rows D14, D15, D17 and D18 and the chart clause of X3."
      }
     ],
     "rows": 53
@@ -947,7 +947,7 @@
       "text": "A value fixed by the totality, in no bounded observer's window; a demarcation of where the value is read, not an open item."
      }
     ],
-    "rows": 70
+    "rows": 71
    },
    {
     "key": "24-kur",
@@ -1526,7 +1526,7 @@
      {
       "tag": "I",
       "name": "Import",
-      "text": "A standard result, a corpus result, or a measured datum used here without reproof."
+      "text": "A standard or corpus result, or a measured datum, used without reproof."
      },
      {
       "tag": "D",
@@ -1536,12 +1536,12 @@
      {
       "tag": "T",
       "name": "Theorem",
-      "text": "Derived in this paper and machine-verified in exact arithmetic by the named witness."
+      "text": "Derived here and machine-verified in exact arithmetic by the named witness."
      },
      {
       "tag": "N",
       "name": "Numeric observation",
-      "text": "A value computed at a stated pair or shell, checked by the named witness."
+      "text": "A value at a stated pair or shell, checked by the named witness."
      }
     ],
     "rows": 50
@@ -1629,7 +1629,7 @@
    "theorems": "one entry per key (LM12): its canonical statement (the row of its ledger of origin, the key's prefix), the origin, the tag, the Lean tier, the deciding check and declarations, the aliases that resolve to it, the rows that write it, and for a theorem the realisations its statement names (Q21)",
    "superseded": "the keys that left the public ledgers (corrected, split, merged or returned home), each with its live successor keys and nothing else (decision Q19)"
   },
-  "superseded": 205
+  "superseded": 209
  },
  "theorems": [
   {
@@ -1648,17 +1648,17 @@
    ]
   },
   {
-   "key": "p00004",
+   "key": "p00227",
    "origin": "00",
-   "statement": "\\textbf{Finitude}: the Universe is the totality of its registered manifestations (A8). For any totality and any reading of capacity $R$, the registered Universe embeds in the shell of $R$ members, and among any $R+1$ members two share a residue (5:C2, 29:C1, 29:C2): the Universe is finite, its structural cardinality $\\Om$ (A7).",
+   "statement": "\\textbf{Finitude}: every structure with the facts of the totality has its cardinality (A20, A21). Were the totality infinite, the Löwenheim–Skolem theorem (5:D13), in the semantics of the infinite ontology, would give a structure with its facts and a larger cardinality. So the Universe is finite.",
    "origin_row": "00:A2",
    "tag": "T",
    "name": "finitude",
    "tier": 0,
    "check": {
-    "href": "py/master.foundation.html#p00004",
-    "script": "frc/ledgers/master/foundation.py",
-    "line": 120,
+    "href": "py/master.facts.html#p00227",
+    "script": "frc/ledgers/master/facts.py",
+    "line": 63,
     "verdict": "pass"
    },
    "declarations": [
@@ -1670,15 +1670,14 @@
    ],
    "aliases": [],
    "rows": [
-    "00:A2",
-    "20:A2"
+    "00:A2"
    ],
    "realisations": []
   },
   {
    "key": "p00003",
    "origin": "00",
-   "statement": "\\textbf{Completeness of the totality}: whatever exists is registered within --- the registration of any totality is onto its registered Universe (A8) --- so no outside (A8), no host (A1). Unique: two totalities each registered whole within the other have one count (5:C2 both ways), one count one Carrier (A6). No proper closed substructure (A10). Observers are parts within (A4).",
+   "statement": "\\textbf{Completeness of the totality}: whatever exists is registered within --- the registration of any totality is onto its registered Universe (A8) --- so no outside, no host (A18). Unique: two totalities each registered whole within the other have one count (5:C2 both ways), one count one Carrier (A6). No proper closed substructure (A10). Observers are parts within (A4).",
    "origin_row": "00:A3",
    "tag": "T",
    "name": "completeness_of_totality",
@@ -1686,7 +1685,7 @@
    "check": {
     "href": "py/master.foundation.html#p00003",
     "script": "frc/ledgers/master/foundation.py",
-    "line": 187,
+    "line": 188,
     "verdict": "pass"
    },
    "declarations": [
@@ -1698,8 +1697,7 @@
    ],
    "aliases": [],
    "rows": [
-    "00:A3",
-    "20:A3"
+    "00:A3"
    ],
    "realisations": []
   },
@@ -1714,7 +1712,7 @@
    "check": {
     "href": "py/master.foundation.html#p00197",
     "script": "frc/ledgers/master/foundation.py",
-    "line": 228,
+    "line": 229,
     "verdict": "pass"
    },
    "declarations": [
@@ -1759,7 +1757,7 @@
   {
    "key": "p00188",
    "origin": "00",
-   "statement": "Counting closes by return: the successor $C_q:x\\mapsto x{+}1\\ (\\mathrm{mod}\\ q)$ on $q\\ge2$ points is one $q$-cycle with no fixed point, so iteration is bounded and cyclic; its interpretation is A2's.",
+   "statement": "Counting closes by return: the successor $C_q:x\\mapsto x{+}1\\ (\\mathrm{mod}\\ q)$ on $q\\ge2$ points is one $q$-cycle with no fixed point, so iteration is bounded and cyclic; its interpretation is A4's.",
    "origin_row": "00:A5",
    "tag": "T",
    "name": "counting_closes_by_return",
@@ -1767,7 +1765,7 @@
    "check": {
     "href": "py/master.foundation.html#p00188",
     "script": "frc/ledgers/master/foundation.py",
-    "line": 297,
+    "line": 298,
     "verdict": "pass"
    },
    "declarations": [
@@ -1786,7 +1784,7 @@
   {
    "key": "p00008",
    "origin": "00",
-   "statement": "\\textbf{The Carrier C}: A timeless, frameless torsor of $\\Om$ relational states, with no numbers and no distinguished state or pair; its cardinality is its only absolute characteristic; reframings $x\\mapsto ax+b$ are automorphisms, so $0,1,-1$ are frame data; a Subject's frame coordinatises it as the prime field $\\F_\\Om$ --- the frame's field, never the Carrier (C1). Numbers: B1; arena: B22.",
+   "statement": "\\textbf{The Carrier C}: A timeless, frameless torsor of $\\Om$ relational states, with no numbers and no distinguished state or pair; its cardinality (A21) is its only absolute characteristic; reframings $x\\mapsto ax+b$ are automorphisms, so $0,1,-1$ are frame data; a Subject's frame coordinatises it as the prime field $\\F_\\Om$ --- the frame's field, never the Carrier (C1). Numbers: B1; arena: B22.",
    "origin_row": "00:A6",
    "tag": "D",
    "name": null,
@@ -1829,7 +1827,7 @@
   {
    "key": "p00010",
    "origin": "00",
-   "statement": "\\textbf{Realisation, not correspondence}: a sufficiently expressive, predictive, registration-complete structure \\emph{is} its subject, not an abstraction of it. By the incompleteness of observation (A4) no registration reaches an unregistered reality, so a distinction with no registered residue is no distinction. Namings are therefore constitutive: defended by the totality of registered consequences, killed by explicit falsifiers.",
+   "statement": "\\textbf{Realisation, not correspondence}: a sufficiently expressive, predictive, registration-complete structure \\emph{is} its subject, not an abstraction of it. No registration reaches an unregistered reality, so a distinction with no registered residue is no distinction. Namings are therefore constitutive: defended by the totality of registered consequences, killed by explicit falsifiers.",
    "origin_row": "00:A8",
    "tag": "D",
    "name": null,
@@ -1867,7 +1865,7 @@
    "check": {
     "href": "py/master.foundation.html#p00162",
     "script": "frc/ledgers/master/foundation.py",
-    "line": 338,
+    "line": 339,
     "verdict": "pass"
    },
    "declarations": [
@@ -1906,7 +1904,7 @@
    "check": {
     "href": "py/master.foundation.html#p00163",
     "script": "frc/ledgers/master/foundation.py",
-    "line": 359,
+    "line": 360,
     "verdict": "pass"
    },
    "declarations": [
@@ -1939,7 +1937,7 @@
    "check": {
     "href": "py/master.foundation.html#p00164",
     "script": "frc/ledgers/master/foundation.py",
-    "line": 384,
+    "line": 385,
     "verdict": "pass"
    },
    "declarations": [
@@ -2066,6 +2064,93 @@
     "00:A17",
     "24:B7"
    ]
+  },
+  {
+   "key": "p00222",
+   "origin": "00",
+   "statement": "\\textbf{The totality}: the Universe (A1) is everything that exists, its relational states with the relations among them. Nothing is outside it, and it has no host.",
+   "origin_row": "00:A18",
+   "tag": "D",
+   "name": null,
+   "tier": null,
+   "check": null,
+   "declarations": [],
+   "aliases": [],
+   "rows": [
+    "00:A18"
+   ]
+  },
+  {
+   "key": "p00223",
+   "origin": "00",
+   "statement": "\\textbf{The facts of the totality}: a fact is a first-order sentence in the relations of the totality (A18), true of it, whose quantifiers range over its states. A characteristic is a property shared by isomorphic structures, and a characteristic of the totality is registered when every structure with the same facts has it exactly when the totality has it.",
+   "origin_row": "00:A19",
+   "tag": "D",
+   "name": null,
+   "tier": null,
+   "check": null,
+   "declarations": [],
+   "aliases": [],
+   "rows": [
+    "00:A19"
+   ]
+  },
+  {
+   "key": "p00224",
+   "origin": "00",
+   "statement": "\\textbf{The criterion of identity}: every characteristic of the totality is registered (A19). A difference between the totality and a structure with the same facts is no difference of the totality: Leibniz's identity of indiscernibles applied to the whole.",
+   "origin_row": "00:A20",
+   "tag": "D",
+   "name": null,
+   "tier": null,
+   "check": null,
+   "declarations": [],
+   "aliases": [],
+   "rows": [
+    "00:A20"
+   ]
+  },
+  {
+   "key": "p00225",
+   "origin": "00",
+   "statement": "\\textbf{The size of the totality}: the cardinality of the totality (A18) is a characteristic of it.",
+   "origin_row": "00:A21",
+   "tag": "D",
+   "name": null,
+   "tier": null,
+   "check": null,
+   "declarations": [],
+   "aliases": [],
+   "rows": [
+    "00:A21"
+   ]
+  },
+  {
+   "key": "p00226",
+   "origin": "00",
+   "statement": "\\textbf{Effective determinacy}: whatever exists consists of states of the totality and relations among them (A18), so it is finite (A2). Its full theory, questions about its relations of every arity included, is consistent, complete and decided by one procedure uniform over finite structures (5:D15).",
+   "origin_row": "00:A22",
+   "tag": "T",
+   "name": "effective_determinacy",
+   "tier": 0,
+   "check": {
+    "href": "py/master.facts.html#p00226",
+    "script": "frc/ledgers/master/facts.py",
+    "line": 85,
+    "verdict": "pass"
+   },
+   "declarations": [
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Master",
+     "name": "FRC.Master.effective_determinacy"
+    }
+   ],
+   "aliases": [],
+   "rows": [
+    "00:A22"
+   ],
+   "realisations": []
   },
   {
    "key": "p00219",
@@ -3669,7 +3754,7 @@
    "check": {
     "href": "py/dimensions.html#p10057",
     "script": "dimensions.py",
-    "line": 870,
+    "line": 873,
     "verdict": "pass"
    },
    "declarations": [
@@ -3909,7 +3994,7 @@
   {
    "key": "p00199",
    "origin": "00",
-   "statement": "\\textbf{The chart count}: a homogeneous chart on the $\\Om$ registrations, flat to the horizon radius in $d$ dimensions, holds the $\\mathbb Z^{d}$ ball of that radius; for $d\\ge2$ the ball exceeds $\\Om$, for $d=1$ it fits. The one chart flat to the horizon radius is the drive's scale-time direction (E11); a three-chart of curvature radius $\\sqrt\\Om$ needs $\\Om^{3/2}$ cells (A2).",
+   "statement": "\\textbf{The chart count}: a homogeneous chart on the $\\Om$ registrations, flat to the horizon radius in $d$ dimensions, holds the $\\mathbb Z^{d}$ ball of that radius; for $d\\ge2$ the ball exceeds $\\Om$, for $d=1$ it fits. The one chart flat to the horizon radius is the drive's scale-time direction (E11); a three-chart of curvature radius $\\sqrt\\Om$ needs $\\Om^{3/2}$ cells (A2, A6).",
    "origin_row": "00:E12",
    "tag": "T",
    "name": "chart_count",
@@ -4868,7 +4953,7 @@
   {
    "key": "p00193",
    "origin": "00",
-   "statement": "\\textbf{The octant record depth and its outputs}: the record depth is bounded by the octant, $\\dS/2$ chronons $=13.79$ Gyr ($(\\pi/4)r_H/c$, chart), on the octant sector of B14. Zero-freedom: $\\Omega_\\Lambda=\\tanh^2(3\\pi/8)=0.684$ (chart; $0.19\\sigma$); on the stellar age $13.61\\pm0.34$ Gyr, $H_0=68.2\\pm1.7$ ($2.4\\sigma$ from the ladder); $w=-1$ rigid --- a confirmed drift falsifies $\\Lambda\\sim1/\\Om$. Falsifiers: octant-capped ages, the running floor $a_0(z)\\propto H(z)$ (Z7), the ladder bias.",
+   "statement": "\\textbf{The octant record depth and its outputs}: given the closure budget 14:Y1, the record depth is the octant of B14, $\\dS/2$ chronons $=13.79$ Gyr (chart). Through the imported flat age relation (Y12): $\\Omega_\\Lambda=\\tanh^2(3\\pi/8)=0.684$ (chart; $0.19\\sigma$); on the stellar age $H_0=68.2\\pm1.7$ ($2.4\\sigma$ from the ladder). Independently, $w=-1$ rigid, against DESI's $3.1\\sigma$ drift. Falsifiers: octant-capped ages, $a_0(z)\\propto H(z)$ (Z7), ladder bias, drifting $w$.",
    "origin_row": "00:X2",
    "tag": "T",
    "name": "octant_record_depth",
@@ -4947,6 +5032,21 @@
    "aliases": [],
    "rows": [
     "00:Y11"
+   ]
+  },
+  {
+   "key": "p00228",
+   "origin": "00",
+   "statement": "\\textbf{The native expansion history}: the substrate fixes the coefficient $a$ of the late-time chart $E(z)^{2}=a(1+z)^{3}+(1-a-\\Omega_\\Lambda)(1+z)^{2}+\\Omega_\\Lambda$, by derivation or as the baryonic fraction (P4). Tests: $a$, the octant's $\\Omega_\\Lambda$ on it, the acoustic-peak ratio, DESI's $(w_0,w_a)$ (import). Until then 32:P1, 14:C7, 14:C8, 14:P3, 14:X3, 16:P4 and X2 use the standard flat model; its $1-\\Omega_\\Lambda=0.316$ (chart) is not derived here.",
+   "origin_row": "00:Y12",
+   "tag": "O",
+   "name": null,
+   "tier": null,
+   "check": null,
+   "declarations": [],
+   "aliases": [],
+   "rows": [
+    "00:Y12"
    ]
   },
   {
@@ -8297,7 +8397,7 @@
   {
    "key": "p05004",
    "origin": "05",
-   "statement": "The corpus: the totality finite and complete, counting closes by return, a bounded observer a proper part and every reading a projection, G\\\"odel vacuous over the finite $\\Omega$, the $\\Omega$-hard demarcation; finite mathematics as ontologically primary (Lev, Zeilberger).",
+   "statement": "The corpus: the totality complete, counting closes by return, a bounded observer a proper part and every reading a projection, G\\\"odel vacuous over the finite $\\Omega$, the $\\Omega$-hard demarcation; finite mathematics as ontologically primary (Lev, Zeilberger).",
    "origin_row": "5:A4",
    "tag": "I",
    "name": null,
@@ -8350,7 +8450,7 @@
    "check": {
     "href": "py/reductio.html#p05007",
     "script": "p05_reductio.py",
-    "line": 158,
+    "line": 159,
     "verdict": "pass"
    },
    "declarations": [
@@ -8422,7 +8522,7 @@
    "check": {
     "href": "py/reductio.html#p05009",
     "script": "p05_reductio.py",
-    "line": 146,
+    "line": 147,
     "verdict": "pass"
    },
    "declarations": [
@@ -8474,7 +8574,7 @@
    "check": {
     "href": "py/reductio.html#p05010",
     "script": "p05_reductio.py",
-    "line": 179,
+    "line": 180,
     "verdict": "pass"
    },
    "declarations": [
@@ -8511,7 +8611,7 @@
    "check": {
     "href": "py/reductio.html#p05011",
     "script": "p05_reductio.py",
-    "line": 505,
+    "line": 506,
     "verdict": "pass"
    },
    "declarations": [],
@@ -8546,7 +8646,7 @@
    "check": {
     "href": "py/reductio.html#p05013",
     "script": "p05_reductio.py",
-    "line": 198,
+    "line": 199,
     "verdict": "pass"
    },
    "declarations": [
@@ -8599,7 +8699,7 @@
    "check": {
     "href": "py/reductio.html#p05014",
     "script": "p05_reductio.py",
-    "line": 198,
+    "line": 199,
     "verdict": "pass"
    },
    "declarations": [
@@ -8651,7 +8751,7 @@
    "check": {
     "href": "py/reductio.html#p05016",
     "script": "p05_reductio.py",
-    "line": 221,
+    "line": 222,
     "verdict": "pass"
    },
    "declarations": [
@@ -8675,7 +8775,7 @@
   {
    "key": "p05017",
    "origin": "05",
-   "statement": "The premises and baselines: AT (an absolute totality), IR (the internalised registry), AC$\\infty$ (unrestricted choice over uncountable families); Cns, Cmp, Meas (the exact measure axioms of each geometry), and Det --- a totality decides every well-posed question about itself, elements, subsets and relations, with its full second-order theory effectively presented; declared as an axiom.",
+   "statement": "The premises and baselines: AT (an absolute totality), IR (the internalised registry), AC$\\infty$ (unrestricted choice over uncountable families); Cns, Cmp, Meas (the exact measure axioms of each geometry), and Det --- a totality decides every well-posed question about itself, elements, subsets and relations, with its full second-order theory effectively presented.",
    "origin_row": "5:D1",
    "tag": "D",
    "name": null,
@@ -8698,7 +8798,7 @@
    "check": {
     "href": "py/reductio.html#p05018",
     "script": "p05_reductio.py",
-    "line": 251,
+    "line": 252,
     "verdict": "pass"
    },
    "declarations": [
@@ -8750,7 +8850,7 @@
    "check": {
     "href": "py/reductio.html#p05019",
     "script": "p05_reductio.py",
-    "line": 272,
+    "line": 273,
     "verdict": "pass"
    },
    "declarations": [
@@ -8787,7 +8887,7 @@
    "check": {
     "href": "py/reductio.html#p05020",
     "script": "p05_reductio.py",
-    "line": 296,
+    "line": 297,
     "verdict": "pass"
    },
    "declarations": [],
@@ -8807,7 +8907,7 @@
    "check": {
     "href": "py/reductio.html#p05021",
     "script": "p05_reductio.py",
-    "line": 146,
+    "line": 147,
     "verdict": "pass"
    },
    "declarations": [
@@ -8891,7 +8991,7 @@
   {
    "key": "p05023",
    "origin": "05",
-   "statement": "Forced exit: Det supplies Eff and Cmp, so $\\{$Cns, Det, IR$\\}$ is inconsistent and, Cns and Det being constitutive, the reductio is forced against IR --- no determinate totality internalises an unbounded registry; the four-clause bundle condenses to this triad. Conditional on Det.",
+   "statement": "Forced exit: Det supplies Eff and Cmp, so $\\{$Cns, Det, IR$\\}$ is inconsistent; Cns and Det hold of whatever exists (D15), so the reductio is forced against IR --- no determinate totality internalises an unbounded registry; the four-clause bundle condenses to this triad.",
    "origin_row": "5:D7",
    "tag": "I",
    "name": null,
@@ -8914,7 +9014,7 @@
    "check": {
     "href": "py/reductio.html#p05024",
     "script": "p05_reductio.py",
-    "line": 496,
+    "line": 497,
     "verdict": "pass"
    },
    "declarations": [
@@ -8948,7 +9048,7 @@
   {
    "key": "p05025",
    "origin": "05",
-   "statement": "Corollaries: no absolute totality is determinate (a universal set is infinite by the iterated singletons); Meas is decided content --- a Det totality decides every measure question, trivially on a finite one (counting measure). The totalising conjuncts of two normal forms follow from D8.",
+   "statement": "Corollaries: no absolute totality closed under singleton formation is determinate (a universal set is infinite by the iterated singletons); Meas is decided content --- a Det totality decides every measure question, trivially on a finite one (counting measure). The totalising conjuncts of two normal forms follow from D8.",
    "origin_row": "5:D9",
    "tag": "T",
    "name": "reductio_corollaries",
@@ -8956,7 +9056,7 @@
    "check": {
     "href": "py/reductio.html#p05025",
     "script": "p05_reductio.py",
-    "line": 309,
+    "line": 310,
     "verdict": "pass"
    },
    "declarations": [
@@ -9008,6 +9108,130 @@
    ]
   },
   {
+   "key": "p05042",
+   "origin": "05",
+   "statement": "The Universe and its facts: the Universe is everything that exists, with nothing outside it; a fact is a first-order sentence in its relations, true of it, its quantifiers ranging over what exists; a characteristic is a property shared by isomorphic structures, registered when every structure with the same facts has it exactly when the Universe does.",
+   "origin_row": "5:D11",
+   "tag": "D",
+   "name": null,
+   "tier": null,
+   "check": null,
+   "declarations": [],
+   "aliases": [],
+   "rows": [
+    "5:D11"
+   ]
+  },
+  {
+   "key": "p05043",
+   "origin": "05",
+   "statement": "The criterion of identity, the one declared principle of the derivation: every characteristic of the Universe is registered, its cardinality among them --- Leibniz's identity of indiscernibles applied to the whole.",
+   "origin_row": "5:D12",
+   "tag": "D",
+   "name": null,
+   "tier": null,
+   "check": null,
+   "declarations": [],
+   "aliases": [],
+   "rows": [
+    "5:D12"
+   ]
+  },
+  {
+   "key": "p05044",
+   "origin": "05",
+   "statement": "L\\\"owenheim--Skolem, in ZFC: an infinite structure in a signature $L$ has, for every cardinal $\\kappa\\ge\\max(\\aleph_0,|L|)$, a structure of cardinality $\\kappa$ that satisfies the same first-order sentences.",
+   "origin_row": "5:D13",
+   "tag": "I",
+   "name": null,
+   "tier": null,
+   "check": null,
+   "declarations": [],
+   "aliases": [],
+   "rows": [
+    "5:D13"
+   ]
+  },
+  {
+   "key": "p05045",
+   "origin": "05",
+   "statement": "The facts of a finite structure fix its cardinality: $\\alpha_n$, ``among any $n+1$ elements two are equal'', holds exactly when the structure has at most $n$ elements, so a structure with the same first-order sentences as a finite one has its cardinality.",
+   "origin_row": "5:D14",
+   "tag": "T",
+   "name": "card_fixed_by_facts",
+   "tier": 0,
+   "check": {
+    "href": "py/reductio.html#p05045",
+    "script": "p05_reductio.py",
+    "line": 556,
+    "verdict": "pass"
+   },
+   "declarations": [
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Facts",
+     "name": "FRC.Logic.card_fixed_by_facts"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Facts",
+     "name": "FRC.Logic.atMost_iff"
+    },
+    {
+     "lib": "FrcMathlib",
+     "module": "FrcMathlib/Reductio",
+     "name": "FRC.Reductio.card_registered_of_finite"
+    }
+   ],
+   "aliases": [],
+   "rows": [
+    "5:D14"
+   ],
+   "realisations": []
+  },
+  {
+   "key": "p05046",
+   "origin": "05",
+   "statement": "Determinacy from existence: the Universe has a cardinality and is no proper class (D12); were it infinite, the L\\\"owenheim--Skolem theorem would give a structure with its facts and a larger cardinality (D13), so it is finite; whatever exists, a part of it, has a finite domain and signature and satisfies Cns and Det by exhaustive evaluation (D8). The core proves D14 and the finite direction of D8; D13 is cited.",
+   "origin_row": "5:D15",
+   "tag": "T",
+   "name": "determinacy_from_existence",
+   "tier": 0,
+   "check": {
+    "href": "py/reductio.html#p05046",
+    "script": "p05_reductio.py",
+    "line": 577,
+    "verdict": "pass"
+   },
+   "declarations": [
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Facts",
+     "name": "FRC.Logic.card_fixed_by_facts"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/SecondOrder",
+     "name": "FRC.Logic.so_theory_decidable"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/SecondOrder",
+     "name": "FRC.Logic.so_theory_consistent"
+    },
+    {
+     "lib": "FrcMathlib",
+     "module": "FrcMathlib/Reductio",
+     "name": "FRC.Reductio.card_registered_iff_finite"
+    }
+   ],
+   "aliases": [],
+   "rows": [
+    "5:D15"
+   ],
+   "realisations": []
+  },
+  {
    "key": "p05027",
    "origin": "05",
    "statement": "Global choice on a finite universe: with a canonical order, $\\operatorname{ch}(A)=\\min A$ is a uniform pointwise choice rule; over a fixed finite base AC is a definable theorem; finite products are nonempty without it.",
@@ -9018,7 +9242,7 @@
    "check": {
     "href": "py/reductio.html#p05027",
     "script": "p05_reductio.py",
-    "line": 336,
+    "line": 337,
     "verdict": "pass"
    },
    "declarations": [
@@ -9055,7 +9279,7 @@
    "check": {
     "href": "py/reductio.html#p05028",
     "script": "p05_reductio.py",
-    "line": 346,
+    "line": 347,
     "verdict": "pass"
    },
    "declarations": [
@@ -9087,7 +9311,7 @@
    "check": {
     "href": "py/reductio.html#p05029",
     "script": "p05_reductio.py",
-    "line": 378,
+    "line": 379,
     "verdict": "pass"
    },
    "declarations": [
@@ -9124,7 +9348,7 @@
    "check": {
     "href": "py/reductio.html#p05030",
     "script": "p05_reductio.py",
-    "line": 403,
+    "line": 404,
     "verdict": "pass"
    },
    "declarations": [
@@ -9156,7 +9380,7 @@
    "check": {
     "href": "py/reductio.html#p05031",
     "script": "p05_reductio.py",
-    "line": 429,
+    "line": 430,
     "verdict": "pass"
    },
    "declarations": [
@@ -9188,7 +9412,7 @@
    "check": {
     "href": "py/reductio.html#p05032",
     "script": "p05_reductio.py",
-    "line": 463,
+    "line": 464,
     "verdict": "pass"
    },
    "declarations": [
@@ -9240,7 +9464,7 @@
    "check": {
     "href": "py/reductio.html#p05034",
     "script": "p05_reductio.py",
-    "line": 296,
+    "line": 297,
     "verdict": "pass"
    },
    "declarations": [
@@ -11732,6 +11956,43 @@
    "realisations": []
   },
   {
+   "key": "p07063",
+   "origin": "07",
+   "statement": "The time--space planes: the plane spanned by the time vector $\\eta J$ and a direction $s$ of space with $\\det s=d\\neq0$ has the form $\\gen t^{2}+du^{2}$. For $d$ a nonsquare it is hyperbolic: its two null lines are the causal rays of the axis $s$, and its rotation group is the split torus $C_{\\p-1}$, the split boost. For $d$ a square it is anisotropic, with rotation group the non-split torus $C_{\\p+1}$, the non-split boost. The elements of the finite Lorentz group that fix the plane's orthogonal complement pointwise form the subgroup of index two of each.",
+   "origin_row": "7:C11",
+   "tag": "T",
+   "name": "time_space_planes",
+   "tier": 0,
+   "check": {
+    "href": "py/spacetime.html#p07063",
+    "script": "p07_spacetime.py",
+    "line": 522,
+    "verdict": "pass"
+   },
+   "declarations": [
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Causal",
+     "name": "FRC.Causal.time_space_count"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Causal",
+     "name": "FRC.Causal.time_space_split"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/Causal",
+     "name": "FRC.Causal.time_space_aniso"
+    }
+   ],
+   "aliases": [],
+   "rows": [
+    "7:C11"
+   ],
+   "realisations": []
+  },
+  {
    "key": "p07011",
    "origin": "07",
    "statement": "The stabiliser of the time vector $\\eta J$ in $\\mathrm{SL}_2(K)$ is exactly the spin cover $\\mathrm{SL}_2(\\Fp)$, which acts on $\\mathrm{Sym}^{2}(V)$ through $\\mathrm{PSL}_2(\\Fp)$, of index two in $G$; the moves of odd drive parity lie outside it.",
@@ -11742,7 +12003,7 @@
    "check": {
     "href": "py/spacetime.html#p07011",
     "script": "p07_spacetime.py",
-    "line": 495,
+    "line": 532,
     "verdict": "pass"
    },
    "declarations": [
@@ -11779,7 +12040,7 @@
    "check": {
     "href": "py/spacetime.html#p07013",
     "script": "p07_spacetime.py",
-    "line": 503,
+    "line": 540,
     "verdict": "pass"
    },
    "declarations": [
@@ -11821,7 +12082,7 @@
    "check": {
     "href": "py/spacetime.html#p07014",
     "script": "p07_spacetime.py",
-    "line": 510,
+    "line": 547,
     "verdict": "pass"
    },
    "declarations": [
@@ -11853,7 +12114,7 @@
    "check": {
     "href": "py/spacetime.html#p07015",
     "script": "p07_spacetime.py",
-    "line": 517,
+    "line": 554,
     "verdict": "pass"
    },
    "declarations": [
@@ -11880,7 +12141,7 @@
    "check": {
     "href": "py/spacetime.html#p07033",
     "script": "p07_spacetime.py",
-    "line": 528,
+    "line": 565,
     "verdict": "pass"
    },
    "declarations": [
@@ -11937,7 +12198,7 @@
    "check": {
     "href": "py/spacetime.html#p07044",
     "script": "p07_spacetime.py",
-    "line": 538,
+    "line": 575,
     "verdict": "pass"
    },
    "declarations": [
@@ -11964,7 +12225,7 @@
    "check": {
     "href": "py/spacetime.html#p07046",
     "script": "p07_spacetime.py",
-    "line": 546,
+    "line": 583,
     "verdict": "pass"
    },
    "declarations": [
@@ -12006,7 +12267,7 @@
    "check": {
     "href": "py/spacetime.html#p07047",
     "script": "p07_spacetime.py",
-    "line": 562,
+    "line": 599,
     "verdict": "pass"
    },
    "declarations": [
@@ -12063,7 +12324,7 @@
    "check": {
     "href": "py/spacetime.html#p07052",
     "script": "p07_spacetime.py",
-    "line": 583,
+    "line": 620,
     "verdict": "pass"
    },
    "declarations": [
@@ -12119,7 +12380,7 @@
    "check": {
     "href": "py/spacetime.html#p07026",
     "script": "p07_spacetime.py",
-    "line": 602,
+    "line": 639,
     "verdict": "pass"
    },
    "declarations": [
@@ -12151,7 +12412,7 @@
    "check": {
     "href": "py/spacetime.html#p07054",
     "script": "p07_spacetime.py",
-    "line": 618,
+    "line": 655,
     "verdict": "pass"
    },
    "declarations": [
@@ -12321,7 +12582,7 @@
    "check": {
     "href": "py/spacetime.html#p07048",
     "script": "p07_spacetime.py",
-    "line": 546,
+    "line": 583,
     "verdict": "pass"
    },
    "declarations": [
@@ -15571,7 +15832,7 @@
    "check": {
     "href": "py/dimensions.html#p10019",
     "script": "dimensions.py",
-    "line": 815,
+    "line": 818,
     "verdict": "pass"
    },
    "declarations": [
@@ -15866,7 +16127,7 @@
    "check": {
     "href": "py/dimensions.html#p10028",
     "script": "dimensions.py",
-    "line": 756,
+    "line": 759,
     "verdict": "pass"
    },
    "declarations": [
@@ -16116,7 +16377,7 @@
    "check": {
     "href": "py/dimensions.html#p10047",
     "script": "dimensions.py",
-    "line": 711,
+    "line": 714,
     "verdict": "pass"
    },
    "declarations": [
@@ -16299,7 +16560,7 @@
    "check": {
     "href": "py/dimensions.html#p10046",
     "script": "dimensions.py",
-    "line": 702,
+    "line": 705,
     "verdict": "pass"
    },
    "declarations": [
@@ -16563,7 +16824,7 @@
    "check": {
     "href": "py/dimensions.html#p10051",
     "script": "dimensions.py",
-    "line": 711,
+    "line": 714,
     "verdict": "pass"
    },
    "declarations": [
@@ -16725,7 +16986,7 @@
    "check": {
     "href": "py/epi.html#p13009",
     "script": "epi.py",
-    "line": 1349,
+    "line": 1354,
     "verdict": "pass"
    },
    "declarations": [
@@ -16757,7 +17018,7 @@
    "check": {
     "href": "py/epi.html#p13010",
     "script": "epi.py",
-    "line": 1291,
+    "line": 1296,
     "verdict": "pass"
    },
    "declarations": [
@@ -16856,7 +17117,7 @@
    "check": {
     "href": "py/epi.html#p13014",
     "script": "epi.py",
-    "line": 1327,
+    "line": 1332,
     "verdict": "pass"
    },
    "declarations": [
@@ -17155,7 +17416,7 @@
    "check": {
     "href": "py/epi.html#p13024",
     "script": "epi.py",
-    "line": 802,
+    "line": 807,
     "verdict": "pass"
    },
    "declarations": [
@@ -17478,7 +17739,7 @@
    "check": {
     "href": "py/epi.html#p13033",
     "script": "epi.py",
-    "line": 1291,
+    "line": 1296,
     "verdict": "pass"
    },
    "declarations": [
@@ -17542,7 +17803,7 @@
    "check": {
     "href": "py/epi.html#p13034",
     "script": "epi.py",
-    "line": 846,
+    "line": 851,
     "verdict": "pass"
    },
    "declarations": [
@@ -17574,7 +17835,7 @@
    "check": {
     "href": "py/epi.html#p13035",
     "script": "epi.py",
-    "line": 846,
+    "line": 851,
     "verdict": "pass"
    },
    "declarations": [
@@ -17601,7 +17862,7 @@
    "check": {
     "href": "py/epi.html#p13036",
     "script": "epi.py",
-    "line": 1078,
+    "line": 1083,
     "verdict": "pass"
    },
    "declarations": [
@@ -17628,7 +17889,7 @@
    "check": {
     "href": "py/epi.html#p13037",
     "script": "epi.py",
-    "line": 884,
+    "line": 889,
     "verdict": "pass"
    },
    "declarations": [
@@ -17655,7 +17916,7 @@
    "check": {
     "href": "py/epi.html#p13038",
     "script": "epi.py",
-    "line": 952,
+    "line": 957,
     "verdict": "pass"
    },
    "declarations": [
@@ -17692,7 +17953,7 @@
    "check": {
     "href": "py/epi.html#p13039",
     "script": "epi.py",
-    "line": 981,
+    "line": 986,
     "verdict": "pass"
    },
    "declarations": [
@@ -17724,7 +17985,7 @@
    "check": {
     "href": "py/epi.html#p13040",
     "script": "epi.py",
-    "line": 1120,
+    "line": 1125,
     "verdict": "pass"
    },
    "declarations": [
@@ -17778,7 +18039,7 @@
    "check": {
     "href": "py/epi.html#p13042",
     "script": "epi.py",
-    "line": 1307,
+    "line": 1312,
     "verdict": "pass"
    },
    "declarations": [
@@ -17810,7 +18071,7 @@
    "check": {
     "href": "py/epi.html#p13067",
     "script": "epi.py",
-    "line": 913,
+    "line": 918,
     "verdict": "pass"
    },
    "declarations": [
@@ -17867,7 +18128,7 @@
    "check": {
     "href": "py/epi.html#p13044",
     "script": "epi.py",
-    "line": 1283,
+    "line": 1288,
     "verdict": "pass"
    },
    "declarations": [
@@ -18114,7 +18375,7 @@
    "check": {
     "href": "py/epi.html#p13050",
     "script": "epi.py",
-    "line": 1425,
+    "line": 1430,
     "verdict": "pass"
    },
    "declarations": [
@@ -18176,7 +18437,7 @@
    "check": {
     "href": "py/epi.html#p13051",
     "script": "epi.py",
-    "line": 1283,
+    "line": 1288,
     "verdict": "pass"
    },
    "declarations": [
@@ -18203,7 +18464,7 @@
    "check": {
     "href": "py/epi.html#p13068",
     "script": "epi.py",
-    "line": 1612,
+    "line": 1617,
     "verdict": "pass"
    },
    "declarations": [
@@ -18230,7 +18491,7 @@
    "check": {
     "href": "py/epi.html#p13052",
     "script": "epi.py",
-    "line": 1283,
+    "line": 1288,
     "verdict": "pass"
    },
    "declarations": [
@@ -18257,7 +18518,7 @@
    "check": {
     "href": "py/epi.html#p13053",
     "script": "epi.py",
-    "line": 1384,
+    "line": 1389,
     "verdict": "pass"
    },
    "declarations": [
@@ -18289,7 +18550,7 @@
    "check": {
     "href": "py/epi.html#p13054",
     "script": "epi.py",
-    "line": 1384,
+    "line": 1389,
     "verdict": "pass"
    },
    "declarations": [
@@ -18331,7 +18592,7 @@
    "check": {
     "href": "py/epi.html#p13056",
     "script": "epi.py",
-    "line": 1384,
+    "line": 1389,
     "verdict": "pass"
    },
    "declarations": [
@@ -18358,7 +18619,7 @@
    "check": {
     "href": "py/epi.html#p13057",
     "script": "epi.py",
-    "line": 1498,
+    "line": 1503,
     "verdict": "pass"
    },
    "declarations": [
@@ -18400,7 +18661,7 @@
    "check": {
     "href": "py/epi.html#p13061",
     "script": "epi.py",
-    "line": 1712,
+    "line": 1717,
     "verdict": "pass"
    },
    "declarations": [],
@@ -18420,7 +18681,7 @@
    "check": {
     "href": "py/epi.html#p13063",
     "script": "epi.py",
-    "line": 1757,
+    "line": 1762,
     "verdict": "pass"
    },
    "declarations": [],
@@ -18574,7 +18835,7 @@
   {
    "key": "p14008",
    "origin": "14",
-   "statement": "Observational data and the rival chart's identities \\lcdm, confrontation only: the Planck fit, the distance ladder, the RAR knee and its intermediate-redshift evolution, stellar ages (superseding release), the entropy budget.",
+   "statement": "Observational data and the rival chart's identities \\lcdm, confrontation only, except the flat age relation of the standard model, which C7, C8, X3 and P3 consume: the Planck fit, the distance ladder, the RAR knee and its intermediate-redshift evolution, stellar ages (superseding release), the entropy budget.",
    "origin_row": "14:A8",
    "tag": "I",
    "name": null,
@@ -19132,7 +19393,7 @@
   {
    "key": "p14024",
    "origin": "14",
-   "statement": "The dark-energy output: $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.6837$ \\lcdm{} against the fitted $0.685\\pm0.007$, a $0.19\\sigma$ landing --- a zero-freedom derivation, not an independent measurement (two-register separation, \\S\\ref{sec:audit}).",
+   "statement": "The dark-energy output: given the closure budget Y1, through C5, the flat age relation of the standard model (A8) gives $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.6837$ \\lcdm{}, against the fitted $0.685\\pm0.007$, a $0.19\\sigma$ landing --- a derivation with no fitted parameter, conditional on Y1 and on that relation, not an independent measurement (two-register separation, \\S\\ref{sec:audit}).",
    "origin_row": "14:C7",
    "tag": "T",
    "name": "dark_energy_output",
@@ -19325,7 +19586,7 @@
   {
    "key": "p14038",
    "origin": "14",
-   "statement": "The age--rate locus $t_{\\mathrm{age}}H_0=(\\pi/4)/\\tanh(3\\pi/8)=0.950$, exact for the realisation set. Read on the fit-independent stellar age ($13.61\\pm0.34$ Gyr): $H_0=68.2\\pm1.7$ km/s/Mpc \\apx, $0.5\\sigma$ from Planck, $0.65\\sigma$ from TRGB, $2.4\\sigma$ from the Cepheid ladder --- the framework favours the CMB/TRGB value at that significance, and forbids the $\\Omega_\\Lambda\\approx0.76$ by which the rival chart would accommodate the ladder value at the same age. Read on the channel-1 $\\Lambda$ it returns the channel-1 $H_0$ (to $0.1\\%$): a consistency, not a prediction (C8). Falsifier: a confirmed ladder $H_0$ with the stellar age standing ($t_\\star H_0\\ge1.0$ against $0.950$).",
+   "statement": "The age--rate locus $t_{\\mathrm{age}}H_0=(\\pi/4)/\\tanh(3\\pi/8)=0.950$, exact for the realisation set and the flat age relation (A8). Read on the fit-independent stellar age ($13.61\\pm0.34$ Gyr): $H_0=68.2\\pm1.7$ km/s/Mpc \\apx, $0.5\\sigma$ from Planck, $0.65\\sigma$ from TRGB, $2.4\\sigma$ from the Cepheid ladder --- the framework favours the CMB/TRGB value at that significance, and forbids the $\\Omega_\\Lambda\\approx0.76$ by which the rival chart would accommodate the ladder value at the same age. Read on the channel-1 $\\Lambda$ it returns the channel-1 $H_0$ (to $0.1\\%$): a consistency, not a prediction (C8). Falsifier: a confirmed ladder $H_0$ with the stellar age standing ($t_\\star H_0\\ge1.0$ against $0.950$).",
    "origin_row": "14:P3",
    "tag": "T",
    "name": "age_rate_locus_value",
@@ -19438,7 +19699,7 @@
   {
    "key": "p14030",
    "origin": "14",
-   "statement": "\\textbf{The age coincidence} $t_0H_\\Lambda\\approx\\pi/4$ becomes the octant: $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.6837$ \\lcdm{} is an output of the realisation set, landing at $0.19\\sigma$ on the fitted $0.685\\pm0.007$ --- never an independent measurement of $\\dS$ (same-channel, X6), a zero-freedom derivation in full standing; the $(\\Lambda,H_0)$ entailment at the channel-1 $\\Lambda$ is this same landing read on $H_0$, not a further prediction.",
+   "statement": "\\textbf{The age coincidence} $t_0H_\\Lambda\\approx\\pi/4$ becomes the octant: $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.6837$ \\lcdm{} is an output of the realisation set, landing at $0.19\\sigma$ on the fitted $0.685\\pm0.007$ --- never an independent measurement of $\\dS$ (same-channel, X6), a derivation with no fitted parameter, conditional on Y1 and on the flat age relation of the standard model (A8); the $(\\Lambda,H_0)$ entailment at the channel-1 $\\Lambda$ is this same landing read on $H_0$, not a further prediction.",
    "origin_row": "14:X3",
    "tag": "T",
    "name": "age_coincidence_becomes_octant",
@@ -19667,6 +19928,84 @@
    "aliases": [],
    "rows": [
     "20:A1"
+   ]
+  },
+  {
+   "key": "p29072",
+   "origin": "29",
+   "statement": "Finitude: a consistent universe of formations is effectively determinate (E3) exactly when it is finite, and the stock of formations is therefore finite. The core proves the finite direction (E4) and the successor structure of the license (D5). The classical theorem on second-order truth is cited (A1), and the two hypotheses hold of whatever exists (A2).",
+   "origin_row": "29:D6",
+   "tag": "T",
+   "name": "finitude",
+   "tier": 0,
+   "check": {
+    "href": "py/finitism.html#p29072",
+    "script": "p29_finitism.py",
+    "line": 1007,
+    "verdict": "pass"
+   },
+   "declarations": [
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/SecondOrder",
+     "name": "FRC.Logic.so_theory_decidable"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/SecondOrder",
+     "name": "FRC.Logic.so_theory_complete"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/History",
+     "name": "FRC.Formation.license_distinct"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/History",
+     "name": "FRC.Formation.license_peano"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/SecondOrder",
+     "name": "FRC.Logic.so_theory_decidable"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/SecondOrder",
+     "name": "FRC.Logic.so_theory_complete"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/History",
+     "name": "FRC.Formation.license_distinct"
+    },
+    {
+     "lib": "FrcCore",
+     "module": "FrcCore/Theme/History",
+     "name": "FRC.Formation.license_peano"
+    }
+   ],
+   "aliases": [],
+   "rows": [
+    "20:A2",
+    "29:D6"
+   ],
+   "realisations": []
+  },
+  {
+   "key": "p20131",
+   "origin": "20",
+   "statement": "Completeness: the totality is complete, that is, whatever exists is registered within it, and it has no outside and no host.",
+   "origin_row": "20:A3",
+   "tag": "I",
+   "name": "completeness_of_totality",
+   "tier": null,
+   "check": null,
+   "declarations": [],
+   "aliases": [],
+   "rows": [
+    "20:A3"
    ]
   },
   {
@@ -19974,7 +20313,7 @@
    "check": {
     "href": "py/rh.html#p20113",
     "script": "rh.py",
-    "line": 1796,
+    "line": 1845,
     "verdict": "pass"
    },
    "declarations": [
@@ -20006,7 +20345,7 @@
    "check": {
     "href": "py/rh.html#p20114",
     "script": "rh.py",
-    "line": 1800,
+    "line": 1849,
     "verdict": "pass"
    },
    "declarations": [
@@ -20038,7 +20377,7 @@
    "check": {
     "href": "py/rh.html#p20116",
     "script": "rh.py",
-    "line": 1804,
+    "line": 1853,
     "verdict": "pass"
    },
    "declarations": [],
@@ -20058,7 +20397,7 @@
    "check": {
     "href": "py/rh.html#p20117",
     "script": "rh.py",
-    "line": 1808,
+    "line": 1857,
     "verdict": "pass"
    },
    "declarations": [
@@ -20090,7 +20429,7 @@
    "check": {
     "href": "py/rh.html#p20118",
     "script": "rh.py",
-    "line": 1813,
+    "line": 1862,
     "verdict": "pass"
    },
    "declarations": [
@@ -20127,7 +20466,7 @@
    "check": {
     "href": "py/rh.html#p20119",
     "script": "rh.py",
-    "line": 1817,
+    "line": 1866,
     "verdict": "pass"
    },
    "declarations": [
@@ -20283,7 +20622,7 @@
    "check": {
     "href": "py/rh.html#p20094",
     "script": "rh.py",
-    "line": 1740,
+    "line": 1789,
     "verdict": "pass"
    },
    "declarations": [
@@ -20417,7 +20756,7 @@
    "check": {
     "href": "py/rh.html#p20097",
     "script": "rh.py",
-    "line": 1949,
+    "line": 1998,
     "verdict": "pass"
    },
    "declarations": [
@@ -20459,7 +20798,7 @@
    "check": {
     "href": "py/rh.html#p20098",
     "script": "rh.py",
-    "line": 1953,
+    "line": 2002,
     "verdict": "pass"
    },
    "declarations": [
@@ -20521,7 +20860,7 @@
    "check": {
     "href": "py/rh.html#p20100",
     "script": "rh.py",
-    "line": 1956,
+    "line": 2005,
     "verdict": "pass"
    },
    "declarations": [
@@ -20568,7 +20907,7 @@
    "check": {
     "href": "py/rh.html#p20101",
     "script": "rh.py",
-    "line": 1959,
+    "line": 2008,
     "verdict": "pass"
    },
    "declarations": [
@@ -20615,7 +20954,7 @@
    "check": {
     "href": "py/rh.html#p20102",
     "script": "rh.py",
-    "line": 1962,
+    "line": 2011,
     "verdict": "pass"
    },
    "declarations": [
@@ -20682,7 +21021,7 @@
    "check": {
     "href": "py/rh.html#p20104",
     "script": "rh.py",
-    "line": 1965,
+    "line": 2014,
     "verdict": "pass"
    },
    "declarations": [
@@ -20714,7 +21053,7 @@
    "check": {
     "href": "py/rh.html#p20105",
     "script": "rh.py",
-    "line": 1968,
+    "line": 2017,
     "verdict": "pass"
    },
    "declarations": [
@@ -20771,7 +21110,7 @@
    "check": {
     "href": "py/rh.html#p20107",
     "script": "rh.py",
-    "line": 1971,
+    "line": 2020,
     "verdict": "pass"
    },
    "declarations": [
@@ -20828,7 +21167,7 @@
    "check": {
     "href": "py/rh.html#p20111",
     "script": "rh.py",
-    "line": 1974,
+    "line": 2023,
     "verdict": "pass"
    },
    "declarations": [
@@ -20905,7 +21244,7 @@
    "check": {
     "href": "py/rh.html#p20115",
     "script": "rh.py",
-    "line": 1978,
+    "line": 2027,
     "verdict": "pass"
    },
    "declarations": [
@@ -20957,7 +21296,7 @@
    "check": {
     "href": "py/rh.html#p20120",
     "script": "rh.py",
-    "line": 1981,
+    "line": 2030,
     "verdict": "pass"
    },
    "declarations": [
@@ -21024,7 +21363,7 @@
    "check": {
     "href": "py/rh.html#p20122",
     "script": "rh.py",
-    "line": 1984,
+    "line": 2033,
     "verdict": "pass"
    },
    "declarations": [
@@ -21151,7 +21490,7 @@
    "check": {
     "href": "py/rh.html#p20123",
     "script": "rh.py",
-    "line": 1990,
+    "line": 2039,
     "verdict": "pass"
    },
    "declarations": [
@@ -21213,7 +21552,7 @@
    "check": {
     "href": "py/rh.html#p20125",
     "script": "rh.py",
-    "line": 1995,
+    "line": 2044,
     "verdict": "pass"
    },
    "declarations": [
@@ -21250,7 +21589,7 @@
    "check": {
     "href": "py/rh.html#p20126",
     "script": "rh.py",
-    "line": 1998,
+    "line": 2047,
     "verdict": "pass"
    },
    "declarations": [
@@ -21312,7 +21651,7 @@
    "check": {
     "href": "py/rh.html#p20127",
     "script": "rh.py",
-    "line": 2002,
+    "line": 2051,
     "verdict": "pass"
    },
    "declarations": [
@@ -21364,7 +21703,7 @@
    "check": {
     "href": "py/rh.html#p20128",
     "script": "rh.py",
-    "line": 2005,
+    "line": 2054,
     "verdict": "pass"
    },
    "declarations": [
@@ -21516,7 +21855,7 @@
    "check": {
     "href": "py/rh.html#p20130",
     "script": "rh.py",
-    "line": 2008,
+    "line": 2057,
     "verdict": "pass"
    },
    "declarations": [
@@ -21633,7 +21972,7 @@
    "check": {
     "href": "py/rh.html#p20108",
     "script": "rh.py",
-    "line": 2025,
+    "line": 2074,
     "verdict": "pass"
    },
    "declarations": [
@@ -21665,7 +22004,7 @@
    "check": {
     "href": "py/rh.html#p20109",
     "script": "rh.py",
-    "line": 2028,
+    "line": 2077,
     "verdict": "pass"
    },
    "declarations": [
@@ -21707,7 +22046,7 @@
    "check": {
     "href": "py/rh.html#p20110",
     "script": "rh.py",
-    "line": 2031,
+    "line": 2080,
     "verdict": "pass"
    },
    "declarations": [
@@ -23957,6 +24296,21 @@
    ]
   },
   {
+   "key": "p22077",
+   "origin": "22",
+   "statement": "Cirel'son's theorem: two pairs of $\\pm1$-valued involutions on a Hilbert space give a CHSH value of at most $2\\sqrt2$ [chart]. The construction meets it through the comparison embedding of its tally ring in $\\Cplx$ [chart].",
+   "origin_row": "22:A11",
+   "tag": "I",
+   "name": null,
+   "tier": null,
+   "check": null,
+   "declarations": [],
+   "aliases": [],
+   "rows": [
+    "22:A11"
+   ]
+  },
+  {
    "key": "p22009",
    "origin": "22",
    "statement": "The wave function is phase: a pure state is a winding (character) of the Object cycle, and the chart point and the wave share one finite arithmetic domain (the master's D4, 00:D4). Falsifier: a confirmed third-order interference $I_3\\neq0$; its prediction row is P2.",
@@ -24535,17 +24889,17 @@
    "realisations": []
   },
   {
-   "key": "p22030",
+   "key": "p22074",
    "origin": "22",
-   "statement": "The granularity ceiling: the representable coherent-splitting depth is the largest $k$ at which $d$ times the minimal tally norm of Proposition~\\ref{prop:granularity} stays below $\\Omega$, and resolution finer than $1/\\Omega$ lies outside the derived Born regime.",
+   "statement": "The granularity ceiling: the representable coherent-splitting depth is the largest $k$ at which $d$ times the minimal tally norm of Proposition~\\ref{prop:granularity} stays below the tally window $\\Omega$; an embedded Subject of the physical Carrier registers probabilities with heights below the decidability horizon $\\Omega^{1/4}$, so single-shot resolution finer than $\\Omega^{-1/4}$ lies outside what it registers.",
    "origin_row": "22:C14",
    "tag": "T",
    "name": "granularity_ceiling",
    "tier": 0,
    "check": {
-    "href": "py/quantum.html#p22030",
+    "href": "py/quantum.html#p22074",
     "script": "p22_quantum.py",
-    "line": 1071,
+    "line": 1072,
     "verdict": "pass"
    },
    "declarations": [
@@ -25565,17 +25919,17 @@
    "realisations": []
   },
   {
-   "key": "p22056",
+   "key": "p22075",
    "origin": "22",
-   "statement": "Quantum computation succeeds as standard quantum mechanics prescribes at every accessible depth; the first deviation, if any, is quantised at the unit-core ceiling $k^*=408$ ($204$ for $\\sqrt\\Omega$), not gradual.",
+   "statement": "Quantum computation succeeds as standard quantum mechanics prescribes at every accessible depth; the first deviation, if any, is quantised at the unit-core ceiling $k^*=408$, not gradual.",
    "origin_row": "22:P5",
    "tag": "T",
    "name": "quantum_computation_standard",
    "tier": 0,
    "check": {
-    "href": "py/quantum.html#p22056",
+    "href": "py/quantum.html#p22075",
     "script": "p22_quantum.py",
-    "line": 1089,
+    "line": 1083,
     "verdict": "pass"
    },
    "declarations": [
@@ -25960,9 +26314,9 @@
    "realisations": []
   },
   {
-   "key": "p22060",
+   "key": "p22076",
    "origin": "22",
-   "statement": "The coherence horizon: the Born rule is exact within $\\sqrt\\Omega$ and a frame artefact beyond it, the same boundary as the locality horizon of the gravitational sector.",
+   "statement": "The decidability horizon: an embedded Subject of the physical Carrier registers probabilities with heights below $\\Omega^{1/4}$, under the locality horizon $\\sqrt\\Omega$ of the gravitational sector; the Born weight is the unique lift of its shadow within the tally window and a frame artefact beyond it.",
    "origin_row": "22:Z1",
    "tag": "Ω",
    "name": null,
@@ -25977,7 +26331,7 @@
   {
    "key": "p22061",
    "origin": "22",
-   "statement": "The anchor's exposure: the Born window and the interference wrap are read at the committed scale, so a Born anomaly or a quantised wrap at a scale the anchor excludes falsifies the commitment; every laboratory floor of Table~\\ref{tab:omega} lies far below the anchor.",
+   "statement": "The anchor's exposure: the tally window of the Born weight and the interference wrap are read at the committed scale, so a Born anomaly or a quantised wrap at a scale the anchor excludes falsifies the commitment; every laboratory floor of Table~\\ref{tab:omega} lies far below the anchor.",
    "origin_row": "22:Z2",
    "tag": "Ω",
    "name": "anchors_exposure",
@@ -35008,48 +35362,6 @@
    "realisations": []
   },
   {
-   "key": "p29072",
-   "origin": "29",
-   "statement": "Finitude: a consistent universe of formations is effectively determinate (E3) exactly when it is finite, and the stock of formations is therefore finite. The core proves the finite direction (E4) and the successor structure of the license (D5). The classical theorem on second-order truth is cited (A1), and the two hypotheses hold of whatever exists (A2).",
-   "origin_row": "29:D6",
-   "tag": "T",
-   "name": "finitude",
-   "tier": 0,
-   "check": {
-    "href": "py/finitism.html#p29072",
-    "script": "p29_finitism.py",
-    "line": 1007,
-    "verdict": "pass"
-   },
-   "declarations": [
-    {
-     "lib": "FrcCore",
-     "module": "FrcCore/Theme/SecondOrder",
-     "name": "FRC.Logic.so_theory_decidable"
-    },
-    {
-     "lib": "FrcCore",
-     "module": "FrcCore/Theme/SecondOrder",
-     "name": "FRC.Logic.so_theory_complete"
-    },
-    {
-     "lib": "FrcCore",
-     "module": "FrcCore/Theme/History",
-     "name": "FRC.Formation.license_distinct"
-    },
-    {
-     "lib": "FrcCore",
-     "module": "FrcCore/Theme/History",
-     "name": "FRC.Formation.license_peano"
-    }
-   ],
-   "aliases": [],
-   "rows": [
-    "29:D6"
-   ],
-   "realisations": []
-  },
-  {
    "key": "p29073",
    "origin": "29",
    "statement": "The grounds of the license: if the potentialist assertion is true, its consistent ground is not effectively determinate. A completed totality of stages or range of possibilities falls under the classical direction of D6. A primitive modal ground serves as such a range, and it decides the questions about the range with no effective presentation or leaves one undecided. Rests on B7, D5, D6, A1.",
@@ -35908,7 +36220,7 @@
   {
    "key": "p32038",
    "origin": "32",
-   "statement": "The redshift law $\\az(z)=cH(z)/2\\pi$: the transition and the Tully--Fisher zero-point follow the expansion rate, $v_{\\mathrm{flat}}\\propto E(z)^{1/4}$ [chart]. Falsifier: a transition at redshift away from $cH(z)/2\\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34\\%$ above the floor; a baryonic Tully--Fisher zero point does not evolve; decompositions at redshift $2$ imply the local scale: three tensions.",
+   "statement": "The redshift law $\\az(z)=cH(z)/2\\pi$: the transition and the Tully--Fisher zero-point follow the expansion rate, $v_{\\mathrm{flat}}\\propto E(z)^{1/4}$ [chart]. Falsifier: a transition at redshift away from $cH(z)/2\\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34\\%$ above the floor ($11$--$12\\sigma$ statistical, $5.1\\sigma$ statistical at $z\\simeq1$); a baryonic Tully--Fisher zero point does not evolve ($2.0$--$4.2\\sigma$); decompositions at redshift $2$ imply the local scale: three tensions.",
    "origin_row": "32:P1",
    "tag": "T",
    "name": "redshift_law",
@@ -35916,7 +36228,7 @@
    "check": {
     "href": "py/dark.html#p32038",
     "script": "p32_dark.py",
-    "line": 810,
+    "line": 811,
     "verdict": "pass"
    },
    "declarations": [
@@ -35985,7 +36297,7 @@
    "check": {
     "href": "py/dark.html#p32040",
     "script": "p32_dark.py",
-    "line": 869,
+    "line": 871,
     "verdict": "pass"
    },
    "declarations": [
@@ -36044,7 +36356,7 @@
    "check": {
     "href": "py/dark.html#p32043",
     "script": "p32_dark.py",
-    "line": 900,
+    "line": 902,
     "verdict": "pass"
    },
    "declarations": [
@@ -36105,7 +36417,7 @@
   {
    "key": "p32028",
    "origin": "32",
-   "statement": "\\textbf{The acceleration scale $\\az=c\\Hzero/2\\pi$} is the threshold of one cycle of winding per period of the drive, and its $2\\pi$ is the full turn of the phase cycle. It has no free parameter and lies $13\\%$ below the fitted transition at the measured $\\Hzero$ [chart].",
+   "statement": "\\textbf{The acceleration scale $\\az=c\\Hzero/2\\pi$} is the threshold of one cycle of winding per period of the drive, and its $2\\pi$ is the full turn of the phase cycle. It has no free parameter and, with the barrier unit of B8 taken as one, lies $13\\%$ below the fitted transition at the measured $\\Hzero$ [chart].",
    "origin_row": "32:X2",
    "tag": "T",
    "name": "acceleration_scale_coherence_threshold",
@@ -36357,7 +36669,7 @@
    "check": {
     "href": "py/dark.html#p32037",
     "script": "p32_dark.py",
-    "line": 900,
+    "line": 902,
     "verdict": "pass"
    },
    "declarations": [
@@ -36384,7 +36696,7 @@
    "check": {
     "href": "py/dark.html#p32047",
     "script": "p32_dark.py",
-    "line": 927,
+    "line": 929,
     "verdict": "pass"
    },
    "declarations": [],
@@ -40970,30 +41282,49 @@
   {
    "key": "p00002",
    "successors": [
-    "p00004"
+    "p00009",
+    "p00010",
+    "p00197",
+    "p00227"
+   ]
+  },
+  {
+   "key": "p00004",
+   "successors": [
+    "p00009",
+    "p00010",
+    "p00197",
+    "p00227"
    ]
   },
   {
    "key": "p00005",
    "successors": [
-    "p00004",
+    "p00009",
+    "p00010",
     "p00196",
-    "p00197"
+    "p00197",
+    "p00227"
    ]
   },
   {
    "key": "p00006",
    "successors": [
-    "p00004",
+    "p00009",
+    "p00010",
     "p00196",
-    "p00197"
+    "p00197",
+    "p00227"
    ]
   },
   {
    "key": "p00007",
    "successors": [
-    "p00004",
-    "p00188"
+    "p00009",
+    "p00010",
+    "p00188",
+    "p00197",
+    "p00227"
    ]
   },
   {
@@ -41340,9 +41671,11 @@
   {
    "key": "p00149",
    "successors": [
-    "p00004",
+    "p00009",
+    "p00010",
     "p00196",
-    "p00197"
+    "p00197",
+    "p00227"
    ]
   },
   {
@@ -41534,7 +41867,10 @@
   {
    "key": "p20002",
    "successors": [
-    "p00004"
+    "p00009",
+    "p00010",
+    "p00197",
+    "p00227"
    ]
   },
   {
@@ -41840,6 +42176,18 @@
    ]
   },
   {
+   "key": "p22030",
+   "successors": [
+    "p22074"
+   ]
+  },
+  {
+   "key": "p22056",
+   "successors": [
+    "p22075"
+   ]
+  },
+  {
    "key": "p22057",
    "successors": []
   },
@@ -41850,6 +42198,12 @@
   {
    "key": "p22059",
    "successors": []
+  },
+  {
+   "key": "p22060",
+   "successors": [
+    "p22076"
+   ]
   },
   {
    "key": "p22062",
@@ -42162,21 +42516,21 @@
    "paper": "00",
    "no": 0,
    "rid": "00:A2",
-   "key": "p00004",
+   "key": "p00227",
    "label": "A2",
    "block": "A",
    "tag": "T",
    "name": "Finitude",
    "lean_name": "finitude",
-   "statement": "\\textbf{Finitude}: the Universe is the totality of its registered manifestations (A8). For any totality and any reading of capacity $R$, the registered Universe embeds in the shell of $R$ members, and among any $R+1$ members two share a residue (5:C2, 29:C1, 29:C2): the Universe is finite, its structural cardinality $\\Om$ (A7).",
-   "source": "5-red, 29-fin, m04",
+   "statement": "\\textbf{Finitude}: every structure with the facts of the totality has its cardinality (A20, A21). Were the totality infinite, the Löwenheim–Skolem theorem (5:D13), in the semantics of the infinite ontology, would give a structure with its facts and a larger cardinality. So the Universe is finite.",
+   "source": "5-red",
    "page": "ledger.html#A2",
    "witness": {
-    "script": "20:rh.py",
+    "script": "5:p05_reductio.py",
     "py": {
-     "href": "py/master.foundation.html#p00004",
-     "script": "frc/ledgers/master/foundation.py",
-     "line": 120,
+     "href": "py/master.facts.html#p00227",
+     "script": "frc/ledgers/master/facts.py",
+     "line": 63,
      "verdict": "pass"
     },
     "lean": [
@@ -42191,18 +42545,14 @@
     ]
    },
    "refs": [
-    "p00009",
-    "p00010",
-    "p05013",
-    "p29009",
-    "p29010"
+    "p00224",
+    "p00225",
+    "p05044"
    ],
    "sources": [
-    "5-red",
-    "29-fin",
-    "m04"
+    "5-red"
    ],
-   "text": "Finitude: Finitude: the Universe is the totality of its registered manifestations (A8). For any totality and any reading of capacity $R$, the registered Universe embeds in the shell of $R$ members, and among any $R+1$ members two share a residue (5:C2, 29:C1, 29:C2): the Universe is finite, its structural cardinality $\\Om$ (A7). 5-red, 29-fin, m04 20:rh.py"
+   "text": "Finitude: Finitude: every structure with the facts of the totality has its cardinality (A20, A21). Were the totality infinite, the Löwenheim–Skolem theorem (5:D13), in the semantics of the infinite ontology, would give a structure with its facts and a larger cardinality. So the Universe is finite. 5-red 5:p05_reductio.py"
   },
   {
    "paper": "00",
@@ -42214,7 +42564,7 @@
    "tag": "T",
    "name": "Completeness of the totality",
    "lean_name": "completeness_of_totality",
-   "statement": "\\textbf{Completeness of the totality}: whatever exists is registered within --- the registration of any totality is onto its registered Universe (A8) --- so no outside (A8), no host (A1). Unique: two totalities each registered whole within the other have one count (5:C2 both ways), one count one Carrier (A6). No proper closed substructure (A10). Observers are parts within (A4).",
+   "statement": "\\textbf{Completeness of the totality}: whatever exists is registered within --- the registration of any totality is onto its registered Universe (A8) --- so no outside, no host (A18). Unique: two totalities each registered whole within the other have one count (5:C2 both ways), one count one Carrier (A6). No proper closed substructure (A10). Observers are parts within (A4).",
    "source": "25-göd, 5-red",
    "page": "ledger.html#A3",
    "witness": {
@@ -42222,7 +42572,7 @@
     "py": {
      "href": "py/master.foundation.html#p00003",
      "script": "frc/ledgers/master/foundation.py",
-     "line": 187,
+     "line": 188,
      "verdict": "pass"
     },
     "lean": [
@@ -42237,18 +42587,18 @@
     ]
    },
    "refs": [
-    "p00001",
     "p00008",
     "p00010",
     "p00162",
     "p00197",
+    "p00222",
     "p05013"
    ],
    "sources": [
     "25-göd",
     "5-red"
    ],
-   "text": "Completeness of the totality: Completeness of the totality: whatever exists is registered within — the registration of any totality is onto its registered Universe (A8) — so no outside (A8), no host (A1). Unique: two totalities each registered whole within the other have one count (5:C2 both ways), one count one Carrier (A6). No proper closed substructure (A10). Observers are parts within (A4). 25-göd, 5-red"
+   "text": "Completeness of the totality: Completeness of the totality: whatever exists is registered within — the registration of any totality is onto its registered Universe (A8) — so no outside, no host (A18). Unique: two totalities each registered whole within the other have one count (5:C2 both ways), one count one Carrier (A6). No proper closed substructure (A10). Observers are parts within (A4). 25-göd, 5-red"
   },
   {
    "paper": "00",
@@ -42268,7 +42618,7 @@
     "py": {
      "href": "py/master.foundation.html#p00197",
      "script": "frc/ledgers/master/foundation.py",
-     "line": 228,
+     "line": 229,
      "verdict": "pass"
     },
     "lean": [
@@ -42310,7 +42660,7 @@
    "tag": "T",
    "name": "Counting closes by return",
    "lean_name": "counting_closes_by_return",
-   "statement": "Counting closes by return: the successor $C_q:x\\mapsto x{+}1\\ (\\mathrm{mod}\\ q)$ on $q\\ge2$ points is one $q$-cycle with no fixed point, so iteration is bounded and cyclic; its interpretation is A2's.",
+   "statement": "Counting closes by return: the successor $C_q:x\\mapsto x{+}1\\ (\\mathrm{mod}\\ q)$ on $q\\ge2$ points is one $q$-cycle with no fixed point, so iteration is bounded and cyclic; its interpretation is A4's.",
    "source": "5-red, 29-fin",
    "page": "ledger.html#A5",
    "witness": {
@@ -42318,7 +42668,7 @@
     "py": {
      "href": "py/master.foundation.html#p00188",
      "script": "frc/ledgers/master/foundation.py",
-     "line": 297,
+     "line": 298,
      "verdict": "pass"
     },
     "lean": [
@@ -42333,13 +42683,13 @@
     ]
    },
    "refs": [
-    "p00004"
+    "p00197"
    ],
    "sources": [
     "5-red",
     "29-fin"
    ],
-   "text": "Counting closes by return: Counting closes by return: the successor $C_q:x\\mapsto x{+}1 (\\mathrm{mod} q)$ on $q\\ge2$ points is one $q$-cycle with no fixed point, so iteration is bounded and cyclic; its interpretation is A2's. 5-red, 29-fin"
+   "text": "Counting closes by return: Counting closes by return: the successor $C_q:x\\mapsto x{+}1 (\\mathrm{mod} q)$ on $q\\ge2$ points is one $q$-cycle with no fixed point, so iteration is bounded and cyclic; its interpretation is A4's. 5-red, 29-fin"
   },
   {
    "paper": "00",
@@ -42351,7 +42701,7 @@
    "tag": "D",
    "name": "The Carrier C",
    "lean_name": null,
-   "statement": "\\textbf{The Carrier C}: A timeless, frameless torsor of $\\Om$ relational states, with no numbers and no distinguished state or pair; its cardinality is its only absolute characteristic; reframings $x\\mapsto ax+b$ are automorphisms, so $0,1,-1$ are frame data; a Subject's frame coordinatises it as the prime field $\\F_\\Om$ --- the frame's field, never the Carrier (C1). Numbers: B1; arena: B22.",
+   "statement": "\\textbf{The Carrier C}: A timeless, frameless torsor of $\\Om$ relational states, with no numbers and no distinguished state or pair; its cardinality (A21) is its only absolute characteristic; reframings $x\\mapsto ax+b$ are automorphisms, so $0,1,-1$ are frame data; a Subject's frame coordinatises it as the prime field $\\F_\\Om$ --- the frame's field, never the Carrier (C1). Numbers: B1; arena: B22.",
    "source": "1-alg",
    "page": "ledger.html#A6",
    "witness": {
@@ -42362,12 +42712,13 @@
    "refs": [
     "p00021",
     "p00219",
-    "p00220"
+    "p00220",
+    "p00225"
    ],
    "sources": [
     "1-alg"
    ],
-   "text": "The Carrier C: The Carrier C: A timeless, frameless torsor of $\\Om$ relational states, with no numbers and no distinguished state or pair; its cardinality is its only absolute characteristic; reframings $x\\mapsto ax+b$ are automorphisms, so $0,1,-1$ are frame data; a Subject's frame coordinatises it as the prime field $\\F_\\Om$ — the frame's field, never the Carrier (C1). Numbers: B1; arena: B22. 1-alg"
+   "text": "The Carrier C: The Carrier C: A timeless, frameless torsor of $\\Om$ relational states, with no numbers and no distinguished state or pair; its cardinality (A21) is its only absolute characteristic; reframings $x\\mapsto ax+b$ are automorphisms, so $0,1,-1$ are frame data; a Subject's frame coordinatises it as the prime field $\\F_\\Om$ — the frame's field, never the Carrier (C1). Numbers: B1; arena: B22. 1-alg"
   },
   {
    "paper": "00",
@@ -42422,7 +42773,7 @@
    "tag": "D",
    "name": "Realisation, not correspondence",
    "lean_name": null,
-   "statement": "\\textbf{Realisation, not correspondence}: a sufficiently expressive, predictive, registration-complete structure \\emph{is} its subject, not an abstraction of it. By the incompleteness of observation (A4) no registration reaches an unregistered reality, so a distinction with no registered residue is no distinction. Namings are therefore constitutive: defended by the totality of registered consequences, killed by explicit falsifiers.",
+   "statement": "\\textbf{Realisation, not correspondence}: a sufficiently expressive, predictive, registration-complete structure \\emph{is} its subject, not an abstraction of it. No registration reaches an unregistered reality, so a distinction with no registered residue is no distinction. Namings are therefore constitutive: defended by the totality of registered consequences, killed by explicit falsifiers.",
    "source": "",
    "page": "ledger.html#A8",
    "witness": {
@@ -42430,11 +42781,9 @@
     "py": null,
     "lean": []
    },
-   "refs": [
-    "p00197"
-   ],
+   "refs": [],
    "sources": [],
-   "text": "Realisation, not correspondence: Realisation, not correspondence: a sufficiently expressive, predictive, registration-complete structure is its subject, not an abstraction of it. By the incompleteness of observation (A4) no registration reaches an unregistered reality, so a distinction with no registered residue is no distinction. Namings are therefore constitutive: defended by the totality of registered consequences, killed by explicit falsifiers."
+   "text": "Realisation, not correspondence: Realisation, not correspondence: a sufficiently expressive, predictive, registration-complete structure is its subject, not an abstraction of it. No registration reaches an unregistered reality, so a distinction with no registered residue is no distinction. Namings are therefore constitutive: defended by the totality of registered consequences, killed by explicit falsifiers."
   },
   {
    "paper": "00",
@@ -42478,7 +42827,7 @@
     "py": {
      "href": "py/master.foundation.html#p00162",
      "script": "frc/ledgers/master/foundation.py",
-     "line": 338,
+     "line": 339,
      "verdict": "pass"
     },
     "lean": [
@@ -42518,7 +42867,7 @@
     "py": {
      "href": "py/master.foundation.html#p00163",
      "script": "frc/ledgers/master/foundation.py",
-     "line": 359,
+     "line": 360,
      "verdict": "pass"
     },
     "lean": [
@@ -42558,7 +42907,7 @@
     "py": {
      "href": "py/master.foundation.html#p00164",
      "script": "frc/ledgers/master/foundation.py",
-     "line": 384,
+     "line": 385,
      "verdict": "pass"
     },
     "lean": [
@@ -42746,6 +43095,152 @@
     "24-kur"
    ],
    "text": "Closed substructure on the walks: Closed substructure on the walks: the naming of 24-kurepa that a cycle of the walk generated by all the parts, on the totality or a part, shorter than its system is a proper closed substructure in the sense of A3, imported from its row of origin (24:B7), which states it with its falsifier. 24-kur (B7)"
+  },
+  {
+   "paper": "00",
+   "no": 0,
+   "rid": "00:A18",
+   "key": "p00222",
+   "label": "A18",
+   "block": "A",
+   "tag": "D",
+   "name": "The totality",
+   "lean_name": null,
+   "statement": "\\textbf{The totality}: the Universe (A1) is everything that exists, its relational states with the relations among them. Nothing is outside it, and it has no host.",
+   "source": "5-red",
+   "page": "ledger.html#A18",
+   "witness": {
+    "script": null,
+    "py": null,
+    "lean": []
+   },
+   "refs": [
+    "p00001"
+   ],
+   "sources": [
+    "5-red"
+   ],
+   "text": "The totality: The totality: the Universe (A1) is everything that exists, its relational states with the relations among them. Nothing is outside it, and it has no host. 5-red"
+  },
+  {
+   "paper": "00",
+   "no": 0,
+   "rid": "00:A19",
+   "key": "p00223",
+   "label": "A19",
+   "block": "A",
+   "tag": "D",
+   "name": "The facts of the totality",
+   "lean_name": null,
+   "statement": "\\textbf{The facts of the totality}: a fact is a first-order sentence in the relations of the totality (A18), true of it, whose quantifiers range over its states. A characteristic is a property shared by isomorphic structures, and a characteristic of the totality is registered when every structure with the same facts has it exactly when the totality has it.",
+   "source": "5-red",
+   "page": "ledger.html#A19",
+   "witness": {
+    "script": null,
+    "py": null,
+    "lean": []
+   },
+   "refs": [
+    "p00222"
+   ],
+   "sources": [
+    "5-red"
+   ],
+   "text": "The facts of the totality: The facts of the totality: a fact is a first-order sentence in the relations of the totality (A18), true of it, whose quantifiers range over its states. A characteristic is a property shared by isomorphic structures, and a characteristic of the totality is registered when every structure with the same facts has it exactly when the totality has it. 5-red"
+  },
+  {
+   "paper": "00",
+   "no": 0,
+   "rid": "00:A20",
+   "key": "p00224",
+   "label": "A20",
+   "block": "A",
+   "tag": "D",
+   "name": "The criterion of identity",
+   "lean_name": null,
+   "statement": "\\textbf{The criterion of identity}: every characteristic of the totality is registered (A19). A difference between the totality and a structure with the same facts is no difference of the totality: Leibniz's identity of indiscernibles applied to the whole.",
+   "source": "5-red",
+   "page": "ledger.html#A20",
+   "witness": {
+    "script": null,
+    "py": null,
+    "lean": []
+   },
+   "refs": [
+    "p00223"
+   ],
+   "sources": [
+    "5-red"
+   ],
+   "text": "The criterion of identity: The criterion of identity: every characteristic of the totality is registered (A19). A difference between the totality and a structure with the same facts is no difference of the totality: Leibniz's identity of indiscernibles applied to the whole. 5-red"
+  },
+  {
+   "paper": "00",
+   "no": 0,
+   "rid": "00:A21",
+   "key": "p00225",
+   "label": "A21",
+   "block": "A",
+   "tag": "D",
+   "name": "The size of the totality",
+   "lean_name": null,
+   "statement": "\\textbf{The size of the totality}: the cardinality of the totality (A18) is a characteristic of it.",
+   "source": "5-red",
+   "page": "ledger.html#A21",
+   "witness": {
+    "script": null,
+    "py": null,
+    "lean": []
+   },
+   "refs": [
+    "p00222"
+   ],
+   "sources": [
+    "5-red"
+   ],
+   "text": "The size of the totality: The size of the totality: the cardinality of the totality (A18) is a characteristic of it. 5-red"
+  },
+  {
+   "paper": "00",
+   "no": 0,
+   "rid": "00:A22",
+   "key": "p00226",
+   "label": "A22",
+   "block": "A",
+   "tag": "T",
+   "name": "Effective determinacy",
+   "lean_name": "effective_determinacy",
+   "statement": "\\textbf{Effective determinacy}: whatever exists consists of states of the totality and relations among them (A18), so it is finite (A2). Its full theory, questions about its relations of every arity included, is consistent, complete and decided by one procedure uniform over finite structures (5:D15).",
+   "source": "5-red",
+   "page": "ledger.html#A22",
+   "witness": {
+    "script": "5:p05_reductio.py",
+    "py": {
+     "href": "py/master.facts.html#p00226",
+     "script": "frc/ledgers/master/facts.py",
+     "line": 85,
+     "verdict": "pass"
+    },
+    "lean": [
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Master",
+      "name": "FRC.Master.effective_determinacy",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Master.html#FRC.Master.effective_determinacy"
+     }
+    ]
+   },
+   "refs": [
+    "p00222",
+    "p00227",
+    "p05046"
+   ],
+   "sources": [
+    "5-red"
+   ],
+   "text": "Effective determinacy: Effective determinacy: whatever exists consists of states of the totality and relations among them (A18), so it is finite (A2). Its full theory, questions about its relations of every arity included, is consistent, complete and decided by one procedure uniform over finite structures (5:D15). 5-red 5:p05_reductio.py"
   },
   {
    "paper": "00",
@@ -45209,7 +45704,7 @@
    "tag": "T",
    "name": "The chart count",
    "lean_name": "chart_count",
-   "statement": "\\textbf{The chart count}: a homogeneous chart on the $\\Om$ registrations, flat to the horizon radius in $d$ dimensions, holds the $\\mathbb Z^{d}$ ball of that radius; for $d\\ge2$ the ball exceeds $\\Om$, for $d=1$ it fits. The one chart flat to the horizon radius is the drive's scale-time direction (E11); a three-chart of curvature radius $\\sqrt\\Om$ needs $\\Om^{3/2}$ cells (A2).",
+   "statement": "\\textbf{The chart count}: a homogeneous chart on the $\\Om$ registrations, flat to the horizon radius in $d$ dimensions, holds the $\\mathbb Z^{d}$ ball of that radius; for $d\\ge2$ the ball exceeds $\\Om$, for $d=1$ it fits. The one chart flat to the horizon radius is the drive's scale-time direction (E11); a three-chart of curvature radius $\\sqrt\\Om$ needs $\\Om^{3/2}$ cells (A2, A6).",
    "source": "21-grav",
    "page": "ledger.html#E12",
    "witness": {
@@ -45232,13 +45727,14 @@
     ]
    },
    "refs": [
-    "p00004",
-    "p00198"
+    "p00008",
+    "p00198",
+    "p00227"
    ],
    "sources": [
     "21-grav"
    ],
-   "text": "The chart count: The chart count: a homogeneous chart on the $\\Om$ registrations, flat to the horizon radius in $d$ dimensions, holds the $\\mathbb Z^{d}$ ball of that radius; for $d\\ge2$ the ball exceeds $\\Om$, for $d=1$ it fits. The one chart flat to the horizon radius is the drive's scale-time direction (E11); a three-chart of curvature radius $\\sqrt\\Om$ needs $\\Om^{3/2}$ cells (A2). 21-grav"
+   "text": "The chart count: The chart count: a homogeneous chart on the $\\Om$ registrations, flat to the horizon radius in $d$ dimensions, holds the $\\mathbb Z^{d}$ ball of that radius; for $d\\ge2$ the ball exceeds $\\Om$, for $d=1$ it fits. The one chart flat to the horizon radius is the drive's scale-time direction (E11); a three-chart of curvature radius $\\sqrt\\Om$ needs $\\Om^{3/2}$ cells (A2, A6). 21-grav"
   },
   {
    "paper": "00",
@@ -46664,7 +47160,7 @@
    "tag": "T",
    "name": "The octant record depth and its outputs",
    "lean_name": "octant_record_depth",
-   "statement": "\\textbf{The octant record depth and its outputs}: the record depth is bounded by the octant, $\\dS/2$ chronons $=13.79$ Gyr ($(\\pi/4)r_H/c$, chart), on the octant sector of B14. Zero-freedom: $\\Omega_\\Lambda=\\tanh^2(3\\pi/8)=0.684$ (chart; $0.19\\sigma$); on the stellar age $13.61\\pm0.34$ Gyr, $H_0=68.2\\pm1.7$ ($2.4\\sigma$ from the ladder); $w=-1$ rigid --- a confirmed drift falsifies $\\Lambda\\sim1/\\Om$. Falsifiers: octant-capped ages, the running floor $a_0(z)\\propto H(z)$ (Z7), the ladder bias.",
+   "statement": "\\textbf{The octant record depth and its outputs}: given the closure budget 14:Y1, the record depth is the octant of B14, $\\dS/2$ chronons $=13.79$ Gyr (chart). Through the imported flat age relation (Y12): $\\Omega_\\Lambda=\\tanh^2(3\\pi/8)=0.684$ (chart; $0.19\\sigma$); on the stellar age $H_0=68.2\\pm1.7$ ($2.4\\sigma$ from the ladder). Independently, $w=-1$ rigid, against DESI's $3.1\\sigma$ drift. Falsifiers: octant-capped ages, $a_0(z)\\propto H(z)$ (Z7), ladder bias, drifting $w$.",
    "source": "14-entr",
    "page": "ledger.html#X2",
    "witness": {
@@ -46688,12 +47184,14 @@
    },
    "refs": [
     "p00115",
-    "p00170"
+    "p00170",
+    "p00228",
+    "p14014"
    ],
    "sources": [
     "14-entr"
    ],
-   "text": "The octant record depth and its outputs: The octant record depth and its outputs: the record depth is bounded by the octant, $\\dS/2$ chronons $=13.79$ Gyr ($(\\pi/4)r_H/c$, chart), on the octant sector of B14. Zero-freedom: $\\Omega_\\Lambda=\\tanh^2(3\\pi/8)=0.684$ (chart; $0.19\\sigma$); on the stellar age $13.61\\pm0.34$ Gyr, $H_0=68.2\\pm1.7$ ($2.4\\sigma$ from the ladder); $w=-1$ rigid — a confirmed drift falsifies $\\Lambda\\sim1/\\Om$. Falsifiers: octant-capped ages, the running floor $a_0(z)\\propto H(z)$ (Z7), the ladder bias. 14-entr 14:entropy.py [mixed]"
+   "text": "The octant record depth and its outputs: The octant record depth and its outputs: given the closure budget 14:Y1, the record depth is the octant of B14, $\\dS/2$ chronons $=13.79$ Gyr (chart). Through the imported flat age relation (Y12): $\\Omega_\\Lambda=\\tanh^2(3\\pi/8)=0.684$ (chart; $0.19\\sigma$); on the stellar age $H_0=68.2\\pm1.7$ ($2.4\\sigma$ from the ladder). Independently, $w=-1$ rigid, against DESI's $3.1\\sigma$ drift. Falsifiers: octant-capped ages, $a_0(z)\\propto H(z)$ (Z7), ladder bias, drifting $w$. 14-entr 14:entropy.py [mixed]"
   },
   {
    "paper": "00",
@@ -46728,8 +47226,8 @@
     ]
    },
    "refs": [
-    "p00004",
     "p00085",
+    "p00227",
     "p14026",
     "p14032"
    ],
@@ -46792,6 +47290,39 @@
     "7-st"
    ],
    "text": "The source of the tilt: The source of the tilt: full-cycle readings of the drive are scale-free (21:C18); the measured red tilt needs a non-stationary reading. Conjecture: the Subject's drift against its chart of the Carrier, $1/(\\Om-1)$ of the cycle per chronon (7:F1), accumulated over the record, reddens the registered spectrum. Waits on the registered spectrum of a drifting Subject. 21-grav, 7-st"
+  },
+  {
+   "paper": "00",
+   "no": 0,
+   "rid": "00:Y12",
+   "key": "p00228",
+   "label": "Y12",
+   "block": "Y",
+   "tag": "O",
+   "name": "The native expansion history",
+   "lean_name": null,
+   "statement": "\\textbf{The native expansion history}: the substrate fixes the coefficient $a$ of the late-time chart $E(z)^{2}=a(1+z)^{3}+(1-a-\\Omega_\\Lambda)(1+z)^{2}+\\Omega_\\Lambda$, by derivation or as the baryonic fraction (P4). Tests: $a$, the octant's $\\Omega_\\Lambda$ on it, the acoustic-peak ratio, DESI's $(w_0,w_a)$ (import). Until then 32:P1, 14:C7, 14:C8, 14:P3, 14:X3, 16:P4 and X2 use the standard flat model; its $1-\\Omega_\\Lambda=0.316$ (chart) is not derived here.",
+   "source": "14-entr, 32-dark",
+   "page": "ledger.html#Y12",
+   "witness": {
+    "script": null,
+    "py": null,
+    "lean": []
+   },
+   "refs": [
+    "p00091",
+    "p00193",
+    "p14024",
+    "p14025",
+    "p14030",
+    "p14038",
+    "p32038"
+   ],
+   "sources": [
+    "14-entr",
+    "32-dark"
+   ],
+   "text": "The native expansion history: The native expansion history: the substrate fixes the coefficient $a$ of the late-time chart $E(z)^{2}=a(1+z)^{3}+(1-a-\\Omega_\\Lambda)(1+z)^{2}+\\Omega_\\Lambda$, by derivation or as the baryonic fraction (P4). Tests: $a$, the octant's $\\Omega_\\Lambda$ on it, the acoustic-peak ratio, DESI's $(w_0,w_a)$ (import). Until then 32:P1, 14:C7, 14:C8, 14:P3, 14:X3, 16:P4 and X2 use the standard flat model; its $1-\\Omega_\\Lambda=0.316$ (chart) is not derived here. 14-entr, 32-dark"
   },
   {
    "paper": "00",
@@ -50716,12 +51247,12 @@
     "lean": []
    },
    "refs": [
-    "p00004",
     "p00008",
     "p00013",
     "p00021",
     "p00188",
     "p00197",
+    "p00227",
     "p01004",
     "p01009",
     "p03009",
@@ -51526,7 +52057,7 @@
    "tag": "I",
    "name": null,
    "lean_name": null,
-   "statement": "The corpus: the totality finite and complete, counting closes by return, a bounded observer a proper part and every reading a projection, G\\\"odel vacuous over the finite $\\Omega$, the $\\Omega$-hard demarcation; finite mathematics as ontologically primary (Lev, Zeilberger).",
+   "statement": "The corpus: the totality complete, counting closes by return, a bounded observer a proper part and every reading a projection, G\\\"odel vacuous over the finite $\\Omega$, the $\\Omega$-hard demarcation; finite mathematics as ontologically primary (Lev, Zeilberger).",
    "source": "\\cite{lev2020finite,Zeilberger2001,akhtman2025algebra}",
    "page": "5-reductio/index.html#A4",
    "witness": {
@@ -51534,13 +52065,12 @@
     "lean": []
    },
    "refs": [
-    "p00004",
     "p00111",
     "p00186",
     "p00188",
     "p00197"
    ],
-   "text": "The corpus: the totality finite and complete, counting closes by return, a bounded observer a proper part and every reading a projection, G\\\"odel vacuous over the finite $\\Omega$, the $\\Omega$-hard demarcation; finite mathematics as ontologically primary (Lev, Zeilberger). [lev2020finite,Zeilberger2001,akhtman2025algebra]"
+   "text": "The corpus: the totality complete, counting closes by return, a bounded observer a proper part and every reading a projection, G\\\"odel vacuous over the finite $\\Omega$, the $\\Omega$-hard demarcation; finite mathematics as ontologically primary (Lev, Zeilberger). [lev2020finite,Zeilberger2001,akhtman2025algebra]"
   },
   {
    "paper": "5-red",
@@ -51599,7 +52129,7 @@
     "py": {
      "href": "py/reductio.html#p05007",
      "script": "p05_reductio.py",
-     "line": 158,
+     "line": 159,
      "verdict": "pass"
     },
     "lean": [
@@ -51703,7 +52233,7 @@
     "py": {
      "href": "py/reductio.html#p05009",
      "script": "p05_reductio.py",
-     "line": 146,
+     "line": 147,
      "verdict": "pass"
     },
     "lean": [
@@ -51779,7 +52309,7 @@
     "py": {
      "href": "py/reductio.html#p05010",
      "script": "p05_reductio.py",
-     "line": 179,
+     "line": 180,
      "verdict": "pass"
     },
     "lean": [
@@ -51829,7 +52359,7 @@
     "py": {
      "href": "py/reductio.html#p05011",
      "script": "p05_reductio.py",
-     "line": 505,
+     "line": 506,
      "verdict": "pass"
     },
     "lean": []
@@ -51876,7 +52406,7 @@
     "py": {
      "href": "py/reductio.html#p05013",
      "script": "p05_reductio.py",
-     "line": 198,
+     "line": 199,
      "verdict": "pass"
     },
     "lean": [
@@ -51936,7 +52466,7 @@
     "py": {
      "href": "py/reductio.html#p05014",
      "script": "p05_reductio.py",
-     "line": 198,
+     "line": 199,
      "verdict": "pass"
     },
     "lean": [
@@ -52008,7 +52538,7 @@
     "py": {
      "href": "py/reductio.html#p05016",
      "script": "p05_reductio.py",
-     "line": 221,
+     "line": 222,
      "verdict": "pass"
     },
     "lean": [
@@ -52043,7 +52573,7 @@
    "tag": "D",
    "name": null,
    "lean_name": null,
-   "statement": "The premises and baselines: AT (an absolute totality), IR (the internalised registry), AC$\\infty$ (unrestricted choice over uncountable families); Cns, Cmp, Meas (the exact measure axioms of each geometry), and Det --- a totality decides every well-posed question about itself, elements, subsets and relations, with its full second-order theory effectively presented; declared as an axiom.",
+   "statement": "The premises and baselines: AT (an absolute totality), IR (the internalised registry), AC$\\infty$ (unrestricted choice over uncountable families); Cns, Cmp, Meas (the exact measure axioms of each geometry), and Det --- a totality decides every well-posed question about itself, elements, subsets and relations, with its full second-order theory effectively presented.",
    "source": "\\S\\ref{subsec:premises}",
    "page": "5-reductio/index.html#D1",
    "witness": {
@@ -52051,7 +52581,7 @@
     "lean": []
    },
    "refs": [],
-   "text": "The premises and baselines: AT (an absolute totality), IR (the internalised registry), AC$\\infty$ (unrestricted choice over uncountable families); Cns, Cmp, Meas (the exact measure axioms of each geometry), and Det — a totality decides every well-posed question about itself, elements, subsets and relations, with its full second-order theory effectively presented; declared as an axiom. \\Ssubsec:premises"
+   "text": "The premises and baselines: AT (an absolute totality), IR (the internalised registry), AC$\\infty$ (unrestricted choice over uncountable families); Cns, Cmp, Meas (the exact measure axioms of each geometry), and Det — a totality decides every well-posed question about itself, elements, subsets and relations, with its full second-order theory effectively presented. \\Ssubsec:premises"
   },
   {
    "paper": "5-red",
@@ -52070,7 +52600,7 @@
     "py": {
      "href": "py/reductio.html#p05018",
      "script": "p05_reductio.py",
-     "line": 251,
+     "line": 252,
      "verdict": "pass"
     },
     "lean": [
@@ -52144,7 +52674,7 @@
     "py": {
      "href": "py/reductio.html#p05019",
      "script": "p05_reductio.py",
-     "line": 272,
+     "line": 273,
      "verdict": "pass"
     },
     "lean": [
@@ -52196,7 +52726,7 @@
     "py": {
      "href": "py/reductio.html#p05020",
      "script": "p05_reductio.py",
-     "line": 296,
+     "line": 297,
      "verdict": "pass"
     },
     "lean": []
@@ -52221,7 +52751,7 @@
     "py": {
      "href": "py/reductio.html#p05021",
      "script": "p05_reductio.py",
-     "line": 146,
+     "line": 147,
      "verdict": "pass"
     },
     "lean": [
@@ -52352,17 +52882,18 @@
    "tag": "I",
    "name": null,
    "lean_name": null,
-   "statement": "Forced exit: Det supplies Eff and Cmp, so $\\{$Cns, Det, IR$\\}$ is inconsistent and, Cns and Det being constitutive, the reductio is forced against IR --- no determinate totality internalises an unbounded registry; the four-clause bundle condenses to this triad. Conditional on Det.",
-   "source": "Prop.~\\ref{prop:forced}; B2",
+   "statement": "Forced exit: Det supplies Eff and Cmp, so $\\{$Cns, Det, IR$\\}$ is inconsistent; Cns and Det hold of whatever exists (D15), so the reductio is forced against IR --- no determinate totality internalises an unbounded registry; the four-clause bundle condenses to this triad.",
+   "source": "Prop.~\\ref{prop:forced}; B2, D15",
    "page": "5-reductio/index.html#D7",
    "witness": {
     "py": null,
     "lean": []
    },
    "refs": [
-    "p05006"
+    "p05006",
+    "p05046"
    ],
-   "text": "Forced exit: Det supplies Eff and Cmp, so $\\{$Cns, Det, IR$\\}$ is inconsistent and, Cns and Det being constitutive, the reductio is forced against IR — no determinate totality internalises an unbounded registry; the four-clause bundle condenses to this triad. Conditional on Det. Prop. prop:forced; B2"
+   "text": "Forced exit: Det supplies Eff and Cmp, so $\\{$Cns, Det, IR$\\}$ is inconsistent; Cns and Det hold of whatever exists (D15), so the reductio is forced against IR — no determinate totality internalises an unbounded registry; the four-clause bundle condenses to this triad. Prop. prop:forced; B2, D15"
   },
   {
    "paper": "5-red",
@@ -52381,7 +52912,7 @@
     "py": {
      "href": "py/reductio.html#p05024",
      "script": "p05_reductio.py",
-     "line": 496,
+     "line": 497,
      "verdict": "pass"
     },
     "lean": [
@@ -52432,14 +52963,14 @@
    "tag": "T",
    "name": null,
    "lean_name": "reductio_corollaries",
-   "statement": "Corollaries: no absolute totality is determinate (a universal set is infinite by the iterated singletons); Meas is decided content --- a Det totality decides every measure question, trivially on a finite one (counting measure). The totalising conjuncts of two normal forms follow from D8.",
+   "statement": "Corollaries: no absolute totality closed under singleton formation is determinate (a universal set is infinite by the iterated singletons); Meas is decided content --- a Det totality decides every measure question, trivially on a finite one (counting measure). The totalising conjuncts of two normal forms follow from D8.",
    "source": "Cor.~\\ref{cor:AT-det}; Cor.~\\ref{cor:meas-det}\\newline \\pywit{reductio}{p05025}{D9}, \\leanwit{FrcCore}{p05025}{D9} \\lean{FRC.Sets.rank\\_chain, FRC.Sets.chain\\_injective, FRC.Sets.chain\\_not\\_mem, FRC.Sets.measure\\_le, FRC.Sets.measure\\_perm}",
    "page": "5-reductio/index.html#D9",
    "witness": {
     "py": {
      "href": "py/reductio.html#p05025",
      "script": "p05_reductio.py",
-     "line": 309,
+     "line": 310,
      "verdict": "pass"
     },
     "lean": [
@@ -52488,7 +53019,7 @@
    "refs": [
     "p05024"
    ],
-   "text": "Corollaries: no absolute totality is determinate (a universal set is infinite by the iterated singletons); Meas is decided content — a Det totality decides every measure question, trivially on a finite one (counting measure). The totalising conjuncts of two normal forms follow from D8. Cor. cor:AT-det; Cor. cor:meas-det p05025, FrcCore{D9} FRC.Sets.rank_chain, FRC.Sets.chain_injective, FRC.Sets.chain_not_mem, FRC.Sets.measure_le, FRC.Sets.measure_perm"
+   "text": "Corollaries: no absolute totality closed under singleton formation is determinate (a universal set is infinite by the iterated singletons); Meas is decided content — a Det totality decides every measure question, trivially on a finite one (counting measure). The totalising conjuncts of two normal forms follow from D8. Cor. cor:AT-det; Cor. cor:meas-det p05025, FrcCore{D9} FRC.Sets.rank_chain, FRC.Sets.chain_injective, FRC.Sets.chain_not_mem, FRC.Sets.measure_le, FRC.Sets.measure_perm"
   },
   {
    "paper": "5-red",
@@ -52513,6 +53044,180 @@
   {
    "paper": "5-red",
    "no": 5,
+   "rid": "5:D11",
+   "key": "p05042",
+   "label": "D11",
+   "block": "D",
+   "tag": "D",
+   "name": null,
+   "lean_name": null,
+   "statement": "The Universe and its facts: the Universe is everything that exists, with nothing outside it; a fact is a first-order sentence in its relations, true of it, its quantifiers ranging over what exists; a characteristic is a property shared by isomorphic structures, registered when every structure with the same facts has it exactly when the Universe does.",
+   "source": "Def.~\\ref{def:universe}",
+   "page": "5-reductio/index.html#D11",
+   "witness": {
+    "py": null,
+    "lean": []
+   },
+   "refs": [],
+   "text": "The Universe and its facts: the Universe is everything that exists, with nothing outside it; a fact is a first-order sentence in its relations, true of it, its quantifiers ranging over what exists; a characteristic is a property shared by isomorphic structures, registered when every structure with the same facts has it exactly when the Universe does. Def. def:universe"
+  },
+  {
+   "paper": "5-red",
+   "no": 5,
+   "rid": "5:D12",
+   "key": "p05043",
+   "label": "D12",
+   "block": "D",
+   "tag": "D",
+   "name": null,
+   "lean_name": null,
+   "statement": "The criterion of identity, the one declared principle of the derivation: every characteristic of the Universe is registered, its cardinality among them --- Leibniz's identity of indiscernibles applied to the whole.",
+   "source": "Def.~\\ref{def:identity}",
+   "page": "5-reductio/index.html#D12",
+   "witness": {
+    "py": null,
+    "lean": []
+   },
+   "refs": [],
+   "text": "The criterion of identity, the one declared principle of the derivation: every characteristic of the Universe is registered, its cardinality among them — Leibniz's identity of indiscernibles applied to the whole. Def. def:identity"
+  },
+  {
+   "paper": "5-red",
+   "no": 5,
+   "rid": "5:D13",
+   "key": "p05044",
+   "label": "D13",
+   "block": "D",
+   "tag": "I",
+   "name": null,
+   "lean_name": null,
+   "statement": "L\\\"owenheim--Skolem, in ZFC: an infinite structure in a signature $L$ has, for every cardinal $\\kappa\\ge\\max(\\aleph_0,|L|)$, a structure of cardinality $\\kappa$ that satisfies the same first-order sentences.",
+   "source": "Prop.~\\ref{prop:ls}; \\cite{ChangKeisler1990}",
+   "page": "5-reductio/index.html#D13",
+   "witness": {
+    "py": null,
+    "lean": []
+   },
+   "refs": [],
+   "text": "L\\\"owenheim–Skolem, in ZFC: an infinite structure in a signature $L$ has, for every cardinal $\\kappa\\ge\\max(\\aleph_0,|L|)$, a structure of cardinality $\\kappa$ that satisfies the same first-order sentences. Prop. prop:ls; [ChangKeisler1990]"
+  },
+  {
+   "paper": "5-red",
+   "no": 5,
+   "rid": "5:D14",
+   "key": "p05045",
+   "label": "D14",
+   "block": "D",
+   "tag": "T",
+   "name": null,
+   "lean_name": "card_fixed_by_facts",
+   "statement": "The facts of a finite structure fix its cardinality: $\\alpha_n$, ``among any $n+1$ elements two are equal'', holds exactly when the structure has at most $n$ elements, so a structure with the same first-order sentences as a finite one has its cardinality.",
+   "source": "Lemma~\\ref{lem:card-fixed}\\newline \\pywit{reductio}{p05045}{D14}, \\leanwit{FrcCore}{p05045}{D14}, \\leanwit{FrcMathlib}{p05045}{D14} \\lean{FRC.Logic.card\\_fixed\\_by\\_facts, FRC.Logic.atMost\\_iff, Reductio.card\\_registered\\_of\\_finite}",
+   "page": "5-reductio/index.html#D14",
+   "witness": {
+    "py": {
+     "href": "py/reductio.html#p05045",
+     "script": "p05_reductio.py",
+     "line": 556,
+     "verdict": "pass"
+    },
+    "lean": [
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Facts",
+      "name": "FRC.Logic.card_fixed_by_facts",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Logic.card_fixed_by_facts"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Facts",
+      "name": "FRC.Logic.atMost_iff",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Logic.atMost_iff"
+     },
+     {
+      "lib": "FrcMathlib",
+      "module": "FrcMathlib/Reductio",
+      "name": "FRC.Reductio.card_registered_of_finite",
+      "tier": 2,
+      "ok": true,
+      "page": "lean/ml/Reductio.html#FRC.Reductio.card_registered_of_finite"
+     }
+    ]
+   },
+   "refs": [],
+   "text": "The facts of a finite structure fix its cardinality: $\\alpha_n$, “among any $n+1$ elements two are equal”, holds exactly when the structure has at most $n$ elements, so a structure with the same first-order sentences as a finite one has its cardinality. Lemma lem:card-fixed p05045, FrcCore{D14}, FrcMathlib{D14} FRC.Logic.card_fixed_by_facts, FRC.Logic.atMost_iff, Reductio.card_registered_of_finite"
+  },
+  {
+   "paper": "5-red",
+   "no": 5,
+   "rid": "5:D15",
+   "key": "p05046",
+   "label": "D15",
+   "block": "D",
+   "tag": "T",
+   "name": null,
+   "lean_name": "determinacy_from_existence",
+   "statement": "Determinacy from existence: the Universe has a cardinality and is no proper class (D12); were it infinite, the L\\\"owenheim--Skolem theorem would give a structure with its facts and a larger cardinality (D13), so it is finite; whatever exists, a part of it, has a finite domain and signature and satisfies Cns and Det by exhaustive evaluation (D8). The core proves D14 and the finite direction of D8; D13 is cited.",
+   "source": "Thm.~\\ref{thm:det-existence}; D11--D14, D8\\newline \\pywit{reductio}{p05046}{D15}, \\leanwit{FrcCore}{p05046}{D15}, \\leanwit{FrcMathlib}{p05046}{D15} \\lean{FRC.Logic.card\\_fixed\\_by\\_facts, FRC.Logic.so\\_theory\\_decidable, FRC.Logic.so\\_theory\\_consistent, Reductio.card\\_registered\\_iff\\_finite}",
+   "page": "5-reductio/index.html#D15",
+   "witness": {
+    "py": {
+     "href": "py/reductio.html#p05046",
+     "script": "p05_reductio.py",
+     "line": 577,
+     "verdict": "pass"
+    },
+    "lean": [
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Facts",
+      "name": "FRC.Logic.card_fixed_by_facts",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Logic.card_fixed_by_facts"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/SecondOrder",
+      "name": "FRC.Logic.so_theory_decidable",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Logic.so_theory_decidable"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/SecondOrder",
+      "name": "FRC.Logic.so_theory_consistent",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Logic.so_theory_consistent"
+     },
+     {
+      "lib": "FrcMathlib",
+      "module": "FrcMathlib/Reductio",
+      "name": "FRC.Reductio.card_registered_iff_finite",
+      "tier": 2,
+      "ok": true,
+      "page": "lean/ml/Reductio.html#FRC.Reductio.card_registered_iff_finite"
+     }
+    ]
+   },
+   "refs": [
+    "p05024",
+    "p05042",
+    "p05043",
+    "p05044",
+    "p05045"
+   ],
+   "text": "Determinacy from existence: the Universe has a cardinality and is no proper class (D12); were it infinite, the L\\\"owenheim–Skolem theorem would give a structure with its facts and a larger cardinality (D13), so it is finite; whatever exists, a part of it, has a finite domain and signature and satisfies Cns and Det by exhaustive evaluation (D8). The core proves D14 and the finite direction of D8; D13 is cited. Thm. thm:det-existence; D11–D14, D8 p05046, FrcCore{D15}, FrcMathlib{D15} FRC.Logic.card_fixed_by_facts, FRC.Logic.so_theory_decidable, FRC.Logic.so_theory_consistent, Reductio.card_registered_iff_finite"
+  },
+  {
+   "paper": "5-red",
+   "no": 5,
    "rid": "5:E1",
    "key": "p05027",
    "label": "E1",
@@ -52527,7 +53232,7 @@
     "py": {
      "href": "py/reductio.html#p05027",
      "script": "p05_reductio.py",
-     "line": 336,
+     "line": 337,
      "verdict": "pass"
     },
     "lean": [
@@ -52577,7 +53282,7 @@
     "py": {
      "href": "py/reductio.html#p05028",
      "script": "p05_reductio.py",
-     "line": 346,
+     "line": 347,
      "verdict": "pass"
     },
     "lean": [
@@ -52619,7 +53324,7 @@
     "py": {
      "href": "py/reductio.html#p05029",
      "script": "p05_reductio.py",
-     "line": 378,
+     "line": 379,
      "verdict": "pass"
     },
     "lean": [
@@ -52669,7 +53374,7 @@
     "py": {
      "href": "py/reductio.html#p05030",
      "script": "p05_reductio.py",
-     "line": 403,
+     "line": 404,
      "verdict": "pass"
     },
     "lean": [
@@ -52711,7 +53416,7 @@
     "py": {
      "href": "py/reductio.html#p05031",
      "script": "p05_reductio.py",
-     "line": 429,
+     "line": 430,
      "verdict": "pass"
     },
     "lean": [
@@ -52753,7 +53458,7 @@
     "py": {
      "href": "py/reductio.html#p05032",
      "script": "p05_reductio.py",
-     "line": 463,
+     "line": 464,
      "verdict": "pass"
     },
     "lean": [
@@ -52827,7 +53532,7 @@
     "py": {
      "href": "py/reductio.html#p05034",
      "script": "p05_reductio.py",
-     "line": 296,
+     "line": 297,
      "verdict": "pass"
     },
     "lean": [
@@ -57226,6 +57931,65 @@
   {
    "paper": "7-st",
    "no": 7,
+   "rid": "7:C11",
+   "key": "p07063",
+   "label": "C11",
+   "block": "C",
+   "tag": "T",
+   "name": null,
+   "lean_name": "time_space_planes",
+   "statement": "The time--space planes: the plane spanned by the time vector $\\eta J$ and a direction $s$ of space with $\\det s=d\\neq0$ has the form $\\gen t^{2}+du^{2}$. For $d$ a nonsquare it is hyperbolic: its two null lines are the causal rays of the axis $s$, and its rotation group is the split torus $C_{\\p-1}$, the split boost. For $d$ a square it is anisotropic, with rotation group the non-split torus $C_{\\p+1}$, the non-split boost. The elements of the finite Lorentz group that fix the plane's orthogonal complement pointwise form the subgroup of index two of each.",
+   "source": "Thm.~\\ref{thm:hopf}(iv); rests on A2, A4, A9, A10, B4, C1, C8, D4\\newline \\pywit{spacetime}{p07063}{C11}, \\leanwit{FrcCore}{p07063}{C11} \\lean{FRC.Causal.time\\_space\\_count, FRC.Causal.time\\_space\\_split, FRC.Causal.time\\_space\\_aniso}",
+   "page": "7-spacetime/index.html#C11",
+   "witness": {
+    "py": {
+     "href": "py/spacetime.html#p07063",
+     "script": "p07_spacetime.py",
+     "line": 522,
+     "verdict": "pass"
+    },
+    "lean": [
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Causal",
+      "name": "FRC.Causal.time_space_count",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Causal.time_space_count"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Causal",
+      "name": "FRC.Causal.time_space_split",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Causal.time_space_split"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/Causal",
+      "name": "FRC.Causal.time_space_aniso",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Causal.time_space_aniso"
+     }
+    ]
+   },
+   "refs": [
+    "p00021",
+    "p03011",
+    "p03013",
+    "p07001",
+    "p07005",
+    "p07014",
+    "p07032",
+    "p07042"
+   ],
+   "text": "The time–space planes: the plane spanned by the time vector $\\eta J$ and a direction $s$ of space with $\\det s=d\\neq0$ has the form $\\gen t^{2}+du^{2}$. For $d$ a nonsquare it is hyperbolic: its two null lines are the causal rays of the axis $s$, and its rotation group is the split torus $C_{\\p-1}$, the split boost. For $d$ a square it is anisotropic, with rotation group the non-split torus $C_{\\p+1}$, the non-split boost. The elements of the finite Lorentz group that fix the plane's orthogonal complement pointwise form the subgroup of index two of each. Thm. thm:hopf(iv); rests on A2, A4, A9, A10, B4, C1, C8, D4 p07063, FrcCore{C11} FRC.Causal.time_space_count, FRC.Causal.time_space_split, FRC.Causal.time_space_aniso"
+  },
+  {
+   "paper": "7-st",
+   "no": 7,
    "rid": "7:D1",
    "key": "p07011",
    "label": "D1",
@@ -57240,7 +58004,7 @@
     "py": {
      "href": "py/spacetime.html#p07011",
      "script": "p07_spacetime.py",
-     "line": 495,
+     "line": 532,
      "verdict": "pass"
     },
     "lean": [
@@ -57292,7 +58056,7 @@
     "py": {
      "href": "py/spacetime.html#p07013",
      "script": "p07_spacetime.py",
-     "line": 503,
+     "line": 540,
      "verdict": "pass"
     },
     "lean": [
@@ -57352,7 +58116,7 @@
     "py": {
      "href": "py/spacetime.html#p07014",
      "script": "p07_spacetime.py",
-     "line": 510,
+     "line": 547,
      "verdict": "pass"
     },
     "lean": [
@@ -57396,7 +58160,7 @@
     "py": {
      "href": "py/spacetime.html#p07015",
      "script": "p07_spacetime.py",
-     "line": 517,
+     "line": 554,
      "verdict": "pass"
     },
     "lean": [
@@ -57432,7 +58196,7 @@
     "py": {
      "href": "py/spacetime.html#p07033",
      "script": "p07_spacetime.py",
-     "line": 528,
+     "line": 565,
      "verdict": "pass"
     },
     "lean": [
@@ -57512,7 +58276,7 @@
     "py": {
      "href": "py/spacetime.html#p07044",
      "script": "p07_spacetime.py",
-     "line": 538,
+     "line": 575,
      "verdict": "pass"
     },
     "lean": [
@@ -57553,7 +58317,7 @@
     "py": {
      "href": "py/spacetime.html#p07046",
      "script": "p07_spacetime.py",
-     "line": 546,
+     "line": 583,
      "verdict": "pass"
     },
     "lean": [
@@ -57614,7 +58378,7 @@
     "py": {
      "href": "py/spacetime.html#p07047",
      "script": "p07_spacetime.py",
-     "line": 562,
+     "line": 599,
      "verdict": "pass"
     },
     "lean": [
@@ -57702,7 +58466,7 @@
     "py": {
      "href": "py/spacetime.html#p07052",
      "script": "p07_spacetime.py",
-     "line": 583,
+     "line": 620,
      "verdict": "pass"
     },
     "lean": [
@@ -57784,7 +58548,7 @@
     "py": {
      "href": "py/spacetime.html#p07026",
      "script": "p07_spacetime.py",
-     "line": 602,
+     "line": 639,
      "verdict": "pass"
     },
     "lean": [
@@ -57835,7 +58599,7 @@
     "py": {
      "href": "py/spacetime.html#p07054",
      "script": "p07_spacetime.py",
-     "line": 618,
+     "line": 655,
      "verdict": "pass"
     },
     "lean": [
@@ -58089,7 +58853,7 @@
     "py": {
      "href": "py/spacetime.html#p07048",
      "script": "p07_spacetime.py",
-     "line": 546,
+     "line": 583,
      "verdict": "pass"
     },
     "lean": [
@@ -62774,7 +63538,7 @@
     "py": {
      "href": "py/dimensions.html#p10019",
      "script": "dimensions.py",
-     "line": 815,
+     "line": 818,
      "verdict": "pass"
     },
     "lean": [
@@ -62948,7 +63712,7 @@
     "py": {
      "href": "py/dimensions.html#p10057",
      "script": "dimensions.py",
-     "line": 870,
+     "line": 873,
      "verdict": "pass"
     },
     "lean": [
@@ -63281,7 +64045,7 @@
     "py": {
      "href": "py/dimensions.html#p10028",
      "script": "dimensions.py",
-     "line": 756,
+     "line": 759,
      "verdict": "pass"
     },
     "lean": [
@@ -63630,7 +64394,7 @@
     "py": {
      "href": "py/dimensions.html#p10047",
      "script": "dimensions.py",
-     "line": 711,
+     "line": 714,
      "verdict": "pass"
     },
     "lean": [
@@ -63887,7 +64651,7 @@
     "py": {
      "href": "py/dimensions.html#p10046",
      "script": "dimensions.py",
-     "line": 702,
+     "line": 705,
      "verdict": "pass"
     },
     "lean": [
@@ -63975,7 +64739,7 @@
    "name": null,
    "lean_name": "resolution_floor_staked",
    "statement": "The resolution floor, staked: no single coherent registration resolves finer than $\\Om^{-1/4}$, of the order of $10^{-31}$, and no coherent count exceeds $\\Om^{1/4}\\approx6\\times10^{30}$ (G5 over A2, A5, B1; the holographic reading of Rem.~\\ref{rem:holographic}). Falsifier: one coherent registration finer than that. Confrontation: the finest interspecies frequency ratio, $3.2\\times10^{-18}$ \\citep{Aeppli2025}, and the finest differential comparison, $7.6\\times10^{-21}$ \\citep{Bothwell2022} --- $67$ bits against $102$, averaged determinations; the mass-independent clock bound $(t_P^{2}t)^{1/3}$ permits finer beyond $730$~s.",
-   "source": "Rem.~\\ref{rem:measured}, \\S\\ref{sec:discussion}\\newline \\pywit{dimensions}{p10053}{P1}, \\leanwit{FrcCore}{p10053}{P1} \\lean{FRC.Dimensions.resolution\\_floor}",
+   "source": "Rem.~\\ref{rem:measured}, \\S\\ref{sec:discussion}; rests on A2, A5, B1, G5\\newline \\pywit{dimensions}{p10053}{P1}, \\leanwit{FrcCore}{p10053}{P1} \\lean{FRC.Dimensions.resolution\\_floor}",
    "page": "10-dimensions/index.html#P1",
    "witness": {
     "py": {
@@ -64001,7 +64765,7 @@
     "p10007",
     "p10052"
    ],
-   "text": "The resolution floor, staked: no single coherent registration resolves finer than $\\Om^{-1/4}$, of the order of $10^{-31}$, and no coherent count exceeds $\\Om^{1/4}\\approx6\\times10^{30}$ (G5 over A2, A5, B1; the holographic reading of Rem. rem:holographic). Falsifier: one coherent registration finer than that. Confrontation: the finest interspecies frequency ratio, $3.2\\times10^{-18}$ [Aeppli2025], and the finest differential comparison, $7.6\\times10^{-21}$ [Bothwell2022] — $67$ bits against $102$, averaged determinations; the mass-independent clock bound $(t_P^{2}t)^{1/3}$ permits finer beyond $730$ s. Rem. rem:measured, \\Ssec:discussion p10053, FrcCore{P1} FRC.Dimensions.resolution_floor"
+   "text": "The resolution floor, staked: no single coherent registration resolves finer than $\\Om^{-1/4}$, of the order of $10^{-31}$, and no coherent count exceeds $\\Om^{1/4}\\approx6\\times10^{30}$ (G5 over A2, A5, B1; the holographic reading of Rem. rem:holographic). Falsifier: one coherent registration finer than that. Confrontation: the finest interspecies frequency ratio, $3.2\\times10^{-18}$ [Aeppli2025], and the finest differential comparison, $7.6\\times10^{-21}$ [Bothwell2022] — $67$ bits against $102$, averaged determinations; the mass-independent clock bound $(t_P^{2}t)^{1/3}$ permits finer beyond $730$ s. Rem. rem:measured, \\Ssec:discussion; rests on A2, A5, B1, G5 p10053, FrcCore{P1} FRC.Dimensions.resolution_floor"
   },
   {
    "paper": "10-dim",
@@ -64270,7 +65034,7 @@
     "py": {
      "href": "py/dimensions.html#p10051",
      "script": "dimensions.py",
-     "line": 711,
+     "line": 714,
      "verdict": "pass"
     },
     "lean": [
@@ -64517,7 +65281,7 @@
     "py": {
      "href": "py/epi.html#p13009",
      "script": "epi.py",
-     "line": 1349,
+     "line": 1354,
      "verdict": "pass"
     },
     "lean": [
@@ -64561,7 +65325,7 @@
     "py": {
      "href": "py/epi.html#p13010",
      "script": "epi.py",
-     "line": 1291,
+     "line": 1296,
      "verdict": "pass"
     },
     "lean": [
@@ -64697,7 +65461,7 @@
     "py": {
      "href": "py/epi.html#p13014",
      "script": "epi.py",
-     "line": 1327,
+     "line": 1332,
      "verdict": "pass"
     },
     "lean": [
@@ -65105,7 +65869,7 @@
     "py": {
      "href": "py/epi.html#p13024",
      "script": "epi.py",
-     "line": 802,
+     "line": 807,
      "verdict": "pass"
     },
     "lean": [
@@ -65548,7 +66312,7 @@
     "py": {
      "href": "py/epi.html#p13033",
      "script": "epi.py",
-     "line": 1291,
+     "line": 1296,
      "verdict": "pass"
     },
     "lean": [
@@ -65636,7 +66400,7 @@
     "py": {
      "href": "py/epi.html#p13034",
      "script": "epi.py",
-     "line": 846,
+     "line": 851,
      "verdict": "pass"
     },
     "lean": [
@@ -65680,7 +66444,7 @@
     "py": {
      "href": "py/epi.html#p13035",
      "script": "epi.py",
-     "line": 846,
+     "line": 851,
      "verdict": "pass"
     },
     "lean": [
@@ -65714,7 +66478,7 @@
     "py": {
      "href": "py/epi.html#p13036",
      "script": "epi.py",
-     "line": 1078,
+     "line": 1083,
      "verdict": "pass"
     },
     "lean": [
@@ -65750,7 +66514,7 @@
     "py": {
      "href": "py/epi.html#p13037",
      "script": "epi.py",
-     "line": 884,
+     "line": 889,
      "verdict": "pass"
     },
     "lean": [
@@ -65787,7 +66551,7 @@
     "py": {
      "href": "py/epi.html#p13038",
      "script": "epi.py",
-     "line": 952,
+     "line": 957,
      "verdict": "pass"
     },
     "lean": [
@@ -65839,7 +66603,7 @@
     "py": {
      "href": "py/epi.html#p13039",
      "script": "epi.py",
-     "line": 981,
+     "line": 986,
      "verdict": "pass"
     },
     "lean": [
@@ -65881,7 +66645,7 @@
     "py": {
      "href": "py/epi.html#p13040",
      "script": "epi.py",
-     "line": 1120,
+     "line": 1125,
      "verdict": "pass"
     },
     "lean": [
@@ -65954,7 +66718,7 @@
     "py": {
      "href": "py/epi.html#p13042",
      "script": "epi.py",
-     "line": 1307,
+     "line": 1312,
      "verdict": "pass"
     },
     "lean": [
@@ -65996,7 +66760,7 @@
     "py": {
      "href": "py/epi.html#p13067",
      "script": "epi.py",
-     "line": 913,
+     "line": 918,
      "verdict": "pass"
     },
     "lean": [
@@ -66074,7 +66838,7 @@
     "py": {
      "href": "py/epi.html#p13044",
      "script": "epi.py",
-     "line": 1283,
+     "line": 1288,
      "verdict": "pass"
     },
     "lean": [
@@ -66435,7 +67199,7 @@
     "py": {
      "href": "py/epi.html#p13050",
      "script": "epi.py",
-     "line": 1425,
+     "line": 1430,
      "verdict": "pass"
     },
     "lean": [
@@ -66525,7 +67289,7 @@
     "py": {
      "href": "py/epi.html#p13051",
      "script": "epi.py",
-     "line": 1283,
+     "line": 1288,
      "verdict": "pass"
     },
     "lean": [
@@ -66562,7 +67326,7 @@
     "py": {
      "href": "py/epi.html#p13068",
      "script": "epi.py",
-     "line": 1612,
+     "line": 1617,
      "verdict": "pass"
     },
     "lean": [
@@ -66600,7 +67364,7 @@
     "py": {
      "href": "py/epi.html#p13052",
      "script": "epi.py",
-     "line": 1283,
+     "line": 1288,
      "verdict": "pass"
     },
     "lean": [
@@ -66636,7 +67400,7 @@
     "py": {
      "href": "py/epi.html#p13053",
      "script": "epi.py",
-     "line": 1384,
+     "line": 1389,
      "verdict": "pass"
     },
     "lean": [
@@ -66680,7 +67444,7 @@
     "py": {
      "href": "py/epi.html#p13054",
      "script": "epi.py",
-     "line": 1384,
+     "line": 1389,
      "verdict": "pass"
     },
     "lean": [
@@ -66740,7 +67504,7 @@
     "py": {
      "href": "py/epi.html#p13056",
      "script": "epi.py",
-     "line": 1384,
+     "line": 1389,
      "verdict": "pass"
     },
     "lean": [
@@ -66780,7 +67544,7 @@
     "py": {
      "href": "py/epi.html#p13057",
      "script": "epi.py",
-     "line": 1498,
+     "line": 1503,
      "verdict": "pass"
     },
     "lean": [
@@ -66840,7 +67604,7 @@
     "py": {
      "href": "py/epi.html#p13061",
      "script": "epi.py",
-     "line": 1712,
+     "line": 1717,
      "verdict": "pass"
     },
     "lean": []
@@ -66873,7 +67637,7 @@
     "py": {
      "href": "py/epi.html#p13063",
      "script": "epi.py",
-     "line": 1757,
+     "line": 1762,
      "verdict": "pass"
     },
     "lean": []
@@ -67103,15 +67867,20 @@
    "tag": "I",
    "name": null,
    "lean_name": null,
-   "statement": "Observational data and the rival chart's identities \\lcdm, confrontation only: the Planck fit, the distance ladder, the RAR knee and its intermediate-redshift evolution, stellar ages (superseding release), the entropy budget.",
+   "statement": "Observational data and the rival chart's identities \\lcdm, confrontation only, except the flat age relation of the standard model, which C7, C8, X3 and P3 consume: the Planck fit, the distance ladder, the RAR knee and its intermediate-redshift evolution, stellar ages (superseding release), the entropy budget.",
    "source": "\\citep{planck2018,riess2022,freedman2021,mcgaugh2016,ciocan2026,valcin2026,vandenberg2013,egan2010}",
    "page": "14-entropy/index.html#A8",
    "witness": {
     "py": null,
     "lean": []
    },
-   "refs": [],
-   "text": "Observational data and the rival chart's identities \\lcdm, confrontation only: the Planck fit, the distance ladder, the RAR knee and its intermediate-redshift evolution, stellar ages (superseding release), the entropy budget. [planck2018,riess2022,freedman2021,mcgaugh2016,ciocan2026,valcin2026,vandenberg2013,egan2010]"
+   "refs": [
+    "p14024",
+    "p14025",
+    "p14030",
+    "p14038"
+   ],
+   "text": "Observational data and the rival chart's identities \\lcdm, confrontation only, except the flat age relation of the standard model, which C7, C8, X3 and P3 consume: the Planck fit, the distance ladder, the RAR knee and its intermediate-redshift evolution, stellar ages (superseding release), the entropy budget. [planck2018,riess2022,freedman2021,mcgaugh2016,ciocan2026,valcin2026,vandenberg2013,egan2010]"
   },
   {
    "paper": "14-entr",
@@ -67778,7 +68547,7 @@
    "name": null,
    "lean_name": "octant_lemma",
    "statement": "The octant lemma: the measured age is $\\dS/2$ chronons, $(\\pi/4)\\,r_H/c$ in the chart \\apx; the halving and the sector are exact through the enumerated set $B_{\\mathrm{oct}}=\\{$A4, A5, B2, B3, B7, Y1$\\}$, the same class as the constants correspondence; the lemma is conditioned on the hypothesis Y1.",
-   "source": "Lem.~\\ref{lem:octant}\\newline \\pywit{entropy}{p14022}{C5}, \\leanwit{FrcCore}{p14022}{C5}, \\leanwit{FrcMathlib}{p14022}{C5} \\lean{Entropy.octant\\_chart, Entropy.closure\\_budget, FRC.Entropy.closure\\_count, FRC.Entropy.octant\\_count}",
+   "source": "Lem.~\\ref{lem:octant}; rests on A4, A5, B2, B3, B7, Y1\\newline \\pywit{entropy}{p14022}{C5}, \\leanwit{FrcCore}{p14022}{C5}, \\leanwit{FrcMathlib}{p14022}{C5} \\lean{Entropy.octant\\_chart, Entropy.closure\\_budget, FRC.Entropy.closure\\_count, FRC.Entropy.octant\\_count}",
    "page": "14-entropy/index.html#C5",
    "witness": {
     "py": {
@@ -67831,7 +68600,7 @@
     "p14014",
     "p14015"
    ],
-   "text": "The octant lemma: the measured age is $\\dS/2$ chronons, $(\\pi/4) r_H/c$ in the chart \\apx; the halving and the sector are exact through the enumerated set $B_{\\mathrm{oct}}=\\{$A4, A5, B2, B3, B7, Y1$\\}$, the same class as the constants correspondence; the lemma is conditioned on the hypothesis Y1. Lem. lem:octant p14022, FrcCore{C5}, FrcMathlib{C5} Entropy.octant_chart, Entropy.closure_budget, FRC.Entropy.closure_count, FRC.Entropy.octant_count"
+   "text": "The octant lemma: the measured age is $\\dS/2$ chronons, $(\\pi/4) r_H/c$ in the chart \\apx; the halving and the sector are exact through the enumerated set $B_{\\mathrm{oct}}=\\{$A4, A5, B2, B3, B7, Y1$\\}$, the same class as the constants correspondence; the lemma is conditioned on the hypothesis Y1. Lem. lem:octant; rests on A4, A5, B2, B3, B7, Y1 p14022, FrcCore{C5}, FrcMathlib{C5} Entropy.octant_chart, Entropy.closure_budget, FRC.Entropy.closure_count, FRC.Entropy.octant_count"
   },
   {
    "paper": "14-entr",
@@ -67912,8 +68681,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "dark_energy_output",
-   "statement": "The dark-energy output: $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.6837$ \\lcdm{} against the fitted $0.685\\pm0.007$, a $0.19\\sigma$ landing --- a zero-freedom derivation, not an independent measurement (two-register separation, \\S\\ref{sec:audit}).",
-   "source": "Lem.~\\ref{lem:octant}; rests on A8, C5\\newline \\pywit{entropy}{p14024}{C7}, \\leanwit{FrcMathlib}{p14024}{C7} \\lean{Entropy.octant\\_inversion, Entropy.landing\\_bracket}",
+   "statement": "The dark-energy output: given the closure budget Y1, through C5, the flat age relation of the standard model (A8) gives $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.6837$ \\lcdm{}, against the fitted $0.685\\pm0.007$, a $0.19\\sigma$ landing --- a derivation with no fitted parameter, conditional on Y1 and on that relation, not an independent measurement (two-register separation, \\S\\ref{sec:audit}).",
+   "source": "Lem.~\\ref{lem:octant}; rests on A8, C5, Y1\\newline \\pywit{entropy}{p14024}{C7}, \\leanwit{FrcMathlib}{p14024}{C7} \\lean{Entropy.octant\\_inversion, Entropy.landing\\_bracket}",
    "page": "14-entropy/index.html#C7",
    "witness": {
     "py": {
@@ -67944,9 +68713,10 @@
    "refs": [
     "p00193",
     "p14008",
+    "p14014",
     "p14022"
    ],
-   "text": "The dark-energy output: $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.6837$ \\lcdm{} against the fitted $0.685\\pm0.007$, a $0.19\\sigma$ landing — a zero-freedom derivation, not an independent measurement (two-register separation, \\Ssec:audit). Lem. lem:octant; rests on A8, C5 p14024, FrcMathlib{C7} Entropy.octant_inversion, Entropy.landing_bracket"
+   "text": "The dark-energy output: given the closure budget Y1, through C5, the flat age relation of the standard model (A8) gives $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.6837$ \\lcdm{}, against the fitted $0.685\\pm0.007$, a $0.19\\sigma$ landing — a derivation with no fitted parameter, conditional on Y1 and on that relation, not an independent measurement (two-register separation, \\Ssec:audit). Lem. lem:octant; rests on A8, C5, Y1 p14024, FrcMathlib{C7} Entropy.octant_inversion, Entropy.landing_bracket"
   },
   {
    "paper": "14-entr",
@@ -68171,7 +68941,7 @@
    "tag": "T",
    "name": null,
    "lean_name": "age_rate_locus_value",
-   "statement": "The age--rate locus $t_{\\mathrm{age}}H_0=(\\pi/4)/\\tanh(3\\pi/8)=0.950$, exact for the realisation set. Read on the fit-independent stellar age ($13.61\\pm0.34$ Gyr): $H_0=68.2\\pm1.7$ km/s/Mpc \\apx, $0.5\\sigma$ from Planck, $0.65\\sigma$ from TRGB, $2.4\\sigma$ from the Cepheid ladder --- the framework favours the CMB/TRGB value at that significance, and forbids the $\\Omega_\\Lambda\\approx0.76$ by which the rival chart would accommodate the ladder value at the same age. Read on the channel-1 $\\Lambda$ it returns the channel-1 $H_0$ (to $0.1\\%$): a consistency, not a prediction (C8). Falsifier: a confirmed ladder $H_0$ with the stellar age standing ($t_\\star H_0\\ge1.0$ against $0.950$).",
+   "statement": "The age--rate locus $t_{\\mathrm{age}}H_0=(\\pi/4)/\\tanh(3\\pi/8)=0.950$, exact for the realisation set and the flat age relation (A8). Read on the fit-independent stellar age ($13.61\\pm0.34$ Gyr): $H_0=68.2\\pm1.7$ km/s/Mpc \\apx, $0.5\\sigma$ from Planck, $0.65\\sigma$ from TRGB, $2.4\\sigma$ from the Cepheid ladder --- the framework favours the CMB/TRGB value at that significance, and forbids the $\\Omega_\\Lambda\\approx0.76$ by which the rival chart would accommodate the ladder value at the same age. Read on the channel-1 $\\Lambda$ it returns the channel-1 $H_0$ (to $0.1\\%$): a consistency, not a prediction (C8). Falsifier: a confirmed ladder $H_0$ with the stellar age standing ($t_\\star H_0\\ge1.0$ against $0.950$).",
    "source": "\\S\\ref{sec:open}; rests on A8, B3, C5, C7\\newline \\pywit{entropy}{p14038}{P3}, \\leanwit{FrcMathlib}{p14038}{P3} \\lean{Entropy.age\\_rate\\_locus, Entropy.locus\\_bracket}",
    "page": "14-entropy/index.html#P3",
    "witness": {
@@ -68208,7 +68978,7 @@
     "p14024",
     "p14025"
    ],
-   "text": "The age–rate locus $t_{\\mathrm{age}}H_0=(\\pi/4)/\\tanh(3\\pi/8)=0.950$, exact for the realisation set. Read on the fit-independent stellar age ($13.61\\pm0.34$ Gyr): $H_0=68.2\\pm1.7$ km/s/Mpc \\apx, $0.5\\sigma$ from Planck, $0.65\\sigma$ from TRGB, $2.4\\sigma$ from the Cepheid ladder — the framework favours the CMB/TRGB value at that significance, and forbids the $\\Omega_\\Lambda\\approx0.76$ by which the rival chart would accommodate the ladder value at the same age. Read on the channel-1 $\\Lambda$ it returns the channel-1 $H_0$ (to $0.1%$): a consistency, not a prediction (C8). Falsifier: a confirmed ladder $H_0$ with the stellar age standing ($t_\\star H_0\\ge1.0$ against $0.950$). \\Ssec:open; rests on A8, B3, C5, C7 p14038, FrcMathlib{P3} Entropy.age_rate_locus, Entropy.locus_bracket"
+   "text": "The age–rate locus $t_{\\mathrm{age}}H_0=(\\pi/4)/\\tanh(3\\pi/8)=0.950$, exact for the realisation set and the flat age relation (A8). Read on the fit-independent stellar age ($13.61\\pm0.34$ Gyr): $H_0=68.2\\pm1.7$ km/s/Mpc \\apx, $0.5\\sigma$ from Planck, $0.65\\sigma$ from TRGB, $2.4\\sigma$ from the Cepheid ladder — the framework favours the CMB/TRGB value at that significance, and forbids the $\\Omega_\\Lambda\\approx0.76$ by which the rival chart would accommodate the ladder value at the same age. Read on the channel-1 $\\Lambda$ it returns the channel-1 $H_0$ (to $0.1%$): a consistency, not a prediction (C8). Falsifier: a confirmed ladder $H_0$ with the stellar age standing ($t_\\star H_0\\ge1.0$ against $0.950$). \\Ssec:open; rests on A8, B3, C5, C7 p14038, FrcMathlib{P3} Entropy.age_rate_locus, Entropy.locus_bracket"
   },
   {
    "paper": "14-entr",
@@ -68335,8 +69105,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "age_coincidence_becomes_octant",
-   "statement": "\\textbf{The age coincidence} $t_0H_\\Lambda\\approx\\pi/4$ becomes the octant: $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.6837$ \\lcdm{} is an output of the realisation set, landing at $0.19\\sigma$ on the fitted $0.685\\pm0.007$ --- never an independent measurement of $\\dS$ (same-channel, X6), a zero-freedom derivation in full standing; the $(\\Lambda,H_0)$ entailment at the channel-1 $\\Lambda$ is this same landing read on $H_0$, not a further prediction.",
-   "source": "Lem.~\\ref{lem:octant}; rests on C5, C7, C8\\newline \\pywit{entropy}{p14030}{X3}, \\leanwit{FrcMathlib}{p14030}{X3} \\lean{Entropy.octant\\_inversion, Entropy.landing\\_bracket}",
+   "statement": "\\textbf{The age coincidence} $t_0H_\\Lambda\\approx\\pi/4$ becomes the octant: $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.6837$ \\lcdm{} is an output of the realisation set, landing at $0.19\\sigma$ on the fitted $0.685\\pm0.007$ --- never an independent measurement of $\\dS$ (same-channel, X6), a derivation with no fitted parameter, conditional on Y1 and on the flat age relation of the standard model (A8); the $(\\Lambda,H_0)$ entailment at the channel-1 $\\Lambda$ is this same landing read on $H_0$, not a further prediction.",
+   "source": "Lem.~\\ref{lem:octant}; rests on A8, C5, C7, C8, Y1\\newline \\pywit{entropy}{p14030}{X3}, \\leanwit{FrcMathlib}{p14030}{X3} \\lean{Entropy.octant\\_inversion, Entropy.landing\\_bracket}",
    "page": "14-entropy/index.html#X3",
    "witness": {
     "py": {
@@ -68365,12 +69135,14 @@
     ]
    },
    "refs": [
+    "p14008",
+    "p14014",
     "p14022",
     "p14024",
     "p14025",
     "p14033"
    ],
-   "text": "The age coincidence $t_0H_\\Lambda\\approx\\pi/4$ becomes the octant: $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.6837$ \\lcdm{} is an output of the realisation set, landing at $0.19\\sigma$ on the fitted $0.685\\pm0.007$ — never an independent measurement of $\\dS$ (same-channel, X6), a zero-freedom derivation in full standing; the $(\\Lambda,H_0)$ entailment at the channel-1 $\\Lambda$ is this same landing read on $H_0$, not a further prediction. Lem. lem:octant; rests on C5, C7, C8 p14030, FrcMathlib{X3} Entropy.octant_inversion, Entropy.landing_bracket"
+   "text": "The age coincidence $t_0H_\\Lambda\\approx\\pi/4$ becomes the octant: $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.6837$ \\lcdm{} is an output of the realisation set, landing at $0.19\\sigma$ on the fitted $0.685\\pm0.007$ — never an independent measurement of $\\dS$ (same-channel, X6), a derivation with no fitted parameter, conditional on Y1 and on the flat age relation of the standard model (A8); the $(\\Lambda,H_0)$ entailment at the channel-1 $\\Lambda$ is this same landing read on $H_0$, not a further prediction. Lem. lem:octant; rests on A8, C5, C7, C8, Y1 p14030, FrcMathlib{X3} Entropy.octant_inversion, Entropy.landing_bracket"
   },
   {
    "paper": "14-entr",
@@ -68638,54 +69410,94 @@
    "name": null,
    "lean_name": null,
    "statement": "The framed substrate: the Carrier's chart $\\F_\\Omega$, $\\Omega=4\\dS+1$, the Subject $\\Fp(\\chron;0,1,\\gen)$, $\\p=4\\kp+1$, with $\\pi=2\\kp$, $\\im=\\gen^{-\\kp}$, $\\E=\\gen^{\\,\\im}$; the four cardinal domains, labelled in the Carrier register and named by the Subject by its counts; the orbital shell with its latitudes; the shell Fourier transform on the phase cycle; time as the drive.",
-   "source": "\\citep{akhtman2025algebra,akhtman2026fourier,akhtman2026spacetime,akhtman2026dimensions}",
+   "source": "\\S\\ref{sub:frc}, \\S\\ref{sec:shell}; \\citep{akhtman2025algebra,akhtman2026fourier,akhtman2026spacetime,akhtman2026dimensions}",
    "page": "20-rh/index.html#A1",
    "witness": {
     "py": null,
     "lean": []
    },
    "refs": [],
-   "text": "The framed substrate: the Carrier's chart $\\F_\\Omega$, $\\Omega=4\\dS+1$, the Subject $\\Fp(\\chron;0,1,\\gen)$, $\\p=4\\kp+1$, with $\\pi=2\\kp$, $\\im=\\gen^{-\\kp}$, $\\E=\\gen^{ \\im}$; the four cardinal domains, labelled in the Carrier register and named by the Subject by its counts; the orbital shell with its latitudes; the shell Fourier transform on the phase cycle; time as the drive. [akhtman2025algebra,akhtman2026fourier,akhtman2026spacetime,akhtman2026dimensions]"
+   "text": "The framed substrate: the Carrier's chart $\\F_\\Omega$, $\\Omega=4\\dS+1$, the Subject $\\Fp(\\chron;0,1,\\gen)$, $\\p=4\\kp+1$, with $\\pi=2\\kp$, $\\im=\\gen^{-\\kp}$, $\\E=\\gen^{ \\im}$; the four cardinal domains, labelled in the Carrier register and named by the Subject by its counts; the orbital shell with its latitudes; the shell Fourier transform on the phase cycle; time as the drive. \\Ssub:frc, \\Ssec:shell; [akhtman2025algebra,akhtman2026fourier,akhtman2026spacetime,akhtman2026dimensions]"
   },
   {
    "paper": "20-rh",
    "no": 20,
    "rid": "20:A2",
-   "key": "p00004",
+   "key": "p29072",
    "label": "A2",
    "block": "A",
-   "tag": "I",
+   "tag": "T",
    "name": null,
    "lean_name": "finitude",
    "statement": "Finitude: the totality is finite: whatever exists is consistent and effectively determinate, and a consistent totality is effectively determinate exactly when it is finite, the theorem \\emph{Finitude}.",
-   "source": "\\citep{akhtman2026finitism}; Prop.~\\ref{prop:registration} (i)",
+   "source": "Prop.~\\ref{prop:registration}(i); \\citep{akhtman2026finitism}; \\href{https://finitering.space/29-finitism/index.html#D6}{29:D6}\\newline \\pywit{rh}{p29072}{A2}, \\leanwit{FrcCore}{p29072}{A2} \\lean{FRC.Logic.so\\_theory\\_decidable, FRC.Logic.so\\_theory\\_complete, FRC.Formation.license\\_distinct, FRC.Formation.license\\_peano}",
    "page": "20-rh/index.html#A2",
    "witness": {
-    "py": null,
-    "lean": []
+    "py": {
+     "href": "py/rh.html#p29072",
+     "script": "rh.py",
+     "line": 1761,
+     "verdict": "pass"
+    },
+    "lean": [
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/SecondOrder",
+      "name": "FRC.Logic.so_theory_decidable",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Logic.so_theory_decidable"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/SecondOrder",
+      "name": "FRC.Logic.so_theory_complete",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Logic.so_theory_complete"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/History",
+      "name": "FRC.Formation.license_distinct",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Formation.license_distinct"
+     },
+     {
+      "lib": "FrcCore",
+      "module": "FrcCore/Theme/History",
+      "name": "FRC.Formation.license_peano",
+      "tier": 0,
+      "ok": true,
+      "page": "lean/core/Theme.html#FRC.Formation.license_peano"
+     }
+    ]
    },
-   "refs": [],
-   "text": "Finitude: the totality is finite: whatever exists is consistent and effectively determinate, and a consistent totality is effectively determinate exactly when it is finite, the theorem Finitude. [akhtman2026finitism]; Prop. prop:registration (i)"
+   "refs": [
+    "p29072"
+   ],
+   "text": "Finitude: the totality is finite: whatever exists is consistent and effectively determinate, and a consistent totality is effectively determinate exactly when it is finite, the theorem Finitude. Prop. prop:registration(i); [akhtman2026finitism]; 29:D6 p29072, FrcCore{A2} FRC.Logic.so_theory_decidable, FRC.Logic.so_theory_complete, FRC.Formation.license_distinct, FRC.Formation.license_peano"
   },
   {
    "paper": "20-rh",
    "no": 20,
    "rid": "20:A3",
-   "key": "p00003",
+   "key": "p20131",
    "label": "A3",
    "block": "A",
    "tag": "I",
    "name": null,
    "lean_name": "completeness_of_totality",
    "statement": "Completeness: the totality is complete, that is, whatever exists is registered within it, and it has no outside and no host.",
-   "source": "\\citep{akhtman2026dimensions}; Prop.~\\ref{prop:registration} (ii)",
+   "source": "Prop.~\\ref{prop:registration}(ii); \\citep{akhtman2026dimensions}",
    "page": "20-rh/index.html#A3",
    "witness": {
     "py": null,
     "lean": []
    },
    "refs": [],
-   "text": "Completeness: the totality is complete, that is, whatever exists is registered within it, and it has no outside and no host. [akhtman2026dimensions]; Prop. prop:registration (ii)"
+   "text": "Completeness: the totality is complete, that is, whatever exists is registered within it, and it has no outside and no host. Prop. prop:registration(ii); [akhtman2026dimensions]"
   },
   {
    "paper": "20-rh",
@@ -68698,7 +69510,7 @@
    "name": null,
    "lean_name": "incompleteness_of_observation",
    "statement": "Observation: for any labelling of capacity $R$ the registered Universe embeds in the shell of $R$ members, and among $R+1$ members two share a residue; every observation is a registration by an embedded part of $o<\\Omega$ states; every labelling identifies two members, and a complete labelling needs the whole count; one translation carries each member to each.",
-   "source": "Prop.~\\ref{prop:registration} (iii)\\newline \\pywit{rh}{p00197}{A4}, \\leanwit{FrcCore}{p00197}{A4} \\lean{FRC.Foundation.registered\\_finite, FRC.Foundation.no\\_unlimited\\_supply, FRC.Foundation.observer\\_part, FRC.Foundation.complete\\_needs\\_whole, FRC.Foundation.translation\\_torsor}",
+   "source": "Prop.~\\ref{prop:registration}(iii); \\href{https://finitering.space/ledger.html#A4}{00:A4}\\newline \\pywit{rh}{p00197}{A4}, \\leanwit{FrcCore}{p00197}{A4} \\lean{FRC.Foundation.registered\\_finite, FRC.Foundation.no\\_unlimited\\_supply, FRC.Foundation.observer\\_part, FRC.Foundation.complete\\_needs\\_whole, FRC.Foundation.translation\\_torsor}",
    "page": "20-rh/index.html#A4",
    "witness": {
     "py": {
@@ -68750,8 +69562,10 @@
      }
     ]
    },
-   "refs": [],
-   "text": "Observation: for any labelling of capacity $R$ the registered Universe embeds in the shell of $R$ members, and among $R+1$ members two share a residue; every observation is a registration by an embedded part of $o<\\Omega$ states; every labelling identifies two members, and a complete labelling needs the whole count; one translation carries each member to each. Prop. prop:registration (iii) p00197, FrcCore{A4} FRC.Foundation.registered_finite, FRC.Foundation.no_unlimited_supply, FRC.Foundation.observer_part, FRC.Foundation.complete_needs_whole, FRC.Foundation.translation_torsor"
+   "refs": [
+    "p00227"
+   ],
+   "text": "Observation: for any labelling of capacity $R$ the registered Universe embeds in the shell of $R$ members, and among $R+1$ members two share a residue; every observation is a registration by an embedded part of $o<\\Omega$ states; every labelling identifies two members, and a complete labelling needs the whole count; one translation carries each member to each. Prop. prop:registration(iii); 00:A4 p00197, FrcCore{A4} FRC.Foundation.registered_finite, FRC.Foundation.no_unlimited_supply, FRC.Foundation.observer_part, FRC.Foundation.complete_needs_whole, FRC.Foundation.translation_torsor"
   },
   {
    "paper": "20-rh",
@@ -68764,14 +69578,16 @@
    "name": null,
    "lean_name": null,
    "statement": "The Carrier: a timeless torsor of $\\Omega$ elements, its cardinality its only absolute characteristic; reframings $x\\mapsto ax+b$ are automorphisms, so $0$, $1$, $-1$ are frame data; a Subject's frame charts it as the prime field $\\F_\\Omega$, never the Carrier. Its capacity $\\dS$ is the horizon entropy, $\\Omega=4\\dS+1$, and a Subject is embedded under $\\p^{2}<\\Omega$.",
-   "source": "Rem.~\\ref{rem:holographic}, Def.~\\ref{def:shells}",
+   "source": "Rem.~\\ref{rem:holographic}, Def.~\\ref{def:shells}; \\href{https://finitering.space/ledger.html#A6}{00:A6}",
    "page": "20-rh/index.html#A5",
    "witness": {
     "py": null,
     "lean": []
    },
-   "refs": [],
-   "text": "The Carrier: a timeless torsor of $\\Omega$ elements, its cardinality its only absolute characteristic; reframings $x\\mapsto ax+b$ are automorphisms, so $0$, $1$, $-1$ are frame data; a Subject's frame charts it as the prime field $\\F_\\Omega$, never the Carrier. Its capacity $\\dS$ is the horizon entropy, $\\Omega=4\\dS+1$, and a Subject is embedded under $\\p^{2}<\\Omega$. Rem. rem:holographic, Def. def:shells"
+   "refs": [
+    "p00197"
+   ],
+   "text": "The Carrier: a timeless torsor of $\\Omega$ elements, its cardinality its only absolute characteristic; reframings $x\\mapsto ax+b$ are automorphisms, so $0$, $1$, $-1$ are frame data; a Subject's frame charts it as the prime field $\\F_\\Omega$, never the Carrier. Its capacity $\\dS$ is the horizon entropy, $\\Omega=4\\dS+1$, and a Subject is embedded under $\\p^{2}<\\Omega$. Rem. rem:holographic, Def. def:shells; 00:A6"
   },
   {
    "paper": "20-rh",
@@ -68784,14 +69600,14 @@
    "name": null,
    "lean_name": null,
    "statement": "The classical apparatus, as the chart of the shell: the explicit formula $\\psi(x)=x-\\sum_\\rho x^{\\rho}/\\rho-\\dots$; the line $\\Real s=\\half$, the pole at $1$ and the symmetry $s\\mapsto1-s$; the dilation generator $-i(x\\partial_x+\\tfrac12)$ of Berry--Keating; the first eighty heights of the zeros of $\\zeta$; Riemann's formula for the count $\\pi(x)$ of the primes and Perron's formula; the Riemann spectrum of the primes.",
-   "source": "\\citep{riemann1859,edwards1974,titchmarsh1986,berry1999,mazurstein2016,odlyzkotables}; \\S\\ref{sec:dual}, \\S\\ref{sec:drive}, \\S\\ref{sec:exhibit}, \\S\\ref{sec:discussion}",
+   "source": "\\S\\ref{sec:dual}, \\S\\ref{sec:drive}, \\S\\ref{sec:exhibit}, \\S\\ref{sec:discussion}; \\citep{riemann1859,edwards1974,titchmarsh1986,berry1999,mazurstein2016,odlyzkotables}",
    "page": "20-rh/index.html#A6",
    "witness": {
     "py": null,
     "lean": []
    },
    "refs": [],
-   "text": "The classical apparatus, as the chart of the shell: the explicit formula $\\psi(x)=x-\\sum_\\rho x^{\\rho}/\\rho-\\dots$; the line $\\Real s=\\half$, the pole at $1$ and the symmetry $s\\mapsto1-s$; the dilation generator $-i(x\\partial_x+\\tfrac12)$ of Berry–Keating; the first eighty heights of the zeros of $\\zeta$; Riemann's formula for the count $\\pi(x)$ of the primes and Perron's formula; the Riemann spectrum of the primes. [riemann1859,edwards1974,titchmarsh1986,berry1999,mazurstein2016,odlyzkotables]; \\Ssec:dual, \\Ssec:drive, \\Ssec:exhibit, \\Ssec:discussion"
+   "text": "The classical apparatus, as the chart of the shell: the explicit formula $\\psi(x)=x-\\sum_\\rho x^{\\rho}/\\rho-\\dots$; the line $\\Real s=\\half$, the pole at $1$ and the symmetry $s\\mapsto1-s$; the dilation generator $-i(x\\partial_x+\\tfrac12)$ of Berry–Keating; the first eighty heights of the zeros of $\\zeta$; Riemann's formula for the count $\\pi(x)$ of the primes and Perron's formula; the Riemann spectrum of the primes. \\Ssec:dual, \\Ssec:drive, \\Ssec:exhibit, \\Ssec:discussion; [riemann1859,edwards1974,titchmarsh1986,berry1999,mazurstein2016,odlyzkotables]"
   },
   {
    "paper": "20-rh",
@@ -68804,14 +69620,14 @@
    "name": null,
    "lean_name": null,
    "statement": "The chart's known off-line case: the Davenport--Heilbronn series, a Dirichlet series with a functional equation under $s\\mapsto1-s$ and no Euler product, has zeros off the line, the first pair $s=0.8085171825+85.6993484854\\,i$ and $1-\\bar s$.",
-   "source": "\\citep{davenport1936,titchmarsh1986,spira1994}; Prop.~\\ref{prop:classical}",
+   "source": "Prop.~\\ref{prop:classical}; \\citep{davenport1936,titchmarsh1986,spira1994}",
    "page": "20-rh/index.html#A8",
    "witness": {
     "py": null,
     "lean": []
    },
    "refs": [],
-   "text": "The chart's known off-line case: the Davenport–Heilbronn series, a Dirichlet series with a functional equation under $s\\mapsto1-s$ and no Euler product, has zeros off the line, the first pair $s=0.8085171825+85.6993484854 i$ and $1-\\bar s$. [davenport1936,titchmarsh1986,spira1994]; Prop. prop:classical"
+   "text": "The chart's known off-line case: the Davenport–Heilbronn series, a Dirichlet series with a functional equation under $s\\mapsto1-s$ and no Euler product, has zeros off the line, the first pair $s=0.8085171825+85.6993484854 i$ and $1-\\bar s$. Prop. prop:classical; [davenport1936,titchmarsh1986,spira1994]"
   },
   {
    "paper": "20-rh",
@@ -68824,14 +69640,14 @@
    "name": null,
    "lean_name": null,
    "statement": "The bounded forms [chart]: Lagarias's inequality $\\sigma(n)\\le H_n+\\exp(H_n)\\log H_n$ holds at every $n\\le\\Omega$, by the verified range of Robin's inequality with Lagarias's lemma. Schoenfeld's inequality $|\\pi(x)-\\mathrm{li}(x)|<\\sqrt{x}\\log x/8\\pi$ holds for $2657\\le x\\le1.101\\cdot10^{26}$, and with the constant $10$ for $2\\le x\\le2.738\\cdot10^{32}$, so on the window of every Subject. With no bound Lagarias's form is equivalent to the classical formulation.",
-   "source": "\\citep{robin1984,morrill2021,lagarias2002,schoenfeld1976,johnston2022}; Prop.~\\ref{prop:bounded}",
+   "source": "Prop.~\\ref{prop:bounded}; \\citep{robin1984,morrill2021,lagarias2002,schoenfeld1976,johnston2022}",
    "page": "20-rh/index.html#A13",
    "witness": {
     "py": null,
     "lean": []
    },
    "refs": [],
-   "text": "The bounded forms [chart]: Lagarias's inequality $\\sigma(n)\\le H_n+\\exp(H_n)\\log H_n$ holds at every $n\\le\\Omega$, by the verified range of Robin's inequality with Lagarias's lemma. Schoenfeld's inequality $|\\pi(x)-\\mathrm{li}(x)|<\\sqrt{x}\\log x/8\\pi$ holds for $2657\\le x\\le1.101\\cdot10^{26}$, and with the constant $10$ for $2\\le x\\le2.738\\cdot10^{32}$, so on the window of every Subject. With no bound Lagarias's form is equivalent to the classical formulation. [robin1984,morrill2021,lagarias2002,schoenfeld1976,johnston2022]; Prop. prop:bounded"
+   "text": "The bounded forms [chart]: Lagarias's inequality $\\sigma(n)\\le H_n+\\exp(H_n)\\log H_n$ holds at every $n\\le\\Omega$, by the verified range of Robin's inequality with Lagarias's lemma. Schoenfeld's inequality $|\\pi(x)-\\mathrm{li}(x)|<\\sqrt{x}\\log x/8\\pi$ holds for $2657\\le x\\le1.101\\cdot10^{26}$, and with the constant $10$ for $2\\le x\\le2.738\\cdot10^{32}$, so on the window of every Subject. With no bound Lagarias's form is equivalent to the classical formulation. Prop. prop:bounded; [robin1984,morrill2021,lagarias2002,schoenfeld1976,johnston2022]"
   },
   {
    "paper": "20-rh",
@@ -68844,7 +69660,7 @@
    "name": null,
    "lean_name": "registration_onto_universe",
    "statement": "Registration: a labelling of any totality is onto its registered Universe, each of whose residues has a member; two shells each registered whole within the other have one count.",
-   "source": "Prop.~\\ref{prop:registration} (ii)\\newline \\pywit{rh}{p20129}{A14}, \\leanwit{FrcCore}{p20129}{A14} \\lean{FRC.Foundation.registration\\_onto, FRC.Foundation.mutual\\_registration\\_count}",
+   "source": "Prop.~\\ref{prop:registration}(ii)\\newline \\pywit{rh}{p20129}{A14}, \\leanwit{FrcCore}{p20129}{A14} \\lean{FRC.Foundation.registration\\_onto, FRC.Foundation.mutual\\_registration\\_count}",
    "page": "20-rh/index.html#A14",
    "witness": {
     "py": {
@@ -68873,7 +69689,7 @@
     ]
    },
    "refs": [],
-   "text": "Registration: a labelling of any totality is onto its registered Universe, each of whose residues has a member; two shells each registered whole within the other have one count. Prop. prop:registration (ii) p20129, FrcCore{A14} FRC.Foundation.registration_onto, FRC.Foundation.mutual_registration_count"
+   "text": "Registration: a labelling of any totality is onto its registered Universe, each of whose residues has a member; two shells each registered whole within the other have one count. Prop. prop:registration(ii) p20129, FrcCore{A14} FRC.Foundation.registration_onto, FRC.Foundation.mutual_registration_count"
   },
   {
    "paper": "20-rh",
@@ -69196,7 +70012,7 @@
     "py": {
      "href": "py/rh.html#p20113",
      "script": "rh.py",
-     "line": 1796,
+     "line": 1845,
      "verdict": "pass"
     },
     "lean": [
@@ -69240,7 +70056,7 @@
     "py": {
      "href": "py/rh.html#p20114",
      "script": "rh.py",
-     "line": 1800,
+     "line": 1849,
      "verdict": "pass"
     },
     "lean": [
@@ -69284,7 +70100,7 @@
     "py": {
      "href": "py/rh.html#p20116",
      "script": "rh.py",
-     "line": 1804,
+     "line": 1853,
      "verdict": "pass"
     },
     "lean": []
@@ -69313,7 +70129,7 @@
     "py": {
      "href": "py/rh.html#p20117",
      "script": "rh.py",
-     "line": 1808,
+     "line": 1857,
      "verdict": "pass"
     },
     "lean": [
@@ -69357,7 +70173,7 @@
     "py": {
      "href": "py/rh.html#p20118",
      "script": "rh.py",
-     "line": 1813,
+     "line": 1862,
      "verdict": "pass"
     },
     "lean": [
@@ -69410,7 +70226,7 @@
     "py": {
      "href": "py/rh.html#p20119",
      "script": "rh.py",
-     "line": 1817,
+     "line": 1866,
      "verdict": "pass"
     },
     "lean": [
@@ -69601,7 +70417,7 @@
    "name": null,
    "lean_name": "parseval_identity",
    "statement": "The Parseval identity: $\\sum_k\\hat v(k)\\hat v(-k)=-\\sum_x v(x)^{2}$ on every shell, the finite Parseval identity of the cycle with the self-pairing $-1$ instead of the complex norm; in the chart of the cycle the $\\p-1$ complex characters are an orthogonal basis with $\\lVert\\chi_j\\rVert^{2}=\\p-1$ and the same identity becomes $\\sum_j|\\hat v_{\\mathbb C}(j)|^{2}=(\\p-1)\\sum|v|^{2}$.",
-   "source": "Thm.~\\ref{thm:hp} (ii), Rem.~\\ref{rem:parseval}\\newline \\pywit{rh}{p20044}{E13}, \\leanwit{FrcCore}{p20044}{E13}, \\leanwit{FrcMathlib}{p20044}{E13} \\lean{FRC.Horizon.parseval\\_cycle, Rh.chi\\_orthogonal, Rh.chi\\_parseval, Rh.chi\\_inversion, FRC.Horizon.parseval\\_residues}",
+   "source": "Thm.~\\ref{thm:hp}(ii), Rem.~\\ref{rem:parseval}\\newline \\pywit{rh}{p20044}{E13}, \\leanwit{FrcCore}{p20044}{E13}, \\leanwit{FrcMathlib}{p20044}{E13} \\lean{FRC.Horizon.parseval\\_cycle, Rh.chi\\_orthogonal, Rh.chi\\_parseval, Rh.chi\\_inversion, FRC.Horizon.parseval\\_residues}",
    "page": "20-rh/index.html#E13",
    "witness": {
     "py": {
@@ -69654,7 +70470,7 @@
     ]
    },
    "refs": [],
-   "text": "The Parseval identity: $\\sum_k\\hat v(k)\\hat v(-k)=-\\sum_x v(x)^{2}$ on every shell, the finite Parseval identity of the cycle with the self-pairing $-1$ instead of the complex norm; in the chart of the cycle the $\\p-1$ complex characters are an orthogonal basis with $\\lVert\\chi_j\\rVert^{2}=\\p-1$ and the same identity becomes $\\sum_j|\\hat v_{\\mathbb C}(j)|^{2}=(\\p-1)\\sum|v|^{2}$. Thm. thm:hp (ii), Rem. rem:parseval p20044, FrcCore{E13}, FrcMathlib{E13} FRC.Horizon.parseval_cycle, Rh.chi_orthogonal, Rh.chi_parseval, Rh.chi_inversion, FRC.Horizon.parseval_residues"
+   "text": "The Parseval identity: $\\sum_k\\hat v(k)\\hat v(-k)=-\\sum_x v(x)^{2}$ on every shell, the finite Parseval identity of the cycle with the self-pairing $-1$ instead of the complex norm; in the chart of the cycle the $\\p-1$ complex characters are an orthogonal basis with $\\lVert\\chi_j\\rVert^{2}=\\p-1$ and the same identity becomes $\\sum_j|\\hat v_{\\mathbb C}(j)|^{2}=(\\p-1)\\sum|v|^{2}$. Thm. thm:hp(ii), Rem. rem:parseval p20044, FrcCore{E13}, FrcMathlib{E13} FRC.Horizon.parseval_cycle, Rh.chi_orthogonal, Rh.chi_parseval, Rh.chi_inversion, FRC.Horizon.parseval_residues"
   },
   {
    "paper": "20-rh",
@@ -69667,7 +70483,7 @@
    "name": null,
    "lean_name": "parity_explicit_formula",
    "statement": "The parity and the explicit formula: (iv) $W^{2}=-J$, $F^{2}=J$, $F^{4}=1$; (v) for every vector and every $x\\le\\p-1$, $\\sum_{y\\le x}v(y)=-\\sum_k\\hat v(k)S_k(x)$ with $S_k(x)=\\sum_{y\\le x}y^{-k}$ and $S_0(x)=x$, along the meridian, from the inversion on the residues with the self-pairing $-1$.",
-   "source": "Thm.~\\ref{thm:hp} (iv), (v)\\newline \\pywit{rh}{p20092}{E14}, \\leanwit{FrcCore}{p20092}{E14} \\lean{FRC.Horizon.transform\\_square, FRC.Horizon.geom\\_sum\\_unit, FRC.Horizon.inversion\\_res, FRC.Horizon.explicit\\_formula\\_meridian, FRC.Horizon.explicit\\_formula\\_cycle, FRC.Shell.Frame.F\\_sq, FRC.Shell.Frame.J\\_sq}",
+   "source": "Thm.~\\ref{thm:hp}(iv), (v)\\newline \\pywit{rh}{p20092}{E14}, \\leanwit{FrcCore}{p20092}{E14} \\lean{FRC.Horizon.transform\\_square, FRC.Horizon.geom\\_sum\\_unit, FRC.Horizon.inversion\\_res, FRC.Horizon.explicit\\_formula\\_meridian, FRC.Horizon.explicit\\_formula\\_cycle, FRC.Shell.Frame.F\\_sq, FRC.Shell.Frame.J\\_sq}",
    "page": "20-rh/index.html#E14",
    "witness": {
     "py": {
@@ -69736,7 +70552,7 @@
     ]
    },
    "refs": [],
-   "text": "The parity and the explicit formula: (iv) $W^{2}=-J$, $F^{2}=J$, $F^{4}=1$; (v) for every vector and every $x\\le\\p-1$, $\\sum_{y\\le x}v(y)=-\\sum_k\\hat v(k)S_k(x)$ with $S_k(x)=\\sum_{y\\le x}y^{-k}$ and $S_0(x)=x$, along the meridian, from the inversion on the residues with the self-pairing $-1$. Thm. thm:hp (iv), (v) p20092, FrcCore{E14} FRC.Horizon.transform_square, FRC.Horizon.geom_sum_unit, FRC.Horizon.inversion_res, FRC.Horizon.explicit_formula_meridian, FRC.Horizon.explicit_formula_cycle, FRC.Shell.Frame.F_sq, FRC.Shell.Frame.J_sq"
+   "text": "The parity and the explicit formula: (iv) $W^{2}=-J$, $F^{2}=J$, $F^{4}=1$; (v) for every vector and every $x\\le\\p-1$, $\\sum_{y\\le x}v(y)=-\\sum_k\\hat v(k)S_k(x)$ with $S_k(x)=\\sum_{y\\le x}y^{-k}$ and $S_0(x)=x$, along the meridian, from the inversion on the residues with the self-pairing $-1$. Thm. thm:hp(iv), (v) p20092, FrcCore{E14} FRC.Horizon.transform_square, FRC.Horizon.geom_sum_unit, FRC.Horizon.inversion_res, FRC.Horizon.explicit_formula_meridian, FRC.Horizon.explicit_formula_cycle, FRC.Shell.Frame.F_sq, FRC.Shell.Frame.J_sq"
   },
   {
    "paper": "20-rh",
@@ -69755,7 +70571,7 @@
     "py": {
      "href": "py/rh.html#p20094",
      "script": "rh.py",
-     "line": 1740,
+     "line": 1789,
      "verdict": "pass"
     },
     "lean": [
@@ -69910,10 +70726,10 @@
     ]
    },
    "refs": [
-    "p00003",
-    "p00004",
     "p00197",
-    "p20101"
+    "p20101",
+    "p20131",
+    "p29072"
    ],
    "text": "The closure. The zeros of a shell are its residues other than $0$ and $1$, and there are no others (G6). “All the zeros” of the Carrier is one complete list, the $\\Omega-2$ residues of its chart other than $0$ and $1$ (A2, A3). No embedded Subject holds it whole (A4): every labelling by its $\\p<\\Omega-2$ states identifies two zeros. Thm. thm:closure p20079, FrcCore{F7} FRC.Horizon.closure, FRC.Horizon.closure_lab, FRC.Horizon.zeros_fill, FRC.Horizon.zeros_not_held, FRC.Horizon.zero_injective"
   },
@@ -69954,7 +70770,7 @@
     "py": {
      "href": "py/rh.html#p20097",
      "script": "rh.py",
-     "line": 1949,
+     "line": 1998,
      "verdict": "pass"
     },
     "lean": [
@@ -70015,7 +70831,7 @@
     "py": {
      "href": "py/rh.html#p20098",
      "script": "rh.py",
-     "line": 1953,
+     "line": 2002,
      "verdict": "pass"
     },
     "lean": [
@@ -70103,7 +70919,7 @@
     "py": {
      "href": "py/rh.html#p20100",
      "script": "rh.py",
-     "line": 1956,
+     "line": 2005,
      "verdict": "pass"
     },
     "lean": [
@@ -70173,7 +70989,7 @@
     "py": {
      "href": "py/rh.html#p20101",
      "script": "rh.py",
-     "line": 1959,
+     "line": 2008,
      "verdict": "pass"
     },
     "lean": [
@@ -70244,7 +71060,7 @@
     "py": {
      "href": "py/rh.html#p20102",
      "script": "rh.py",
-     "line": 1962,
+     "line": 2011,
      "verdict": "pass"
     },
     "lean": [
@@ -70340,7 +71156,7 @@
     "py": {
      "href": "py/rh.html#p20104",
      "script": "rh.py",
-     "line": 1965,
+     "line": 2014,
      "verdict": "pass"
     },
     "lean": [
@@ -70385,7 +71201,7 @@
     "py": {
      "href": "py/rh.html#p20105",
      "script": "rh.py",
-     "line": 1968,
+     "line": 2017,
      "verdict": "pass"
     },
     "lean": [
@@ -70465,7 +71281,7 @@
     "py": {
      "href": "py/rh.html#p20107",
      "script": "rh.py",
-     "line": 1971,
+     "line": 2020,
      "verdict": "pass"
     },
     "lean": [
@@ -70554,7 +71370,7 @@
     "py": {
      "href": "py/rh.html#p20111",
      "script": "rh.py",
-     "line": 1974,
+     "line": 2023,
      "verdict": "pass"
     },
     "lean": [
@@ -70668,7 +71484,7 @@
     "py": {
      "href": "py/rh.html#p20115",
      "script": "rh.py",
-     "line": 1978,
+     "line": 2027,
      "verdict": "pass"
     },
     "lean": [
@@ -70736,13 +71552,13 @@
    "name": null,
    "lean_name": "hilbert_polya_operator",
    "statement": "The Hilbert--P\\'olya operator: on every framed shell let $[v,w]=\\sum_{x\\ne0}v(x)\\,w(x^{-1})$. The modes are orthogonal for it, $[x^{k},x^{m}]=-1$ for $k=m$ and $0$ otherwise. So $\\gamma_k[x^{k},x^{m}]=\\gamma_m[x^{k},x^{m}]$ for every two modes, and the generator is self-adjoint for it on every vector, with the frequencies as its spectrum.",
-   "source": "Thm.~\\ref{thm:generator} (iii); rests on B4, E12, G4\\newline \\pywit{rh}{p20120}{G15}, \\leanwit{FrcCore}{p20120}{G15} \\lean{FRC.Horizon.gram\\_conj\\_self, FRC.Horizon.gram\\_conj\\_ne, FRC.Horizon.generator\\_selfadjoint, FRC.Horizon.generator\\_selfadjoint\\_vector, FRC.Horizon.eigen\\_selfadjoint\\_vector, FRC.Horizon.generator\\_spectrum}",
+   "source": "Thm.~\\ref{thm:generator}(iii); rests on B4, E12, G4\\newline \\pywit{rh}{p20120}{G15}, \\leanwit{FrcCore}{p20120}{G15} \\lean{FRC.Horizon.gram\\_conj\\_self, FRC.Horizon.gram\\_conj\\_ne, FRC.Horizon.generator\\_selfadjoint, FRC.Horizon.generator\\_selfadjoint\\_vector, FRC.Horizon.eigen\\_selfadjoint\\_vector, FRC.Horizon.generator\\_spectrum}",
    "page": "20-rh/index.html#G15",
    "witness": {
     "py": {
      "href": "py/rh.html#p20120",
      "script": "rh.py",
-     "line": 1981,
+     "line": 2030,
      "verdict": "pass"
     },
     "lean": [
@@ -70801,7 +71617,7 @@
     "p20043",
     "p20099"
    ],
-   "text": "The Hilbert–P\\'olya operator: on every framed shell let $[v,w]=\\sum_{x\\ne0}v(x) w(x^{-1})$. The modes are orthogonal for it, $[x^{k},x^{m}]=-1$ for $k=m$ and $0$ otherwise. So $\\gamma_k[x^{k},x^{m}]=\\gamma_m[x^{k},x^{m}]$ for every two modes, and the generator is self-adjoint for it on every vector, with the frequencies as its spectrum. Thm. thm:generator (iii); rests on B4, E12, G4 p20120, FrcCore{G15} FRC.Horizon.gram_conj_self, FRC.Horizon.gram_conj_ne, FRC.Horizon.generator_selfadjoint, FRC.Horizon.generator_selfadjoint_vector, FRC.Horizon.eigen_selfadjoint_vector, FRC.Horizon.generator_spectrum"
+   "text": "The Hilbert–P\\'olya operator: on every framed shell let $[v,w]=\\sum_{x\\ne0}v(x) w(x^{-1})$. The modes are orthogonal for it, $[x^{k},x^{m}]=-1$ for $k=m$ and $0$ otherwise. So $\\gamma_k[x^{k},x^{m}]=\\gamma_m[x^{k},x^{m}]$ for every two modes, and the generator is self-adjoint for it on every vector, with the frequencies as its spectrum. Thm. thm:generator(iii); rests on B4, E12, G4 p20120, FrcCore{G15} FRC.Horizon.gram_conj_self, FRC.Horizon.gram_conj_ne, FRC.Horizon.generator_selfadjoint, FRC.Horizon.generator_selfadjoint_vector, FRC.Horizon.eigen_selfadjoint_vector, FRC.Horizon.generator_spectrum"
   },
   {
    "paper": "20-rh",
@@ -70840,7 +71656,7 @@
     "py": {
      "href": "py/rh.html#p20122",
      "script": "rh.py",
-     "line": 1984,
+     "line": 2033,
      "verdict": "pass"
     },
     "lean": [
@@ -71040,7 +71856,7 @@
     "py": {
      "href": "py/rh.html#p20123",
      "script": "rh.py",
-     "line": 1990,
+     "line": 2039,
      "verdict": "pass"
     },
     "lean": [
@@ -71133,7 +71949,7 @@
     "py": {
      "href": "py/rh.html#p20125",
      "script": "rh.py",
-     "line": 1995,
+     "line": 2044,
      "verdict": "pass"
     },
     "lean": [
@@ -71185,7 +72001,7 @@
     "py": {
      "href": "py/rh.html#p20126",
      "script": "rh.py",
-     "line": 1998,
+     "line": 2047,
      "verdict": "pass"
     },
     "lean": [
@@ -71277,7 +72093,7 @@
     "py": {
      "href": "py/rh.html#p20127",
      "script": "rh.py",
-     "line": 2002,
+     "line": 2051,
      "verdict": "pass"
     },
     "lean": [
@@ -71354,7 +72170,7 @@
     "py": {
      "href": "py/rh.html#p20128",
      "script": "rh.py",
-     "line": 2005,
+     "line": 2054,
      "verdict": "pass"
     },
     "lean": [
@@ -71597,7 +72413,7 @@
     "py": {
      "href": "py/rh.html#p20130",
      "script": "rh.py",
-     "line": 2008,
+     "line": 2057,
      "verdict": "pass"
     },
     "lean": [
@@ -71781,7 +72597,7 @@
     "py": {
      "href": "py/rh.html#p20108",
      "script": "rh.py",
-     "line": 2025,
+     "line": 2074,
      "verdict": "pass"
     },
     "lean": [
@@ -71827,7 +72643,7 @@
     "py": {
      "href": "py/rh.html#p20109",
      "script": "rh.py",
-     "line": 2028,
+     "line": 2077,
      "verdict": "pass"
     },
     "lean": [
@@ -71889,7 +72705,7 @@
     "py": {
      "href": "py/rh.html#p20110",
      "script": "rh.py",
-     "line": 2031,
+     "line": 2080,
      "verdict": "pass"
     },
     "lean": [
@@ -75287,6 +76103,26 @@
   {
    "paper": "22-qm",
    "no": 22,
+   "rid": "22:A11",
+   "key": "p22077",
+   "label": "A11",
+   "block": "A",
+   "tag": "I",
+   "name": null,
+   "lean_name": null,
+   "statement": "Cirel'son's theorem: two pairs of $\\pm1$-valued involutions on a Hilbert space give a CHSH value of at most $2\\sqrt2$ [chart]. The construction meets it through the comparison embedding of its tally ring in $\\Cplx$ [chart].",
+   "source": "Rem.~\\ref{prop:boundary}; \\citep{cirelson1980}",
+   "page": "22-quantum/index.html#A11",
+   "witness": {
+    "py": null,
+    "lean": []
+   },
+   "refs": [],
+   "text": "Cirel'son's theorem: two pairs of $\\pm1$-valued involutions on a Hilbert space give a CHSH value of at most $2\\sqrt2$ [chart]. The construction meets it through the comparison embedding of its tally ring in $\\Cplx$ [chart]. Rem. prop:boundary; [cirelson1980]"
+  },
+  {
+   "paper": "22-qm",
+   "no": 22,
    "rid": "22:B1",
    "key": "p22009",
    "label": "B1",
@@ -76250,20 +77086,20 @@
    "paper": "22-qm",
    "no": 22,
    "rid": "22:C14",
-   "key": "p22030",
+   "key": "p22074",
    "label": "C14",
    "block": "C",
    "tag": "T",
    "name": null,
    "lean_name": "granularity_ceiling",
-   "statement": "The granularity ceiling: the representable coherent-splitting depth is the largest $k$ at which $d$ times the minimal tally norm of Proposition~\\ref{prop:granularity} stays below $\\Omega$, and resolution finer than $1/\\Omega$ lies outside the derived Born regime.",
-   "source": "Prop.~\\ref{prop:granularity}\\newline \\pywit{quantum}{p22030}{C14}, \\leanwit{FrcCore}{p22030}{C14}, \\leanwit{FrcMathlib}{p22030}{C14} \\lean{FRC.Interference.hadamard\\_even, FRC.Interference.hadamard\\_odd, FRC.Interference.tally\\_norm\\_mono, FRC.Interference.ceiling\\_641, Quantum.gaussian\\_layers, Quantum.gaussian\\_minimal, Quantum.gaussian\\_norm, Quantum.tally\\_norm\\_eq}",
+   "statement": "The granularity ceiling: the representable coherent-splitting depth is the largest $k$ at which $d$ times the minimal tally norm of Proposition~\\ref{prop:granularity} stays below the tally window $\\Omega$; an embedded Subject of the physical Carrier registers probabilities with heights below the decidability horizon $\\Omega^{1/4}$, so single-shot resolution finer than $\\Omega^{-1/4}$ lies outside what it registers.",
+   "source": "Prop.~\\ref{prop:granularity}, \\citep{akhtman2026dimensions}\\newline \\pywit{quantum}{p22074}{C14}, \\leanwit{FrcCore}{p22074}{C14}, \\leanwit{FrcMathlib}{p22074}{C14} \\lean{FRC.Interference.hadamard\\_even, FRC.Interference.hadamard\\_odd, FRC.Interference.tally\\_norm\\_mono, FRC.Interference.ceiling\\_641, Quantum.gaussian\\_layers, Quantum.gaussian\\_minimal, Quantum.gaussian\\_norm, Quantum.tally\\_norm\\_eq}",
    "page": "22-quantum/index.html#C14",
    "witness": {
     "py": {
-     "href": "py/quantum.html#p22030",
+     "href": "py/quantum.html#p22074",
      "script": "p22_quantum.py",
-     "line": 1071,
+     "line": 1072,
      "verdict": "pass"
     },
     "lean": [
@@ -76334,7 +77170,7 @@
     ]
    },
    "refs": [],
-   "text": "The granularity ceiling: the representable coherent-splitting depth is the largest $k$ at which $d$ times the minimal tally norm of Proposition prop:granularity stays below $\\Omega$, and resolution finer than $1/\\Omega$ lies outside the derived Born regime. Prop. prop:granularity p22030, FrcCore{C14}, FrcMathlib{C14} FRC.Interference.hadamard_even, FRC.Interference.hadamard_odd, FRC.Interference.tally_norm_mono, FRC.Interference.ceiling_641, Quantum.gaussian_layers, Quantum.gaussian_minimal, Quantum.gaussian_norm, Quantum.tally_norm_eq"
+   "text": "The granularity ceiling: the representable coherent-splitting depth is the largest $k$ at which $d$ times the minimal tally norm of Proposition prop:granularity stays below the tally window $\\Omega$; an embedded Subject of the physical Carrier registers probabilities with heights below the decidability horizon $\\Omega^{1/4}$, so single-shot resolution finer than $\\Omega^{-1/4}$ lies outside what it registers. Prop. prop:granularity, [akhtman2026dimensions] p22074, FrcCore{C14}, FrcMathlib{C14} FRC.Interference.hadamard_even, FRC.Interference.hadamard_odd, FRC.Interference.tally_norm_mono, FRC.Interference.ceiling_641, Quantum.gaussian_layers, Quantum.gaussian_minimal, Quantum.gaussian_norm, Quantum.tally_norm_eq"
   },
   {
    "paper": "22-qm",
@@ -77688,20 +78524,20 @@
    "paper": "22-qm",
    "no": 22,
    "rid": "22:P5",
-   "key": "p22056",
+   "key": "p22075",
    "label": "P5",
    "block": "P",
    "tag": "T",
    "name": null,
    "lean_name": "quantum_computation_standard",
-   "statement": "Quantum computation succeeds as standard quantum mechanics prescribes at every accessible depth; the first deviation, if any, is quantised at the unit-core ceiling $k^*=408$ ($204$ for $\\sqrt\\Omega$), not gradual.",
-   "source": "Prop.~\\ref{prop:granularity}; rests on Z3, C14\\newline \\pywit{quantum}{p22056}{P5}, \\leanwit{FrcCore}{p22056}{P5}, \\leanwit{FrcMathlib}{p22056}{P5} \\lean{FRC.Interference.tally\\_norm\\_mono, FRC.Interference.ceiling\\_641, FRC.Interference.hadamard\\_even, Quantum.ceiling\\_bracket, Quantum.gaussian\\_minimal}",
+   "statement": "Quantum computation succeeds as standard quantum mechanics prescribes at every accessible depth; the first deviation, if any, is quantised at the unit-core ceiling $k^*=408$, not gradual.",
+   "source": "Prop.~\\ref{prop:granularity}; rests on Z3, C14\\newline \\pywit{quantum}{p22075}{P5}, \\leanwit{FrcCore}{p22075}{P5}, \\leanwit{FrcMathlib}{p22075}{P5} \\lean{FRC.Interference.tally\\_norm\\_mono, FRC.Interference.ceiling\\_641, FRC.Interference.hadamard\\_even, Quantum.ceiling\\_bracket, Quantum.gaussian\\_minimal}",
    "page": "22-quantum/index.html#P5",
    "witness": {
     "py": {
-     "href": "py/quantum.html#p22056",
+     "href": "py/quantum.html#p22075",
      "script": "p22_quantum.py",
-     "line": 1089,
+     "line": 1083,
      "verdict": "pass"
     },
     "lean": [
@@ -77749,9 +78585,9 @@
    },
    "refs": [
     "p22005",
-    "p22030"
+    "p22074"
    ],
-   "text": "Quantum computation succeeds as standard quantum mechanics prescribes at every accessible depth; the first deviation, if any, is quantised at the unit-core ceiling $k^*=408$ ($204$ for $\\sqrt\\Omega$), not gradual. Prop. prop:granularity; rests on Z3, C14 p22056, FrcCore{P5}, FrcMathlib{P5} FRC.Interference.tally_norm_mono, FRC.Interference.ceiling_641, FRC.Interference.hadamard_even, Quantum.ceiling_bracket, Quantum.gaussian_minimal"
+   "text": "Quantum computation succeeds as standard quantum mechanics prescribes at every accessible depth; the first deviation, if any, is quantised at the unit-core ceiling $k^*=408$, not gradual. Prop. prop:granularity; rests on Z3, C14 p22075, FrcCore{P5}, FrcMathlib{P5} FRC.Interference.tally_norm_mono, FRC.Interference.ceiling_641, FRC.Interference.hadamard_even, Quantum.ceiling_bracket, Quantum.gaussian_minimal"
   },
   {
    "paper": "22-qm",
@@ -78240,21 +79076,21 @@
    "paper": "22-qm",
    "no": 22,
    "rid": "22:Z1",
-   "key": "p22060",
+   "key": "p22076",
    "label": "Z1",
    "block": "Z",
    "tag": "Ω",
    "name": null,
    "lean_name": null,
-   "statement": "The coherence horizon: the Born rule is exact within $\\sqrt\\Omega$ and a frame artefact beyond it, the same boundary as the locality horizon of the gravitational sector.",
-   "source": "Rem.~\\ref{rem:horizon}, \\citep{akhtman2026gravity}",
+   "statement": "The decidability horizon: an embedded Subject of the physical Carrier registers probabilities with heights below $\\Omega^{1/4}$, under the locality horizon $\\sqrt\\Omega$ of the gravitational sector; the Born weight is the unique lift of its shadow within the tally window and a frame artefact beyond it.",
+   "source": "Rem.~\\ref{rem:horizon}, \\citep{akhtman2026gravity,akhtman2026dimensions}",
    "page": "22-quantum/index.html#Z1",
    "witness": {
     "py": null,
     "lean": []
    },
    "refs": [],
-   "text": "The coherence horizon: the Born rule is exact within $\\sqrt\\Omega$ and a frame artefact beyond it, the same boundary as the locality horizon of the gravitational sector. Rem. rem:horizon, [akhtman2026gravity]"
+   "text": "The decidability horizon: an embedded Subject of the physical Carrier registers probabilities with heights below $\\Omega^{1/4}$, under the locality horizon $\\sqrt\\Omega$ of the gravitational sector; the Born weight is the unique lift of its shadow within the tally window and a frame artefact beyond it. Rem. rem:horizon, [akhtman2026gravity,akhtman2026dimensions]"
   },
   {
    "paper": "22-qm",
@@ -78266,7 +79102,7 @@
    "tag": "Ω",
    "name": null,
    "lean_name": "anchors_exposure",
-   "statement": "The anchor's exposure: the Born window and the interference wrap are read at the committed scale, so a Born anomaly or a quantised wrap at a scale the anchor excludes falsifies the commitment; every laboratory floor of Table~\\ref{tab:omega} lies far below the anchor.",
+   "statement": "The anchor's exposure: the tally window of the Born weight and the interference wrap are read at the committed scale, so a Born anomaly or a quantised wrap at a scale the anchor excludes falsifies the commitment; every laboratory floor of Table~\\ref{tab:omega} lies far below the anchor.",
    "source": "\\S\\ref{sub:predictions}, Tab.~\\ref{tab:omega}\\newline \\pywit{quantum}{p22061}{Z2}, \\leanwit{FrcMathlib}{p22061}{Z2} \\lean{Quantum.omega\\_floors}",
    "page": "22-quantum/index.html#Z2",
    "witness": {
@@ -78288,7 +79124,7 @@
     ]
    },
    "refs": [],
-   "text": "The anchor's exposure: the Born window and the interference wrap are read at the committed scale, so a Born anomaly or a quantised wrap at a scale the anchor excludes falsifies the commitment; every laboratory floor of Table tab:omega lies far below the anchor. \\Ssub:predictions, Tab. tab:omega p22061, FrcMathlib{Z2} Quantum.omega_floors"
+   "text": "The anchor's exposure: the tally window of the Born weight and the interference wrap are read at the committed scale, so a Born anomaly or a quantised wrap at a scale the anchor excludes falsifies the commitment; every laboratory floor of Table tab:omega lies far below the anchor. \\Ssub:predictions, Tab. tab:omega p22061, FrcMathlib{Z2} Quantum.omega_floors"
   },
   {
    "paper": "22-qm",
@@ -81067,10 +81903,10 @@
    },
    "refs": [
     "p00003",
-    "p00004",
     "p00163",
     "p00186",
     "p00187",
+    "p00227",
     "p05024"
    ],
    "text": "The corpus: effective determinacy characterises the finite structures, proved also as 5:D8. No bounded agent certifies that its universe is infinite: every bounded record consistent with an infinite domain is realised in all sufficiently large finite structures. The master rows naming this paper as a source are 00:A3, 00:A4, 00:A13, 00:Z1–00:Z3 and 00:Z9. [akhtman2026paradoxes,akhtman2026finitism]"
@@ -90252,7 +91088,7 @@
     ]
    },
    "refs": [
-    "p00004"
+    "p00227"
    ],
    "text": "Theorem idleness: a check that passes in any universe passes, read by the identity, in the closed finite universe of its own trace, $t(r)$ objects. A record entails nothing that fails there: no count above $t(r)$, no unbounded supply. The sentence “the universe of formations is infinite” is certified by no agent at any capacity. Thm. thm:idleness p29010, FrcCore{C2} FRC.Formation.realized, FRC.Formation.minimal_size, FRC.Formation.minimal_closed"
   },
@@ -92373,7 +93209,7 @@
    "tag": "T",
    "name": null,
    "lean_name": "dark_energy_output",
-   "statement": "The dark-energy fraction $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.684$ [chart], against the fitted $0.685\\pm0.007$. It rests on the closure budget of its paper, an open hypothesis there.",
+   "statement": "The dark-energy fraction $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.684$ [chart], against the fitted $0.685\\pm0.007$. It rests on the closure budget of its paper, an open hypothesis there, and on the flat age relation of the standard model.",
    "source": "Prop.~\\ref{prop:octant}; \\citep{akhtman2026entropy}\\newline \\pywit{dark}{p14024}{A14}, \\leanwit{FrcMathlib}{p14024}{A14} \\lean{Dark.octant\\_inversion, Dark.landing\\_bracket}",
    "page": "32-dark/index.html#A14",
    "witness": {
@@ -92403,7 +93239,7 @@
     ]
    },
    "refs": [],
-   "text": "The dark-energy fraction $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.684$ [chart], against the fitted $0.685\\pm0.007$. It rests on the closure budget of its paper, an open hypothesis there. Prop. prop:octant; [akhtman2026entropy] p14024, FrcMathlib{A14} Dark.octant_inversion, Dark.landing_bracket"
+   "text": "The dark-energy fraction $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.684$ [chart], against the fitted $0.685\\pm0.007$. It rests on the closure budget of its paper, an open hypothesis there, and on the flat age relation of the standard model. Prop. prop:octant; [akhtman2026entropy] p14024, FrcMathlib{A14} Dark.octant_inversion, Dark.landing_bracket"
   },
   {
    "paper": "32-dark",
@@ -93423,14 +94259,14 @@
    "tag": "T",
    "name": null,
    "lean_name": "redshift_law",
-   "statement": "The redshift law $\\az(z)=cH(z)/2\\pi$: the transition and the Tully--Fisher zero-point follow the expansion rate, $v_{\\mathrm{flat}}\\propto E(z)^{1/4}$ [chart]. Falsifier: a transition at redshift away from $cH(z)/2\\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34\\%$ above the floor; a baryonic Tully--Fisher zero point does not evolve; decompositions at redshift $2$ imply the local scale: three tensions.",
+   "statement": "The redshift law $\\az(z)=cH(z)/2\\pi$: the transition and the Tully--Fisher zero-point follow the expansion rate, $v_{\\mathrm{flat}}\\propto E(z)^{1/4}$ [chart]. Falsifier: a transition at redshift away from $cH(z)/2\\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34\\%$ above the floor ($11$--$12\\sigma$ statistical, $5.1\\sigma$ statistical at $z\\simeq1$); a baryonic Tully--Fisher zero point does not evolve ($2.0$--$4.2\\sigma$); decompositions at redshift $2$ imply the local scale: three tensions.",
    "source": "\\S\\ref{sub:running},\\,\\ref{sec:predictions}\\newline \\pywit{dark}{p32038}{P1}, \\leanwit{FrcCore}{p32038}{P1}, \\leanwit{FrcMathlib}{p32038}{P1}; rests on A12, B3, B10, C2 \\lean{FRC.Drift.floor\\_period, Dark.running\\_floor, Dark.ez\\_quarter\\_brackets}",
    "page": "32-dark/index.html#P1",
    "witness": {
     "py": {
      "href": "py/dark.html#p32038",
      "script": "p32_dark.py",
-     "line": 810,
+     "line": 811,
      "verdict": "pass"
     },
     "lean": [
@@ -93467,7 +94303,7 @@
     "p32010",
     "p32054"
    ],
-   "text": "The redshift law $\\az(z)=cH(z)/2\\pi$: the transition and the Tully–Fisher zero-point follow the expansion rate, $v_{\\mathrm{flat}}\\propto E(z)^{1/4}$ [chart]. Falsifier: a transition at redshift away from $cH(z)/2\\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34%$ above the floor; a baryonic Tully–Fisher zero point does not evolve; decompositions at redshift $2$ imply the local scale: three tensions. \\Ssub:running, sec:predictions p32038, FrcCore{P1}, FrcMathlib{P1}; rests on A12, B3, B10, C2 FRC.Drift.floor_period, Dark.running_floor, Dark.ez_quarter_brackets"
+   "text": "The redshift law $\\az(z)=cH(z)/2\\pi$: the transition and the Tully–Fisher zero-point follow the expansion rate, $v_{\\mathrm{flat}}\\propto E(z)^{1/4}$ [chart]. Falsifier: a transition at redshift away from $cH(z)/2\\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34%$ above the floor ($11$–$12\\sigma$ statistical, $5.1\\sigma$ statistical at $z\\simeq1$); a baryonic Tully–Fisher zero point does not evolve ($2.0$–$4.2\\sigma$); decompositions at redshift $2$ imply the local scale: three tensions. \\Ssub:running, sec:predictions p32038, FrcCore{P1}, FrcMathlib{P1}; rests on A12, B3, B10, C2 FRC.Drift.floor_period, Dark.running_floor, Dark.ez_quarter_brackets"
   },
   {
    "paper": "32-dark",
@@ -93532,7 +94368,7 @@
     "py": {
      "href": "py/dark.html#p32040",
      "script": "p32_dark.py",
-     "line": 869,
+     "line": 871,
      "verdict": "pass"
     },
     "lean": [
@@ -93616,7 +94452,7 @@
     "py": {
      "href": "py/dark.html#p32043",
      "script": "p32_dark.py",
-     "line": 900,
+     "line": 902,
      "verdict": "pass"
     },
     "lean": [
@@ -93711,8 +94547,8 @@
    "tag": "T",
    "name": null,
    "lean_name": "acceleration_scale_coherence_threshold",
-   "statement": "\\textbf{The acceleration scale $\\az=c\\Hzero/2\\pi$} is the threshold of one cycle of winding per period of the drive, and its $2\\pi$ is the full turn of the phase cycle. It has no free parameter and lies $13\\%$ below the fitted transition at the measured $\\Hzero$ [chart].",
-   "source": "Eq.~\\eqref{eq:a0}\\newline \\pywit{dark}{p32028}{X2}, \\leanwit{FrcCore}{p32028}{X2}, \\leanwit{FrcMathlib}{p32028}{X2}; rests on C2 \\lean{FRC.Drift.floor\\_period, Dark.floor\\_value, Dark.floor\\_lambda\\_face}",
+   "statement": "\\textbf{The acceleration scale $\\az=c\\Hzero/2\\pi$} is the threshold of one cycle of winding per period of the drive, and its $2\\pi$ is the full turn of the phase cycle. It has no free parameter and, with the barrier unit of B8 taken as one, lies $13\\%$ below the fitted transition at the measured $\\Hzero$ [chart].",
+   "source": "Eq.~\\eqref{eq:a0}\\newline \\pywit{dark}{p32028}{X2}, \\leanwit{FrcCore}{p32028}{X2}, \\leanwit{FrcMathlib}{p32028}{X2}; rests on B8, C2 \\lean{FRC.Drift.floor\\_period, Dark.floor\\_value, Dark.floor\\_lambda\\_face}",
    "page": "32-dark/index.html#X2",
    "witness": {
     "py": {
@@ -93749,9 +94585,10 @@
     ]
    },
    "refs": [
-    "p21052"
+    "p21052",
+    "p32015"
    ],
-   "text": "The acceleration scale $\\az=c\\Hzero/2\\pi$ is the threshold of one cycle of winding per period of the drive, and its $2\\pi$ is the full turn of the phase cycle. It has no free parameter and lies $13%$ below the fitted transition at the measured $\\Hzero$ [chart]. Eq. eq:a0 p32028, FrcCore{X2}, FrcMathlib{X2}; rests on C2 FRC.Drift.floor_period, Dark.floor_value, Dark.floor_lambda_face"
+   "text": "The acceleration scale $\\az=c\\Hzero/2\\pi$ is the threshold of one cycle of winding per period of the drive, and its $2\\pi$ is the full turn of the phase cycle. It has no free parameter and, with the barrier unit of B8 taken as one, lies $13%$ below the fitted transition at the measured $\\Hzero$ [chart]. Eq. eq:a0 p32028, FrcCore{X2}, FrcMathlib{X2}; rests on B8, C2 FRC.Drift.floor_period, Dark.floor_value, Dark.floor_lambda_face"
   },
   {
    "paper": "32-dark",
@@ -94067,7 +94904,7 @@
     "py": {
      "href": "py/dark.html#p32037",
      "script": "p32_dark.py",
-     "line": 900,
+     "line": 902,
      "verdict": "pass"
     },
     "lean": [
@@ -94105,7 +94942,7 @@
     "py": {
      "href": "py/dark.html#p32047",
      "script": "p32_dark.py",
-     "line": 927,
+     "line": 929,
      "verdict": "pass"
     },
     "lean": []
@@ -98480,7 +99317,7 @@
    "name": null,
    "lean_name": "past_cone_registration",
    "statement": "Registration on the past cone: on every Subject the node of route $+1$ and lookback $k$ on the outer shell carries $k\\,\\gen^{\\chron-k}$, with $\\chron-k$ modulo $\\p-1$. For $k^{2}<\\p$ the Subject registers its image $(k\\,\\gen^{\\chron-k})^{\\kap}$ in $Q_{4}$, the same on every shell, and the ratio of the images of the rows $k$ and $1$ is $(k\\,\\gen^{1-k})^{\\kap}=k^{\\kap}\\im^{\\,k-1}$ at every chronon, so it depends on the frame only through $\\im$, and row $2$, in every window, determines $\\im$. Falsifier: a row of registered lookback $k$ whose image is not this one, or a registration off the past cone.",
-   "source": "Prop.~\\ref{th:pastcone}\\newline \\pywit{s13}{p38055}{P2}, \\leanwit{FrcCore}{p38055}{P2} \\lean{FRC.Pair.past\\_cone\\_label, FRC.Pair.past\\_cone\\_label\\_mod, FRC.Pair.fold\\_class\\_rung\\_free, FRC.Pair.past\\_cone\\_ratio, FRC.Pair.ratio\\_orientation, FRC.Pair.past\\_cone\\_ratio\\_orientation}",
+   "source": "Prop.~\\ref{th:pastcone}; rests on A12, A14, A16, B1, D3\\newline \\pywit{s13}{p38055}{P2}, \\leanwit{FrcCore}{p38055}{P2} \\lean{FRC.Pair.past\\_cone\\_label, FRC.Pair.past\\_cone\\_label\\_mod, FRC.Pair.fold\\_class\\_rung\\_free, FRC.Pair.past\\_cone\\_ratio, FRC.Pair.ratio\\_orientation, FRC.Pair.past\\_cone\\_ratio\\_orientation}",
    "page": "38-s13/index.html#P2",
    "witness": {
     "py": {
@@ -98541,9 +99378,14 @@
     ]
    },
    "refs": [
-    "p00140"
+    "p00042",
+    "p00140",
+    "p10005",
+    "p38009",
+    "p38027",
+    "p38056"
    ],
-   "text": "Registration on the past cone: on every Subject the node of route $+1$ and lookback $k$ on the outer shell carries $k \\gen^{\\chron-k}$, with $\\chron-k$ modulo $\\p-1$. For $k^{2}<\\p$ the Subject registers its image $(k \\gen^{\\chron-k})^{\\kap}$ in $Q_{4}$, the same on every shell, and the ratio of the images of the rows $k$ and $1$ is $(k \\gen^{1-k})^{\\kap}=k^{\\kap}\\im^{ k-1}$ at every chronon, so it depends on the frame only through $\\im$, and row $2$, in every window, determines $\\im$. Falsifier: a row of registered lookback $k$ whose image is not this one, or a registration off the past cone. Prop. th:pastcone p38055, FrcCore{P2} FRC.Pair.past_cone_label, FRC.Pair.past_cone_label_mod, FRC.Pair.fold_class_rung_free, FRC.Pair.past_cone_ratio, FRC.Pair.ratio_orientation, FRC.Pair.past_cone_ratio_orientation"
+   "text": "Registration on the past cone: on every Subject the node of route $+1$ and lookback $k$ on the outer shell carries $k \\gen^{\\chron-k}$, with $\\chron-k$ modulo $\\p-1$. For $k^{2}<\\p$ the Subject registers its image $(k \\gen^{\\chron-k})^{\\kap}$ in $Q_{4}$, the same on every shell, and the ratio of the images of the rows $k$ and $1$ is $(k \\gen^{1-k})^{\\kap}=k^{\\kap}\\im^{ k-1}$ at every chronon, so it depends on the frame only through $\\im$, and row $2$, in every window, determines $\\im$. Falsifier: a row of registered lookback $k$ whose image is not this one, or a registration off the past cone. Prop. th:pastcone; rests on A12, A14, A16, B1, D3 p38055, FrcCore{P2} FRC.Pair.past_cone_label, FRC.Pair.past_cone_label_mod, FRC.Pair.fold_class_rung_free, FRC.Pair.past_cone_ratio, FRC.Pair.ratio_orientation, FRC.Pair.past_cone_ratio_orientation"
   },
   {
    "paper": "38-s13",

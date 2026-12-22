@@ -807,10 +807,12 @@ def block_G():
     ok &= _between(a1_loc, "2.145e-10", "2.155e-10") and _between(a1_loc - Q(CD.DATA["cosmology"]["g_dagger"]), "0.945e-10", "0.955e-10")
     ok &= _between(slope / (a1_loc - Q(CD.DATA["cosmology"]["g_dagger"])), "1.65", "1.75") and _between(slope / (Q(a1) - Q(CD.floor())), "1.85", "1.95")
     ok &= _between(Q(CD.DATA["redshift"]["bins"][0][1]) / Q(CD.DATA["cosmology"]["g_dagger"]), "1.655", "1.665")
+    tz1 = CD.z1_tension(); ok &= _between(tz1, "5.05", "5.15")                     # the survey's a₀(z ≃ 1) = 2.38 ± 0.10 × 10⁻¹⁰ against cH(1)/2π
     # 32:P1 (p32038)
     R.check("G1", "[chart] the redshift law a₀(z) = cH(z)/2π: at fixed baryonic mass v_flat ∝ a₀^{1/4} ∝ E(z)^{1/4}, so the "
             "Tully–Fisher zero-point rises by 7 %, 16 % and 32 % at z = 0.5, 1, 2 (matter fraction 0.316) and the transition "
-            "moves to cH(1)/2π = 1.87 × 10⁻¹⁰ m s⁻² at z = 1, a rise of 0.83 × 10⁻¹⁰; no free parameter; the chart theme's "
+            "moves to cH(1)/2π = 1.87 × 10⁻¹⁰ m s⁻² at z = 1, a rise of 0.83 × 10⁻¹⁰, with no free parameter beyond the imported matter fraction; "
+            "the survey's a₀(z ≃ 1) = 2.38 ± 0.10 × 10⁻¹⁰ lies 5.1 of its standard errors above it; the chart theme's "
             "running floor gives the same E(z)^{1/4}; at fixed registered acceleration the fitted scale shifts by 1.15 times the "
             "shift of the baryonic acceleration at x_f = 0.02 and by 2.4 times at x_f = 1, so an offset of 0.05 to 0.11 dex of the "
             "baryonic acceleration gives an excess of 0.13 dex of the fitted scale; at fixed speed and fixed radius the law lowers "
@@ -830,7 +832,7 @@ def block_G():
             "scatter 0.26 dex over √142, 0.02 dex, and the count is 1.9 to 4.0; the "
             "local fit scaled by E(1) gives 2.15 × 10⁻¹⁰, a rise of 0.95 × 10⁻¹⁰, and the survey's slope is 1.7 to 1.9 times the "
             "two rises; the first bin is 66 % above the local fit", ok,
-            f"+{pct[0]:.1f} %, +{pct[1]:.1f} %, +{pct[2]:.1f} %; cH(1)/2π = {a1:.3e}; response {r02:.2f} and {r1:.2f}; "
+            f"+{pct[0]:.1f} %, +{pct[1]:.1f} %, +{pct[2]:.1f} %; cH(1)/2π = {a1:.3e}, the survey {tz1:.2f} standard errors above; response {r02:.2f} and {r1:.2f}; "
             f"mass shifts {shifts[0]:.3f}, {shifts[1]:.3f}, {shifts[2]:.3f} dex; the refit {ex_se:.1f} standard errors above the floor; "
             f"the zero point {tz[0]:.2f} to {tz[1]:.2f} standard errors of the sample from the law, {tl[0]:.2f} to {tl[1]:.2f} with the local relation at fixed slope; "
             f"offsets in the last bin {min(off[(1, False)]):.3f} to {max(off[(1, False)]):.3f} dex for a constant scale", kind="CHART")

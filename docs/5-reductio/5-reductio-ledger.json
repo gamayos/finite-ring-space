@@ -3,7 +3,7 @@
  "tree": "5-reductio-20260706",
  "title": "Paradoxes of Infinity as Reductio ad Absurdum",
  "doi": "https://doi.org/10.20944/preprints202508.1744.v2",
- "generated": "20 December 2026",
+ "generated": "22 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -35,7 +35,7 @@
     },
     {
      "label": "A4",
-     "predicate": "The corpus: the totality finite and complete, counting closes by return, a bounded observer a proper part and every reading a projection, G\\\"odel vacuous over the finite $\\Omega$, the $\\Omega$-hard demarcation; finite mathematics as ontologically primary (Lev, Zeilberger).",
+     "predicate": "The corpus: the totality complete, counting closes by return, a bounded observer a proper part and every reading a projection, G\\\"odel vacuous over the finite $\\Omega$, the $\\Omega$-hard demarcation; finite mathematics as ontologically primary (Lev, Zeilberger).",
      "tag": "I",
      "source": "\\cite{lev2020finite,Zeilberger2001,akhtman2025algebra}",
      "key": "p05004",
@@ -157,7 +157,7 @@
    "rows": [
     {
      "label": "D1",
-     "predicate": "The premises and baselines: AT (an absolute totality), IR (the internalised registry), AC$\\infty$ (unrestricted choice over uncountable families); Cns, Cmp, Meas (the exact measure axioms of each geometry), and Det --- a totality decides every well-posed question about itself, elements, subsets and relations, with its full second-order theory effectively presented; declared as an axiom.",
+     "predicate": "The premises and baselines: AT (an absolute totality), IR (the internalised registry), AC$\\infty$ (unrestricted choice over uncountable families); Cns, Cmp, Meas (the exact measure axioms of each geometry), and Det --- a totality decides every well-posed question about itself, elements, subsets and relations, with its full second-order theory effectively presented.",
      "tag": "D",
      "source": "\\S\\ref{subsec:premises}",
      "key": "p05017",
@@ -205,9 +205,9 @@
     },
     {
      "label": "D7",
-     "predicate": "Forced exit: Det supplies Eff and Cmp, so $\\{$Cns, Det, IR$\\}$ is inconsistent and, Cns and Det being constitutive, the reductio is forced against IR --- no determinate totality internalises an unbounded registry; the four-clause bundle condenses to this triad. Conditional on Det.",
+     "predicate": "Forced exit: Det supplies Eff and Cmp, so $\\{$Cns, Det, IR$\\}$ is inconsistent; Cns and Det hold of whatever exists (D15), so the reductio is forced against IR --- no determinate totality internalises an unbounded registry; the four-clause bundle condenses to this triad.",
      "tag": "I",
-     "source": "Prop.~\\ref{prop:forced}; B2",
+     "source": "Prop.~\\ref{prop:forced}; B2, D15",
      "key": "p05023",
      "name": null
     },
@@ -221,7 +221,7 @@
     },
     {
      "label": "D9",
-     "predicate": "Corollaries: no absolute totality is determinate (a universal set is infinite by the iterated singletons); Meas is decided content --- a Det totality decides every measure question, trivially on a finite one (counting measure). The totalising conjuncts of two normal forms follow from D8.",
+     "predicate": "Corollaries: no absolute totality closed under singleton formation is determinate (a universal set is infinite by the iterated singletons); Meas is decided content --- a Det totality decides every measure question, trivially on a finite one (counting measure). The totalising conjuncts of two normal forms follow from D8.",
      "tag": "T",
      "source": "Cor.~\\ref{cor:AT-det}; Cor.~\\ref{cor:meas-det}\\newline \\pywit{reductio}{p05025}{D9}, \\leanwit{FrcCore}{p05025}{D9} \\lean{FRC.Sets.rank\\_chain, FRC.Sets.chain\\_injective, FRC.Sets.chain\\_not\\_mem, FRC.Sets.measure\\_le, FRC.Sets.measure\\_perm}",
      "key": "p05025",
@@ -234,6 +234,46 @@
      "source": "\\S\\ref{subsec:gates}; Table~\\ref{tab:gates}",
      "key": "p05026",
      "name": null
+    },
+    {
+     "label": "D11",
+     "predicate": "The Universe and its facts: the Universe is everything that exists, with nothing outside it; a fact is a first-order sentence in its relations, true of it, its quantifiers ranging over what exists; a characteristic is a property shared by isomorphic structures, registered when every structure with the same facts has it exactly when the Universe does.",
+     "tag": "D",
+     "source": "Def.~\\ref{def:universe}",
+     "key": "p05042",
+     "name": null
+    },
+    {
+     "label": "D12",
+     "predicate": "The criterion of identity, the one declared principle of the derivation: every characteristic of the Universe is registered, its cardinality among them --- Leibniz's identity of indiscernibles applied to the whole.",
+     "tag": "D",
+     "source": "Def.~\\ref{def:identity}",
+     "key": "p05043",
+     "name": null
+    },
+    {
+     "label": "D13",
+     "predicate": "L\\\"owenheim--Skolem, in ZFC: an infinite structure in a signature $L$ has, for every cardinal $\\kappa\\ge\\max(\\aleph_0,|L|)$, a structure of cardinality $\\kappa$ that satisfies the same first-order sentences.",
+     "tag": "I",
+     "source": "Prop.~\\ref{prop:ls}; \\cite{ChangKeisler1990}",
+     "key": "p05044",
+     "name": null
+    },
+    {
+     "label": "D14",
+     "predicate": "The facts of a finite structure fix its cardinality: $\\alpha_n$, ``among any $n+1$ elements two are equal'', holds exactly when the structure has at most $n$ elements, so a structure with the same first-order sentences as a finite one has its cardinality.",
+     "tag": "T",
+     "source": "Lemma~\\ref{lem:card-fixed}\\newline \\pywit{reductio}{p05045}{D14}, \\leanwit{FrcCore}{p05045}{D14}, \\leanwit{FrcMathlib}{p05045}{D14} \\lean{FRC.Logic.card\\_fixed\\_by\\_facts, FRC.Logic.atMost\\_iff, Reductio.card\\_registered\\_of\\_finite}",
+     "key": "p05045",
+     "name": "card_fixed_by_facts"
+    },
+    {
+     "label": "D15",
+     "predicate": "Determinacy from existence: the Universe has a cardinality and is no proper class (D12); were it infinite, the L\\\"owenheim--Skolem theorem would give a structure with its facts and a larger cardinality (D13), so it is finite; whatever exists, a part of it, has a finite domain and signature and satisfies Cns and Det by exhaustive evaluation (D8). The core proves D14 and the finite direction of D8; D13 is cited.",
+     "tag": "T",
+     "source": "Thm.~\\ref{thm:det-existence}; D11--D14, D8\\newline \\pywit{reductio}{p05046}{D15}, \\leanwit{FrcCore}{p05046}{D15}, \\leanwit{FrcMathlib}{p05046}{D15} \\lean{FRC.Logic.card\\_fixed\\_by\\_facts, FRC.Logic.so\\_theory\\_decidable, FRC.Logic.so\\_theory\\_consistent, Reductio.card\\_registered\\_iff\\_finite}",
+     "key": "p05046",
+     "name": "determinacy_from_existence"
     }
    ]
   },
@@ -332,7 +372,6 @@
  ],
  "master": {
   "A4": [
-   "A2",
    "Z3",
    "A4",
    "Z1",
@@ -349,9 +388,6 @@
   ],
   "B5": [
    "Z1"
-  ],
-  "F1": [
-   "A2"
   ],
   "C2": [
    "A4"
@@ -845,7 +881,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction (5:D8): the full second-order theory of a finite structure is decided by exhaustive evaluation, a formula holds exactly when its evaluation is `true`."
+    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8, 5:D15, 20:A2 — Corollary determinacy, the finite direction (5:D8): the full second-order theory of a finite structure is decided by exhaustive evaluation, a formula holds exactly when its evaluation is `true`."
    },
    {
     "name": "FRC.Logic.so_theory_complete",
@@ -854,7 +890,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction: the full second-order theory is complete, every formula or its negation holds, decided by the evaluation."
+    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8, 20:A2 — Corollary determinacy, the finite direction: the full second-order theory is complete, every formula or its negation holds, decided by the evaluation."
    }
   ],
   "D9": [
@@ -902,6 +938,81 @@
     "tier": 0,
     "ok": true,
     "doc": "5:E8, 5:D9, 5:D5 (counting measure is invariant) — a bijection `σ` of `[0, n)` (injective, with values below `n`) carries every subset to one of the same measure: `|σ⁻¹ A| = |A|`."
+   }
+  ],
+  "D14": [
+   {
+    "name": "FRC.Logic.card_fixed_by_facts",
+    "module": "FrcCore/Theme/Facts",
+    "line": 241,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "5:D14, 5:D15, 00:A2 — the facts of a finite structure fix its cardinality: two finite structures that satisfy the same sentences `atMost n` (\"among any `n + 1` elements two are equal\") have the same number of elements."
+   },
+   {
+    "name": "FRC.Logic.atMost_iff",
+    "module": "FrcCore/Theme/Facts",
+    "line": 206,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "5:D14 — `atMost n` holds in a finite structure exactly when it has at most `n` elements."
+   },
+   {
+    "name": "FRC.Reductio.card_registered_of_finite",
+    "module": "FrcMathlib/Reductio",
+    "line": 161,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "tier": 2,
+    "ok": true,
+    "doc": "5:D14 — the facts of a finite structure fix its cardinality: every elementarily equivalent structure has it."
+   }
+  ],
+  "D15": [
+   {
+    "name": "FRC.Logic.card_fixed_by_facts",
+    "module": "FrcCore/Theme/Facts",
+    "line": 241,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "5:D14, 5:D15, 00:A2 — the facts of a finite structure fix its cardinality: two finite structures that satisfy the same sentences `atMost n` (\"among any `n + 1` elements two are equal\") have the same number of elements."
+   },
+   {
+    "name": "FRC.Logic.so_theory_decidable",
+    "module": "FrcCore/Theme/SecondOrder",
+    "line": 66,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8, 5:D15, 20:A2 — Corollary determinacy, the finite direction (5:D8): the full second-order theory of a finite structure is decided by exhaustive evaluation, a formula holds exactly when its evaluation is `true`."
+   },
+   {
+    "name": "FRC.Logic.so_theory_consistent",
+    "module": "FrcCore/Theme/SecondOrder",
+    "line": 110,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "29:E4, 5:D15 — the full second-order theory is consistent: no formula holds together with its negation."
+   },
+   {
+    "name": "FRC.Reductio.card_registered_iff_finite",
+    "module": "FrcMathlib/Reductio",
+    "line": 166,
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "tier": 2,
+    "ok": true,
+    "doc": "5:D15, 00:A2 — the cardinality of a structure is registered by its facts exactly when the structure is finite."
    }
   ],
   "E1": [

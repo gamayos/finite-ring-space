@@ -2,7 +2,7 @@
 
 Validation package of *Riemann Hypothesis over Finite Holographic Substrate* (Akhtman, 2026; the first version of the
 preprint, *Riemann Hypothesis over the Holographic Substrate: a Finite-Field Dictionary and the Screen Reading*), `20-rh` of the
-FRC corpus. One script, `rh.py`, four blocks, 126 checks (116 EXACT, 10 [approx]), driven by `frc-20-rh.ipynb`
+FRC corpus. One script, `rh.py`, four blocks, 127 checks (117 EXACT, 10 [approx]), driven by `frc-20-rh.ipynb`
 (Google Colab: one cell per python-witnessed ledger predicate, any cell on its own, or *Runtime → Run all*, under a minute) or run
 whole.
 

@@ -1,5 +1,5 @@
 /-! FrcCore — the FRC substrate from first principles, one file for the live instance (no Mathlib,
-no axioms). Generated from FrcCore/*.lean in dependency order (Nat, Pigeonhole, Shell, Series, Cycle, Ring, FrameCore, Frame, Parity, Transform, Orbit, Sum, Theme.Projective, Meridian, Theme.Fourier, Theme.Fractional, Theme.Lifts, Theme.Dichotomy, Theme.Rotations, Theme.Heisenberg, Theme.Spectra, Theme.Exclusivity, Theme.Shift, Theme.Quadratic, Theme.Extension, Theme.Domain, Theme.Spin, Theme.Lorentz, Theme.Register, Poly, Theme.Numbers, Theme.Logic, Theme.SecondOrder, Theme.Formation, Theme.History, Theme.Operations, Theme.Derivation, Theme.Syntax, Theme.Reach, Theme.Diagonal, Theme.Threshold, Theme.Sets, Theme.Equivariant, Theme.Transfer, Theme.Field, Theme.Euler, Theme.Foundation, Theme.Drive, Theme.Framed, Theme.Quaternion, Theme.Carrier, Theme.Subject, Theme.Pair, Theme.Hopf, Theme.Sky, Theme.Symbol, Theme.Gravity, Theme.Lattice, Theme.Drift, Theme.Relaxation, Theme.Window, Theme.Forced, Theme.Readout, Theme.Static, Theme.Quantum, Theme.Observation, Theme.Interference, Theme.Composite, Theme.Unitary, Theme.Interactions, Theme.Fields, Theme.Horizon, Theme.Zeros, Theme.Ladder, Theme.Count, Theme.Circle, Theme.Steps, Theme.Thue, Theme.WindowModes, Theme.Pairing, Theme.Primes, Theme.Registered, Theme.ZeroValues, Theme.Observed, Theme.Determine, Theme.Vectors, Theme.Clauses, Theme.Flavour, Theme.Dark, Theme.Hadrons, Theme.Super, Theme.Brackets, Theme.YangMills, Theme.Plaquette, Theme.Strata, Theme.Calibration, Theme.Tally, Theme.Causal, Keys.Fourier, Instances, Keys.Frame, Fourier, Keys.Numbers, Keys.Projective, Theme.Orbital, Keys.Algebra, Keys.Foundation, Algebra, Epi, Dimensions, Quaternion, Keys.Extension, Keys.Gravity, Causality, Representation, Keys.Logic, Reductio, Godel, Finitism, Theme.Cells, Keys.Geometry, Geometry, Complex, Theme.Dirac, Theme.Packed, Theme.Plane, Theme.Hermitian, Theme.OpRing, Theme.Operator, Theme.Unipotent, Theme.Spinor, Theme.Kronecker, Theme.Loss, Theme.Det, Theme.Elim, Theme.Cayley, Theme.Product, Theme.Poly, Theme.CharPoly, Theme.Chirality, Theme.Torus, Theme.Charge, Theme.Rank, Keys.Horizon, Keys.Count, Rh, Entropy, Keys.Relaxation, Gravity, Keys.Dirac, Keys.Operator, Dirac, Keys.Subject, S13, Keys.Quantum, Keys.Strata, Quantum, Pnp, Keys.Interactions, Fields, Keys.Flavour, Flavour, Keys.Dark, Dark, Keys.Hadrons, Hadrons, Keys.Carrier, Keys.Domain, Spacetime, Keys.Yangmills, YangMills, Theme.Kurepa, Theme.KurepaCounts, Theme.KurepaWilson, Theme.KurepaVector, Theme.KurepaMoments, Theme.KurepaWalk, Theme.KurepaCycles, Theme.KurepaHalf, Theme.KurepaLaws, Theme.KurepaJoint, Theme.KurepaMirror, Theme.KurepaStep, Theme.KurepaFrame, Theme.KurepaExp, Theme.KurepaProduct, Theme.KurepaBell, Theme.KurepaDecomp, Theme.KurepaPerm, Theme.KurepaPermFix, Theme.KurepaPermDer, Theme.KurepaPermCycle, Theme.KurepaPermRows, Theme.KurepaPermSym, Theme.KurepaBellRec, Theme.KurepaCharacter, Theme.KurepaEuler, Theme.KurepaBound, Keys.Kurepa, Kurepa, Theme.CountLaw, Theme.CountCensus, Theme.KurepaEvent, Theme.ShellMap, Theme.ChargeCycle, Theme.PairingOrders, Theme.PairingShell, Keys.Countlaw, Monster, Keys.Super, Master)
+no axioms). Generated from FrcCore/*.lean in dependency order (Nat, Pigeonhole, Shell, Series, Cycle, Ring, FrameCore, Frame, Parity, Transform, Orbit, Sum, Theme.Projective, Meridian, Theme.Fourier, Theme.Fractional, Theme.Lifts, Theme.Dichotomy, Theme.Rotations, Theme.Heisenberg, Theme.Spectra, Theme.Exclusivity, Theme.Shift, Theme.Quadratic, Theme.Extension, Theme.Domain, Theme.Spin, Theme.Lorentz, Theme.Register, Poly, Theme.Numbers, Theme.Logic, Theme.SecondOrder, Theme.Formation, Theme.History, Theme.Operations, Theme.Derivation, Theme.Syntax, Theme.Reach, Theme.Diagonal, Theme.Threshold, Theme.Sets, Theme.Equivariant, Theme.Transfer, Theme.Facts, Theme.Field, Theme.Euler, Theme.Foundation, Theme.Drive, Theme.Framed, Theme.Quaternion, Theme.Carrier, Theme.Subject, Theme.Pair, Theme.Hopf, Theme.Sky, Theme.Symbol, Theme.Gravity, Theme.Lattice, Theme.Drift, Theme.Relaxation, Theme.Window, Theme.Forced, Theme.Readout, Theme.Static, Theme.Quantum, Theme.Observation, Theme.Interference, Theme.Composite, Theme.Unitary, Theme.Interactions, Theme.Fields, Theme.Horizon, Theme.Zeros, Theme.Ladder, Theme.Count, Theme.Circle, Theme.Steps, Theme.Thue, Theme.WindowModes, Theme.Pairing, Theme.Primes, Theme.Registered, Theme.ZeroValues, Theme.Observed, Theme.Determine, Theme.Vectors, Theme.Clauses, Theme.Flavour, Theme.Dark, Theme.Hadrons, Theme.Super, Theme.Brackets, Theme.YangMills, Theme.Plaquette, Theme.Strata, Theme.Calibration, Theme.Tally, Theme.Causal, Keys.Fourier, Instances, Keys.Frame, Fourier, Keys.Numbers, Keys.Projective, Theme.Orbital, Keys.Algebra, Keys.Foundation, Algebra, Epi, Dimensions, Quaternion, Keys.Extension, Keys.Gravity, Causality, Representation, Keys.Logic, Reductio, Godel, Finitism, Theme.Cells, Keys.Geometry, Geometry, Complex, Theme.Dirac, Theme.Packed, Theme.Plane, Theme.Hermitian, Theme.OpRing, Theme.Operator, Theme.Unipotent, Theme.Spinor, Theme.Kronecker, Theme.Loss, Theme.Det, Theme.Elim, Theme.Cayley, Theme.Product, Theme.Poly, Theme.CharPoly, Theme.Chirality, Theme.Torus, Theme.Charge, Theme.Rank, Keys.Horizon, Keys.Count, Rh, Entropy, Keys.Relaxation, Gravity, Keys.Dirac, Keys.Operator, Dirac, Keys.Subject, S13, Keys.Quantum, Keys.Strata, Quantum, Pnp, Keys.Interactions, Fields, Keys.Flavour, Flavour, Keys.Dark, Dark, Keys.Hadrons, Hadrons, Keys.Carrier, Keys.Domain, Spacetime, Keys.Yangmills, YangMills, Theme.Kurepa, Theme.KurepaCounts, Theme.KurepaWilson, Theme.KurepaVector, Theme.KurepaMoments, Theme.KurepaWalk, Theme.KurepaCycles, Theme.KurepaHalf, Theme.KurepaLaws, Theme.KurepaJoint, Theme.KurepaMirror, Theme.KurepaStep, Theme.KurepaFrame, Theme.KurepaExp, Theme.KurepaProduct, Theme.KurepaBell, Theme.KurepaDecomp, Theme.KurepaPerm, Theme.KurepaPermFix, Theme.KurepaPermDer, Theme.KurepaPermCycle, Theme.KurepaPermRows, Theme.KurepaPermSym, Theme.KurepaBellRec, Theme.KurepaCharacter, Theme.KurepaEuler, Theme.KurepaBound, Keys.Kurepa, Kurepa, Theme.CountLaw, Theme.CountCensus, Theme.KurepaEvent, Theme.ShellMap, Theme.ChargeCycle, Theme.PairingOrders, Theme.PairingShell, Keys.Countlaw, Monster, Keys.Super, Master)
 by make_core_web.py; the modules' own headers follow. Check any declaration with `#print axioms`. -/
 
 /-! inlined: FrcCore/Nat.lean -/
@@ -10717,7 +10717,7 @@ def sval2 (M : FinStr) : (Nat → Nat) → (Nat → Nat) → (Nat → Nat) → S
   | env, senv, renv, .allSet φ => allBelow (fun S => sval2 M env (cons S senv) renv φ) (2 ^ M.m)
   | env, senv, renv, .allRel a φ => allBelow (fun R => sval2 M env senv (cons R renv) φ) (2 ^ (M.m ^ a))
 
-/-- 29:D6, 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction (5:D8): the full second-order theory of a finite structure is
+/-- 29:D6, 29:E4, 25:H2, 25:H4, 5:D8, 5:D15, 20:A2 — Corollary determinacy, the finite direction (5:D8): the full second-order theory of a finite structure is
 decided by exhaustive evaluation, a formula holds exactly when its evaluation is `true`. -/
 theorem so_theory_decidable (M : FinStr) : ∀ (φ : SForm) (env senv renv : Nat → Nat),
     sval2 M env senv renv φ = true ↔ Sat2 M env senv renv φ
@@ -10754,7 +10754,7 @@ theorem so_theory_decidable (M : FinStr) : ∀ (φ : SForm) (env senv renv : Nat
     exact (allBelow_iff _ (2 ^ (M.m ^ a))).trans ⟨fun h R hR => (so_theory_decidable M φ env senv (cons R renv)).1 (h R hR),
       fun h R hR => (so_theory_decidable M φ env senv (cons R renv)).2 (h R hR)⟩
 
-/-- 29:D6, 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction: the full second-order theory is complete, every formula or its
+/-- 29:D6, 29:E4, 25:H2, 25:H4, 5:D8, 20:A2 — Corollary determinacy, the finite direction: the full second-order theory is complete, every formula or its
 negation holds, decided by the evaluation. -/
 theorem so_theory_complete (M : FinStr) (φ : SForm) (env senv renv : Nat → Nat) :
     Sat2 M env senv renv φ ∨ Sat2 M env senv renv (.neg φ) :=
@@ -10762,7 +10762,7 @@ theorem so_theory_complete (M : FinStr) (φ : SForm) (env senv renv : Nat → Na
   | true => .inl ((so_theory_decidable M φ env senv renv).1 h)
   | false => .inr (fun hs => Bool.noConfusion (h ▸ (so_theory_decidable M φ env senv renv).2 hs))
 
-/-- 29:E4 — the full second-order theory is consistent: no formula holds together with its negation. -/
+/-- 29:E4, 5:D15 — the full second-order theory is consistent: no formula holds together with its negation. -/
 theorem so_theory_consistent (M : FinStr) (φ : SForm) (env senv renv : Nat → Nat) :
     ¬ (Sat2 M env senv renv φ ∧ Sat2 M env senv renv (.neg φ)) :=
   fun h => h.2 h.1
@@ -11892,7 +11892,7 @@ theorem good_step {U : Type} (f : U → Option U) (z : U) (m : Nat)
       | inl hj' => exact absurd e (h.2 j (Nat.le_of_lt_succ hj'))
       | inr hj' => exact (Nat.le_antisymm hj hj').symm
 
-/-- 29:D5, 29:D6 — the license up to a length, first clause: under the license up to `n`, the stages `0, …, n` exist and
+/-- 29:D5, 29:D6, 20:A2 — the license up to a length, first clause: under the license up to `n`, the stages `0, …, n` exist and
 are pairwise distinct. -/
 theorem license_distinct {U : Type} (f : U → Option U) (z : U) (n : Nat)
     (h : LicenseUpTo f z n) : Good f z n := by
@@ -11907,7 +11907,7 @@ theorem license_distinct {U : Type} (f : U → Option U) (z : U) (n : Nat)
       exact good_step f z k gk (h k hlt gk)
   exact key n (Nat.le_refl n)
 
-/-- 29:D5, 29:D6 — the license up to a length, second clause: the seed is the image of none of the first `n` stages, and
+/-- 29:D5, 29:D6, 20:A2 — the license up to a length, second clause: the seed is the image of none of the first `n` stages, and
 the formation is injective on them. -/
 theorem license_peano {U : Type} (f : U → Option U) (z : U) (n : Nat)
     (h : LicenseUpTo f z n) :
@@ -15884,6 +15884,258 @@ theorem periodic_walk (h : ∀ k, ∃ v, v < n ∧ walks edge n v k = true) :
 
 end FRC.Transfer
 
+
+/-! inlined: FrcCore/Theme/Facts.lean -/
+
+/-!
+# FrcCore.Theme.Facts — the facts of a finite structure fix its cardinality (the logic theme; 21 December 2026)
+
+The first-order sentence `atMost n`, "among any `n + 1` elements two are equal", holds in a finite structure exactly
+when the structure has at most `n` elements (`atMost_iff`). Two finite structures that satisfy the same sentences
+therefore have the same number of elements (`card_fixed_by_facts`): the cardinality of a finite structure is a
+registered characteristic (5-reductio D14, the master's A2, the finite direction of the chain from 00:A1). The
+direction for infinite structures is the Löwenheim–Skolem theorem, which no core statement asserts. No axioms.
+-/
+
+namespace FRC.Logic
+
+/-! ### the formulas -/
+
+/-- A formula that fails under every environment: `¬ (x₀ = x₀)`. -/
+def falseF : FForm := .neg (.eq 0 0)
+
+/-- Disjunction from negation and conjunction. -/
+def orF (a b : FForm) : FForm := .neg (.conj (.neg a) (.neg b))
+
+/-- `eqWith j i`: variable `j` equals one of the variables `0, …, i − 1`. -/
+def eqWith (j : Nat) : Nat → FForm
+  | 0 => falseF
+  | i + 1 => orF (eqWith j i) (.eq i j)
+
+/-- `collide j`: two of the variables `0, …, j − 1` are equal. -/
+def collide : Nat → FForm
+  | 0 => falseF
+  | j + 1 => orF (collide j) (eqWith j j)
+
+/-- `k` universal quantifiers in front of a formula. -/
+def allN : Nat → FForm → FForm
+  | 0, φ => φ
+  | k + 1, φ => .all (allN k φ)
+
+/-- `atMost n`: among any `n + 1` elements two are equal. -/
+def atMost (n : Nat) : FForm := allN (n + 1) (collide (n + 1))
+
+/-! ### the Boolean disjunction -/
+
+theorem or_true_cases {x y : Bool} (h : (!((!x) && (!y))) = true) : x = true ∨ y = true := by
+  cases x <;> cases y
+  · exact Bool.noConfusion h
+  · exact .inr rfl
+  · exact .inl rfl
+  · exact .inl rfl
+
+theorem or_false_cases {x y : Bool} (h : (!((!x) && (!y))) = false) : x = false ∧ y = false := by
+  cases x <;> cases y
+  · exact ⟨rfl, rfl⟩
+  · exact Bool.noConfusion h
+  · exact Bool.noConfusion h
+  · exact Bool.noConfusion h
+
+theorem fval_falseF (M : FinStr) (env : Nat → Nat) : fval M env falseF = false :=
+  show (!(decide (env 0 = env 0))) = false from
+    have h : decide (env 0 = env 0) = true := decide_eq_true rfl
+    by rw [h]; rfl
+
+theorem fval_orF (M : FinStr) (env : Nat → Nat) (a b : FForm) :
+    fval M env (orF a b) = (!((!(fval M env a)) && (!(fval M env b)))) := rfl
+
+/-! ### the collision formulas -/
+
+theorem eqWith_true (M : FinStr) (env : Nat → Nat) (j : Nat) :
+    ∀ i, fval M env (eqWith j i) = true → ∃ a, a < i ∧ env a = env j
+  | 0, h => by
+    have h0 := fval_falseF M env
+    exact Bool.noConfusion (h0.symm.trans h)
+  | i + 1, h => by
+    rw [eqWith, fval_orF] at h
+    match or_true_cases h with
+    | .inl h1 =>
+      match eqWith_true M env j i h1 with
+      | ⟨a, ha, e⟩ => exact ⟨a, Nat.lt_succ_of_lt ha, e⟩
+    | .inr h2 => exact ⟨i, Nat.lt_succ_self i, of_decide_eq_true h2⟩
+
+theorem eqWith_false (M : FinStr) (env : Nat → Nat) (j : Nat) :
+    ∀ i, fval M env (eqWith j i) = false → ∀ a, a < i → env a ≠ env j
+  | 0, _, a, ha => absurd ha (Nat.not_lt_zero a)
+  | i + 1, h, a, ha => by
+    rw [eqWith, fval_orF] at h
+    have hh := or_false_cases h
+    match Nat.lt_or_ge a i with
+    | .inl hlt => exact eqWith_false M env j i hh.1 a hlt
+    | .inr hge =>
+      have hai : a = i := Nat.le_antisymm (Nat.le_of_lt_succ ha) hge
+      intro e
+      have hd : decide (env i = env j) = true := decide_eq_true (hai ▸ e)
+      exact Bool.noConfusion (hd.symm.trans hh.2)
+
+theorem collide_true (M : FinStr) (env : Nat → Nat) :
+    ∀ j, fval M env (collide j) = true → ∃ a b, a < b ∧ b < j ∧ env a = env b
+  | 0, h => by
+    have h0 := fval_falseF M env
+    exact Bool.noConfusion (h0.symm.trans h)
+  | j + 1, h => by
+    rw [collide, fval_orF] at h
+    match or_true_cases h with
+    | .inl h1 =>
+      match collide_true M env j h1 with
+      | ⟨a, b, hab, hb, e⟩ => exact ⟨a, b, hab, Nat.lt_succ_of_lt hb, e⟩
+    | .inr h2 =>
+      match eqWith_true M env j j h2 with
+      | ⟨a, ha, e⟩ => exact ⟨a, j, ha, Nat.lt_succ_self j, e⟩
+
+theorem collide_false (M : FinStr) (env : Nat → Nat) :
+    ∀ j, fval M env (collide j) = false → ∀ a b, a < b → b < j → env a ≠ env b
+  | 0, _, _, b, _, hb => absurd hb (Nat.not_lt_zero b)
+  | j + 1, h, a, b, hab, hb => by
+    rw [collide, fval_orF] at h
+    have hh := or_false_cases h
+    match Nat.lt_or_ge b j with
+    | .inl hlt => exact collide_false M env j hh.1 a b hab hlt
+    | .inr hge =>
+      have hbj : b = j := Nat.le_antisymm (Nat.le_of_lt_succ hb) hge
+      have hne := eqWith_false M env j j hh.2 a (hbj ▸ hab)
+      exact hbj ▸ hne
+
+/-! ### environments filled by a list of values -/
+
+/-- The environment after the values of a list are bound in turn, the first value outermost. -/
+def preL : List Nat → (Nat → Nat) → (Nat → Nat)
+  | [], env => env
+  | x :: l, env => preL l (cons x env)
+
+/-- Every value of the list lies below `m`. -/
+def allLt (m : Nat) : List Nat → Prop
+  | [] => True
+  | x :: l => x < m ∧ allLt m l
+
+theorem preL_shift : ∀ (l : List Nat) (env : Nat → Nat) (j : Nat), preL l env (l.length + j) = env j
+  | [], _, j => by rw [List.length_nil, Nat.zero_add]; rfl
+  | x :: l, env, j => by
+    show preL l (cons x env) (l.length + 1 + j) = env j
+    rw [Nat.add_assoc, Nat.add_comm 1 j]
+    exact preL_shift l (cons x env) (j + 1)
+
+theorem preL_lt (m : Nat) : ∀ (l : List Nat) (env : Nat → Nat), allLt m l → ∀ i, i < l.length → preL l env i < m
+  | [], _, _, i, hi => absurd hi (Nat.not_lt_zero i)
+  | x :: l, env, ⟨hx, hl⟩, i, hi => by
+    show preL l (cons x env) i < m
+    match Nat.lt_or_ge i l.length with
+    | .inl hlt => exact preL_lt m l (cons x env) hl i hlt
+    | .inr hge =>
+      have hil : i = l.length := Nat.le_antisymm (Nat.le_of_lt_succ hi) hge
+      have e := preL_shift l (cons x env) 0
+      rw [Nat.add_zero] at e
+      rw [hil, e]
+      exact hx
+
+/-- The list `k − 1, …, 1, 0`. -/
+def desc : Nat → List Nat
+  | 0 => []
+  | k + 1 => k :: desc k
+
+theorem desc_length : ∀ k, (desc k).length = k
+  | 0 => rfl
+  | k + 1 => by
+    show (desc k).length + 1 = k + 1
+    rw [desc_length k]
+
+theorem desc_allLt (m : Nat) : ∀ k, k ≤ m → allLt m (desc k)
+  | 0, _ => True.intro
+  | k + 1, h => ⟨Nat.lt_of_lt_of_le (Nat.lt_succ_self k) h, desc_allLt m k (Nat.le_of_succ_le h)⟩
+
+/-- Bound in turn, the values `k − 1, …, 0` put the value `i` at the variable `i`. -/
+theorem preL_desc : ∀ (k : Nat) (env : Nat → Nat) (i : Nat), i < k → preL (desc k) env i = i
+  | 0, _, i, hi => absurd hi (Nat.not_lt_zero i)
+  | k + 1, env, i, hi => by
+    show preL (desc k) (cons k env) i = i
+    match Nat.lt_or_ge i k with
+    | .inl hlt => exact preL_desc k (cons k env) i hlt
+    | .inr hge =>
+      have hik : i = k := Nat.le_antisymm (Nat.le_of_lt_succ hi) hge
+      have e := preL_shift (desc k) (cons k env) 0
+      rw [Nat.add_zero, desc_length k] at e
+      rw [hik, e]
+      rfl
+
+/-! ### the universal block -/
+
+theorem allN_true (M : FinStr) (φ : FForm) : ∀ (k : Nat) (env : Nat → Nat), fval M env (allN k φ) = true →
+    ∀ l : List Nat, l.length = k → allLt M.m l → fval M (preL l env) φ = true
+  | 0, _, h, [], _, _ => h
+  | 0, _, _, _ :: _, hl, _ => Nat.noConfusion hl
+  | _ + 1, _, _, [], hl, _ => Nat.noConfusion hl
+  | k + 1, env, h, x :: l, hl, ⟨hx, hlt⟩ => by
+    have hall : allBelow (fun x => fval M (cons x env) (allN k φ)) M.m = true := h
+    have hx' := (allBelow_iff _ M.m).1 hall x hx
+    exact allN_true M φ k (cons x env) hx' l (Nat.succ.inj hl) hlt
+
+theorem allN_of (M : FinStr) (φ : FForm) : ∀ (k : Nat) (env : Nat → Nat),
+    (∀ l : List Nat, l.length = k → allLt M.m l → fval M (preL l env) φ = true) → fval M env (allN k φ) = true
+  | 0, _, h => h [] rfl True.intro
+  | k + 1, env, h => by
+    show allBelow (fun x => fval M (cons x env) (allN k φ)) M.m = true
+    exact (allBelow_iff _ M.m).2 (fun x hx => allN_of M φ k (cons x env)
+      (fun l hl hlt => h (x :: l) (by rw [List.length_cons, hl]) ⟨hx, hlt⟩))
+
+/-! ### the cardinality -/
+
+/-- 5:D14 — `atMost n` holds in a finite structure exactly when it has at most `n` elements. -/
+theorem atMost_iff (M : FinStr) (env : Nat → Nat) (n : Nat) : fval M env (atMost n) = true ↔ M.m ≤ n := by
+  constructor
+  · intro h
+    match Nat.lt_or_ge M.m (n + 1) with
+    | .inl hlt => exact Nat.le_of_lt_succ hlt
+    | .inr hge =>
+      have hc := allN_true M (collide (n + 1)) (n + 1) env h (desc (n + 1)) (desc_length (n + 1))
+        (desc_allLt M.m (n + 1) hge)
+      match collide_true M _ (n + 1) hc with
+      | ⟨a, b, hab, hb, e⟩ =>
+        have ea := preL_desc (n + 1) env a (Nat.lt_trans hab hb)
+        have eb := preL_desc (n + 1) env b hb
+        rw [ea, eb] at e
+        exact absurd (e ▸ hab) (Nat.lt_irrefl b)
+  · intro hm
+    apply allN_of M (collide (n + 1)) (n + 1) env
+    intro l hl hlt
+    match hv : fval M (preL l env) (collide (n + 1)) with
+    | true => rfl
+    | false =>
+      have hne := collide_false M (preL l env) (n + 1) hv
+      have hR : M.m < n + 1 := Nat.lt_succ_of_le hm
+      have hρ : ∀ i, i < n + 1 → preL l env i < M.m := fun i hi => preL_lt M.m l env hlt i (hl ▸ hi)
+      have hinj : ∀ i j, i < n + 1 → j < n + 1 → preL l env i = preL l env j → i = j := by
+        intro i j hi hj e
+        match Nat.lt_or_ge i j with
+        | .inl hij => exact absurd e (hne i j hij hj)
+        | .inr hji =>
+          match Nat.lt_or_ge j i with
+          | .inl hlt' => exact absurd e.symm (hne j i hlt' hi)
+          | .inr hle => exact Nat.le_antisymm hle hji
+      exact absurd hinj (part_collides hR (preL l env) hρ)
+
+/-- 5:D14, 5:D15, 00:A2 — the facts of a finite structure fix its cardinality: two finite structures that satisfy the same
+sentences `atMost n` ("among any `n + 1` elements two are equal") have the same number of elements. -/
+theorem card_fixed_by_facts (M N : FinStr)
+    (h : ∀ n : Nat, Sat M (fun _ => 0) (atMost n) ↔ Sat N (fun _ => 0) (atMost n)) : M.m = N.m :=
+  have hM : Sat M (fun _ => 0) (atMost M.m) :=
+    (fin_theory_decidable M _ _).1 ((atMost_iff M _ M.m).2 (Nat.le_refl M.m))
+  have hN : Sat N (fun _ => 0) (atMost N.m) :=
+    (fin_theory_decidable N _ _).1 ((atMost_iff N _ N.m).2 (Nat.le_refl N.m))
+  have h1 : N.m ≤ M.m := (atMost_iff N _ M.m).1 ((fin_theory_decidable N _ _).2 ((h M.m).1 hM))
+  have h2 : M.m ≤ N.m := (atMost_iff M _ N.m).1 ((fin_theory_decidable M _ _).2 ((h N.m).2 hN))
+  Nat.le_antisymm h2 h1
+
+end FRC.Logic
 
 /-! inlined: FrcCore/Theme/Field.lean -/
 
@@ -40202,6 +40454,81 @@ boosts number `174`, from the general counts on the frame `(τ; 0, 1, 2)`. -/
 theorem shell173 : formCount (2 : Shell 173) 0 + 173 * 173 = 173 * 173 * 173 + 173 ∧ planeCount (2 : Shell 173) 1 = 174 :=
   ⟨null_elliptic frame173 (drive_nonsquare frame173), plane_nonzero frame173 (by decide)⟩
 
+
+/-! ## The time–space planes through the time vector (7-spacetime, 22 December 2026)
+
+The plane spanned by the time vector `ηJ` (determinant `g`) and a spatial vector of determinant `d` carries the form
+`g t² + d u²`. Scaled by `d` it is the plane form at `−gd` with `x = du` (`time_space_form`), so its null count is the
+plane's count at `0` for `ν = −gd` (`time_space_count`). For `d` a nonsquare the plane has `2p − 1` null points, two null
+lines (`time_space_split`); for `d` a nonzero square it has the origin alone (`time_space_aniso`). No axioms. -/
+
+/-- `#{(t, u) : g t² + d u² = 0}`, the null count of the time–space plane of a spatial vector of determinant `d`. -/
+def timeSpaceCount (g d : Shell p) : Nat :=
+  nsum (fun t => nsum (fun u => if g * (ofNat t * ofNat t) + d * (ofNat u * ofNat u) = 0 then 1 else 0) p) p
+
+/-- The plane `g t² + d u²` scaled by `d` is the plane form at `−gd`: `d (g t² + d u²) = Q₂(−gd)(t, du)`. -/
+theorem time_space_form (g d t u : Shell p) :
+    d * (g * (t * t) + d * (u * u)) = Q2 (-(g * d)) t (d * u) := by
+  unfold Q2
+  exact Shell.Frame.RE.sound (Shell.Frame.look [d, g, t, u])
+    (.mul (.var 0) (.add (.mul (.var 1) (.mul (.var 2) (.var 2))) (.mul (.var 0) (.mul (.var 3) (.var 3)))))
+    (.add (.mul (.mul (.var 0) (.var 3)) (.mul (.var 0) (.var 3))) (.neg (.mul (.neg (.mul (.var 1) (.var 0))) (.mul (.var 2) (.var 2)))))
+    (by decide +kernel)
+
+section frame
+variable {κ : Nat} {g : Shell p}
+
+/-- 7:C11 — the null count of the time–space plane equals the plane's count at `0` for `ν = −gd`, for `d ≠ 0`. -/
+theorem time_space_count (F : Frame p κ g) {d : Shell p} (hd : d ≠ 0) :
+    timeSpaceCount g d = planeCount (-(g * d)) 0 := by
+  obtain ⟨v, hv⟩ := F.exists_inv hd
+  have hinv : ∀ y : Shell p, v * (d * y) = y := fun y => by rw [← mul_assoc, mul_comm v d, hv, one_mul]
+  have hiff : ∀ t u : Shell p, g * (t * t) + d * (u * u) = 0 ↔ Q2 (-(g * d)) t (d * u) = 0 := fun t u => by
+    rw [← time_space_form]
+    exact ⟨fun h => by rw [h, mul_zero], fun h => match F.mul_eq_zero h with
+      | .inl h' => absurd h' hd
+      | .inr h' => h'⟩
+  unfold timeSpaceCount planeCount
+  exact nsum_congr p (fun t _ =>
+    (nsum_congr p (fun u _ => ite_iff (hiff (ofNat t) (ofNat u)) 1 0)).trans
+      (nsum_bij (fun y => if Q2 (-(g * d)) (ofNat t) y = 0 then 1 else 0) (fun y => d * y) (fun y => v * y) hinv))
+
+/-- 7:C11 — for `d` a nonsquare the time–space plane `g t² + d u²` has `2p − 1` null points: two null lines. -/
+theorem time_space_split (F : Frame p κ g) {d : Shell p} (hd : d ≠ 0) (hns : ¬IsSquare d) :
+    timeSpaceCount g d + 1 = 2 * p := by
+  have hg : g ≠ 0 := by have := F.pow_ne_zero 1; rw [Shell.pow_one] at this; exact this
+  have hgd : g * d ≠ 0 := F.mul_ne_zero hg hd
+  obtain ⟨v, hv⟩ := F.exists_inv hg
+  -- `g·(g·d)` is not a square: a root `y` would give the root `v·y` of `d`
+  have hn2 : ¬IsSquare (g * (g * d)) := fun ⟨y, hy⟩ => hns ⟨v * y, by
+    calc (v * y) * (v * y) = (v * v) * (y * y) := sq_mul v y
+      _ = (v * v) * (g * (g * d)) := by rw [hy]
+      _ = (g * v) * ((g * v) * d) := Shell.Frame.RE.sound (Shell.Frame.look [v, g, d])
+            (.mul (.mul (.var 0) (.var 0)) (.mul (.var 1) (.mul (.var 1) (.var 2))))
+            (.mul (.mul (.var 1) (.var 0)) (.mul (.mul (.var 1) (.var 0)) (.var 2))) (by decide +kernel)
+      _ = d := by rw [hv, one_mul, one_mul]⟩
+  obtain ⟨y, hy⟩ := (class_flip F hgd).2 hn2
+  have hy0 : y ≠ 0 := fun h => hgd (by rw [← hy, h, mul_zero])
+  have hi : quarterTurn g κ ≠ 0 := fun h => F.one_ne_zero (by
+    have := F.quarter_turn_sq
+    rw [h, mul_zero] at this
+    rw [← neg_neg (1 : Shell p), ← this, neg_zero])
+  have hw : quarterTurn g κ * y ≠ 0 := F.mul_ne_zero hi hy0
+  have hww : (quarterTurn g κ * y) * (quarterTurn g κ * y) = -(g * d) := by
+    rw [sq_mul, F.quarter_turn_sq, hy, neg_one_mul]
+  rw [time_space_count F hd, ← hww]
+  exact plane_zero_split F hw
+
+/-- 7:C11 — for `d` a nonzero square the time–space plane `g t² + d u²` vanishes at the origin alone. -/
+theorem time_space_aniso (F : Frame p κ g) {d : Shell p} (hd : d ≠ 0) (hsq : IsSquare d) :
+    timeSpaceCount g d = 1 := by
+  have hns : ¬IsSquare (-(g * d)) := fun ⟨y, hy⟩ => (class_flip F hd).1 hsq ⟨quarterTurn g κ * y, by
+    rw [sq_mul, F.quarter_turn_sq, hy, neg_one_mul, neg_neg]⟩
+  rw [time_space_count F hd]
+  exact plane_zero_aniso F hns
+
+end frame
+
 end FRC.Causal
 
 /-! inlined: FrcCore/Keys/Fourier.lean -/
@@ -40992,12 +41319,9 @@ that every row carrying the key asserts, proved from the themes alone. The paper
 namespace FRC.Ledger
 
 -- Keys of the foundation theme (generated by make_keys.py from the ledgers' Lean bindings; edit the ledgers, not this file)
-/-- p00003 — 20:A3, 00:A3. \textbf{Completeness of the totality}: whatever exists is registered within --- the registration of any totality is onto its registered Universe (A8) --- so no outside (A8), no host (A1). Unique: two totalities each registered whole within the other have one count (5:C2 both ways), one count one Carrier (A6). No proper closed substructure (A10). Observers are parts within (A4). -/
+/-- p00003 — 00:A3. \textbf{Completeness of the totality}: whatever exists is registered within --- the registration of any totality is onto its registered Universe (A8) --- so no outside, no host (A18). Unique: two totalities each registered whole within the other have one count (5:C2 both ways), one count one Carrier (A6). No proper closed substructure (A10). Observers are parts within (A4). -/
 theorem p00003 : (∀ {U : Type} (ρ : U → Nat) (a : FRC.Foundation.Registered ρ), ∃ u, FRC.Foundation.register ρ u = a) ∧ ∀ (m n : Nat) [FRC.Pos m] [FRC.Pos n] (f : FRC.Shell m → FRC.Shell n), (∀ (x y : FRC.Shell m), f x = f y → x = y) → ∀ (g : FRC.Shell n → FRC.Shell m), (∀ (x y : FRC.Shell n), g x = g y → x = y) → m = n :=
   And.intro @FRC.Foundation.registration_onto (@FRC.Foundation.mutual_registration_count)
-/-- p00004 — 20:A2, 00:A2. \textbf{Finitude}: the Universe is the totality of its registered manifestations (A8). For any totality and any reading of capacity $R$, the registered Universe embeds in the shell of $R$ members, and among any $R+1$ members two share a residue (5:C2, 29:C1, 29:C2): the Universe is finite, its structural cardinality $\Om$ (A7). -/
-theorem p00004 : And (∀ {U : Type} (R : Nat) [FRC.Pos R] (ρ : U → Nat), (∀ (u : U), @LT.lt Nat instLTNat (ρ u) R) → @Exists (@FRC.Foundation.Registered U ρ → FRC.Shell R) fun ι => ∀ (a b : @FRC.Foundation.Registered U ρ), @Eq (FRC.Shell R) (ι a) (ι b) → @Eq (@FRC.Foundation.Registered U ρ) a b) (And (∀ {U : Type} (R : Nat) (ρ : U → Nat), (∀ (u : U), @LT.lt Nat instLTNat (ρ u) R) → ∀ (f : Nat → U), @Exists Nat fun i => @Exists Nat fun j => And (@LT.lt Nat instLTNat i (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) R (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) (And (@LT.lt Nat instLTNat j (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) R (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) (And (@Ne Nat i j) (@Eq Nat (ρ (f i)) (ρ (f j)))))) (∀ (s K : Nat), @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) s → ∀ {N : Nat} [FRC.Pos N] (ρ : FRC.Shell N → Nat), (∀ (x : FRC.Shell N), @LT.lt Nat instLTNat (ρ x) (FRC.Logic.records s K)) → (∀ (x y : FRC.Shell N), @Eq Nat (ρ x) (ρ y) → @Eq (FRC.Shell N) x y) → And (@LE.le Nat instLENat N (FRC.Logic.records s K)) (@LT.lt Nat instLTNat (FRC.Logic.records s K) (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@instPowNat Nat instNatPowNat)) s (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) K (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))) :=
-  And.intro @FRC.Foundation.registered_finite (And.intro @FRC.Foundation.no_unlimited_supply (@FRC.Foundation.agent_bound))
 /-- p00162 — 1:A1, 7:A23, 00:A10. \textbf{Completeness is primality}: the residues of a count $q\ge2$ have no proper nonzero ideal iff $q$ is prime, so the arithmetic of a counting cycle is complete exactly on prime cycles --- the formal shadow of A3, since a proper closed substructure of the totality would be a second totality within it. -/
 theorem p00162 : ∀ {p : Nat} [FRC.Pos p], (2 : Nat) ≤ p → (FRC.Nat.isPrime p ↔ ∀ (I : FRC.Shell p → Prop), I (0 : FRC.Shell p) → (∀ (a b : FRC.Shell p), I a → I b → I (a + b)) → (∀ (r a : FRC.Shell p), I a → I (r * a)) → (∃ a, I a ∧ a ≠ (0 : FRC.Shell p)) → ∀ (x : FRC.Shell p), I x) :=
   @FRC.Shell.Prime.isPrime_iff_complete
@@ -41007,7 +41331,7 @@ theorem p00163 : ∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → (2 : Nat) < p 
 /-- p00164 — 1:A3, 00:A12. \textbf{Every prime carries a frame}: every prime field $\F_\p$ of the totality has a primitive root, so a drive $\gen$ with $\langle\gen\rangle=\F_\p^{\times}$ exists (the formal shadow of C1). -/
 theorem p00164 : ∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → ∃ g, (g ^ (p - (1 : Nat)) = (1 : FRC.Shell p) ∧ ∀ (l : Nat), l < p - (1 : Nat) → (0 : Nat) < l → g ^ l ≠ (1 : FRC.Shell p)) ∧ ∀ (v : Nat), v < p → (0 : Nat) < v → ∃ m, m < p - (1 : Nat) ∧ (g ^ m).val = v :=
   @FRC.Shell.Prime.exists_drive
-/-- p00188 — 00:A5. Counting closes by return: the successor $C_q:x\mapsto x{+}1\ (\mathrm{mod}\ q)$ on $q\ge2$ points is one $q$-cycle with no fixed point, so iteration is bounded and cyclic; its interpretation is A2's. -/
+/-- p00188 — 00:A5. Counting closes by return: the successor $C_q:x\mapsto x{+}1\ (\mathrm{mod}\ q)$ on $q\ge2$ points is one $q$-cycle with no fixed point, so iteration is bounded and cyclic; its interpretation is A4's. -/
 theorem p00188 : ∀ {q : Nat} [FRC.Pos q], (2 : Nat) ≤ q → (∀ (x : FRC.Shell q), x + (1 : FRC.Shell q) ≠ x) ∧ (∀ (x : FRC.Shell q) (k : Nat), FRC.Foundation.succIter x k = x ↔ k % q = (0 : Nat)) ∧ ∀ (x y : FRC.Shell q), ∃ k, k < q ∧ FRC.Foundation.succIter x k = y :=
   @FRC.Foundation.successor_cycle
 set_option linter.defProp false in
@@ -42601,7 +42925,7 @@ theorem p00154 : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Sh
 /-- p00176 — 00:E6. \textbf{Gravity} (horizon count): the registration sphere of a shell has area $A=\p(\p+1)$ and record $\kap(\p+1)$, so $\kap(\p+1)/A=\kap/\p$ exactly, the $Q_4$ gauge quotient, and closes the calibration: at the coherence horizon $\p^2\to\Om$ the record law returns $(\Om-1)/4=\dS$, the imported entropy (A7). The chart reading $S=\tfrac14A/\ell_P^2$ is L5's. Corollary: the merger area law $\Delta A=2M_1M_2$, saturated (37-sim). Triple: E7. -/
 theorem p00176 : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → FRC.Grav.sphereCount p (FRC.Shell.ofNat κ * FRC.Shell.ofNat κ) = p * (p + (1 : Nat))) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {b : FRC.Shell p}, b ≠ (0 : FRC.Shell p) → FRC.Grav.sphereCount p (b * b) = p * (p + (1 : Nat))) ∧ (∀ (κ : Nat), (4 : Nat) * (κ * ((4 : Nat) * κ + (2 : Nat))) + (1 : Nat) = ((4 : Nat) * κ + (1 : Nat)) * ((4 : Nat) * κ + (1 : Nat)) ∧ κ * ((4 : Nat) * κ + (2 : Nat)) * ((4 : Nat) * κ + (1 : Nat)) = κ * (((4 : Nat) * κ + (1 : Nat)) * ((4 : Nat) * κ + (2 : Nat))) ∧ (4 : Nat) * (κ * ((4 : Nat) * κ + (2 : Nat))) * ((4 : Nat) * κ + (1 : Nat)) = ((4 : Nat) * κ + (1 : Nat)) * ((4 : Nat) * κ + (2 : Nat)) * ((4 : Nat) * κ)) ∧ ∀ (M₁ M₂ : Nat), (M₁ + M₂) * (M₁ + M₂ + (1 : Nat)) = M₁ * (M₁ + (1 : Nat)) + M₂ * (M₂ + (1 : Nat)) + (2 : Nat) * (M₁ * M₂) :=
   And.intro @FRC.Grav.sphere_area (And.intro @FRC.Grav.sphere_area_rung (And.intro @FRC.Grav.count_identity (@FRC.Grav.merger_area)))
-/-- p00199 — 00:E12. \textbf{The chart count}: a homogeneous chart on the $\Om$ registrations, flat to the horizon radius in $d$ dimensions, holds the $\mathbb Z^{d}$ ball of that radius; for $d\ge2$ the ball exceeds $\Om$, for $d=1$ it fits. The one chart flat to the horizon radius is the drive's scale-time direction (E11); a three-chart of curvature radius $\sqrt\Om$ needs $\Om^{3/2}$ cells (A2). -/
+/-- p00199 — 00:E12. \textbf{The chart count}: a homogeneous chart on the $\Om$ registrations, flat to the horizon radius in $d$ dimensions, holds the $\mathbb Z^{d}$ ball of that radius; for $d\ge2$ the ball exceeds $\Om$, for $d=1$ it fits. The one chart flat to the horizon radius is the drive's scale-time direction (E11); a three-chart of curvature radius $\sqrt\Om$ needs $\Om^{3/2}$ cells (A2, A6). -/
 theorem p00199 : (∀ (R Ω : Nat), Ω < (R + (1 : Nat)) * (R + (1 : Nat)) → Ω < (2 : Nat) * (R * R) + (2 : Nat) * R + (1 : Nat)) ∧ (∀ (R Ω : Nat), Ω < (R + (1 : Nat)) * (R + (1 : Nat)) → (3 : Nat) * Ω < (4 : Nat) * (R * R * R) + (6 : Nat) * (R * R) + (8 : Nat) * R + (3 : Nat)) ∧ (∀ (R Ω : Nat), R * R ≤ Ω → (5 : Nat) ≤ Ω → (2 : Nat) ≤ R → (2 : Nat) * R + (1 : Nat) ≤ Ω) ∧ (1551 : Nat) * (1551 : Nat) ≤ (2408561 : Nat) ∧ (2408561 : Nat) < (1552 : Nat) * (1552 : Nat) ∧ ((4 : Nat) * ((121 : Nat) * (121 : Nat) * (121 : Nat)) + (6 : Nat) * ((121 : Nat) * (121 : Nat)) + (8 : Nat) * (121 : Nat) + (3 : Nat)) / (3 : Nat) = (2391687 : Nat) ∧ (2391687 : Nat) ≤ (2408561 : Nat) ∧ ((4 : Nat) * ((122 : Nat) * (122 : Nat) * (122 : Nat)) + (6 : Nat) * ((122 : Nat) * (122 : Nat)) + (8 : Nat) * (122 : Nat) + (3 : Nat)) / (3 : Nat) = (2451225 : Nat) ∧ (2408561 : Nat) < (2451225 : Nat) ∧ (2 : Nat) * ((1096 : Nat) * (1096 : Nat)) + (2 : Nat) * (1096 : Nat) + (1 : Nat) ≤ (2408561 : Nat) ∧ (2408561 : Nat) < (2 : Nat) * ((1097 : Nat) * (1097 : Nat)) + (2 : Nat) * (1097 : Nat) + (1 : Nat) ∧ (2 : Nat) * (1551 : Nat) + (1 : Nat) ≤ (2408561 : Nat) :=
   And.intro @FRC.Grav.chart_plane_overflows (And.intro @FRC.Grav.chart_space_overflows (And.intro @FRC.Grav.chart_line_fits (@FRC.Grav.chart_lab_instance)))
 /-- p03008 — 3:B4, 7:A8. The counts of the two four-dimensional classes: $\p^{3}+\p^{2}-\p$ null vectors for the hyperbolic class, $\p^{3}-\p^{2}+\p$ for the elliptic. -/
@@ -42634,6 +42958,9 @@ theorem p03025 : (∀ {p : Nat} [FRC.Pos p] (ν a b c d : FRC.Shell p), FRC.Shel
 /-- p03026 — 3:E4. The temporal fibres: above each nonzero pair $(t,x)$ the null cone of $Q_{\g}$ has $\p-1$ points, above the origin $2\p-1$; the null cone spreads evenly over the temporal plane. -/
 theorem p03026 : ∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (t x : FRC.Shell p), FRC.Grav.nsum (fun y => FRC.Grav.count fun z => FRC.Shell.ofNat y * FRC.Shell.ofNat y + z * z = (0 : FRC.Shell p) + -FRC.Shell.Frame.Q2 g t x) p = p - (1 : Nat) + if t = (0 : FRC.Shell p) ∧ x = (0 : FRC.Shell p) then p else (0 : Nat) :=
   @FRC.Causal.temporal_fiber
+/-- p07063 — 7:C11. The time--space planes: the plane spanned by the time vector $\eta J$ and a direction $s$ of space with $\det s=d\neq0$ has the form $\gen t^{2}+du^{2}$. For $d$ a nonsquare it is hyperbolic: its two null lines are the causal rays of the axis $s$, and its rotation group is the split torus $C_{\p-1}$, the split boost. For $d$ a square it is anisotropic, with rotation group the non-split torus $C_{\p+1}$, the non-split boost. The elements of the finite Lorentz group that fix the plane's orthogonal complement pointwise form the subgroup of index two of each. -/
+theorem p07063 : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {d : FRC.Shell p}, d ≠ (0 : FRC.Shell p) → FRC.Causal.timeSpaceCount g d = FRC.Causal.planeCount (-(g * d)) (0 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {d : FRC.Shell p}, d ≠ (0 : FRC.Shell p) → ¬FRC.Shell.Frame.IsSquare d → FRC.Causal.timeSpaceCount g d + (1 : Nat) = (2 : Nat) * p) ∧ ∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {d : FRC.Shell p}, d ≠ (0 : FRC.Shell p) → FRC.Shell.Frame.IsSquare d → FRC.Causal.timeSpaceCount g d = (1 : Nat) :=
+  And.intro @FRC.Causal.time_space_count (And.intro @FRC.Causal.time_space_split (@FRC.Causal.time_space_aniso))
 /-- p21001 — 21:A1. The finite substrate: the torsor Carrier, coordinatized by a frame as $\F_\Omega$, its cardinality the Carrier identity $\Omega=4S+1$ with the measured $S\sim10^{122}$ (Planck units) locating the coherence horizon, with the phase cycle $C_{\Omega-1}$, the quarter-turn core $Q_4$, the drive (time is scale-dilation, each Subject's own), the coherence horizon $\sqrt\Omega$, and the resolution floor $1/\sqrt\Omega$. -/
 theorem p21001 : ∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → FRC.Shell.ofNat ((4 : Nat) * κ) = (-1 : FRC.Shell p) ∧ FRC.Shell.ofNat ((4 : Nat) * κ) * FRC.Shell.ofNat ((4 : Nat) * κ) = (1 : FRC.Shell p) :=
   @FRC.Grav.calibration
@@ -42694,10 +43021,10 @@ theorem p21062 : (∀ (κ : Nat), (4 : Nat) * (κ * ((4 : Nat) * κ + (2 : Nat))
 /-- p21064 — 21:C19, 32:C6. The registration crossover: the masking event of the killed walk has the weight $q$ of \eqref{eq:exactfp}, a framed rational read on a shell where $U_{L-1}(1/w)$ is a unit. The resolved fraction is $f=1-q$. The orbit is the registered sequence under the two-shift law of the gravity paper, so over a window the matter has the inertia $fm$ and the registered acceleration $\gb/f$. -/
 theorem p21064 : ∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {w s η : FRC.Shell p}, s * s = (1 : FRC.Shell p) + -(w * w) → w ≠ (0 : FRC.Shell p) → w * η = (1 : FRC.Shell p) + -s → w * (η * η) + -(((1 : FRC.Shell p) + (1 : FRC.Shell p)) * η) + w = (0 : FRC.Shell p) :=
   @FRC.Drift.registration_root
-/-- p32028 — 32:X2. \textbf{The acceleration scale $\az=c\Hzero/2\pi$} is the threshold of one cycle of winding per period of the drive, and its $2\pi$ is the full turn of the phase cycle. It has no free parameter and lies $13\%$ below the fitted transition at the measured $\Hzero$ [chart]. -/
+/-- p32028 — 32:X2. \textbf{The acceleration scale $\az=c\Hzero/2\pi$} is the threshold of one cycle of winding per period of the drive, and its $2\pi$ is the full turn of the phase cycle. It has no free parameter and, with the barrier unit of B8 taken as one, lies $13\%$ below the fitted transition at the measured $\Hzero$ [chart]. -/
 theorem p32028 : ∀ (a T H τ c : Nat), a * T = c → T * H = τ → a * τ = c * H :=
   @FRC.Drift.floor_period
-/-- p32038 — 32:P1. The redshift law $\az(z)=cH(z)/2\pi$: the transition and the Tully--Fisher zero-point follow the expansion rate, $v_{\mathrm{flat}}\propto E(z)^{1/4}$ [chart]. Falsifier: a transition at redshift away from $cH(z)/2\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34\%$ above the floor; a baryonic Tully--Fisher zero point does not evolve; decompositions at redshift $2$ imply the local scale: three tensions. -/
+/-- p32038 — 32:P1. The redshift law $\az(z)=cH(z)/2\pi$: the transition and the Tully--Fisher zero-point follow the expansion rate, $v_{\mathrm{flat}}\propto E(z)^{1/4}$ [chart]. Falsifier: a transition at redshift away from $cH(z)/2\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34\%$ above the floor ($11$--$12\sigma$ statistical, $5.1\sigma$ statistical at $z\simeq1$); a baryonic Tully--Fisher zero point does not evolve ($2.0$--$4.2\sigma$); decompositions at redshift $2$ imply the local scale: three tensions. -/
 theorem p32038 : ∀ (a T H τ c : Nat), a * T = c → T * H = τ → a * τ = c * H :=
   @FRC.Drift.floor_period
 /-- p38014 — 38:B6. The unit $\im$ is split on every $\p=4\kap+1$. In $\SL_{2}$ the circle $x^{2}+y^{2}=1$ is a torus of $\p-1$ points and the norm-one cycle has $\p+1$; their images in $\PGL_{2}$ have $(\p-1)/2$ and $(\p+1)/2$ elements, and the fibres are the full tori $C_{\p-1}$ and $C_{\p+1}$ of $\PGL_{2}$. The drawn continuum leaves distinguish neither. -/
@@ -43045,6 +43372,12 @@ theorem p00186 : (∀ (n : Nat) (S : Nat → Nat), (∀ (x : Nat), x < n → S x
 /-- p00187 — 00:Z9. \textbf{No compression}: the diagonal has no instance per symbol (25:F2), nor, coded a base-$a$ digit per symbol, from length $t(\M)=d\,k^{*}(\M)<|\M|$ on (25:F6). Below $t(\M)$, decoders over $(\F_\p,+,\times)$ give one coded 1024 base-32 symbols per element, more than $\Om$'s elements hold (25:F7, 25:F8, A7). There fragment truth is definable from above (the Tarski reversal, 25:G5), and not from far below (25:G8). -/
 theorem p00187 : (∀ (p N : Nat) (diag θ : FRC.Diagonal.Fm), (∀ (i : Nat), i < (2 : Nat) * N → ∃ env v, FRC.Diagonal.holds p (FRC.Diagonal.upd env i v) diag ≠ FRC.Diagonal.holds p env diag) → (2 : Nat) * N + FRC.Diagonal.size θ + (3 : Nat) * N ≤ FRC.Diagonal.size (FRC.Diagonal.exBlock N (diag.conj θ))) ∧ (∀ (N : Nat), (1 : Nat) ≤ N → ∀ (φ : FRC.Diagonal.Fm), ¬FRC.Diagonal.size (FRC.Diagonal.exBlock N φ) ≤ N) ∧ (∀ (p N N₂ : Nat) (diag θ : FRC.Diagonal.Fm), (∀ (i : Nat), i < N₂ → ∃ env v, FRC.Diagonal.holds p (FRC.Diagonal.upd env i v) θ ≠ FRC.Diagonal.holds p env θ) → N₂ < FRC.Diagonal.size (FRC.Diagonal.exBlock N (diag.conj θ))) ∧ (∀ (p : Nat) {ψ lam : FRC.Diagonal.Fm}, FRC.Diagonal.Subformula ψ lam → ∀ (j N : Nat), FRC.Diagonal.size lam ≤ N → ¬∀ (i : Nat), i < N → ∃ env v, FRC.Diagonal.holds p (FRC.Diagonal.upd env (i + j) v) ψ ≠ FRC.Diagonal.holds p env ψ) ∧ (∀ {a n m k : Nat} (c : Nat → Nat), (∀ (i : Nat), i < a ^ n → c i < m ^ k) → (∀ (i j : Nat), i < a ^ n → j < a ^ n → c i = c j → i = j) → a ^ n ≤ m ^ k) ∧ (∀ {a n m k d : Nat}, (0 : Nat) < a → m < a ^ d → a ^ n ≤ m ^ (k + (1 : Nat)) → n < d * (k + (1 : Nat))) ∧ (∀ {a d k k₁ : Nat}, (2 : Nat) ≤ a → FRC.Diagonal.admits a d k k₁ = true → k < a ^ (FRC.Diagonal.third d + (4 : Nat))) ∧ (∀ {a d k k₁ : Nat}, (2 : Nat) ≤ a → FRC.Diagonal.admits a d k k₁ = true → k ≤ FRC.Diagonal.kstar a d) ∧ (∀ {a d : Nat}, (2 : Nat) ≤ a → FRC.Diagonal.threshold a d < a ^ (d - (1 : Nat))) ∧ (32 : Nat) ^ (81 : Nat) ≤ (132 : Nat) * (10 : Nat) ^ (121 : Nat) ∧ (133 : Nat) * (10 : Nat) ^ (121 : Nat) < (32 : Nat) ^ (82 : Nat) ∧ (82 : Nat) < (1024 : Nat) :=
   And.intro @FRC.Diagonal.template_size (And.intro @FRC.Diagonal.no_template (And.intro @FRC.Diagonal.split_scale (And.intro @FRC.Diagonal.no_self_reading (And.intro @FRC.Logic.dense_coding (And.intro @FRC.Logic.digit_bound (And.intro @FRC.Diagonal.admits_digits (And.intro @FRC.Diagonal.kstar_max (And.intro @FRC.Diagonal.threshold_digits (@FRC.Diagonal.window_beyond_totality)))))))))
+/-- p00226 — 00:A22. \textbf{Effective determinacy}: whatever exists consists of states of the totality and relations among them (A18), so it is finite (A2). Its full theory, questions about its relations of every arity included, is consistent, complete and decided by one procedure uniform over finite structures (5:D15). -/
+theorem p00226 : (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), FRC.Logic.sval2 M env senv renv φ = true ↔ FRC.Logic.Sat2 M env senv renv φ) ∧ ∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), ¬(FRC.Logic.Sat2 M env senv renv φ ∧ FRC.Logic.Sat2 M env senv renv φ.neg) :=
+  And.intro @FRC.Logic.so_theory_decidable (@FRC.Logic.so_theory_consistent)
+/-- p00227 — 00:A2. \textbf{Finitude}: every structure with the facts of the totality has its cardinality (A20, A21). Were the totality infinite, the Löwenheim–Skolem theorem (5:D13), in the semantics of the infinite ontology, would give a structure with its facts and a larger cardinality. So the Universe is finite. -/
+theorem p00227 : (∀ (M N : FRC.Logic.FinStr), (∀ (n : Nat), FRC.Logic.Sat M (fun x => (0 : Nat)) (FRC.Logic.atMost n) ↔ FRC.Logic.Sat N (fun x => (0 : Nat)) (FRC.Logic.atMost n)) → M.m = N.m) ∧ ∀ (M : FRC.Logic.FinStr) (env : Nat → Nat) (n : Nat), FRC.Logic.fval M env (FRC.Logic.atMost n) = true ↔ M.m ≤ n :=
+  And.intro @FRC.Logic.card_fixed_by_facts (@FRC.Logic.atMost_iff)
 /-- p05007 — 5:B3. Witnessed independence: every three-element subset is satisfiable --- $Q$ itself ($\neg$Cmp, consistent by finitary means, the superexponential cost exact); $\mathrm{Th}(W_N)$ ($\neg$IR: consistent, complete, decidable, singly axiomatised, interpreting no $Q$ since every model of $Q$ is infinite); the inconsistent extension ($\neg$Cns); true arithmetic ($\neg$Eff). Four legs, all load-bearing. -/
 theorem p05007 : (∀ (n : Nat) (D Z : Nat → Bool) (Sg : Nat → Nat → Bool), (∀ (x : Nat), x < n → D x = true → ∃ y, y < n ∧ D y = true ∧ Sg x y = true) → (∀ (x x' y : Nat), x < n → x' < n → D x = true → D x' = true → Sg x y = true → Sg x' y = true → x = x') → (∃ z, z < n ∧ D z = true ∧ Z z = true) → (∀ (x y : Nat), x < n → y < n → D x = true → D y = true → Sg x y = true → Z y = false) → False) ∧ (∀ (M : FRC.Logic.FinStr) (env : Nat → Nat) (δ σ ζ : FRC.Logic.FForm), ¬((∀ (x : Nat), x < M.m → FRC.Logic.Sat M (FRC.Logic.cons x env) δ → ∃ y, y < M.m ∧ FRC.Logic.Sat M (FRC.Logic.cons y env) δ ∧ FRC.Logic.Sat M (FRC.Logic.cons y (FRC.Logic.cons x env)) σ) ∧ (∀ (x x' y : Nat), x < M.m → x' < M.m → FRC.Logic.Sat M (FRC.Logic.cons x env) δ → FRC.Logic.Sat M (FRC.Logic.cons x' env) δ → FRC.Logic.Sat M (FRC.Logic.cons y (FRC.Logic.cons x env)) σ → FRC.Logic.Sat M (FRC.Logic.cons y (FRC.Logic.cons x' env)) σ → x = x') ∧ (∃ z, z < M.m ∧ FRC.Logic.Sat M (FRC.Logic.cons z env) δ ∧ FRC.Logic.Sat M (FRC.Logic.cons z env) ζ) ∧ ∀ (x y : Nat), x < M.m → y < M.m → FRC.Logic.Sat M (FRC.Logic.cons x env) δ → FRC.Logic.Sat M (FRC.Logic.cons y env) δ → FRC.Logic.Sat M (FRC.Logic.cons y (FRC.Logic.cons x env)) σ → ¬FRC.Logic.Sat M (FRC.Logic.cons y env) ζ)) ∧ (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.FForm) (env : Nat → Nat), FRC.Logic.fval M env φ = true ↔ FRC.Logic.Sat M env φ) ∧ (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.FForm) (env : Nat → Nat), FRC.Logic.Sat M env φ ∨ FRC.Logic.Sat M env φ.neg) ∧ ∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.FForm) (env : Nat → Nat), ¬(FRC.Logic.Sat M env φ ∧ FRC.Logic.Sat M env φ.neg) :=
   And.intro @FRC.Logic.no_finite_Q (And.intro @FRC.Logic.no_interpretation (And.intro @FRC.Logic.fin_theory_decidable (And.intro @FRC.Logic.fin_theory_complete (@FRC.Logic.fin_theory_consistent))))
@@ -43075,7 +43408,7 @@ theorem p05021 : And (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.FForm) (env : N
 /-- p05024 — 5:D8. Finiteness of determinate totalities: in ZF with every infinite set Dedekind-infinite, a structure satisfies Det iff it is finite --- finite: the full higher-order theory decided by exhaustive evaluation; infinite: a copy of $\N$ inside gives an effective reduction of true second-order arithmetic, which is not arithmetical. The real field's first-order tameness is silence about its subsets. -/
 theorem p05024 : (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), FRC.Logic.sval2 M env senv renv φ = true ↔ FRC.Logic.Sat2 M env senv renv φ) ∧ ∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), FRC.Logic.Sat2 M env senv renv φ ∨ FRC.Logic.Sat2 M env senv renv φ.neg :=
   And.intro @FRC.Logic.so_theory_decidable (@FRC.Logic.so_theory_complete)
-/-- p05025 — 5:D9. Corollaries: no absolute totality is determinate (a universal set is infinite by the iterated singletons); Meas is decided content --- a Det totality decides every measure question, trivially on a finite one (counting measure). The totalising conjuncts of two normal forms follow from D8. -/
+/-- p05025 — 5:D9. Corollaries: no absolute totality closed under singleton formation is determinate (a universal set is infinite by the iterated singletons); Meas is decided content --- a Det totality decides every measure question, trivially on a finite one (counting measure). The totalising conjuncts of two normal forms follow from D8. -/
 theorem p05025 : (∀ (n : Nat), (FRC.Sets.chain n).rank = n) ∧ (∀ {a b : Nat}, FRC.Sets.chain a = FRC.Sets.chain b → a = b) ∧ (∀ (v : FRC.Sets.HF), ¬(FRC.Sets.chain v.rank).Mem v) ∧ (∀ (A : Nat → Bool) (n : Nat), FRC.Sets.measure A n ≤ n) ∧ ∀ (A : Nat → Bool) (σ : Nat → Nat) (n : Nat), (∀ (j : Nat), j < n → σ j < n) → (∀ (i j : Nat), i < n → j < n → σ i = σ j → i = j) → FRC.Sets.measure (fun j => A (σ j)) n = FRC.Sets.measure A n :=
   And.intro @FRC.Sets.rank_chain (And.intro @FRC.Sets.chain_injective (And.intro @FRC.Sets.chain_not_mem (And.intro @FRC.Sets.measure_le (@FRC.Sets.measure_perm))))
 /-- p05027 — 5:E1. Global choice on a finite universe: with a canonical order, $\operatorname{ch}(A)=\min A$ is a uniform pointwise choice rule; over a fixed finite base AC is a definable theorem; finite products are nonempty without it. -/
@@ -43099,6 +43432,12 @@ theorem p05032 : And (∀ {edge : Nat → Nat → Bool} {n : Nat}, (∀ (k : Nat
 /-- p05034 — 5:E8. The choice paradoxes vanish: on a finite set counting measure is complete and invariant, no decomposition doubles the set ($X\sqcup X$ does not inject into $X$), and every ultrafilter is principal; periodic variants inherit this on one period. -/
 theorem p05034 : (∀ (A : Nat → Bool) (n : Nat), FRC.Sets.measure A n ≤ n) ∧ (∀ (A B : Nat → Bool) (n : Nat), (∀ (x : Nat), x < n → ¬(A x = true ∧ B x = true)) → FRC.Sets.measure (fun x => A x || B x) n = FRC.Sets.measure A n + FRC.Sets.measure B n) ∧ (∀ (A : Nat → Bool) (n : Nat), FRC.Sets.measure A n + FRC.Sets.measure (fun x => !A x) n = n) ∧ (∀ (A : Nat → Bool) (σ : Nat → Nat) (n : Nat), (∀ (j : Nat), j < n → σ j < n) → (∀ (i j : Nat), i < n → j < n → σ i = σ j → i = j) → FRC.Sets.measure (fun j => A (σ j)) n = FRC.Sets.measure A n) ∧ (∀ (n : Nat), (0 : Nat) < n → ∀ (f : Nat → Nat), (∀ (x : Nat), x < (2 : Nat) * n → f x < n) → ¬∀ (x y : Nat), x < (2 : Nat) * n → y < (2 : Nat) * n → f x = f y → x = y) ∧ ∀ {n : Nat} (F : FRC.Sets.Ultra n), ∃ x, x < n ∧ ∀ (A : Nat → Bool), F.U A = true ↔ A x = true :=
   And.intro @FRC.Sets.measure_le (And.intro @FRC.Sets.measure_add (And.intro @FRC.Sets.measure_compl (And.intro @FRC.Sets.measure_perm (And.intro @FRC.Sets.no_doubling (@FRC.Sets.ultra_principal)))))
+/-- p05045 — 5:D14. The facts of a finite structure fix its cardinality: $\alpha_n$, ``among any $n+1$ elements two are equal'', holds exactly when the structure has at most $n$ elements, so a structure with the same first-order sentences as a finite one has its cardinality. -/
+theorem p05045 : (∀ (M N : FRC.Logic.FinStr), (∀ (n : Nat), FRC.Logic.Sat M (fun x => (0 : Nat)) (FRC.Logic.atMost n) ↔ FRC.Logic.Sat N (fun x => (0 : Nat)) (FRC.Logic.atMost n)) → M.m = N.m) ∧ ∀ (M : FRC.Logic.FinStr) (env : Nat → Nat) (n : Nat), FRC.Logic.fval M env (FRC.Logic.atMost n) = true ↔ M.m ≤ n :=
+  And.intro @FRC.Logic.card_fixed_by_facts (@FRC.Logic.atMost_iff)
+/-- p05046 — 5:D15. Determinacy from existence: the Universe has a cardinality and is no proper class (D12); were it infinite, the L\"owenheim--Skolem theorem would give a structure with its facts and a larger cardinality (D13), so it is finite; whatever exists, a part of it, has a finite domain and signature and satisfies Cns and Det by exhaustive evaluation (D8). The core proves D14 and the finite direction of D8; D13 is cited. -/
+theorem p05046 : (∀ (M N : FRC.Logic.FinStr), (∀ (n : Nat), FRC.Logic.Sat M (fun x => (0 : Nat)) (FRC.Logic.atMost n) ↔ FRC.Logic.Sat N (fun x => (0 : Nat)) (FRC.Logic.atMost n)) → M.m = N.m) ∧ (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), FRC.Logic.sval2 M env senv renv φ = true ↔ FRC.Logic.Sat2 M env senv renv φ) ∧ ∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), ¬(FRC.Logic.Sat2 M env senv renv φ ∧ FRC.Logic.Sat2 M env senv renv φ.neg) :=
+  And.intro @FRC.Logic.card_fixed_by_facts (And.intro @FRC.Logic.so_theory_decidable (@FRC.Logic.so_theory_consistent))
 /-- p25010 — 25:C1, 29:B5. Lemma innocence (i): no finite structure interprets $Q$ --- a model of $Q$ has an injective successor with $0$ outside its range, and on a finite set an injective map is onto. $Q$'s successor axioms alone, with no induction, exclude every finite model. -/
 theorem p25010 : (∀ (n : Nat) (S : Nat → Nat), (∀ (x : Nat), x < n → S x < n) → (∀ (x y : Nat), x < n → y < n → S x = S y → x = y) → ∀ (z : Nat), z < n → ∃ x, x < n ∧ S x = z) ∧ ∀ (n : Nat) (S : Nat → Nat), (∀ (x : Nat), x < n → S x < n) → (∀ (x y : Nat), x < n → y < n → S x = S y → x = y) → ∀ (z : Nat), z < n → ¬∀ (x : Nat), x < n → S x ≠ z :=
   And.intro @FRC.Logic.inj_onto (@FRC.Logic.no_finite_successor)
@@ -43261,7 +43600,7 @@ theorem p29070 : (∀ (S : FRC.Derivation.Sig) (T : FRC.Derivation.Trace) (U V :
 /-- p29071 — 29:D5. The license up to a length: if each run of at most $n$ pairwise distinct stages from a seed admits a further distinct stage, the first $n+1$ stages are pairwise distinct, the seed is the image of none of the first $n$, and the formation is injective on them. -/
 theorem p29071 : (∀ {U : Type} (f : U → Option U) (z : U) (n : Nat), FRC.Formation.LicenseUpTo f z n → FRC.Formation.Good f z n) ∧ ∀ {U : Type} (f : U → Option U) (z : U) (n : Nat), FRC.Formation.LicenseUpTo f z n → (∀ (k : Nat), k < n → FRC.Formation.stage f z (k + (1 : Nat)) ≠ some z) ∧ ∀ (i j : Nat), i < n → j < n → FRC.Formation.stage f z (i + (1 : Nat)) = FRC.Formation.stage f z (j + (1 : Nat)) → i = j :=
   And.intro @FRC.Formation.license_distinct (@FRC.Formation.license_peano)
-/-- p29072 — 29:D6. Finitude: a consistent universe of formations is effectively determinate (E3) exactly when it is finite, and the stock of formations is therefore finite. The core proves the finite direction (E4) and the successor structure of the license (D5). The classical theorem on second-order truth is cited (A1), and the two hypotheses hold of whatever exists (A2). -/
+/-- p29072 — 20:A2, 29:D6. Finitude: a consistent universe of formations is effectively determinate (E3) exactly when it is finite, and the stock of formations is therefore finite. The core proves the finite direction (E4) and the successor structure of the license (D5). The classical theorem on second-order truth is cited (A1), and the two hypotheses hold of whatever exists (A2). -/
 theorem p29072 : (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), FRC.Logic.sval2 M env senv renv φ = true ↔ FRC.Logic.Sat2 M env senv renv φ) ∧ (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), FRC.Logic.Sat2 M env senv renv φ ∨ FRC.Logic.Sat2 M env senv renv φ.neg) ∧ (∀ {U : Type} (f : U → Option U) (z : U) (n : Nat), FRC.Formation.LicenseUpTo f z n → FRC.Formation.Good f z n) ∧ ∀ {U : Type} (f : U → Option U) (z : U) (n : Nat), FRC.Formation.LicenseUpTo f z n → (∀ (k : Nat), k < n → FRC.Formation.stage f z (k + (1 : Nat)) ≠ some z) ∧ ∀ (i j : Nat), i < n → j < n → FRC.Formation.stage f z (i + (1 : Nat)) = FRC.Formation.stage f z (j + (1 : Nat)) → i = j :=
   And.intro @FRC.Logic.so_theory_decidable (And.intro @FRC.Logic.so_theory_complete (And.intro @FRC.Formation.license_distinct (@FRC.Formation.license_peano)))
 -- end keys
@@ -43515,9 +43854,15 @@ theorem reductio_principle : And (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.FFo
 /-- 5:D8 (p05024) — Finiteness of determinate totalities: in ZF with every infinite set Dedekind-infinite, a structure satisfies Det iff it is finite --- finite: the full higher-order theory decided by exhaustive evaluation; infinite: a copy of $\N$ inside gives an effective reduction of true second-order arithmetic, which is not arithmetical. The real field's first-order tameness is silence about its subsets. -/
 theorem finiteness_determinate_totalities : (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), FRC.Logic.sval2 M env senv renv φ = true ↔ FRC.Logic.Sat2 M env senv renv φ) ∧ ∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), FRC.Logic.Sat2 M env senv renv φ ∨ FRC.Logic.Sat2 M env senv renv φ.neg :=
   @FRC.Ledger.p05024
-/-- 5:D9 (p05025) — Corollaries: no absolute totality is determinate (a universal set is infinite by the iterated singletons); Meas is decided content --- a Det totality decides every measure question, trivially on a finite one (counting measure). The totalising conjuncts of two normal forms follow from D8. -/
+/-- 5:D9 (p05025) — Corollaries: no absolute totality closed under singleton formation is determinate (a universal set is infinite by the iterated singletons); Meas is decided content --- a Det totality decides every measure question, trivially on a finite one (counting measure). The totalising conjuncts of two normal forms follow from D8. -/
 theorem reductio_corollaries : (∀ (n : Nat), (FRC.Sets.chain n).rank = n) ∧ (∀ {a b : Nat}, FRC.Sets.chain a = FRC.Sets.chain b → a = b) ∧ (∀ (v : FRC.Sets.HF), ¬(FRC.Sets.chain v.rank).Mem v) ∧ (∀ (A : Nat → Bool) (n : Nat), FRC.Sets.measure A n ≤ n) ∧ ∀ (A : Nat → Bool) (σ : Nat → Nat) (n : Nat), (∀ (j : Nat), j < n → σ j < n) → (∀ (i j : Nat), i < n → j < n → σ i = σ j → i = j) → FRC.Sets.measure (fun j => A (σ j)) n = FRC.Sets.measure A n :=
   @FRC.Ledger.p05025
+/-- 5:D14 (p05045) — The facts of a finite structure fix its cardinality: $\alpha_n$, ``among any $n+1$ elements two are equal'', holds exactly when the structure has at most $n$ elements, so a structure with the same first-order sentences as a finite one has its cardinality. -/
+theorem card_fixed_by_facts : (∀ (M N : FRC.Logic.FinStr), (∀ (n : Nat), FRC.Logic.Sat M (fun x => (0 : Nat)) (FRC.Logic.atMost n) ↔ FRC.Logic.Sat N (fun x => (0 : Nat)) (FRC.Logic.atMost n)) → M.m = N.m) ∧ ∀ (M : FRC.Logic.FinStr) (env : Nat → Nat) (n : Nat), FRC.Logic.fval M env (FRC.Logic.atMost n) = true ↔ M.m ≤ n :=
+  @FRC.Ledger.p05045
+/-- 5:D15 (p05046) — Determinacy from existence: the Universe has a cardinality and is no proper class (D12); were it infinite, the L\"owenheim--Skolem theorem would give a structure with its facts and a larger cardinality (D13), so it is finite; whatever exists, a part of it, has a finite domain and signature and satisfies Cns and Det by exhaustive evaluation (D8). The core proves D14 and the finite direction of D8; D13 is cited. -/
+theorem determinacy_from_existence : (∀ (M N : FRC.Logic.FinStr), (∀ (n : Nat), FRC.Logic.Sat M (fun x => (0 : Nat)) (FRC.Logic.atMost n) ↔ FRC.Logic.Sat N (fun x => (0 : Nat)) (FRC.Logic.atMost n)) → M.m = N.m) ∧ (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), FRC.Logic.sval2 M env senv renv φ = true ↔ FRC.Logic.Sat2 M env senv renv φ) ∧ ∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), ¬(FRC.Logic.Sat2 M env senv renv φ ∧ FRC.Logic.Sat2 M env senv renv φ.neg) :=
+  @FRC.Ledger.p05046
 /-- 5:E1 (p05027) — Global choice on a finite universe: with a canonical order, $\operatorname{ch}(A)=\min A$ is a uniform pointwise choice rule; over a fixed finite base AC is a definable theorem; finite products are nonempty without it. -/
 theorem global_choice_finite_universe : (∀ (P : Nat → Bool) (n x : Nat), FRC.Logic.leastBelow P n = some x → x < n ∧ P x = true ∧ ∀ (y : Nat), y < x → P y = false) ∧ ∀ (P : Nat → Bool) (n x : Nat), x < n → P x = true → ∃ y, FRC.Logic.leastBelow P n = some y :=
   @FRC.Ledger.p05027
@@ -54913,6 +55258,9 @@ theorem closure_lab :
 end aliases
 
 -- Ledger predicates of 20-rh (generated by make_predicates.py from docs/20-rh/20-rh-ledger.json; edit the ledger, not this section)
+/-- 20:A2 (p29072) — Finitude: the totality is finite: whatever exists is consistent and effectively determinate, and a consistent totality is effectively determinate exactly when it is finite, the theorem \emph{Finitude}. -/
+theorem finitude : (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), FRC.Logic.sval2 M env senv renv φ = true ↔ FRC.Logic.Sat2 M env senv renv φ) ∧ (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), FRC.Logic.Sat2 M env senv renv φ ∨ FRC.Logic.Sat2 M env senv renv φ.neg) ∧ (∀ {U : Type} (f : U → Option U) (z : U) (n : Nat), FRC.Formation.LicenseUpTo f z n → FRC.Formation.Good f z n) ∧ ∀ {U : Type} (f : U → Option U) (z : U) (n : Nat), FRC.Formation.LicenseUpTo f z n → (∀ (k : Nat), k < n → FRC.Formation.stage f z (k + (1 : Nat)) ≠ some z) ∧ ∀ (i j : Nat), i < n → j < n → FRC.Formation.stage f z (i + (1 : Nat)) = FRC.Formation.stage f z (j + (1 : Nat)) → i = j :=
+  @FRC.Ledger.p29072
 set_option linter.defProp false in
 /-- 20:A4 (p00197) — Observation: for any labelling of capacity $R$ the registered Universe embeds in the shell of $R$ members, and among $R+1$ members two share a residue; every observation is a registration by an embedded part of $o<\Omega$ states; every labelling identifies two members, and a complete labelling needs the whole count; one translation carries each member to each. -/
 def incompleteness_of_observation := @FRC.Ledger.p00197
@@ -56410,9 +56758,6 @@ def p22026 := And.intro @FRC.Extension.two_way_tally (And.intro @FRC.Extension.c
 /-- p22029 — 22:C13. Complex amplitudes are forced: the generic shared core of two framed shells is $\Qf$, so the minimal tally ring is $\Z[\im]$; shells of cardinality $\equiv3\pmod4$ (arising from no capacity) give a real-amplitude theory. -/
 theorem p22029 : (∀ {q : Nat} [FRC.Pos q] {κ κ' a b : Nat}, κ * a = κ' * b + (1 : Nat) → ∀ (x : FRC.Shell q), x ^ ((4 : Nat) * κ) = (1 : FRC.Shell q) → x ^ ((4 : Nat) * κ') = (1 : FRC.Shell q) → x ^ (4 : Nat) = (1 : FRC.Shell q) ∧ ∀ (y : FRC.Shell q), y ^ (4 : Nat) = (1 : FRC.Shell q) → y ^ ((4 : Nat) * κ) = (1 : FRC.Shell q) ∧ y ^ ((4 : Nat) * κ') = (1 : FRC.Shell q)) ∧ ∀ {q : Nat} [FRC.Pos q], FRC.Nat.isPrime q → q % (4 : Nat) = (3 : Nat) → ¬∃ x, x * x = (-1 : FRC.Shell q) :=
   And.intro @FRC.Observation.shared_core (@FRC.Observation.no_quarter_turn)
-/-- p22030 — 22:C14. The granularity ceiling: the representable coherent-splitting depth is the largest $k$ at which $d$ times the minimal tally norm of Proposition~\ref{prop:granularity} stays below $\Omega$, and resolution finer than $1/\Omega$ lies outside the derived Born regime. -/
-theorem p22030 : (∀ {q : Nat} [FRC.Pos q] {i : FRC.Shell q}, i * i = (-1 : FRC.Shell q) → ∀ (m : Nat), ((1 : FRC.Shell q) + i) ^ ((2 : Nat) * m) = FRC.Shell.ofNat ((2 : Nat) ^ m) * i ^ m) ∧ (∀ {q : Nat} [FRC.Pos q] {i : FRC.Shell q}, i * i = (-1 : FRC.Shell q) → ∀ (m : Nat), ((1 : FRC.Shell q) + i) ^ ((2 : Nat) * m + (1 : Nat)) = FRC.Shell.ofNat ((2 : Nat) ^ m) * i ^ m * ((1 : FRC.Shell q) + i)) ∧ (∀ {k k' : Nat}, k ≤ k' → FRC.Interference.tallyNorm k ≤ FRC.Interference.tallyNorm k') ∧ (∀ (k : Nat), FRC.Interference.tallyNorm k < (641 : Nat) ↔ k ≤ (8 : Nat)) ∧ ∀ (k : Nat), (8 : Nat) * FRC.Interference.tallyNorm k < (641 : Nat) ↔ k ≤ (6 : Nat) :=
-  And.intro @FRC.Interference.hadamard_even (And.intro @FRC.Interference.hadamard_odd (And.intro @FRC.Interference.tally_norm_mono (@FRC.Interference.ceiling_641)))
 /-- p22031 — 22:C15. The composite tally ring and the conserved offset: synchronised orbits are the Bell states, and the $m$-body locked cluster carries the offset as a conserved, drive-confined label (its ensemble diagonality a declared preparation clause). -/
 theorem p22031 : (∀ {N : Nat}, (0 : Nat) < N → ∀ (t : Nat) (x : Nat → Nat) (j : Nat), (x j + (x (0 : Nat) + t) % N) % N = ((x j + t) % N + x (0 : Nat)) % N) ∧ (∀ {N m : Nat}, (0 : Nat) < N → (0 : Nat) < m → ∀ (x y : Nat → Nat), (∀ (j : Nat), j < m → y j < N) → ((∃ t, t < N ∧ ∀ (j : Nat), j < m → (x j + t) % N = y j) ↔ ∀ (j : Nat), j < m → (x j + y (0 : Nat)) % N = (y j + x (0 : Nat)) % N)) ∧ (∀ {q : Nat} [FRC.Pos q] (m : Nat) {χ χbar : FRC.Shell q}, χ * χbar = (1 : FRC.Shell q) → FRC.Shell.sumRange (fun x => χ) m = FRC.Shell.ofNat m * χ ∧ FRC.Shell.sumRange (fun x => χ) m * FRC.Shell.sumRange (fun x => χbar) m = FRC.Shell.ofNat (m * m)) ∧ (∀ {q : Nat} [FRC.Pos q], FRC.Nat.isPrime q → ∀ {ζ η : FRC.Shell q} {n : Nat}, FRC.Shell.Prime.HasOrder ζ n → ζ ≠ (1 : FRC.Shell q) → FRC.Shell.Prime.HasOrder η n → η ≠ (1 : FRC.Shell q) → ζ * η = (1 : FRC.Shell q) → ∀ (m : Nat), FRC.Composite.tsum n (fun v => FRC.Shell.sumRange (fun i => ζ ^ v i) m * FRC.Shell.sumRange (fun j => η ^ v j) m) m = FRC.Shell.ofNat m * FRC.Shell.ofNat (n ^ m)) ∧ ∀ {a b T : Nat}, (0 : Nat) < a → (0 : Nat) < b → (0 : Nat) < T → T % a = (0 : Nat) → T % b = (0 : Nat) → (∀ (t : Nat), (0 : Nat) < t → t < T → ¬(t % a = (0 : Nat) ∧ t % b = (0 : Nat))) → ∃ g, g ≤ a ∧ (0 : Nat) < g ∧ g * T = a * b ∧ a % g = (0 : Nat) ∧ b % g = (0 : Nat) ∧ (∀ (e : Nat), (0 : Nat) < e → a % e = (0 : Nat) → b % e = (0 : Nat) → g % e = (0 : Nat)) ∧ ∀ (x y x' y' : Nat), x < a → y < b → x' < a → y' < b → ((∃ t, t < T ∧ (x + t) % a = x' ∧ (y + t) % b = y') ↔ (x + y') % g = (x' + y) % g) :=
   And.intro @FRC.Composite.offset_invariant (And.intro @FRC.Composite.cluster_offset (And.intro @FRC.Composite.locked_norm (And.intro @FRC.Composite.spread_average (@FRC.Quantum.pair_offset))))
@@ -56488,9 +56833,6 @@ theorem p22054 : (∀ {p : Nat} [FRC.Pos p] {ζ : FRC.Shell p}, ζ ^ (4 : Nat) =
 /-- p22055 — 22:P4. No vacuum dispersion at any sub-horizon order (the finite double cover accumulates nothing): the gamma-ray-burst time-of-flight bounds leave the framework untouched. -/
 theorem p22055 : (∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → ∀ {h : FRC.Shell p}, h * h = (-1 : FRC.Shell p) → (∀ (x : FRC.Shell p), x ≠ (0 : FRC.Shell p) → (x ^ (p + (1 : Nat)) = (1 : FRC.Shell p) ↔ x = (1 : FRC.Shell p) ∨ x = (-1 : FRC.Shell p))) ∧ (∀ (x : FRC.Shell p), x ≠ (0 : FRC.Shell p) → (x ^ ((2 : Nat) * (p + (1 : Nat))) = (1 : FRC.Shell p) ↔ x = (1 : FRC.Shell p) ∨ x = (-1 : FRC.Shell p) ∨ x = h ∨ x = -h)) ∧ h ^ (p + (1 : Nat)) = (-1 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p}, FRC.Nat.isPrime p → ∀ {κ : Nat}, p = (4 : Nat) * κ + (1 : Nat) → (¬∃ y, y * y = ν) → ∀ (ζ : FRC.Extension.Ext p ν), ζ.norm = (1 : FRC.Shell p) → ζ ^ (p + (1 : Nat)) = (1 : FRC.Extension.Ext p ν) → (∀ (l : Nat), (0 : Nat) < l → l < p + (1 : Nat) → ζ ^ l ≠ (1 : FRC.Extension.Ext p ν)) → ζ ^ ((2 : Nat) * κ + (1 : Nat)) = (-1 : FRC.Extension.Ext p ν)) ∧ ∀ {q : Nat} [FRC.Pos q] {ν : FRC.Shell q} (z : FRC.Extension.Ext q ν), z.norm = (1 : FRC.Shell q) → z * z.conj = (1 : FRC.Extension.Ext q ν) :=
   And.intro @FRC.Subject.channel (And.intro @FRC.Subject.antipode_generator (@FRC.Observation.torus_conj_inv))
-/-- p22056 — 22:P5. Quantum computation succeeds as standard quantum mechanics prescribes at every accessible depth; the first deviation, if any, is quantised at the unit-core ceiling $k^*=408$ ($204$ for $\sqrt\Omega$), not gradual. -/
-theorem p22056 : (∀ {k k' : Nat}, k ≤ k' → FRC.Interference.tallyNorm k ≤ FRC.Interference.tallyNorm k') ∧ ((∀ (k : Nat), FRC.Interference.tallyNorm k < (641 : Nat) ↔ k ≤ (8 : Nat)) ∧ ∀ (k : Nat), (8 : Nat) * FRC.Interference.tallyNorm k < (641 : Nat) ↔ k ≤ (6 : Nat)) ∧ ∀ {q : Nat} [FRC.Pos q] {i : FRC.Shell q}, i * i = (-1 : FRC.Shell q) → ∀ (m : Nat), ((1 : FRC.Shell q) + i) ^ ((2 : Nat) * m) = FRC.Shell.ofNat ((2 : Nat) ^ m) * i ^ m :=
-  And.intro @FRC.Interference.tally_norm_mono (And.intro @FRC.Interference.ceiling_641 (@FRC.Interference.hadamard_even))
 /-- p22068 — 22:C30. The calibration law: the normalised rate of a pair run is the product of the two coherent fractions, against a spread-free reference of independent cells certified under the clause of B8 it is the source's own fraction, and the off-diagonal rate table is rank one, each nonzero fraction recovered from three runs; standard quantum mechanics is the table of ones. -/
 theorem p22068 : (∀ (ci mi m : Nat), FRC.Calibration.feq (FRC.Calibration.rho ci mi m m) (ci, mi)) ∧ (∀ (ci mi cj mj ck mk : Nat), FRC.Calibration.feq (FRC.Calibration.fmul (FRC.Calibration.rho ci mi cj mj) (FRC.Calibration.rho ci mi ck mk)) (FRC.Calibration.fmul (FRC.Calibration.rho cj mj ck mk) (ci * ci, mi * mi))) ∧ (∀ (ci mi cj mj ck mk cl ml : Nat), FRC.Calibration.feq (FRC.Calibration.fmul (FRC.Calibration.rho ci mi cj mj) (FRC.Calibration.rho ck mk cl ml)) (FRC.Calibration.fmul (FRC.Calibration.rho ci mi ck mk) (FRC.Calibration.rho cj mj cl ml))) ∧ ∀ (m m' : Nat), FRC.Calibration.feq (FRC.Calibration.rho m m m' m') ((1 : Nat), (1 : Nat)) :=
   And.intro @FRC.Calibration.reference_rate (And.intro @FRC.Calibration.recover_sq (And.intro @FRC.Calibration.quad_consistency (@FRC.Calibration.unit_table)))
@@ -56503,6 +56845,12 @@ theorem p22071 : (∀ {q : Nat} [FRC.Pos q], FRC.Nat.isPrime q → ∀ (w : FRC.
 /-- p22072 — 22:C34. Entanglement under spread: with a completely spread cell at nondegenerate geometry the registered state is the separable partition state whatever $f_1f_2$, in three classes, each positive under partial transposition; three equal separations entangle it, least partial-transpose eigenvalue $(1-\sqrt3)/4$ [chart]; nonuniform laws entangle at some geometries and not at others; a locally additive spread phase alone never entangles. -/
 theorem p22072 : (FRC.Calibration.psd4 FRC.Calibration.ptDistinct = true ∧ FRC.Calibration.psd4 FRC.Calibration.ptOnePair = true ∧ FRC.Calibration.psd4 FRC.Calibration.ptTwoPairs = true) ∧ FRC.Calibration.det4 FRC.Calibration.ptThreeEqual = (-2 : Int) ∧ ((FRC.Calibration.nondegenerate.all fun l => [[(1 : Nat), (1 : Nat), (1 : Nat), (1 : Nat)], [(2 : Nat), (1 : Nat), (1 : Nat)], [(2 : Nat), (2 : Nat)]].contains (FRC.Calibration.blockSizes l)) && [[(1 : Nat), (1 : Nat), (1 : Nat), (1 : Nat)], [(2 : Nat), (1 : Nat), (1 : Nat)], [(2 : Nat), (2 : Nat)]].all fun s => (List.map FRC.Calibration.blockSizes FRC.Calibration.nondegenerate).contains s) = true :=
   And.intro @FRC.Calibration.pt_psd_classes (And.intro @FRC.Calibration.three_equal_npt (@FRC.Calibration.nondegenerate_classes))
+/-- p22074 — 22:C14. The granularity ceiling: the representable coherent-splitting depth is the largest $k$ at which $d$ times the minimal tally norm of Proposition~\ref{prop:granularity} stays below the tally window $\Omega$; an embedded Subject of the physical Carrier registers probabilities with heights below the decidability horizon $\Omega^{1/4}$, so single-shot resolution finer than $\Omega^{-1/4}$ lies outside what it registers. -/
+theorem p22074 : (∀ {q : Nat} [FRC.Pos q] {i : FRC.Shell q}, i * i = (-1 : FRC.Shell q) → ∀ (m : Nat), ((1 : FRC.Shell q) + i) ^ ((2 : Nat) * m) = FRC.Shell.ofNat ((2 : Nat) ^ m) * i ^ m) ∧ (∀ {q : Nat} [FRC.Pos q] {i : FRC.Shell q}, i * i = (-1 : FRC.Shell q) → ∀ (m : Nat), ((1 : FRC.Shell q) + i) ^ ((2 : Nat) * m + (1 : Nat)) = FRC.Shell.ofNat ((2 : Nat) ^ m) * i ^ m * ((1 : FRC.Shell q) + i)) ∧ (∀ {k k' : Nat}, k ≤ k' → FRC.Interference.tallyNorm k ≤ FRC.Interference.tallyNorm k') ∧ (∀ (k : Nat), FRC.Interference.tallyNorm k < (641 : Nat) ↔ k ≤ (8 : Nat)) ∧ ∀ (k : Nat), (8 : Nat) * FRC.Interference.tallyNorm k < (641 : Nat) ↔ k ≤ (6 : Nat) :=
+  And.intro @FRC.Interference.hadamard_even (And.intro @FRC.Interference.hadamard_odd (And.intro @FRC.Interference.tally_norm_mono (@FRC.Interference.ceiling_641)))
+/-- p22075 — 22:P5. Quantum computation succeeds as standard quantum mechanics prescribes at every accessible depth; the first deviation, if any, is quantised at the unit-core ceiling $k^*=408$, not gradual. -/
+theorem p22075 : (∀ {k k' : Nat}, k ≤ k' → FRC.Interference.tallyNorm k ≤ FRC.Interference.tallyNorm k') ∧ ((∀ (k : Nat), FRC.Interference.tallyNorm k < (641 : Nat) ↔ k ≤ (8 : Nat)) ∧ ∀ (k : Nat), (8 : Nat) * FRC.Interference.tallyNorm k < (641 : Nat) ↔ k ≤ (6 : Nat)) ∧ ∀ {q : Nat} [FRC.Pos q] {i : FRC.Shell q}, i * i = (-1 : FRC.Shell q) → ∀ (m : Nat), ((1 : FRC.Shell q) + i) ^ ((2 : Nat) * m) = FRC.Shell.ofNat ((2 : Nat) ^ m) * i ^ m :=
+  And.intro @FRC.Interference.tally_norm_mono (And.intro @FRC.Interference.ceiling_641 (@FRC.Interference.hadamard_even))
 -- end keys
 
 end FRC.Ledger
@@ -56595,9 +56943,9 @@ theorem fibre_local_functionals : (∀ (a : Nat), a < (5 : Nat) → ∀ (b : Nat
 /-- 22:C13 (p22029) — Complex amplitudes are forced: the generic shared core of two framed shells is $\Qf$, so the minimal tally ring is $\Z[\im]$; shells of cardinality $\equiv3\pmod4$ (arising from no capacity) give a real-amplitude theory. -/
 theorem complex_amplitudes_forced : (∀ {q : Nat} [FRC.Pos q] {κ κ' a b : Nat}, κ * a = κ' * b + (1 : Nat) → ∀ (x : FRC.Shell q), x ^ ((4 : Nat) * κ) = (1 : FRC.Shell q) → x ^ ((4 : Nat) * κ') = (1 : FRC.Shell q) → x ^ (4 : Nat) = (1 : FRC.Shell q) ∧ ∀ (y : FRC.Shell q), y ^ (4 : Nat) = (1 : FRC.Shell q) → y ^ ((4 : Nat) * κ) = (1 : FRC.Shell q) ∧ y ^ ((4 : Nat) * κ') = (1 : FRC.Shell q)) ∧ ∀ {q : Nat} [FRC.Pos q], FRC.Nat.isPrime q → q % (4 : Nat) = (3 : Nat) → ¬∃ x, x * x = (-1 : FRC.Shell q) :=
   @FRC.Ledger.p22029
-/-- 22:C14 (p22030) — The granularity ceiling: the representable coherent-splitting depth is the largest $k$ at which $d$ times the minimal tally norm of Proposition~\ref{prop:granularity} stays below $\Omega$, and resolution finer than $1/\Omega$ lies outside the derived Born regime. -/
+/-- 22:C14 (p22074) — The granularity ceiling: the representable coherent-splitting depth is the largest $k$ at which $d$ times the minimal tally norm of Proposition~\ref{prop:granularity} stays below the tally window $\Omega$; an embedded Subject of the physical Carrier registers probabilities with heights below the decidability horizon $\Omega^{1/4}$, so single-shot resolution finer than $\Omega^{-1/4}$ lies outside what it registers. -/
 theorem granularity_ceiling : (∀ {q : Nat} [FRC.Pos q] {i : FRC.Shell q}, i * i = (-1 : FRC.Shell q) → ∀ (m : Nat), ((1 : FRC.Shell q) + i) ^ ((2 : Nat) * m) = FRC.Shell.ofNat ((2 : Nat) ^ m) * i ^ m) ∧ (∀ {q : Nat} [FRC.Pos q] {i : FRC.Shell q}, i * i = (-1 : FRC.Shell q) → ∀ (m : Nat), ((1 : FRC.Shell q) + i) ^ ((2 : Nat) * m + (1 : Nat)) = FRC.Shell.ofNat ((2 : Nat) ^ m) * i ^ m * ((1 : FRC.Shell q) + i)) ∧ (∀ {k k' : Nat}, k ≤ k' → FRC.Interference.tallyNorm k ≤ FRC.Interference.tallyNorm k') ∧ (∀ (k : Nat), FRC.Interference.tallyNorm k < (641 : Nat) ↔ k ≤ (8 : Nat)) ∧ ∀ (k : Nat), (8 : Nat) * FRC.Interference.tallyNorm k < (641 : Nat) ↔ k ≤ (6 : Nat) :=
-  @FRC.Ledger.p22030
+  @FRC.Ledger.p22074
 /-- 22:C15 (p22031) — The composite tally ring and the conserved offset: synchronised orbits are the Bell states, and the $m$-body locked cluster carries the offset as a conserved, drive-confined label (its ensemble diagonality a declared preparation clause). -/
 theorem composite_tally_ring : (∀ {N : Nat}, (0 : Nat) < N → ∀ (t : Nat) (x : Nat → Nat) (j : Nat), (x j + (x (0 : Nat) + t) % N) % N = ((x j + t) % N + x (0 : Nat)) % N) ∧ (∀ {N m : Nat}, (0 : Nat) < N → (0 : Nat) < m → ∀ (x y : Nat → Nat), (∀ (j : Nat), j < m → y j < N) → ((∃ t, t < N ∧ ∀ (j : Nat), j < m → (x j + t) % N = y j) ↔ ∀ (j : Nat), j < m → (x j + y (0 : Nat)) % N = (y j + x (0 : Nat)) % N)) ∧ (∀ {q : Nat} [FRC.Pos q] (m : Nat) {χ χbar : FRC.Shell q}, χ * χbar = (1 : FRC.Shell q) → FRC.Shell.sumRange (fun x => χ) m = FRC.Shell.ofNat m * χ ∧ FRC.Shell.sumRange (fun x => χ) m * FRC.Shell.sumRange (fun x => χbar) m = FRC.Shell.ofNat (m * m)) ∧ (∀ {q : Nat} [FRC.Pos q], FRC.Nat.isPrime q → ∀ {ζ η : FRC.Shell q} {n : Nat}, FRC.Shell.Prime.HasOrder ζ n → ζ ≠ (1 : FRC.Shell q) → FRC.Shell.Prime.HasOrder η n → η ≠ (1 : FRC.Shell q) → ζ * η = (1 : FRC.Shell q) → ∀ (m : Nat), FRC.Composite.tsum n (fun v => FRC.Shell.sumRange (fun i => ζ ^ v i) m * FRC.Shell.sumRange (fun j => η ^ v j) m) m = FRC.Shell.ofNat m * FRC.Shell.ofNat (n ^ m)) ∧ ∀ {a b T : Nat}, (0 : Nat) < a → (0 : Nat) < b → (0 : Nat) < T → T % a = (0 : Nat) → T % b = (0 : Nat) → (∀ (t : Nat), (0 : Nat) < t → t < T → ¬(t % a = (0 : Nat) ∧ t % b = (0 : Nat))) → ∃ g, g ≤ a ∧ (0 : Nat) < g ∧ g * T = a * b ∧ a % g = (0 : Nat) ∧ b % g = (0 : Nat) ∧ (∀ (e : Nat), (0 : Nat) < e → a % e = (0 : Nat) → b % e = (0 : Nat) → g % e = (0 : Nat)) ∧ ∀ (x y x' y' : Nat), x < a → y < b → x' < a → y' < b → ((∃ t, t < T ∧ (x + t) % a = x' ∧ (y + t) % b = y') ↔ (x + y') % g = (x' + y) % g) :=
   @FRC.Ledger.p22031
@@ -56691,9 +57039,9 @@ theorem chsh_square_eight : (∀ {p : Nat} [FRC.Pos p] {ζ : FRC.Shell p}, ζ ^ 
 /-- 22:P4 (p22055) — No vacuum dispersion at any sub-horizon order (the finite double cover accumulates nothing): the gamma-ray-burst time-of-flight bounds leave the framework untouched. -/
 theorem no_vacuum_dispersion : (∀ {p : Nat} [FRC.Pos p], FRC.Nat.isPrime p → ∀ {h : FRC.Shell p}, h * h = (-1 : FRC.Shell p) → (∀ (x : FRC.Shell p), x ≠ (0 : FRC.Shell p) → (x ^ (p + (1 : Nat)) = (1 : FRC.Shell p) ↔ x = (1 : FRC.Shell p) ∨ x = (-1 : FRC.Shell p))) ∧ (∀ (x : FRC.Shell p), x ≠ (0 : FRC.Shell p) → (x ^ ((2 : Nat) * (p + (1 : Nat))) = (1 : FRC.Shell p) ↔ x = (1 : FRC.Shell p) ∨ x = (-1 : FRC.Shell p) ∨ x = h ∨ x = -h)) ∧ h ^ (p + (1 : Nat)) = (-1 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p}, FRC.Nat.isPrime p → ∀ {κ : Nat}, p = (4 : Nat) * κ + (1 : Nat) → (¬∃ y, y * y = ν) → ∀ (ζ : FRC.Extension.Ext p ν), ζ.norm = (1 : FRC.Shell p) → ζ ^ (p + (1 : Nat)) = (1 : FRC.Extension.Ext p ν) → (∀ (l : Nat), (0 : Nat) < l → l < p + (1 : Nat) → ζ ^ l ≠ (1 : FRC.Extension.Ext p ν)) → ζ ^ ((2 : Nat) * κ + (1 : Nat)) = (-1 : FRC.Extension.Ext p ν)) ∧ ∀ {q : Nat} [FRC.Pos q] {ν : FRC.Shell q} (z : FRC.Extension.Ext q ν), z.norm = (1 : FRC.Shell q) → z * z.conj = (1 : FRC.Extension.Ext q ν) :=
   @FRC.Ledger.p22055
-/-- 22:P5 (p22056) — Quantum computation succeeds as standard quantum mechanics prescribes at every accessible depth; the first deviation, if any, is quantised at the unit-core ceiling $k^*=408$ ($204$ for $\sqrt\Omega$), not gradual. -/
+/-- 22:P5 (p22075) — Quantum computation succeeds as standard quantum mechanics prescribes at every accessible depth; the first deviation, if any, is quantised at the unit-core ceiling $k^*=408$, not gradual. -/
 theorem quantum_computation_standard : (∀ {k k' : Nat}, k ≤ k' → FRC.Interference.tallyNorm k ≤ FRC.Interference.tallyNorm k') ∧ ((∀ (k : Nat), FRC.Interference.tallyNorm k < (641 : Nat) ↔ k ≤ (8 : Nat)) ∧ ∀ (k : Nat), (8 : Nat) * FRC.Interference.tallyNorm k < (641 : Nat) ↔ k ≤ (6 : Nat)) ∧ ∀ {q : Nat} [FRC.Pos q] {i : FRC.Shell q}, i * i = (-1 : FRC.Shell q) → ∀ (m : Nat), ((1 : FRC.Shell q) + i) ^ ((2 : Nat) * m) = FRC.Shell.ofNat ((2 : Nat) ^ m) * i ^ m :=
-  @FRC.Ledger.p22056
+  @FRC.Ledger.p22075
 /-- 22:P6 (p22073) — The fixed-setting frequency reads the structural weight: a protocol of $B$ runs at a fixed setting registers the readout grid point of that setting's structural weight (B9, Definition~\ref{def:readout}), and over a complete joint recurrence the counts are the exact tallies (C11). Falsifier: fixed-setting frequencies that differ from the structural weight beyond the protocol's resolution and its stated statistical allowance. -/
 theorem fixed_setting_frequency : (∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p} (z : FRC.Extension.Ext p ν) (k m : Nat), z ^ k * z.conj ^ (k + m) + z.conj ^ k * z ^ (k + m) = FRC.Extension.Ext.ofShell (z.norm ^ k * (z ^ m).trace)) ∧ (∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p}, (∀ (z : FRC.Extension.Ext p ν) (m : Nat), (z ^ (m + (2 : Nat))).trace + z.norm * (z ^ m).trace = z.trace * (z ^ (m + (1 : Nat))).trace) ∧ ((FRC.Extension.Wp ^ (0 : Nat)).trace = (2 : FRC.Shell p) ∧ (FRC.Extension.Wp ^ (1 : Nat)).trace = (4 : FRC.Shell p)) ∧ (FRC.Extension.Wp ^ (2 : Nat)).trace = (12 : FRC.Shell (641 : Nat)) ∧ (FRC.Extension.Wp ^ (3 : Nat)).trace = (40 : FRC.Shell (641 : Nat))) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {ζ η : FRC.Shell p} (M : Nat), ζ ^ ((2 : Nat) * M) = (1 : FRC.Shell p) → ζ ^ M ≠ (1 : FRC.Shell p) → ζ * η = (1 : FRC.Shell p) → ∀ (θ : Nat), θ ≤ M → (2 : FRC.Shell p) + (ζ ^ (M - θ) + η ^ (M - θ)) = (2 : FRC.Shell p) + -(ζ ^ θ + η ^ θ)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {ζ η : FRC.Shell p} (N : Nat), ζ ^ N = (1 : FRC.Shell p) → ζ * η = (1 : FRC.Shell p) → ζ * ζ ≠ (1 : FRC.Shell p) → FRC.Shell.sumRange (fun θ => (2 : FRC.Shell p) + (ζ ^ θ + η ^ θ)) N = FRC.Shell.ofNat N * (2 : FRC.Shell p) ∧ FRC.Shell.sumRange (fun θ => (2 : FRC.Shell p) + -(ζ ^ θ + η ^ θ)) N = FRC.Shell.ofNat N * (2 : FRC.Shell p) ∧ FRC.Shell.sumRange (fun θ => ((2 : FRC.Shell p) + (ζ ^ θ + η ^ θ)) * ((2 : FRC.Shell p) + -(ζ ^ θ + η ^ θ))) N = FRC.Shell.ofNat N * (2 : FRC.Shell p)) ∧ (∀ (n : Nat), n < (9 : Nat) → FRC.Extension.gridPoint n * FRC.Extension.gridPoint n ≤ (2 : Nat) * (9 : Nat) ^ n ∧ (2 : Nat) * (9 : Nat) ^ n < (FRC.Extension.gridPoint n + (1 : Nat)) * (FRC.Extension.gridPoint n + (1 : Nat))) ∧ (∀ (n : Nat), n < (8 : Nat) → (3 : Nat) * FRC.Extension.gridPoint n ≤ FRC.Extension.gridPoint (n + (1 : Nat)) ∧ FRC.Extension.gridPoint (n + (1 : Nat)) ≤ (3 : Nat) * FRC.Extension.gridPoint n + (2 : Nat)) ∧ ((2 : Nat) * (3 : Nat) ^ (4 : Nat) + FRC.Extension.gridPoint (4 : Nat)) * (54 : Nat) = (23 : Nat) * ((8 : Nat) * (3 : Nat) ^ (4 : Nat)) ∧ ((46 : Nat) * (46 : Nat) ≤ (3 : Nat) * (3 : Nat) ^ (6 : Nat) ∧ (3 : Nat) * (3 : Nat) ^ (6 : Nat) < (47 : Nat) * (47 : Nat)) ∧ (23 : Nat) + (23 : Nat) + (4 : Nat) + (4 : Nat) = (54 : Nat) ∧ FRC.Extension.largestRemainder (81 : Nat) (54 : Nat) [(23 : Nat), (23 : Nat), (4 : Nat), (4 : Nat)] = [(35 : Nat), (34 : Nat), (6 : Nat), (6 : Nat)] :=
   @FRC.Ledger.p22073
@@ -57354,7 +57702,7 @@ theorem squared_amplitudes_cyclotomic_norms : (∀ {p : Nat} [FRC.Pos p] {i : FR
 /-- 28:C5 (p28016) — The cube invariant of a sector is the determinant of its circulant, $a^{3}+b^{3}+c^{3}-3abc$. For a unit $z$ of the unitary cycle with trace $T(z)=z+\sigma(z)$, $T(z^{2})=T(z)^{2}-2$ and $T(z^{3})=T(z)^{3}-3T(z)$. These relate the cube invariants of sectors whose phases stand in the ratios $1:\tfrac12:\tfrac13$. The ratios themselves are not a prediction of this paper: on shell they read $0.46$ and $0.39$ [chart]. -/
 theorem cube_invariant_trace_relations : (∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p} (z : FRC.Extension.Ext p ν), z * z.conj = (1 : FRC.Extension.Ext p ν) → z * z + z.conj * z.conj = (z + z.conj) * (z + z.conj) + -((1 : FRC.Extension.Ext p ν) + (1 : FRC.Extension.Ext p ν))) ∧ (∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p} (z : FRC.Extension.Ext p ν), z * z.conj = (1 : FRC.Extension.Ext p ν) → z * z * z + z.conj * z.conj * z.conj = (z + z.conj) * ((z + z.conj) * (z + z.conj)) + -(((1 : FRC.Extension.Ext p ν) + (1 : FRC.Extension.Ext p ν) + (1 : FRC.Extension.Ext p ν)) * (z + z.conj))) ∧ ∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p} (a b c : FRC.Extension.Ext p ν), FRC.Unitary.det (FRC.Flavour.circ a b c) = a * a * a + b * b * b + c * c * c + -(((1 : FRC.Extension.Ext p ν) + (1 : FRC.Extension.Ext p ν) + (1 : FRC.Extension.Ext p ν)) * (a * b * c)) :=
   @FRC.Ledger.p28016
-/-- 28:C6 (p28017) — The Gatto Cabibbo relation $V_{us}=|\sqrt{m_d/m_s}-e^{i\varphi}\sqrt{m_u/m_c}|$, the phase $\varphi$ a kernel datum ($85^\circ\pm10^\circ$ from the data). -/
+/-- 28:C6 (p28017) — The Gatto Cabibbo relation $V_{us}=|\sqrt{m_d/m_s}-e^{i\varphi}\sqrt{m_u/m_c}|$ on the texture zero, the phase $\varphi$ a kernel datum ($85^\circ\pm10^\circ$ from the data). -/
 theorem gatto_cabibbo_relation : (∀ {p : Nat} [FRC.Pos p] (c s m₁ m₂ : FRC.Shell p), c * c + s * s = (1 : FRC.Shell p) → m₁ * (c * c) + m₂ * (s * s) = (0 : FRC.Shell p) → m₂ * (s * s) = -(m₁ * (c * c))) ∧ ∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p} (sd cu cd su z : FRC.Extension.Ext p ν), z * z.conj = (1 : FRC.Extension.Ext p ν) → (sd * cu + -(cd * su * z)) * (sd * cu + -(cd * su * z.conj)) = sd * cu * (sd * cu) + cd * su * (cd * su) + -(sd * cu * (cd * su) * (z + z.conj)) :=
   @FRC.Ledger.p28017
 /-- 28:C7 (p28018) — Up-sector doubling $m^u_i\sim(m^d_i)^2$ from the $\mathbf{10}\cdot\mathbf{10}$ Yukawa. -/
@@ -57387,7 +57735,7 @@ theorem up_quark_koide_framed : (∀ {p : Nat} [FRC.Pos p] {ν h : FRC.Shell p},
 /-- 28:X3 (p28027) — \textbf{The flavour charges} are the role depths $(0,1,2)$ of the closed primitive-role ladder, derived as the three generative roles rather than assigned to fit the hierarchy. -/
 theorem flavour_charges_role_depths : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (j : Nat), g ^ (g ^ j).val = g ^ ((g ^ j).val % (p - (1 : Nat)))) ∧ List.map (fun k => (2 : Nat) * k) [(2 : Nat), (1 : Nat), (0 : Nat)] = [(4 : Nat), (2 : Nat), (0 : Nat)] ∧ List.map (fun k => (4 : Nat) * k) [(2 : Nat), (1 : Nat), (0 : Nat)] = [(8 : Nat), (4 : Nat), (0 : Nat)] ∧ List.map (fun k => (2 : Nat) * k) [(4 : Nat), (2 : Nat), (0 : Nat)] = [(8 : Nat), (4 : Nat), (0 : Nat)] ∧ ((List.range (3 : Nat)).all fun i => (List.range (3 : Nat)).all fun j => FRC.Flavour.expo [(2 : Nat), (1 : Nat), (0 : Nat)] i j == FRC.Flavour.expo [(2 : Nat), (1 : Nat), (0 : Nat)] j i) = true ∧ ((List.range (3 : Nat)).all fun i => (List.range (3 : Nat)).all fun j => FRC.Flavour.expo [(4 : Nat), (2 : Nat), (0 : Nat)] i j == FRC.Flavour.expo [(4 : Nat), (2 : Nat), (0 : Nat)] j i) = true :=
   @FRC.Ledger.p28027
-/-- 28:X4 (p28028) — \textbf{The Cabibbo angle} is the Gatto relation $V_{us}=|\sqrt{m_d/m_s}-e^{i\varphi}\sqrt{m_u/m_c}|$ following from the role-depth texture, the leading term at $0.3\%$ and the phase $\varphi$ a kernel datum, so two otherwise-independent observables are tied rather than measured apart. -/
+/-- 28:X4 (p28028) — \textbf{The Cabibbo angle} is the Gatto relation $V_{us}=|\sqrt{m_d/m_s}-e^{i\varphi}\sqrt{m_u/m_c}|$ following from the role-depth texture with the Gatto texture zero, the leading term at $0.3\%$ and the phase $\varphi$ a kernel datum, so two otherwise-independent observables are tied rather than measured apart. -/
 theorem cabibbo_angle_gatto : (∀ {p : Nat} [FRC.Pos p] (c s m₁ m₂ : FRC.Shell p), c * c + s * s = (1 : FRC.Shell p) → m₁ * (c * c) + m₂ * (s * s) = (0 : FRC.Shell p) → m₂ * (s * s) = -(m₁ * (c * c))) ∧ ∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p} (sd cu cd su z : FRC.Extension.Ext p ν), z * z.conj = (1 : FRC.Extension.Ext p ν) → (sd * cu + -(cd * su * z)) * (sd * cu + -(cd * su * z.conj)) = sd * cu * (sd * cu) + cd * su * (cd * su) + -(sd * cu * (cd * su) * (z + z.conj)) :=
   @FRC.Ledger.p28028
 /-- 28:X5 (p28029) — \textbf{The Georgi--Jarlskog factor} is the colour count $N_c=3$, the $B\!-\!L$ Clebsch of the $\overline{\mathbf{126}}$, not a texture coefficient inserted by hand; its double ratio $9$ against the measured $10.4\pm0.5$ is the open $15\%$ excess of the minimal Clebsch. -/
@@ -57556,7 +57904,7 @@ theorem cluster_core_residual : (∀ {p : Nat} [FRC.Pos p] (s1 s2 s3 : FRC.Shell
 /-- 32:X1 (p32027) — \textbf{Newton's inverse-square law and the equivalence principle} follow from the Gauss law of the flux: the acceleration of a test cluster does not depend on its mass or composition. -/
 theorem newton_law_equivalence_principle : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (n : Nat) (J : Nat → Nat → FRC.Shell p), (∀ (x y : Nat), J x y = -J y x) → ∀ (R : Nat → Bool), FRC.Shell.sumRange (fun x => FRC.Drift.ind R x * FRC.Shell.sumRange (fun y => J x y) n) n = FRC.Shell.sumRange (fun x => FRC.Drift.ind R x * FRC.Shell.sumRange (fun y => ((1 : FRC.Shell p) + -FRC.Drift.ind R y) * J x y) n) n) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (n : Nat) (J : Nat → Nat → FRC.Shell p), (∀ (x y : Nat), J x y = -J y x) → ∀ (R : Nat → Bool) (src : Nat → FRC.Shell p), (∀ (x : Nat), FRC.Shell.sumRange (fun y => J x y) n = src x) → FRC.Shell.sumRange (fun x => FRC.Drift.ind R x * FRC.Shell.sumRange (fun y => ((1 : FRC.Shell p) + -FRC.Drift.ind R y) * J x y) n) n = FRC.Shell.sumRange (fun x => FRC.Drift.ind R x * src x) n) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ (n : Nat) (J : Nat → Nat → FRC.Shell p), (∀ (x y : Nat), J x y = -J y x) → ∀ (R : Nat → Bool), (∀ (x : Nat), FRC.Shell.sumRange (fun y => J x y) n = (0 : FRC.Shell p)) → FRC.Shell.sumRange (fun x => FRC.Drift.ind R x * FRC.Shell.sumRange (fun y => ((1 : FRC.Shell p) + -FRC.Drift.ind R y) * J x y) n) n = (0 : FRC.Shell p)) ∧ ∀ {p : Nat} [FRC.Pos p] (n : Nat) (J K : Nat → Nat → FRC.Shell p) (R : Nat → Bool), FRC.Shell.sumRange (fun x => FRC.Drift.ind R x * FRC.Shell.sumRange (fun y => ((1 : FRC.Shell p) + -FRC.Drift.ind R y) * (J x y + K x y)) n) n = FRC.Shell.sumRange (fun x => FRC.Drift.ind R x * FRC.Shell.sumRange (fun y => ((1 : FRC.Shell p) + -FRC.Drift.ind R y) * J x y) n) n + FRC.Shell.sumRange (fun x => FRC.Drift.ind R x * FRC.Shell.sumRange (fun y => ((1 : FRC.Shell p) + -FRC.Drift.ind R y) * K x y) n) n :=
   @FRC.Ledger.p32027
-/-- 32:X2 (p32028) — \textbf{The acceleration scale $\az=c\Hzero/2\pi$} is the threshold of one cycle of winding per period of the drive, and its $2\pi$ is the full turn of the phase cycle. It has no free parameter and lies $13\%$ below the fitted transition at the measured $\Hzero$ [chart]. -/
+/-- 32:X2 (p32028) — \textbf{The acceleration scale $\az=c\Hzero/2\pi$} is the threshold of one cycle of winding per period of the drive, and its $2\pi$ is the full turn of the phase cycle. It has no free parameter and, with the barrier unit of B8 taken as one, lies $13\%$ below the fitted transition at the measured $\Hzero$ [chart]. -/
 theorem acceleration_scale_coherence_threshold : ∀ (a T H τ c : Nat), a * T = c → T * H = τ → a * τ = c * H :=
   @FRC.Ledger.p32028
 /-- 32:X3 (p32029) — \textbf{Flat rotation curves and the baryonic Tully--Fisher relation} $v^{4}=GM\az$ are the geometric mean $\sqrt{\gb\az}$ of the deep regime [chart]. -/
@@ -57568,7 +57916,7 @@ theorem radial_acceleration_no_fit : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g0 :
 /-- 32:X10 (p32036) — \textbf{The galactic and the cosmological scale are of one order} because both follow the one capacity: the floor $\az=c\Hzero/2\pi$ and the constant floor $cH_\Lambda/2\pi$ of the capacity differ by the factor $\sqrt{\Omega_\Lambda}$ [chart]. -/
 theorem dark_scales_coincide : ∀ (a a' H H' τ c : Nat), a * τ = c * H → a' * τ = c * H' → a * H' * τ = a' * H * τ :=
   @FRC.Ledger.p32036
-/-- 32:P1 (p32038) — The redshift law $\az(z)=cH(z)/2\pi$: the transition and the Tully--Fisher zero-point follow the expansion rate, $v_{\mathrm{flat}}\propto E(z)^{1/4}$ [chart]. Falsifier: a transition at redshift away from $cH(z)/2\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34\%$ above the floor; a baryonic Tully--Fisher zero point does not evolve; decompositions at redshift $2$ imply the local scale: three tensions. -/
+/-- 32:P1 (p32038) — The redshift law $\az(z)=cH(z)/2\pi$: the transition and the Tully--Fisher zero-point follow the expansion rate, $v_{\mathrm{flat}}\propto E(z)^{1/4}$ [chart]. Falsifier: a transition at redshift away from $cH(z)/2\pi$. Confrontation: without molecular gas a survey at intermediate redshift fits the shape, $34\%$ above the floor ($11$--$12\sigma$ statistical, $5.1\sigma$ statistical at $z\simeq1$); a baryonic Tully--Fisher zero point does not evolve ($2.0$--$4.2\sigma$); decompositions at redshift $2$ imply the local scale: three tensions. -/
 theorem redshift_law : ∀ (a T H τ c : Nat), a * T = c → T * H = τ → a * τ = c * H :=
   @FRC.Ledger.p32038
 /-- 32:P2 (p32039) — The scatter has the two-variable form of C8: zero at zero spread, and rising with the coefficient at fixed spread [chart]. Falsifier: at spreads measured independently, a scatter that does not follow the coefficient of C8. Confrontation: not tested; the SPARC bins neither confirm nor reject one spread [approx]. -/
@@ -58114,6 +58462,9 @@ theorem class_equation : (FRC.Lorentz.classCounts13 = ((12012 : Nat), (2028 : Na
 /-- 7:C10 (p07051) — The fixed points: a split torus fixes exactly two points of $\mathbb{P}^{1}(\Fp)$, a unipotent group one and a non-split torus none, by the square class of the discriminant; the three kinds of cycle are the three kinds of direction of space, a square-norm axis, a null direction and a nonsquare axis. -/
 theorem fixed_points : (FRC.Register.fixedTally13 = ((2183 : Nat), (1001 : Nat), (168 : Nat), (1014 : Nat)) ∧ (1 : Nat) + (1001 : Nat) + (168 : Nat) + (1014 : Nat) = (12 : Nat) * (13 : Nat) * (14 : Nat)) ∧ (FRC.Register.directionCounts13 = ((14 : Nat), (78 : Nat), (91 : Nat)) ∧ (1014 : Nat) = (78 : Nat) * (13 : Nat) ∧ (168 : Nat) = (14 : Nat) * (12 : Nat) ∧ (1001 : Nat) = (91 : Nat) * (11 : Nat) ∧ (14 : Nat) = (13 : Nat) + (1 : Nat) ∧ (78 : Nat) = (13 : Nat) * (12 : Nat) / (2 : Nat) ∧ (91 : Nat) = (13 : Nat) * (14 : Nat) / (2 : Nat)) ∧ ∀ {p : Nat} [FRC.Pos p] {ν : FRC.Shell p} (z : FRC.Extension.Ext p ν), z.trace * z.trace + -(((1 : FRC.Shell p) + (1 : FRC.Shell p)) * ((1 : FRC.Shell p) + (1 : FRC.Shell p)) * z.norm) = ν * (((1 : FRC.Shell p) + (1 : FRC.Shell p)) * z.im * (((1 : FRC.Shell p) + (1 : FRC.Shell p)) * z.im)) :=
   @FRC.Ledger.p07051
+/-- 7:C11 (p07063) — The time--space planes: the plane spanned by the time vector $\eta J$ and a direction $s$ of space with $\det s=d\neq0$ has the form $\gen t^{2}+du^{2}$. For $d$ a nonsquare it is hyperbolic: its two null lines are the causal rays of the axis $s$, and its rotation group is the split torus $C_{\p-1}$, the split boost. For $d$ a square it is anisotropic, with rotation group the non-split torus $C_{\p+1}$, the non-split boost. The elements of the finite Lorentz group that fix the plane's orthogonal complement pointwise form the subgroup of index two of each. -/
+theorem time_space_planes : (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {d : FRC.Shell p}, d ≠ (0 : FRC.Shell p) → FRC.Causal.timeSpaceCount g d = FRC.Causal.planeCount (-(g * d)) (0 : FRC.Shell p)) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {d : FRC.Shell p}, d ≠ (0 : FRC.Shell p) → ¬FRC.Shell.Frame.IsSquare d → FRC.Causal.timeSpaceCount g d + (1 : Nat) = (2 : Nat) * p) ∧ ∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {d : FRC.Shell p}, d ≠ (0 : FRC.Shell p) → FRC.Shell.Frame.IsSquare d → FRC.Causal.timeSpaceCount g d = (1 : Nat) :=
+  @FRC.Ledger.p07063
 set_option linter.defProp false in
 /-- 7:D1 (p07011) — The stabiliser of the time vector $\eta J$ in $\mathrm{SL}_2(K)$ is exactly the spin cover $\mathrm{SL}_2(\Fp)$, which acts on $\mathrm{Sym}^{2}(V)$ through $\mathrm{PSL}_2(\Fp)$, of index two in $G$; the moves of odd drive parity lie outside it. -/
 def time_stabiliser := @FRC.Ledger.p07011
@@ -68156,16 +68507,16 @@ in the core's key files, which `make_keys.py` writes from the same bindings; the
 namespace FRC.Master
 
 -- Ledger predicates of 00-ledger (generated by make_master.py from docs/00-ledger.json, docs/predictions.json and the key files; edit the ledger, not this file)
-/-- 00:A2 (p00004) — \textbf{Finitude}: the Universe is the totality of its registered manifestations (A8). For any totality and any reading of capacity $R$, the registered Universe embeds in the shell of $R$ members, and among any $R+1$ members two share a residue (5:C2, 29:C1, 29:C2): the Universe is finite, its structural cardinality $\Om$ (A7). -/
-theorem finitude : And (∀ {U : Type} (R : Nat) [FRC.Pos R] (ρ : U → Nat), (∀ (u : U), @LT.lt Nat instLTNat (ρ u) R) → @Exists (@FRC.Foundation.Registered U ρ → FRC.Shell R) fun ι => ∀ (a b : @FRC.Foundation.Registered U ρ), @Eq (FRC.Shell R) (ι a) (ι b) → @Eq (@FRC.Foundation.Registered U ρ) a b) (And (∀ {U : Type} (R : Nat) (ρ : U → Nat), (∀ (u : U), @LT.lt Nat instLTNat (ρ u) R) → ∀ (f : Nat → U), @Exists Nat fun i => @Exists Nat fun j => And (@LT.lt Nat instLTNat i (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) R (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) (And (@LT.lt Nat instLTNat j (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) R (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))) (And (@Ne Nat i j) (@Eq Nat (ρ (f i)) (ρ (f j)))))) (∀ (s K : Nat), @LE.le Nat instLENat (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2))) s → ∀ {N : Nat} [FRC.Pos N] (ρ : FRC.Shell N → Nat), (∀ (x : FRC.Shell N), @LT.lt Nat instLTNat (ρ x) (FRC.Logic.records s K)) → (∀ (x y : FRC.Shell N), @Eq Nat (ρ x) (ρ y) → @Eq (FRC.Shell N) x y) → And (@LE.le Nat instLENat N (FRC.Logic.records s K)) (@LT.lt Nat instLTNat (FRC.Logic.records s K) (@HPow.hPow Nat Nat Nat (@instHPow Nat Nat (@instPowNat Nat instNatPowNat)) s (@HAdd.hAdd Nat Nat Nat (@instHAdd Nat instAddNat) K (@OfNat.ofNat Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))) :=
-  @FRC.Ledger.p00004
-/-- 00:A3 (p00003) — \textbf{Completeness of the totality}: whatever exists is registered within --- the registration of any totality is onto its registered Universe (A8) --- so no outside (A8), no host (A1). Unique: two totalities each registered whole within the other have one count (5:C2 both ways), one count one Carrier (A6). No proper closed substructure (A10). Observers are parts within (A4). -/
+/-- 00:A2 (p00227) — \textbf{Finitude}: every structure with the facts of the totality has its cardinality (A20, A21). Were the totality infinite, the Löwenheim–Skolem theorem (5:D13), in the semantics of the infinite ontology, would give a structure with its facts and a larger cardinality. So the Universe is finite. -/
+theorem finitude : (∀ (M N : FRC.Logic.FinStr), (∀ (n : Nat), FRC.Logic.Sat M (fun x => (0 : Nat)) (FRC.Logic.atMost n) ↔ FRC.Logic.Sat N (fun x => (0 : Nat)) (FRC.Logic.atMost n)) → M.m = N.m) ∧ ∀ (M : FRC.Logic.FinStr) (env : Nat → Nat) (n : Nat), FRC.Logic.fval M env (FRC.Logic.atMost n) = true ↔ M.m ≤ n :=
+  @FRC.Ledger.p00227
+/-- 00:A3 (p00003) — \textbf{Completeness of the totality}: whatever exists is registered within --- the registration of any totality is onto its registered Universe (A8) --- so no outside, no host (A18). Unique: two totalities each registered whole within the other have one count (5:C2 both ways), one count one Carrier (A6). No proper closed substructure (A10). Observers are parts within (A4). -/
 theorem completeness_of_totality : (∀ {U : Type} (ρ : U → Nat) (a : FRC.Foundation.Registered ρ), ∃ u, FRC.Foundation.register ρ u = a) ∧ ∀ (m n : Nat) [FRC.Pos m] [FRC.Pos n] (f : FRC.Shell m → FRC.Shell n), (∀ (x y : FRC.Shell m), f x = f y → x = y) → ∀ (g : FRC.Shell n → FRC.Shell m), (∀ (x y : FRC.Shell n), g x = g y → x = y) → m = n :=
   @FRC.Ledger.p00003
 set_option linter.defProp false in
 /-- 00:A4 (p00197) — \textbf{Incompleteness of observation}: every observation is a registration by an embedded part (C4, A13) of cardinality $\p<\sqrt\Om$ (A6, B8): every reading identifies two states (25:D1, 5:C2) --- an incomplete projection, complete only at the whole count. No frame sees more: one translation carries each state to each, one affine map each frame to each (A6, 1:C2). Horizon: Z1, Z9. -/
 def incompleteness_of_observation := @FRC.Ledger.p00197
-/-- 00:A5 (p00188) — Counting closes by return: the successor $C_q:x\mapsto x{+}1\ (\mathrm{mod}\ q)$ on $q\ge2$ points is one $q$-cycle with no fixed point, so iteration is bounded and cyclic; its interpretation is A2's. -/
+/-- 00:A5 (p00188) — Counting closes by return: the successor $C_q:x\mapsto x{+}1\ (\mathrm{mod}\ q)$ on $q\ge2$ points is one $q$-cycle with no fixed point, so iteration is bounded and cyclic; its interpretation is A4's. -/
 theorem counting_closes_by_return : ∀ {q : Nat} [FRC.Pos q], (2 : Nat) ≤ q → (∀ (x : FRC.Shell q), x + (1 : FRC.Shell q) ≠ x) ∧ (∀ (x : FRC.Shell q) (k : Nat), FRC.Foundation.succIter x k = x ↔ k % q = (0 : Nat)) ∧ ∀ (x y : FRC.Shell q), ∃ k, k < q ∧ FRC.Foundation.succIter x k = y :=
   @FRC.Ledger.p00188
 /-- 00:A10 (p00162) — \textbf{Completeness is primality}: the residues of a count $q\ge2$ have no proper nonzero ideal iff $q$ is prime, so the arithmetic of a counting cycle is complete exactly on prime cycles --- the formal shadow of A3, since a proper closed substructure of the totality would be a second totality within it. -/
@@ -68183,6 +68534,9 @@ theorem completeness_on_walks : (∀ {N : Nat}, (2 : Nat) ≤ N → (FRC.Nat.isP
 /-- 00:A16 (p24065) — \textbf{Prime residues are prime cardinalities}: for $n\ge1$ and $N>n^2$ the bounded sentence ``$n$ is prime'' holds in the arithmetic frame of $N$ states (5:B6) iff a system of $n$ states has prime cardinality (A15). So a small of a Subject's window is a prime residue (B21) iff it is a prime cardinality (24:G7). -/
 theorem prime_residue_is_prime_cardinality : ∀ (N : Nat) (env : Nat → Nat), (1 : Nat) ≤ env (0 : Nat) → env (0 : Nat) * env (0 : Nat) < N → (FRC.Logic.evalF? N env (FRC.Logic.prime (0 : Nat)) = true ↔ FRC.Nat.isPrime (env (0 : Nat))) :=
   @FRC.Ledger.p24065
+/-- 00:A22 (p00226) — \textbf{Effective determinacy}: whatever exists consists of states of the totality and relations among them (A18), so it is finite (A2). Its full theory, questions about its relations of every arity included, is consistent, complete and decided by one procedure uniform over finite structures (5:D15). -/
+theorem effective_determinacy : (∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), FRC.Logic.sval2 M env senv renv φ = true ↔ FRC.Logic.Sat2 M env senv renv φ) ∧ ∀ (M : FRC.Logic.FinStr) (φ : FRC.Logic.SForm) (env senv renv : Nat → Nat), ¬(FRC.Logic.Sat2 M env senv renv φ ∧ FRC.Logic.Sat2 M env senv renv φ.neg) :=
+  @FRC.Ledger.p00226
 /-- 00:B5 (p00015) — \textbf{The substrate residue}: the quarter-turn ($4\mid\Om-1$, B3) and the triality centre ($3\mid\Om+1$, B4) jointly hold iff $\Om\equiv5\pmod{12}$. Both are relations certified through the namings, never properties of an integer: $Q_4$ by the quantum naming (D4), the triality centre by the strong naming (D6). The inference runs structure $\to$ congruence (A3); a laboratory pattern instantiates the residue or does not (10:E9). -/
 theorem substrate_residue : (∀ (Ω : Nat), (4 : Nat) ∣ Ω - (1 : Nat) ∧ (3 : Nat) ∣ Ω + (1 : Nat) ↔ Ω % (12 : Nat) = (5 : Nat)) ∧ ∀ {Ω : Nat} [FRC.Pos Ω], FRC.Nat.isPrime Ω → (3 : Nat) < Ω → (((∃ ħ, ħ * ħ = (-1 : FRC.Shell Ω)) ∧ ¬∃ ω, ω * ω + ω + (1 : FRC.Shell Ω) = (0 : FRC.Shell Ω)) ↔ Ω % (12 : Nat) = (5 : Nat)) :=
   @FRC.Ledger.p00015
@@ -68294,7 +68648,7 @@ theorem gravity_horizon_triple : (∀ (κ : Nat), (4 : Nat) * (κ * ((4 : Nat) *
 /-- 00:E10 (p00147) — \textbf{The fold is a chart projection}: the substrate coordinate $r$ is the decoherence count, the exponential reading the character $\gen^{-\Delta n(r)}$, and the exact datum at a shell of the radial partition is the pair $(r,\gen^{-\Delta n(r)})$, injective in $r$; the areal reading $R=re^{M/r}$ [chart] multiplies the count by the lifted character and forgets $r$ --- its two branches are two Carrier data (the residue product $r\gen^{\Delta}$ collides at $\p =13,17,29$, the pair never), and the cut current $p_r=Q_r/A_r$ recovers $r$ from any exterior reading ($A_r=6(2r^2+2r+1)$ on $\mathbb Z^3$, monotone). The fold-return average is fold-independent: $P_EFU^nF^{-1}P_E=P_EU^nP_E$ for every interior chart $F$, the period average $N^{-1}J_E$ (not $N_I^{-1}$), $P_EU^NP_E=P_E$ --- no echo criterion. The $r_f$-anchored statements are made in the substrate coordinate, $r_*<r_f<M$ for $M>(\ln\Om /2)^2$ Planck masses [chart]. -/
 theorem fold_is_chart_projection : (∀ {p : Nat} [FRC.Pos p] (N : Nat), (0 : Nat) < N → ∀ (E : Nat → Bool) (F Finv : (Nat → FRC.Shell p) → Nat → FRC.Shell p), (∀ (h : Nat → FRC.Shell p) (x : Nat), E x = true → F h x = h x) → (∀ (h : Nat → FRC.Shell p), (∀ (y : Nat), E y = false → h y = (0 : FRC.Shell p)) → Finv h = h) → ∀ (f : Nat → FRC.Shell p), (∀ (n x : Nat), E x = true → F (fun y => FRC.Cycle.cyc N (Finv fun y => FRC.Drift.ind E y * f y) (y + n)) x = FRC.Cycle.cyc N (fun y => FRC.Drift.ind E y * f y) (x + n)) ∧ (∀ (x : Nat), FRC.Shell.sumRange (fun n => FRC.Cycle.cyc N (fun y => FRC.Drift.ind E y * f y) (x + n)) N = FRC.Shell.sumRange (fun y => FRC.Drift.ind E y * f y) N) ∧ ∀ (x : Nat), FRC.Cycle.cyc N (fun y => FRC.Drift.ind E y * f y) (x + N) = FRC.Cycle.cyc N (fun y => FRC.Drift.ind E y * f y) x) ∧ (∀ {p : Nat} [FRC.Pos p] {κ : Nat} {g : FRC.Shell p}, FRC.Shell.Frame p κ g → ∀ {r₁ r₂ : FRC.Shell p}, r₁ ≠ (0 : FRC.Shell p) → r₂ ≠ (0 : FRC.Shell p) → (∃ Δ, Δ < p - (1 : Nat) ∧ r₁ * g ^ Δ = r₂) ∧ ∀ (Δ Δ' : Nat), Δ < p - (1 : Nat) → Δ' < p - (1 : Nat) → r₁ * g ^ Δ = r₂ → r₁ * g ^ Δ' = r₂ → Δ = Δ') ∧ (∀ (r : Nat), (6 : Nat) * ((2 : Nat) * (r + (1 : Nat)) * (r + (1 : Nat)) + (2 : Nat) * (r + (1 : Nat)) + (1 : Nat)) = (6 : Nat) * ((2 : Nat) * r * r + (2 : Nat) * r + (1 : Nat)) + (24 : Nat) * (r + (1 : Nat)) ∧ (6 : Nat) * ((2 : Nat) * r * r + (2 : Nat) * r + (1 : Nat)) < (6 : Nat) * ((2 : Nat) * (r + (1 : Nat)) * (r + (1 : Nat)) + (2 : Nat) * (r + (1 : Nat)) + (1 : Nat))) ∧ (∀ (L M : Nat), L * L < (4 : Nat) * M → (2 : Nat) < L → (0 : Nat) < M → L * L * M < (2 : Nat) * M * ((2 : Nat) * M) ∧ (2 : Nat) * M < L * M) ∧ ∀ {p : Nat} [FRC.Pos p] (n : Nat), (0 : Nat) < n → ∀ (f : Nat → FRC.Shell p) (i : Nat), FRC.Cycle.cyc n f (i + n) = FRC.Cycle.cyc n f i :=
   @FRC.Ledger.p00147
-/-- 00:E12 (p00199) — \textbf{The chart count}: a homogeneous chart on the $\Om$ registrations, flat to the horizon radius in $d$ dimensions, holds the $\mathbb Z^{d}$ ball of that radius; for $d\ge2$ the ball exceeds $\Om$, for $d=1$ it fits. The one chart flat to the horizon radius is the drive's scale-time direction (E11); a three-chart of curvature radius $\sqrt\Om$ needs $\Om^{3/2}$ cells (A2). -/
+/-- 00:E12 (p00199) — \textbf{The chart count}: a homogeneous chart on the $\Om$ registrations, flat to the horizon radius in $d$ dimensions, holds the $\mathbb Z^{d}$ ball of that radius; for $d\ge2$ the ball exceeds $\Om$, for $d=1$ it fits. The one chart flat to the horizon radius is the drive's scale-time direction (E11); a three-chart of curvature radius $\sqrt\Om$ needs $\Om^{3/2}$ cells (A2, A6). -/
 theorem chart_count : (∀ (R Ω : Nat), Ω < (R + (1 : Nat)) * (R + (1 : Nat)) → Ω < (2 : Nat) * (R * R) + (2 : Nat) * R + (1 : Nat)) ∧ (∀ (R Ω : Nat), Ω < (R + (1 : Nat)) * (R + (1 : Nat)) → (3 : Nat) * Ω < (4 : Nat) * (R * R * R) + (6 : Nat) * (R * R) + (8 : Nat) * R + (3 : Nat)) ∧ (∀ (R Ω : Nat), R * R ≤ Ω → (5 : Nat) ≤ Ω → (2 : Nat) ≤ R → (2 : Nat) * R + (1 : Nat) ≤ Ω) ∧ (1551 : Nat) * (1551 : Nat) ≤ (2408561 : Nat) ∧ (2408561 : Nat) < (1552 : Nat) * (1552 : Nat) ∧ ((4 : Nat) * ((121 : Nat) * (121 : Nat) * (121 : Nat)) + (6 : Nat) * ((121 : Nat) * (121 : Nat)) + (8 : Nat) * (121 : Nat) + (3 : Nat)) / (3 : Nat) = (2391687 : Nat) ∧ (2391687 : Nat) ≤ (2408561 : Nat) ∧ ((4 : Nat) * ((122 : Nat) * (122 : Nat) * (122 : Nat)) + (6 : Nat) * ((122 : Nat) * (122 : Nat)) + (8 : Nat) * (122 : Nat) + (3 : Nat)) / (3 : Nat) = (2451225 : Nat) ∧ (2408561 : Nat) < (2451225 : Nat) ∧ (2 : Nat) * ((1096 : Nat) * (1096 : Nat)) + (2 : Nat) * (1096 : Nat) + (1 : Nat) ≤ (2408561 : Nat) ∧ (2408561 : Nat) < (2 : Nat) * ((1097 : Nat) * (1097 : Nat)) + (2 : Nat) * (1097 : Nat) + (1 : Nat) ∧ (2 : Nat) * (1551 : Nat) + (1 : Nat) ≤ (2408561 : Nat) :=
   @FRC.Ledger.p00199
 /-- 00:F2 (p00191) — \textbf{Multi-body registration}: an unequal-cycle composite returning below $\Om$ (Q20) recurs jointly at the lcm of its parts' registration periods; each pair's conserved offset lives on the $\gcd$ cycle (the quotient $A/\langle v\rangle$), and dephasing over every joint recurrence below $\Om$ is exact, extending the Born-rule count (F1) verbatim to unequal cycles (37-sim: joint recurrence verified, 1400/1400 characters cancel). -/

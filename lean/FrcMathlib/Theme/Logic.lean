@@ -13,7 +13,8 @@ aliasing, the Catalan bound of the abundance lemma, the dense coding, the second
 migration) the rest of that paper's Mathlib side: definable and periodic choice, the equivariant section criterion, the
 obstruction on `𝔽₅`, no doubling and principal ultrafilters, the second-order quantifier over a finite domain and Dedekind's
 embedding (5:D8, E1–E4, E8); `FrcMathlib/Reductio.lean` keeps the old names (and the paper's limit over the reals, which an
-exact theme does not admit). Classical, on Mathlib's hierarchy.
+exact theme does not admit). Since 22 December 2026 the facts of a structure and its cardinality: a structure whose
+cardinality its first-order facts register is finite, by Löwenheim–Skolem (5:D14, D15, 00:A2). Classical, on Mathlib's hierarchy.
 -/
 
 open FirstOrder FirstOrder.Language
@@ -363,5 +364,61 @@ theorem nat_embeds {M : Type*} [Infinite M] : Nonempty (ℕ ↪ M) := ⟨Infinit
 end determinacy
 
 end reductio
+
+
+/-! ### The facts of a structure and its cardinality (5:D14, D15, 00:A2; from 5-reductio's module, 22 December 2026) -/
+
+section facts
+open Cardinal CategoryTheory
+universe u
+
+/-- 5:D14, 5:D15, 00:A2 (the infinite direction, Löwenheim–Skolem, 5:D13): a structure whose cardinality is registered by
+its facts — every elementarily equivalent structure has its cardinality — is finite. In the theme since 22 December 2026
+(5-reductio's module keeps the name). -/
+theorem finite_of_card_registered {L : FirstOrder.Language.{u, u}} (M : Type u) [L.Structure M]
+    (h : ∀ N : Bundled.{u} L.Structure, (M ≅[L] N) → #N = #M) : Finite M := by
+  by_contra hfin
+  have : Infinite M := not_finite_iff_infinite.mp hfin
+  let κ : Cardinal.{u} := Order.succ (max (max ℵ₀ #M) L.card)
+  have h1 : ℵ₀ ≤ κ :=
+    le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) (Order.le_succ _)
+  have h2 : Cardinal.lift.{u} L.card ≤ Cardinal.lift.{u} κ := by
+    rw [Cardinal.lift_le]
+    exact le_trans (le_max_right _ _) (Order.le_succ _)
+  obtain ⟨N, hMN, hN⟩ := exists_elementarilyEquivalent_card_eq L M κ h1 h2
+  have hlt : #M < κ :=
+    lt_of_le_of_lt (le_trans (le_max_right _ _) (le_max_left _ _)) (Order.lt_succ _)
+  have heq := h N hMN
+  rw [hN] at heq
+  exact (ne_of_gt hlt) heq
+
+/-- 5:D14 — the facts of a finite structure fix its cardinality: every elementarily equivalent structure has it. -/
+theorem card_registered_of_finite {L : FirstOrder.Language.{u, u}} (M : Type u) [L.Structure M] [Finite M]
+    (N : Bundled.{u} L.Structure) (hMN : M ≅[L] N) : #N = #M := by
+  obtain ⟨n, hn⟩ := Cardinal.lt_aleph0.1 (Cardinal.lt_aleph0_of_finite M)
+  have hge : M ⊨ Sentence.cardGe L n := by
+    rw [Sentence.realize_cardGe, hn]
+  have hnge : ¬ M ⊨ Sentence.cardGe L (n + 1) := by
+    rw [Sentence.realize_cardGe, hn]
+    exact_mod_cast (by omega : ¬ (n + 1 ≤ n))
+  have hge' : N ⊨ Sentence.cardGe L n := (hMN.realize_sentence _).1 hge
+  have hnge' : ¬ N ⊨ Sentence.cardGe L (n + 1) := fun hN => hnge ((hMN.realize_sentence _).2 hN)
+  rw [Sentence.realize_cardGe] at hge' hnge'
+  have hlt : #N < ((n + 1 : ℕ) : Cardinal) := lt_of_not_ge hnge'
+  have hle : #N ≤ n := by
+    have hfin : #N < ℵ₀ := lt_trans hlt (Cardinal.natCast_lt_aleph0)
+    obtain ⟨m, hm⟩ := Cardinal.lt_aleph0.1 hfin
+    rw [hm] at hlt ⊢
+    have hmn : m < n + 1 := by exact_mod_cast hlt
+    exact_mod_cast (by omega : m ≤ n)
+  rw [hn]
+  exact le_antisymm hle hge'
+
+/-- 5:D15, 00:A2 — the cardinality of a structure is registered by its facts exactly when the structure is finite. -/
+theorem card_registered_iff_finite {L : FirstOrder.Language.{u, u}} (M : Type u) [L.Structure M] :
+    (∀ N : Bundled.{u} L.Structure, (M ≅[L] N) → #N = #M) ↔ Finite M :=
+  ⟨finite_of_card_registered M, fun _ N hMN => card_registered_of_finite M N hMN⟩
+
+end facts
 
 end FRC.Logic

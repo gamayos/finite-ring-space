@@ -33,6 +33,16 @@ fails if a key's axioms change (the axioms of Mathlib's hierarchy at most). Noth
 #guard_msgs in
 #print axioms FRC.LedgerML.p05024
 
+-- 5:D14 (p05045)
+/-- info: 'FRC.LedgerML.p05045' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FRC.LedgerML.p05045
+
+-- 5:D15 (p05046)
+/-- info: 'FRC.LedgerML.p05046' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FRC.LedgerML.p05046
+
 -- 5:E1 (p05027)
 /-- info: 'FRC.LedgerML.p05027' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

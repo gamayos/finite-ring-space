@@ -103,7 +103,7 @@ class ReductioLedgerTest(unittest.TestCase):
         from frc.ledgers import p05_reductio as L
         for b in sorted(L.BLOCK): L.R.run_block(b)
         self.assertTrue(L.R.summary(write=False, expect=list(L.LEDGER)))
-        self.assertEqual(len(L.LEDGER), 17)
+        self.assertEqual(len(L.LEDGER), 19)                                 # D3 and D4 (5:D14, D15) since 21 December 2026
         recs = {r["id"]: r for r in L.R.results}
         self.assertEqual(set(L.LEDGER), set(recs))
         for cid, r in recs.items():
@@ -124,7 +124,7 @@ class ReductioLedgerTest(unittest.TestCase):
         for pred, cid in CONSEQUENCE_ROWS.items(): self.assertEqual(L.PREDICATES[pred], cid, pred)
         witnessed = {r for v in L.LEDGER.values() for r in _rows(v)}
         self.assertEqual(witnessed, set(L.PREDICATES))
-        self.assertEqual(len(witnessed), 20)
+        self.assertEqual(len(witnessed), 22)                                # 5:D14 and 5:D15 since 21 December 2026
         path = ROOT / "docs" / "5-reductio" / "5-reductio-ledger.json"
         if path.exists():
             rows = json.loads(path.read_text(encoding="utf-8"))
@@ -142,9 +142,11 @@ class ReductioLedgerTest(unittest.TestCase):
         rec = ROOT / "src" / "5-reductio" / "results.json"
         if not rec.exists(): return
         d = json.loads(rec.read_text(encoding="utf-8"))
-        self.assertEqual({r["id"] for r in d}, set(L.LEDGER))
+        NEW = {"D3", "D4"}                                                # the checks of 5:D14 and D15 (21 December 2026), after the package's release
+        self.assertEqual({r["id"] for r in d}, set(L.LEDGER) - NEW)
         rows = {r["id"]: set(_rows(r["rows"])) for r in d}
         for cid, v in L.LEDGER.items():                                   # the file cites what the package cited, plus D5
+            if cid in NEW: continue
             self.assertTrue(rows[cid] <= set(_rows(v)), cid)
             self.assertTrue(set(_rows(v)) - rows[cid] <= set(CONSEQUENCE_ROWS), cid)
 

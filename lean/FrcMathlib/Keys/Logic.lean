@@ -41,6 +41,12 @@ theorem p05030 : (∀ (v : ZMod (5 : ℕ)), v ≠ (0 : ZMod (5 : ℕ)) → -v �
 /-- p05034 — 5:E8. The choice paradoxes vanish: on a finite set counting measure is complete and invariant, no decomposition doubles the set ($X\sqcup X$ does not inject into $X$), and every ultrafilter is principal; periodic variants inherit this on one period. -/
 theorem p05034 : (∀ {X : Type u_1} [Fintype X] [Nonempty X], IsEmpty (X ⊕ X ↪ X)) ∧ ∀ {X : Type u_2} [Finite X] (f : Ultrafilter X), ∃ a, f = pure a :=
   And.intro @FRC.Logic.no_doubling (@FRC.Logic.ultrafilter_principal)
+set_option linter.defProp false in
+/-- p05045 — 5:D14. The facts of a finite structure fix its cardinality: $\alpha_n$, ``among any $n+1$ elements two are equal'', holds exactly when the structure has at most $n$ elements, so a structure with the same first-order sentences as a finite one has its cardinality. -/
+def p05045 := @FRC.Logic.card_registered_of_finite
+set_option linter.defProp false in
+/-- p05046 — 5:D15. Determinacy from existence: the Universe has a cardinality and is no proper class (D12); were it infinite, the L\"owenheim--Skolem theorem would give a structure with its facts and a larger cardinality (D13), so it is finite; whatever exists, a part of it, has a finite domain and signature and satisfies Cns and Det by exhaustive evaluation (D8). The core proves D14 and the finite direction of D8; D13 is cited. -/
+def p05046 := @FRC.Logic.card_registered_iff_finite
 /-- p25010 — 25:C1, 29:B5. No finite structure interprets $\mathsf{Q}$: a model of $\mathsf{Q}$ has an injective successor with $0$ outside its range, and on a finite set an injective map is onto. -/
 theorem p25010 : (∀ {A : Type u_1} [Finite A] (S : A → A), Function.Injective S → ∀ (z : A), ∃ x, S x = z) ∧ ∀ {A : Type u_2} (S : A → A) (z : A), Function.Injective S → (∀ (x : A), S x ≠ z) → Infinite A :=
   And.intro @FRC.Logic.finite_succ_onto (@FRC.Logic.infinite_of_succ)

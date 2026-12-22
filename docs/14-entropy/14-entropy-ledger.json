@@ -3,7 +3,7 @@
  "tree": "14-entropy-20260722",
  "title": "De Sitter Entropy Estimates over Finite Holographic Substrate",
  "doi": "https://doi.org/10.20944/preprints202608.0310.v1",
- "generated": "20 December 2026",
+ "generated": "22 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -67,7 +67,7 @@
     },
     {
      "label": "A8",
-     "predicate": "Observational data and the rival chart's identities \\lcdm, confrontation only: the Planck fit, the distance ladder, the RAR knee and its intermediate-redshift evolution, stellar ages (superseding release), the entropy budget.",
+     "predicate": "Observational data and the rival chart's identities \\lcdm, confrontation only, except the flat age relation of the standard model, which C7, C8, X3 and P3 consume: the Planck fit, the distance ladder, the RAR knee and its intermediate-redshift evolution, stellar ages (superseding release), the entropy budget.",
      "tag": "I",
      "source": "\\citep{planck2018,riess2022,freedman2021,mcgaugh2016,ciocan2026,valcin2026,vandenberg2013,egan2010}",
      "key": "p14008",
@@ -225,7 +225,7 @@
      "label": "C5",
      "predicate": "The octant lemma: the measured age is $\\dS/2$ chronons, $(\\pi/4)\\,r_H/c$ in the chart \\apx; the halving and the sector are exact through the enumerated set $B_{\\mathrm{oct}}=\\{$A4, A5, B2, B3, B7, Y1$\\}$, the same class as the constants correspondence; the lemma is conditioned on the hypothesis Y1.",
      "tag": "T",
-     "source": "Lem.~\\ref{lem:octant}\\newline \\pywit{entropy}{p14022}{C5}, \\leanwit{FrcCore}{p14022}{C5}, \\leanwit{FrcMathlib}{p14022}{C5} \\lean{Entropy.octant\\_chart, Entropy.closure\\_budget, FRC.Entropy.closure\\_count, FRC.Entropy.octant\\_count}",
+     "source": "Lem.~\\ref{lem:octant}; rests on A4, A5, B2, B3, B7, Y1\\newline \\pywit{entropy}{p14022}{C5}, \\leanwit{FrcCore}{p14022}{C5}, \\leanwit{FrcMathlib}{p14022}{C5} \\lean{Entropy.octant\\_chart, Entropy.closure\\_budget, FRC.Entropy.closure\\_count, FRC.Entropy.octant\\_count}",
      "key": "p14022",
      "name": "octant_lemma"
     },
@@ -239,9 +239,9 @@
     },
     {
      "label": "C7",
-     "predicate": "The dark-energy output: $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.6837$ \\lcdm{} against the fitted $0.685\\pm0.007$, a $0.19\\sigma$ landing --- a zero-freedom derivation, not an independent measurement (two-register separation, \\S\\ref{sec:audit}).",
+     "predicate": "The dark-energy output: given the closure budget Y1, through C5, the flat age relation of the standard model (A8) gives $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.6837$ \\lcdm{}, against the fitted $0.685\\pm0.007$, a $0.19\\sigma$ landing --- a derivation with no fitted parameter, conditional on Y1 and on that relation, not an independent measurement (two-register separation, \\S\\ref{sec:audit}).",
      "tag": "T",
-     "source": "Lem.~\\ref{lem:octant}; rests on A8, C5\\newline \\pywit{entropy}{p14024}{C7}, \\leanwit{FrcMathlib}{p14024}{C7} \\lean{Entropy.octant\\_inversion, Entropy.landing\\_bracket}",
+     "source": "Lem.~\\ref{lem:octant}; rests on A8, C5, Y1\\newline \\pywit{entropy}{p14024}{C7}, \\leanwit{FrcMathlib}{p14024}{C7} \\lean{Entropy.octant\\_inversion, Entropy.landing\\_bracket}",
      "key": "p14024",
      "name": "dark_energy_output"
     },
@@ -293,9 +293,9 @@
     },
     {
      "label": "X3",
-     "predicate": "\\textbf{The age coincidence} $t_0H_\\Lambda\\approx\\pi/4$ becomes the octant: $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.6837$ \\lcdm{} is an output of the realisation set, landing at $0.19\\sigma$ on the fitted $0.685\\pm0.007$ --- never an independent measurement of $\\dS$ (same-channel, X6), a zero-freedom derivation in full standing; the $(\\Lambda,H_0)$ entailment at the channel-1 $\\Lambda$ is this same landing read on $H_0$, not a further prediction.",
+     "predicate": "\\textbf{The age coincidence} $t_0H_\\Lambda\\approx\\pi/4$ becomes the octant: $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.6837$ \\lcdm{} is an output of the realisation set, landing at $0.19\\sigma$ on the fitted $0.685\\pm0.007$ --- never an independent measurement of $\\dS$ (same-channel, X6), a derivation with no fitted parameter, conditional on Y1 and on the flat age relation of the standard model (A8); the $(\\Lambda,H_0)$ entailment at the channel-1 $\\Lambda$ is this same landing read on $H_0$, not a further prediction.",
      "tag": "T",
-     "source": "Lem.~\\ref{lem:octant}; rests on C5, C7, C8\\newline \\pywit{entropy}{p14030}{X3}, \\leanwit{FrcMathlib}{p14030}{X3} \\lean{Entropy.octant\\_inversion, Entropy.landing\\_bracket}",
+     "source": "Lem.~\\ref{lem:octant}; rests on A8, C5, C7, C8, Y1\\newline \\pywit{entropy}{p14030}{X3}, \\leanwit{FrcMathlib}{p14030}{X3} \\lean{Entropy.octant\\_inversion, Entropy.landing\\_bracket}",
      "key": "p14030",
      "name": "age_coincidence_becomes_octant"
     },
@@ -363,7 +363,7 @@
     },
     {
      "label": "P3",
-     "predicate": "The age--rate locus $t_{\\mathrm{age}}H_0=(\\pi/4)/\\tanh(3\\pi/8)=0.950$, exact for the realisation set. Read on the fit-independent stellar age ($13.61\\pm0.34$ Gyr): $H_0=68.2\\pm1.7$ km/s/Mpc \\apx, $0.5\\sigma$ from Planck, $0.65\\sigma$ from TRGB, $2.4\\sigma$ from the Cepheid ladder --- the framework favours the CMB/TRGB value at that significance, and forbids the $\\Omega_\\Lambda\\approx0.76$ by which the rival chart would accommodate the ladder value at the same age. Read on the channel-1 $\\Lambda$ it returns the channel-1 $H_0$ (to $0.1\\%$): a consistency, not a prediction (C8). Falsifier: a confirmed ladder $H_0$ with the stellar age standing ($t_\\star H_0\\ge1.0$ against $0.950$).",
+     "predicate": "The age--rate locus $t_{\\mathrm{age}}H_0=(\\pi/4)/\\tanh(3\\pi/8)=0.950$, exact for the realisation set and the flat age relation (A8). Read on the fit-independent stellar age ($13.61\\pm0.34$ Gyr): $H_0=68.2\\pm1.7$ km/s/Mpc \\apx, $0.5\\sigma$ from Planck, $0.65\\sigma$ from TRGB, $2.4\\sigma$ from the Cepheid ladder --- the framework favours the CMB/TRGB value at that significance, and forbids the $\\Omega_\\Lambda\\approx0.76$ by which the rival chart would accommodate the ladder value at the same age. Read on the channel-1 $\\Lambda$ it returns the channel-1 $H_0$ (to $0.1\\%$): a consistency, not a prediction (C8). Falsifier: a confirmed ladder $H_0$ with the stellar age standing ($t_\\star H_0\\ge1.0$ against $0.950$).",
      "tag": "T",
      "source": "\\S\\ref{sec:open}; rests on A8, B3, C5, C7\\newline \\pywit{entropy}{p14038}{P3}, \\leanwit{FrcMathlib}{p14038}{P3} \\lean{Entropy.age\\_rate\\_locus, Entropy.locus\\_bracket}",
      "key": "p14038",

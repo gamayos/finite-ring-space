@@ -3,7 +3,7 @@
  "tree": "38-s13-20260801",
  "title": "Exact Quantum Dynamics on (13,233)",
  "doi": "https://doi.org/10.20944/preprints202608.0390.v1",
- "generated": "21 December 2026",
+ "generated": "22 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -435,7 +435,7 @@
      "label": "P2",
      "predicate": "Registration on the past cone: on every Subject the node of route $+1$ and lookback $k$ on the outer shell carries $k\\,\\gen^{\\chron-k}$, with $\\chron-k$ modulo $\\p-1$. For $k^{2}<\\p$ the Subject registers its image $(k\\,\\gen^{\\chron-k})^{\\kap}$ in $Q_{4}$, the same on every shell, and the ratio of the images of the rows $k$ and $1$ is $(k\\,\\gen^{1-k})^{\\kap}=k^{\\kap}\\im^{\\,k-1}$ at every chronon, so it depends on the frame only through $\\im$, and row $2$, in every window, determines $\\im$. Falsifier: a row of registered lookback $k$ whose image is not this one, or a registration off the past cone.",
      "tag": "T",
-     "source": "Prop.~\\ref{th:pastcone}\\newline \\pywit{s13}{p38055}{P2}, \\leanwit{FrcCore}{p38055}{P2} \\lean{FRC.Pair.past\\_cone\\_label, FRC.Pair.past\\_cone\\_label\\_mod, FRC.Pair.fold\\_class\\_rung\\_free, FRC.Pair.past\\_cone\\_ratio, FRC.Pair.ratio\\_orientation, FRC.Pair.past\\_cone\\_ratio\\_orientation}",
+     "source": "Prop.~\\ref{th:pastcone}; rests on A12, A14, A16, B1, D3\\newline \\pywit{s13}{p38055}{P2}, \\leanwit{FrcCore}{p38055}{P2} \\lean{FRC.Pair.past\\_cone\\_label, FRC.Pair.past\\_cone\\_label\\_mod, FRC.Pair.fold\\_class\\_rung\\_free, FRC.Pair.past\\_cone\\_ratio, FRC.Pair.ratio\\_orientation, FRC.Pair.past\\_cone\\_ratio\\_orientation}",
      "key": "p38055",
      "name": "past_cone_registration"
     }
@@ -446,7 +446,7 @@
   {
    "tag": "I",
    "name": "Import",
-   "text": "A standard result, a corpus result, or a measured datum used here without reproof."
+   "text": "A standard or corpus result, or a measured datum, used without reproof."
   },
   {
    "tag": "D",
@@ -456,12 +456,12 @@
   {
    "tag": "T",
    "name": "Theorem",
-   "text": "Derived in this paper and machine-verified in exact arithmetic by the named witness."
+   "text": "Derived here and machine-verified in exact arithmetic by the named witness."
   },
   {
    "tag": "N",
    "name": "Numeric observation",
-   "text": "A value computed at a stated pair or shell, checked by the named witness."
+   "text": "A value at a stated pair or shell, checked by the named witness."
   }
  ],
  "master": {

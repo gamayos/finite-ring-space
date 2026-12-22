@@ -191,20 +191,20 @@ const PUBLICATIONS = [
       {
         "href": "https://colab.research.google.com/github/gamayos/finite-ring-space/blob/main/frc/ledgers/p05_reductio.ipynb",
         "label": "python",
-        "count": 20,
-        "title": "20 predicates checked, all passing: the notebook p05_reductio.ipynb on Google Colab, one cell per predicate"
+        "count": 22,
+        "title": "22 predicates checked, all passing: the notebook p05_reductio.ipynb on Google Colab, one cell per predicate"
       },
       {
         "href": "https://live.lean-lang.org/#project=lean-v4.34.0&url=https://finitering.space/lean/web/core/Reductio.lean",
         "label": "lean",
-        "count": 18,
-        "title": "18 predicates proved in the core (no axioms), 10 of them also on Mathlib: the core module Reductio as one executable file (plain Lean, no Mathlib) in Lean Live"
+        "count": 20,
+        "title": "20 predicates proved in the core (no axioms), 12 of them also on Mathlib: the core module Reductio as one executable file (plain Lean, no Mathlib) in Lean Live"
       },
       {
         "href": "https://live.lean-lang.org/#project=mathlib-stable&url=https://finitering.space/lean/web/ml/Reductio.lean",
         "label": "lean-mathlib",
-        "count": 10,
-        "title": "10 predicates proved on Mathlib (classical), 10 of them also in the core: the module Reductio as one file on Mathlib in Lean Live"
+        "count": 12,
+        "title": "12 predicates proved on Mathlib (classical), 12 of them also in the core: the module Reductio as one file on Mathlib in Lean Live"
       }
     ]
   },
@@ -256,14 +256,14 @@ const PUBLICATIONS = [
       {
         "href": "https://colab.research.google.com/github/gamayos/finite-ring-space/blob/main/frc/ledgers/p07_spacetime.ipynb",
         "label": "python",
-        "count": 55,
-        "title": "55 predicates checked, all passing: the notebook p07_spacetime.ipynb on Google Colab, one cell per predicate"
+        "count": 56,
+        "title": "56 predicates checked, all passing: the notebook p07_spacetime.ipynb on Google Colab, one cell per predicate"
       },
       {
         "href": "https://live.lean-lang.org/#project=lean-v4.34.0&url=https://finitering.space/lean/web/core/Spacetime.lean",
         "label": "lean",
-        "count": 53,
-        "title": "53 predicates proved in the core (no axioms), 1 of them also on Mathlib: the core module Spacetime as one executable file (plain Lean, no Mathlib) in Lean Live"
+        "count": 54,
+        "title": "54 predicates proved in the core (no axioms), 1 of them also on Mathlib: the core module Spacetime as one executable file (plain Lean, no Mathlib) in Lean Live"
       },
       {
         "href": "https://live.lean-lang.org/#project=mathlib-stable&url=https://finitering.space/lean/web/ml/Spacetime.lean",
@@ -418,14 +418,14 @@ const PUBLICATIONS = [
       {
         "href": "https://colab.research.google.com/github/gamayos/finite-ring-space/blob/main/src/20-rh/frc-20-rh.ipynb",
         "label": "python",
-        "count": 38,
-        "title": "38 predicates checked, all passing: the notebook frc-20-rh.ipynb on Google Colab, one cell per predicate"
+        "count": 39,
+        "title": "39 predicates checked, all passing: the notebook frc-20-rh.ipynb on Google Colab, one cell per predicate"
       },
       {
         "href": "https://live.lean-lang.org/#project=lean-v4.34.0&url=https://finitering.space/lean/web/core/Rh.lean",
         "label": "lean",
-        "count": 33,
-        "title": "33 predicates proved in the core (no axioms), 7 of them also on Mathlib: the core module Rh as one executable file (plain Lean, no Mathlib) in Lean Live"
+        "count": 34,
+        "title": "34 predicates proved in the core (no axioms), 7 of them also on Mathlib: the core module Rh as one executable file (plain Lean, no Mathlib) in Lean Live"
       },
       {
         "href": "https://live.lean-lang.org/#project=mathlib-stable&url=https://finitering.space/lean/web/ml/Rh.lean",
@@ -438,7 +438,7 @@ const PUBLICATIONS = [
   {
     "key": "21-grav",
     "n": 21,
-    "title": "Gravitation as the Relaxation of Frame Drift over Finite Substrate",
+    "title": "Gravitation as the Relaxation of Frame Drift over Finite Holographic Substrate",
     "status": {
       "kind": "preprint"
     },
@@ -758,20 +758,20 @@ const PUBLICATIONS = [
       {
         "href": "https://colab.research.google.com/github/gamayos/finite-ring-space/blob/main/frc/ledgers/p38_s13.ipynb",
         "label": "python",
-        "count": 44,
-        "title": "44 predicates checked, all passing: the notebook p38_s13.ipynb on Google Colab, one cell per predicate"
+        "count": 40,
+        "title": "40 predicates checked, all passing: the notebook p38_s13.ipynb on Google Colab, one cell per predicate"
       },
       {
         "href": "https://live.lean-lang.org/#project=lean-v4.34.0&url=https://finitering.space/lean/web/core/S13.lean",
         "label": "lean",
-        "count": 37,
-        "title": "37 predicates proved in the core (no axioms), 3 of them also on Mathlib: the core module S13 as one executable file (plain Lean, no Mathlib) in Lean Live"
+        "count": 22,
+        "title": "22 predicates proved in the core (no axioms), 2 of them also on Mathlib: the core module S13 as one executable file (plain Lean, no Mathlib) in Lean Live"
       },
       {
         "href": "https://live.lean-lang.org/#project=mathlib-stable&url=https://finitering.space/lean/web/ml/S13.lean",
         "label": "lean-mathlib",
-        "count": 5,
-        "title": "5 predicates proved on Mathlib (classical), 3 of them also in the core: the module S13 as one file on Mathlib in Lean Live"
+        "count": 3,
+        "title": "3 predicates proved on Mathlib (classical), 2 of them also in the core: the module S13 as one file on Mathlib in Lean Live"
       },
       {
         "href": "38-s13/lab.html",
@@ -894,4 +894,4 @@ const PUBLICATIONS = [
   }
 ];
 
-const GENERATED = "20 December 2026";
+const GENERATED = "22 December 2026";

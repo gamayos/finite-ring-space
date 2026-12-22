@@ -3,7 +3,7 @@
  "tree": "22-quantum-20260625",
  "title": "Quantum Observation over Finite Holographic Substrate",
  "doi": "https://doi.org/10.20944/preprints202606.1160.v3",
- "generated": "20 December 2026",
+ "generated": "22 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -87,6 +87,14 @@
      "tag": "D",
      "source": "Def.~\\ref{def:fop}; rests on B8, C20, C21",
      "key": "p22067",
+     "name": null
+    },
+    {
+     "label": "A11",
+     "predicate": "Cirel'son's theorem: two pairs of $\\pm1$-valued involutions on a Hilbert space give a CHSH value of at most $2\\sqrt2$ [chart]. The construction meets it through the comparison embedding of its tally ring in $\\Cplx$ [chart].",
+     "tag": "I",
+     "source": "Rem.~\\ref{prop:boundary}; \\citep{cirelson1980}",
+     "key": "p22077",
      "name": null
     }
    ]
@@ -279,10 +287,10 @@
     },
     {
      "label": "C14",
-     "predicate": "The granularity ceiling: the representable coherent-splitting depth is the largest $k$ at which $d$ times the minimal tally norm of Proposition~\\ref{prop:granularity} stays below $\\Omega$, and resolution finer than $1/\\Omega$ lies outside the derived Born regime.",
+     "predicate": "The granularity ceiling: the representable coherent-splitting depth is the largest $k$ at which $d$ times the minimal tally norm of Proposition~\\ref{prop:granularity} stays below the tally window $\\Omega$; an embedded Subject of the physical Carrier registers probabilities with heights below the decidability horizon $\\Omega^{1/4}$, so single-shot resolution finer than $\\Omega^{-1/4}$ lies outside what it registers.",
      "tag": "T",
-     "source": "Prop.~\\ref{prop:granularity}\\newline \\pywit{quantum}{p22030}{C14}, \\leanwit{FrcCore}{p22030}{C14}, \\leanwit{FrcMathlib}{p22030}{C14} \\lean{FRC.Interference.hadamard\\_even, FRC.Interference.hadamard\\_odd, FRC.Interference.tally\\_norm\\_mono, FRC.Interference.ceiling\\_641, Quantum.gaussian\\_layers, Quantum.gaussian\\_minimal, Quantum.gaussian\\_norm, Quantum.tally\\_norm\\_eq}",
-     "key": "p22030",
+     "source": "Prop.~\\ref{prop:granularity}, \\citep{akhtman2026dimensions}\\newline \\pywit{quantum}{p22074}{C14}, \\leanwit{FrcCore}{p22074}{C14}, \\leanwit{FrcMathlib}{p22074}{C14} \\lean{FRC.Interference.hadamard\\_even, FRC.Interference.hadamard\\_odd, FRC.Interference.tally\\_norm\\_mono, FRC.Interference.ceiling\\_641, Quantum.gaussian\\_layers, Quantum.gaussian\\_minimal, Quantum.gaussian\\_norm, Quantum.tally\\_norm\\_eq}",
+     "key": "p22074",
      "name": "granularity_ceiling"
     },
     {
@@ -555,10 +563,10 @@
     },
     {
      "label": "P5",
-     "predicate": "Quantum computation succeeds as standard quantum mechanics prescribes at every accessible depth; the first deviation, if any, is quantised at the unit-core ceiling $k^*=408$ ($204$ for $\\sqrt\\Omega$), not gradual.",
+     "predicate": "Quantum computation succeeds as standard quantum mechanics prescribes at every accessible depth; the first deviation, if any, is quantised at the unit-core ceiling $k^*=408$, not gradual.",
      "tag": "T",
-     "source": "Prop.~\\ref{prop:granularity}; rests on Z3, C14\\newline \\pywit{quantum}{p22056}{P5}, \\leanwit{FrcCore}{p22056}{P5}, \\leanwit{FrcMathlib}{p22056}{P5} \\lean{FRC.Interference.tally\\_norm\\_mono, FRC.Interference.ceiling\\_641, FRC.Interference.hadamard\\_even, Quantum.ceiling\\_bracket, Quantum.gaussian\\_minimal}",
-     "key": "p22056",
+     "source": "Prop.~\\ref{prop:granularity}; rests on Z3, C14\\newline \\pywit{quantum}{p22075}{P5}, \\leanwit{FrcCore}{p22075}{P5}, \\leanwit{FrcMathlib}{p22075}{P5} \\lean{FRC.Interference.tally\\_norm\\_mono, FRC.Interference.ceiling\\_641, FRC.Interference.hadamard\\_even, Quantum.ceiling\\_bracket, Quantum.gaussian\\_minimal}",
+     "key": "p22075",
      "name": "quantum_computation_standard"
     },
     {
@@ -577,15 +585,15 @@
    "rows": [
     {
      "label": "Z1",
-     "predicate": "The coherence horizon: the Born rule is exact within $\\sqrt\\Omega$ and a frame artefact beyond it, the same boundary as the locality horizon of the gravitational sector.",
+     "predicate": "The decidability horizon: an embedded Subject of the physical Carrier registers probabilities with heights below $\\Omega^{1/4}$, under the locality horizon $\\sqrt\\Omega$ of the gravitational sector; the Born weight is the unique lift of its shadow within the tally window and a frame artefact beyond it.",
      "tag": "Ω",
-     "source": "Rem.~\\ref{rem:horizon}, \\citep{akhtman2026gravity}",
-     "key": "p22060",
+     "source": "Rem.~\\ref{rem:horizon}, \\citep{akhtman2026gravity,akhtman2026dimensions}",
+     "key": "p22076",
      "name": null
     },
     {
      "label": "Z2",
-     "predicate": "The anchor's exposure: the Born window and the interference wrap are read at the committed scale, so a Born anomaly or a quantised wrap at a scale the anchor excludes falsifies the commitment; every laboratory floor of Table~\\ref{tab:omega} lies far below the anchor.",
+     "predicate": "The anchor's exposure: the tally window of the Born weight and the interference wrap are read at the committed scale, so a Born anomaly or a quantised wrap at a scale the anchor excludes falsifies the commitment; every laboratory floor of Table~\\ref{tab:omega} lies far below the anchor.",
      "tag": "Ω",
      "source": "\\S\\ref{sub:predictions}, Tab.~\\ref{tab:omega}\\newline \\pywit{quantum}{p22061}{Z2}, \\leanwit{FrcMathlib}{p22061}{Z2} \\lean{Quantum.omega\\_floors}",
      "key": "p22061",
@@ -2300,7 +2308,7 @@
    {
     "name": "FRC.Subject.antipode_generator",
     "module": "FrcCore/Theme/Subject",
-    "line": 763,
+    "line": 764,
     "axioms": [],
     "tier": 0,
     "ok": true,

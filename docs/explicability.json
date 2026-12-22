@@ -1,5 +1,5 @@
 {
- "generated": "20 December 2026",
+ "generated": "22 December 2026",
  "rows": [
   {
    "id": "00:X1",
@@ -22,7 +22,7 @@
    "key": "p00193",
    "tag": "T",
    "lean_name": "octant_record_depth",
-   "predicate": "\\textbf{The octant record depth and its outputs}: the record depth is bounded by the octant, $\\dS/2$ chronons $=13.79$ Gyr ($(\\pi/4)r_H/c$, chart), on the octant sector of B14. Zero-freedom: $\\Omega_\\Lambda=\\tanh^2(3\\pi/8)=0.684$ (chart; $0.19\\sigma$); on the stellar age $13.61\\pm0.34$ Gyr, $H_0=68.2\\pm1.7$ ($2.4\\sigma$ from the ladder); $w=-1$ rigid --- a confirmed drift falsifies $\\Lambda\\sim1/\\Om$. Falsifiers: octant-capped ages, the running floor $a_0(z)\\propto H(z)$ (Z7), the ladder bias.",
+   "predicate": "\\textbf{The octant record depth and its outputs}: given the closure budget 14:Y1, the record depth is the octant of B14, $\\dS/2$ chronons $=13.79$ Gyr (chart). Through the imported flat age relation (Y12): $\\Omega_\\Lambda=\\tanh^2(3\\pi/8)=0.684$ (chart; $0.19\\sigma$); on the stellar age $H_0=68.2\\pm1.7$ ($2.4\\sigma$ from the ladder). Independently, $w=-1$ rigid, against DESI's $3.1\\sigma$ drift. Falsifiers: octant-capped ages, $a_0(z)\\propto H(z)$ (Z7), ladder bias, drifting $w$.",
    "source": "14-entr",
    "master": [],
    "restated": [],
@@ -246,8 +246,8 @@
    "key": "p14030",
    "tag": "T",
    "lean_name": "age_coincidence_becomes_octant",
-   "predicate": "\\textbf{The age coincidence} $t_0H_\\Lambda\\approx\\pi/4$ becomes the octant: $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.6837$ \\lcdm{} is an output of the realisation set, landing at $0.19\\sigma$ on the fitted $0.685\\pm0.007$ --- never an independent measurement of $\\dS$ (same-channel, X6), a zero-freedom derivation in full standing; the $(\\Lambda,H_0)$ entailment at the channel-1 $\\Lambda$ is this same landing read on $H_0$, not a further prediction.",
-   "source": "Lem.~\\ref{lem:octant}; rests on C5, C7, C8\\newline \\pywit{entropy}{p14030}{X3}, \\leanwit{FrcMathlib}{p14030}{X3} \\lean{Entropy.octant\\_inversion, Entropy.landing\\_bracket}",
+   "predicate": "\\textbf{The age coincidence} $t_0H_\\Lambda\\approx\\pi/4$ becomes the octant: $\\Omega_\\Lambda=\\tanh^{2}(3\\pi/8)=0.6837$ \\lcdm{} is an output of the realisation set, landing at $0.19\\sigma$ on the fitted $0.685\\pm0.007$ --- never an independent measurement of $\\dS$ (same-channel, X6), a derivation with no fitted parameter, conditional on Y1 and on the flat age relation of the standard model (A8); the $(\\Lambda,H_0)$ entailment at the channel-1 $\\Lambda$ is this same landing read on $H_0$, not a further prediction.",
+   "source": "Lem.~\\ref{lem:octant}; rests on A8, C5, C7, C8, Y1\\newline \\pywit{entropy}{p14030}{X3}, \\leanwit{FrcMathlib}{p14030}{X3} \\lean{Entropy.octant\\_inversion, Entropy.landing\\_bracket}",
    "master": [],
    "restated": [],
    "witnessed": false,
@@ -930,12 +930,11 @@
    "key": "p32028",
    "tag": "T",
    "lean_name": "acceleration_scale_coherence_threshold",
-   "predicate": "\\textbf{The acceleration scale $\\az=c\\Hzero/2\\pi$} is the threshold of one cycle of winding per period of the drive, and its $2\\pi$ is the full turn of the phase cycle. It has no free parameter and lies $13\\%$ below the fitted transition at the measured $\\Hzero$ [chart].",
-   "source": "Eq.~\\eqref{eq:a0}\\newline \\pywit{dark}{p32028}{X2}, \\leanwit{FrcCore}{p32028}{X2}, \\leanwit{FrcMathlib}{p32028}{X2}; rests on C2 \\lean{FRC.Drift.floor\\_period, Dark.floor\\_value, Dark.floor\\_lambda\\_face}",
+   "predicate": "\\textbf{The acceleration scale $\\az=c\\Hzero/2\\pi$} is the threshold of one cycle of winding per period of the drive, and its $2\\pi$ is the full turn of the phase cycle. It has no free parameter and, with the barrier unit of B8 taken as one, lies $13\\%$ below the fitted transition at the measured $\\Hzero$ [chart].",
+   "source": "Eq.~\\eqref{eq:a0}\\newline \\pywit{dark}{p32028}{X2}, \\leanwit{FrcCore}{p32028}{X2}, \\leanwit{FrcMathlib}{p32028}{X2}; rests on B8, C2 \\lean{FRC.Drift.floor\\_period, Dark.floor\\_value, Dark.floor\\_lambda\\_face}",
    "master": [],
    "restated": [
-    "14:X2",
-    "38:X3"
+    "14:X2"
    ],
    "witnessed": false,
    "page": "32-dark/index.html"
@@ -1193,28 +1192,14 @@
    "page": "35-hadrons/index.html"
   },
   {
-   "id": "38:X2",
-   "paper": "38-s13",
-   "label": "X2",
-   "key": "p38047",
-   "tag": "T",
-   "lean_name": null,
-   "predicate": "\\textbf{The continuum is the large-capacity look}: what changes with capacity is resolution, not structure; the instance stands to the physical pair as exact instantiation, every structural theorem holding verbatim at $\\dS\\approx10^{122}$ by the $\\Om$-blindness license (\\S\\ref{sec:proves}): the theorems of \\S\\ref{sec:theorems} consume no numeral of $\\dS$ or $\\kap$.",
-   "source": "\\S\\ref{sec:theorems}, \\S\\ref{sec:proves}",
-   "master": [],
-   "restated": [],
-   "witnessed": false,
-   "page": "38-s13/index.html"
-  },
-  {
    "id": "38:X4",
    "paper": "38-s13",
    "label": "X4",
    "key": "p38051",
    "tag": "T",
    "lean_name": "shell_holographic",
-   "predicate": "\\textbf{The shell is holographic}: a Subject's frame datum is one projective direction, one shell cell, one drive phase, and the bulk frame is that boundary datum with nothing left over (Theorem~\\ref{th:holography}; the realisation reading and its falsifier, Reading~\\ref{th:holography-reading}).",
-   "source": "Theorem~\\ref{th:holography}\\newline \\pywit{s13}{p38051}{X4}, \\leanwit{FrcCore}{p38051}{X4}; rests on A9 \\lean{FRC.Shell.Frame.frame\\_triple, FRC.Shell.Frame.unit\\_split, FRC.Shell.Frame.hopf\\_counts}",
+   "predicate": "\\textbf{The shell is holographic}: a Subject's frame is one projective direction, one shell cell and one drive phase, boundary data that determine the bulk frame.",
+   "source": "Rem.~\\ref{th:holography-reading}\\newline \\pywit{s13}{p38051}{X4}, \\leanwit{FrcCore}{p38051}{X4}; rests on A9 \\lean{FRC.Shell.Prime.frame\\_triple, FRC.Shell.Frame.unit\\_split}",
    "master": [
     "C22"
    ],
@@ -1305,8 +1290,7 @@
    "28:X1"
   ],
   "32:X2": [
-   "14:X2",
-   "38:X3"
+   "14:X2"
   ],
   "21:X8": [
    "38:X1"

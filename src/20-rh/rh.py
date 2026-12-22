@@ -8,7 +8,7 @@ A18, A20, and the chart blocks B and C), and one check per row of the count read
 (check G17b), and the rows G21 to G23 (the zero from the values, the registered domains, what the observed values determine).
 ========================================================================================================================
 
-Four blocks, 126 checks — 116 EXACT (integer-pinned: a pass is a proof on the tested instances) and 10 [approx] (floating-point
+Four blocks, 127 checks — 117 EXACT (integer-pinned: a pass is a proof on the tested instances) and 10 [approx] (floating-point
 readings to a stated tolerance: the chart's characters, and in block D the spectrum of the window's primes, the count of a window from its dual and the bound on its difference from the count) — Python with numpy, which block A's chart characters alone use.
 Each check cites the predicate(s) of the paper's ledger it witnesses (LEDGER; predicates cited as 20:XN), and the deciding
 check's `# 20:XN (<key>)` marker is what the ledger's source column links (PREDICATES; finitering.space/py/rh.html#<key>).
@@ -47,7 +47,7 @@ RESULTS = []
 # None is reused.
 LEDGER = {
     "A1": "20:B4", "A6": "20:B10", "A6b": "20:B10",
-    "A7": "20:E12, 20:E14", "A7b": "20:E13", "A10": "20:B1", "A11": "20:B2", "A12": "20:A4, 20:F7", "A13": "20:A14",
+    "A7": "20:E12, 20:E14", "A7b": "20:E13", "A10": "20:B1", "A11": "20:B2", "A12": "20:A4, 20:F7", "A13": "20:A14", "A21": "20:A2",
     "A14": "20:E13", "A19": "20:E15",
     "D14": "20:D14", "D15": "20:D15", "D16": "20:D16", "D17": "20:D17", "D18": "20:D18", "D19": "20:D19",
     "G2": "20:G2", "G3": "20:G3", "G5": "20:G5", "G6": "20:G6, 20:F7", "G7": "20:G7", "G9": "20:G9", "G10": "20:G10", "G12": "20:G12", "G13": "20:G13", "G14": "20:G14", "G15": "20:G15", "G17": "20:G17", "G17b": "20:G17", "G18": "20:G18", "G19": "20:G19", "G20": "20:G20", "G21": "20:G21", "G22": "20:G22", "G23": "20:G23",
@@ -63,7 +63,7 @@ BLOCK = {"A": "the shell, in exact arithmetic: the zero-slot, the Subject consta
 # cite it are corroboration, listed by predicate() from the records)
 PREDICATES = {
     "20:B1": "A10", "20:B2": "A11", "20:B4": "A1", "20:B10": "A6",
-    "20:A4": "A12", "20:F7": "A12", "20:A14": "A13",
+    "20:A2": "A21", "20:A4": "A12", "20:F7": "A12", "20:A14": "A13",
     "20:E12": "A7", "20:E13": "A14", "20:E14": "A7", "20:E15": "A19",
     "20:D14": "D14", "20:D15": "D15", "20:D16": "D16", "20:D17": "D17", "20:D18": "D18", "20:D19": "D19",
     "20:G2": "G2", "20:G3": "G3", "20:G5": "G5", "20:G6": "G6", "20:G7": "G7", "20:G9": "G9", "20:G10": "G10", "20:G12": "G12", "20:G13": "G13", "20:G14": "G14", "20:G15": "G15", "20:G17": "G17", "20:G18": "G18", "20:G19": "G19", "20:G20": "G20", "20:G21": "G21", "20:G22": "G22", "20:G23": "G23",
@@ -1714,6 +1714,55 @@ def block_A():
         # 20:A14 (p20129)
         check("A13", f"registration on the pair ({p}, {Om}): the registration of the cycle is onto its registered Universe ({Om} residues; {p} under the Subject's labelling); F_{p} registers within F_{Om}, every labelling tried of the {Om} residues into {p} records identifies two, one count only both ways; on the shells of 1 to 5 members injections both ways exist exactly at one count", ok,
               "collisions " + ", ".join(f"{k}: {v}" for k, v in collisions.items()))
+
+    # A21 finitude, the finite direction (row A2, carried from 29:D6 with its key p29072; Theorem Finitude of 29-finitism):
+    # (i) on every digraph of at most 3 states three second-order sentences, each evaluated by exhaustion as written and as
+    # its negation, exactly one of the two holding (FRC.Logic.so_theory_decidable, so_theory_complete); (ii) the license up
+    # to a length on every partial formation of at most 4 objects, every seed and every length n <= M + 1: where it holds up
+    # to n, the stages 0, ..., n are pairwise distinct, the seed is the image of none of the first n and the formation is
+    # injective on them; on M objects it holds up to M - 1 and fails at M (FRC.Formation.license_distinct, license_peano).
+    # The theorem composes these with the classical direction (29:A1), which no check asserts.
+    from itertools import product as _product
+    decided, ok = 0, True
+    for m in (1, 2, 3):
+        D = range(m); prs = [(x, y) for x in D for y in D]
+        subsets = [frozenset(x for x in D if s >> x & 1) for s in range(1 << m)]
+        rels = [frozenset(prs[i] for i in range(m * m) if r >> i & 1) for r in range(1 << (m * m))]
+        funcs = list(_product(D, repeat=m))
+        for E in rels:
+            closed = lambda S: all(y in S for (x, y) in E if x in S)
+            trans = lambda Rl: all((x, z) in Rl for (x, y) in Rl for (y2, z) in Rl if y == y2)
+            sentences = [
+                (any(S and len(S) < m and closed(S) for S in subsets), all(not (S and len(S) < m and closed(S)) for S in subsets)),
+                (any(Rl and Rl <= E and trans(Rl) for Rl in rels), all(not (Rl and Rl <= E and trans(Rl)) for Rl in rels)),
+                (all(len(set(f)) < m or set(f) == set(D) for f in funcs), any(len(set(f)) == m and set(f) != set(D) for f in funcs))]
+            for pos, neg in sentences:
+                ok &= pos != neg; decided += 1
+    def _good(st, k):                                    # the stages 0, ..., k exist and are pairwise distinct
+        s = st[:k + 1]
+        return all(x is not None for x in s) and len(set(s)) == len(s)
+    def _license(st, n):                                 # each run of at most n distinct stages admits a further, new stage
+        return all(not _good(st, k) or (st[k + 1] is not None and st[k + 1] not in st[:k + 1]) for k in range(n))
+    cases = holds = 0; longest = {}
+    for M in range(1, 5):
+        for form in _product([None] + list(range(M)), repeat=M):
+            for z in range(M):
+                st = [z]
+                for _ in range(M + 1):
+                    st.append(None if st[-1] is None else form[st[-1]])
+                for n in range(M + 2):
+                    cases += 1
+                    if _license(st, n):
+                        holds += 1; longest[M] = max(longest.get(M, 0), n)
+                        ok &= _good(st, n) and all(st[k + 1] != z for k in range(n)) \
+                            and all(i == j for i in range(n) for j in range(n) if st[i + 1] == st[j + 1])
+                ok &= not _license(st, M)
+    ok &= all(longest[M] == M - 1 for M in range(1, 5))
+    # 20:A2 (p29072)
+    check("A21", "finitude, the finite direction: on every digraph of at most 3 states (530 relations) three second-order sentences "
+          "decided by exhaustion, each or its negation and never both; on every partial formation of at most 4 objects the license "
+          "up to a length gives distinct stages, a seed that is no image and an injective formation, and fails at the length M",
+          ok and decided == 3 * 530, f"{decided} decisions; {cases} cases, the license holds in {holds}")
 
     # A19 the drive theorem (Thm. drive; row E15), on every shell: the drive acts on vectors over F_p^× by (Dv)(x) = v(gx), one
     # chronon. (ii) D x^k = g^k x^k for every mode k (the eigenvector identity, FRC.Rh.shift_power_character) and the eigenvalues

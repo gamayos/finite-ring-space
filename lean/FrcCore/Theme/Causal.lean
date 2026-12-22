@@ -563,4 +563,79 @@ boosts number `174`, from the general counts on the frame `(τ; 0, 1, 2)`. -/
 theorem shell173 : formCount (2 : Shell 173) 0 + 173 * 173 = 173 * 173 * 173 + 173 ∧ planeCount (2 : Shell 173) 1 = 174 :=
   ⟨null_elliptic frame173 (drive_nonsquare frame173), plane_nonzero frame173 (by decide)⟩
 
+
+/-! ## The time–space planes through the time vector (7-spacetime, 22 December 2026)
+
+The plane spanned by the time vector `ηJ` (determinant `g`) and a spatial vector of determinant `d` carries the form
+`g t² + d u²`. Scaled by `d` it is the plane form at `−gd` with `x = du` (`time_space_form`), so its null count is the
+plane's count at `0` for `ν = −gd` (`time_space_count`). For `d` a nonsquare the plane has `2p − 1` null points, two null
+lines (`time_space_split`); for `d` a nonzero square it has the origin alone (`time_space_aniso`). No axioms. -/
+
+/-- `#{(t, u) : g t² + d u² = 0}`, the null count of the time–space plane of a spatial vector of determinant `d`. -/
+def timeSpaceCount (g d : Shell p) : Nat :=
+  nsum (fun t => nsum (fun u => if g * (ofNat t * ofNat t) + d * (ofNat u * ofNat u) = 0 then 1 else 0) p) p
+
+/-- The plane `g t² + d u²` scaled by `d` is the plane form at `−gd`: `d (g t² + d u²) = Q₂(−gd)(t, du)`. -/
+theorem time_space_form (g d t u : Shell p) :
+    d * (g * (t * t) + d * (u * u)) = Q2 (-(g * d)) t (d * u) := by
+  unfold Q2
+  exact Shell.Frame.RE.sound (Shell.Frame.look [d, g, t, u])
+    (.mul (.var 0) (.add (.mul (.var 1) (.mul (.var 2) (.var 2))) (.mul (.var 0) (.mul (.var 3) (.var 3)))))
+    (.add (.mul (.mul (.var 0) (.var 3)) (.mul (.var 0) (.var 3))) (.neg (.mul (.neg (.mul (.var 1) (.var 0))) (.mul (.var 2) (.var 2)))))
+    (by decide +kernel)
+
+section frame
+variable {κ : Nat} {g : Shell p}
+
+/-- 7:C11 — the null count of the time–space plane equals the plane's count at `0` for `ν = −gd`, for `d ≠ 0`. -/
+theorem time_space_count (F : Frame p κ g) {d : Shell p} (hd : d ≠ 0) :
+    timeSpaceCount g d = planeCount (-(g * d)) 0 := by
+  obtain ⟨v, hv⟩ := F.exists_inv hd
+  have hinv : ∀ y : Shell p, v * (d * y) = y := fun y => by rw [← mul_assoc, mul_comm v d, hv, one_mul]
+  have hiff : ∀ t u : Shell p, g * (t * t) + d * (u * u) = 0 ↔ Q2 (-(g * d)) t (d * u) = 0 := fun t u => by
+    rw [← time_space_form]
+    exact ⟨fun h => by rw [h, mul_zero], fun h => match F.mul_eq_zero h with
+      | .inl h' => absurd h' hd
+      | .inr h' => h'⟩
+  unfold timeSpaceCount planeCount
+  exact nsum_congr p (fun t _ =>
+    (nsum_congr p (fun u _ => ite_iff (hiff (ofNat t) (ofNat u)) 1 0)).trans
+      (nsum_bij (fun y => if Q2 (-(g * d)) (ofNat t) y = 0 then 1 else 0) (fun y => d * y) (fun y => v * y) hinv))
+
+/-- 7:C11 — for `d` a nonsquare the time–space plane `g t² + d u²` has `2p − 1` null points: two null lines. -/
+theorem time_space_split (F : Frame p κ g) {d : Shell p} (hd : d ≠ 0) (hns : ¬IsSquare d) :
+    timeSpaceCount g d + 1 = 2 * p := by
+  have hg : g ≠ 0 := by have := F.pow_ne_zero 1; rw [Shell.pow_one] at this; exact this
+  have hgd : g * d ≠ 0 := F.mul_ne_zero hg hd
+  obtain ⟨v, hv⟩ := F.exists_inv hg
+  -- `g·(g·d)` is not a square: a root `y` would give the root `v·y` of `d`
+  have hn2 : ¬IsSquare (g * (g * d)) := fun ⟨y, hy⟩ => hns ⟨v * y, by
+    calc (v * y) * (v * y) = (v * v) * (y * y) := sq_mul v y
+      _ = (v * v) * (g * (g * d)) := by rw [hy]
+      _ = (g * v) * ((g * v) * d) := Shell.Frame.RE.sound (Shell.Frame.look [v, g, d])
+            (.mul (.mul (.var 0) (.var 0)) (.mul (.var 1) (.mul (.var 1) (.var 2))))
+            (.mul (.mul (.var 1) (.var 0)) (.mul (.mul (.var 1) (.var 0)) (.var 2))) (by decide +kernel)
+      _ = d := by rw [hv, one_mul, one_mul]⟩
+  obtain ⟨y, hy⟩ := (class_flip F hgd).2 hn2
+  have hy0 : y ≠ 0 := fun h => hgd (by rw [← hy, h, mul_zero])
+  have hi : quarterTurn g κ ≠ 0 := fun h => F.one_ne_zero (by
+    have := F.quarter_turn_sq
+    rw [h, mul_zero] at this
+    rw [← neg_neg (1 : Shell p), ← this, neg_zero])
+  have hw : quarterTurn g κ * y ≠ 0 := F.mul_ne_zero hi hy0
+  have hww : (quarterTurn g κ * y) * (quarterTurn g κ * y) = -(g * d) := by
+    rw [sq_mul, F.quarter_turn_sq, hy, neg_one_mul]
+  rw [time_space_count F hd, ← hww]
+  exact plane_zero_split F hw
+
+/-- 7:C11 — for `d` a nonzero square the time–space plane `g t² + d u²` vanishes at the origin alone. -/
+theorem time_space_aniso (F : Frame p κ g) {d : Shell p} (hd : d ≠ 0) (hsq : IsSquare d) :
+    timeSpaceCount g d = 1 := by
+  have hns : ¬IsSquare (-(g * d)) := fun ⟨y, hy⟩ => (class_flip F hd).1 hsq ⟨quarterTurn g κ * y, by
+    rw [sq_mul, F.quarter_turn_sq, hy, neg_one_mul, neg_neg]⟩
+  rw [time_space_count F hd]
+  exact plane_zero_aniso F hns
+
+end frame
+
 end FRC.Causal

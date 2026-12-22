@@ -1,5 +1,5 @@
 {
- "generated": "20 December 2026",
+ "generated": "22 December 2026",
  "rows": [
   {
    "id": "00:P1",
@@ -17,7 +17,18 @@
     "32:P1"
    ],
    "witnessed": false,
-   "page": "ledger.html"
+   "page": "ledger.html",
+   "inputs": {
+    "imports": [
+     "14:A4",
+     "14:A5",
+     "14:A8"
+    ],
+    "open": [
+     "14:Y1"
+    ],
+    "ends": []
+   }
   },
   {
    "id": "00:P2",
@@ -31,7 +42,12 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "ledger.html"
+   "page": "ledger.html",
+   "inputs": {
+    "imports": [],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "00:P3",
@@ -45,7 +61,20 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "ledger.html"
+   "page": "ledger.html",
+   "inputs": {
+    "imports": [
+     "00:A7",
+     "00:D7",
+     "27:A4",
+     "46:A8",
+     "46:A18"
+    ],
+    "open": [
+     "28:Y2"
+    ],
+    "ends": []
+   }
   },
   {
    "id": "00:P4",
@@ -59,7 +88,15 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "ledger.html"
+   "page": "ledger.html",
+   "inputs": {
+    "imports": [
+     "00:D7",
+     "27:A4"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "00:P5",
@@ -73,7 +110,16 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "ledger.html"
+   "page": "ledger.html",
+   "inputs": {
+    "imports": [
+     "00:D7",
+     "21:A5",
+     "27:A4"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "00:P6",
@@ -87,7 +133,15 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "ledger.html"
+   "page": "ledger.html",
+   "inputs": {
+    "imports": [
+     "00:D7",
+     "27:A4"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "7:P1",
@@ -101,7 +155,19 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "7-spacetime/index.html"
+   "page": "7-spacetime/index.html",
+   "inputs": {
+    "imports": [
+     "3:A2",
+     "7:A1",
+     "7:A3"
+    ],
+    "open": [],
+    "ends": [
+     "00:C19",
+     "00:E11"
+    ]
+   }
   },
   {
    "id": "7:P2",
@@ -115,7 +181,21 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "7-spacetime/index.html"
+   "page": "7-spacetime/index.html",
+   "inputs": {
+    "imports": [
+     "7:A34",
+     "14:A8",
+     "21:A1",
+     "21:A5",
+     "21:A8"
+    ],
+    "open": [],
+    "ends": [
+     "00:B7",
+     "00:C12"
+    ]
+   }
   },
   {
    "id": "10:P1",
@@ -125,11 +205,19 @@
    "tag": "T",
    "lean_name": "resolution_floor_staked",
    "predicate": "The resolution floor, staked: no single coherent registration resolves finer than $\\Om^{-1/4}$, of the order of $10^{-31}$, and no coherent count exceeds $\\Om^{1/4}\\approx6\\times10^{30}$ (G5 over A2, A5, B1; the holographic reading of Rem.~\\ref{rem:holographic}). Falsifier: one coherent registration finer than that. Confrontation: the finest interspecies frequency ratio, $3.2\\times10^{-18}$ \\citep{Aeppli2025}, and the finest differential comparison, $7.6\\times10^{-21}$ \\citep{Bothwell2022} --- $67$ bits against $102$, averaged determinations; the mass-independent clock bound $(t_P^{2}t)^{1/3}$ permits finer beyond $730$~s.",
-   "source": "Rem.~\\ref{rem:measured}, \\S\\ref{sec:discussion}\\newline \\pywit{dimensions}{p10053}{P1}, \\leanwit{FrcCore}{p10053}{P1} \\lean{FRC.Dimensions.resolution\\_floor}",
+   "source": "Rem.~\\ref{rem:measured}, \\S\\ref{sec:discussion}; rests on A2, A5, B1, G5\\newline \\pywit{dimensions}{p10053}{P1}, \\leanwit{FrcCore}{p10053}{P1} \\lean{FRC.Dimensions.resolution\\_floor}",
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "10-dimensions/index.html"
+   "page": "10-dimensions/index.html",
+   "inputs": {
+    "imports": [
+     "10:A2",
+     "10:A5"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "10:P2",
@@ -143,7 +231,12 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "10-dimensions/index.html"
+   "page": "10-dimensions/index.html",
+   "inputs": {
+    "imports": [],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "14:P2",
@@ -159,7 +252,18 @@
    ],
    "restated": [],
    "witnessed": false,
-   "page": "14-entropy/index.html"
+   "page": "14-entropy/index.html",
+   "inputs": {
+    "imports": [
+     "14:A4",
+     "14:A5",
+     "14:A8"
+    ],
+    "open": [
+     "14:Y1"
+    ],
+    "ends": []
+   }
   },
   {
    "id": "14:P3",
@@ -168,14 +272,25 @@
    "key": "p14038",
    "tag": "T",
    "lean_name": "age_rate_locus_value",
-   "predicate": "The age--rate locus $t_{\\mathrm{age}}H_0=(\\pi/4)/\\tanh(3\\pi/8)=0.950$, exact for the realisation set. Read on the fit-independent stellar age ($13.61\\pm0.34$ Gyr): $H_0=68.2\\pm1.7$ km/s/Mpc \\apx, $0.5\\sigma$ from Planck, $0.65\\sigma$ from TRGB, $2.4\\sigma$ from the Cepheid ladder --- the framework favours the CMB/TRGB value at that significance, and forbids the $\\Omega_\\Lambda\\approx0.76$ by which the rival chart would accommodate the ladder value at the same age. Read on the channel-1 $\\Lambda$ it returns the channel-1 $H_0$ (to $0.1\\%$): a consistency, not a prediction (C8). Falsifier: a confirmed ladder $H_0$ with the stellar age standing ($t_\\star H_0\\ge1.0$ against $0.950$).",
+   "predicate": "The age--rate locus $t_{\\mathrm{age}}H_0=(\\pi/4)/\\tanh(3\\pi/8)=0.950$, exact for the realisation set and the flat age relation (A8). Read on the fit-independent stellar age ($13.61\\pm0.34$ Gyr): $H_0=68.2\\pm1.7$ km/s/Mpc \\apx, $0.5\\sigma$ from Planck, $0.65\\sigma$ from TRGB, $2.4\\sigma$ from the Cepheid ladder --- the framework favours the CMB/TRGB value at that significance, and forbids the $\\Omega_\\Lambda\\approx0.76$ by which the rival chart would accommodate the ladder value at the same age. Read on the channel-1 $\\Lambda$ it returns the channel-1 $H_0$ (to $0.1\\%$): a consistency, not a prediction (C8). Falsifier: a confirmed ladder $H_0$ with the stellar age standing ($t_\\star H_0\\ge1.0$ against $0.950$).",
    "source": "\\S\\ref{sec:open}; rests on A8, B3, C5, C7\\newline \\pywit{entropy}{p14038}{P3}, \\leanwit{FrcMathlib}{p14038}{P3} \\lean{Entropy.age\\_rate\\_locus, Entropy.locus\\_bracket}",
    "master": [
     "X2"
    ],
    "restated": [],
    "witnessed": false,
-   "page": "14-entropy/index.html"
+   "page": "14-entropy/index.html",
+   "inputs": {
+    "imports": [
+     "14:A4",
+     "14:A5",
+     "14:A8"
+    ],
+    "open": [
+     "14:Y1"
+    ],
+    "ends": []
+   }
   },
   {
    "id": "14:P4",
@@ -191,7 +306,17 @@
    ],
    "restated": [],
    "witnessed": false,
-   "page": "14-entropy/index.html"
+   "page": "14-entropy/index.html",
+   "inputs": {
+    "imports": [
+     "14:A1",
+     "14:A8",
+     "14:A9",
+     "14:B1"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "21:P1",
@@ -207,7 +332,14 @@
    ],
    "restated": [],
    "witnessed": false,
-   "page": "21-gravity/index.html"
+   "page": "21-gravity/index.html",
+   "inputs": {
+    "imports": [
+     "21:A5"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "21:P2",
@@ -221,7 +353,14 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "21-gravity/index.html"
+   "page": "21-gravity/index.html",
+   "inputs": {
+    "imports": [
+     "21:A1"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "21:P3",
@@ -235,11 +374,19 @@
    "master": [
     "X1"
    ],
-   "restated": [
-    "38:P1"
-   ],
+   "restated": [],
    "witnessed": false,
-   "page": "21-gravity/index.html"
+   "page": "21-gravity/index.html",
+   "inputs": {
+    "imports": [
+     "14:A8",
+     "21:A1",
+     "21:A5",
+     "21:A8"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "21:P4",
@@ -253,7 +400,17 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "21-gravity/index.html"
+   "page": "21-gravity/index.html",
+   "inputs": {
+    "imports": [
+     "21:A1",
+     "21:A4",
+     "21:A5",
+     "21:A8"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "21:P6",
@@ -267,7 +424,14 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "21-gravity/index.html"
+   "page": "21-gravity/index.html",
+   "inputs": {
+    "imports": [
+     "21:A8"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "21:P7",
@@ -281,7 +445,15 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "21-gravity/index.html"
+   "page": "21-gravity/index.html",
+   "inputs": {
+    "imports": [
+     "21:A1",
+     "21:A5"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "21:P9",
@@ -295,7 +467,16 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "21-gravity/index.html"
+   "page": "21-gravity/index.html",
+   "inputs": {
+    "imports": [
+     "21:A1",
+     "21:A2",
+     "21:A8"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "22:P1",
@@ -309,7 +490,15 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "22-quantum/index.html"
+   "page": "22-quantum/index.html",
+   "inputs": {
+    "imports": [
+     "00:D7",
+     "22:A4"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "22:P2",
@@ -323,7 +512,12 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "22-quantum/index.html"
+   "page": "22-quantum/index.html",
+   "inputs": {
+    "imports": [],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "22:P3",
@@ -337,7 +531,14 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "22-quantum/index.html"
+   "page": "22-quantum/index.html",
+   "inputs": {
+    "imports": [
+     "00:D7"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "22:P4",
@@ -353,21 +554,33 @@
    ],
    "restated": [],
    "witnessed": false,
-   "page": "22-quantum/index.html"
+   "page": "22-quantum/index.html",
+   "inputs": {
+    "imports": [
+     "22:A2"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "22:P5",
    "paper": "22-qm",
    "label": "P5",
-   "key": "p22056",
+   "key": "p22075",
    "tag": "T",
    "lean_name": "quantum_computation_standard",
-   "predicate": "Quantum computation succeeds as standard quantum mechanics prescribes at every accessible depth; the first deviation, if any, is quantised at the unit-core ceiling $k^*=408$ ($204$ for $\\sqrt\\Omega$), not gradual.",
-   "source": "Prop.~\\ref{prop:granularity}; rests on Z3, C14\\newline \\pywit{quantum}{p22056}{P5}, \\leanwit{FrcCore}{p22056}{P5}, \\leanwit{FrcMathlib}{p22056}{P5} \\lean{FRC.Interference.tally\\_norm\\_mono, FRC.Interference.ceiling\\_641, FRC.Interference.hadamard\\_even, Quantum.ceiling\\_bracket, Quantum.gaussian\\_minimal}",
+   "predicate": "Quantum computation succeeds as standard quantum mechanics prescribes at every accessible depth; the first deviation, if any, is quantised at the unit-core ceiling $k^*=408$, not gradual.",
+   "source": "Prop.~\\ref{prop:granularity}; rests on Z3, C14\\newline \\pywit{quantum}{p22075}{P5}, \\leanwit{FrcCore}{p22075}{P5}, \\leanwit{FrcMathlib}{p22075}{P5} \\lean{FRC.Interference.tally\\_norm\\_mono, FRC.Interference.ceiling\\_641, FRC.Interference.hadamard\\_even, Quantum.ceiling\\_bracket, Quantum.gaussian\\_minimal}",
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "22-quantum/index.html"
+   "page": "22-quantum/index.html",
+   "inputs": {
+    "imports": [],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "22:P6",
@@ -381,7 +594,14 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "22-quantum/index.html"
+   "page": "22-quantum/index.html",
+   "inputs": {
+    "imports": [
+     "00:D7"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "24:P1",
@@ -395,7 +615,14 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "24-kurepa/index.html"
+   "page": "24-kurepa/index.html",
+   "inputs": {
+    "imports": [
+     "24:A2"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "24:P2",
@@ -409,7 +636,14 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "24-kurepa/index.html"
+   "page": "24-kurepa/index.html",
+   "inputs": {
+    "imports": [
+     "24:A9"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "24:P3",
@@ -423,7 +657,12 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "24-kurepa/index.html"
+   "page": "24-kurepa/index.html",
+   "inputs": {
+    "imports": [],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "27:P1",
@@ -439,7 +678,15 @@
    ],
    "restated": [],
    "witnessed": false,
-   "page": "27-fields/index.html"
+   "page": "27-fields/index.html",
+   "inputs": {
+    "imports": [
+     "27:A1",
+     "27:A4"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "27:P2",
@@ -455,7 +702,14 @@
    ],
    "restated": [],
    "witnessed": false,
-   "page": "27-fields/index.html"
+   "page": "27-fields/index.html",
+   "inputs": {
+    "imports": [
+     "27:A4"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "27:P3",
@@ -471,7 +725,16 @@
    ],
    "restated": [],
    "witnessed": false,
-   "page": "27-fields/index.html"
+   "page": "27-fields/index.html",
+   "inputs": {
+    "imports": [
+     "27:A3",
+     "27:A4",
+     "27:A6"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "27:P4",
@@ -489,7 +752,16 @@
     "35:P4"
    ],
    "witnessed": false,
-   "page": "27-fields/index.html"
+   "page": "27-fields/index.html",
+   "inputs": {
+    "imports": [
+     "27:A3",
+     "27:A4",
+     "27:A6"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "27:P5",
@@ -503,7 +775,14 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "27-fields/index.html"
+   "page": "27-fields/index.html",
+   "inputs": {
+    "imports": [
+     "27:A4"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "27:P6",
@@ -519,7 +798,14 @@
    ],
    "restated": [],
    "witnessed": false,
-   "page": "27-fields/index.html"
+   "page": "27-fields/index.html",
+   "inputs": {
+    "imports": [
+     "27:A4"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "27:P7",
@@ -535,7 +821,14 @@
    ],
    "restated": [],
    "witnessed": false,
-   "page": "27-fields/index.html"
+   "page": "27-fields/index.html",
+   "inputs": {
+    "imports": [
+     "27:A4"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "27:P8",
@@ -553,7 +846,12 @@
     "28:P1"
    ],
    "witnessed": false,
-   "page": "27-fields/index.html"
+   "page": "27-fields/index.html",
+   "inputs": {
+    "imports": [],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "27:P9",
@@ -569,7 +867,16 @@
    ],
    "restated": [],
    "witnessed": false,
-   "page": "27-fields/index.html"
+   "page": "27-fields/index.html",
+   "inputs": {
+    "imports": [
+     "27:A2",
+     "27:A3",
+     "27:A6"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "27:P10",
@@ -583,7 +890,15 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "27-fields/index.html"
+   "page": "27-fields/index.html",
+   "inputs": {
+    "imports": [
+     "27:A2",
+     "27:A4"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "28:P2",
@@ -599,7 +914,12 @@
    ],
    "restated": [],
    "witnessed": false,
-   "page": "28-flavour/index.html"
+   "page": "28-flavour/index.html",
+   "inputs": {
+    "imports": [],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "28:P3",
@@ -613,7 +933,14 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "28-flavour/index.html"
+   "page": "28-flavour/index.html",
+   "inputs": {
+    "imports": [
+     "28:A4"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "28:P5",
@@ -627,7 +954,17 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "28-flavour/index.html"
+   "page": "28-flavour/index.html",
+   "inputs": {
+    "imports": [
+     "28:A6"
+    ],
+    "open": [
+     "28:Y2",
+     "28:Y5"
+    ],
+    "ends": []
+   }
   },
   {
    "id": "28:P6",
@@ -643,7 +980,17 @@
    ],
    "restated": [],
    "witnessed": false,
-   "page": "28-flavour/index.html"
+   "page": "28-flavour/index.html",
+   "inputs": {
+    "imports": [
+     "28:A6"
+    ],
+    "open": [
+     "28:Y2",
+     "28:Y5"
+    ],
+    "ends": []
+   }
   },
   {
    "id": "28:P7",
@@ -657,7 +1004,15 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "28-flavour/index.html"
+   "page": "28-flavour/index.html",
+   "inputs": {
+    "imports": [],
+    "open": [
+     "28:Y2",
+     "28:Y5"
+    ],
+    "ends": []
+   }
   },
   {
    "id": "28:P8",
@@ -671,7 +1026,14 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "28-flavour/index.html"
+   "page": "28-flavour/index.html",
+   "inputs": {
+    "imports": [],
+    "open": [
+     "28:Y4"
+    ],
+    "ends": []
+   }
   },
   {
    "id": "32:P2",
@@ -685,7 +1047,18 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "32-dark/index.html"
+   "page": "32-dark/index.html",
+   "inputs": {
+    "imports": [
+     "00:D7",
+     "21:A4",
+     "21:A5",
+     "32:A3",
+     "32:A7"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "32:P3",
@@ -699,7 +1072,18 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "32-dark/index.html"
+   "page": "32-dark/index.html",
+   "inputs": {
+    "imports": [
+     "00:D7",
+     "21:A4",
+     "21:A5",
+     "32:A3",
+     "32:A10"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "32:P5",
@@ -713,7 +1097,14 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "32-dark/index.html"
+   "page": "32-dark/index.html",
+   "inputs": {
+    "imports": [
+     "32:A7"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "32:P6",
@@ -729,7 +1120,18 @@
    ],
    "restated": [],
    "witnessed": false,
-   "page": "32-dark/index.html"
+   "page": "32-dark/index.html",
+   "inputs": {
+    "imports": [
+     "00:D7",
+     "21:A4",
+     "21:A5",
+     "32:A3",
+     "32:A12"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "35:P1",
@@ -743,7 +1145,12 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "35-hadrons/index.html"
+   "page": "35-hadrons/index.html",
+   "inputs": {
+    "imports": [],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "35:P2",
@@ -757,7 +1164,12 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "35-hadrons/index.html"
+   "page": "35-hadrons/index.html",
+   "inputs": {
+    "imports": [],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "35:P3",
@@ -771,7 +1183,12 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "35-hadrons/index.html"
+   "page": "35-hadrons/index.html",
+   "inputs": {
+    "imports": [],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "35:P5",
@@ -785,7 +1202,14 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "35-hadrons/index.html"
+   "page": "35-hadrons/index.html",
+   "inputs": {
+    "imports": [
+     "35:B1"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "35:P6",
@@ -799,7 +1223,12 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "35-hadrons/index.html"
+   "page": "35-hadrons/index.html",
+   "inputs": {
+    "imports": [],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "35:P7",
@@ -813,7 +1242,16 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "35-hadrons/index.html"
+   "page": "35-hadrons/index.html",
+   "inputs": {
+    "imports": [
+     "35:A3",
+     "35:A6",
+     "35:A8"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "35:P9",
@@ -827,7 +1265,12 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "35-hadrons/index.html"
+   "page": "35-hadrons/index.html",
+   "inputs": {
+    "imports": [],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "35:P10",
@@ -841,7 +1284,14 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "35-hadrons/index.html"
+   "page": "35-hadrons/index.html",
+   "inputs": {
+    "imports": [
+     "35:A8"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "35:P12",
@@ -855,7 +1305,17 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "35-hadrons/index.html"
+   "page": "35-hadrons/index.html",
+   "inputs": {
+    "imports": [
+     "35:A3",
+     "35:A4",
+     "35:A8",
+     "35:A11"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "38:P2",
@@ -864,12 +1324,27 @@
    "key": "p38055",
    "tag": "T",
    "lean_name": "past_cone_registration",
-   "predicate": "Registration on the past cone (the master's D13): at the pair $(13,233)$ the row of lookback $k$ registers the cell's drive state at $\\chron-k$, the label $k\\,\\gen^{\\chron-k}$, one chronon of lookback per row (B1). Falsifier: a registration on the direct branch whose value is not the drive state at $\\chron-k$, or a registration off the past cone.",
-   "source": "\\S\\ref{sec:sky}; rests on B1\\newline \\pywit{s13}{p38055}{P2}",
-   "master": [],
+   "predicate": "Registration on the past cone: on every Subject the node of route $+1$ and lookback $k$ on the outer shell carries $k\\,\\gen^{\\chron-k}$, with $\\chron-k$ modulo $\\p-1$. For $k^{2}<\\p$ the Subject registers its image $(k\\,\\gen^{\\chron-k})^{\\kap}$ in $Q_{4}$, the same on every shell, and the ratio of the images of the rows $k$ and $1$ is $(k\\,\\gen^{1-k})^{\\kap}=k^{\\kap}\\im^{\\,k-1}$ at every chronon, so it depends on the frame only through $\\im$, and row $2$, in every window, determines $\\im$. Falsifier: a row of registered lookback $k$ whose image is not this one, or a registration off the past cone.",
+   "source": "Prop.~\\ref{th:pastcone}; rests on A12, A14, A16, B1, D3\\newline \\pywit{s13}{p38055}{P2}, \\leanwit{FrcCore}{p38055}{P2} \\lean{FRC.Pair.past\\_cone\\_label, FRC.Pair.past\\_cone\\_label\\_mod, FRC.Pair.fold\\_class\\_rung\\_free, FRC.Pair.past\\_cone\\_ratio, FRC.Pair.ratio\\_orientation, FRC.Pair.past\\_cone\\_ratio\\_orientation}",
+   "master": [
+    "D13"
+   ],
    "restated": [],
    "witnessed": false,
-   "page": "38-s13/index.html"
+   "page": "38-s13/index.html",
+   "inputs": {
+    "imports": [
+     "00:D7",
+     "7:A35",
+     "7:A37",
+     "8:A2",
+     "10:A5",
+     "38:A14",
+     "38:A16"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "46:P1",
@@ -883,7 +1358,14 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "46-yangmills/index.html"
+   "page": "46-yangmills/index.html",
+   "inputs": {
+    "imports": [
+     "46:A2"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "46:P2",
@@ -897,7 +1379,15 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "46-yangmills/index.html"
+   "page": "46-yangmills/index.html",
+   "inputs": {
+    "imports": [
+     "46:A3",
+     "46:A4"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "46:P3",
@@ -911,7 +1401,19 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "46-yangmills/index.html"
+   "page": "46-yangmills/index.html",
+   "inputs": {
+    "imports": [
+     "46:A1",
+     "46:A7",
+     "46:A10",
+     "46:A13",
+     "46:A16",
+     "46:A17"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "46:P4",
@@ -925,7 +1427,17 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "46-yangmills/index.html"
+   "page": "46-yangmills/index.html",
+   "inputs": {
+    "imports": [
+     "46:A6",
+     "46:A13",
+     "46:A17",
+     "46:A19"
+    ],
+    "open": [],
+    "ends": []
+   }
   },
   {
    "id": "46:P5",
@@ -939,7 +1451,14 @@
    "master": [],
    "restated": [],
    "witnessed": false,
-   "page": "46-yangmills/index.html"
+   "page": "46-yangmills/index.html",
+   "inputs": {
+    "imports": [
+     "46:A1"
+    ],
+    "open": [],
+    "ends": []
+   }
   }
  ],
  "restated": {
@@ -953,9 +1472,6 @@
   ],
   "27:P4": [
    "35:P4"
-  ],
-  "21:P3": [
-   "38:P1"
   ]
  }
 }
