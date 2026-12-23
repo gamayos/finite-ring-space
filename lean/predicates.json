@@ -1303,5 +1303,32 @@
    "48:F2": "Monster",
    "48:F3": "Monster"
   }
+ },
+ "42-fractal": {
+  "module": "Fractal",
+  "FrcCore": {
+   "42:C1": "Fractal",
+   "42:C10": "Fractal",
+   "42:C12": "Fractal",
+   "42:C13": "Fractal",
+   "42:C14": "Fractal",
+   "42:C15": "Fractal",
+   "42:C16": "Fractal",
+   "42:C2": "Fractal",
+   "42:C3": "Fractal",
+   "42:C4": "Fractal",
+   "42:C5": "Fractal",
+   "42:C6": "Fractal",
+   "42:C8": "Fractal",
+   "42:E5": "Fractal",
+   "42:F1": "Fractal",
+   "42:F2": "Fractal",
+   "42:F3": "Fractal",
+   "42:F4": "Fractal",
+   "42:F5": "Fractal",
+   "42:F6": "Fractal",
+   "42:X1": "Fractal",
+   "42:X2": "Fractal"
+  }
  }
 }

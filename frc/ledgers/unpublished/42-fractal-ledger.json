@@ -1,0 +1,991 @@
+{
+ "paper": "42-fractal",
+ "tree": "42-fractal-20260915",
+ "title": "Zoom and Fourier Transform on a Prime Shell",
+ "doi": null,
+ "generated": "22 December 2026",
+ "status": "unpublished",
+ "note": "Unpublished (decision Q04): no page, no link. Written from sections/10-ledger.tex of the paper's tree (task T27 of reports/rebuild-blueprint-20261222.md); the first site build of the paper replaces it.",
+ "blocks": [
+  {
+   "letter": "A",
+   "title": "Inputs: imported, not derived here",
+   "rows": [
+    {
+     "label": "A1",
+     "predicate": "The Weil representation of $\\mathrm{SL}(2,\\Fp)$, $\\p$ odd, in the Schrödinger model: the Weyl element acts by the Fourier transform up to a scalar, and an element whose upper-right entry is not $0$ acts by a quadratic chirp kernel.",
+     "tag": "I",
+     "source": "\\cite{Weil1964,GurevichHadani2006,GurevichHadaniSochen2008}",
+     "key": "p42001",
+     "name": null
+    },
+    {
+     "label": "A2",
+     "predicate": "The Fourier transform of $\\Fp$ lies in the Weil image of a maximal torus of $\\mathrm{SL}(2,\\Fp)$, split for $\\p\\equiv1\\pmod4$, and the torus eigenbasis diagonalises it.",
+     "tag": "I",
+     "source": "\\cite{GurevichHadani2009}",
+     "key": "p42002",
+     "name": null
+    },
+    {
+     "label": "A3",
+     "predicate": "For $\\p=4\\kap+1$ the eigenvalues $1,\\im,-1,-\\im$ of the Fourier transform of $\\p$ points have the multiplicities $\\kap+1,\\kap,\\kap,\\kap$. Over a field of characteristic $0$ that holds $\\im$, an operator $A$ with $A^4=1$ has its multiplicities fixed by the traces of $A$, $A^2$ and $A^3$.",
+     "tag": "I",
+     "source": "\\cite{McClellanParks1972}",
+     "key": "p42003",
+     "name": null
+    },
+    {
+     "label": "A5",
+     "predicate": "The transform $\\Ft=\\im W$ on the exponent cycle of $\\Fp$, with $\\Ft^2=J$ the reversal and its eigenvalue multiplicities; its fractional family $\\Ft^{[s]}$, which has four eigenvalues; the spectral obstruction, no invertible $T$ with $T\\sigma T^{-1}=\\Ft^{[s]}$ for $\\kap\\ge2$; and cardinal exclusivity on the exponent cycle.",
+     "tag": "I",
+     "source": "\\cite{Akhtman2026Fourier}",
+     "key": "p42005",
+     "name": null
+    },
+    {
+     "label": "A7",
+     "predicate": "Time is the drive: each Subject's clock is its own drive, one chronon per step $D_\\gen$.",
+     "tag": "I",
+     "source": "\\cite{Akhtman2026Spacetime}",
+     "key": "p00042",
+     "name": null
+    },
+    {
+     "label": "A8",
+     "predicate": "The framed complex chart: the pair $(a,b)$ of window integers read as $a+b\\im$ in $\\Fp$; the quarter-turn acts on the shell as the rotation $x\\mapsto\\im x$ of order four.",
+     "tag": "I",
+     "source": "\\cite{Akhtman2025Algebra}",
+     "key": "p01018",
+     "name": null
+    },
+    {
+     "label": "A9",
+     "predicate": "The joint cycle of a hosted pair $(\\p,\\Om)$, $\\Om=4\\dS+1$: one revolution of the shell passes $\\p-1$ states, and the pair space of $4\\kap\\dS$ states is one joint orbit exactly when $\\gcd(\\kap,\\dS)=1$.",
+     "tag": "I",
+     "source": "\\cite{Akhtman2026S13,Akhtman2026Spacetime}",
+     "key": "p38054",
+     "name": null
+    },
+    {
+     "label": "A11",
+     "predicate": "The quadratic family $z\\mapsto z^2+c$ over the continuum chart $\\C$: for $|c|\\le2$ an orbit that leaves the disc of radius $2$ escapes; the parameters with a bounded orbit of $0$ form the Mandelbrot set, inside the square $|\\mathrm{Re}\\,c|,|\\mathrm{Im}\\,c|\\le2$.",
+     "tag": "I",
+     "source": "\\cite{Mandelbrot1980,DouadyHubbard1982}",
+     "key": "p42057",
+     "name": null
+    }
+   ]
+  },
+  {
+   "letter": "B",
+   "title": "The shell and its transforms: definitions",
+   "rows": [
+    {
+     "label": "B1",
+     "predicate": "The drive: $(D_av)(x)=v(a^{-1}x)$ for $a\\ne0$ on the functions $v$ on the shell; one chronon is $D_\\gen$, and $P=D_{-1}$ is the parity. One chronon is the zoom of the framed rationals, $[x,n]\\mapsto[x,n+1]$.",
+     "tag": "D",
+     "source": "",
+     "key": "p42007",
+     "name": null
+    },
+    {
+     "label": "B3",
+     "predicate": "The Cayley element $C=\\begin{psmallmatrix}1&(2\\im)^{-1}\\\\-\\im&2^{-1}\\end{psmallmatrix}$ in $\\mathrm{SL}(2,\\Fp)$, whose columns span the isotropic lines of $x^2+y^2$, and its Weil image $U_C(x,y)=G^{-1}\\psi\\bigl(\\im(2^{-1}x^2-2xy+y^2)\\bigr)$.",
+     "tag": "D",
+     "source": "",
+     "key": "p42009",
+     "name": null
+    },
+    {
+     "label": "B6",
+     "predicate": "The Weil root of the Fourier transform: $\\Phi=U_CD_\\gen^{-1}U_C^{-1}$.",
+     "tag": "D",
+     "source": "",
+     "key": "p42012",
+     "name": null
+    },
+    {
+     "label": "B7",
+     "predicate": "The cyclotomic setting: $\\psi(t)=\\zeta^t$ with $\\zeta$ of order $\\p$ in $\\mathbb Q(\\zeta_\\p)$, the Gauss sum $G=\\sum_y\\psi(y^2)$, the kernel $W(x,y)=\\psi(xy)$ and the Fourier transform $F=G^{-1}W$. In the continuum chart $\\zeta=e^{2\\pi\\im/\\p}$.",
+     "tag": "D",
+     "source": "",
+     "key": "p42058",
+     "name": null
+    },
+    {
+     "label": "B8",
+     "predicate": "The Wigner function of two vectors on the phase plane of position $x$ and wavenumber $\\xi$: $W_{f,h}(x,\\xi)=\\sum_y\\psi(-\\xi y)f(x+y/2)\\,h(x-y/2)$, and $W_f=W_{f,\\bar f}$.",
+     "tag": "D",
+     "source": "",
+     "key": "p42059",
+     "name": null
+    }
+   ]
+  },
+  {
+   "letter": "C",
+   "title": "The conjugacy of the drive and the Fourier transform, and the phase plane",
+   "rows": [
+    {
+     "label": "C1",
+     "predicate": "Reversal and half turn: $FD_aF^{-1}=D_{a^{-1}}$ for every $a\\ne0$, $F^2=P$, and $G^2=\\p$.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42013}{C1}, \\leanwit{FrcCore}{p42013}{C1}",
+     "key": "p42013",
+     "name": "reversal_half_turn"
+    },
+    {
+     "label": "C2",
+     "predicate": "$F^2=D_\\im^2=P$, $FD_\\im F^{-1}=D_\\im^{-1}$ and $FD_\\im\\ne D_\\im F$: the Fourier transform and the quarter-turn zoom are two square roots of the parity with the relations of the quaternion group.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42014}{C2}, \\leanwit{FrcCore}{p42014}{C2}",
+     "key": "p42014",
+     "name": "quaternion_relations"
+    },
+    {
+     "label": "C3",
+     "predicate": "Equal traces: $\\operatorname{tr}F^k=\\operatorname{tr}D_\\im^k$ for every $k$; both are $\\p$ for $k=0$ and $1$ for $k=1,2,3$.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42015}{C3}, \\leanwit{FrcCore}{p42015}{C3}",
+     "key": "p42015",
+     "name": "equal_traces"
+    },
+    {
+     "label": "C4",
+     "predicate": "$C\\,\\mathrm{diag}(z,z^{-1})\\,C^{-1}=R(z)$ for every $z\\ne0$, with $R(z)$ the rotation of entries $c=(z+z^{-1})/2$ and $d=(z-z^{-1})/(2\\im)$: the Cayley element conjugates the diagonal torus onto $\\mathrm{SO}(2,\\Fp)$.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42016}{C4}, \\leanwit{FrcCore}{p42016}{C4}",
+     "key": "p42016",
+     "name": "cayley_conjugation"
+    },
+    {
+     "label": "C5",
+     "predicate": "$U_CD_\\im U_C^{-1}=F$ with no scalar, for either square root $\\im$ of $-1$ with $C$ built from it. Since $D_\\gen^{\\kap}=D_\\im^{-1}$, $U_CD_\\gen^{\\kap}U_C^{-1}=F^{-1}$: the forward quarter turn of the drive is the inverse Fourier transform.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42017}{C5}, \\leanwit{FrcCore}{p42017}{C5}",
+     "key": "p42017",
+     "name": "quarter_turn_is_fourier"
+    },
+    {
+     "label": "C6",
+     "predicate": "The full cycle: $\\Phi$ has order $4\\kap$, $\\Phi^{\\kap}=F$, $\\Phi^{2\\kap}=P$ and $\\Phi^{3\\kap}=F^{-1}$. $\\Phi$ is a $\\kap$-th root of $F$ conjugate to the drive.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42018}{C6}, \\leanwit{FrcCore}{p42018}{C6}",
+     "key": "p42018",
+     "name": "full_cycle"
+    },
+    {
+     "label": "C8",
+     "predicate": "The internal defect: on the exponent cycle no invertible $\\Fp$-linear $T$ has $T\\sigma^{\\kap}T^{-1}=\\Ft$, for the shift $\\sigma$ and the transform $\\Ft$ of A5. The reversal $J=\\Ft^2$ has trace $2$, and $\\sigma^{2\\kap}$ has trace $0$.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42020}{C8}, \\leanwit{FrcCore}{p42020}{C8}",
+     "key": "p42020",
+     "name": "internal_defect"
+    },
+    {
+     "label": "C10",
+     "predicate": "Covariance on the phase plane: $W_{D_af,D_ah}(x,\\xi)=W_{f,h}(a^{-1}x,a\\xi)$ and $W_{Ff,F^{-1}h}(x,\\xi)=W_{f,h}(\\xi,-x)$. The drive squeezes the phase plane, and $F$ turns it by the inverse quarter turn.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42022}{C10}, \\leanwit{FrcCore}{p42022}{C10}",
+     "key": "p42022",
+     "name": "wigner_covariance"
+    },
+    {
+     "label": "C12",
+     "predicate": "The quarter turn of the register: $\\im(a+b\\im)=-b+a\\im$, so after $\\kap$ chronons the value at the residue $a+b\\im$ is the chronon-$0$ value at $-b+a\\im$. On the register drawn once the cardinal frames are the right-angle turns of the drawing.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42024}{C12}, \\leanwit{FrcCore}{p42024}{C12}",
+     "key": "p42024",
+     "name": "register_quarter_turn"
+    },
+    {
+     "label": "C13",
+     "predicate": "Cardinal exclusivity of the Weil root: $\\Phi^sD_\\gen\\Phi^{-s}$ is monomial exactly when $\\kap$ divides $s$. At $s=r\\kap$ it is $D_{\\gen^{(-1)^r}}$, and otherwise every one of its entries is a unit.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42055}{C13}, \\leanwit{FrcCore}{p42055}{C13}",
+     "key": "p42055",
+     "name": "cardinal_exclusivity"
+    },
+    {
+     "label": "C14",
+     "predicate": "$U_C$ acts on the phase plane by $C^{-1}$: $W_{U_Cf,\\bar U_Ch}(z)=W_{f,h}(C^{-1}z)$, with $\\bar U_C$ the kernel of conjugate entries. The Wigner function of $U_C\\delta_0$ lies on the isotropic line $\\xi=\\im x$.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42060}{C14}, \\leanwit{FrcCore}{p42060}{C14}",
+     "key": "p42060",
+     "name": "cayley_on_phase_plane"
+    },
+    {
+     "label": "C15",
+     "predicate": "After $U_C$ the drive turns the phase plane: the Wigner function of $U_CD_\\gen^sf$ at $z$ is that of $U_Cf$ at $T_sz$, with $T_s=C\\,\\mathrm{diag}(\\gen^{-s},\\gen^{s})\\,C^{-1}=R(\\gen^{-s})$. $T_{\\kap}$ is the quarter turn $(x,\\xi)\\mapsto(-\\xi,x)$.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42061}{C15}, \\leanwit{FrcCore}{p42061}{C15}",
+     "key": "p42061",
+     "name": "rotation_after_cayley"
+    },
+    {
+     "label": "C16",
+     "predicate": "The frame law of the sign: on a shell $\\p=4\\kap+1$ every frame $\\gen$, with its quarter-turn $\\im=\\gen^{-\\kap}$, has $\\sum_{k<4\\kap}\\gen^{k^2}=\\varepsilon(\\gen)(1+\\im)$ with $\\varepsilon(\\gen)=\\pm1$. For every unit $u$ modulo $4\\kap$, $\\varepsilon(\\gen^u)=\\varepsilon(\\gen)\\chi_4(u)(\\kap/u)$, with $\\chi_4(u)=\\pm1$ as $u\\equiv\\pm1\\pmod4$ and $(\\kap/u)$ the Jacobi symbol.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42076}{C16}, \\leanwit{FrcCore}{p42076}{C16}",
+     "key": "p42076",
+     "name": "frame_law_sign"
+    }
+   ]
+  },
+  {
+   "letter": "D",
+   "title": "The quadratic family on the framed complex plane: definitions",
+   "rows": [
+    {
+     "label": "D2",
+     "predicate": "The displays: a picture is drawn with its inside black and its escape count in thirteen hues, the count read in the register of the Object $13$. A relabelling is drawn as a substitution, the frame at $z$ showing chronon $0$ at $Tz$. The values of a Wigner function are a continuum display \\chart.",
+     "tag": "D",
+     "source": "",
+     "key": "p42026",
+     "name": null
+    },
+    {
+     "label": "D3",
+     "predicate": "The plane of a shell $r=4\\kap+1$ at its unit: the pairs $(a,b)$ of framed integers with $|a|,|b|\\le2\\kap$, read as $c=(a+b\\im)/\\kap$. One step from $(x,y)$ forms $x^2-y^2$ and $2xy$ exactly, registers each to the nearest integer at the unit $\\kap$, and adds $c$.",
+     "tag": "D",
+     "source": "",
+     "key": "p42062",
+     "name": null
+    },
+    {
+     "label": "D4",
+     "predicate": "Escape and the count: the orbit of a parameter starts at $(0,0)$ and escapes when a coordinate leaves $[-2\\kap,2\\kap]$, the half-way point $2\\kap$ reading as the radius $2$. The escape count is the number of steps up to that crossing, and a parameter whose orbit never escapes is inside.",
+     "tag": "D",
+     "source": "",
+     "key": "p42063",
+     "name": null
+    },
+    {
+     "label": "D5",
+     "predicate": "The tower $13\\subset173\\subset30089$ and the pairs $(13,233)$ and $(1549,2408561)$: each level holds the exact products of the level below, and the Carrier realises the Subject's pair of labels $(a,b)$ as its state $\\p a+b$.",
+     "tag": "D",
+     "source": "",
+     "key": "p42064",
+     "name": null
+    },
+    {
+     "label": "D6",
+     "predicate": "The register drawn once: each residue $x$ of the Subject is drawn at one cell $(a,b)$ with $a+b\\im=x$, the cells of the Object's window $|a|,|b|\\le6$ at their own place.",
+     "tag": "D",
+     "source": "",
+     "key": "p42065",
+     "name": null
+    },
+    {
+     "label": "D7",
+     "predicate": "The precession of a hosted pair $(\\p,\\Om)$: the drive's position after each full cycle of the host's counter, $k(\\Om-1)\\bmod4\\kap$ for $k=1,2,\\dots$, read on the dial of $4\\kap$ positions.",
+     "tag": "D",
+     "source": "",
+     "key": "p42066",
+     "name": null
+    }
+   ]
+  },
+  {
+   "letter": "E",
+   "title": "Controls and censuses",
+   "rows": [
+    {
+     "label": "E1",
+     "predicate": "Census: $\\p\\,U_CD_\\im U_C^{-1}$ and $\\p F$ agree entrywise in $\\mathbb Z[\\zeta_\\p]$, each entry compared as a sum of $\\p$ powers of $\\zeta$, on the shells $5$, $13$, $17$, $29$, $37$, $41$ and $173$.",
+     "tag": "N",
+     "source": "\\pywit{fractal}{p42027}{E1}",
+     "key": "p42027",
+     "name": null
+    },
+    {
+     "label": "E3",
+     "predicate": "The census of the sign: the frame law C16 holds on every frame $\\gen$ of the $80$ shells $\\p\\equiv1\\pmod4$ below $1000$, and each shell has as many frames of each sign.",
+     "tag": "N",
+     "source": "\\pywit{fractal}{p42029}{E3}",
+     "key": "p42029",
+     "name": null
+    },
+    {
+     "label": "E5",
+     "predicate": "The control: on a prime shell $\\p=4m+3$, $-1$ is not a square, so $x^2+y^2=0$ only at the origin. The form has no isotropic line, and no Cayley element exists.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42031}{E5}, \\leanwit{FrcCore}{p42031}{E5}",
+     "key": "p42031",
+     "name": "no_isotropic_line"
+    }
+   ]
+  },
+  {
+   "letter": "F",
+   "title": "The quadratic family on the framed complex plane: theorems",
+   "rows": [
+    {
+     "label": "F1",
+     "predicate": "The realisation condition: the products $x^2-y^2$ and $2xy$ of a step on a shell $r$ lie in the balanced window of a register of $n$ states for every $|x|,|y|\\le(r-1)/2$ exactly when $(r-1)^2\\le n-1$. For $r^2\\le n$ the states $ra+b$ realise the pairs one-to-one.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42067}{F1}, \\leanwit{FrcCore}{p42067}{F1}",
+     "key": "p42067",
+     "name": "realisation_condition"
+    },
+    {
+     "label": "F2",
+     "predicate": "No ties: for $\\kap$ odd the nearest integer to $m/\\kap$ is unique for every integer $m$. For $\\kap\\equiv2\\pmod4$ it is unique for every even $m$.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42068}{F2}, \\leanwit{FrcCore}{p42068}{F2}",
+     "key": "p42068",
+     "name": "no_ties"
+    },
+    {
+     "label": "F3",
+     "predicate": "Completeness: on the plane of a shell $r$ the orbit of every parameter either escapes within $r^2$ steps or returns to one of its points within $r^2$ steps, and the parameter is then inside.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42069}{F3}, \\leanwit{FrcCore}{p42069}{F3}",
+     "key": "p42069",
+     "name": "completeness"
+    },
+    {
+     "label": "F4",
+     "predicate": "The symmetries of the picture: the half class of the drive maps the picture $P(a,b)$ to its point reflection $P(-a,-b)$. For $\\kap\\not\\equiv0\\pmod4$ the orbit of $(a,-b)$ is the reflection $(x,y)\\mapsto(x,-y)$ of the orbit of $(a,b)$, so $P(a,-b)=P(a,b)$.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42070}{F4}, \\leanwit{FrcCore}{p42070}{F4}",
+     "key": "p42070",
+     "name": "picture_symmetries"
+    },
+    {
+     "label": "F5",
+     "predicate": "The one-to-one window: the reading $(a,b)\\mapsto a+b\\im$ is one-to-one on the window $|a|,|b|\\le w$ exactly when no pair $(a,b)\\ne(0,0)$ with $|a|,|b|\\le2w$ has $a+b\\im=0$ in $\\Fp$.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42071}{F5}, \\leanwit{FrcCore}{p42071}{F5}",
+     "key": "p42071",
+     "name": "window_criterion"
+    },
+    {
+     "label": "F6",
+     "predicate": "The precession positions: the advance per cycle of the host's counter is $4\\dS\\bmod4\\kap$. With $d=\\gcd(\\kap,\\dS)$ the positions are the multiples of $4d$, the precession closes after $\\kap/d$ cycles, and it meets a quarter class exactly when $4d\\mid\\kap$ and the half class exactly when $2d\\mid\\kap$.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42072}{F6}, \\leanwit{FrcCore}{p42072}{F6}",
+     "key": "p42072",
+     "name": "precession_positions"
+    }
+   ]
+  },
+  {
+   "letter": "G",
+   "title": "The laboratory's numerical observations",
+   "rows": [
+    {
+     "label": "G1",
+     "predicate": "The pictures on the Subjects $13$, $173$ and $1549$: $24$ of $169$, $3010$ of $29929$ and $229496$ of $2399401$ parameters are inside. The largest products $72$, $14792$ and $1198152$ lie in the balanced windows $116$, $15044$ and $1204280$ of the Carriers $233$, $30089$ and $2408561$.",
+     "tag": "N",
+     "source": "\\pywit{fractal}{p42073}{G1}",
+     "key": "p42073",
+     "name": null
+    },
+    {
+     "label": "G2",
+     "predicate": "The continuum comparison \\apx: an iteration in floating point of $20000$ steps with the same escape test agrees on inside or outside with the exact picture on $99.29\\%$ of the plane of $173$ and $99.83\\%$ of that of $1549$. Of the disagreements, $189$ of $213$ and $3059$ of $4063$ lie within two cells of the continuum boundary.",
+     "tag": "N",
+     "source": "\\pywit{fractal}{p42074}{G2}",
+     "key": "p42074",
+     "name": null
+    },
+    {
+     "label": "G3",
+     "predicate": "The precession on the three pairs: the advance is $4$ at $(13,233)$, $160$ at $(173,30089)$ and $1420$ at $(1549,2408561)$. Each pair visits $\\kap$ positions and closes after $\\kap$ cycles.",
+     "tag": "N",
+     "source": "\\pywit{fractal}{p42075}{G3}",
+     "key": "p42075",
+     "name": null
+    }
+   ]
+  },
+  {
+   "letter": "X",
+   "title": "Explicability",
+   "rows": [
+    {
+     "label": "X1",
+     "predicate": "The continuum keeps the dilation and the rotation apart, because $\\mathrm{SO}(2,\\R)$ is not split. On a shell with $-1$ a square the rotation torus is split and conjugate to the drive, and time as the zoom and time as the Fourier rotation are one fact. The shell $\\p=4m+3$ keeps them apart, as $\\R$ does. Rests on C4, C5, E5.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42050}{X1}, \\leanwit{FrcCore}{p42050}{X1}",
+     "key": "p42050",
+     "name": "split_torus"
+    },
+    {
+     "label": "X2",
+     "predicate": "The half turn is $P$ in every basis. The quarter turn is $D_\\im$ in the position basis and $F$ after $U_C$, for either square root $\\im$. The orientation $\\im=\\gen^{-\\kap}$ decides only the direction of traversal: the forward quarter turn of the drive is $F^{-1}$. Rests on C1, C5.",
+     "tag": "T",
+     "source": "\\pywit{fractal}{p42051}{X2}, \\leanwit{FrcCore}{p42051}{X2}",
+     "key": "p42051",
+     "name": "orientation_of_traversal"
+    }
+   ]
+  }
+ ],
+ "legend": [
+  {
+   "tag": "I",
+   "name": "Import",
+   "text": "A standard result or a corpus result, used here without reproof."
+  },
+  {
+   "tag": "D",
+   "name": "Definition",
+   "text": "A naming, a construction or a convention, with no empirical content."
+  },
+  {
+   "tag": "T",
+   "name": "Theorem",
+   "text": "Proved in the paper, with a python check and a Lean core proof of its general statement."
+  },
+  {
+   "tag": "N",
+   "name": "Numerical observation",
+   "text": "A value computed on the stated shells by the named check, which regenerates it. It is exact unless marked approximate, it supports a claim at the strength of the shells it was computed on, and it asserts no relation."
+  }
+ ],
+ "master": {},
+ "lean": {
+  "C1": [
+   {
+    "name": "FRC.Cyclo.wmat_dmat",
+    "module": "FrcCore/Theme/Weil",
+    "line": 159,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C1 — `W · dmat b = dmat b⁻¹ · W`: the Fourier transform reverses the drive, `F D_a F⁻¹ = D_{a⁻¹}`."
+   },
+   {
+    "name": "FRC.Cyclo.wmat_sq",
+    "module": "FrcCore/Theme/Weil",
+    "line": 169,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C1 — `W W = p P`: the half turn `F² = P`."
+   },
+   {
+    "name": "FRC.Cyclo.gauss_sq",
+    "module": "FrcCore/Theme/Gauss",
+    "line": 162,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "`G² = p`, with `G = S(1)`: the quarter-turn `i` carries `S(−1)` to `S(1)` (row 42:C1)."
+   }
+  ],
+  "C2": [
+   {
+    "name": "FRC.Cyclo.wmat_sq",
+    "module": "FrcCore/Theme/Weil",
+    "line": 169,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C1 — `W W = p P`: the half turn `F² = P`."
+   },
+   {
+    "name": "FRC.Cyclo.dmat_mul",
+    "module": "FrcCore/Theme/Weil",
+    "line": 150,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "`dmat a · dmat b = dmat (b a)`."
+   },
+   {
+    "name": "FRC.Cyclo.wmat_dmat",
+    "module": "FrcCore/Theme/Weil",
+    "line": 159,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C1 — `W · dmat b = dmat b⁻¹ · W`: the Fourier transform reverses the drive, `F D_a F⁻¹ = D_{a⁻¹}`."
+   },
+   {
+    "name": "FRC.Cyclo.wmat_dmat_ne",
+    "module": "FrcCore/Theme/Weil",
+    "line": 184,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C2 — the Fourier transform and the quarter-turn zoom do not commute: some entry of `W D_i` differs from the same entry of `D_i W`, when `p` is a unit of the ring and `1 ≠ 0`. Here `D_i = dmat (−i)`."
+   }
+  ],
+  "C3": [
+   {
+    "name": "FRC.Cyclo.mtr_wmat",
+    "module": "FrcCore/Theme/Weil",
+    "line": 221,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": ""
+   },
+   {
+    "name": "FRC.Cyclo.mtr_imat",
+    "module": "FrcCore/Theme/Weil",
+    "line": 249,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C3 — the identity has trace `p`."
+   },
+   {
+    "name": "FRC.Cyclo.mtr_dmat",
+    "module": "FrcCore/Theme/Weil",
+    "line": 237,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C3 — a dilation other than the identity has trace `1`."
+   },
+   {
+    "name": "FRC.Cyclo.mtr_wmat_sq",
+    "module": "FrcCore/Theme/Weil",
+    "line": 254,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C3 — `tr W² = p`: the parity fixes only the origin."
+   },
+   {
+    "name": "FRC.Cyclo.mtr_wmat_cube",
+    "module": "FrcCore/Theme/Weil",
+    "line": 266,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C3 — `tr W³ = p G`."
+   }
+  ],
+  "C4": [
+   {
+    "name": "FRC.Cyclo.cayley_inverse",
+    "module": "FrcCore/Theme/CayleyPlane",
+    "line": 97,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "`C⁻¹ = N`: `N (C (x, ξ)) = (x, ξ)` and `C (N (x, ξ)) = (x, ξ)`."
+   },
+   {
+    "name": "FRC.Cyclo.cayley_rotation",
+    "module": "FrcCore/Theme/CayleyPlane",
+    "line": 107,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C4 — `C diag(z, w) C⁻¹` is the rotation of entries `c = h(z + w)` and `d = −i h (z − w)`, and for `z w = 1`, `c² + d² = 1`."
+   }
+  ],
+  "C5": [
+   {
+    "name": "FRC.Cyclo.cayley_quarter",
+    "module": "FrcCore/Theme/Weil",
+    "line": 353,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C5 — `V D_i V̄ = G W` with `D_i = dmat (−i)`, for every square root `i` of `−1` and `h = 2⁻¹`."
+   },
+   {
+    "name": "FRC.Cyclo.cayley_three_quarter",
+    "module": "FrcCore/Theme/Weil",
+    "line": 369,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C5 — `V D_{−i} V̄ = G (P W)`, with `D_{−i} = dmat i`: the three-quarter turn."
+   },
+   {
+    "name": "FRC.Cyclo.cayley_quarter_normalised",
+    "module": "FrcCore/Theme/Weil",
+    "line": 426,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C5 — normalised: with `F = G⁻¹ W`, `U_C = G⁻¹ V` and `U_C⁻¹ = G⁻¹ V̄`, `U_C U_C⁻¹ = I` and `U_C D_i U_C⁻¹ = F`."
+   }
+  ],
+  "C6": [
+   {
+    "name": "FRC.Cyclo.phi_cardinal",
+    "module": "FrcCore/Theme/WeilCycle",
+    "line": 113,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C6 — the cardinal powers: `Φ^κ = F`, `Φ^{2κ} = P`, `Φ^{3κ} = G⁻¹ P W = P F`, `Φ^{4κ} = I`, with `i = −g^κ` the frame's quarter-turn."
+   },
+   {
+    "name": "FRC.Cyclo.phi_order",
+    "module": "FrcCore/Theme/WeilCycle",
+    "line": 138,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C6 — `Φ^s ≠ I` for `0 < s < 4κ`, when `1 ≠ 0` in the ring: the order of `Φ` is `4κ`."
+   },
+   {
+    "name": "FRC.Cyclo.fourier_inverse",
+    "module": "FrcCore/Theme/WeilCycle",
+    "line": 174,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C6 — `Φ^{3κ}` is the inverse of `F`: `F (P F) = I`."
+   }
+  ],
+  "C8": [
+   {
+    "name": "FRC.Shell.Frame.internal_defect",
+    "module": "FrcCore/Theme/Defect",
+    "line": 111,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C8 — the internal defect: no invertible `T` over `𝔽_p` on the exponent cycle has `T σ^κ = 𝖥 T`."
+   }
+  ],
+  "C10": [
+   {
+    "name": "FRC.Cyclo.wig_dmat",
+    "module": "FrcCore/Theme/Wigner",
+    "line": 167,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C10 — the drive squeezes the phase plane: `W_{D f, D k}(x, ξ) = W_{f,k}(b x, b' ξ)` for `D = dmat b`, `b b' = 1`."
+   },
+   {
+    "name": "FRC.Cyclo.wig_fourier",
+    "module": "FrcCore/Theme/Wigner",
+    "line": 184,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C10 — the Fourier kernel turns the phase plane by the inverse quarter turn: `W_{W f, W̄ k}(x, ξ) = p W_{f,k}(ξ, −x)`."
+   }
+  ],
+  "C12": [
+   {
+    "name": "FRC.Cyclo.register_quarter_turn",
+    "module": "FrcCore/Theme/CayleyPlane",
+    "line": 143,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C12 — `i (a + b i) = −b + a i`, so `dmat i`, the drive's power `D_g^κ`, carries the value at `a + b i` to the chronon-0 value at `−b + a i`: on the register drawn once the cardinal frames are the right-angle turns."
+   }
+  ],
+  "C13": [
+   {
+    "name": "FRC.Cyclo.cardinal_exclusivity",
+    "module": "FrcCore/Theme/WeilCardinal",
+    "line": 418,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C13 — **cardinal exclusivity of the Weil root.** For a dilation `dmat b` with `b² ≠ 1` and `0 ≤ s < 4κ`: the conjugate `T_s = Φ^s (dmat b) Φ^{−s}` is monomial exactly when `κ` divides `s`; at `s = rκ` it is `dmat b` for `r` even and `dmat b⁻¹` for `r` odd; otherwise every entry of `T_s` is a unit. Here `i = −g^κ` is the frame's quarter-turn and `1 ≠ 0` in the ring."
+   }
+  ],
+  "C14": [
+   {
+    "name": "FRC.Cyclo.wig_cayley",
+    "module": "FrcCore/Theme/Wigner",
+    "line": 233,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C14 — the Cayley kernel acts on the phase plane by `C⁻¹`: `W_{V f, V̄ₑ k}(x, ξ) = p W_{f,k}(h(x + i ξ), i x + ξ)`."
+   },
+   {
+    "name": "FRC.Cyclo.wig_cayley_delta",
+    "module": "FrcCore/Theme/Wigner",
+    "line": 279,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C14 — the Wigner function of `V δ₀` is `p` on the isotropic line `ξ = i x` and `0` off it."
+   }
+  ],
+  "C15": [
+   {
+    "name": "FRC.Cyclo.wig_rotation",
+    "module": "FrcCore/Theme/Wigner",
+    "line": 336,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C15 — after the Cayley kernel the drive turns the phase plane: for `D = dmat b`, `b b' = 1`, `W_{V D f, V̄ₑ D k}(x, ξ) = W_{V f, V̄ₑ k}(C(b N₁, b' N₂))` with `N = C⁻¹`."
+   },
+   {
+    "name": "FRC.Cyclo.wig_quarter_turn",
+    "module": "FrcCore/Theme/Wigner",
+    "line": 353,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C15 — at `b = i`, the drive's power `D_g^κ = dmat i`, the map `C(b N₁, b' N₂)` is the quarter turn `(−ξ, x)`."
+   }
+  ],
+  "C16": [
+   {
+    "name": "FRC.Cyclo.FrameLaw.sign_exists",
+    "module": "FrcCore/Theme/FrameUnits",
+    "line": 272,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C16 — law (a): on every frame `g` of `p = 4κ + 1`, `S(g) = ε(1 + i)` with `ε² = 1`, where `i = g^{−κ}` is the quarter-turn."
+   },
+   {
+    "name": "FRC.Cyclo.FrameLaw.law_b",
+    "module": "FrcCore/Theme/FrameUnits",
+    "line": 315,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C16 — law (b) for every unit: for a factorisation `u = Π (2h + 1)` into odd primes not dividing `κ`, `ε(g^u) = ε(g) · χ₄(u) · (κ/u)`, with `χ₄(u) = sgn4 u` and `(κ/u)` the Jacobi symbol `jacl`."
+   },
+   {
+    "name": "FRC.Cyclo.FrameLaw.exists_factorisation",
+    "module": "FrcCore/Theme/FrameUnits",
+    "line": 343,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C16 — every odd `u` prime to `κ` has a factorisation `u = Π (2h + 1)` into odd primes not dividing `κ`."
+   }
+  ],
+  "E5": [
+   {
+    "name": "FRC.Cyclo.no_sqrt_neg_one",
+    "module": "FrcCore/Theme/CayleyPlane",
+    "line": 152,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:E5 — on a prime shell `p = 4m + 3` the residue `−1` is not a square."
+   },
+   {
+    "name": "FRC.Cyclo.no_isotropic_line",
+    "module": "FrcCore/Theme/CayleyPlane",
+    "line": 176,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:E5 — on a prime shell `p = 4m + 3`, `x² + y² = 0` only at the origin: the form has no isotropic line."
+   }
+  ],
+  "F1": [
+   {
+    "name": "FRC.Picture.realisation_condition",
+    "module": "FrcCore/Theme/Picture",
+    "line": 27,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:F1 — on a shell `r = 2H + 1` and a register of `n = 2N + 1` states: the magnitudes of `x² − y²` and of `2xy` stay within the balanced window `N` for every `x, y ≤ H` exactly when `2H² ≤ N`, which is `(r − 1)² ≤ n − 1`. For `r² ≤ n` the states `r a + b`, `a, b < r`, realise the pairs one-to-one below `r²`."
+   }
+  ],
+  "F2": [
+   {
+    "name": "FRC.Picture.no_ties_odd",
+    "module": "FrcCore/Theme/Picture",
+    "line": 104,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "For `k` odd the remainder never sits at `k/2`."
+   },
+   {
+    "name": "FRC.Picture.no_ties_even",
+    "module": "FrcCore/Theme/Picture",
+    "line": 111,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "For `k ≡ 2 (mod 4)` the remainder of an even count never sits at `k/2`."
+   },
+   {
+    "name": "FRC.Picture.nearest_unique",
+    "module": "FrcCore/Theme/Picture",
+    "line": 138,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "Off a tie the laboratory's rule is the unique nearest integer: every other multiple of `k` is farther."
+   },
+   {
+    "name": "FRC.Picture.round_odd",
+    "module": "FrcCore/Theme/Picture",
+    "line": 196,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "Off a tie the laboratory's rule is odd: `R(−m) = −R(m)`."
+   }
+  ],
+  "F3": [
+   {
+    "name": "FRC.Picture.completeness",
+    "module": "FrcCore/Theme/Picture",
+    "line": 286,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:F3 — **completeness.** On a plane of `W = r²` cells, the orbit of every parameter under any step either escapes within `W` steps, or returns to one of its points within `W` steps, and then never escapes."
+   }
+  ],
+  "F4": [
+   {
+    "name": "FRC.Picture.half_class",
+    "module": "FrcCore/Theme/Picture",
+    "line": 485,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:F4 (a) — the half class of the drive: `g⁻²ᵏ x = −x`, so `D_g^{2κ}` maps the picture `P(a, b)` to `P(−a, −b)`."
+   },
+   {
+    "name": "FRC.Picture.mag_neg",
+    "module": "FrcCore/Theme/Picture",
+    "line": 343,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": ""
+   },
+   {
+    "name": "FRC.Picture.label_flip",
+    "module": "FrcCore/Theme/Picture",
+    "line": 354,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "The balanced reading of `−u` is `−(reading of u)`: the sign flips, for `u ≠ 0`."
+   },
+   {
+    "name": "FRC.Picture.reflect_odd",
+    "module": "FrcCore/Theme/Picture",
+    "line": 462,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:F4 (b), `κ` odd — the orbit of `(a, −b)` is the reflection of the orbit of `(a, b)`, and the escape test is invariant, so `P(a, −b) = P(a, b)`."
+   },
+   {
+    "name": "FRC.Picture.reflect_two",
+    "module": "FrcCore/Theme/Picture",
+    "line": 468,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:F4 (b), `κ ≡ 2 (mod 4)` — under the realisation bound `2H² ≤ N` the reflection holds up to the escape."
+   },
+   {
+    "name": "FRC.Picture.out_reflect",
+    "module": "FrcCore/Theme/Picture",
+    "line": 400,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": ""
+   }
+  ],
+  "F5": [
+   {
+    "name": "FRC.Picture.window_criterion",
+    "module": "FrcCore/Theme/Picture",
+    "line": 551,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:F5 — **the one-to-one window.** The reading `(a, b) ↦ a + b i` is one-to-one on the window `|a|, |b| ≤ w` exactly when no pair `(d, e) ≠ (0, 0)` with `|d|, |e| ≤ 2w` has `d + e i = 0`."
+   }
+  ],
+  "F6": [
+   {
+    "name": "FRC.Picture.precession_positions",
+    "module": "FrcCore/Theme/Picture",
+    "line": 607,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:F6 — **the precession positions.** With `d = gcd(κ, S)` given by `κ = d κ'`, `S = d S'` and a Bezout certificate `a S' = b κ' + 1`: the advance is `(Ω − 1) mod 4κ = 4S mod 4κ`; the positions are the multiples `4d m`, `m < κ'`, each reached within `κ'` cycles; the precession closes after exactly `κ' = κ/d` cycles; it meets the quarter class `κ` exactly when `4d ∣ κ`, and the half class `2κ` exactly when `2d ∣ κ`."
+   }
+  ],
+  "X1": [
+   {
+    "name": "FRC.Cyclo.cayley_rotation",
+    "module": "FrcCore/Theme/CayleyPlane",
+    "line": 107,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C4 — `C diag(z, w) C⁻¹` is the rotation of entries `c = h(z + w)` and `d = −i h (z − w)`, and for `z w = 1`, `c² + d² = 1`."
+   },
+   {
+    "name": "FRC.Cyclo.cayley_quarter_normalised",
+    "module": "FrcCore/Theme/Weil",
+    "line": 426,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C5 — normalised: with `F = G⁻¹ W`, `U_C = G⁻¹ V` and `U_C⁻¹ = G⁻¹ V̄`, `U_C U_C⁻¹ = I` and `U_C D_i U_C⁻¹ = F`."
+   },
+   {
+    "name": "FRC.Cyclo.no_isotropic_line",
+    "module": "FrcCore/Theme/CayleyPlane",
+    "line": 176,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:E5 — on a prime shell `p = 4m + 3`, `x² + y² = 0` only at the origin: the form has no isotropic line."
+   }
+  ],
+  "X2": [
+   {
+    "name": "FRC.Cyclo.wmat_sq",
+    "module": "FrcCore/Theme/Weil",
+    "line": 169,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C1 — `W W = p P`: the half turn `F² = P`."
+   },
+   {
+    "name": "FRC.Cyclo.cayley_half",
+    "module": "FrcCore/Theme/Weil",
+    "line": 386,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C5 — `V P V̄ = p P`: the half turn."
+   },
+   {
+    "name": "FRC.Cyclo.cayley_quarter",
+    "module": "FrcCore/Theme/Weil",
+    "line": 353,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C5 — `V D_i V̄ = G W` with `D_i = dmat (−i)`, for every square root `i` of `−1` and `h = 2⁻¹`."
+   },
+   {
+    "name": "FRC.Cyclo.cayley_three_quarter",
+    "module": "FrcCore/Theme/Weil",
+    "line": 369,
+    "axioms": [],
+    "tier": 0,
+    "ok": true,
+    "doc": "42:C5 — `V D_{−i} V̄ = G (P W)`, with `D_{−i} = dmat i`: the three-quarter turn."
+   }
+  ]
+ }
+}

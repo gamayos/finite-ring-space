@@ -98,8 +98,11 @@ def ledgers(docs):
     master = Path(docs) / "00-ledger.json"
     for r in master_rows(Path(docs)):
         if r.get("key"): mrows.setdefault(r["key"], []).append(f"00:{r['label']}")
-    for f in sorted(Path(docs).glob("*/*-ledger.json"), key=lambda f: int(f.parent.name.split("-")[0])):
-        data = json.loads(f.read_text(encoding="utf-8")); pkg = f.parent.name
+    unpub = ROOT.parent / "frc" / "ledgers" / "unpublished"       # an unpublished paper's ledger, off the site (Q04): read where docs/
+    files = sorted(Path(docs).glob("*/*-ledger.json"))              # has no copy (48-monster since 15 December, 42-fractal since 22 December 2026)
+    files += [f for f in sorted(unpub.glob("*-ledger.json")) if not (Path(docs) / f.name[:-len("-ledger.json")] / f.name).exists()] if unpub.exists() else []
+    for f in sorted(files, key=lambda f: int(f.name.split("-")[0])):
+        data = json.loads(f.read_text(encoding="utf-8")); pkg = f.name[:-len("-ledger.json")]
         mod = (reg.get(pkg) or {}).get("module") or next((Path(m).stem for m, (paper, _) in TM.LEGACY.items() if paper == pkg), None)
         for b in data["blocks"]:
             for r in b["rows"]:
