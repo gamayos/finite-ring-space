@@ -8,6 +8,7 @@ import FrcCore.Keys.Logic
 import FrcCore.Theme.Equivariant
 import FrcCore.Theme.Sets
 import FrcCore.Theme.Transfer
+import FrcCore.Keys.Finitude
 
 /-!
 # 5-red — paradoxes of infinity as reductio: the ledger predicates with no axioms

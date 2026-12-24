@@ -6,7 +6,7 @@ import FrcCore.Theme.Horizon
 import FrcCore.Keys.Horizon
 import FrcCore.Keys.Foundation
 import FrcCore.Keys.Count
-import FrcCore.Keys.Logic
+import FrcCore.Keys.Finitude
 
 /-!
 # FrcCore.Rh — the shell predicates of 20-rh with no axioms

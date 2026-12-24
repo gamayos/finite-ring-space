@@ -1,5 +1,5 @@
 import FrcCore.Keys.Foundation
-import FrcCore.Keys.Logic
+import FrcCore.Keys.Finitude
 import FrcBridge.Carrier
 
 /-!

@@ -3,7 +3,7 @@
  "tree": "29-finitism-20260708",
  "title": "The Undeclared Posit of Potential Infinity",
  "doi": "https://www.alphaxiv.org/abs/2612.potential-infinity-bounded-actualism",
- "generated": "20 December 2026",
+ "generated": "24 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -476,9 +476,6 @@
   }
  ],
  "master": {
-  "C2": [
-   "A2"
-  ],
   "B4": [
    "A5"
   ],
@@ -1361,7 +1358,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:D5, 29:D6 — the license up to a length, first clause: under the license up to `n`, the stages `0, …, n` exist and are pairwise distinct."
+    "doc": "29:D5, 29:D6, 20:A2 — the license up to a length, first clause: under the license up to `n`, the stages `0, …, n` exist and are pairwise distinct."
    },
    {
     "name": "FRC.Formation.license_peano",
@@ -1370,7 +1367,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:D5, 29:D6 — the license up to a length, second clause: the seed is the image of none of the first `n` stages, and the formation is injective on them."
+    "doc": "29:D5, 29:D6, 20:A2 — the license up to a length, second clause: the seed is the image of none of the first `n` stages, and the formation is injective on them."
    }
   ],
   "D6": [
@@ -1381,7 +1378,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction (5:D8): the full second-order theory of a finite structure is decided by exhaustive evaluation, a formula holds exactly when its evaluation is `true`."
+    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8, 5:D15, 20:A2 — Corollary determinacy, the finite direction (5:D8): the full second-order theory of a finite structure is decided by exhaustive evaluation, a formula holds exactly when its evaluation is `true`."
    },
    {
     "name": "FRC.Logic.so_theory_complete",
@@ -1390,7 +1387,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction: the full second-order theory is complete, every formula or its negation holds, decided by the evaluation."
+    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8, 20:A2 — Corollary determinacy, the finite direction: the full second-order theory is complete, every formula or its negation holds, decided by the evaluation."
    },
    {
     "name": "FRC.Formation.license_distinct",
@@ -1399,7 +1396,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:D5, 29:D6 — the license up to a length, first clause: under the license up to `n`, the stages `0, …, n` exist and are pairwise distinct."
+    "doc": "29:D5, 29:D6, 20:A2 — the license up to a length, first clause: under the license up to `n`, the stages `0, …, n` exist and are pairwise distinct."
    },
    {
     "name": "FRC.Formation.license_peano",
@@ -1408,7 +1405,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:D5, 29:D6 — the license up to a length, second clause: the seed is the image of none of the first `n` stages, and the formation is injective on them."
+    "doc": "29:D5, 29:D6, 20:A2 — the license up to a length, second clause: the seed is the image of none of the first `n` stages, and the formation is injective on them."
    }
   ],
   "E2": [
@@ -1457,7 +1454,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction (5:D8): the full second-order theory of a finite structure is decided by exhaustive evaluation, a formula holds exactly when its evaluation is `true`."
+    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8, 5:D15, 20:A2 — Corollary determinacy, the finite direction (5:D8): the full second-order theory of a finite structure is decided by exhaustive evaluation, a formula holds exactly when its evaluation is `true`."
    },
    {
     "name": "FRC.Logic.so_theory_complete",
@@ -1466,7 +1463,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8 — Corollary determinacy, the finite direction: the full second-order theory is complete, every formula or its negation holds, decided by the evaluation."
+    "doc": "29:D6, 29:E4, 25:H2, 25:H4, 5:D8, 20:A2 — Corollary determinacy, the finite direction: the full second-order theory is complete, every formula or its negation holds, decided by the evaluation."
    },
    {
     "name": "FRC.Logic.so_theory_consistent",
@@ -1475,7 +1472,7 @@
     "axioms": [],
     "tier": 0,
     "ok": true,
-    "doc": "29:E4 — the full second-order theory is consistent: no formula holds together with its negation."
+    "doc": "29:E4, 5:D15 — the full second-order theory is consistent: no formula holds together with its negation."
    }
   ],
   "X1": [

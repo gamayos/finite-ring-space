@@ -1,6 +1,6 @@
 {
  "header": {
-  "generated": "22 December 2026",
+  "generated": "24 December 2026",
   "schema": "frc-register/2",
   "rows": 1394,
   "theorems": 1317,
@@ -91087,9 +91087,7 @@
      }
     ]
    },
-   "refs": [
-    "p00227"
-   ],
+   "refs": [],
    "text": "Theorem idleness: a check that passes in any universe passes, read by the identity, in the closed finite universe of its own trace, $t(r)$ objects. A record entails nothing that fails there: no count above $t(r)$, no unbounded supply. The sentence “the universe of formations is infinite” is certified by no agent at any capacity. Thm. thm:idleness p29010, FrcCore{C2} FRC.Formation.realized, FRC.Formation.minimal_size, FRC.Formation.minimal_closed"
   },
   {

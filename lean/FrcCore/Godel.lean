@@ -4,6 +4,7 @@ import FrcCore.Theme.Reach
 import FrcCore.Theme.Diagonal
 import FrcCore.Theme.Threshold
 import FrcCore.Keys.Logic
+import FrcCore.Keys.Finitude
 
 /-!
 # 25-göd — incompleteness without infinity: the paper module (migrated 20 October 2026)

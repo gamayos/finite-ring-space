@@ -1,3 +1,4 @@
+import FrcCore.Keys.Finitude
 import FrcCore.Keys.Logic
 
 /-!

@@ -1,7 +1,7 @@
 import FrcCore.Keys.Count
+import FrcCore.Keys.Finitude
 import FrcCore.Keys.Foundation
 import FrcCore.Keys.Horizon
-import FrcCore.Keys.Logic
 
 /-!
 # FrcCore.Ledgers.P20Rh — the certificate of the ledger of 20-rh, core (ledger migration, task LM20)

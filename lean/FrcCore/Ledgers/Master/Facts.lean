@@ -1,4 +1,4 @@
-import FrcCore.Keys.Logic
+import FrcCore.Keys.Finitude
 
 /-!
 # FrcCore.Ledgers.Master.Facts — the certificate of the master's block A, core (ledger migration, task LM22)

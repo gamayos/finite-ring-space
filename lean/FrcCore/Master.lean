@@ -1,6 +1,7 @@
 import FrcCore.Keys.Carrier
 import FrcCore.Keys.Domain
 import FrcCore.Keys.Extension
+import FrcCore.Keys.Finitude
 import FrcCore.Keys.Flavour
 import FrcCore.Keys.Foundation
 import FrcCore.Keys.Fourier

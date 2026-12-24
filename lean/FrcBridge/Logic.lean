@@ -1,4 +1,4 @@
-import FrcCore.Keys.Logic
+import FrcCore.Keys.Finitude
 
 /-!
 # FrcBridge.Logic — the bridge of the master's row Z1 (ledger migration, task LM34, landed with LM26)

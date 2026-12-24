@@ -3,7 +3,7 @@
  "tree": "5-reductio-20260706",
  "title": "Paradoxes of Infinity as Reductio ad Absurdum",
  "doi": "https://doi.org/10.20944/preprints202508.1744.v2",
- "generated": "22 December 2026",
+ "generated": "24 December 2026",
  "blocks": [
   {
    "letter": "A",
@@ -539,7 +539,7 @@
    {
     "name": "FRC.Reductio.stable",
     "module": "FrcCore/Reductio",
-    "line": 154,
+    "line": 155,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -548,7 +548,7 @@
    {
     "name": "FRC.Reductio.evalT_frame",
     "module": "FrcCore/Reductio",
-    "line": 149,
+    "line": 150,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -557,7 +557,7 @@
    {
     "name": "FRC.Reductio.goldbach_ten_stable",
     "module": "FrcCore/Reductio",
-    "line": 65,
+    "line": 66,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -594,7 +594,7 @@
    {
     "name": "FRC.Reductio.records_lt",
     "module": "FrcCore/Reductio",
-    "line": 162,
+    "line": 163,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -603,7 +603,7 @@
    {
     "name": "FRC.Reductio.no_mirror",
     "module": "FrcCore/Reductio",
-    "line": 167,
+    "line": 168,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -643,7 +643,7 @@
    {
     "name": "FRC.Reductio.repeat_below",
     "module": "FrcCore/Reductio",
-    "line": 184,
+    "line": 185,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -652,7 +652,7 @@
    {
     "name": "FRC.Reductio.halts_iff_halts_below",
     "module": "FrcCore/Reductio",
-    "line": 198,
+    "line": 199,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -739,7 +739,7 @@
    {
     "name": "FRC.Reductio.cantor_finite",
     "module": "FrcCore/Reductio",
-    "line": 203,
+    "line": 204,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1032,7 +1032,7 @@
    {
     "name": "FRC.Reductio.leastBelow_spec",
     "module": "FrcCore/Reductio",
-    "line": 215,
+    "line": 216,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1041,7 +1041,7 @@
    {
     "name": "FRC.Reductio.leastBelow_some",
     "module": "FrcCore/Reductio",
-    "line": 211,
+    "line": 212,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1065,7 +1065,7 @@
    {
     "name": "FRC.Reductio.leastBelow_congr",
     "module": "FrcCore/Reductio",
-    "line": 221,
+    "line": 222,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1121,7 +1121,7 @@
    {
     "name": "FRC.Reductio.obstruction_five",
     "module": "FrcCore/Reductio",
-    "line": 72,
+    "line": 73,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1132,7 +1132,7 @@
    {
     "name": "FRC.Reductio.repeat_below",
     "module": "FrcCore/Reductio",
-    "line": 184,
+    "line": 185,
     "axioms": [],
     "tier": 0,
     "ok": true,
@@ -1141,7 +1141,7 @@
    {
     "name": "FRC.Reductio.eventually_periodic",
     "module": "FrcCore/Reductio",
-    "line": 193,
+    "line": 194,
     "axioms": [],
     "tier": 0,
     "ok": true,
